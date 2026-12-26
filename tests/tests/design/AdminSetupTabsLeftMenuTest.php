@@ -65,7 +65,13 @@ class AdminSetupTabsLeftMenuTest extends PHPUnit\Framework\TestCase
 
     public function testGroupTabsLeftMenuDefaultsToTheSetupMenu()
     {
-        $this->assertMatchesRegularExpression( '/\n\[Leftmenu_setup\]\n(?:(?!\n\[)[\s\S])*\nGroupTabsLeftMenu=setup\n/', self::read( 'settings/menu.ini' ) );
+        // cut the section out first: one pattern over the whole section exhausts the JIT stack of PCRE
+        $ini = self::read( 'settings/menu.ini' );
+        $start = strpos( $ini, "\n[Leftmenu_setup]\n" );
+        $this->assertNotFalse( $start );
+        $end = strpos( $ini, "\n[", $start + 1 );
+        $section = $end === false ? substr( $ini, $start ) : substr( $ini, $start, $end - $start + 1 );
+        $this->assertStringContainsString( "\nGroupTabsLeftMenu=setup\n", $section );
     }
 
     /**

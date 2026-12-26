@@ -1537,3 +1537,13 @@ label.a4-package-option-label {
 .a4-setup-alias-settings thead th { white-space: normal; }
 .a4-setup-alias-settings td .a4-meta { display: block; }
 .a4-setup-alias-settings textarea.a4-input { width: 100%; }
+
+/* Setup > Custom tags (customtag/*, doc/eng-us/features/6.0/custom-tag-admin.md): the live preview shows the tag in
+   two frames side by side, light and dark, and one above the other on a narrow window */
+.a4-setup-customtag-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a4-space-3); }
+.a4-setup-customtag-preview { margin: 0; min-width: 0; }
+.a4-setup-customtag-frame { display: block; width: 100%; min-height: 16rem; border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-soft); }
+.a4-setup-customtag-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+@media (max-width: 960px) {
+    .a4-setup-customtag-previews, .a4-setup-customtag-columns { grid-template-columns: minmax(0, 1fr); }
+}

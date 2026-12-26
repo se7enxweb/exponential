@@ -15571,6 +15571,14 @@ Têbînî: Sazkirina pakêtan nayê rakirin.</translation>
         <source>Encryption</source>
         <translation>Şîfrekirin</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etîketên taybet</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Etîketên taybet ên nivîsa dewlemend bigerin, pêşdîtina wan bibînin û wan veke an bigire.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88621,6 +88629,632 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Siparîşa te %number hat wergirtin. Hûrguliyên wê şîfrekirî tên parastin; piştî têketinê wan bixwîne: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Hat vekirin</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Hat girtin</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Di koma standard de ye</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Di naverokê de tê bikaranîn</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Nayê bikaranîn</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Hemû rewş</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etîketên taybet</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Pêşmîheng</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Pêşmîheng komeke binavkirî ya nirxên taybetmendiyên etîketekê ye, wek qutiyeke hişyariyê. Edîtor wê li kêleka etîketê dibînin; nivîsa tomarkirî etîket û nirxên wê diparêze, ji ber vê yekê rakirina pêşmîhengekê tu nivîsê naguherîne.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Mîhengên</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Hemû gihîştinên malperê (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Nîşan bide</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Pêşmîheng (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Tenê etîketa %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hemû</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Pêşmîhengek</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etîket</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Nirx</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Rake</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Hîn tu pêşmîheng tune.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Pêşmîhengekê zêde bike an biguherîne</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Nasname</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Tîpên biçûk, reqem û xêzên binî; nasnameya heyî tê guhertin.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Nîşanek</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Danasîn</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Nirxên taybetmendiyan</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Di her rêzê de yek name=value, mînak variant=warning. Her nirx li gorî taybetmendiya xwe tê kontrolkirin.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Di content.ini ya mîhengên hilbijartî de tê tomarkirin. Berî ku tiştek bê nivîsîn, ji te tê xwestin ku piştrast bikî ku tu yî.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Pêşmîhengê tomar bike</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Çi hat nivîsîn</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Vekirî</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Girtî</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Pêşdîtina zindî</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Bi şablon û pelên şêwazê yên gihîştina malperê hatiye nîşandan. Tiştek nayê tomarkirin.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Sêwirana</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Erê</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Na</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Nivîsa di nav etîketê de</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Pêşdîtinê nîşan bide</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Pêşdîtin di moda ronî de</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ronî</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Pêşdîtin di moda tarî de</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tarî</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Pênase</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Malbat</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Ji guhertoya</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Cihdanîn</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>di rêzê de</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>tê de heye: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Koma standard</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Derketin</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Wek vê jî tê tomarkirin</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Perdeya razîbûnê</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Pêbawer</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML ya xav dinivîse; ji bo tomarkirina wê customtag/trusted pêwîst e.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Taybetmendî</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Cure</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>pêwîst</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Veke û bigire</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Ji bo van mîhengan bigire</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Ji bo van mîhengan veke</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Taybetmendiya polê</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>destûrdayî</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>nayê pêşkêşkirin</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Li vir destûr bide</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Li vir pêşkêş neke</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ji taybetmendiyeke polê ya bê lîste re hemû etîketên malperê tên pêşkêşkirin. Pêşkêşnekirina etîketekê tê de lîsteya wê bi etîketên din ên ku malper pêşkêş dike dide destpêkirin.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Piştî ku te piştrast kir ku tu yî, bi edîtora INI li content.ini ya mîhengên hilbijartî hat nivîsîn.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rol</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Ev etîket tenê dema ku yek ji rolên edîtoran destûrê bide ji wan re tê pêşkêşkirin.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Rol biryarê nadin ka kîjan etîket ji edîtoran re tên pêşkêşkirin (ev hilbijartin ji bo malperê girtî ye).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rolek</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Polîtîka</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Destûra vê etîketê dide</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Etîket: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Tu rol polîtîkayeke customtag nîne.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rol û polîtîka</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Ji bo vê etîketê pêşmîheng tune.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Pêşmîhengan birêve bibe</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Bikaranîn</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Di %objects heyberan de %count caran hatiye bikaranîn.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Di naveroka şopandina dawî de nayê bikaranîn.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Hîn şopandina bikaranînê nehatiye kirin.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Rapora bikaranînê</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Rûpelsazî û nivîs</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Medya</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Dane û naverok</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Bazirganî û reklam</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Yên din</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Pirtûkxaneya etîketên taybet ên ku edîtor di nivîsa dewlemend de bi cih dikin. Etîketekê ji bo gihîştina malperê, taybetmendiya polê an rolekê veke an bigire; naveroka tomarkirî her tim tê nîşandan û dikare bê sererastkirin.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Rêbaza bikaranînê</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Lêgerîn</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Rewş</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Parzûn</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Malbat hemû</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Hemû (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count etîket, %on vekirî</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Bikaranînên ji şopandina %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Babet</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Guhêrk</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Wek %aliases jî tê tomarkirin</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>koma standard</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>pêbawer</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>razîbûn</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skrîpt</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Bigire</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Veke</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Tu etîket li parzûnê nayê.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Di vê gihîştina malperê de etîketeke pirtûkxaneyê tune.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Hilbijartinên ji bo malperê</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Etîketên pirtûkxaneyê yên ku ji edîtoran re tên pêşkêşkirin</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Koma standard a bijartî, bi etîketên ku li vir hatine vekirin û girtin</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Hemû etîketên pirtûkxaneyê, ji bilî yên ku li vir hatine girtin</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Bê etîketên pirtûkxaneyê</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Tenê etîketên ku rolên edîtoran destûr didin pêşkêş bike (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tomar bike</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Naveroka weşandî kîjan etîketên taybet bi kar tîne. Şopandin guhertoya niha ya her nivîsa dewlemend dixwîne û tiştekî naguherîne.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Niha bişopîne</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>bikaranîn</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>etîketên bikarhatî</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ji %count nivîsên dewlemend</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nenas</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>tê bikaranîn lê girtî ye</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Etîketên ku content.ini pênase nake</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ew wek nivîsa sade tên nîşandan: pêvekek hatiye rakirin, an navek guheriye. Navekî din an pênaseyê zêde bike. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Tê bikaranîn lê girtî ye</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ya tomarkirî hîn tê nîşandan û dikare bê sererastkirin; tenê ev etîket êdî ji bo naveroka nû ji edîtoran re nayên pêşkêşkirin. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Etîket hemû</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Di %date de hat şopandin.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Heyber</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>navê din ê %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>pirtûkxane</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>girtî ye</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Naverok tu etîketa taybet bi kar nayne.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Hîn şopandin tune. Niha bişopîne, an ./console exp:customtag:scan --save bixebitîne.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Hilbijartinên ji bo malperê hatin tomarkirin.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Etîketa pirtûkxaneyê ya nenas.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Dema ku ji bo malperê "Bê etîketên pirtûkxaneyê" be, tu etîket bi tenê nayê vekirin. Pêşî koma standard an hemû etîketan hilbijêre.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag hat vekirin.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag hat girtin.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Naverok hat şopandin: %attributes taybetmendiyên nivîsa dewlemend, %uses bikaranînên etîketên taybet.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Rapor di %file de nehat parastin.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Bikaranîna wê</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Taybetmendiyeke polê hilbijêre.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag di %attribute de destûrdayî ye.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag êdî di %attribute de nayê pêşkêşkirin.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Pêşmîhenga %id hat rakirin.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Pêşmîhenga %id hat tomarkirin.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Pêşmîheng hemû</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Tiştek nehat nivîsîn: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Mîhengan jixwe wisa digot; tiştek nehat nivîsîn.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Li %file hat nivîsîn.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etîketên taybet</translation>
     </message>
 </context>
 </TS>

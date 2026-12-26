@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифрлау</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Теңшелетін тегтер</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Пішімделген мәтіннің теңшелетін тегтерін шолыңыз, алдын ала қараңыз және қосыңыз не өшіріңіз.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>%number тапсырысыңыз қабылданды. Оның мәліметтері шифрланған күйде сақталады; жүйеге кіргеннен кейін оқыңыз: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Қосылды</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Өшірілді</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Әдепкі жиында</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Мазмұнда қолданылады</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Қолданылмайды</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Барлық күй</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Теңшелетін тегтер</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Дайын жиындар</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Дайын жиын — бір тегтің атрибут мәндерінің атауы бар жиыны, мысалы ескерту блогы. Редакторлар оны тегтің жанынан табады; сақталған мәтінде тег пен оның мәндері қалады, сондықтан жиынды алып тастау ешбір мәтінді өзгертпейді.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Баптаулары:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Барлық сайтқа кіру нүктесі (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Көрсету</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Дайын жиындар (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Тек %tag тегі.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Барлығы</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Дайын жиын</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Тег</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Мәндер</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Алып тастау</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Дайын жиын әлі жоқ.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Дайын жиынды қосу немесе ауыстыру</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Коды</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Кіші әріптер, цифрлар және астыңғы сызықша; бар идентификатор ауыстырылады.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Белгі</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Сипаттама</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Атрибут мәндері</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Әр жолда бір name=value, мысалы variant=warning. Әр мән өз атрибутына сәйкес тексеріледі.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Таңдалған баптаулардың content.ini файлында сақталады. Бірдеңе жазылмай тұрып, бұл сіз екеніңізді растау сұралады.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Жиынды сақтау</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Не жазылды</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Қосулы</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Өшірулі</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Тікелей алдын ала қарау</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Сайтқа кіру нүктесінің үлгілері мен стиль кестелері арқылы көрсетіледі. Ештеңе сақталмайды.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Дизайны:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Иә</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Жоқ</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Тег ішіндегі мәтін</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Алдын ала қарауды көрсету</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Ашық режимде алдын ала қарау</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ашық</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Қараңғы режимде алдын ала қарау</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Қараңғы</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Анықтама</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Топ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Қай нұсқадан бері</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Орналасуы</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>жол ішінде</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>блок</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>құрамында: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Әдепкі жиын</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Шығыстар</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Былай да сақталады</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Келісім алдындағы орынбасар</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Сенімді</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Өңделмеген HTML жазады; оны сақтау үшін customtag/trusted қажет.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Түрі</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Әдепкі</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>міндетті</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Қосу және өшіру</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Осы баптаулар үшін өшіру</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Осы баптаулар үшін қосу</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Класс атрибуты</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>рұқсат етілген</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ұсынылмайды</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Мұнда рұқсат ету</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Мұнда ұсынбау</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Тізімі жоқ класс атрибутына сайттың барлық тегі ұсынылады. Онда тегті ұсынбау оның тізімін сайт ұсынатын басқа тегтерден бастайды.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Сіз екеніңізді растағаннан кейін, таңдалған баптаулардың content.ini файлына INI редакторы арқылы жазылды.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Рөлдер</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Редакторларға бұл тег олардың бір рөлі рұқсат берген жағдайда ғана ұсынылады.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Редакторларға қандай тегтер ұсынылатынын рөлдер шешпейді (сайт үшін бұл таңдау өшірулі).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Рөл</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Саясат</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Осы тегке рұқсат береді</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Тег: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ешбір рөлде customtag саясаты жоқ.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Рөлдер мен саясаттар</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Бұл тегке дайын жиын жоқ.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Жиындарды басқару</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Қолданылуы</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects нысанда %count рет қолданылған.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Соңғы сканерлеудегі мазмұнда қолданылмаған.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Қолданылуы әлі сканерленбеген.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Қолданылу есебі</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Макет және мәтін</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Медиа</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Деректер және мазмұн</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Сауда және маркетинг</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Басқа</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Редакторлар пішімделген мәтінге енгізетін теңшелетін тегтер кітапханасы. Тегті сайтқа кіру нүктесі, класс атрибуты немесе рөл үшін қосыңыз не өшіріңіз; сақталған мазмұн әрқашан көрсетіледі және өңдеуге ашық қалады.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Пайдалану</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Іздеу</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Күй</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Сүзгі</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Топтар</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Барлығы (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count тег, %on қосулы</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date сканерлеуі бойынша қолданылуы.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Тегі</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Ауыстырғыш</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Былай да сақталады: %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>әдепкі жиын</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>сенімді</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>келісім</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>скрипт</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Өшіру</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Қосу</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Сүзгіге сәйкес тег жоқ.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Бұл сайтқа кіру нүктесінде кітапхана тегі жоқ.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Сайт үшін таңдаулар</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Редакторларға ұсынылатын кітапхана тегтері</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Іріктелген әдепкі жиын, мұнда қосылған және өшірілген тегтермен бірге</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Мұнда өшірілгендерден басқа барлық кітапхана тегі</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Кітапхана тегінсіз</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Редакторларға тек рөлдері рұқсат берген тегтерді ұсыну (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сақтау</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Жарияланған мазмұн қандай теңшелетін тегтерді қолданады. Сканерлеу әр пішімделген мәтіннің ағымдағы нұсқасын оқиды және ештеңені өзгертпейді.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Қазір сканерлеу</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>қолданылу</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>қолданылған тег</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count пішімделген мәтіннен</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>белгісіз</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>қолданылады, бірақ өшірілген</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini анықтамаған тегтер</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Олар жай мәтін болып көрсетіледі: кеңейтім алып тасталған немесе атау өзгерген. Бүркеншік ат немесе анықтама қосыңыз. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Қолданылады, бірақ өшірілген</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Сақталғаны әлі де көрсетіледі және өңделеді; редакторларға жаңа мазмұн үшін бұл тегтер енді ұсынылмайды. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Тегтер</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Сканерленген күні: %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Нысандар</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag тегінің бүркеншік аты</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>кітапхана</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>өшірілген</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Мазмұн ешбір теңшелетін тегті қолданбайды.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Әлі сканерленбеген. Қазір сканерлеңіз немесе ./console exp:customtag:scan --save орындаңыз.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Сайт үшін таңдаулар сақталды.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Белгісіз кітапхана тегі.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Сайт үшін "Кітапхана тегінсіз" таңдалғанда жеке тегті қосу мүмкін емес. Алдымен әдепкі жиынды немесе барлық тегті таңдаңыз.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag қосылды.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag өшірілді.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Мазмұн сканерленді: %attributes пішімделген мәтін атрибуты, теңшелетін тегтер %uses рет қолданылған.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Есепті %file файлында сақтау мүмкін болмады.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Қолданылуы</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Класс атрибутын таңдаңыз.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%attribute ішінде %tag рұқсат етілді.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%attribute ішінде %tag енді ұсынылмайды.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id дайын жиыны алып тасталды.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id дайын жиыны сақталды.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Дайын жиындар</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ештеңе жазылмады: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Баптауларда бұл бұрыннан бар; ештеңе жазылмады.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file файлына жазылды.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Теңшелетін тегтер</translation>
     </message>
 </context>
 </TS>

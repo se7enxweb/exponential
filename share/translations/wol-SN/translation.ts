@@ -15573,6 +15573,14 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
         <source>Encryption</source>
         <translation>Sutura</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taag yu beru</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Wër, wonendil te taal walla fey taag yu beru yi ci mbind mu rafet.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Sa komand %number agsi na. Xibaaram yi dees leen denc ci sutura; jàng leen ginnaaw boo duggee: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Taal nañu ko</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Fey nañu ko</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Ci mbooloo mu njëkk mi</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Jëfandikoo nañu ko ci li ci biir</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Jëfandikoowuñu ko</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Xaalaat yépp</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taag yu beru</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Tànneef yu ñu waajal</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Tànneef yu ñu waajal mooy mbooloom njëgi atribi yu am tur ci benn taag, lu ci melni boyetu artu. Soppikat yi dañu koy gis ci wetu taag bi; mbind mi ñu denc dafay denc taag bi ak njëgam, moo tax dindi tànneef du soppi benn mbind.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Tànneefi</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>siteaccess yépp (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Wone</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Tànneef yu ñu waajal (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Taag %tag rekk.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Lépp</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Tànneef bu ñu waajal</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Taag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Njëg yi</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Dindi</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Amul tànneef bu ñu waajal ba tey.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Yokk walla wuutal tànneef bu ñu waajal</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Màndarga</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Araf yu ndaw, siifar ak rëdd yu suuf; màndarga mu am dees koy wuutal.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiket</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Melokaan</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Njëgi atribi</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Benn name=value ci benn rëdd, niki variant=warning. Njëg mu nekk dees koy saytu ak atribi boobu.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Dees koy denc ci content.ini bu tànneef yi ñu tànn. Dees na la laaj nga firndeel ne yaw la balaa ñuy bind dara.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Denc tànneef bi</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Li ñu bind</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Taalu</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Fey na</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Xool lu jiitu lu dundu</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Dees koy wone ak tampale yi ak xobi stiil yu siteaccess bi. Dencuñu dara.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Disaynu</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Waaw</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Déedéet</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Mbind mi ci biir taag bi</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Wone xool lu jiitu</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Xool lu jiitu ci leeral gu leer</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Leer</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Xool lu jiitu ci leeral gu lëndëm</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Lëndëm</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Tekki</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Njaboot</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Dale ko</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Barab bi</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ci biir rëdd</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blokk</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>mu ëmb: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Mbooloo mu njëkk</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Li muy génne</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Dees ko denc itam ni</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Wuutu nangu</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Ku ñu wóolu</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Day bind HTML bu ñu defarul; denc ko dafay laaj customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribi</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Xeet</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Li jëkk</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>lu war</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Taal ak fey</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Fey ko ci tànneef yii</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Taal ko ci tànneef yii</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atribu klaas</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>may nañu ko</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>du ñu ko jox</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>May ko fii</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Bul ko jox fii</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Atribu klaas bu amul lim, dees ko jox taag yépp yu sit bi. Bu ñu joxul benn taag ci moom, limam dafay tàmbali ak yeneen taag yu sit bi di jox.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Dees koy bind ci content.ini bu tànneef yi ñu tànn jaarale ko ci soppikatu INI, ginnaaw bi nga firndeelee ne yaw la.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Wàll yi</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Soppikat yi dañu leen di jox taag bii su benn ci seen wàll mayee ko rekk.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Wàll yi du ñu dogal yan taag lañuy jox soppikat yi (tànneef bu sit bi dafa fey).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Wàll</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politig</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Dafay may taag bii</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Taag: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Amul wàll wu am politigu customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Wàll yi ak politig yi</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Amul tànneef bu ñu waajal ci taag bii.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Saytu tànneef yu ñu waajal</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Jëfandikoo</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count yoon jëfandikoo ci %objects objee.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Jëfandikoowuñu ko ci li ci biir bu seetlu bu mujj bi.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Seetluwuñu jëfandikoo ba tey.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Rapooru jëfandikoo</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Tëralin ak mbind</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Mediya</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Done ak li ci biir</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Njaay ak xaritoo</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Yeneen</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Bibliyoteku taag yu beru yu soppikat yi di dugal ci mbind mu rafet. Taal walla fey taag ci siteaccess, atribu klaas walla wàll; li ñu denc dees koy wone saa su nekk te mën nañu ko soppi.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Njëfandikoo</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Seet</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Xaalaat</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sef</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Njaboot yi</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Lépp (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count taag, %on ñu taal</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Jëfandikoo yi bawoo ci seetlu bu %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Melo</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Soppi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Dees ko denc itam ni %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>mbooloo mu njëkk</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ku ñu wóolu</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>nangu</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Fey</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Taal</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Amul taag bu dëppoo ak sef bi.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>siteaccess bii amul taagu bibliyotek.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Tànneef yu sit bi</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Taagi bibliyotek yu ñu jox soppikat yi</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Mbooloo mu njëkk mu ñu tànn bu baax, ak taag yi ñu taal te fey ci fii</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Taagi bibliyotek yépp, ba mu des yi ñu fey fii</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Amul taagu bibliyotek</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Jox soppikat yi taag yi seen wàll may rekk (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Denc</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Yan taag yu beru la li ñu siiwal di jëfandikoo. Seetlu bi dafay jàng wersiyoŋ bi ci mbind mu rafet mu nekk, du soppi dara.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Seetlu leegi</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>jëfandikoo</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>taag yi ñu jëfandikoo</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ci %count mbind mu rafet</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>xamuñu ko</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ñu koy jëfandikoo waaye dafa fey</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Taag yu content.ini tekkiwul</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Dees leen wone ni mbind mu yomb: yokkute gu ñu dindi, walla tur wu soppiku. Yokkal turu dëkkuwaay walla tekki. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ñu koy jëfandikoo waaye dafa fey</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Li ñu denc dees koy wone ba leegi te mën nañu ko soppi; soppikat yi du ñu leen jox taag yii rekk ci li ci biir lu bees. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Taag yi</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Seetlu nañu ko %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objee yi</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>turu dëkkuwaayu %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliyotek</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>fey nañu ko</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Li ci biir jëfandikoowul benn taag bu beru.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Amul seetlu ba tey. Seetlu leegi, walla doxal ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Denc nañu tànneef yu sit bi.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Taagu bibliyotek bu ñu xamul.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Su sit bi tànnee "Amul taagu bibliyotek" du ñu mën a taal benn taag moom doŋŋ. Njëkkal tànn mbooloo mu njëkk mi walla taag yépp.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Taal nañu %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Fey nañu %tag.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Seetlu nañu li ci biir: %attributes atribu mbind mu rafet, %uses jëfandikoo taag yu beru.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Mënuñu denc rapoor bi ci %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Jëfandikoom</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Tànnal atribu klaas.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>May nañu %tag ci %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Du ñu jox %tag ci %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Dindi nañu tànneef bu waajal %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Denc nañu tànneef bu waajal %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Tànneef yu ñu waajal</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Binduñu dara: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Tànneef yi noonu la leen waxoon; binduñu dara.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Bind nañu ko ci %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taag yu beru</translation>
     </message>
 </context>
 </TS>

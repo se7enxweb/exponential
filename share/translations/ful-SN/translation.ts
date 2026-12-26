@@ -15573,6 +15573,14 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
         <source>Encryption</source>
         <translation>Dammugal</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Maandeeji keeriiɗi</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Wanngo, yiylo yeeso te huɓɓaa walla ñifaa maandeeji keeriiɗi binndi mawɗi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Yamiroore maa %number heɓaama. Cariiɗa mum ina moofaa ko dammaaɗe; jangu ɗe caggal naatgol: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Huɓɓaama</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ñifaama</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Nder mooftirde ko woowaa</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Huutoraama nder loowdi</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Huutoraaka</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ngonka fof</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Maandeeji keeriiɗi</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Teelte peewnaaɗe</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Teelte peewnaaɗe ko mooftirde inniraande keeɓe jikkuuji maande wootere, wano boyetel reentino. Binndooɓe njiytata ɗum sara maande ndee; binndi mooftaaɗi ina ndeena maande ndee e keeɓe mayre, ko noon ittude teelte peewnaaɗe waylataa binndi fof.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Teelte</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>siteaccess fof (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Hollu</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Teelte peewnaaɗe (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Maande %tag tan.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Fof</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Teelte peewnaaɗe wootere</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Maande</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Keeɓe</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Itt</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Alaa teelte peewnaaɗe tawo.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ɓeydu walla lomtu teelte peewnaaɗe</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Maantor</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Alkule cewɗe, limooje e diidi les; anndinirɗe wonnde ina lomtee.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tiitoonde</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Cifaa</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Keeɓe jikkuuji</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value gooto e gorol fof, misaal variant=warning. Keewal fof ƴeewete e jikku mum.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Ina moofte e content.ini teelte cuɓaaɗe. Maa en naamne maa teeŋtinde ko aan hade hay huunde winndeede.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Moftu teelte peewnaaɗe</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ko winndaa</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Huɓɓi</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ina ñifi</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Yiyde adan e saanga oo</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Ina hollee e modèle en e kaayitaaji mbaydi siteaccess oo. Hay huunde mooftaaka.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Eey</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Alaa</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Binndi nder maande ndee</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Hollu yiyde adan</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Yiyde adan e mbayka laaɓɗo</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Laaɓɗo</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Yiyde adan e mbayka niɓɓiɗɗo</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Niɓɓiɗɗo</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Faccirol</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Ɓesngu</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Gila</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Nokku ɗo waɗata</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>nder gorol</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>tuufeere</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ina waɗi: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Mooftirde ko woowaa</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ko yaltata</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ina moofte kadi no</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Sumaaji jaɓgol</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Hoolaaɗo</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ina winnda HTML ɓolo; mooftude ɗum ina haaja customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Jikku</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Fannu</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Ko woowaa</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ina haani</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Huɓɓu e ñifu</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Ñifu ngam ɗee teelte</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Huɓɓu ngam ɗee teelte</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Jikku sifaa</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ina yamiraa</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>hollitaaka</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Yamir ɗoo</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Hoto hollit ɗoo</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Jikku sifaa mo alaa doggol ina hollee maandeeji lowre ndee fof. So maande hollitaaka heen, doggol mum fuɗɗortoo ko maandeeji goɗɗi ɗi lowre ndee hollata.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Ina winndee e content.ini teelte cuɓaaɗe e laawol binndoowo INI, caggal nde teeŋtinɗaa ko aan.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Darnde en</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Binndooɓe ina kollee ndee maande tan so wootere e darnde maɓɓe yamirii ɗum.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Darnde en kollataa ko maandeeji kollirtee binndooɓe (suɓngo lowre ndee ina ñifi).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Darnde</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Doosgol</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Ina yamira ndee maande</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Maande: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Alaa darnde nde waɗi doosgol customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Darnde en e doosɗe</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Alaa teelte peewnaaɗe wonande ndee maande.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Toppito teelte peewnaaɗe</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Kuutoraaɗe</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Kuutoragol %count nder geɗe %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Huutoraaka nder loowdi ƴeewndo cakkitiingo.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Alaa ƴeewndo kuutoragol tawo.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Humpito kuutoragol</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Tolno e binndi</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Jaaynirɗe</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Keɓe e loowdi</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Njulaagu e yeeyirde</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Goɗɗum</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Deftordu maandeeji keeriiɗi ɗi binndooɓe naatnata nder binndi mawɗi. Huɓɓu walla ñifu maande wonande siteaccess, jikku sifaa walla darnde; loowdi mooftaandi ina hollee sahaa fof, ina waawi taƴtude kadi.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Kuutoragol</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Yiylo</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ngonka</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sooɓ</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ɓesɗi</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Fof (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Maandeeji %count, %on ina kuɓɓi</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Kuutoraaɗe ummoraade e ƴeewndo %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Mbaydi huunde</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Ñifirde</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ina moofte kadi no %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>mooftirde ko woowaa</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>hoolaaɗo</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>jaɓgol</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Ñifu</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Huɓɓu</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Alaa maande nde nanndi e sooɓirde ndee.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Ndee siteaccess alaa maande deftordu.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Suɓngooji lowre ndee</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Maandeeji deftordu kollirteeɗi binndooɓe</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Mooftirde ko woowaa suɓaande, e maandeeji kuɓɓaaɗi e ñifaaɗi ɗoo</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Maandeeji deftordu fof, so wonaa ñifaaɗi ɗoo</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Alaa maande deftordu</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Hollu binndooɓe tan maandeeji ɗi darnde maɓɓe yamiri (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Moftu</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Ko maandeeji keeriiɗi ɗi loowdi yaltinaandi huutortoo. Ƴeewndo ngoo janngata yamre jooni binndi mawɗi fof, waylataa hay huunde.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Ƴeew jooni</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>kuutoraaɗe</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>maandeeji kuutoraaɗi</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>e nder binndi mawɗi %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>anndaaka</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>kuutoraaɗi kono ñifaaɗi</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Maandeeji ɗi content.ini faccaani</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ɗi kollirtee ko binndi tan: ɓeydaari ittaande, walla innde waylaande. Ɓeydu innde goɗnde walla faccirol ngol. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Kuutoraaɗi kono ñifaaɗi</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ko mooftaa ina hollee tawo, ina waawi taƴtude; binndooɓe tan kollataake ɗee maandeeji ngam loowdi kesiri. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Maandeeji</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Ƴeewaama %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Geɗe</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>innde goɗnde %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>deftordu</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ñifaama</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Loowdi ndii huutortaako maande heeriinde fof.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Alaa ƴeewndo tawo. Ƴeew jooni, walla dogin ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Suɓngooji lowre ndee mooftaama.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Maande deftordu nde anndaaka.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>So "Alaa maande deftordu" suɓaama wonande lowre ndee, maande wootere waawaa huɓɓeede tan. Suɓo tawo mooftirde ko woowaa walla maandeeji fof.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag huɓɓaama.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ñifaama.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Loowdi ndii ƴeewaama: jikkuuji binndi mawɗi %attributes, kuutoraaɗe maandeeji keeriiɗi %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Humpito ngoo waawaa mooftude e %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Huutoragol</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Suɓo jikku sifaa.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ina yamiraa e %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag hollataake kadi e %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Teelte peewnaaɗe %id ittaama.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Teelte peewnaaɗe %id mooftaama.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Teelte peewnaaɗe mooftaaɗe</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Hay huunde winndaaka: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Teelte ɗee haalii ɗum ko adii; hay huunde winndaaka.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Winndaama e %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Maandeeji keeriiɗi</translation>
     </message>
 </context>
 </TS>

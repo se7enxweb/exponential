@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>დაშიფვრა</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>მორგებული ტეგები</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>დაათვალიერეთ, წინასწარ ნახეთ და ჩართეთ ან გამორთეთ ფორმატირებული ტექსტის მორგებული ტეგები.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>თქვენი შეკვეთა %number მიღებულია. მისი დეტალები ინახება დაშიფრულად; წაიკითხეთ ისინი სისტემაში შესვლის შემდეგ: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ჩართულია</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>გამორთულია</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>ნაგულისხმევ ნაკრებშია</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>გამოყენებულია შიგთავსში</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>არ გამოიყენება</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>ყველა მდგომარეობა</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>მორგებული ტეგები</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>წინასწარი ნაკრებები</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>წინასწარი ნაკრები ერთი ტეგის ატრიბუტების მნიშვნელობების სახელდებული ნაკრებია, მაგალითად გამაფრთხილებელი ჩარჩო. რედაქტორები მას ტეგის გვერდით პოულობენ; შენახულ ტექსტში რჩება ტეგი და მისი მნიშვნელობები, ამიტომ ნაკრების მოცილება ტექსტს არ ცვლის.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>პარამეტრები:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>ყველა საიტზე წვდომა (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ჩვენება</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>წინასწარი ნაკრებები (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>მხოლოდ ტეგი %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ყველა</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>წინასწარი ნაკრები</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ტეგი</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>მნიშვნელობები</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>მოცილება</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>წინასწარი ნაკრები ჯერ არ არის.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>წინასწარი ნაკრების დამატება ან შეცვლა</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>კოდი</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>პატარა ასოები, ციფრები და ქვედა ტირეები; არსებული იდენტიფიკატორი ჩანაცვლდება.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ჭდე</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>აღწერა</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ატრიბუტების მნიშვნელობები</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ერთი name=value თითო ხაზზე, მაგალითად variant=warning. თითოეული მნიშვნელობა მოწმდება თავის ატრიბუტთან.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ინახება არჩეული პარამეტრების content.ini ფაილში. ჩაწერამდე მოგთხოვენ დაადასტუროთ, რომ ეს თქვენ ხართ.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ნაკრების შენახვა</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>რა ჩაიწერა</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ჩართული</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>გამორთული</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ცოცხალი წინასწარი ნახვა</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>გამოსახულია საიტზე წვდომის შაბლონებითა და სტილების ფურცლებით. არაფერი ინახება.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>დიზაინი:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>დიახ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>არა</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ტექსტი ტეგის შიგნით</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>წინასწარი ნახვის ჩვენება</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>წინასწარი ნახვა ნათელ რეჟიმში</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ნათელი</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>წინასწარი ნახვა მუქ რეჟიმში</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>მუქი</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>განსაზღვრება</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ოჯახი</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>ვერსიიდან</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>განთავსება</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ხაზში</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ბლოკი</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>შეიცავს: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ნაგულისხმევი ნაკრები</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>გამოტანები</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>ასევე ინახება როგორც</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>თანხმობის შემცვლელი ბლოკი</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>სანდო</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>წერს დაუმუშავებელ HTML კოდს; მის შესანახად საჭიროა customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ატრიბუტი</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ტიპი</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ნაგულისხმევი</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>სავალდებულო</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ჩართვა და გამორთვა</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>გამორთვა ამ პარამეტრებისთვის</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ჩართვა ამ პარამეტრებისთვის</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>კლასის ატრიბუტი</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ნებადართული</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>არ არის შეთავაზებული</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>აქ დაშვება</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>აქ არ შესთავაზოთ</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>სიის გარეშე კლასის ატრიბუტს საიტის ყველა ტეგი ეთავაზება. მასში ტეგის არშეთავაზება იწყებს მის სიას საიტის მიერ შეთავაზებული დანარჩენი ტეგებით.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ჩაიწერა არჩეული პარამეტრების content.ini ფაილში INI რედაქტორის მეშვეობით, მას შემდეგ რაც დაადასტურეთ, რომ ეს თქვენ ხართ.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>როლები</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>რედაქტორებს ეს ტეგი ეთავაზებათ მხოლოდ მაშინ, როცა მათი ერთ-ერთი როლი მას უშვებს.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>როლები არ წყვეტს, რომელი ტეგები ეთავაზებათ რედაქტორებს (საიტისთვის ეს არჩევანი გამორთულია).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>როლი</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>პოლიტიკა</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>უშვებს ამ ტეგს</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ტეგი: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>არცერთ როლს არ აქვს customtag პოლიტიკა.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>როლები და პოლიტიკები</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ამ ტეგისთვის წინასწარი ნაკრები არ არის.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ნაკრებების მართვა</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>გამოყენებები</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count გამოყენება %objects ობიექტში.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>ბოლო სკანირების შიგთავსში არ გამოიყენება.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>გამოყენების სკანირება ჯერ არ ჩატარებულა.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>გამოყენების ანგარიში</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>განლაგება და ტექსტი</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>მედია</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>მონაცემები და შიგთავსი</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>კომერცია და მარკეტინგი</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>სხვა</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>მორგებული ტეგების ბიბლიოთეკა, რომლებსაც რედაქტორები ფორმატირებულ ტექსტში სვამენ. ჩართეთ ან გამორთეთ ტეგი საიტზე წვდომისთვის, კლასის ატრიბუტისთვის ან როლისთვის; შენახული შიგთავსი ყოველთვის ჩანს და რედაქტირებადი რჩება.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>გამოყენება</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ძიება</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>მდგომარეობა</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>ფილტრი</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ოჯახები</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ყველა (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ტეგი, ჩართულია %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>გამოყენებები %date სკანირებიდან.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>სახეობა</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>გადამრთველი</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>ასევე ინახება როგორც %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ნაგულისხმევი ნაკრები</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>სანდო</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>თანხმობა</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>სკრიპტი</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>გამორთვა</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ჩართვა</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ფილტრს არცერთი ტეგი არ შეესაბამება.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ამ საიტზე წვდომას ბიბლიოთეკის ტეგი არ აქვს.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>არჩევანი საიტისთვის</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>რედაქტორებისთვის შეთავაზებული ბიბლიოთეკის ტეგები</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>შერჩეული ნაგულისხმევი ნაკრები, აქ ჩართული და გამორთული ტეგებით</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ბიბლიოთეკის ყველა ტეგი, აქ გამორთული ტეგების გარდა</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ბიბლიოთეკის ტეგი არ არის</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>რედაქტორებს შესთავაზეთ მხოლოდ ის ტეგები, რომლებსაც მათი როლები უშვებს (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>შენახვა</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>რომელ მორგებულ ტეგებს იყენებს გამოქვეყნებული შიგთავსი. სკანირება კითხულობს ყოველი ფორმატირებული ტექსტის მიმდინარე ვერსიას და არაფერს ცვლის.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ახლავე სკანირება</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>გამოყენება</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>გამოყენებული ტეგი</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count ფორმატირებულ ტექსტში</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>უცნობი</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>გამოიყენება, მაგრამ გამორთულია</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>ტეგები, რომლებსაც content.ini არ განსაზღვრავს</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ისინი ჩვეულებრივ ტექსტად ჩანს: გაფართოება წაშლილია ან სახელი შეიცვალა. დაამატეთ ფსევდონიმი ან განსაზღვრება. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>გამოიყენება, მაგრამ გამორთულია</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>შენახული კვლავ ჩანს და რედაქტირებადია; რედაქტორებს უბრალოდ აღარ ეთავაზებათ ეს ტეგები ახალი შიგთავსისთვის. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ტეგები</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>სკანირების თარიღი: %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ობიექტები</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag ტეგის ფსევდონიმი</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ბიბლიოთეკა</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>გამორთული</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>შიგთავსი არცერთ მორგებულ ტეგს არ იყენებს.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>სკანირება ჯერ არ ჩატარებულა. დაასკანირეთ ახლა ან გაუშვით ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>საიტის არჩევანი შენახულია.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>ბიბლიოთეკის უცნობი ტეგი.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>როცა საიტისთვის არჩეულია "ბიბლიოთეკის ტეგი არ არის", ცალკე ტეგს ვერ ჩართავთ. ჯერ აირჩიეთ ნაგულისხმევი ნაკრები ან ყველა ტეგი.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ჩართულია.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag გამორთულია.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>შიგთავსი დასკანირდა: %attributes ფორმატირებული ტექსტის ატრიბუტი, მორგებული ტეგების %uses გამოყენება.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>ანგარიში ვერ შეინახა ფაილში %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>გამოყენება</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>აირჩიეთ კლასის ატრიბუტი.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag დაშვებულია ატრიბუტში %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag აღარ არის შეთავაზებული ატრიბუტში %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>წინასწარი ნაკრები %id მოცილდა.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>წინასწარი ნაკრები %id შენახულია.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>წინასწარი ნაკრებები</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>არაფერი ჩაწერილა: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>პარამეტრებში უკვე ასე ეწერა; არაფერი ჩაწერილა.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done ჩაიწერა ფაილში %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>მორგებული ტეგები</translation>
     </message>
 </context>
 </TS>

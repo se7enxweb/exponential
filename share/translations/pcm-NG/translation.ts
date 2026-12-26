@@ -15573,6 +15573,14 @@ Note: Dem no go uninstall di packages.</translation>
         <source>Encryption</source>
         <translation>Di encryption</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Custom tag dem</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Look, preview and on or off di custom tag dem for rich text.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88631,6 +88639,632 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>We don receive your order %number. Im details dey kept encrypted; read dem after you sign in: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Dem don on am</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Dem don off am</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>E dey inside di default set</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Content dey use am</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Nobody use am</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>All di states</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Custom tag dem</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Preset dem</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Preset na set of attribute values of one tag wey get name, like warning box. Editor dem go see am near di tag; di text wey dem save still keep di tag and di values, so if you comot preset e no change any text.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Settings for</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>All di siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Show am</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Preset dem (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Na only di tag %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Everytin</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>One preset</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Di tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Value dem</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Comot am</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>No preset dey yet.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Add preset or change am</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Small letters, numbers and underscore; if di id dey already, e go replace am.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Name wey show</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Wetin e be</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Attribute value dem</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Put one name=value for each line, like variant=warning. Dem go check each value with im attribute.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>E go save inside content.ini of di settings wey you choose. Dem go ask you to prove say na you before anytin write.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Save di preset</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Wetin dem write</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>E dey on</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>E dey off</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Preview wey dey live</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Dem render am with di template and style sheet of di siteaccess. Nothin dem store.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design for</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Yes o</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No be so</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Text wey dey inside di tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Show di preview</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>See am for light mode</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Light one</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>See am for dark mode</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dark one</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Wetin e mean</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Di family</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Since when</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Where e dey</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>inside line</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>block kain</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>e get: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Di default set</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Output dem</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Dem also store am as</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Consent cover</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Dem trust am</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>E dey write raw HTML; to store am you need customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>One attribute</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Which type</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Di default</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>you must put am</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>On am and off am</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Off am for dis settings</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>On am for dis settings</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Attribute of class</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>dem allow am</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>dem no dey offer am</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Allow am here</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>No offer am here</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Class attribute wey no get list dey receive every tag of di site. If you no offer one tag inside am, im list go start with di oda tag wey di site dey offer.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Dem write am to content.ini of di settings wey you choose through di INI editor, afta you don prove say na you.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Role dem</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Editor dem go see dis tag only when one of dia role give am.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Role no dey decide which tag editor dem go see (di choice for di site dey off).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Di role</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Di policy</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>E give dis tag</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag dem: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>No role get customtag policy.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Role and policy dem</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>No preset dey for dis tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Manage di preset dem</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>How dem use am</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count use inside %objects object dem.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Di content of di last scan no use am.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Dem never scan usage yet.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Report of usage</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Layout plus text</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media tins</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data plus content</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Business and marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Oda ones</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Library of custom tag wey editor dem dey put inside rich text. On or off tag for siteaccess, class attribute or role; content wey dem store go still show and you fit still edit am.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>How dem dey use</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Find</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>How e be</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filter am</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Family dem</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Everytin (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tag, %on dey on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Use dem from di scan of %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Which kain</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Switch am</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Dem also store am as %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>di default set</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>dem trust am</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>gree</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script file</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Off am</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>On am</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>No tag match di filter.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Dis siteaccess no get any library tag.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Choice dem for di site</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Library tag wey editor dem go see</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Di selected default set, with di tag wey dem on and off here</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Every library tag, except di ones wey dem off here</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>No library tag at all</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Offer editor dem only di tag wey dia role allow (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save am</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Which custom tag di published content dey use. Di scan dey read di current version of every rich text and e no change anytin.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Scan now now</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>use dem</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tag wey dem use</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>out of %count rich text</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>we no know am</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>dem use am but e dey off</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tag wey content.ini no define</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>E go show as plain text: extension wey dem comot, or name wey change. Add alias or di definition. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Dem use am but e dey off</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Wetin dem store go still show and you fit still edit am; na only say editor dem no go see dis tag again for new content. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tag dem</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Dem scan am %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Object dem</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>anoda name for %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>di library</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>dem don off am</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Di content no use any custom tag.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Dem never scan yet. Scan now, or run ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Dem don save di choice for di site.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Library tag wey we no know.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>If di site get "No library tag", you no fit on only one tag. First choose di default set or every tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag don dey on.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag don dey off.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Dem don scan di content: %attributes rich text attribute, %uses use of custom tag.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Dem no fit keep di report inside %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>How dem use am</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Choose one class attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Dem allow %tag inside %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Dem no dey offer %tag inside %attribute again.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Dem don comot di preset %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Dem don save di preset %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Preset dem</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nothin write: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Di settings don talk so already; nothin write.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Dem write am to %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Custom tag dem</translation>
     </message>
 </context>
 </TS>

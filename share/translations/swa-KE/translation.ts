@@ -15571,6 +15571,14 @@ Kumbuka: Usakinishaji wa vifurushi hautaondolewa.</translation>
         <source>Encryption</source>
         <translation>Usimbaji fiche</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Lebo maalum</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Vinjari, hakiki na uwashe au uzime lebo maalum za matini tajiri.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88621,6 +88629,632 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Agizo lako %number limepokelewa. Maelezo yake yanahifadhiwa yakiwa yamesimbwa; yasome baada ya kuingia: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Imewashwa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Imezimwa</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Katika seti chaguo-msingi</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Inatumika katika maudhui</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Haitumiki</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Kila hali</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Lebo maalum</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Mipangilio awali</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Mpangilio awali ni seti yenye jina ya thamani za sifa za lebo moja, kama vile kisanduku cha tahadhari. Wahariri huupata kando ya lebo; matini iliyohifadhiwa hubaki na lebo na thamani zake, kwa hivyo kuondoa mpangilio awali hakubadilishi matini yoyote.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Mipangilio ya</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Kila siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Onyesha</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Mipangilio awali (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Lebo %tag pekee.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zote</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Mpangilio awali</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Lebo</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Thamani</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ondoa</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Bado hakuna mpangilio awali.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ongeza au ubadilishe mpangilio awali</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Herufi ndogo, tarakimu na mistari ya chini; kitambulisho kilichopo hubadilishwa.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Jina la sehemu</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Maelezo</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Thamani za sifa</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value moja kwa kila mstari, kwa mfano variant=warning. Kila thamani hukaguliwa dhidi ya sifa yake.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Huhifadhiwa katika content.ini ya mipangilio iliyochaguliwa. Utaombwa uthibitishe kuwa ni wewe kabla ya chochote kuandikwa.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Hifadhi mpangilio awali</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Kilichoandikwa</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Washa</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Zima</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Onyesho la moja kwa moja</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Imeonyeshwa kwa violezo na laha za mtindo za siteaccess. Hakuna kinachohifadhiwa.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dizaini ya</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ndiyo</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Hapana</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Matini ndani ya lebo</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Onyesha hakikisho</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Hakiki katika hali angavu</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Angavu</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Hakiki katika hali ya giza</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Giza</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Ufafanuzi</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familia</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Tangu</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Uwekaji</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ndani ya mstari</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloku</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ina: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Seti chaguo-msingi</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Matokeo</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Pia huhifadhiwa kama</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Kifuniko cha idhini</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Inaaminika</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Huandika HTML ghafi; kuihifadhi kunahitaji customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Sifa</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Aina</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Chaguo-msingi</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>inahitajika</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Washa na uzime</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Zima kwa mipangilio hii</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Washa kwa mipangilio hii</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Sifa ya darasa</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>inaruhusiwa</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>haitolewi</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Ruhusu hapa</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Usiitoe hapa</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Sifa ya darasa isiyo na orodha hupewa kila lebo ya tovuti. Kutotoa lebo ndani yake huanzisha orodha yake kwa lebo nyingine ambazo tovuti inatoa.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Imeandikwa katika content.ini ya mipangilio iliyochaguliwa kupitia kihariri cha INI, baada ya kuthibitisha kuwa ni wewe.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Majukumu</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Wahariri hupewa lebo hii tu wakati moja ya majukumu yao inaitoa.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Majukumu hayaamui lebo zipi wahariri wanapewa (chaguo la tovuti limezimwa).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Jukumu</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Sera</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Hutoa lebo hii</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Lebo: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Hakuna jukumu lenye sera ya customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Majukumu na sera</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Hakuna mpangilio awali wa lebo hii.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Simamia mipangilio awali</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Matumizi</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Matumizi %count katika vitu %objects .</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Haitumiki katika maudhui ya uchanganuzi wa mwisho.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Bado hakuna uchanganuzi wa matumizi.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Ripoti ya matumizi</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Mpangilio na matini</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Midia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data na maudhui</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Biashara na masoko</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Nyingine</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Maktaba ya lebo maalum ambazo wahariri huingiza katika matini tajiri. Washa au zima lebo kwa siteaccess, sifa ya darasa au jukumu; maudhui yaliyohifadhiwa huonyeshwa kila wakati na yanaweza kuhaririwa.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Utumiaji</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tafuta</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Hali</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Chuja</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familia za lebo</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Zote (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Lebo %count, %on zimewashwa</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Matumizi kutoka uchanganuzi wa %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Namna</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Swichi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Pia huhifadhiwa kama %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>seti chaguo-msingi</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>inaaminika</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>idhini</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skripti</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Zima sasa</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Washa sasa</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Hakuna lebo inayolingana na kichujio.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Siteaccess hii haina lebo ya maktaba.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Chaguo za tovuti</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Lebo za maktaba wanazopewa wahariri</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Seti chaguo-msingi iliyoteuliwa, pamoja na lebo zilizowashwa na kuzimwa hapa</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Kila lebo ya maktaba, isipokuwa zilizozimwa hapa</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Hakuna lebo ya maktaba</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Wape wahariri tu lebo ambazo majukumu yao yanatoa (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Hifadhi</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Lebo maalum zipi maudhui yaliyochapishwa yanatumia. Uchanganuzi husoma toleo la sasa la kila matini tajiri na haubadilishi chochote.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Changanua sasa</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>matumizi</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>lebo zinazotumika</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>kati ya matini tajiri %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>haijulikani</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>inatumika lakini imezimwa</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Lebo ambazo content.ini haifafanui</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Huonyeshwa kama matini ya kawaida: kiendelezi kilichoondolewa, au jina lililobadilika. Ongeza jina mbadala au ufafanuzi. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Inatumika lakini imezimwa</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Kilichohifadhiwa bado huonyeshwa na kinaweza kuhaririwa; wahariri hawapewi tena lebo hizi kwa maudhui mapya tu. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Lebo zote</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Imechanganuliwa %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Vitu</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>jina mbadala la %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>maktaba</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>imezimwa</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Maudhui hayatumii lebo maalum.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Bado hakuna uchanganuzi. Changanua sasa, au endesha ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Chaguo za tovuti zimehifadhiwa.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Lebo ya maktaba isiyojulikana.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Ikiwa tovuti ina "Hakuna lebo ya maktaba" haiwezekani kuwasha lebo moja peke yake. Chagua kwanza seti chaguo-msingi au lebo zote.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag imewashwa.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag imezimwa.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Maudhui yamechanganuliwa: sifa za matini tajiri %attributes , matumizi ya lebo maalum %uses .</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ripoti haikuweza kuwekwa katika %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Matumizi</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Chagua sifa ya darasa.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag inaruhusiwa katika %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag haitolewi tena katika %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Mpangilio awali %id umeondolewa.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Mpangilio awali %id umehifadhiwa.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Mipangilio awali</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Hakuna kilichoandikwa: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Mipangilio tayari ilisema hivyo; hakuna kilichoandikwa.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Imeandikwa katika %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Lebo maalum</translation>
     </message>
 </context>
 </TS>

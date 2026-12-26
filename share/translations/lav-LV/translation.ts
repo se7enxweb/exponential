@@ -15512,6 +15512,14 @@ Piezīme: pakotnes netiks atinstalētas.</translation>
         <source>Encryption</source>
         <translation>Šifrēšana</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pielāgotie tagi</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Pārlūkojiet, priekšskatiet un ieslēdziet vai izslēdziet formatēta teksta pielāgotos tagus.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88653,6 +88661,632 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Jūsu pasūtījums %number ir saņemts. Tā dati tiek glabāti šifrēti; izlasiet tos pēc pieteikšanās: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Ieslēgts</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Izslēgts</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Noklusējuma kopā</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Izmantots saturā</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Netiek izmantots</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Visi stāvokļi</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pielāgotie tagi</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Sagataves</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Sagatave ir nosaukta viena taga atribūtu vērtību kopa, piemēram, brīdinājuma izcēlums. Redaktori to atrod blakus tagam; saglabātajā tekstā paliek tags un tā vērtības, tāpēc sagataves noņemšana nemaina nevienu tekstu.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Iestatījumi:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Visas vietnes piekļuves (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Rādīt</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Sagataves (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Tikai tags %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Visi</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Sagatave</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tags</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Vērtības</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Noņemt</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Sagatavju vēl nav.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Pievienot vai aizstāt sagatavi</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Mazie burti, cipari un pasvītras; esošs identifikators tiek aizstāts.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etiķete</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Apraksts</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Atribūtu vērtības</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Viens name=value katrā rindā, piemēram, variant=warning. Katra vērtība tiek pārbaudīta atbilstoši tās atribūtam.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Saglabā izvēlēto iestatījumu content.ini failā. Pirms kaut kas tiek ierakstīts, jums lūgs apstiprināt, ka tas esat jūs.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Saglabāt sagatavi</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Kas tika ierakstīts</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Iesl.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Izsl.</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Tiešais priekšskatījums</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Atveidots ar vietnes piekļuves veidnēm un stilu lapām. Nekas netiek saglabāts.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dizains:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Jā</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nē</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Teksts taga iekšpusē</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Rādīt priekšskatījumu</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Priekšskatījums gaišajā režīmā</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Gaišs</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Priekšskatījums tumšajā režīmā</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tumšs</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definīcija</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Saime</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Kopš versijas</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Novietojums</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>rindā</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloks</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>satur: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Noklusējuma kopa</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Izvades</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Tiek glabāts arī kā</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Piekrišanas aizstājējs</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Uzticams</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ieraksta neapstrādātu HTML; lai to saglabātu, nepieciešams customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribūts</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tips</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Noklusējums</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obligāts</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Ieslēgt un izslēgt</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Izslēgt šiem iestatījumiem</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Ieslēgt šiem iestatījumiem</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klases atribūts</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>atļauts</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>netiek piedāvāts</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Atļaut šeit</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Nepiedāvāt šeit</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Klases atribūtam bez saraksta tiek piedāvāti visi vietnes tagi. Ja kādu tagu tajā nepiedāvā, tā saraksts sākas ar pārējiem vietnes piedāvātajiem tagiem.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Ierakstīts izvēlēto iestatījumu content.ini failā, izmantojot INI redaktoru, pēc tam, kad apstiprinājāt, ka tas esat jūs.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Lomas</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Redaktoriem šis tags tiek piedāvāts tikai tad, ja kāda no viņu lomām to piešķir.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Lomas nenosaka, kuri tagi tiek piedāvāti redaktoriem (šī izvēle vietnei ir izslēgta).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Loma</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politika</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Piešķir šo tagu</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tags: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Nevienai lomai nav customtag politikas.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Lomas un politikas</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Šim tagam nav sagataves.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Pārvaldīt sagataves</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Lietojumi</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count lietojumi %objects objektos.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Netiek izmantots pēdējās skenēšanas saturā.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Lietojums vēl nav skenēts.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Lietojuma pārskats</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Izkārtojums un teksts</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Multivide</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Dati un saturs</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Tirdzniecība un mārketings</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Cits</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Pielāgoto tagu bibliotēka, ko redaktori ievieto formatētā tekstā. Ieslēdziet vai izslēdziet tagu vietnes piekļuvei, klases atribūtam vai lomai; saglabātais saturs vienmēr tiek atveidots un paliek rediģējams.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Lietošana</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Meklēt</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stāvoklis</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrs</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Saimes</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Visi (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tagi, %on ieslēgti</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Lietojumi no %date skenēšanas.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Veids</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Slēdzis</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Tiek glabāts arī kā %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>noklusējuma kopa</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>uzticams</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>piekrišana</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skripts</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Izslēgt</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ieslēgt</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Filtram neatbilst neviens tags.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Šai vietnes piekļuvei nav bibliotēkas tagu.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Vietnes izvēles</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Redaktoriem piedāvātie bibliotēkas tagi</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Atlasītā noklusējuma kopa ar šeit ieslēgtajiem un izslēgtajiem tagiem</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Visi bibliotēkas tagi, izņemot šeit izslēgtos</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Bez bibliotēkas tagiem</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Piedāvāt redaktoriem tikai tos tagus, ko piešķir viņu lomas (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Saglabāt</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Kurus pielāgotos tagus izmanto publicētais saturs. Skenēšana nolasa katra formatētā teksta pašreizējo versiju un neko nemaina.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skenēt tagad</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>lietojumi</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>izmantotie tagi</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>no %count formatētiem tekstiem</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nezināms</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>izmantots, bet izslēgts</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tagi, ko content.ini nedefinē</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Tie tiek atveidoti kā vienkāršs teksts: paplašinājums ir noņemts vai nosaukums mainīts. Pievienojiet aizstājvārdu vai definīciju. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Izmantots, bet izslēgts</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Saglabātais joprojām tiek atveidots un ir rediģējams; redaktoriem šie tagi vairs netiek piedāvāti jaunam saturam. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tagi</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skenēts %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objekti</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag aizstājvārds</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliotēka</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>izslēgts</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Saturā netiek izmantots neviens pielāgotais tags.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Vēl nav skenēts. Skenējiet tagad vai palaidiet ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Vietnes izvēles tika saglabātas.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Nezināms bibliotēkas tags.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Ja vietnei izvēlēts "Bez bibliotēkas tagiem", nevienu tagu nevar ieslēgt atsevišķi. Vispirms izvēlieties noklusējuma kopu vai visus tagus.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ir ieslēgts.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ir izslēgts.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Saturs tika skenēts: %attributes formatēta teksta atribūti, %uses pielāgoto tagu lietojumi.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Pārskatu neizdevās saglabāt failā %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Izmantojums</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Izvēlieties klases atribūtu.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ir atļauts atribūtā %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag vairs netiek piedāvāts atribūtā %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Sagatave %id tika noņemta.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Sagatave %id tika saglabāta.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Sagataves</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nekas netika ierakstīts: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Iestatījumos tas jau bija norādīts; nekas netika ierakstīts.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Ierakstīts failā %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pielāgotie tagi</translation>
     </message>
 </context>
 </TS>

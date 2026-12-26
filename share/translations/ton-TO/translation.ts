@@ -15573,6 +15573,14 @@ Fakatokanga: ʻE ʻikai toʻo ʻa e fokotuʻu ʻo e ngaahi pēkeisi.</translatio
         <source>Encryption</source>
         <translation>Fakafufū</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ngaahi tāki makehe</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Vakai, sio ki muʻa pea fakamoʻui pe tāmateʻi e ngaahi tāki makehe ʻo e fakatohi koloaʻia.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Kuo maʻu hoʻo ʻota %number. ʻOku tauhi fakafufū hono fakaikiiki; lau ia hili hoʻo hū: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Kuo fakamoʻui</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Kuo tāmateʻi</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>ʻI he seti tuʻumaʻu</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Ngāueʻaki ʻi he meʻa ʻi loto</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>ʻOku ʻikai ngāueʻaki</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Tūkunga kotoa pē</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ngaahi tāki makehe</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ngaahi fokotuʻu maʻu pē</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ko e fokotuʻu maʻu pē ko ha seti ʻo e ngaahi mahuʻinga ʻulungāanga kuo fakahingoa ki ha tāki ʻe taha, hangē ko ha puha fakatokanga. ʻOku maʻu ia ʻe he kau fakatonutonu ʻi he tafaʻaki ʻo e tāki; ʻoku tauhi ʻe he fakatohi kuo tuku ʻa e tāki mo hono ngaahi mahuʻinga, ko ia ko hono toʻo ʻo ha fokotuʻu ʻoku ʻikai liliu ai ha fakatohi.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Ngaahi fokotuʻutuʻu ʻo</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>siteaccess kotoa pē (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Fakahā</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ngaahi fokotuʻu maʻu pē (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Ko e tāki %tag pē.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kotoa</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Fokotuʻu maʻu pē</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tāki</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Ngaahi mahuʻinga</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Toʻo</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Teʻeki ha fokotuʻu maʻu pē.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Tānaki pe fetongi ha fokotuʻu maʻu pē</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Fika</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Ngaahi mataʻitohi siʻi, fika mo e laine lalo; ʻe fetongi ha fika ʻilongaʻi kuo ʻosi ʻi ai.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Hingoa fakaʻilonga</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Fakamatala</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Ngaahi mahuʻinga ʻulungāanga</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value pē taha ʻi he laine, hangē ko variant=warning. ʻOku siviʻi ʻa e mahuʻinga takitaha mo hono ʻulungāanga.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ʻOku tauhi ʻi he content.ini ʻo e ngaahi fokotuʻutuʻu kuo fili. ʻE kole atu ke ke fakapapauʻi ko koe ʻi he teʻeki tohi ha meʻa.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Tauhi ʻa e fokotuʻu maʻu pē</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ko e meʻa naʻe tohi</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Moʻui</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Mate</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Vakai muʻa moʻui</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>ʻOku fakahā ʻaki ʻa e ngaahi tempileti mo e ngaahi pepa sitaila ʻo e siteaccess. ʻOku ʻikai tauhi ha meʻa.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Tisaini ʻo</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ʻIo</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ʻIkai</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Fakatohi ʻi loto ʻi he tāki</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Fakahā ʻa e vakai muʻa</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Vakai muʻa ʻi he lanu maama</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Maama</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Vakai muʻa ʻi he lanu fakapoʻuli</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Fakapoʻuli</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Fakaʻuhinga</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Fāmili</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Talu mei</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Feituʻu tuʻu</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ʻi he laine</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>poloka</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ʻoku ʻi loto: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Seti tuʻumaʻu</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ngaahi ola</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Tauhi foki ko</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Ufi felotoʻi</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Falalaʻanga</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>ʻOku tohi HTML totonu; ko hono tauhi ʻoku fiemaʻu ai ʻa e customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ʻUlungāanga</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Faʻahinga</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Tuʻumaʻu</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>fiemaʻu</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Fakamoʻui mo tāmateʻi</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Tāmateʻi ki he ngaahi fokotuʻutuʻu ni</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Fakamoʻui ki he ngaahi fokotuʻutuʻu ni</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>ʻUlungāanga ʻo e kalasi</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ngofua</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ʻikai ʻoatu</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Fakangofua ʻi heni</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ʻOua ʻe ʻoatu ʻi heni</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ko ha ʻulungāanga kalasi ʻoku ʻikai ha ʻene lisi ʻoku ʻoatu ki ai ʻa e ngaahi tāki kotoa ʻo e uepisaiti. Ko e ʻikai ʻoatu ha tāki ʻi ai ʻoku kamata ai ʻene lisi ʻaki ʻa e ngaahi tāki kehe ʻoku ʻoatu ʻe he uepisaiti.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ʻOku tohi ki he content.ini ʻo e ngaahi fokotuʻutuʻu kuo fili ʻi he meʻa fakatonutonu INI, ʻi he hili hoʻo fakapapauʻi ko koe.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Ngaahi fatongia</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>ʻOku toki ʻoatu pē ʻa e tāki ni ki he kau fakatonutonu kapau ʻoku foaki ia ʻe ha taha ʻo honau ngaahi fatongia.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>ʻOku ʻikai fili ʻe he ngaahi fatongia ʻa e ngaahi tāki ʻoku ʻoatu ki he kau fakatonutonu (kuo tāmateʻi ʻa e fili ʻo e uepisaiti).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Fatongia</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Tuʻutuʻuni</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Foaki ʻa e tāki ni</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tāki: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ʻOku ʻikai ha fatongia ʻoku ʻi ai haʻane tuʻutuʻuni customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Ngaahi fatongia mo e ngaahi tuʻutuʻuni</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ʻOku ʻikai ha fokotuʻu maʻu pē ki he tāki ni.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Puleʻi ʻa e ngaahi fokotuʻu maʻu pē</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ngāueʻaki</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Ngāueʻaki ʻo liunga %count ʻi he ʻōpeki ʻe %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Naʻe ʻikai ngāueʻaki ʻi he meʻa ʻi loto ʻo e sivi fakamuimuitaha.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Teʻeki ha sivi ngāueʻaki.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Līpooti ngāueʻaki</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Fōtunga mo e fakatohi</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Mītia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Fakamatala mo e meʻa ʻi loto</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Fefakatauʻaki mo e maketi</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Kehe</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Ko e laipeli ʻo e ngaahi tāki makehe ʻoku fakahū ʻe he kau fakatonutonu ki he fakatohi koloaʻia. Fakamoʻui pe tāmateʻi ha tāki ki ha siteaccess, ʻulungāanga kalasi pe fatongia; ko e meʻa kuo tauhi ʻoku fakahā maʻu pē pea lava ke fakatonutonu.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Founga ngāueʻaki</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Kumi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tūkunga</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sivi</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ngaahi fāmili</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Kotoa (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Tāki ʻe %count, kuo fakamoʻui ʻa e %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Ngāueʻaki mei he sivi ʻo e %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Faʻahinga</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Fetongi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Tauhi foki ko %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>seti tuʻumaʻu</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>falalaʻanga</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>felotoi</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>sikilipi</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Tāmateʻi</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Fakamoʻui</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ʻOku ʻikai ha tāki ʻe fenāpasi mo e sivi.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ʻOku ʻikai ha tāki laipeli ʻa e siteaccess ni.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Ngaahi fili ki he uepisaiti</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Ngaahi tāki laipeli ʻoku ʻoatu ki he kau fakatonutonu</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Ko e seti tuʻumaʻu kuo filifili, mo e ngaahi tāki kuo fakamoʻui mo tāmateʻi ʻi heni</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Tāki laipeli kotoa, ka ko e ngaahi tāki kuo tāmateʻi ʻi heni</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ʻIkai ha tāki laipeli</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>ʻOatu ki he kau fakatonutonu pē ʻa e ngaahi tāki ʻoku foaki ʻe honau ngaahi fatongia (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tauhi</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Ko e ngaahi tāki makehe fē ʻoku ngāueʻaki ʻe he meʻa kuo pulusi. ʻOku lau ʻe he sivi ʻa e vēsiona lolotonga ʻo e fakatohi koloaʻia kotoa pea ʻikai liliu ha meʻa.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Sivi he taimi ni</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ngāueʻaki</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tāki ngāueʻaki</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>mei he fakatohi koloaʻia ʻe %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>taʻeʻiloa</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ngāueʻaki ka kuo tāmateʻi</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Ngaahi tāki ʻoku ʻikai fakaʻuhinga ʻe he content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ʻOku nau fakahā ko e fakatohi mahinongofua pē: ha fakalahi kuo toʻo, pe ha hingoa kuo liliu. Tānaki ha hingoa kehe pe ko e fakaʻuhinga. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ngāueʻaki ka kuo tāmateʻi</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ko e meʻa kuo tauhi ʻoku kei fakahā mo lava ke fakatonutonu; ko e ʻikai pē toe ʻoatu ʻa e ngaahi tāki ni ki he kau fakatonutonu ki he meʻa foʻou. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Ngaahi tāki</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Sivi ʻi he %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Ngaahi ʻōpeki</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>hingoa kehe ʻo %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>laipeli</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>kuo tāmateʻi</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>ʻOku ʻikai ngāueʻaki ʻe he meʻa ʻi loto ha tāki makehe.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Teʻeki ha sivi. Sivi he taimi ni, pe fakalele ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Kuo tauhi ʻa e ngaahi fili ki he uepisaiti.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tāki laipeli taʻeʻiloa.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>ʻI he "ʻIkai ha tāki laipeli" ki he uepisaiti ʻoku ʻikai lava ke fakamoʻui ha tāki tokotaha pē. Fili muʻa ʻa e seti tuʻumaʻu pe ko e tāki kotoa.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Kuo fakamoʻui ʻa %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Kuo tāmateʻi ʻa %tag.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Kuo sivi ʻa e meʻa ʻi loto: ngaahi ʻulungāanga fakatohi koloaʻia %attributes, ngāueʻaki ʻo e ngaahi tāki makehe %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Naʻe ʻikai lava ke tauhi ʻa e līpooti ʻi he %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ngāueʻanga</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Fili ha ʻulungāanga kalasi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>ʻOku ngofua ʻa %tag ʻi %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>ʻOku ʻikai toe ʻoatu ʻa %tag ʻi %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Kuo toʻo ʻa e fokotuʻu %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Kuo tauhi ʻa e fokotuʻu %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Fokotuʻu maʻu pē</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Naʻe ʻikai tohi ha meʻa: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Naʻe ʻosi pehē ʻa e ngaahi fokotuʻutuʻu; naʻe ʻikai tohi ha meʻa.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Kuo tohi ki he %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tāki makehe</translation>
     </message>
 </context>
 </TS>

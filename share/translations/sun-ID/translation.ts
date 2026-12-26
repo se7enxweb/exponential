@@ -15573,6 +15573,14 @@ Catetan: Pakét moal dicabut pamasanganana.</translation>
         <source>Encryption</source>
         <translation>Énkripsi</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag khusus</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sungsi, pratinjau, sarta hirupkeun atawa pareuman tag khusus téks beunghar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88631,6 +88639,632 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Pesenan anjeun %number geus ditampi. Rincianana disimpen diénkripsi; baca sanggeus asup: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Dihirupkeun</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Dipareuman</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Aya dina set standar</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Dipaké dina eusi</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Teu dipaké</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Sadaya kaayaan</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag khusus</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Prasetélan</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Prasetélan nyaéta sakumpulan nilai atribut ti hiji tag anu dibéré ngaran, contona kotak peringatan. Nu ngédit manggihan éta gigireun tag; téks anu disimpen tetep nyimpen tag jeung nilaina, jadi miceun prasetélan teu ngarobah téks nanaon.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Setélan pikeun</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Sadaya aksés situs (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Témbongkeun</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Prasetélan (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Ngan tag %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Sadaya</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Prasetélan ieu</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag ieu</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Nilai</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Piceun</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Can aya prasetélan.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Tambahkeun atawa ganti prasetélan</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Aksara leutik, angka jeung garis handap; idéntitas anu geus aya bakal diganti.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Labél</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Pedaran</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Nilai atribut</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Hiji name=value per baris, contona variant=warning. Unggal nilai dipariksa dumasar atributna.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Disimpen dina content.ini tina setélan anu dipilih. Anjeun dipénta pikeun mastikeun yén ieu anjeun saméméh aya anu ditulis.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Simpen prasetélan</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Naon anu ditulis</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Hurung</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Pareum</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Pratinjau langsung</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Dirender ku citakan jeung lambar gaya aksés situs. Teu aya anu disimpen.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Desain pikeun</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Enya</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Henteu</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Téks di jero tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Témbongkeun pratinjau</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Pratinjau dina mode caang</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Caang</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Pratinjau dina mode poék</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Poék</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Watesan</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Kulawarga</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Saprak</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Panempatan</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>dina baris</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ngandung: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Set standar</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Kaluaran</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ogé disimpen salaku</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Panutup idin</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Dipercaya</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Nulis HTML atah; nyimpenna butuh customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Jinis</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standar</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>wajib</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Hirupkeun jeung pareuman</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Pareuman pikeun setélan ieu</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Hirupkeun pikeun setélan ieu</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atribut kelas</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>diidinan</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>teu ditawarkeun</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Idinan di dieu</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ulah ditawarkeun di dieu</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Atribut kelas tanpa daptar ditawaran sadaya tag situs. Teu nawarkeun hiji tag di dinya ngamimitian daptarna ku tag séjén anu ditawarkeun situs.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Ditulis kana content.ini tina setélan anu dipilih ngaliwatan éditor INI, sanggeus anjeun mastikeun yén ieu anjeun.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Peran-peran</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Nu ngédit ditawaran tag ieu ngan lamun salah sahiji peranna masihan éta.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Peran henteu nangtukeun tag mana anu ditawarkeun ka nu ngédit (pilihan pikeun situs keur pareum).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Peran</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Kawijakan</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Masihan tag ieu</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag-tag: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Teu aya peran anu boga kawijakan customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Peran jeung kawijakan</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Teu aya prasetélan pikeun tag ieu.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Kokolakeun prasetélan</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Pamakéan</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count pamakéan dina %objects objék.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Teu dipaké dina eusi tina paluruhan panungtungan.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Can aya paluruhan pamakéan.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Laporan pamakéan</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Tata perenah jeung téks</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Média</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data jeung eusi</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Dagang jeung pamasaran</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Lianna</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Perpustakaan tag khusus anu diselapkeun ku nu ngédit kana téks beunghar. Hirupkeun atawa pareuman hiji tag pikeun aksés situs, atribut kelas atawa peran; eusi anu disimpen salawasna dirender jeung tetep bisa diédit.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Pamakéanana</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Paluruh</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kaayaan</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Saring</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Kulawarga-kulawarga</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Sadaya (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tag, %on dihirupkeun</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Pamakéan tina paluruhan %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Rupa</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Saklar</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ogé disimpen salaku %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>set standar</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>dipercaya</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>idin</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skrip</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Pareuman</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Hirupkeun</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Teu aya tag anu cocog jeung saringan.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Aksés situs ieu teu boga tag perpustakaan.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Pilihan pikeun situs</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tag perpustakaan anu ditawarkeun ka nu ngédit</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Set standar pilihan, kalayan tag anu dihirupkeun jeung dipareuman di dieu</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Sadaya tag perpustakaan, iwal anu dipareuman di dieu</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Teu aya tag perpustakaan</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Tawarkeun ka nu ngédit ngan tag anu dipasihkeun ku peranna (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Simpen</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Tag khusus mana anu dipaké ku eusi anu diterbitkeun. Paluruhan maca vérsi ayeuna unggal téks beunghar sarta teu ngarobah nanaon.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Paluruh ayeuna</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>pamakéan</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tag dipaké</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>tina %count téks beunghar</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>teu dipikanyaho</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>dipaké tapi dipareuman</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tag anu teu diwatesan ku content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Éta dirender salaku téks biasa: éksténsi anu dipiceun, atawa ngaran anu robah. Tambahkeun landihan atawa watesanana. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Dipaké tapi dipareuman</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Anu disimpen masih dirender jeung tetep bisa diédit; nu ngédit ngan teu ditawaran deui tag ieu pikeun eusi anyar. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tag-tag</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Dipaluruh %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objék</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>landihan %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>perpustakaan</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>geus dipareuman</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Eusi teu maké tag khusus.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Can aya paluruhan. Paluruh ayeuna, atawa jalankeun ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Pilihan pikeun situs geus disimpen.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tag perpustakaan teu dipikawanoh.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Lamun situs milih "Teu aya tag perpustakaan", teu aya tag anu bisa dihirupkeun sorangan. Pilih heula set standar atawa sadaya tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag dihirupkeun.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag dipareuman.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Eusi geus dipaluruh: %attributes atribut téks beunghar, %uses pamakéan tag khusus.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Laporan teu bisa disimpen dina %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Pamakéan sumber</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Pilih atribut kelas.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag diidinan dina %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag teu ditawarkeun deui dina %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Prasetélan %id geus dipiceun.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Prasetélan %id geus disimpen.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Prasetélan</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Teu aya anu ditulis: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Setélan geus nyebutkeun kitu; teu aya anu ditulis.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Ditulis kana %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag khusus</translation>
     </message>
 </context>
 </TS>

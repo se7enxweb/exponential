@@ -201,7 +201,11 @@ rewritten. If a site still defines the old id itself, its own tag wins and the a
   `AttributeOptions[variant]=info;warning` or `InDefaultSet=false`.
 - **Switch tags on and off**: `LibraryTagSet`, `EnabledLibraryTags[]`, `DisabledLibraryTags[]` and
   `ClassAttributeLibraryTags[<class>/<attribute>]` per siteaccess; `LibraryRolePolicy=enabled` with role policies
-  `customtag/use` (limited by tag) for editors. Presets and extending a tag by another follow in a later release.
+  `customtag/use` (limited by tag) for editors. Setup > Custom tags writes the same settings from the admin
+  ([Setup > Custom tags](../features/6.0/custom-tag-admin.md)).
+- **Presets**: a variant of a tag is a preset, a section `[CustomTagPreset_<id>]` with `Tag=`, `Label=` and
+  `AttributeValues[<attribute>]=<value>`; `expCustomTagPresets::forTag( $tag )` returns the usable ones. Extending a
+  tag by another follows in a later release.
 
 ## Data for the APIs and the search index
 

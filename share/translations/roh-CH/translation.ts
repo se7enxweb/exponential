@@ -15573,6 +15573,14 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
         <source>Encryption</source>
         <translation>Encrypziun</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tags persunalisads</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sfegliar, guardar en la prevista ed activar u deactivar ils tags persunalisads dal text formatà.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Vossa empustaziun %number è arrivada. Ils detagls vegnan conservads encriptads; als legiai suenter l'annunzia: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Activà</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Deactivà</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>En il set da standard</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Duvrà en il cuntegn</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Betg duvrà</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Tut ils stadis</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tags persunalisads</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Preconfiguraziuns</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ina preconfiguraziun è in set numnà da valurs d'attributs d'in tag, sco ina chaschina d'avertiment. Ils editurs la chattan sper il tag; il text memorisà tegna il tag e sias valurs, uschia che l'allontanar ina preconfiguraziun na mida nagin text.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Parameters da</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Tut ils access a la website (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mussar</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Preconfiguraziuns (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Mo il tag %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tuts</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Preconfiguraziun</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etichetta</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valurs</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Allontanar</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Anc nagina preconfiguraziun.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Agiuntar u remplazzar ina preconfiguraziun</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Bustabs pitschens, cifras e stritgs sutvart; in id existent vegn remplazzà.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Num visibel</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Descripziun</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Valurs dals attributs</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>In name=value per lingia, per exempel variant=warning. Mintga valur vegn controllada cun ses attribut.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Memorisà en content.ini dals parameters tschernids. Avant che insatge vegn scrit, vegns ti dumandà da verifitgar che ti es ti.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Memorisar la preconfiguraziun</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Quai ch'è vegnì scrit</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Inactiv</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Prevista directa</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Represchentà cun ils models ed ils fegls da stil da l'access a la website. Nagut na vegn memorisà.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Concept grafic da</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Gea</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Na</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Text en il tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Mussar la prevista</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Prevista en il modus cler</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Cler</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Prevista en il modus stgir</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Stgir</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definiziun</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Famiglia</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Dapi</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Plazzament</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>en la lingia</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloc</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>cuntegna: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Set da standard</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Sortidas</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Memorisà er sco</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Fatschada da consentiment</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Fidabel</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Scriva HTML criv; per memorisar quai dovri customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obligatoric</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Activar e deactivar</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Deactivar per quests parameters</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Activar per quests parameters</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Attribut da classa</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>lubì</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>betg purschì</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Lubir qua</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Betg purscher qua</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>In attribut da classa senza glista survegn tut ils tags da la website. Betg purscher in tag en el cumenza sia glista cun ils auters tags che la website porscha.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Scrit en content.ini dals parameters tschernids cun l'editur INI, suenter che ti has verifitgà che ti es ti.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rollas</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Als editurs vegn purschì quest tag mo sch'ina da lur rollas al conceda.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Las rollas na decidan betg tge tags vegnan purschids als editurs (la tscherna per la website è deactivada).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rolla</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Directiva</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Conceda quest tag</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tags: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Nagina rolla ha ina directiva customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rollas e directivas</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Nagina preconfiguraziun per quest tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Administrar las preconfiguraziuns</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Diever</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count diever en %objects objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Betg duvrà en il cuntegn da l'ultima scansiun.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Anc nagina scansiun dal diever.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Rapport dal diever</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Disposiziun e text</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Medias</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Datas e cuntegn</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Commerzi e marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Auter</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>La biblioteca da tags persunalisads che ils editurs inseriscan en il text formatà. Activescha u deactivescha in tag per in access a la website, in attribut da classa u ina rolla; il cuntegn memorisà vegn adina mussà e resta editabel.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Utilisaziun</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tschertgar</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stadi</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrar</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Famiglias</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Tuts (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tags, %on activads</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Diever da la scansiun dals %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Gener</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Midar</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Memorisà er sco %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>set da standard</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>fidabel</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>consentiment</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script (code)</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Deactivar</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Nagin tag na correspunda al filter.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Quest access a la website n'ha nagin tag da la biblioteca.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Tschernas per la website</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tags da la biblioteca purschids als editurs</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Il set da standard tschernì, cun ils tags activads e deactivads qua</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Tut ils tags da la biblioteca, danor ils deactivads qua</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Nagin tag da la biblioteca</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Purscher als editurs mo ils tags che lur rollas concedan (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Memorisar</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Tge tags persunalisads che il cuntegn publitgà dovra. La scansiun legia la versiun actuala da mintga text formatà e na mida nagut.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Scannar ussa</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>duvraziuns</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tags duvrads</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>da %count texts formatads</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nunenconuschent</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>duvrà, ma deactivà</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tags che content.ini na definescha betg</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Els vegnan mussads sco text simpel: ina extensiun allontanada u in num midà. Agiunta in alias u la definiziun. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Duvrà, ma deactivà</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Quai ch'è memorisà vegn anc mussà e resta editabel; be che quests tags na vegnan betg pli purschids als editurs per nov cuntegn. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Etichettas tag</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Scannà ils %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objects da cuntegn</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias da %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>biblioteca</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>deactivà</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Il cuntegn na dovra nagin tag persunalisà.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Anc nagina scansiun. Scanna ussa u exequescha ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Las tschernas per la website èn memorisadas.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tag da biblioteca nunenconuschent.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Cun "Nagin tag da la biblioteca" per la website na pon ins betg activar in sulet tag. Tscherna l'emprim il set da standard u tut ils tags.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag è activà.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag è deactivà.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Il cuntegn è vegnì scannà: %attributes attributs da text formatà, %uses duvraziuns da tags persunalisads.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Il rapport n'ha betg pudì vegnir tegnì en %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Diever actual</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Tscherna in attribut da classa.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag è lubì en %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag na vegn betg pli purschì en %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>La preconfiguraziun %id è vegnida allontanada.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>La preconfiguraziun %id è vegnida memorisada.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Glista da preconfiguraziuns</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nagut n'è vegnì scrit: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Ils parameters schevan quai gia; nagut n'è vegnì scrit.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Scrit en %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tags persunalisads</translation>
     </message>
 </context>
 </TS>

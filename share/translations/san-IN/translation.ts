@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>कूटलेखनम्</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>स्वनिर्धारितसङ्केतपदानि</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>समृद्धपाठ्यस्य स्वनिर्धारितसङ्केतपदानि पश्यतु, तेषां पूर्वदृश्यं पश्यतु, तानि सक्रियाणि निष्क्रियाणि वा करोतु।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>भवतः आदेशः %number प्राप्तः। तस्य विवरणानि कूटलिखितानि रक्ष्यन्ते; प्रवेशानन्तरं तानि पठतु: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>सक्रियं कृतम्</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>निष्क्रियं कृतम्</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>पूर्वनिर्धारितसमूहे अस्ति</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>विषयवस्तुनि प्रयुक्तम्</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>न प्रयुक्तम्</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>सर्वा अवस्था</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>स्वनिर्धारितसङ्केतपदानि</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>पूर्वविन्यासाः</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>पूर्वविन्यासः एकस्य सङ्केतपदस्य गुणधर्ममूल्यानां नामयुक्तः समूहः, यथा चेतावनीपेटिका। सम्पादकाः तं सङ्केतपदस्य समीपे प्राप्नुवन्ति; रक्षितं पाठ्यं सङ्केतपदं तस्य मूल्यानि च धारयति, अतः पूर्वविन्यासस्य अपसारणेन किमपि पाठ्यं न परिवर्तते।</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>विन्यासाः अस्य</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>सर्वे जालस्थलप्रवेशाः (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>दर्शयतु</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>पूर्वविन्यासाः (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>केवलं %tag सङ्केतपदम्।</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>सर्वाणि</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>पूर्वविन्यासः</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>सङ्केतपदम्</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>मूल्यानि</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>अपसारयतु</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>अद्यापि कोऽपि पूर्वविन्यासः नास्ति।</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>पूर्वविन्यासं योजयतु वा परिवर्तयतु</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>परिचयः</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>लघ्वक्षराणि, अङ्काः, अधोरेखाश्च; विद्यमानः परिचयः प्रतिस्थाप्यते।</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>नामपत्रम्</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>विवरणम्</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>गुणधर्ममूल्यानि</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>प्रतिपङ्क्ति एकं name=value, यथा variant=warning। प्रत्येकं मूल्यं स्वगुणधर्मेण सह परीक्ष्यते।</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>चितविन्यासस्य content.ini मध्ये रक्ष्यते। किमपि लेखनात् पूर्वं भवान् एव इति प्रमाणयितुं पृच्छ्यते।</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>पूर्वविन्यासं रक्षतु</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>यत् लिखितम्</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>सक्रियम्</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>निष्क्रियम्</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>सजीवं पूर्वावलोकनम्</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>जालस्थलप्रवेशस्य प्रतिमानैः शैलीपत्रैश्च प्रदर्शितम्। किमपि न रक्ष्यते।</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>रूपकल्पना अस्य</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>आम्</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>न</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>सङ्केतपदस्य अन्तः पाठ्यम्</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>पूर्वावलोकनं दर्शयतु</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>प्रकाशरूपे पूर्वावलोकनम्</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>प्रकाशः</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>अन्धकाररूपे पूर्वावलोकनम्</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>अन्धकारः</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>परिभाषा</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>कुलम्</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>आरभ्य</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>स्थानम्</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>पङ्क्त्यन्तर्गतम्</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>खण्डः</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>अन्तर्भवति: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>पूर्वनिर्धारितसमूहः</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>निर्गमाः</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>एवमपि रक्ष्यते</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>सम्मतिमुखपटः</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>विश्वस्तम्</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>असंस्कृतं HTML लिखति; तस्य रक्षणाय customtag/trusted आवश्यकम्।</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>गुणधर्मः</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>प्रकारः</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>पूर्वनिर्धारितम्</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>आवश्यकम्</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>सक्रियीकरणं निष्क्रियीकरणं च</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>एतेषां विन्यासानां कृते निष्क्रियं करोतु</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>एतेषां विन्यासानां कृते सक्रियं करोतु</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>वर्गगुणधर्मः</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>अनुमतम्</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>न प्रस्तूयते</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>अत्र अनुमन्यताम्</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>अत्र मा प्रस्तौतु</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>सूचीरहिताय वर्गगुणधर्माय जालस्थलस्य सर्वाणि सङ्केतपदानि प्रस्तूयन्ते। तस्मिन् एकस्य सङ्केतपदस्य अप्रस्तावेन तस्य सूची जालस्थलस्य अन्यैः सङ्केतपदैः आरभ्यते।</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>भवान् एव इति प्रमाणिते सति, INI सम्पादनसाधनेन चितविन्यासस्य content.ini मध्ये लिख्यते।</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>भूमिकाः</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>सम्पादकेभ्यः इदं सङ्केतपदं तदा एव प्रस्तूयते यदा तेषां कापि भूमिका तत् ददाति।</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>सम्पादकेभ्यः कानि सङ्केतपदानि प्रस्तूयन्ते इति भूमिकाः न निर्णयन्ति (जालस्थलस्य एषः विकल्पः निष्क्रियः)।</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>भूमिका</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>नीतिः</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>इदं सङ्केतपदं ददाति</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>सङ्केतपदम्: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>कस्यापि भूमिकायाः customtag नीतिः नास्ति।</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>भूमिकाः नीतयश्च</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>अस्य सङ्केतपदस्य कोऽपि पूर्वविन्यासः नास्ति।</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>पूर्वविन्यासान् प्रबन्धयतु</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>प्रयोगाः</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects पदार्थेषु %count प्रयोगाः।</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>अन्तिमपरीक्षणस्य विषयवस्तुनि न प्रयुक्तम्।</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>अद्यापि प्रयोगपरीक्षणं नास्ति।</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>प्रयोगप्रतिवेदनम्</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>विन्यासरचना पाठ्यं च</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>माध्यमानि</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>दत्तांशः विषयवस्तु च</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>वाणिज्यं विपणनं च</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>अन्यत्</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>सम्पादकाः समृद्धपाठ्ये यानि निवेशयन्ति तेषां स्वनिर्धारितसङ्केतपदानां ग्रन्थालयः। जालस्थलप्रवेशस्य, वर्गगुणधर्मस्य, भूमिकायाः वा कृते सङ्केतपदं सक्रियं निष्क्रियं वा करोतु; रक्षितं विषयवस्तु सर्वदा प्रदर्श्यते सम्पादनीयं च तिष्ठति।</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>उपयोगः</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>अन्वेषणम्</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>अवस्था</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>छानकम्</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>कुलानि</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>सर्वाणि (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count सङ्केतपदानि, %on सक्रियाणि</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date दिनाङ्कस्य परीक्षणात् प्रयोगाः।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>जातिः</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>परिवर्तकः</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases इत्यपि रक्ष्यते</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>पूर्वनिर्धारितसमूहः</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>विश्वस्तम्</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>सम्मतिः</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>लिपिः</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>निष्क्रियं करोतु</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>सक्रियं करोतु</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>किमपि सङ्केतपदं छानकेन न मेलति।</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>अस्मिन् जालस्थलप्रवेशे ग्रन्थालयसङ्केतपदं नास्ति।</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>जालस्थलस्य विकल्पाः</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>सम्पादकेभ्यः प्रस्तुतानि ग्रन्थालयसङ्केतपदानि</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>चितः पूर्वनिर्धारितसमूहः, अत्र सक्रियैः निष्क्रियैश्च सङ्केतपदैः सह</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>अत्र निष्क्रियाणि विना सर्वाणि ग्रन्थालयसङ्केतपदानि</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>न किमपि ग्रन्थालयसङ्केतपदम्</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>सम्पादकेभ्यः तेषां भूमिकाभिः दत्तानि एव सङ्केतपदानि प्रस्तौतु (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>रक्षतु</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>प्रकाशितं विषयवस्तु कानि स्वनिर्धारितसङ्केतपदानि प्रयुङ्क्ते। परीक्षणं प्रत्येकस्य समृद्धपाठ्यस्य वर्तमानं संस्करणं पठति किमपि न परिवर्तयति च।</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>इदानीं परीक्षताम्</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>प्रयोगाः</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>प्रयुक्तानि सङ्केतपदानि</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count समृद्धपाठ्येषु</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>अज्ञातम्</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>प्रयुक्तं किन्तु निष्क्रियम्</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini यानि न परिभाषते तानि सङ्केतपदानि</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>तानि सामान्यपाठ्यरूपेण प्रदर्श्यन्ते: अपसारितः विस्तारः, परिवर्तितं नाम वा। उपनाम परिभाषां वा योजयतु। %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>प्रयुक्तानि किन्तु निष्क्रियाणि</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>रक्षितं तथापि प्रदर्श्यते सम्पादनीयं च तिष्ठति; केवलं नूतनविषयवस्तुने सम्पादकेभ्यः एतानि सङ्केतपदानि न प्रस्तूयन्ते। %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>सङ्केतपदानि</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date दिने परीक्षितम्।</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>पदार्थाः</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag इत्यस्य उपनाम</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ग्रन्थालयः</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>निष्क्रियम्</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>विषयवस्तु किमपि स्वनिर्धारितसङ्केतपदं न प्रयुङ्क्ते।</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>अद्यापि परीक्षणं नास्ति। इदानीं परीक्षताम्, अथवा ./console exp:customtag:scan --save सञ्चालयतु।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>जालस्थलस्य विकल्पाः रक्षिताः।</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>अज्ञातं ग्रन्थालयसङ्केतपदम्।</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>जालस्थलस्य "न किमपि ग्रन्थालयसङ्केतपदम्" इति सति एकं सङ्केतपदं पृथक् सक्रियं कर्तुं न शक्यते। प्रथमं पूर्वनिर्धारितसमूहं सर्वाणि सङ्केतपदानि वा चिनोतु।</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag सक्रियं कृतम्।</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag निष्क्रियं कृतम्।</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>विषयवस्तु परीक्षितम्: %attributes समृद्धपाठ्यगुणधर्माः, स्वनिर्धारितसङ्केतपदानां %uses प्रयोगाः।</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>प्रतिवेदनं %file मध्ये रक्षितुं न शक्तम्।</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>व्यवहारः</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>वर्गगुणधर्मं चिनोतु।</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%attribute मध्ये %tag अनुमतम्।</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%attribute मध्ये %tag इतः परं न प्रस्तूयते।</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id पूर्वविन्यासः अपसारितः।</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id पूर्वविन्यासः रक्षितः।</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>पूर्वविन्यासाः</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>किमपि न लिखितम्: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>विन्यासे एतत् पूर्वमेव आसीत्; किमपि न लिखितम्।</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file मध्ये लिखितम्।</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>स्वनिर्धारितसङ्केतपदानि</translation>
     </message>
 </context>
 </TS>

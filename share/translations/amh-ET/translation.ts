@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ምስጠራ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ብጁ መለያዎች</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>የበለጸገ ጽሑፍ ብጁ መለያዎችን ያስሱ፣ ቅድመ-ዕይታ ይመልከቱ፣ ያብሩ ወይም ያጥፉ።</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88621,6 +88629,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>ትዕዛዝዎ %number ደርሷል። ዝርዝሮቹ ተመስጥረው ይቀመጣሉ፤ ከገቡ በኋላ ያንብቧቸው፦ %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>በርቷል</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ጠፍቷል</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>በነባሪው ስብስብ ውስጥ</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>በይዘት ውስጥ ጥቅም ላይ የዋለ</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>ጥቅም ላይ ያልዋለ</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>ማንኛውም ሁኔታ</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ብጁ መለያዎች</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ቅድመ ቅንብሮች</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ቅድመ ቅንብር የአንድ መለያ የባህሪ እሴቶች ስም ያለው ስብስብ ነው፤ ለምሳሌ የማስጠንቀቂያ ሳጥን። አርታዒዎች ከመለያው አጠገብ ያገኙታል፤ የተቀመጠው ጽሑፍ መለያውንና እሴቶቹን ይይዛል፤ ስለዚህ ቅድመ ቅንብርን ማስወገድ ምንም ጽሑፍ አይቀይርም።</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>ቅንብሮች የ</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>ሁሉም የጣቢያ መዳረሻ (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>አሳይ</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ቅድመ ቅንብሮች (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag የተባለው መለያ ብቻ።</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ሁሉም</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ቅድመ ቅንብር</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>መለያ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>እሴቶች</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>አስወግድ</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>እስካሁን ቅድመ ቅንብር የለም።</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>ቅድመ ቅንብር አክል ወይም ተካ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>መለያ ቁጥር</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>ንዑስ ፊደላት፣ አሃዞችና ከስር መስመሮች፤ ያለ መለያ ቁጥር ይተካል።</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ስያሜ</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>መግለጫ</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>የባህሪ እሴቶች</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>በእያንዳንዱ መስመር አንድ name=value ፤ ለምሳሌ variant=warning ። እያንዳንዱ እሴት ከባህሪው አንጻር ይረጋገጣል።</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>በተመረጡት ቅንብሮች content.ini ውስጥ ይቀመጣል። ማንኛውም ነገር ከመጻፉ በፊት እርስዎ መሆንዎን እንዲያረጋግጡ ይጠየቃሉ።</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ቅድመ ቅንብሩን አስቀምጥ</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>የተጻፈው</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>በርቷል</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ጠፍቷል</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ቀጥታ ቅድመ እይታ</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>በጣቢያ መዳረሻው አብነቶችና የቅጥ ሉሆች የቀረበ። ምንም አይቀመጥም።</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>የንድፍ ምንጭ</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>አዎ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>አይ</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>በመለያው ውስጥ ያለ ጽሑፍ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>ቅድመ እይታውን አሳይ</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>በብርሃን ሁነታ ቅድመ እይታ</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ብርሃን</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>በጨለማ ሁነታ ቅድመ እይታ</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ጨለማ</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>ፍቺ</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ቤተሰብ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>ከመቼ ጀምሮ</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>አቀማመጥ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>በመስመር ውስጥ</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ብሎክ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ይይዛል፦ %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ነባሪ ስብስብ</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>ውጤቶች</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>እንዲሁ ተቀምጧል እንደ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>የፈቃድ መሸፈኛ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>የታመነ</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>ጥሬ HTML ይጽፋል፤ ማስቀመጥ customtag/trusted ይፈልጋል።</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ባህሪ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>አይነት</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ነባሪ</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ያስፈልጋል</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>አብራና አጥፋ</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ለእነዚህ ቅንብሮች አጥፋ</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ለእነዚህ ቅንብሮች አብራ</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>የክፍል ባህሪ</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ተፈቅዷል</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>አይቀርብም</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>እዚህ ፍቀድ</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>እዚህ አታቅርብ</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>ዝርዝር የሌለው የክፍል ባህሪ የጣቢያው መለያዎች በሙሉ ይቀርቡለታል። በእሱ ውስጥ አንድን መለያ አለማቅረብ ጣቢያው በሚያቀርባቸው ሌሎች መለያዎች ዝርዝሩን ይጀምራል።</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>እርስዎ መሆንዎን ካረጋገጡ በኋላ በINI አርታዒ በኩል በተመረጡት ቅንብሮች content.ini ውስጥ ይጻፋል።</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ሚናዎች</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>አርታዒዎች ይህ መለያ የሚቀርብላቸው ከሚናዎቻቸው አንዱ ሲፈቅድ ብቻ ነው።</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>ሚናዎቹ ለአርታዒዎች የትኞቹ መለያዎች እንደሚቀርቡ አይወስኑም (የጣቢያው ምርጫ ጠፍቷል)።</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ሚና</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>ፖሊሲ</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ይህን መለያ ይፈቅዳል</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>መለያ፦ %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>የcustomtag ፖሊሲ ያለው ሚና የለም።</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ሚናዎችና ፖሊሲዎች</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ለዚህ መለያ ቅድመ ቅንብር የለም።</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ቅድመ ቅንብሮችን አስተዳድር</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>አጠቃቀሞች</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>በ %objects ነገሮች ውስጥ %count አጠቃቀሞች።</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>በመጨረሻው ፍተሻ ይዘት ውስጥ ጥቅም ላይ አልዋለም።</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>እስካሁን የአጠቃቀም ፍተሻ የለም።</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>የአጠቃቀም ሪፖርት</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>አቀማመጥና ጽሑፍ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ሚዲያ</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ውሂብና ይዘት</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>ንግድና ግብይት</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>ሌላ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>አርታዒዎች በበለጸገ ጽሑፍ ውስጥ የሚያስገቧቸው ብጁ መለያዎች ቤተ-መጻሕፍት። አንድን መለያ ለጣቢያ መዳረሻ፣ ለክፍል ባህሪ ወይም ለሚና ያብሩ ወይም ያጥፉ፤ የተቀመጠ ይዘት ሁልጊዜ ይታያል፣ ሊስተካከልም ይችላል።</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>አጠቃቀም</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ፈልግ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ሁኔታ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>አጣራ</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ቤተሰቦች</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ሁሉም (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count መለያዎች፣ %on በርተዋል</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>ከ %date ፍተሻ የተገኙ አጠቃቀሞች።</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ዓይነት</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>መቀያየሪያ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>እንዲሁ ተቀምጧል እንደ %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ነባሪ ስብስብ</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>የታመነ</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ፈቃድ</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>ስክሪፕት</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>አጥፋ</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>አብራ</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ከማጣሪያው ጋር የሚዛመድ መለያ የለም።</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ይህ የጣቢያ መዳረሻ የቤተ-መጻሕፍት መለያ የለውም።</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>ለጣቢያው ምርጫዎች</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>ለአርታዒዎች የሚቀርቡ የቤተ-መጻሕፍት መለያዎች</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>የተመረጠው ነባሪ ስብስብ፣ እዚህ ከበሩትና ከጠፉት መለያዎች ጋር</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>እዚህ ከጠፉት መለያዎች በስተቀር እያንዳንዱ የቤተ-መጻሕፍት መለያ</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>የቤተ-መጻሕፍት መለያ የለም</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>ለአርታዒዎች ሚናዎቻቸው የሚፈቅዷቸውን መለያዎች ብቻ አቅርብ (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>አስቀምጥ</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>የታተመው ይዘት የትኞቹን ብጁ መለያዎች እንደሚጠቀም። ፍተሻው የእያንዳንዱን በለጸገ ጽሑፍ የአሁን ስሪት ያነባል፤ ምንም አይቀይርም።</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>አሁን ፈትሽ</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>አጠቃቀም</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ጥቅም ላይ የዋሉ መለያዎች</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ከ %count በለጸጉ ጽሑፎች</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ያልታወቀ</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ጥቅም ላይ የዋለ ግን የጠፋ</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini ያልገለጻቸው መለያዎች</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>እንደ ተራ ጽሑፍ ይታያሉ፦ የተወገደ ቅጥያ ወይም የተለወጠ ስም። ተለዋጭ ስም ወይም ፍቺውን ያክሉ። %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>ጥቅም ላይ የዋለ ግን የጠፋ</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>የተቀመጠው አሁንም ይታያል፣ ሊስተካከልም ይችላል፤ አርታዒዎች ለአዲስ ይዘት እነዚህ መለያዎች ብቻ አይቀርቡላቸውም። %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>መለያዎች</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>የተፈተሸው %date ።</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ነገሮች</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>የ %tag ተለዋጭ ስም</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ቤተ-መጻሕፍት</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ጠፍቷል</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>ይዘቱ ምንም ብጁ መለያ አይጠቀምም።</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>እስካሁን ፍተሻ የለም። አሁን ፈትሹ፣ ወይም ./console exp:customtag:scan --save ያስኪዱ።</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>የጣቢያው ምርጫዎች ተቀምጠዋል።</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>ያልታወቀ የቤተ-መጻሕፍት መለያ።</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>ለጣቢያው “የቤተ-መጻሕፍት መለያ የለም” ሲሆን አንድ መለያ ብቻውን ሊበራ አይችልም። መጀመሪያ ነባሪ ስብስቡን ወይም ሁሉንም መለያዎች ይምረጡ።</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag በርቷል።</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ጠፍቷል።</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>ይዘቱ ተፈትሿል፦ %attributes የበለጸገ ጽሑፍ ባህሪያት፣ %uses የብጁ መለያ አጠቃቀሞች።</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>ሪፖርቱ በ %file ውስጥ ሊቀመጥ አልቻለም።</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>የአጠቃቀም መጠን</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>የክፍል ባህሪ ይምረጡ።</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag በ %attribute ውስጥ ተፈቅዷል።</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ከእንግዲህ በ %attribute ውስጥ አይቀርብም።</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>ቅድመ ቅንብሩ %id ተወግዷል።</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>ቅድመ ቅንብሩ %id ተቀምጧል።</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ቅድመ-ቅንብሮች</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ምንም አልተጻፈም፦ %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ቅንብሮቹ አስቀድመው እንደዚያ ነበሩ፤ ምንም አልተጻፈም።</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done ወደ %file ተጽፏል።</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ልዩ መለያዎች</translation>
     </message>
 </context>
 </TS>

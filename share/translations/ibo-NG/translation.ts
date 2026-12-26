@@ -15571,6 +15571,14 @@ Nzòpụta: Agaghị ewepụ nwụnye mpakị ndị a.</translation>
         <source>Encryption</source>
         <translation>Zoo ezo</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mkpado nhazi</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Chọgharịa, hụchalụ ma gbanye ma ọ bụ gbanyụọ mkpado nhazi nke ederede mara mma.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88621,6 +88629,632 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Anatala ọda gị %number. A na-edobe nkọwa ya n'ezoro ezo; gụọ ha mgbe ị banyechara: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Agbanyela ya</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Agbanyụọla ya</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Na nchịkọta ndabara</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Ejiri ya na ọdịnaya</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Anaghị eji ya</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ọnọdụ niile</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mkpado nhazi</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ntọala edoziri</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ntọala edoziri bụ nchịkọta aha nwere ọnụ ahịa njirimara nke otu mkpado, dịka igbe ịdọ aka na ntị. Ndị nchọpụta na-ahụ ya n'akụkụ mkpado ahụ; ederede echekwara na-edebe mkpado na ọnụ ya, ya mere iwepụ ntọala edoziri anaghị agbanwe ederede ọ bụla.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Ntọala nke</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Nnweta saịtị niile (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Gosi</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ntọala edoziri (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Naanị mkpado %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Niile</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Ntọala edoziri</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Mkpado</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Ọnụ</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Wepụ</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Enweghị ntọala edoziri ugbu a.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Tinye ma ọ bụ dochie ntọala edoziri</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Nọmba ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Mkpụrụedemede nta, ọnụọgụ na akara okpuru; a na-edochi id dị ugbu a.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Aha ngosi</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Nkọwa</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Ọnụ njirimara</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Otu name=value n'ahịrị, dịka variant=warning. A na-enyocha ọnụ ọ bụla megide njirimara ya.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>A na-echekwa ya na content.ini nke ntọala ahọpụtara. A ga-ajụ gị ka ịkwado na ọ bụ gị tupu edee ihe ọ bụla.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Chekwaa ntọala edoziri</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ihe edere</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Gbanyere</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Gbanyụrụ</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Ọhụụ mbụ dị ndụ</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>E ji ndebiri na mpempe ụdị nke nnweta saịtị gosi ya. Enweghị ihe echekwara.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Imewe nke</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ee</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Mba</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Ederede dị n'ime mkpado</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Gosi ọhụụ mbụ</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Ọhụụ mbụ n'ụdị ìhè</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ìhè</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Ọhụụ mbụ n'ụdị ọchịchịrị</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Ọchịchịrị</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Nkọwapụta</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Ezinụlọ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Kemgbe</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Ebe ịdọba</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>n'ime ahịrị</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ngọngọ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>o nwere: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Nchịkọta ndabara</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ihe na-apụta</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>A na-echekwakwa ya dịka</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Ihe nnọchi nkwenye</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Atụkwasịrị obi</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Na-ede HTML ọkpọọ; ichekwa ya chọrọ customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Njirimara</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ụdị</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Ndabara</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>achọrọ</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Gbanye ma gbanyụọ</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Gbanyụọ maka ntọala ndị a</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Gbanye maka ntọala ndị a</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Njirimara klas</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ekwere</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>anaghị enye</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Kwe ebe a</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Enyela ebe a</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>A na-enye njirimara klas na-enweghị ndepụta mkpado niile nke saịtị. Ịghara inye mkpado n'ime ya na-amalite ndepụta ya na mkpado ndị ọzọ saịtị na-enye.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Edere ya na content.ini nke ntọala ahọpụtara site na nchọpụta INI, mgbe ị kwadoro na ọ bụ gị.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Ọrụ</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>A na-enye ndị nchọpụta mkpado a naanị mgbe otu n'ọrụ ha na-enye ya.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Ọrụ anaghị ekpebi mkpado a na-enye ndị nchọpụta (nhọrọ maka saịtị gbanyụrụ).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Ọrụ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Amụma</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Na-enye mkpado a</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Mkpado: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Enweghị ọrụ nwere amụma customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Ọrụ na amụma</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Enweghị ntọala edoziri maka mkpado a.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Jikwaa ntọala edoziri</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ojiji</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Ojiji %count n'ime ihe %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Anaghị eji ya na ọdịnaya nke nyocha ikpeazụ.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Enwebeghị nyocha ojiji.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Akụkọ ojiji</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Nhazi na ederede</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Mgbasa ozi</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data na ọdịnaya</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Azụmahịa na ahịa</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Ndị ọzọ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Ọbá mkpado nhazi ndị nchọpụta na-etinye n'ederede mara mma. Gbanye ma ọ bụ gbanyụọ mkpado maka nnweta saịtị, njirimara klas ma ọ bụ ọrụ; ọdịnaya echekwara na-apụta mgbe niile ma ka nwere ike idezi.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ụzọ ojiji</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Chọọ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ọnọdụ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Nzacha</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ezinụlọ ndị</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Niile (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Mkpado %count, %on agbanyela</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Ojiji sitere na nyocha nke %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ụdị ya</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Ọgbanwe</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>A na-echekwakwa ya dịka %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>nchịkọta ndabara</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>atụkwasịrị obi</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>nkwenye</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>edemede mmemme</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Gbanyụọ</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Gbanye</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Enweghị mkpado dabara na nzacha.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Nnweta saịtị a enweghị mkpado ọbá.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Nhọrọ maka saịtị</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Mkpado ọbá a na-enye ndị nchọpụta</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Nchịkọta ndabara ahọpụtara, na mkpado agbanyere na agbanyụrụ ebe a</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Mkpado ọbá niile, ewezuga ndị agbanyụrụ ebe a</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Enweghị mkpado ọbá</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Nye ndị nchọpụta naanị mkpado ọrụ ha na-enye (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Chekwaa</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Mkpado nhazi ọdịnaya ebipụtara na-eji. Nyocha ahụ na-agụ ụdị ugbu a nke ederede mara mma ọ bụla ma ọ dịghị ihe ọ na-agbanwe.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Nyochaa ugbu a</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ojiji</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>mkpado ejiri</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>n'ime ederede mara mma %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>amaghị</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ejiri ya ma agbanyụọla</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Mkpado content.ini na-akọwaghị</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ha na-apụta dịka ederede nkịtị: mgbatị ewepụrụ, ma ọ bụ aha gbanwere. Tinye aha ọzọ ma ọ bụ nkọwapụta. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ejiri ya ma agbanyụọla</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ihe echekwara ka na-apụta ma nwee ike idezi; naanị na a naghịzi enye ndị nchọpụta mkpado ndị a maka ọdịnaya ọhụrụ. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Mkpado ndị</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Enyochara %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Ihe ndị</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>aha ọzọ nke %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ọbá</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>agbanyụrụ</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Ọdịnaya anaghị eji mkpado nhazi ọ bụla.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Enwebeghị nyocha. Nyochaa ugbu a, ma ọ bụ gbaa ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Echekwala nhọrọ maka saịtị.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Mkpado ọbá amaghị.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Ọ bụrụ "Enweghị mkpado ọbá" maka saịtị, ị gaghị agbanye otu mkpado naanị. Buru ụzọ họrọ nchịkọta ndabara ma ọ bụ mkpado niile.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Agbanyela %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Agbanyụọla %tag.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Enyochara ọdịnaya: njirimara ederede mara mma %attributes, ojiji %uses nke mkpado nhazi.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Enweghị ike idebe akụkọ ahụ na %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ụzọ ojiji</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Họrọ njirimara klas.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Ekwere %tag na %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Anaghịzi enye %tag na %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Ewepụrụ ntọala edoziri %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Echekwala ntọala edoziri %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ntọala edoziri</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ọ dịghị ihe edere: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Ntọala ekwuolarị nke ahụ; ọ dịghị ihe edere.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Edere na %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mkpado nhazi</translation>
     </message>
 </context>
 </TS>

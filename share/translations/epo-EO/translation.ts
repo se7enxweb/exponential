@@ -15573,6 +15573,14 @@ Noto: La pakoj ne estos malinstalitaj.</translation>
         <source>Encryption</source>
         <translation>Ĉifrado</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Propraj etikedoj</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Foliumu, antaŭrigardu kaj ŝaltu aŭ malŝaltu la proprajn etikedojn de riĉa teksto.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Via mendo %number estis ricevita. Ĝiaj detaloj estas konservataj ĉifritaj; legu ilin post ensaluto: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Ŝaltita</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Malŝaltita</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>En la defaŭlta aro</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Uzata en enhavo</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ne uzata</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ĉiu stato</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Propraj etikedoj</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Antaŭagordoj</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Antaŭagordo estas nomita aro de atributvaloroj de unu etikedo, ekzemple averta kadro. Redaktantoj trovas ĝin apud la etikedo; la konservita teksto retenas la etikedon kaj ĝiajn valorojn, do forigi antaŭagordon ŝanĝas neniun tekston.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Agordoj de</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Ĉiuj retejaliroj (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Montri</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Antaŭagordoj (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Nur la etikedo %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ĉiuj</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Antaŭagordo</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etikedo</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valoroj</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Forpreni</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ankoraŭ neniu antaŭagordo.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Aldoni aŭ anstataŭigi antaŭagordon</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Minusklaj literoj, ciferoj kaj substrekoj; ekzistanta identigilo estas anstataŭigata.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Surskribo</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Priskribo</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Atributvaloroj</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Po unu name=value en linio, ekzemple variant=warning. Ĉiu valoro estas kontrolata laŭ sia atributo.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Konservata en content.ini de la elektitaj agordoj. Antaŭ ol io estos skribita, oni petos vin konfirmi, ke estas vi.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Konservi la antaŭagordon</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Kio estis skribita</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ŝaltite</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Malŝaltite</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Viva antaŭrigardo</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Bildigita per la ŝablonoj kaj stilfolioj de la retejaliro. Nenio estas konservata.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Fasono de</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Jes</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Teksto ene de la etikedo</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Montri la antaŭrigardon</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Antaŭrigardo en hela reĝimo</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Hela</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Antaŭrigardo en malhela reĝimo</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Malhela</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Difino</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familio</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Ekde</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Lokigo</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>enlinia</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloko</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>enhavas: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Defaŭlta aro</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Eligoj</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ankaŭ konservata kiel</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Konsenta anstataŭaĵo</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Fidinda</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Skribas krudan HTML; por konservi ĝin necesas customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributo</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Defaŭlta</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>deviga</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Ŝalti kaj malŝalti</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Malŝalti por ĉi tiuj agordoj</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Ŝalti por ĉi tiuj agordoj</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klasatributo</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>permesata</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ne proponata</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Permesi ĉi tie</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ne proponi ĉi tie</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Al klasatributo sen listo estas proponataj ĉiuj etikedoj de la retejo. Se etikedo ne estas proponata en ĝi, ĝia listo komenciĝas per la aliaj etikedoj, kiujn la retejo proponas.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Skribata en content.ini de la elektitaj agordoj per la INI-redaktilo, post kiam vi konfirmis, ke estas vi.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roloj</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Al redaktantoj ĉi tiu etikedo estas proponata nur se unu el iliaj roloj ĝin donas.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>La roloj ne decidas, kiuj etikedoj estas proponataj al redaktantoj (la elekto por la retejo estas malŝaltita).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rolo</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politiko</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Donas ĉi tiun etikedon</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Etikedo: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Neniu rolo havas politikon customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roloj kaj politikoj</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Neniu antaŭagordo por ĉi tiu etikedo.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Administri la antaŭagordojn</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Uzoj</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count uzoj en %objects objektoj.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ne uzata en la enhavo de la lasta skanado.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Ankoraŭ neniu uzskanado.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Uzraporto</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Aranĝo kaj teksto</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Aŭdvidaĵoj</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Datumoj kaj enhavo</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Komerco kaj merkatado</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Aliaj</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>La biblioteko de propraj etikedoj, kiujn redaktantoj enmetas en riĉan tekston. Ŝaltu aŭ malŝaltu etikedon por retejaliro, klasatributo aŭ rolo; konservita enhavo ĉiam bildiĝas kaj restas redaktebla.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Uzado</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Serĉi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtri</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familioj</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Ĉiuj (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count etikedoj, %on ŝaltitaj</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Uzoj el la skanado de %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Speco</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Ŝaltilo</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ankaŭ konservata kiel %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>defaŭlta aro</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>fidinda</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>konsento</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skripto</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Malŝalti</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ŝalti</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Neniu etikedo kongruas kun la filtrilo.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Ĉi tiu retejaliro havas neniun bibliotekan etikedon.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Elektoj por la retejo</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Bibliotekaj etikedoj proponataj al redaktantoj</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>La zorge elektita defaŭlta aro, kun la etikedoj ĉi tie ŝaltitaj kaj malŝaltitaj</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Ĉiu biblioteka etikedo, krom la ĉi tie malŝaltitaj</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Neniu biblioteka etikedo</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Proponi al redaktantoj nur la etikedojn, kiujn donas iliaj roloj (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Konservi</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Kiujn proprajn etikedojn uzas la publikigita enhavo. La skanado legas la nunan version de ĉiu riĉa teksto kaj ŝanĝas nenion.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skani nun</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>uzoj</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>uzataj etikedoj</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>el %count riĉaj tekstoj</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>nekonata</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>uzata sed malŝaltita</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Etikedoj, kiujn content.ini ne difinas</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ili bildiĝas kiel simpla teksto: forigita etendaĵo aŭ ŝanĝita nomo. Aldonu kaŝnomon aŭ la difinon. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Uzataj sed malŝaltitaj</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>La konservitaĵo plu bildiĝas kaj restas redaktebla; oni nur ne plu proponas ĉi tiujn etikedojn al redaktantoj por nova enhavo. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Etikedoj</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skanita je %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objektoj</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>kaŝnomo de %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>biblioteko</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>malŝaltita</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>La enhavo uzas neniun propran etikedon.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Ankoraŭ neniu skanado. Skanu nun, aŭ rulu ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>La elektoj por la retejo estis konservitaj.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Nekonata biblioteka etikedo.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Kun „Neniu biblioteka etikedo“ por la retejo neniu etikedo povas esti ŝaltita sola. Unue elektu la defaŭltan aron aŭ ĉiujn etikedojn.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag estas ŝaltita.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag estas malŝaltita.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>La enhavo estis skanita: %attributes riĉtekstaj atributoj, %uses uzoj de propraj etikedoj.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>La raporto ne povis esti konservita en %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Uzado</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Elektu klasatributon.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag estas permesata en %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ne plu estas proponata en %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>La antaŭagordo %id estis forigita.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>La antaŭagordo %id estis konservita.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Antaŭagordoj</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nenio estis skribita: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>La agordoj jam diris tion; nenio estis skribita.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Skribita en %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Propraj etikedoj</translation>
     </message>
 </context>
 </TS>

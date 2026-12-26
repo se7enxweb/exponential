@@ -15573,6 +15573,14 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
         <source>Encryption</source>
         <translation>Fanafenana</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag manokana</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Tadiavo, topazo maso ary alefaso na vonoy ny tag manokana amin'ny lahatsoratra misy endrika.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Voaray ny kaomandinao %number. Voatahiry voakripitika ny antsipiriany; vakio rehefa tafiditra ianao: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Nalefa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Novonoina</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Ao amin'ny andiany mahazatra</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Ampiasaina ao amin'ny votoaty</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Tsy ampiasaina</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ny toetry ny zavatra rehetra</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag manokana</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Fandrindrana efa voaomana</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ny fandrindrana efa voaomana dia andian-tsandan-toetra misy anarana ho an'ny tag iray, toy ny boaty fampitandremana. Hitan'ny mpanova eo akaikin'ny tag izany; mitazona ny tag sy ny sandany ny lahatsoratra voatahiry, ka tsy manova lahatsoratra ny fanesorana azy.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Fikiran'ny</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Ny fidirana amin'ny tranonkala rehetra (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Asehoy</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Fandrindrana efa voaomana (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Ny tag %tag ihany.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Rehetra</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Fandrindrana voaomana</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Sanda</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Esory</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Mbola tsy misy fandrindrana voaomana.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Manampia na manoloa fandrindrana voaomana</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Litera kely, tarehimarika ary tsipika ambany; soloina ny laharana efa misy.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Marika</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Famaritana</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Sandan'ny toetra</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value iray isaky ny andalana, ohatra variant=warning. Hamarinina amin'ny toetrany ny sanda tsirairay.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Tehirizina ao amin'ny content.ini an'ny fikirana voafidy. Hangatahina aminao ny hanamarina fa ianao io alohan'ny hanoratana na inona na inona.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Tehirizo ny fandrindrana</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Izay voasoratra</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Mandeha</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Maty</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Topi-maso mivantana</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Aseho amin'ny modely sy ny takelaka fomban'ny fidirana amin'ny tranonkala. Tsy misy tehirizina.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Endriky ny</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Eny</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Tsia</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Lahatsoratra ao anatin'ny tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Asehoy ny topi-maso</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Topi-maso amin'ny fomba mazava</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Mazava</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Topi-maso amin'ny fomba maizina</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Maizina</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Famaritana ny tag</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Fianakaviana</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Hatramin'ny</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Toerana</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>anaty andalana</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloc</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ahitana: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Andiany mahazatra</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Vokatra</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Tehirizina koa hoe</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Sarona fanekena</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Azo itokisana</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Manoratra HTML manta; mila customtag/trusted ny fitehirizana azy.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Toetra</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Karazana</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Mahazatra</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ilaina</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Alefaso sy vonoy</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Vonoy ho an'ireto fikirana ireto</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Alefaso ho an'ireto fikirana ireto</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Toetran'ny kilasy</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>azo atao</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>tsy atolotra</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Avelao eto</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Aza atolotra eto</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Atolotra ny tag rehetran'ny tranonkala ny toetran'ny kilasy tsy misy lisitra. Raha tsy atolotra ao aminy ny tag iray dia manomboka amin'ny tag hafa atolotry ny tranonkala ny lisitrany.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Voasoratra ao amin'ny content.ini an'ny fikirana voafidy tamin'ny alalan'ny fitaovana fanovana INI, rehefa voamarinao fa ianao io.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Anjara asa</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Atolotra ny mpanova ity tag ity raha tsy rehefa omen'ny anjara asany iray.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Tsy ny anjara asa no manapa-kevitra izay tag atolotra ny mpanova (maty ny safidy ho an'ny tranonkala).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Anjara asany</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politika</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Manome alalana ity tag ity</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Tsy misy anjara asa manana politika customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Anjara asa sy politika</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Tsy misy fandrindrana voaomana ho an'ity tag ity.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Tantano ny fandrindrana voaomana</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Fampiasana</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Fampiasana %count ao amin'ny zavatra %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Tsy ampiasaina ao amin'ny votoaty tamin'ny fitiliana farany.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Mbola tsy misy fitiliana fampiasana.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Tatitra momba ny fampiasana</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Firafitra sy lahatsoratra</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Haino aman-jery</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Angona sy votoaty</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Varotra sy dokam-barotra</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Hafa</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Tranombokin'ny tag manokana ampidirin'ny mpanova ao anaty lahatsoratra misy endrika. Alefaso na vonoy ny tag ho an'ny fidirana amin'ny tranonkala, toetran'ny kilasy na anjara asa; aseho foana ny votoaty voatahiry ary azo ovaina hatrany.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Fampiasana azy</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Karohy</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Toetra ankehitriny</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sivano</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Fianakaviana samihafa</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Rehetra (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Tag %count, %on mandeha</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Fampiasana avy amin'ny fitiliana tamin'ny %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Sokajy</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Bokotra</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Tehirizina koa hoe %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>andiany mahazatra</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>azo itokisana</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>fanekena</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Vonoy</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Alefaso</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Tsy misy tag mifanaraka amin'ny sivana.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Tsy manana tag avy amin'ny tranomboky ity fidirana ity.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Safidy ho an'ny tranonkala</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tag avy amin'ny tranomboky atolotra ny mpanova</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Ny andiany mahazatra voafantina, miaraka amin'ny tag nalefa sy novonoina eto</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Ny tag rehetra ao amin'ny tranomboky, afa-tsy ireo novonoina eto</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Tsy misy tag avy amin'ny tranomboky</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Atolory ny mpanova ny tag omen'ny anjara asany ihany (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tehirizo</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Ireo tag manokana ampiasain'ny votoaty navoaka. Mamaky ny dikan-teny ankehitrin'ny lahatsoratra misy endrika tsirairay ny fitiliana ary tsy manova na inona na inona.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Tilio izao</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>fampiasana</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tag ampiasaina</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>amin'ny lahatsoratra misy endrika %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>tsy fantatra</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ampiasaina nefa novonoina</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tag tsy faritan'ny content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Aseho ho lahatsoratra tsotra izy ireo: fanitarana nesorina, na anarana niova. Ampio anarana hafa na ny famaritana. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ampiasaina nefa novonoina</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Mbola aseho sy azo ovaina izay voatahiry; tsy atolotra ny mpanova intsony fotsiny ireo tag ireo ho an'ny votoaty vaovao. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tag rehetra</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Notiliana tamin'ny %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Zavatra</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>anarana hafan'ny %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>tranomboky</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>novonoina</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Tsy mampiasa tag manokana ny votoaty.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Mbola tsy misy fitiliana. Tilio izao, na alefaso ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Voatahiry ny safidy ho an'ny tranonkala.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tag tsy fantatra ao amin'ny tranomboky.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Rehefa "Tsy misy tag avy amin'ny tranomboky" ny tranonkala dia tsy azo alefa irery ny tag iray. Fidio aloha ny andiany mahazatra na ny tag rehetra.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Nalefa ny %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Novonoina ny %tag.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Voatily ny votoaty: toetran'ny lahatsoratra misy endrika %attributes, fampiasana tag manokana %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Tsy voatahiry tao amin'ny %file ny tatitra.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Fomba fampiasana</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Misafidiana toetran'ny kilasy iray.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Azo atao ao amin'ny %attribute ny %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Tsy atolotra ao amin'ny %attribute intsony ny %tag.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Nesorina ny fandrindrana voaomana %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Voatahiry ny fandrindrana voaomana %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Fandrindrana voaomana</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Tsy nisy voasoratra: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Efa nilaza izany ny fikirana; tsy nisy voasoratra.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Voasoratra ao amin'ny %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag manokana</translation>
     </message>
 </context>
 </TS>

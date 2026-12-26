@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>การเข้ารหัส</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>แท็กที่กำหนดเอง</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>เรียกดู ดูตัวอย่าง และเปิดหรือปิดแท็กที่กำหนดเองของข้อความแบบมีรูปแบบ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>ได้รับคำสั่งซื้อ %number ของคุณแล้ว รายละเอียดถูกเก็บแบบเข้ารหัส อ่านได้หลังเข้าสู่ระบบ: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>เปิดใช้งานแล้ว</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ปิดใช้งานแล้ว</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>อยู่ในชุดเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>ใช้ในเนื้อหา</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>ไม่ได้ใช้</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>ทุกสถานะ</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>แท็กที่กำหนดเอง</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ค่าที่ตั้งไว้ล่วงหน้า</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ค่าที่ตั้งไว้ล่วงหน้าคือชุดค่าแอตทริบิวต์ที่มีชื่อของแท็กหนึ่ง เช่น กล่องคำเตือน ผู้แก้ไขจะพบได้ข้างแท็ก ข้อความที่จัดเก็บยังคงมีแท็กและค่าของมัน ดังนั้นการนำค่าที่ตั้งไว้ออกจึงไม่เปลี่ยนข้อความใด</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>การตั้งค่าของ</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>ทุก siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>แสดง</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ค่าที่ตั้งไว้ล่วงหน้า (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>เฉพาะแท็ก %tag เท่านั้น</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ทั้งหมด</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ค่าที่ตั้งไว้ล่วงหน้า</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>แท็ก</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ค่า</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>นำออก</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>ยังไม่มีค่าที่ตั้งไว้ล่วงหน้า</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>เพิ่มหรือแทนที่ค่าที่ตั้งไว้ล่วงหน้า</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>รหัส</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>ตัวอักษรพิมพ์เล็ก ตัวเลข และขีดล่าง รหัสที่มีอยู่แล้วจะถูกแทนที่</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ป้ายกำกับ</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>คำอธิบาย</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ค่าแอตทริบิวต์</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>บรรทัดละหนึ่ง name=value เช่น variant=warning ค่าแต่ละค่าจะถูกตรวจสอบกับแอตทริบิวต์ของมัน</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>บันทึกใน content.ini ของการตั้งค่าที่เลือก ระบบจะขอให้คุณยืนยันตัวตนก่อนเขียนข้อมูลใดๆ</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>บันทึกค่าที่ตั้งไว้ล่วงหน้า</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>สิ่งที่ถูกเขียน</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>เปิด</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ปิด</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ตัวอย่างแบบสด</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>แสดงผลด้วยเทมเพลตและสไตล์ชีตของ siteaccess ไม่มีการจัดเก็บข้อมูลใดๆ</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ดีไซน์ของ</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ใช่</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ไม่ใช่</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ข้อความภายในแท็ก</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>แสดงตัวอย่าง</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>ตัวอย่างในโหมดสว่าง</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>สว่าง</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>ตัวอย่างในโหมดมืด</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>มืด</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>นิยาม</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ตระกูล</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>ตั้งแต่</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>การจัดวาง</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ในบรรทัด</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>บล็อก</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ประกอบด้วย: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ชุดเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>ผลลัพธ์</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>จัดเก็บในชื่อนี้ด้วย</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>ตัวแทนก่อนให้ความยินยอม</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>เชื่อถือได้</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>เขียน HTML ดิบ การจัดเก็บต้องใช้ customtag/trusted</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>แอตทริบิวต์</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ชนิด</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ค่าเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>จำเป็น</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>เปิดและปิด</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ปิดสำหรับการตั้งค่านี้</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>เปิดสำหรับการตั้งค่านี้</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>แอตทริบิวต์ของคลาส</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>อนุญาต</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ไม่เสนอให้ใช้</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>อนุญาตที่นี่</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ไม่เสนอที่นี่</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>แอตทริบิวต์ของคลาสที่ไม่มีรายการจะได้รับเสนอแท็กทั้งหมดของไซต์ การไม่เสนอแท็กในแอตทริบิวต์นั้นจะเริ่มรายการของมันด้วยแท็กอื่นที่ไซต์เสนอ</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>เขียนลง content.ini ของการตั้งค่าที่เลือกผ่านตัวแก้ไข INI หลังจากคุณยืนยันตัวตนแล้ว</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>บทบาท</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>ผู้แก้ไขจะได้รับเสนอแท็กนี้เฉพาะเมื่อบทบาทใดบทบาทหนึ่งของเขาให้สิทธิ์</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>บทบาทไม่ได้กำหนดว่าจะเสนอแท็กใดให้ผู้แก้ไข (ตัวเลือกของไซต์ปิดอยู่)</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>บทบาท</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>นโยบาย</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ให้สิทธิ์แท็กนี้</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>แท็ก: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ไม่มีบทบาทใดมีนโยบาย customtag</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>บทบาทและนโยบาย</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ไม่มีค่าที่ตั้งไว้ล่วงหน้าสำหรับแท็กนี้</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>จัดการค่าที่ตั้งไว้ล่วงหน้า</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>การใช้งาน</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>ใช้ %count ครั้ง ใน %objects ออบเจ็กต์</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>ไม่ถูกใช้ในเนื้อหาจากการสแกนครั้งล่าสุด</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>ยังไม่เคยสแกนการใช้งาน</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>รายงานการใช้งาน</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>เลย์เอาต์และข้อความ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>สื่อ</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ข้อมูลและเนื้อหา</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>พาณิชย์และการตลาด</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>อื่นๆ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>คลังแท็กที่กำหนดเองซึ่งผู้แก้ไขแทรกลงในข้อความแบบมีรูปแบบ เปิดหรือปิดแท็กสำหรับ siteaccess แอตทริบิวต์ของคลาส หรือบทบาทได้ เนื้อหาที่จัดเก็บไว้ยังแสดงผลและแก้ไขได้เสมอ</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>การใช้งาน</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ค้นหา</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>สถานะ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>กรอง</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ตระกูล</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ทั้งหมด (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>แท็ก %count รายการ เปิดใช้งาน %on รายการ</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>จำนวนการใช้จากการสแกนวันที่ %date</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ประเภท</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>สลับ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>จัดเก็บในชื่อ %aliases ด้วย</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ชุดเริ่มต้น</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>เชื่อถือได้</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ความยินยอม</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>สคริปต์</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ปิดใช้งาน</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>เปิดใช้งาน</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ไม่มีแท็กที่ตรงกับตัวกรอง</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>siteaccess นี้ไม่มีแท็กจากคลัง</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>ตัวเลือกสำหรับไซต์</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>แท็กจากคลังที่เสนอให้ผู้แก้ไข</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>ชุดเริ่มต้นที่คัดสรรแล้ว พร้อมแท็กที่เปิดและปิดไว้ที่นี่</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>แท็กทั้งหมดในคลัง ยกเว้นแท็กที่ปิดไว้ที่นี่</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ไม่ใช้แท็กจากคลัง</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>เสนอให้ผู้แก้ไขเฉพาะแท็กที่บทบาทของเขาให้สิทธิ์ (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>บันทึก</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>เนื้อหาที่เผยแพร่ใช้แท็กที่กำหนดเองใดบ้าง การสแกนจะอ่านเวอร์ชันปัจจุบันของข้อความแบบมีรูปแบบทุกรายการ และไม่เปลี่ยนแปลงสิ่งใด</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>สแกนตอนนี้</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ครั้งที่ใช้</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>แท็กที่ใช้</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>จากข้อความแบบมีรูปแบบ %count รายการ</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ไม่ทราบ</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ใช้อยู่แต่ถูกปิด</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>แท็กที่ content.ini ไม่ได้นิยาม</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>แท็กเหล่านี้แสดงผลเป็นข้อความธรรมดา อาจเป็นเพราะส่วนขยายถูกนำออกหรือชื่อเปลี่ยน ให้เพิ่มชื่อแฝงหรือนิยาม %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>ใช้อยู่แต่ถูกปิด</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>สิ่งที่จัดเก็บไว้ยังแสดงผลและแก้ไขได้ เพียงแต่จะไม่เสนอแท็กเหล่านี้ให้ผู้แก้ไขสำหรับเนื้อหาใหม่ %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>แท็ก</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>สแกนเมื่อ %date</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ออบเจ็กต์</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>ชื่อแฝงของ %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>คลัง</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ปิดอยู่</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>เนื้อหาไม่ได้ใช้แท็กที่กำหนดเองเลย</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>ยังไม่เคยสแกน ให้สแกนตอนนี้ หรือเรียกใช้ ./console exp:customtag:scan --save</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>บันทึกตัวเลือกของไซต์แล้ว</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>ไม่รู้จักแท็กจากคลังนี้</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>เมื่อตั้งค่าไซต์เป็น "ไม่ใช้แท็กจากคลัง" จะเปิดแท็กเดี่ยวไม่ได้ ให้เลือกชุดเริ่มต้นหรือทุกแท็กก่อน</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>เปิด %tag แล้ว</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>ปิด %tag แล้ว</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>สแกนเนื้อหาแล้ว: แอตทริบิวต์ข้อความแบบมีรูปแบบ %attributes รายการ ใช้แท็กที่กำหนดเอง %uses ครั้ง</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>เก็บรายงานไว้ใน %file ไม่ได้</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>การใช้งาน</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>เลือกแอตทริบิวต์ของคลาส</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>อนุญาตให้ใช้ %tag ใน %attribute แล้ว</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>ไม่เสนอ %tag ใน %attribute อีกต่อไป</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>นำค่าที่ตั้งไว้ล่วงหน้า %id ออกแล้ว</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>บันทึกค่าที่ตั้งไว้ล่วงหน้า %id แล้ว</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ค่าที่ตั้งไว้ล่วงหน้า</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ไม่มีการเขียนข้อมูลใดๆ: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>การตั้งค่าเป็นเช่นนั้นอยู่แล้ว จึงไม่มีการเขียนข้อมูล</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done เขียนลง %file แล้ว</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>แท็กที่กำหนดเอง</translation>
     </message>
 </context>
 </TS>

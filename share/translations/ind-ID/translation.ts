@@ -15573,6 +15573,14 @@ Catatan: Paket tidak akan dicopot.</translation>
         <source>Encryption</source>
         <translation>Enkripsi</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag kustom</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Jelajahi, pratinjau, dan aktifkan atau nonaktifkan tag kustom pada teks kaya.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Anda perlu mengubah kelas simpul tersebut menggunakan fungsi tukar.</translation
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Pesanan Anda %number telah diterima. Rinciannya disimpan terenkripsi; baca setelah masuk: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Diaktifkan</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Dinonaktifkan</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Dalam set bawaan</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Digunakan dalam konten</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Tidak digunakan</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Semua keadaan</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag kustom</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Prasetel</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Prasetel adalah sekumpulan nilai atribut bernama untuk satu tag, misalnya kotak peringatan. Penyunting menemukannya di samping tag; teks yang tersimpan menyimpan tag beserta nilainya, sehingga menghapus prasetel tidak mengubah teks apa pun.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Pengaturan untuk</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Semua akses situs (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Tampilkan</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Prasetel (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Hanya tag %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Semua</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Prasetel</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Nilai</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Hapus dari daftar</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Belum ada prasetel.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Tambahkan atau ganti prasetel</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Huruf kecil, angka, dan garis bawah; id yang sudah ada akan diganti.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Deskripsi</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Nilai atribut</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Satu name=value per baris, misalnya variant=warning. Setiap nilai diperiksa terhadap atributnya.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Disimpan di content.ini dari pengaturan yang dipilih. Anda diminta memverifikasi bahwa ini memang Anda sebelum apa pun ditulis.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Simpan prasetel</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Apa yang ditulis</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Aktif</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Pratinjau langsung</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Ditampilkan dengan templat dan lembar gaya akses situs. Tidak ada yang disimpan.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Desain untuk</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ya</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Tidak</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Teks di dalam tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Tampilkan pratinjau</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Pratinjau dalam mode terang</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Terang</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Pratinjau dalam mode gelap</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Gelap</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definisi</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Keluarga</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Sejak</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Penempatan</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>sebaris</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>berisi: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Set bawaan</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Keluaran</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Juga disimpan sebagai</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Pengganti persetujuan</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Tepercaya</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Menulis HTML mentah; menyimpannya memerlukan customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipe</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Bawaan</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>wajib</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Aktifkan dan nonaktifkan</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Nonaktifkan untuk pengaturan ini</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Aktifkan untuk pengaturan ini</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atribut kelas</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>diizinkan</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>tidak ditawarkan</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Izinkan di sini</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Jangan tawarkan di sini</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Atribut kelas tanpa daftar ditawari semua tag situs. Tidak menawarkan suatu tag di dalamnya akan memulai daftarnya dengan tag lain yang ditawarkan situs.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Ditulis ke content.ini dari pengaturan yang dipilih lewat editor INI, setelah Anda memverifikasi bahwa ini memang Anda.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Peran</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Penyunting ditawari tag ini hanya jika salah satu perannya memberikannya.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Peran tidak menentukan tag mana yang ditawarkan kepada penyunting (pilihan untuk situs nonaktif).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Peran pengguna</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Kebijakan</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Memberikan tag ini</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Tidak ada peran yang memiliki kebijakan customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Peran dan kebijakan</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Tidak ada prasetel untuk tag ini.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Kelola prasetel</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Pemakaian</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count pemakaian dalam %objects objek.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Tidak digunakan dalam konten pada pemindaian terakhir.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Belum ada pemindaian pemakaian.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Laporan pemakaian</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Tata letak dan teks</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data dan konten</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Perdagangan dan pemasaran</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Lainnya</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Pustaka tag kustom yang disisipkan penyunting ke dalam teks kaya. Aktifkan atau nonaktifkan tag untuk akses situs, atribut kelas, atau peran; konten tersimpan selalu ditampilkan dan tetap dapat disunting.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Penggunaan</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Cari</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Keadaan</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Saring</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Keluarga tag</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Semua (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tag, %on aktif</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Pemakaian dari pemindaian tanggal %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Jenis</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Sakelar</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Juga disimpan sebagai %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>set bawaan</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>tepercaya</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>persetujuan</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skrip</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Nonaktifkan</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aktifkan</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Tidak ada tag yang cocok dengan filter.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Akses situs ini tidak memiliki tag pustaka.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Pilihan untuk situs</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tag pustaka yang ditawarkan kepada penyunting</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Set bawaan pilihan, dengan tag yang diaktifkan dan dinonaktifkan di sini</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Semua tag pustaka, kecuali tag yang dinonaktifkan di sini</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Tanpa tag pustaka</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Tawarkan kepada penyunting hanya tag yang diberikan peran mereka (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Simpan</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Tag kustom mana yang dipakai konten yang diterbitkan. Pemindaian membaca versi saat ini dari setiap teks kaya dan tidak mengubah apa pun.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Pindai sekarang</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>pemakaian</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tag digunakan</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>dari %count teks kaya</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>tidak diketahui</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>digunakan tetapi dinonaktifkan</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tag yang tidak didefinisikan content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Tag tersebut ditampilkan sebagai teks biasa: ekstensi yang dihapus, atau nama yang berubah. Tambahkan alias atau definisinya. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Digunakan tetapi dinonaktifkan</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Yang tersimpan tetap ditampilkan dan dapat disunting; penyunting hanya tidak lagi ditawari tag ini untuk konten baru. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Daftar tag</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Dipindai %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objek</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias dari %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>pustaka</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>dinonaktifkan</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Konten tidak menggunakan tag kustom apa pun.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Belum ada pemindaian. Pindai sekarang, atau jalankan ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Pilihan untuk situs telah disimpan.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tag pustaka tidak dikenal.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Dengan "Tanpa tag pustaka" untuk situs, tidak ada tag yang bisa diaktifkan sendiri. Pilih dulu set bawaan atau semua tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag diaktifkan.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag dinonaktifkan.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Konten telah dipindai: %attributes atribut teks kaya, %uses pemakaian tag kustom.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Laporan tidak dapat disimpan di %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Penggunaan</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Pilih atribut kelas.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag diizinkan di %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag tidak lagi ditawarkan di %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Prasetel %id telah dihapus.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Prasetel %id telah disimpan.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Prasetel</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Tidak ada yang ditulis: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Pengaturan sudah menyatakan demikian; tidak ada yang ditulis.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Ditulis ke %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag kustom</translation>
     </message>
 </context>
 </TS>

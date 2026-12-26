@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>خُفیہ کاری</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>کسٹم ٹیگ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>رِچ ٹیکسٹٕک کسٹم ٹیگ براؤز کٔرِو، پیش نظارہ وٕچھِو تہٕ چالوٗ یا بند کٔرِو۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>توٚہہُنٛد آرڈَر %number آو حٲصِل کرنہٕ۔ اَمِچ تفصیل چھےٚ خُفیہ کٔرِتھ تھاونہٕ یِوان؛ سایِن اِن کٔرِتھ پٔرِو: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>چالوٗ کرنہٕ آمُت</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>بند کرنہٕ آمُت</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>طٔے شُدٕہ سیٹس منٛز</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>مَوادس منٛز اِستعمال</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>اِستعمال نہٕ</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>پرٛؠتھ حالَت</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>کسٹم ٹیگ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>پری سیٹ</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>پری سیٹ چھُ اَکہِ ٹیگُک وَصف قدرَن ہُنٛد ناو دِتھ سیٹ، مثلاً خَبردٲری باکس۔ مُدیرَن چھُ یہِ ٹیگس نَکھٕ میلان؛ محفوٗظ کرمٕژ عِبارت چھےٚ ٹیگ تہٕ اَمِکۍ قدر تھاوان، اَمہِ کِنۍ چھُنہٕ پری سیٹ ہٹاونہٕ سۭتۍ کانٛہہ عِبارت بَدلان۔</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>یِمَن ہٕنٛز ترتیبات</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>پرٛؠتھ سایِٹ ایکسیس (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ہٲوِو</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>پری سیٹ (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>صِرف ٹیگ %tag ۔</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>سٲری</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>پری سیٹ</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ٹیگ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>قدر</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ہٹٲوِو</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>وُنۍ چھُنہٕ کانٛہہ پری سیٹ۔</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>پری سیٹ رَلٲوِو یا بَدلٲوِو</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>شَناخت</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>لۄکٕٹۍ حرف، ہِنٛدسہٕ تہٕ اَنڈر سکور؛ موجوٗد شَناخت یِیہِ بَدلاونہٕ۔</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>لیبل</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>تَفصیٖل</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>وَصف ہٕنٛدۍ قدر</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>پرٛؠتھ سطرِ منٛز اَکھ name=value، مثلاً variant=warning ۔ پرٛؠتھ قدر چھُ پَنٕنِس وَصفس سۭتۍ جانچنہٕ یِوان۔</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ژارمٕژ ترتیباتن ہٕنٛدِس content.ini منٛز محفوٗظ۔ کُنہِ چیز لیکھنہٕ برونٛہہ یِیہِ تۄہہِ پَنٕنۍ تَصدیٖق کرنہٕ خٲطرٕ وَنُن۔</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>پری سیٹ محفوٗظ کٔرِو</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>کیا لیکھنہٕ آو</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>چالوٗ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>بند</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>لایو پریویو</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>سایِٹ ایکسیس کیو ٹیمپلیٹو تہٕ سٹایِل شیٖٹو سۭتۍ رینڈر کرمُت۔ کینٛہہ تہِ چھُنہٕ محفوٗظ گژھان۔</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ڈیزایِن</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>آ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>نہ</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ٹیگس اَندَر عِبارت</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>پریویو ہٲوِو</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>پرٛکاشَن موڈس منٛز پریویو</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>پرٛکاشَن</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>اَنہِ گٔٹہِ موڈس منٛز پریویو</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>اَنہِ گوٚٹ</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>تَعریٖف</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>خانٛدان</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>کَر پٮ۪ٹھہٕ</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>جاے</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>سطرِ اَندَر</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>بلاک</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>شٲمِل: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>طٔے شُدٕہ سیٹ</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>آوُٹ پُٹ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>یِتھٕ پٲٹھۍ تہِ محفوٗظ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>رَضامَندی پَردٕ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>بَروسہٕ مَند</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>خام HTML چھُ لیکھان؛ یہِ محفوٗظ کرنہٕ خٲطرٕ چھُ customtag/trusted ضروٗری۔</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>وَصف</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>قٕسم</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>طٔے شُدٕہ</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ضروٗری</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>چالوٗ تہٕ بند کٔرِو</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>یِمَن ترتیباتن خٲطرٕ بند کٔرِو</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>یِمَن ترتیباتن خٲطرٕ چالوٗ کٔرِو</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>کلاس وَصف</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>اِجازت</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>پیٚش نہٕ کرنہٕ یِوان</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>یَتہِ اِجازت دِیِو</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>یَتہِ مہٕ کٔرِو پیٚش</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>فہرستہِ روٚس کلاس وَصفس چھُ سایِٹُک پرٛؠتھ ٹیگ پیٚش یِوان کرنہٕ۔ اَتھ منٛز کانٛہہ ٹیگ پیٚش نہٕ کرنہٕ سۭتۍ چھےٚ اَمِچ فہرست سایِٹٕک باقٕے ٹیگو سۭتۍ شوٗروٗ گژھان۔</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>تُہنٛزِ تَصدیٖق پتہٕ INI اێڈِٹَر ذٔریعہ ژارمٕژ ترتیباتن ہٕنٛدِس content.ini منٛز لیکھنہٕ آمُت۔</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>کردار</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>مُدیرَن چھُ یہِ ٹیگ تَیلہِ پیٚش یِوان کرنہٕ ییٚلہِ تِہنٛدۍ کردارَو منٛزٕ اَکھ اَمِچ اِجازت دِیہِ۔</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>کردار چھِنہٕ یہِ فٲصلہٕ کران زِ مُدیرَن کُس ٹیگ پیٚش یِیہِ (سایِٹ خٲطرٕ چھُ یہِ اِنتخاب بند)۔</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>کردار</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>پالیسی</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>یہِ ٹیگ چھُ دِوان</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ٹیگ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>کٲنٛسہِ کردارس چھےٚ نہٕ customtag پالیسی۔</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>کردار تہٕ پالیسیہِ</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>اَتھ ٹیگس خٲطرٕ چھُنہٕ کانٛہہ پری سیٹ۔</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>پری سیٹ سَمبالِو</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>اِستعمال</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects آبجیکٹَن منٛز %count اِستعمال۔</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>پتمہِ سکینٕک مَوادس منٛز اِستعمال نہٕ۔</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>وُنۍ چھُنہٕ کانٛہہ اِستعمال سکین۔</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>اِستعمال رِپورٹ</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>لے آوُٹ تہٕ عِبارت</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>میڈیا</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ڈیٹا تہٕ مَواد</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>تِجارت تہٕ مارکیٹنگ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>باقٕے</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>کسٹم ٹیگن ہٕنٛز لایبریری یِم مُدیر رِچ ٹیکسٹس منٛز تھاوان چھِ۔ سایِٹ ایکسیس، کلاس وَصف یا کردار خٲطرٕ ٹیگ چالوٗ یا بند کٔرِو؛ محفوٗظ مَواد چھُ ہمیشہِ رینڈر گژھان تہٕ اَیڈِٹ کرنہٕ لایق روزان۔</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>اِستعمال</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ژھارُن</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالَت</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>فِلٹَر</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>خانٛدان</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>سٲری (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ٹیگ، %on چالوٗ</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date کہِ سکینہٕ پٮ۪ٹھہٕ اِستعمال۔</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>طَرَح</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>سُوِچ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases ناوٕ تہِ محفوٗظ</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>طٔے شُدٕہ سیٹ</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>بَروسہٕ مَند</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>رَضامَندی</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>سکرِپٹ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>بند کٔرِو</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>چالوٗ کٔرِو</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>کانٛہہ ٹیگ چھُنہٕ فِلٹرس سۭتۍ میلان۔</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>اَتھ سایِٹ ایکسیسس منٛز چھُنہٕ کانٛہہ لایبریری ٹیگ۔</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>سایِٹ خٲطرٕ اِنتخاب</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>مُدیرَن پیٚش کرنہٕ یِنہٕ وٲلۍ لایبریری ٹیگ</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>ژارمُت طٔے شُدٕہ سیٹ، یَتہِ چالوٗ تہٕ بند کرنہٕ آمٕتۍ ٹیگن سۭتۍ</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>پرٛؠتھ لایبریری ٹیگ، مَگر یَتہِ بند کرنہٕ آمٕتۍ ٹیگ نہٕ</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>کانٛہہ لایبریری ٹیگ نہٕ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>مُدیرَن صِرف تِم ٹیگ پیٚش کٔرِو یِمَن ہٕنٛز اِجازت تِہنٛدۍ کردار دِوان چھِ (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>محفوٗظ کٔرِو</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>شایِع مَواد کُس کسٹم ٹیگ چھُ اِستعمال کران۔ سکین چھُ پرٛؠتھ رِچ ٹیکسٹُک موجوٗدٕ ؤرژَن پَران تہٕ کینٛہہ تہِ چھُنہٕ بَدلان۔</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>وُنۍ سکین کٔرِو</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>اِستعمال</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>اِستعمال کرمٕتۍ ٹیگ</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count رِچ ٹیکسٹَو منٛز</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>نامعلوٗم</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>اِستعمال چھُ مَگر بند</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>تِم ٹیگ یِمَن content.ini تَعریٖف چھُنہٕ کران</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>تِم چھِ سادٕ عِبارت ہِش نظرِ یِوان: کانٛہہ ہٹاونہٕ آمُت ایکسٹینشَن، یا بَدلیومُت ناو۔ عرفی ناو یا تَعریٖف رَلٲوِو۔ %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>اِستعمال چھُ مَگر بند</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>محفوٗظ مَواد چھُ وُنہِ رینڈر گژھان تہٕ اَیڈِٹ ہیٚکان گٔژھِتھ؛ صِرف چھِ مُدیرَن نَوِس مَوادس خٲطرٕ یِم ٹیگ پیٚش نہٕ یِوان۔ %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ٹیگ</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date سکین کرنہٕ آمُت۔</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>آبجیکٹ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag سُنٛد عرفی ناو</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>لایبریری</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>بند کرنہٕ آمُت</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>مَواد چھُنہٕ کانٛہہ کسٹم ٹیگ اِستعمال کران۔</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>وُنۍ چھُنہٕ کانٛہہ سکین۔ وُنۍ سکین کٔرِو، یا ./console exp:customtag:scan --save چلٲوِو۔</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>سایِٹ خٲطرٕ اِنتخاب آے محفوٗظ کرنہٕ۔</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>نامعلوٗم لایبریری ٹیگ۔</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>سایِٹ خٲطرٕ "کانٛہہ لایبریری ٹیگ نہٕ" آسنہٕ وِزِ ہیٚکہِ نہٕ کانٛہہ ٹیگ کُنُے چالوٗ گٔژھِتھ۔ گۄڈٕ طٔے شُدٕہ سیٹ یا پرٛؠتھ ٹیگ ژٲرِو۔</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag چھُ چالوٗ۔</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag چھُ بند۔</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>مَواد آو سکین کرنہٕ: %attributes رِچ ٹیکسٹ وَصف، کسٹم ٹیگن ہٕنٛدۍ %uses اِستعمال۔</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>رِپورٹ ہیٚچ نہٕ %file منٛز تھاونہٕ یِتھ۔</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>اِستعمال</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>کلاس وَصف ژٲرِو۔</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag چھُ %attribute منٛز اِجازت۔</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag چھُنہٕ وُنۍ %attribute منٛز پیٚش یِوان کرنہٕ۔</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>پری سیٹ %id آو ہٹاونہٕ۔</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>پری سیٹ %id آو محفوٗظ کرنہٕ۔</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>پری سیٹ</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>کینٛہہ تہِ آو نہٕ لیکھنہٕ: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ترتیباتو اوس گۄڈے یہِ وَنان؛ کینٛہہ تہِ آو نہٕ لیکھنہٕ۔</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file منٛز لیکھنہٕ آمُت۔</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>کسٹم ٹیگ</translation>
     </message>
 </context>
 </TS>

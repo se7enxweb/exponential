@@ -90,6 +90,11 @@ for a number). Double-clicking a tag opens the dialog again. Imports, the conten
 three forms and its output: [the custom tags](../../customtags/README.md); the rules are in the
 [definition reference](../../reference/custom-tag-definition.md#12-the-stored-form-ezxml).
 
+The same settings are written from **Setup > Custom tags** (`customtag/catalog`, policy `customtag/manage`): browse
+the tags by family, preview each one in the site's design in light and dark mode, switch it on or off per siteaccess,
+class attribute or role, see which tags the content uses (`./console exp:customtag:scan`) and manage presets. See
+[Setup > Custom tags](custom-tag-admin.md).
+
 ## Outputs
 
 The same stored tag renders for different readers. The output context decides which template is used:
@@ -149,6 +154,7 @@ enabling, consent providers, schema.org mappings and scripts) and the survey (Se
 
 - [The custom tag library in CI](custom-tag-library-ci.md): the sharded tests, the WCAG 2.2 AA check, the
   translation check and the 45,000-tag smoke test
+- [Setup > Custom tags: catalog, live previews, switching, usage and presets](custom-tag-admin.md)
 - [Custom tag definition reference](../../reference/custom-tag-definition.md)
 - [The custom tags, one page each](../../customtags/README.md)
 - [Custom tags: the developer guide](../../guides/custom-tags-developer.md)
