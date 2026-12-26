@@ -76,4 +76,19 @@
         <translation type="unfinished"></translation>
     </message>
 </context>
+<context>
+    <name>design/standard/content/datatype/customtag</name>
+    <message>
+        <source>Load from %provider</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This content cannot be shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This content is hosted by %provider. When you load it, %provider receives data about your visit.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
 </TS>
