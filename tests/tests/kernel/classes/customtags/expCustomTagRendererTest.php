@@ -275,38 +275,51 @@ class expCustomTagRendererTest extends eZXMLTextTestCase
         $this->assertFalse( expCustomTagContext::linksAssets( 'feed' ) );
     }
 
-    /** CT-10 */
-    public function testLargeLibrarySchemaIsLazy()
+    /** CT-10: with 45,000 listed tags the public Schema['custom']['customAttributes'] is the same plain array as
+     *  the content.ini loop of earlier releases gives (read directly, isset, foreach, count), from the compiled cache */
+    public function testLargeLibrarySchemaPropertyIsUnchanged()
     {
         $ini = eZINI::instance( 'content.ini' );
         $saved = $ini->variable( 'CustomTagSettings', 'AvailableCustomTags' );
         $tags = $saved;
-        for ( $i = 0; $i <= eZXMLSchema::EAGER_CUSTOM_TAG_LIMIT; $i++ )
-            $tags[] = 'lazy_tag_' . $i;
+        for ( $i = 0; $i < 45000; $i++ )
+            $tags[] = 'bulk_tag_' . $i;
+        $ini->setVariable( 'bulk_tag_7', 'CustomAttributes', array( 'colour', 'size' ) );
         $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', $tags );
         try
         {
-            $eager = new eZXMLSchema();
-            $this->assertTrue( $eager->LazyCustomAttributes );
-            $this->assertSame( array(), $eager->Schema['custom']['customAttributes'], 'nothing read up front' );
+            $expected = array();
+            foreach ( $tags as $tag )
+            {
+                $avail = $ini->hasVariable( $tag, 'CustomAttributes' ) ? $ini->variable( $tag, 'CustomAttributes' ) : array();
+                $expected[$tag] = is_array( $avail ) && count( $avail ) ? $avail : array();
+            }
+            foreach ( array( 'first, compiles', 'second, from the cache' ) as $round )
+            {
+                $schema = new eZXMLSchema();
+                $property = $schema->Schema['custom']['customAttributes'];
+                $this->assertIsArray( $property, $round );
+                $this->assertSame( $expected, $property, $round );
+                $this->assertCount( count( $expected ), $property, $round );
+                $this->assertTrue( isset( $schema->Schema['custom']['customAttributes']['bulk_tag_44999'] ), $round );
+                $this->assertSame( array( 'colour', 'size' ), $schema->Schema['custom']['customAttributes']['bulk_tag_7'], $round );
+                $this->assertSame( $ini->variable( 'factbox', 'CustomAttributes' ), $schema->Schema['custom']['customAttributes']['factbox'], $round );
+                $seen = 0;
+                foreach ( $schema->Schema['custom']['customAttributes'] as $name => $attributes )
+                    $seen++;
+                $this->assertSame( count( $expected ), $seen, $round );
+            }
             $dom = new DOMDocument();
             $element = $dom->createElement( 'custom' );
             $element->setAttribute( 'name', 'factbox' );
-            $this->assertSame( $ini->variable( 'factbox', 'CustomAttributes' ), $eager->customAttributes( $element ) );
-            $element->setAttribute( 'name', 'lazy_tag_3' );
-            $this->assertSame( array(), $eager->customAttributes( $element ) );
-            $this->assertTrue( $eager->exists( $element ) );
-            $element->setAttribute( 'name', 'factbox' );
-            $eager = new eZXMLSchema();
-            $eager->addCustomAttribute( $element, 'extra' );
-            $this->assertSame( array_merge( (array)$ini->variable( 'factbox', 'CustomAttributes' ), array( 'extra' ) ), $eager->customAttributes( $element ) );
+            $schema->addCustomAttribute( $element, 'extra' );
+            $this->assertSame( array_merge( (array)$ini->variable( 'factbox', 'CustomAttributes' ), array( 'extra' ) ), $schema->customAttributes( $element ) );
             $element->setAttribute( 'name', 'not_listed' );
-            $this->assertSame( array(), $eager->customAttributes( $element ) );
+            $this->assertSame( array(), $schema->customAttributes( $element ) );
         }
         finally
         {
             $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', $saved );
         }
-        $this->assertFalse( ( new eZXMLSchema() )->LazyCustomAttributes, 'a site of today reads them up front, as always' );
     }
 }

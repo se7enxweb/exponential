@@ -460,6 +460,32 @@ class expCustomTagRegistry
     }
 
     /**
+     * eZXMLSchema's Schema['custom']['customAttributes'] for a tag list: for every listed tag its CustomAttributes[]
+     * (an empty array when it has none), exactly as eZXMLSchema builds it from content.ini, kept in the compiled
+     * cache so a library of thousands of tags gives it with one include.
+     *
+     * @param eZINI $ini content.ini
+     * @param array $tagList [CustomTagSettings] AvailableCustomTags[]
+     * @return array tag name => attribute names
+     */
+    public static function schemaCustomAttributes( eZINI $ini, array $tagList )
+    {
+        $file = self::cacheDirectory() . self::signature( $ini ) . '/schema-' . md5( count( $tagList ) . "\n" . implode( "\n", $tagList ) ) . '.php';
+        $cached = self::readFile( $file );
+        if ( is_array( $cached ) )
+            return $cached;
+        $attributes = array();
+        foreach ( $tagList as $tag )
+        {
+            $avail = $ini->hasVariable( $tag, 'CustomAttributes' ) ? $ini->variable( $tag, 'CustomAttributes' ) : array();
+            $attributes[$tag] = is_array( $avail ) && count( $avail ) ? $avail : array();
+        }
+        if ( is_dir( dirname( $file ) ) || eZDir::mkdir( dirname( $file ), false, true ) )
+            self::writeFile( $file, $attributes );
+        return $attributes;
+    }
+
+    /**
      * Removes every compiled cache (ezcache --clear-id=customtags, and with --clear-tag=ini).
      */
     public static function clearCache( $cacheItem = null )
