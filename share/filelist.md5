@@ -3926,7 +3926,7 @@ dfbe5b08839ffcb2e80c97a9356c1f21  doc/eng-us/bc/6.0/trash.md
 69d804d80e2da3a6139cf129f4fba8de  doc/eng-us/bc/6.0/user-account-approval.md
 7928239ba6369a6bb899ee998ce94b05  doc/eng-us/bc/6.0/user-password-change.md
 e37c2dcbaa794657ef0b6ade79057808  doc/eng-us/bc/6.0/velocity-engine-upgrade-notes.md
-6e6753dbda02e4ac263ac4173097729e  doc/eng-us/bc/6.0/velocity-engines.md
+8386010a1268115a71603f8653ec5bc7  doc/eng-us/bc/6.0/velocity-engines.md
 308dc577e917e96bd27c826e958d21b4  doc/eng-us/bc/6.0/velocity-ondisk-layout.md
 65a2f3ec93ee202f7c34571c0a139f3b  doc/eng-us/bc/6.0/velocity-protocols.md
 4a126e058dbc83024b374941e06092ab  doc/eng-us/bc/6.0/view-count-multi-site.md
@@ -26720,7 +26720,7 @@ a6b32c02eac02ad5e5f60eeebec0f065  kernel/classes/expuserloginintegrity.php
 6fb8f6b64b7e60deac1a6bebb78502f4  kernel/classes/expvelocity.php
 19e11caccded54f40d509fb860ec029e  kernel/classes/expvelocityconfig.php
 c6d0dd156c86b1fa03d195490e8603ba  kernel/classes/expvelocityconfiglayout.php
-9a87b3a968f4bd7ba47320e3ac39aed5  kernel/classes/expvelocitydeploy.php
+67de20abb907790bf951882b97e815b4  kernel/classes/expvelocitydeploy.php
 d4a33999bc67e09109fbc95799795fe4  kernel/classes/expvelocityfrankenphp.php
 5651f9df3e33e698bd1dd080c379ef12  kernel/classes/expvelocityfrankenphpinstaller.php
 e390716f8c889a9f43929c077f85fe9f  kernel/classes/expvelocitymarkers.php
@@ -28035,7 +28035,7 @@ fd2468fc8e88da5a5e25f645c9b22a45  kernel/private/classes/commands/upgradestatus.
 87746228d18ed6cf18f1e7948ad5cb70  kernel/private/classes/commands/userpasswordchangerequired.php
 b4a05feb6a5b466c42d5de310c2eee7f  kernel/private/classes/commands/velocity-router.php
 b0dccafc2de70cab241afeb172b2c516  kernel/private/classes/commands/velocity-warmup.php
-45ee42844ceeb087db1a2e47fde98f32  kernel/private/classes/commands/velocity.php
+98cced9144557c2db332ba79494b9d03  kernel/private/classes/commands/velocity.php
 459ade5685b7da3718f61d04bfc8f83a  kernel/private/classes/commands/verify_aliases.php
 53b1ff93104b579524e588101c979484  kernel/private/classes/commands/warm.php
 9bba090c1bd7169977da1371e6055c3f  kernel/private/classes/commands/webserver.php
@@ -29699,7 +29699,7 @@ c80250dec48448bcda0865588dfc740c  settings/twig.ini
 f23fe66b3019c3e623ade3854c3af1c5  settings/units.ini
 d18066c0d4642ba0efa94a79b8765a5d  settings/upgrade.ini
 a053b7b38c86a24626be0de5c4370c9c  settings/upload.ini
-afcfaf8a2c01707a9cd2d9376fbd85d0  settings/velocity.ini
+66165ab2b88e28d3a8f1175642135a7c  settings/velocity.ini
 99ba14e3ae84b81321aa9670447764e8  settings/viewcache.ini
 6b0d7027cd5f03b0b476e7b52023db28  settings/webdav.ini
 38b904d75d6c87157a8e9d252efccab2  settings/wordmatch.ini
@@ -34283,3 +34283,4 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 19222392f1486c08856c6e6e4368ebc8  kernel/private/classes/expautoloadoverridesdoctor.php
 6563690383c12b187eaa50b9db03a192  tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php
 e8bef6f03a2aaa045ca11d235985f015  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
+f46f105961f34b33d2de191acd3f1fe9  tests/tests/kernel/classes/expVelocityDeployVccInstancesTest.php
