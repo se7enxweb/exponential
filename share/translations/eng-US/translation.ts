@@ -88747,4 +88747,41 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Option texts of basket and order items (e.g. an engraving)</translation>
     </message>
 </context>
+<!-- Custom tag family: layout -->
+<context>
+    <name>design/standard/content/datatype/customtag</name>
+    <message>
+        <source>Section break</source>
+        <translation>Section break</translation>
+    </message>
+    <message>
+        <source>Read more</source>
+        <translation>Read more</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Step %current of %total</source>
+        <translation>Step %current of %total</translation>
+    </message>
+    <message>
+        <source>Back to top</source>
+        <translation>Back to top</translation>
+    </message>
+    <message>
+        <source>On this page</source>
+        <translation>On this page</translation>
+    </message>
+    <message>
+        <source>Contents</source>
+        <translation>Contents</translation>
+    </message>
+    <message>
+        <source>Print this page</source>
+        <translation>Print this page</translation>
+    </message>
+</context>
+<!-- End of custom tag family: layout -->
 </TS>

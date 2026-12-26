@@ -1,0 +1,3 @@
+{* Library tag divider (content.ini [divider], family layout): a horizontal line that separates two parts of the text, with an optional label.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+{if $customtag.attr.label|ne( '' )}<div class="exp-tag exp-tag-divider exp-tag-divider--{$customtag.attr.variant} exp-tag-divider--spacing-{$customtag.attr.spacing}" data-exp-tag="divider" role="separator"><span class="exp-tag-divider__label">{$customtag.attr.label}</span></div>{else}<hr class="exp-tag exp-tag-divider exp-tag-divider--{$customtag.attr.variant} exp-tag-divider--spacing-{$customtag.attr.spacing}" data-exp-tag="divider" />{/if}{$customtag.assets}

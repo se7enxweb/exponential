@@ -1,0 +1,3 @@
+{* Library tag responsive_collapsible (content.ini [responsive_collapsible], family layout): a section that is open on large screens and collapsed behind its summary on small ones.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<details class="exp-tag exp-tag-responsive-collapsible exp-tag-responsive-collapsible--breakpoint-{$customtag.attr.breakpoint}" data-exp-tag="responsive_collapsible" open><summary class="exp-tag-responsive-collapsible__summary">{$customtag.attr.title}</summary><div class="exp-tag-responsive-collapsible__body">{$content}</div></details>{$customtag.assets}

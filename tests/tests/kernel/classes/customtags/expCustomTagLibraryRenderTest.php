@@ -61,6 +61,9 @@ class expCustomTagLibraryRenderTest extends eZXMLTextTestCase
             if ( !in_array( $definition->name(), $schema->Schema['custom']['tagList'], true ) )
                 $schema->Schema['custom']['tagList'][] = $definition->name();
             $schema->Schema['custom']['customAttributes'][$definition->name()] = $definition->storableAttributeNames();
+            // inline tags render inside their paragraph, as with the installation's IsInline[] settings
+            if ( $definition->inline() === true )
+                $schema->Schema['custom']['isInline'][$definition->name()] = 'true';
         }
     }
 

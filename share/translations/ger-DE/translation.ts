@@ -96312,4 +96312,41 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Das Attribut „%name“ hat das falsche Format.</translation>
     </message>
 </context>
+<!-- Custom tag family: layout -->
+<context>
+    <name>design/standard/content/datatype/customtag</name>
+    <message>
+        <source>Section break</source>
+        <translation>Abschnittswechsel</translation>
+    </message>
+    <message>
+        <source>Read more</source>
+        <translation>Weiterlesen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>Step %current of %total</source>
+        <translation>Schritt %current von %total</translation>
+    </message>
+    <message>
+        <source>Back to top</source>
+        <translation>Nach oben</translation>
+    </message>
+    <message>
+        <source>On this page</source>
+        <translation>Auf dieser Seite</translation>
+    </message>
+    <message>
+        <source>Contents</source>
+        <translation>Inhalt</translation>
+    </message>
+    <message>
+        <source>Print this page</source>
+        <translation>Diese Seite drucken</translation>
+    </message>
+</context>
+<!-- End of custom tag family: layout -->
 </TS>
