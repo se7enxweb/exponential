@@ -99,13 +99,15 @@ sagt, warum.
 Bericht im Cache-Verzeichnis (`customtags-usage.json`). Derselbe Scan auf der Kommandozeile:
 
 ```
-./console exp:customtag:scan                     # eine Tabelle
-./console exp:customtag:scan --format=json       # der Bericht (Schema exp-customtag-usage/1)
+./console exp:customtag:scan --usage             # der Verwendungsbericht als Tabelle
+./console exp:customtag:scan --usage --json      # der Verwendungsbericht als JSON (Schema exp-customtag-usage/1)
 ./console exp:customtag:scan --save              # auch für die Admin-Seite behalten
 ./console exp:customtag:scan --fail-on-unknown   # Exit 1, wenn ein unbekannter Tag verwendet wird (Prüfung nach einem Upgrade)
 ```
 
-Der Scan liest nur. Er verwendet die Einstellungen des Siteaccess, für den er läuft (`--siteaccess=<name>`).
+Der Scan liest nur. Er verwendet die Einstellungen des Siteaccess, für den er läuft (`--siteaccess=<name>`). Ohne
+`--usage`, `--save` oder `--fail-on-unknown` listet der Befehl stattdessen die Attribute und Beispielwerte jedes Tags
+auf, siehe [Entwicklerhandbuch](../../anleitungen/custom-tags-entwickler.md#herausfinden-was-inhalte-verwenden).
 
 ## Presets (Voreinstellungen)
 

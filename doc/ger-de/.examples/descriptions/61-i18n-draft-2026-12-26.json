@@ -1,0 +1,70 @@
+{
+    "command:expi18ndraft": {
+        "en": "Bring new source strings into every catalogue of a translation directory: machine-drafted with the glossary, or from worklists a translator filled in, checked by the rules of TRANSLATING.md before anything is written; --check for CI",
+        "de": "Bringt neue Quelltexte in jeden Katalog eines Übersetzungsverzeichnisses: maschinell entworfen mit dem Glossar oder aus Arbeitslisten, die eine Übersetzerin ausgefüllt hat, und nach den Regeln von TRANSLATING.md geprüft, bevor etwas geschrieben wird; --check für CI"
+    },
+    "command:expi18ndraft --batch": {
+        "en": "With translate: strings per request (default [TranslationDraftSettings] BatchSize)",
+        "de": "Mit translate: Texte je Anfrage (Vorgabe [TranslationDraftSettings] BatchSize)"
+    },
+    "command:expi18ndraft --catalogue": {
+        "en": "The translation directory, relative to the installation (default share/translations)",
+        "de": "Das Übersetzungsverzeichnis, relativ zur Installation (Vorgabe share/translations)"
+    },
+    "command:expi18ndraft --check": {
+        "en": "With status: exit 1 when a string is missing or breaks a rule in a catalogue",
+        "de": "Mit status: Exit 1, wenn einem Katalog ein Text fehlt oder ein Text eine Regel verletzt"
+    },
+    "command:expi18ndraft --dry-run": {
+        "en": "Check and count, write nothing",
+        "de": "Prüfen und zählen, nichts schreiben"
+    },
+    "command:expi18ndraft --engine": {
+        "en": "With translate: expai (default, i18n.ini [TranslationDraftSettings] Engine) or custom (EngineClass)",
+        "de": "Mit translate: expai (Vorgabe, i18n.ini [TranslationDraftSettings] Engine) oder custom (EngineClass)"
+    },
+    "command:expi18ndraft --from": {
+        "en": "With import: the directory of the filled worklists",
+        "de": "Mit import: das Verzeichnis der ausgefüllten Arbeitslisten"
+    },
+    "command:expi18ndraft --input": {
+        "en": "The strings: a JSON list of { context, source, comment }, or TSV (context TAB source [TAB comment])",
+        "de": "Die Texte: eine JSON-Liste von { context, source, comment } oder TSV (context TAB source [TAB comment])"
+    },
+    "command:expi18ndraft --jobs": {
+        "en": "With translate: catalogues translated at the same time (default [TranslationDraftSettings] Jobs)",
+        "de": "Mit translate: Kataloge, die gleichzeitig übersetzt werden (Vorgabe [TranslationDraftSettings] Jobs)"
+    },
+    "command:expi18ndraft --locale": {
+        "en": "Only these catalogues, comma separated (ger-DE,fre-FR)",
+        "de": "Nur diese Kataloge, durch Kommas getrennt (ger-DE,fre-FR)"
+    },
+    "command:expi18ndraft --model": {
+        "en": "With translate and expai: the model alias (default: [TranslationDraftSettings] Model, else expai's default)",
+        "de": "Mit translate und expai: der Modell-Alias (Vorgabe: [TranslationDraftSettings] Model, sonst das Standardmodell von expai)"
+    },
+    "command:expi18ndraft --out": {
+        "en": "With export: the directory of the worklists; with translate: also keep the drafts there",
+        "de": "Mit export: das Verzeichnis der Arbeitslisten; mit translate: die Entwürfe zusätzlich dort behalten"
+    },
+    "command:expi18ndraft --replace": {
+        "en": "Change finished translations too (default: a finished translation that passes the checks stays)",
+        "de": "Auch fertige Übersetzungen ändern (Vorgabe: eine fertige Übersetzung, die die Prüfungen besteht, bleibt)"
+    },
+    "ini:settings/i18n.ini [TranslationDraftSettings] BatchSize": {
+        "en": "Strings per request, and the most tokens of an answer",
+        "de": "Texte je Anfrage und die meisten Tokens einer Antwort"
+    },
+    "ini:settings/i18n.ini [TranslationDraftSettings] Jobs": {
+        "en": "Catalogues drafted at the same time (separate processes, one catalogue each)",
+        "de": "Kataloge, die gleichzeitig entworfen werden (getrennte Prozesse, je einer pro Katalog)"
+    },
+    "ini:settings/i18n.ini [TranslationDraftSettings] Model": {
+        "en": "The expai model alias; empty: expai's default model",
+        "de": "Der Modell-Alias von expai; leer: das Standardmodell von expai"
+    },
+    "ini:settings/i18n.ini [TranslationDraftSettings] Engine": {
+        "en": "./console exp:i18n:draft brings new source strings (custom tag labels and help, a\nsite's own strings) into every catalogue of a translation directory, drafted by a\nmachine engine with the glossary and checked by the rules of\nshare/translations/TRANSLATING.md before anything is written\n(doc/eng-us/translation-drafts.md). The shared glossary is\nshare/translations/glossary.json, plus the glossary of each language's GUIDE.md.\n\nexpai: the model provider of Exponential Intelligence (the expai extension,\n       its provider and key are set up in expai.ini)\ncustom: the class of EngineClass (implements expI18nDraftEngine; its\n       constructor receives this group)",
+        "de": "./console exp:i18n:draft bringt neue Quelltexte (Beschriftungen und Hilfe von Custom-Tags, eigene\nTexte einer Website) in jeden Katalog eines Übersetzungsverzeichnisses, maschinell entworfen\nmit dem Glossar und nach den Regeln von share/translations/TRANSLATING.md geprüft,\nbevor etwas geschrieben wird (doc/eng-us/translation-drafts.md). Das gemeinsame Glossar ist\nshare/translations/glossary.json, dazu das Glossar im GUIDE.md jeder Sprache.\n\nexpai: der Modellanbieter von Exponential Intelligence (die Extension expai; Anbieter\n       und Schlüssel werden in expai.ini eingerichtet)\ncustom: die Klasse in EngineClass (implementiert expI18nDraftEngine; ihr Konstruktor\n       erhält diese Gruppe)"
+    }
+}

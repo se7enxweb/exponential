@@ -3,7 +3,7 @@
 /**
  * File containing the expcustomtagscan.php script: the exp:customtag:scan command.
  *
- * Which custom tags the published content uses; see doc/eng-us/features/6.0/custom-tag-admin.md.
+ * The custom tags stored content uses; see doc/eng-us/guides/custom-tags-developer.md.
  *
  * @alias exp:customtag:scan
  *

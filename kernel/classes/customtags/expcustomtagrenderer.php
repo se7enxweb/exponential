@@ -88,6 +88,7 @@ class expCustomTagRenderer
         $state['count']++;
 
         $consent = false;
+        $facade = null;
         if ( $definition->get( 'consent' ) !== '' )
         {
             $facade = expCustomTagConsent::facade( $definition->get( 'consent' ), $typedValues );
@@ -97,13 +98,15 @@ class expCustomTagRenderer
                 foreach ( $facade as $key => $value )
                     $consent[$key] = expCustomTagEscaper::html( $value );
             }
+            // the facade's texts, translated here so the shared template carries none of its own
+            $consent = expCustomTagConsent::texts( $consent, $facade ? (string)$facade['provider_name'] : '' );
         }
 
         $customtag = array(
             'name' => expCustomTagEscaper::html( $name ),
             'tag' => $tag,
             'alias' => $alias,
-            'label' => expCustomTagEscaper::html( $definition->label() ),
+            'label' => expCustomTagEscaper::html( $definition->translatedLabel() ),
             'family' => $definition->get( 'family', '' ),
             'context' => $context,
             'attr' => $printable,
@@ -113,7 +116,9 @@ class expCustomTagRenderer
             'assets' => expCustomTagAssets::html( $definition, $context, $state['emitted'] ),
             'jsonld' => $context === 'web' ? self::jsonLd( $definition, $typedValues, $element, $consent ? $facade : null ) : '',
             'consent' => $consent,
+            'consent_unavailable' => $definition->get( 'consent' ) !== '' ? expCustomTagConsent::text( 'This content cannot be shown.' ) : '',
             'interactive' => $definition->isInteractive(),
+            'data' => self::providedData( $definition, $typedValues, $context ),
         );
 
         if ( $context !== 'web' && in_array( $context, $definition->get( 'outputs', array() ), true ) )
@@ -124,6 +129,29 @@ class expCustomTagRenderer
             $template = $tag;
 
         return array( 'template_name' => $template, 'tpl_vars' => array( 'customtag' => $customtag ) );
+    }
+
+    /**
+     * The data of the tag's DataProvider= class (expCustomTagDataProvider), an empty array without one.
+     *
+     * @param expCustomTagDefinition $definition
+     * @param array $values
+     * @param string $context
+     * @return array
+     */
+    public static function providedData( expCustomTagDefinition $definition, array $values, $context )
+    {
+        $class = (string)$definition->get( 'data_provider', '' );
+        if ( $class === '' )
+            return array();
+        if ( !class_exists( $class ) || !is_subclass_of( $class, 'expCustomTagDataProvider' ) )
+        {
+            if ( class_exists( 'eZDebug' ) )
+                eZDebug::writeWarning( "Custom tag '" . $definition->name() . "': DataProvider $class is not an expCustomTagDataProvider", __METHOD__ );
+            return array();
+        }
+        $data = call_user_func( array( $class, 'provide' ), $definition, $values, $context );
+        return is_array( $data ) ? $data : array();
     }
 
     /**

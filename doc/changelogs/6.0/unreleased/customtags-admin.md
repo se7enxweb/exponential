@@ -11,8 +11,8 @@
   attribute (`ClassAttributeLibraryTags[]`), the roles that grant it with `customtag/use`, its presets and its uses.
 - Added: every change is written to `content.ini` through the INI editor (line by line, with a backup) after
   "Verify it's you" (the group `system`); the message shows the lines written.
-- Added: `./console exp:customtag:scan` and the usage report `customtag/usage`: uses and objects per tag, tags
-  `content.ini` does not define, aliases, and library tags used but switched off (`--format=json`, `--save`,
+- Added: `./console exp:customtag:scan --usage` and the usage report `customtag/usage`: uses and objects per tag, tags
+  `content.ini` does not define, aliases, and library tags used but switched off (`--json`, `--save`,
   `--fail-on-unknown`). Read only.
 - Added: presets of library tags, one section `[CustomTagPreset_<id>]` of `content.ini` each (`Tag`, `Label`,
   `Description`, `AttributeValues[]`), checked against the tag's attributes and managed on `customtag/presets`;

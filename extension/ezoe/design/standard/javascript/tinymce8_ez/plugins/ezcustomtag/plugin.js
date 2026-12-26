@@ -87,7 +87,8 @@
         var buildStyle = function ( values ) {
             var map = editor.options.get( 'ez_custom_attribute_style_map' ), style = '';
             Object.keys( values ).forEach( function ( key ) {
-                if ( map[key] && /(margin|border|padding|width|height)/.test( map[key] ) )
+                // only a plain length or color goes into the style (never ; ( ) : or quotes from a value)
+                if ( map[key] && /(margin|border|padding|width|height)/.test( map[key] ) && /^[0-9A-Za-z.%# -]{1,40}$/.test( String( values[key] ) ) )
                     style += map[key] + ': ' + values[key] + '; ';
             } );
             return style.trim();
@@ -101,18 +102,18 @@
                 attrs += ' style="' + escapeHtml( style ) + '"';
 
             if ( definition.inline === 'image' )
-                return '<img src="' + escapeHtml( definition.icon ) + '" class="ezoeItemCustomTag ' + definition.name + '"' + attrs + ' width="22" height="22" />';
+                return '<img src="' + escapeHtml( definition.icon ) + '" class="ezoeItemCustomTag ' + escapeHtml( definition.name ) + '"' + attrs + ' width="22" height="22" />';
 
             if ( definition.inline )
             {
                 var tag = definition.name === 'underline' ? 'u' : 'span';
-                return '<' + tag + ' class="ezoeItemCustomTag ' + definition.name + '"' + attrs + '>' + ( content || definition.name ) + '</' + tag + '>';
+                return '<' + tag + ' class="ezoeItemCustomTag ' + escapeHtml( definition.name ) + '"' + attrs + '>' + ( content || escapeHtml( definition.name ) ) + '</' + tag + '>';
             }
 
             // An empty block tag gets a paragraph with the tag name, eZOEInputParser::structHandlerParagraph()
             // removes exactly that placeholder again when saving
-            return '<div class="ezoeItemCustomTag ' + definition.name + '"' + attrs + '>' +
-                   ( content && /^\s*<(p|h[1-6]|ul|ol|table|pre|div)\b/i.test( content ) ? content : '<p>' + ( content || definition.name ) + '</p>' ) +
+            return '<div class="ezoeItemCustomTag ' + escapeHtml( definition.name ) + '"' + attrs + '>' +
+                   ( content && /^\s*<(p|h[1-6]|ul|ol|table|pre|div)\b/i.test( content ) ? content : '<p>' + ( content || escapeHtml( definition.name ) ) + '</p>' ) +
                    '</div>';
         };
 
@@ -122,7 +123,7 @@
             dom.setAttrib( el, 'style', style || null );
         };
 
-        var openDialog = function ( target ) {
+        var openClassicDialog = function ( target ) {
             // content.ini [CustomTagSettings] IsHidden[]: not offered, except the hidden tag being edited
             // (LoveStack commit e21ef46691, Copyright (C) Mugo Web, GPL v2)
             var targetName = target ? getTagName( target ) : '';
@@ -227,6 +228,119 @@
             var current = ( target && getDefinition( getTagName( target ) ) ) || list[0];
             editor.windowManager.open( spec( current, initialData( current ) ) );
         };
+
+
+        // ------------------------------------------------------------------ custom tag catalog
+        // ezoe.ini [EditorSettings] CustomTagCatalog: the shared catalog (javascript/customtags/exp-customtag-catalog.js)
+        // with search, families, favorites, recently used, live preview and typed attribute widgets; the classic
+        // dialog above stays the fallback. CustomTagSlashInsert: / in an empty paragraph opens it.
+        if ( !editor.options.isRegistered( 'ez_settings' ) )
+            editor.options.register( 'ez_settings', { processor: 'object', default: {} } );
+
+        var catalogSettings = function () {
+            var settings = editor.options.get( 'ez_settings' ) || {};
+            return settings.customtag_catalog && settings.customtag_catalog.enabled && settings.customtag_catalog.script ? settings.customtag_catalog : null;
+        };
+
+        var loadAsset = function ( url, isScript ) {
+            var registry = window.expCustomTagCatalogAssets = window.expCustomTagCatalogAssets || {};
+            if ( registry[url] )
+                return registry[url];
+            registry[url] = new Promise( function ( resolve, reject ) {
+                var node = document.createElement( isScript ? 'script' : 'link' );
+                if ( isScript )
+                    node.src = url;
+                else
+                {
+                    node.rel = 'stylesheet';
+                    node.href = url;
+                }
+                node.onload = function () { resolve(); };
+                node.onerror = function () { delete registry[url]; reject( new Error( 'Could not load ' + url ) ); };
+                document.head.appendChild( node );
+            } );
+            return registry[url];
+        };
+
+        var catalogClient = null;
+        var loadCatalog = function () {
+            var s = catalogSettings();
+            if ( !s )
+                return Promise.reject( new Error( 'The custom tag catalog is disabled.' ) );
+            if ( catalogClient )
+                return Promise.resolve( catalogClient );
+            return Promise.all( [ loadAsset( s.stylesheet, false ), loadAsset( s.script, true ) ] ).then( function () {
+                var settings = editor.options.get( 'ez_settings' ) || {};
+                catalogClient = catalogClient || window.ExpCustomTagCatalog.create( {
+                    ezjscoreUrl: settings.ezjscore_url,
+                    formToken: settings.form_token,
+                    classAttribute: editor.getElement() ? editor.getElement().getAttribute( 'data-exp-customtag-field' ) || '' : '',
+                    previewStylesheet: s.preview_stylesheet,
+                    language: editor.options.get( 'language' ) || document.documentElement.lang
+                } );
+                return catalogClient;
+            } );
+        };
+
+        var openDialog = function ( target ) {
+            if ( !catalogSettings() )
+                return openClassicDialog( target );
+            var bookmark = editor.selection.getBookmark( 2, true );
+            var restore = function () {
+                editor.focus();
+                editor.selection.moveToBookmark( bookmark );
+            };
+            loadCatalog().then( function ( client ) {
+                if ( target )
+                {
+                    client.edit( {
+                        name: getTagName( target ),
+                        inline: target.nodeName !== 'DIV',
+                        values: parseCustomAttributes( target.getAttribute( 'customattributes' ) ),
+                        text: target.textContent || '',
+                        onCancel: restore,
+                        onSubmit: function ( tag, values ) {
+                            restore();
+                            editor.undoManager.transact( function () {
+                                updateElement( target, values );
+                            } );
+                            editor.nodeChanged();
+                        }
+                    } );
+                    return;
+                }
+                var parentEl = getCustomTag( editor.selection.getNode() );
+                client.insert( {
+                    parent: parentEl ? getTagName( parentEl ) : null,
+                    inlineOnly: !!parentEl && parentEl.nodeName !== 'DIV',
+                    text: editor.selection.isCollapsed() ? '' : editor.selection.getContent( { format: 'text' } ),
+                    onCancel: restore,
+                    onSubmit: function ( tag, values ) {
+                        restore();
+                        var definition = getDefinition( tag.name ) || { name: tag.name, inline: tag.inline, icon: tag.image };
+                        editor.undoManager.transact( function () {
+                            editor.insertContent( buildHtml( definition, values, editor.selection.isCollapsed() ? '' : editor.selection.getContent() ) );
+                        } );
+                        editor.nodeChanged();
+                    }
+                } );
+            } ).catch( function () {
+                openClassicDialog( target );
+            } );
+        };
+
+        // slash insert: / at the start of an empty paragraph opens the catalog
+        editor.on( 'keydown', function ( e ) {
+            var s = catalogSettings();
+            if ( !s || !s.slash_insert || e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || !editor.selection.isCollapsed() )
+                return;
+            var block = editor.dom.getParent( editor.selection.getNode(), 'p,li,td,th,h1,h2,h3,h4,h5,h6', editor.getBody() );
+            if ( !block || block.nodeName !== 'P' || ( block.textContent || '' ).replace( /[\s\u00a0\u200b]+/g, '' ) !== '' ||
+                 editor.dom.getParent( block, '[id^=eZObject_],[id^=eZNode_]', editor.getBody() ) )
+                return;
+            e.preventDefault();
+            openDialog( null );
+        } );
 
         var openForSelection = function ( ui, element ) {
             // the command takes an optional element, e.g. from a click on the status bar path

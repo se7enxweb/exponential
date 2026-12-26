@@ -4,9 +4,13 @@
  * Its views are the pages of Setup > Custom tags.
  *
  *   customtag/use      with content.ini [CustomTagSettings] LibraryRolePolicy=enabled: the library tags editors are
- *                      offered for new content (limitation Tag); stored tags always render and stay editable
+ *                      offered for new content (limitations Tag, Section, Subtree); stored tags always render and
+ *                      stay editable
  *   customtag/trusted  store a trusted library tag (Trusted=true: writes raw HTML from its html attributes) in new
- *                      or changed content (limitation Tag); always enforced
+ *                      or changed content (limitations Tag, Section, Subtree); always enforced
+ *
+ * Section and Subtree are those of the content being edited (its section, the paths of its locations); a policy
+ * limited by them grants nothing where that content is not known.
  *
  *   customtag/manage   Setup > Custom tags (doc/eng-us/features/6.0/custom-tag-admin.md): the catalog with live previews,
  *                      switching library tags on and off per siteaccess, class attribute and role, the usage report and
@@ -67,11 +71,24 @@ $Tag = array(
     'parameter' => array()
     );
 
+$Section = array(
+    'name' => 'Section',
+    'values' => array(),
+    'class' => 'eZSection',
+    'function' => 'fetchList',
+    'parameter' => array( false )
+    );
+
+$Subtree = array(
+    'name' => 'Subtree',
+    'values' => array()
+    );
+
 $FunctionList = array();
 // the library tags offered to editors for new content (with LibraryRolePolicy=enabled)
-$FunctionList['use'] = array( 'Tag' => $Tag );
+$FunctionList['use'] = array( 'Tag' => $Tag, 'Section' => $Section, 'Subtree' => $Subtree );
 // store trusted library tags (raw HTML)
-$FunctionList['trusted'] = array( 'Tag' => $Tag );
+$FunctionList['trusted'] = array( 'Tag' => $Tag, 'Section' => $Section, 'Subtree' => $Subtree );
 // Setup > Custom tags
 $FunctionList['manage'] = array();
 

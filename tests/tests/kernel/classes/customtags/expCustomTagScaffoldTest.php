@@ -112,5 +112,13 @@ class expCustomTagScaffoldTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( '<span class="exp-tag exp-tag-mark"', $files[$base . 'mark.tpl'] );
         foreach ( $files as $path => $contents )
             $this->assertStringNotContainsString( '<style', $contents, $path );
+        // the doc page: stored ezxml form, hand-typed input with its message, the online editor's dialog
+        $doc = $files['doc/customtags/clip.md'];
+        $this->assertStringContainsString( '<custom name="clip" custom:url="https://example.org/" custom:title="Example">', $doc );
+        $this->assertStringContainsString( '<custom name="clip" url="https://example.org/" title="Example">', $doc );
+        $this->assertStringContainsString( "Custom tag 'clip': The attribute 'url' is required.", $doc );
+        $this->assertStringContainsString( '| `url` | url | link field | yes |', $doc );
+        $this->assertStringContainsString( '](images/clip-dialog.png)', $doc );
+        $this->assertStringContainsString( '<paragraph>Before <custom name="mark">text</custom> after.</paragraph>', $files['doc/customtags/mark.md'] );
     }
 }

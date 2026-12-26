@@ -21,7 +21,10 @@
 class expCustomTagCompiler
 {
     /** Bumped when the compiled structure changes, so an old cache is not read */
-    const REVISION = 1;
+    const REVISION = 2;
+
+    /** Attributes of the <custom> element itself (align, class): never typed attributes of a library tag */
+    const RESERVED_ATTRIBUTES = array( 'align', 'class' );
 
     /** At most this many tags go to one shard; the shard count is a power of two up to MAX_SHARDS */
     const TAGS_PER_SHARD = 128;
@@ -72,7 +75,7 @@ class expCustomTagCompiler
                 unset( $aliases[$alias] );
         }
 
-        $mode = isset( $settings['LibraryTagSet'] ) ? strtolower( trim( (string)$settings['LibraryTagSet'] ) ) : 'default';
+        $mode = isset( $settings['LibraryTagSet'] ) ? expCustomTagEscaper::lower( trim( (string)$settings['LibraryTagSet'] ) ) : 'default';
         if ( !in_array( $mode, array( 'default', 'all', 'none' ), true ) )
             $mode = 'default';
         $enabled = self::stringList( isset( $settings['EnabledLibraryTags'] ) ? $settings['EnabledLibraryTags'] : array() );
@@ -179,11 +182,21 @@ class expCustomTagCompiler
         $patterns = $map( 'AttributeValidation' );
         $schemes = $map( 'AttributeSchemes' );
         $labels = $map( 'AttributeLabel' );
+        $optionLabels = array();
+        foreach ( $map( 'AttributeOptionLabel' ) as $key => $label )
+        {
+            if ( strpos( (string)$key, '/' ) !== false )
+            {
+                list( $attributeName, $option ) = explode( '/', (string)$key, 2 );
+                $optionLabels[$attributeName][$option] = (string)$label;
+            }
+        }
 
         $attributes = array();
         foreach ( array_unique( array_merge( $customAttributes, array_keys( $types ) ) ) as $attributeName )
         {
-            if ( !preg_match( '/^[A-Za-z_][A-Za-z0-9_-]*$/', $attributeName ) )
+            // align and class are attributes of the <custom> element itself, never typed attributes of a tag
+            if ( !preg_match( '/^[A-Za-z_][A-Za-z0-9_-]*$/', $attributeName ) || in_array( $attributeName, self::RESERVED_ATTRIBUTES, true ) )
                 continue;
             $attribute = new expCustomTagAttribute( $attributeName, array(
                 'type' => isset( $types[$attributeName] ) ? $types[$attributeName] : 'text',
@@ -195,11 +208,12 @@ class expCustomTagCompiler
                 'pattern' => isset( $patterns[$attributeName] ) ? $patterns[$attributeName] : '',
                 'schemes' => isset( $schemes[$attributeName] ) ? self::stringList( explode( ';', $schemes[$attributeName] ) ) : array(),
                 'label' => isset( $labels[$attributeName] ) ? $labels[$attributeName] : '',
+                'option_labels' => isset( $optionLabels[$attributeName] ) ? $optionLabels[$attributeName] : array(),
             ) );
             $attributes[$attributeName] = $attribute->toArray();
         }
 
-        $contains = strtolower( $get( 'Contains', 'any' ) );
+        $contains = expCustomTagEscaper::lower( $get( 'Contains', 'any' ) );
         $outputs = array_values( array_intersect( self::stringList( isset( $section['Outputs'] ) ? $section['Outputs'] : array() ), self::CONTEXTS ) );
         $attributeAliases = array();
         foreach ( $map( 'AttributeAliases' ) as $stored => $attributeName )
@@ -217,7 +231,7 @@ class expCustomTagCompiler
         return $definition + array(
             'label' => $get( 'Label' ),
             'description' => $get( 'Description' ),
-            'family' => strtolower( $get( 'Family', 'general' ) ),
+            'family' => expCustomTagEscaper::lower( $get( 'Family', 'general' ) ),
             'since' => $get( 'Since' ),
             'icon' => $get( 'Icon' ),
             'in_default_set' => $get( 'InDefaultSet' ) === 'true',
@@ -235,6 +249,7 @@ class expCustomTagCompiler
             'schema_properties' => $schemaProperties,
             'search_text' => array_values( array_intersect( self::stringList( isset( $section['SearchText'] ) ? $section['SearchText'] : array() ), array_keys( $attributes ) ) ),
             'outputs' => $outputs,
+            'data_provider' => preg_match( '/^[A-Za-z_][A-Za-z0-9_]*$/', $get( 'DataProvider' ) ) ? $get( 'DataProvider' ) : '',
         );
     }
 

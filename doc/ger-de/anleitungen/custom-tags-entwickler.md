@@ -5,6 +5,12 @@ des Kernels für eine Site ändern oder Tags auf der Custom-Tag-Bibliothek des K
 später). Was die Bibliothek ist und was sie Redakteuren bietet, steht auf der
 [Funktionsseite](../funktionen/6.0/custom-tag-bibliothek.md).
 
+Ein Tag im gespeicherten Rich Text, von Hand geschrieben und mit dem Online-Editor eingefügt:
+[die gespeicherte Form](../referenz/custom-tag-definition.md#12-die-gespeicherte-form-ezxml),
+[einen Tag von Hand schreiben](../referenz/custom-tag-definition.md#13-einen-tag-von-hand-schreiben) (mit jeder Eingabemeldung) und
+[der Online-Editor](../referenz/custom-tag-definition.md#14-einen-tag-mit-dem-online-editor-einfügen). Die drei Tags von 6.0.15 zeigen all das auf
+[ihren Seiten](../customtags/README.md).
+
 ## Ein Tag in zwei Minuten
 
 Ein Custom Tag ist ein Name in `AvailableCustomTags[]` von `content.ini` und ein Abschnitt mit demselben Namen. Ein
@@ -212,12 +218,73 @@ $definition = $registry->resolve( 'Ausklappbarer_Textabschnitt' ); // follows an
 $definition->isLibrary();                               // true for a section with a Label
 $definition->attribute( 'title' )->validate( $value );  // null, or what is wrong in words
 $registry->offeredLibraryTags();                        // what editors get for new content
-$registry->isOffered( 'callout', 'article/body', $user );
+$registry->isOffered( 'callout', 'article/body', $user, expCustomTagRegistry::contextOf( $object ) );
 ```
+
+`customtag/use` und `customtag/trusted` nehmen die Einschränkungen Tag, Section und Subtree. Section und Subtree sind
+die des bearbeiteten Inhalts (`contextOf()` liefert seine Section und die Pfade seiner Knoten); eine Richtlinie, die
+durch sie begrenzt ist, erlaubt nichts, wo der Inhalt nicht bekannt ist.
 
 Der Cache wird kompiliert, wenn sich eine Einstellungsdatei ändert, und liegt unter `var/cache/customtags/`. Er wird
 mit dem INI-Cache geleert und allein mit `php bin/php/ezcache.php --clear-id=customtags`. Ein Test kann mit
 `expCustomTagRegistry::fromBlocks()` eine Registry aus einem Array bauen.
+
+## Attributtypen und Datenlieferanten aus Erweiterungen
+
+Eine Erweiterung fügt einen Attributtyp mit einer Klasse hinzu, die `expCustomTagAttributeType` implementiert, und mit
+einer Zeile `[CustomTagSettings] AttributeTypeHandlers[<type>]=<class>`; ein Tag schreibt dann
+`AttributeType[<a>]=<type>`. Die Klasse hat fünf statische Methoden, die jeweils das `expCustomTagAttribute` erhalten:
+`validate()` (null oder was falsch ist, in Worten), `normalize()` (der typisierte Wert für Templates), `canonical()`
+(die Form, in der ein neuer Wert gespeichert wird), `printable()` (der maskierte Wert von `$customtag.attr`) und
+`editorType()` (das Dialogfeld: `text`, `number`, `link`, `select`, `checkbox` oder `int`). Die eingebauten Typen
+lassen sich nicht ersetzen.
+
+`DataProvider=<class>` in einem Tag-Abschnitt nennt eine Klasse, die `expCustomTagDataProvider` implementiert; ihr
+statisches `provide( $definition, $values, $context )` liefert reine Daten, die das Template als `$customtag.data`
+erhält. Sie holt nur, was der aktuelle Benutzer lesen darf, und liefert nie Markup; das Ergebnis wird mit dem
+dargestellten Text gecacht und darf daher über die Rechte des Benutzers hinaus nicht von der Anfrage abhängen.
+
+## Sicherheitsregeln
+
+- **Standardmäßig maskiert.** `$customtag.attr` ist für HTML maskiert; `$customtag.value` geht durch `|wash`. Rohes
+  HTML nur aus `html`-Attributen eines Tags mit `Trusted=true`, gespeichert von einem Benutzer mit `customtag/trusted`.
+- **Gespeicherte Inhalte bleiben.** Beim Speichern eines Textes bleibt jeder Bibliothekstag, den er bereits enthielt,
+  unverändert, mit unbekannten Attributen, auch ein vertrauenswürdiger Tag, den ein Redakteur ohne die Berechtigung
+  speichert, und auch ein Tag, der nicht mehr angeboten wird. Die Prüfungen gelten nur für neue oder geänderte Tags,
+  daher kann kein Speichern Inhalte verlieren.
+- **Kanonische Werte.** Neue Werte werden als `true`/`false`, einfache Dezimalzahlen und `YYYY-MM-DD` gespeichert;
+  alte Formen werden gelesen.
+- **URLs.** Ein `url`-Attribut nimmt die Schemata aus `AttributeSchemes[]` oder `SafeUrlSchemes[]` an (ohne Beachtung
+  der Groß- und Kleinschreibung verglichen: `HTTPS:` ist `https:`) und relative Adressen, die mit `/`, `#`, `?` oder
+  einem Pfad beginnen; nie `javascript:`, `data:`, `vbscript:`, ein protokollrelatives `//host` oder Steuerzeichen.
+  Die Einwilligungsfassade lädt Frames nur von `ConsentFrameHosts[]`.
+- **Aliase** passen nur exakt, einschließlich Groß- und Kleinschreibung: `ausklappbarer_textabschnitt` ist nicht
+  `Ausklappbarer_Textabschnitt`.
+- **Beziehungen.** `node`- und `image`-Attribute fügen dem Objekt Einbettungsbeziehungen hinzu, sodass die
+  Beziehungsliste und die Listen „verwendet von“ sie kennen.
+- **XML.** Gespeicherte Texte werden mit `LIBXML_NONET` gelesen; ein Text mit DOCTYPE wird für die Speicherprüfungen
+  nicht gelesen, und keine Entität wird je aufgelöst (kein XXE).
+- **Editor.** Das Plugin des Online-Editors maskiert Tag-Namen, und ein Wert erreicht einen Style nur, wenn er zu einem
+  strengen Muster passt (Ziffern, Buchstaben, `.`, `%`, `#`, `-`, Leerzeichen, höchstens 40 Zeichen).
+- **Reservierte Namen.** `align` und `class` gehören zum Element; ein Tag deklariert sie nie als typisierte Attribute.
+
+## Einen Tag übersetzen
+
+Beschriftung, Beschreibung sowie Attribut- und Optionsbeschriftungen eines Tags werden in einem eigenen Katalog übersetzt,
+`share/translations-customtags/<locale>/translation.ts` (eine Erweiterung: `translations-customtags/` neben ihrem
+`translations/`), Kontext `content/customtags`. Sammeln Sie die Texte mit `./console exp:customtag:strings
+--output=var/tmp/customtags/<family>.json` und übersetzen Sie sie mit `./console exp:i18n:draft translate -s admin
+--input=... --catalogue=share/translations-customtags`; Einzelheiten stehen in der
+[Referenz](../referenz/custom-tag-definition.md#9-übersetzungen). In PHP: `$definition->translatedLabel()`,
+`$attribute->translatedLabel()`, `$attribute->optionLabel( $value )`, `expCustomTagTranslations::tr( $source )`.
+
+## Herausfinden, was Inhalte verwenden
+
+`./console exp:customtag:scan --siteaccess=<site>` liest jeden aktuellen Rich Text und listet jeden Custom Tag auf:
+seine Vorkommen, die Objekte, die ihn enthalten, die gesehenen Attribute mit bis zu drei Beispielwerten und einem
+vermuteten Typ, und seinen Status (`listed`, `library`, `alias`, `unknown`). `--unknown` listet nur Tags auf, die die
+Site nicht definiert, und endet mit 1, wenn es welche gibt, für CI; `--json` gibt den Bericht als JSON aus. In PHP:
+`expCustomTagScanner`.
 
 ## Einen Tag testen
 
@@ -230,7 +297,16 @@ mit dem INI-Cache geleert und allein mit `php bin/php/ezcache.php --clear-id=cus
 ## Siehe auch
 
 - [Referenz der Custom-Tag-Definition](../referenz/custom-tag-definition.md)
+- [Die Custom Tags, eine Seite pro Tag](../customtags/README.md)
 - [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag-bibliothek.md)
 - [Upgrade-Hinweise: die Custom-Tag-Bibliothek](../bc/6.0/custom-tag-bibliothek.md)
 - [Templates für Custom Tags](../hilfe/designer/vorlagen/templates-fuer-custom-tags.md)
 - [Tutorial: ein Custom Tag von Hand](../hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-custom-tag.md)
+- [Galerie und Roadmap der Custom Tags](../funktionen/6.0/custom-tag-galerie.md): jedes Tag live dargestellt, und die geplanten Tags
+
+## Was als Nächstes kommt
+
+- Eine Knotenauswahl mit Vorschau für `node`- und `image`-Attribute im Dialog, der Dialog des admin4-Editors und
+  Custom-Tag-Unterstützung im dritten Editor (`exp_oe_tiptap`): die Editor-Arbeiten von 6.0.15.
+- `exp:customtag:export-platform`: ein Befehl, der die Definitionen der Bibliothek im Konfigurationsformat des Rich
+  Text der Exponential Platform schreibt, damit dort dieselben Tags definiert werden können.

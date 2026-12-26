@@ -15,6 +15,9 @@ Wie der Editor aufgebaut ist, auf TinyMCE 8 aktualisiert wurde und in Exponentia
 eigenen Tags: [Rich Text: Zeichen oberhalb von U+FFFF und TeX-Quelltext](../rich-text-zusatzzeichen-und-tex-quelltext.md).
 Der Dialog für eigene Tags bietet die Tags der [Custom-Tag-Bibliothek](../custom-tag-bibliothek.md) an, die eine Site
 freischaltet, mit einem Feld pro typisiertem Attribut (6.0.15).
+„Custom Tag einfügen“ öffnet in TinyMCE 3 und TinyMCE 8 den [Custom-Tag-Katalog](../custom-tag-editoren.md): Suche,
+Familien, Favoriten, zuletzt verwendete Tags, Live-Vorschau, ein Bedienelement je Attributtyp und Einfügen mit
+Schrägstrich (`ezoe.ini [EditorSettings] CustomTagCatalog`, `CustomTagSlashInsert`).
 
 ## Verwandte Seiten
 

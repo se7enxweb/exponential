@@ -1,0 +1,13 @@
+/*
+ * The base look of the custom tag preview frame of the editors' catalog: the server-rendered tag on the shared tag
+ * style sheets (customtags.css), in the page's light or dark scheme. Guide: doc/eng-us/features/6.0/custom-tag-editors.md
+ */
+html { color-scheme: light; }
+html[data-theme="dark"] { color-scheme: dark; }
+body.exp-cte-preview {
+    margin: 12px;
+    background: Canvas;
+    color: CanvasText;
+    font: 15px / 1.5 system-ui, sans-serif;
+}
+body.exp-cte-preview img { max-width: 100%; height: auto; }

@@ -24,7 +24,7 @@
  */
 class expCustomTagUsage
 {
-    /** The machine form of a report (--format=json, the saved file) */
+    /** The machine form of a report (--usage --json, the saved file) */
     const SCHEMA = 'exp-customtag-usage/1';
 
     /** Attributes read per database query */

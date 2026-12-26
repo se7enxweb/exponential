@@ -4,6 +4,12 @@ This guide is for site and extension developers who define custom tags of rich t
 site, or build tags on the kernel's custom tag library (Exponential 6.0.15 and later). What the library is and what it
 offers editors is on the [feature page](../features/6.0/custom-tag-library.md).
 
+A tag in stored rich text, typed by hand and inserted with the online editor:
+[the stored form](../reference/custom-tag-definition.md#12-the-stored-form-ezxml),
+[typing a tag by hand](../reference/custom-tag-definition.md#13-typing-a-tag-by-hand) (with every input message) and
+[the online editor](../reference/custom-tag-definition.md#14-inserting-a-tag-with-the-online-editor). The three tags
+of 6.0.15 show all of it on [their pages](../customtags/README.md).
+
 ## A tag in two minutes
 
 A custom tag is a name in `AvailableCustomTags[]` of `content.ini` and a section with the same name. A section with a
@@ -205,12 +211,68 @@ $definition = $registry->resolve( 'Ausklappbarer_Textabschnitt' ); // follows an
 $definition->isLibrary();                               // true for a section with a Label
 $definition->attribute( 'title' )->validate( $value );  // null, or what is wrong in words
 $registry->offeredLibraryTags();                        // what editors get for new content
-$registry->isOffered( 'callout', 'article/body', $user );
+$registry->isOffered( 'callout', 'article/body', $user, expCustomTagRegistry::contextOf( $object ) );
 ```
+
+`customtag/use` and `customtag/trusted` take the limitations Tag, Section and Subtree. Section and Subtree are those of
+the content being edited (`contextOf()` gives its section and location paths); a policy limited by them grants
+nothing where the content is not known.
 
 The cache is compiled when a settings file changes and lives below `var/cache/customtags/`. It is cleared with the
 INI cache and alone with `php bin/php/ezcache.php --clear-id=customtags`. A test can build a registry from an array
 with `expCustomTagRegistry::fromBlocks()`.
+
+## Attribute types and data providers of extensions
+
+An extension adds an attribute type with a class implementing `expCustomTagAttributeType` and a line
+`[CustomTagSettings] AttributeTypeHandlers[<type>]=<class>`; a tag then writes `AttributeType[<a>]=<type>`. The class
+has five static methods, each given the `expCustomTagAttribute`: `validate()` (null or what is wrong, in words),
+`normalize()` (the typed value for templates), `canonical()` (the form a new value is stored in), `printable()` (the
+escaped value of `$customtag.attr`) and `editorType()` (the dialog field: `text`, `number`, `link`, `select`,
+`checkbox` or `int`). The built-in types cannot be replaced.
+
+`DataProvider=<class>` in a tag section names a class implementing `expCustomTagDataProvider`; its static
+`provide( $definition, $values, $context )` returns plain data, given to the template as `$customtag.data`. It fetches
+only what the current user may read and never returns markup; the result is cached with the rendered text, so it must
+not depend on the request beyond the user's rights.
+
+## Safety rules
+
+- **Escaped by default.** `$customtag.attr` is escaped for HTML; `$customtag.value` goes through `|wash`. Raw HTML only
+  from `html` attributes of a `Trusted=true` tag, stored by a user with `customtag/trusted`.
+- **Stored content is kept.** Saving a text keeps every library tag it already held unchanged, with unknown attributes,
+  even a trusted tag saved by an editor without the permission, and even a tag no longer offered. The checks apply to
+  new or changed tags only, so no save can lose content.
+- **Canonical values.** New values are stored as `true`/`false`, plain decimals and `YYYY-MM-DD`; old forms are read.
+- **URLs.** A `url` attribute accepts the schemes of `AttributeSchemes[]` or `SafeUrlSchemes[]` (compared without case:
+  `HTTPS:` is `https:`) and relative addresses starting with `/`, `#`, `?` or a path; never `javascript:`, `data:`,
+  `vbscript:`, a protocol-relative `//host` or control characters. The consent facade loads frames only from
+  `ConsentFrameHosts[]`.
+- **Aliases** match exactly, case included: `ausklappbarer_textabschnitt` is not `Ausklappbarer_Textabschnitt`.
+- **Relations.** `node` and `image` attributes add embed relations to the object, so the relation list and the
+  "used by" lists know about them.
+- **XML.** Stored texts are read with `LIBXML_NONET`; a text with a DOCTYPE is not read for the save checks, and no
+  entity is ever expanded (no XXE).
+- **Editor.** The online editor's plugin escapes tag names, and a value reaches a style only when it matches a strict
+  pattern (digits, letters, `.`, `%`, `#`, `-`, space, at most 40 characters).
+- **Reserved names.** `align` and `class` belong to the element; a tag never declares them as typed attributes.
+
+## Translating a tag
+
+The label, description and attribute and option labels of a tag are translated in a catalogue of their own,
+`share/translations-customtags/<locale>/translation.ts` (an extension: `translations-customtags/` beside its
+`translations/`), context `content/customtags`. Collect the strings with `./console exp:customtag:strings
+--output=var/tmp/customtags/<family>.json` and translate them with `./console exp:i18n:draft translate -s admin
+--input=... --catalogue=share/translations-customtags`; the details are in the
+[reference](../reference/custom-tag-definition.md#9-translations). In PHP: `$definition->translatedLabel()`,
+`$attribute->translatedLabel()`, `$attribute->optionLabel( $value )`, `expCustomTagTranslations::tr( $source )`.
+
+## Finding what content uses
+
+`./console exp:customtag:scan --siteaccess=<site>` reads every current rich text and lists each custom tag: its
+occurrences, the objects holding it, the attributes seen with up to three sample values and a guessed type, and its
+status (`listed`, `library`, `alias`, `unknown`). `--unknown` lists only tags the site does not define and exits 1
+when there are any, for CI; `--json` prints the report as JSON. In PHP: `expCustomTagScanner`.
 
 ## Testing a tag
 
@@ -222,7 +284,16 @@ with `expCustomTagRegistry::fromBlocks()`.
 ## See also
 
 - [Custom tag definition reference](../reference/custom-tag-definition.md)
+- [The custom tags, one page each](../customtags/README.md)
 - [The custom tag library](../features/6.0/custom-tag-library.md)
 - [Upgrade notes: the custom tag library](../bc/6.0/custom-tag-library.md)
 - [Templates for custom tags](../help/designers/templates/custom-tags-templates.md)
 - [Tutorial: a custom tag by hand](../help/extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md)
+- [The custom tag gallery and roadmap](../features/6.0/custom-tag-gallery.md): every tag rendered live, and the planned tags
+
+## Coming next
+
+- A node picker with a preview for `node` and `image` attributes in the dialog, the admin4 editor's dialog, and custom
+  tag support in the third editor (`exp_oe_tiptap`): the editor work of 6.0.15.
+- `exp:customtag:export-platform`: a command that writes the library's definitions in the configuration format of
+  the Exponential Platform's rich text, so the same tags can be defined there.

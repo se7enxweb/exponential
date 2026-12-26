@@ -71,10 +71,24 @@ siteaccess, as every setting) decides:
 | `EnabledLibraryTags[]` | Adds tags to the set. |
 | `DisabledLibraryTags[]` | Removes tags from it. |
 | `ClassAttributeLibraryTags[<class>/<attribute>]=a;b` | Only these library tags in this field (for example only `callout` in `article/intro`). |
-| `LibraryRolePolicy=enabled` | Editors also need the policy `customtag/use`, which can be limited to tags. |
+| `LibraryRolePolicy=enabled` | Editors also need the policy `customtag/use`, which can be limited to tags, sections and subtrees. |
 
 A tag that is not offered still renders wherever content already uses it: switching a tag off never changes
-published pages. Trusted tags (raw HTML) additionally need the policy `customtag/trusted` to be stored.
+published pages, and saving such content again keeps the tag. Trusted tags (raw HTML) additionally need the policy
+`customtag/trusted` to be stored; an editor without it can still save content that already holds one.
+
+`./console exp:customtag:scan --siteaccess=<site>` lists the custom tags the content uses: occurrences, objects,
+attributes with sample values, and tags the site does not define.
+
+## How a tag looks to editors and in stored content
+
+An editor inserts a tag with the custom tag button of the online editor's toolbar: a dialog lists the tags offered
+here and shows a field for each attribute (a drop-down list for a choice, a checkbox for yes or no, a number field
+for a number). Double-clicking a tag opens the dialog again. Imports, the content APIs and scripts type it as XML:
+`<custom name="callout" variant="warning" title="Before you start">…</custom>`. Stored, it is
+`<custom name="callout" custom:variant="warning" custom:title="Before you start">`. Each tag's page shows all
+three forms and its output: [the custom tags](../../customtags/README.md); the rules are in the
+[definition reference](../../reference/custom-tag-definition.md#12-the-stored-form-ezxml).
 
 The same settings are written from **Setup > Custom tags** (`customtag/catalog`, policy `customtag/manage`): browse
 the tags by family, preview each one in the site's design in light and dark mode, switch it on or off per siteaccess,
@@ -132,7 +146,9 @@ only when it is used once a site lists more than 1,000 tags, so its cost no long
 
 - [Setup > Custom tags: catalog, live previews, switching, usage and presets](custom-tag-admin.md)
 - [Custom tag definition reference](../../reference/custom-tag-definition.md)
+- [The custom tags, one page each](../../customtags/README.md)
 - [Custom tags: the developer guide](../../guides/custom-tags-developer.md)
 - [Upgrade notes: the custom tag library](../../bc/6.0/custom-tag-library.md)
 - [Templates for custom tags](../../help/designers/templates/custom-tags-templates.md)
 - [Rich text for CMS developers](../../help/cms-developers/rich-text.md)
+- [The custom tag gallery and roadmap](custom-tag-gallery.md): every tag rendered live, and the planned tags

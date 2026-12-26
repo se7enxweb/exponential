@@ -93,13 +93,15 @@ With `site.ini [ConfigurationSettings] ManagedByDeployment=enabled` nothing is w
 report in the cache directory (`customtags-usage.json`). The same scan on the command line:
 
 ```
-./console exp:customtag:scan                     # a table
-./console exp:customtag:scan --format=json       # the report (schema exp-customtag-usage/1)
+./console exp:customtag:scan --usage             # the usage report as a table
+./console exp:customtag:scan --usage --json      # the usage report as JSON (schema exp-customtag-usage/1)
 ./console exp:customtag:scan --save              # also keep it for the admin page
 ./console exp:customtag:scan --fail-on-unknown   # exit 1 when an unknown tag is used (a check after an upgrade)
 ```
 
-The scan is read only. It uses the settings of the siteaccess it runs for (`--siteaccess=<name>`).
+The scan is read only. It uses the settings of the siteaccess it runs for (`--siteaccess=<name>`). Without `--usage`,
+`--save` or `--fail-on-unknown` the command lists the attributes and sample values of each tag instead, see
+[the developer guide](../../guides/custom-tags-developer.md#finding-what-content-uses).
 
 ## Presets
 

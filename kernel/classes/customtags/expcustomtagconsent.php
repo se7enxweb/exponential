@@ -40,12 +40,42 @@ class expCustomTagConsent
             return null;
         $frame = (string)$facade['frame'];
         $host = parse_url( $frame, PHP_URL_HOST );
-        if ( strtolower( (string)parse_url( $frame, PHP_URL_SCHEME ) ) !== 'https' || !in_array( strtolower( (string)$host ), self::frameHosts(), true ) )
+        if ( expCustomTagEscaper::lower( (string)parse_url( $frame, PHP_URL_SCHEME ) ) !== 'https' || !in_array( expCustomTagEscaper::lower( (string)$host ), self::frameHosts(), true ) )
             return null;
         $link = isset( $facade['link'] ) ? expCustomTagEscaper::safeUrl( $facade['link'], array( 'https' ) ) : '';
         return array( 'kind' => (string)$kind, 'provider' => (string)$facade['provider'],
                       'provider_name' => isset( $facade['provider_name'] ) ? (string)$facade['provider_name'] : (string)$facade['provider'],
                       'frame' => $frame, 'link' => $link );
+    }
+
+    /**
+     * Adds the translated, escaped texts notice and load to an escaped facade (the shared template carries none).
+     *
+     * @param array|false $consent the escaped facade, false when the content cannot be shown
+     * @param string $providerName
+     * @return array|false
+     */
+    public static function texts( $consent, $providerName )
+    {
+        if ( !is_array( $consent ) )
+            return false;
+        $values = array( '%provider' => $providerName );
+        $consent['notice'] = self::text( 'This content is hosted by %provider. When you load it, %provider receives data about your visit.', $values );
+        $consent['load'] = self::text( 'Load from %provider', $values );
+        return $consent;
+    }
+
+    /**
+     * A text of the facade, translated (context design/standard/content/datatype/customtag) and escaped.
+     *
+     * @param string $text
+     * @param array $values
+     * @return string
+     */
+    public static function text( $text, array $values = array() )
+    {
+        return expCustomTagEscaper::html( class_exists( 'ezpI18n' ) ? ezpI18n::tr( 'design/standard/content/datatype/customtag', $text, null, $values )
+                                                                   : strtr( $text, $values ) );
     }
 
     /**
@@ -80,9 +110,9 @@ class expCustomTagConsent
     {
         $url = trim( (string)$url );
         $parts = parse_url( $url );
-        if ( !$parts || empty( $parts['host'] ) || !in_array( strtolower( $parts['scheme'] ?? '' ), array( 'https', 'http' ), true ) )
+        if ( !$parts || empty( $parts['host'] ) || !in_array( expCustomTagEscaper::lower( $parts['scheme'] ?? '' ), array( 'https', 'http' ), true ) )
             return null;
-        $host = strtolower( $parts['host'] );
+        $host = expCustomTagEscaper::lower( $parts['host'] );
         $path = isset( $parts['path'] ) ? $parts['path'] : '';
         $start = max( 0, (int)$start );
 
@@ -105,7 +135,7 @@ class expCustomTagConsent
         {
             return array( 'provider' => 'youtube', 'id' => $id,
                           'frame' => 'https://www.youtube-nocookie.com/embed/' . $id . '?autoplay=1' . ( $start ? '&start=' . $start : '' ),
-                          'link' => 'https://www.youtube.com/watch?v=' . $id . ( $start ? '&t=' . $start . 's' : '' ) );
+                          'link' => 'https://www.youtube.com/watch?' . http_build_query( $start ? array( 'v' => $id, 't' => $start . 's' ) : array( 'v' => $id ) ) );
         }
         if ( ( $host === 'vimeo.com' || $host === 'www.vimeo.com' ) && preg_match( '#^/([0-9]{1,12})/?$#', $path, $m ) )
             $id = $m[1];
@@ -132,7 +162,7 @@ class expCustomTagConsent
             if ( $ini->hasVariable( 'CustomTagSettings', 'ConsentFrameHosts' ) )
                 $hosts = (array)$ini->variable( 'CustomTagSettings', 'ConsentFrameHosts' );
         }
-        $hosts = array_values( array_filter( array_map( 'strtolower', expCustomTagCompiler::stringList( $hosts ) ) ) );
+        $hosts = array_values( array_filter( array_map( array( 'expCustomTagEscaper', 'lower' ), expCustomTagCompiler::stringList( $hosts ) ) ) );
         return $hosts ? $hosts : self::DEFAULT_FRAME_HOSTS;
     }
 }

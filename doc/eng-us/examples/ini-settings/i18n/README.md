@@ -10,7 +10,7 @@ generated: exp:help:examples
 ---
 # i18n.ini
 
-The shipped settings of `settings/i18n.ini`: 2 blocks, 9 settings.
+The shipped settings of `settings/i18n.ini`: 3 blocks, 15 settings.
 
 > Exponential configuration file for internationalization (i18n).  
 > Used for settings defaults for internal encoding and codepage conversion.  
@@ -36,6 +36,7 @@ The shipped settings of `settings/i18n.ini`: 2 blocks, 9 settings.
 |---|---|
 | [CharacterSettings](CharacterSettings.md) | 3 |
 | [TranslationSettings](TranslationSettings.md) | 6 |
+| [TranslationDraftSettings](TranslationDraftSettings.md) | 6 |
 
 - [All examples](../../README.md)
 

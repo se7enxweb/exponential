@@ -184,12 +184,13 @@ class eZXMLSchema
         {
             if ( $tagName == 'custom' )
             {
-                // Custom attributes of custom tags. A large library (more than EAGER_CUSTOM_TAG_LIMIT tags) is read
-                // per tag when one is used (customTagAttributeList()), so a request does not walk every tag.
-                if ( count( $this->Schema['custom']['tagList'] ) > self::EAGER_CUSTOM_TAG_LIMIT )
+                // Custom attributes of custom tags: always a plain array with an entry for every listed tag, as
+                // before. A large library (more than EAGER_CUSTOM_TAG_LIMIT tags) takes the same array from the
+                // compiled custom tag cache (expCustomTagRegistry::schemaCustomAttributes()), so a request does not
+                // ask content.ini once per tag.
+                if ( count( $this->Schema['custom']['tagList'] ) > self::EAGER_CUSTOM_TAG_LIMIT && class_exists( 'expCustomTagRegistry' ) )
                 {
-                    $this->Schema['custom']['customAttributes'] = array();
-                    $this->LazyCustomAttributes = true;
+                    $this->Schema['custom']['customAttributes'] = expCustomTagRegistry::schemaCustomAttributes( $ini, $this->Schema['custom']['tagList'] );
                     continue;
                 }
                 foreach( $this->Schema['custom']['tagList'] as $customTagName )
@@ -382,7 +383,7 @@ class eZXMLSchema
     }
 
     /**
-     * CustomAttributes[] of a listed custom tag (read now when the library is large), or null for a tag not listed.
+     * CustomAttributes[] of a listed custom tag, or null for a tag not listed.
      *
      * @param string $name
      * @return array|null
@@ -391,18 +392,12 @@ class eZXMLSchema
     {
         if ( isset( $this->Schema['custom']['customAttributes'][$name] ) )
             return $this->Schema['custom']['customAttributes'][$name];
-        if ( !$this->LazyCustomAttributes || !$this->isListedCustomTag( $name ) )
-            return null;
-        $ini = eZINI::instance( 'content.ini' );
-        $avail = $ini->hasVariable( $name, 'CustomAttributes' ) ? $ini->variable( $name, 'CustomAttributes' ) : array();
-        return $this->Schema['custom']['customAttributes'][$name] = is_array( $avail ) ? $avail : array();
+        return null;
     }
 
-    /** Up to this many custom tags, their attributes are read when the schema is made (as always); beyond, per tag. */
+    /** Up to this many custom tags, their attributes are read from content.ini when the schema is made; beyond,
+     *  the same array comes from the compiled custom tag cache. */
     const EAGER_CUSTOM_TAG_LIMIT = 1000;
-
-    /** @var bool whether the custom attributes of custom tags are read per tag (customTagAttributeList()) */
-    public $LazyCustomAttributes = false;
 
     /**
      * The custom attributes a library tag may store: those of CustomAttributes[] and the typed and aliased ones
@@ -550,10 +545,7 @@ class eZXMLSchema
             {
                 $name = $element->getAttribute( 'name' );
                 if ( $name )
-                {
-                    $this->customTagAttributeList( $name );
                     $this->Schema['custom']['customAttributes'][$name][] = $attrName;
-                }
             }
             else
             {
