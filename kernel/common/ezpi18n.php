@@ -76,6 +76,24 @@ class ezpI18n
     }
 
     /**
+     * The translation of a library custom tag's text from the catalogue of the tags (share/translations-customtags,
+     * expCustomTagTranslations); null for every other context and for a text that catalogue does not have, which is
+     * then looked up in the regular catalogues.
+     *
+     * @param string|null $context
+     * @param string $source
+     * @param string|null $comment
+     * @param string $localeCode
+     * @return string|null
+     */
+    public static function customTagText( $context, $source, $comment, $localeCode )
+    {
+        if ( $context !== 'design/standard/content/datatype/customtag' && $context !== 'content/customtags' )
+            return null;
+        return expCustomTagTranslations::lookup( $context, $source, $comment, $localeCode );
+    }
+
+    /**
      * Resets the state ezpI18n class.
      */
     public static function reset()
@@ -131,6 +149,10 @@ class ezpI18n
         {
             return self::insertArguments( $source, $arguments );
         }
+
+        $tagText = self::customTagText( $context, $source, $comment, $localeCode );
+        if ( $tagText !== null )
+            return self::insertArguments( $tagText, $arguments );
 
         $ini = eZINI::instance();
         $useCache = $ini->variable( 'RegionalSettings', 'TranslationCache' ) != 'disabled';

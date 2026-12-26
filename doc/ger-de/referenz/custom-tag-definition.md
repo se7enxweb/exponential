@@ -226,8 +226,29 @@ mit (gelesen, wenn die Erweiterung in `site.ini [RegionalSettings] TranslationEx
 übersetzt ihn in ein PHP-Array unter `var/cache/customtags/translations/` (neu, wenn sich eine Katalogdatei ändert) und
 greift sonst auf die normalen Kataloge zurück, sodass eine Übersetzung, die eine Site dort führt, weiter gilt.
 
+**Die Texte der Templates stehen im selben Katalog.** Ein Text, den das Template eines Tags selbst schreibt, verwendet
+den Kontext `design/standard/content/datatype/customtag`:
+
+```smarty
+{'Choose a plan'|i18n( 'design/standard/content/datatype/customtag' )}
+{'%1 left in stock'|i18n( 'design/standard/content/datatype/customtag', , array( $customtag.attr.count ) )}
+```
+
+Der Operator `i18n` und `ezpI18n::tr()` suchen einen solchen Text in dieser Reihenfolge, in jeder Ausgabe (Web, E-Mail,
+Druck, API):
+
+1. im Tag-Katalog der aktuellen Sprache: dem des Kernels, dann denen der Erweiterungen, deren Text gewinnt. Eine Locale
+   ohne Tag-Katalog folgt den Ausweichsprachen (`i18n.ini [TranslationSettings]`), wie in der Administration;
+2. in den normalen Katalogen (`share/translations/`, `translations/` einer Erweiterung);
+3. sonst gilt der englische Text des Templates.
+
+Gesammelt werden nur wörtliche Texte: Schreiben Sie Text und Kontext in einfachen Anführungszeichen, nicht in Variablen.
+Die Texte gehören nie nach `share/translations/`: Ein Test schlägt fehl, wenn dort einer steht, denn jeder würde alle
+Sprachen der Administration unvollständig machen. Vor dem Merge braucht ein Text Englisch (`eng-US`, `untranslated`) und
+Deutsch (`ger-DE`) im Tag-Katalog; die anderen Sprachen dürfen folgen und zeigen bis dahin den englischen Text.
+
 **Übersetzungen neuer Tags hinzufügen.** `exp:customtag:strings` sammelt alle Texte der Bibliothekstags aus
-`content.ini`; `exp:i18n:draft` übersetzt sie in jeden Katalog und prüft jede Übersetzung mit den Regeln der
+`content.ini` und alle Texte ihrer Templates, jeden mit seinem Kontext; `exp:i18n:draft` übersetzt sie in jeden Katalog und prüft jede Übersetzung mit den Regeln der
 ausgelieferten Kataloge:
 
 ```bash
@@ -236,16 +257,15 @@ ausgelieferten Kataloge:
 ./console exp:i18n:draft status --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags --check
 ```
 
-- Die Eingabedatei (`var/tmp/customtags/<family>.json`) wird bei jedem Lauf aus `content.ini` erzeugt und nie
-  committet; `content.ini` ist die Quelle.
+- Die Eingabedatei (`var/tmp/customtags/<family>.json`) wird bei jedem Lauf aus `content.ini` und den Templates
+  erzeugt und nie committet; diese sind die Quelle.
 - Die Kataloge (`share/translations-customtags/*/translation.ts`) werden mit den Tags im selben Pull Request
-  committet. `status --check` muss vor dem Push mit 0 enden.
+  committet, mindestens Englisch und Deutsch: `status --check --locale=eng-US,ger-DE` muss vor dem Push mit 0 enden.
 - Ohne maschinelle Engine schreibt `export --out=var/tmp/customtags/drafts` Arbeitslisten für Übersetzer, und `import`
   liest sie nach denselben Prüfungen wieder ein.
 
-Ein Text, den ein Template selbst schreibt (`{'Choose a plan'|i18n( ... )}`), muss in jedem vollständigen Katalog der Administration
-stehen, weil die Katalogtests Template-Texte zählen; ein Kernel-Tag bekommt solche Texte stattdessen aus PHP (wie die
-Einwilligungsfassade mit `$customtag.consent.notice`) oder führt sie in seiner Definition.
+Kompilierte Templates enthalten ihre übersetzten Texte: Leeren Sie nach einer Änderung an einem Katalog auch den
+Template-Cache (`php bin/php/ezcache.php --clear-tag=template --allow-root-user`).
 
 ## 10. Ein vollständiges Beispiel
 

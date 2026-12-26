@@ -51,7 +51,7 @@ what an upgrade changes.
 | Roles | extended | New module `customtag`; nothing needs it unless a site switches `LibraryRolePolicy=enabled` or uses a `Trusted=true` tag. |
 | Caches | extended | New cache below `var/cache/customtags/`, cleared with the INI cache. |
 | Console | extended | New commands `exp:customtag:create`, `exp:customtag:scan` and `exp:customtag:strings`. |
-| Translations | extended | The strings of library tags have their own catalogue, `share/translations-customtags/<locale>/translation.ts`; the administration's catalogues are unchanged. A translation in context `content/customtags` of a regular catalogue is still used when the tag catalogue lacks it. |
+| Translations | extended | The strings of library tags, and the texts their templates write (context `design/standard/content/datatype/customtag`), have their own catalogue, `share/translations-customtags/<locale>/translation.ts`; the administration's catalogues are unchanged. A translation in context `content/customtags` of a regular catalogue is still used when the tag catalogue lacks it. |
 
 One thing renders where it rendered nothing before: the Jumper extension's German tags on a site that does not
 define them now render through `collapsible_section`. A site that defines them keeps its own output.

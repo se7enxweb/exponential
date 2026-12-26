@@ -127,13 +127,17 @@ class eZi18nOperator
             // eng-GB does not need translation, but for a message key (its English is in an eng-GB catalogue)
             if ( $language != "eng-GB" || ezpI18n::isMessageKey( $value ) )
             {
-                $file = 'translation.ts';
-                $ini = eZINI::instance();
-                $useCache = $ini->variable( 'RegionalSettings', 'TranslationCache' ) != 'disabled';
-                eZTSTranslator::initialize( $context, $language, $file, $useCache );
+                $newValue = ezpI18n::customTagText( $context, $value, $comment, $language );
+                if ( $newValue === null )
+                {
+                    $file = 'translation.ts';
+                    $ini = eZINI::instance();
+                    $useCache = $ini->variable( 'RegionalSettings', 'TranslationCache' ) != 'disabled';
+                    eZTSTranslator::initialize( $context, $language, $file, $useCache );
 
-                $man = eZTranslatorManager::instance();
-                $newValue = $man->translate( $context, $value, $comment );
+                    $man = eZTranslatorManager::instance();
+                    $newValue = $man->translate( $context, $value, $comment );
+                }
                 if ( $newValue )
                 {
                     $value = $newValue;
