@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 24bf5bcc9c6c80eff17b15dce9e700af  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
-076189bafe6c902ad834e35625339196  autoload/ezp_kernel.php
+2528f9a54bde9e7655ba7776cbce081b  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -3945,7 +3945,7 @@ bc2baff6ed6b03f9633190433e622560  doc/eng-us/competition/php-cms-and-frameworks.
 75e4bf906c871eebb41c272ea91bb0fa  doc/eng-us/doxygen/Doxyfile
 96a0cec80eb773687ca28840ecc67ca1  doc/eng-us/doxygen/empty.html
 2e99638c66e7ff7cbd1323639855656c  doc/eng-us/examples/README.md
-df9e32db7ee30a1da85287072c1674ef  doc/eng-us/examples/commands/README.md
+a8c5f917739398957a8f4e6d16b044a8  doc/eng-us/examples/commands/README.md
 0416e2e6ffd13c1ea43a337855961707  doc/eng-us/examples/commands/accesscheck.md
 37eaf188f4e24c5d6f181b8c4756fdd4  doc/eng-us/examples/commands/addanonymouspublicpolicies.md
 6d35731551f1ea3e02af6513220b0122  doc/eng-us/examples/commands/adddefaultstates.md
@@ -4294,7 +4294,7 @@ b6655c97e0f3a74544da58844180cc7e  doc/eng-us/examples/demo-mode/install-demo-sql
 cca5d7ab779676279104a95fbfe62288  doc/eng-us/examples/demo-mode/nginx-fastcgi-demo.conf
 85231412f69ddf5584dc88af3b27095c  doc/eng-us/examples/demo-mode/php-fpm-pool-demo.conf
 b8b3d6b9a764ca22e43f9f52beb3610d  doc/eng-us/examples/demo-mode/velocity-demo-mode.conf
-5fdf136a27496edcb858b4b4ce51d2b0  doc/eng-us/examples/extension-points/README.md
+9f6f1f1d94215fa7901b4557d89c8708  doc/eng-us/examples/extension-points/README.md
 aa3888e9660481d83d5193e47dbc366a  doc/eng-us/examples/extension-points/admininterface.md
 7f5c75fe36346ae0f6daa7de74fb143d  doc/eng-us/examples/extension-points/audit.md
 c2cafe9e2e4dc86fd5103ebc3fca26e9  doc/eng-us/examples/extension-points/binaryfile.md
@@ -4577,7 +4577,7 @@ cb1121835d6959867ef139ea801acc43  doc/eng-us/examples/fetch-functions/usernotifi
 e2a0d933b995c654fb8d0b0d61460b08  doc/eng-us/examples/fetch-functions/workflow/workflow_type_statuses.md
 afabb952a48810ef8ebb35f166d11f22  doc/eng-us/examples/hooks/template-check-pre-commit.sh
 defd51137cbaf6a94a407d546b3ddb64  doc/eng-us/examples/htaccess
-547fdecddffa5f33b12ada074006cbac  doc/eng-us/examples/ini-settings/README.md
+f9c3b969e223808e7b7b1220ef72ee99  doc/eng-us/examples/ini-settings/README.md
 6522da4a85b1b6fbd3b3c71c41603590  doc/eng-us/examples/ini-settings/admininterface/AdditionalMenuSettings.md
 00dd82562f4f4fcb17497b31e0f32f2f  doc/eng-us/examples/ini-settings/admininterface/AdditionalTab_audit.md
 1982ccc2ae500e3049741b22912053c6  doc/eng-us/examples/ini-settings/admininterface/AdditionalTab_datatable.md
@@ -5285,7 +5285,7 @@ b693e422babe9f0dd808764c016b533f  doc/eng-us/examples/ini-settings/graphql/Graph
 1e7e109907c1b8e4a5cf6e65fb8cdd1d  doc/eng-us/examples/ini-settings/httpcache/LiteSpeedSettings.md
 729ebea9573d14d6b64996a543ab38c3  doc/eng-us/examples/ini-settings/httpcache/README.md
 eed63982fe34e9b64c9c374ecb284e5f  doc/eng-us/examples/ini-settings/i18n/CharacterSettings.md
-276e9baf0c2a264278721582e262a6e4  doc/eng-us/examples/ini-settings/i18n/README.md
+e6cc5d9ed27fced38073c15dec062a3a  doc/eng-us/examples/ini-settings/i18n/README.md
 58eb70203e3250aa6f529474044dff38  doc/eng-us/examples/ini-settings/i18n/TranslationSettings.md
 18d783d360e9fa91400be39113ad20e2  doc/eng-us/examples/ini-settings/icon/ExtensionSettings.md
 c02534996936a3ba602251ab2b8901ac  doc/eng-us/examples/ini-settings/icon/FlagIcons.md
@@ -13932,7 +13932,7 @@ e9e96bfe1a547715698636f3b5ca4a07  doc/eng-us/install/migration/other-application
 0abfe339c3b8505840a67bc0ead04f08  doc/eng-us/install/migration/static-html.md
 77086c0914a9e5e8d960262ffd85eccc  doc/eng-us/install/migration/symfony-apps.md
 470354c857d794827531e5cf374d7859  doc/eng-us/install/migration/wordpress.md
-834c58f505af9dbd7e2c83f30690baea  doc/eng-us/languages.md
+1cfe80c2dee8b38dc17d6a857f34571c  doc/eng-us/languages.md
 8358d33a85c6c0e8c8519a78746c38c9  doc/eng-us/reference/template-check-rules.md
 7fd547b3e5bba61137f6fd583ac6b6c1  doc/eng-us/reference/template-check-schema.json
 5ca19bde368970c0a22a6a314de2c9af  doc/eng-us/release-overview
@@ -14296,7 +14296,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-2221cbf9be2c78d889071c87d0d11b87  doc/ger-de/.paths.json
+bfe5ae3bb663d696e294cf09f8795992  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -14691,7 +14691,7 @@ d9d4672399b25e7c574b73e1efb90582  doc/ger-de/bc/6.0/wunschliste-entfernt-nur-eig
 1f6ee4c60a711526c9cd31416441a991  doc/ger-de/bc/6.0/zugriff-auf-entwuerfe.md
 87bcef5fa01d68c26dfd2cb9e2021c07  doc/ger-de/bc/6.0/zusaetzliche-erweiterungsverzeichnisse.md
 62dead33b2a91097778c60aa4f36a9c9  doc/ger-de/beispiele/README.md
-82e39b04f99f51783550d90460b64158  doc/ger-de/beispiele/befehle/README.md
+48f64a386f9bc9fd80e4b62cd61d6ab3  doc/ger-de/beispiele/befehle/README.md
 fb78cc24f28e4e7e208a831fc04c7de3  doc/ger-de/beispiele/befehle/accesscheck.md
 16175b4994e7cfdbaa4d6d2652caaa23  doc/ger-de/beispiele/befehle/addanonymouspublicpolicies.md
 1b32eaf6f85858eaa99ca055cddccb7a  doc/ger-de/beispiele/befehle/adddefaultstates.md
@@ -15017,7 +15017,7 @@ b029afb37c9ff1b5c013628114d1d7b6  doc/ger-de/beispiele/datentypen/ezurl.md
 506914e9196030f94b7e99a7d94b5133  doc/ger-de/beispiele/datentypen/ezxmltext.md
 216d0c35472bc8341413a1f9a10b48dd  doc/ger-de/beispiele/demomodus/README.md
 97c928323144bc1d74021baeee5f1a14  doc/ger-de/beispiele/demomodus/crontab-demo
-c7286a35943d22619e8a1c0af6ae8b9e  doc/ger-de/beispiele/erweiterungspunkte/README.md
+27ab0a48777831ef9c0a116c7acf736a  doc/ger-de/beispiele/erweiterungspunkte/README.md
 dc60bdb72f5b57ab086bdda95fd2d1f0  doc/ger-de/beispiele/erweiterungspunkte/admininterface.md
 04c376153257da53903a202daf6c8ad0  doc/ger-de/beispiele/erweiterungspunkte/audit.md
 e34329194560e142b7bd6d21a0cbb109  doc/ger-de/beispiele/erweiterungspunkte/binaryfile.md
@@ -15298,7 +15298,7 @@ f6cef0867c4076eae774a91ce3f812cb  doc/ger-de/beispiele/fetch-funktionen/user/use
 c747569ce52d239c1f42255fd4fd9d7a  doc/ger-de/beispiele/fetch-funktionen/workflow/workflow_statuses.md
 410651a2685ea7f1a673cc9a58b14277  doc/ger-de/beispiele/fetch-funktionen/workflow/workflow_type_statuses.md
 d0df884011697a82602ad477e7f56bd3  doc/ger-de/beispiele/htaccess
-026a63a52186dbf6577a2ab7d3dc9a21  doc/ger-de/beispiele/ini-einstellungen/README.md
+a0285a564b87de69a21bc7b56fefa373  doc/ger-de/beispiele/ini-einstellungen/README.md
 88a9e6f3da744f06b838a30f640c9750  doc/ger-de/beispiele/ini-einstellungen/admininterface/AdditionalMenuSettings.md
 61b7500c6da46b1684d61841b2c0b331  doc/ger-de/beispiele/ini-einstellungen/admininterface/AdditionalTab_audit.md
 da8522f9eb603cff06146203b11e3431  doc/ger-de/beispiele/ini-einstellungen/admininterface/AdditionalTab_datatable.md
@@ -16006,7 +16006,7 @@ bc946f45909d745fee9e556a3b3af8a5  doc/ger-de/beispiele/ini-einstellungen/graphql
 b23d86fbbfcebd71f16cfaaec32f9d7f  doc/ger-de/beispiele/ini-einstellungen/httpcache/LiteSpeedSettings.md
 f4677421f7f487066a663df4429f1ce0  doc/ger-de/beispiele/ini-einstellungen/httpcache/README.md
 8a52650b2fb15ea0a492e8650b7166bc  doc/ger-de/beispiele/ini-einstellungen/i18n/CharacterSettings.md
-cf20842b86820420d9f42c6efb7aa2d0  doc/ger-de/beispiele/ini-einstellungen/i18n/README.md
+517c5bee8f7a496a575716be1f02443d  doc/ger-de/beispiele/ini-einstellungen/i18n/README.md
 8878e69e725e267a5536fac1727d2e92  doc/ger-de/beispiele/ini-einstellungen/i18n/TranslationSettings.md
 ff82abef5ad2370a30d933c5d02c11fa  doc/ger-de/beispiele/ini-einstellungen/icon/ExtensionSettings.md
 525332d3e37f70b1bc5c6b6a3ebbc44f  doc/ger-de/beispiele/ini-einstellungen/icon/FlagIcons.md
@@ -24461,7 +24461,7 @@ c26c10f120d2b58bf79e3ceefedb7568  doc/ger-de/spezifikationen/6.0/velocity-http2-
 abde9c42a1d4341895fe65062fdf54ff  doc/ger-de/spezifikationen/trunk/webdav/design.txt
 98f1a02b1408223d32f67fdbc303ab53  doc/ger-de/spezifikationen/trunk/webdav/readme.txt
 51bc2087567b61328ee13ab371704a59  doc/ger-de/spezifikationen/trunk/webdav/testing.txt
-b3497ad5bfe283bba71726be60f7504d  doc/ger-de/sprachen.md
+1897220c9d9f6463890da84aeb42125b  doc/ger-de/sprachen.md
 646670ae34963ff3e0c2c29b89df73d0  doc/ger-de/standards/README.md
 4da5d1193233e0620584fcac83818576  doc/ger-de/standards/apis-und-protokolle.md
 0b0f0ca714c2ab620eab9538302ed3dc  doc/ger-de/standards/architektur/kernel-architektur.md
@@ -29648,7 +29648,7 @@ fb2495206b5c7b42cdef926446b6f7c0  settings/fetchalias.ini
 bc7108be1cb15980b984f5082a6e8cb4  settings/file.ini
 698fa5b359aeed7bab732795d403989a  settings/graphql.ini
 19779d7e1a3818109beb15a6617f59e3  settings/httpcache.ini
-7950720aa3badcf77219100657347b45  settings/i18n.ini
+b4c9baca80b48a5a5df258c8f4bd3dd1  settings/i18n.ini
 23933bf2a339997bfa0b5571b5bcc123  settings/icon.ini
 5fff22cd63fa78d1e33d216b53985290  settings/image.ini
 4a4a4433b13da984646838763e782bad  settings/ini.ini
@@ -30670,7 +30670,7 @@ bb55605f0c73bddb522d4d64444dc239  share/transformations/basic.tr
 99862a3b59cc584c3fcba01e689aaa17  share/transformations/hebrew.tr
 06361e73b7836778b599fa55f3300ebf  share/transformations/latin.tr
 9c0a310f00eb6c3334a8c41198ec3161  share/transformations/search.tr
-9f6462ef4558569a2f4981ed91a68fd0  share/translations/TRANSLATING.md
+69da6632c47113b3e683ad3d80003f45  share/translations/TRANSLATING.md
 d5c334f14c87b83b0c6a47157af83efa  share/translations/afr-ZA/GUIDE.md
 bdf1082cebefc49352f1278ad4c7bae5  share/translations/afr-ZA/translation.ts
 0c5bb520db5c1bd36f19b48c18c5bd6b  share/translations/aka-GH/GUIDE.md
@@ -31045,7 +31045,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-0e8e73b57de9b27b99fa7ac0ef26900e  tests/test-map.json
+d1e0b36cd5d17a06565cf485a1c80403  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -34286,3 +34286,19 @@ dbe1cfc8ebe2e9a1579fcefa791bae74  doc/eng-us/bc/6.0/autoload-overrides.md
 2d95eee69b6e570a0d4ab3048b63f56c  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
 d3ffb4cceae50e9685aab7e8e8eab734  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
 0a4a8d59d6604642e38982e4c92491ad  tests/tests/kernel/classes/expVelocityStartTimeoutTest.php
+8cd8814df29c0dbdfc38b17c2b741b2f  bin/php/expi18ndraft.php
+0c23905408deb18211a3303be0259f94  doc/eng-us/examples/commands/expi18ndraft.md
+13b57c23c4d3f66dcaa26752eb10d6ec  doc/eng-us/examples/extension-points/i18n.md
+e9dc06857a4739e493ca724e87dd7172  doc/eng-us/examples/ini-settings/i18n/TranslationDraftSettings.md
+37dba3d27d1fe2a80ec2923f709c7b9c  doc/eng-us/translation-drafts.md
+5fea9b747e41c884dca44f0ddb998960  doc/ger-de/.examples/descriptions/61-i18n-draft-2026-12-26.json
+0759a0c01081143a47fb9bb9352f5027  doc/ger-de/beispiele/befehle/expi18ndraft.md
+8aeb76123c9bff289d3124f459363c99  doc/ger-de/beispiele/erweiterungspunkte/i18n.md
+368eaddd2300c49a451fb30adf5a49c5  doc/ger-de/beispiele/ini-einstellungen/i18n/TranslationDraftSettings.md
+3d4c4d3eb1baf288af640cec7a2b5576  doc/ger-de/uebersetzungsentwuerfe.md
+168bd61c02919c47218745f941ccbc15  kernel/classes/i18n/expi18ndraft.php
+f8f100bd61de10b9cc5e2caccc7dd804  kernel/classes/i18n/expi18ndraftengine.php
+9eb2223a2378e4f359e3077d21579e6b  kernel/classes/i18n/expi18ndraftengineexpai.php
+edab39351806b3027ab191c7a9bd74a4  kernel/private/classes/commands/expi18ndraft.php
+3aed8071917021d44c0f6ba960897583  share/translations/glossary.json
+c75ff134dd16f0c0784efb81876d88e8  tests/tests/kernel/classes/i18n/expI18nDraftTest.php
