@@ -156,5 +156,55 @@ Tags mit „Standard“ sind im kuratierten Standardsatz (`LibraryTagSet=default
 | [`catalog_download`](catalog_download.md) | Katalog-Download | Ein Download des Produktkatalogs als Datei, mit Format und Größe. |  |
 | [`brand_story`](brand_story.md) | Markengeschichte | Die Geschichte einer Marke: woher sie kommt und wofür sie steht. |  |
 | [`roi_calculator`](roi_calculator.md) | Renditerechner | Ein Rechner für die Rendite einer Investition in Prozent. |  |
+| [`savings_calculator`](savings_calculator.md) | Sparrechner | Ein Rechner für das Guthaben eines monatlichen Sparplans mit Zinsen. |  |
+| [`loan_payment_calculator`](loan_payment_calculator.md) | Kreditrechner | Ein Rechner für die monatliche Rate eines Kredits. |  |
+| [`email_this_page`](email_this_page.md) | Seite per E-Mail senden | Ein Link im Satz, der eine neue E-Mail mit der Adresse der Seite öffnet. |  |
+| [`mortgage_calculator`](mortgage_calculator.md) | Baufinanzierungsrechner | Ein Rechner für die Monatsrate einer Baufinanzierung aus Kaufpreis, Eigenkapital, Zins und Laufzeit. |  |
+| [`print_this_page`](print_this_page.md) | Seite drucken | Eine Schaltfläche im Satz, die den Druckdialog für die Seite öffnet. |  |
+| [`unit_price_calculator`](unit_price_calculator.md) | Stückpreisrechner | Ein Rechner für den Preis je Einheit aus Gesamtpreis und Menge. |  |
+| [`property_listing_card`](property_listing_card.md) | Immobilienangebot | Ein Haus oder eine Wohnung zum Kauf oder zur Miete mit Preis, Zimmern, Wohnfläche, Lage und Bild. |  |
+| [`open_house_schedule`](open_house_schedule.md) | Besichtigungstermin | Ein Besichtigungstermin einer Immobilie mit Uhrzeit, Adresse und Anmeldelink. |  |
+| [`car_listing`](car_listing.md) | Fahrzeugangebot | Ein Auto oder anderes Fahrzeug zum Verkauf mit Marke, Modell, Baujahr, Kilometerstand, Kraftstoff und Preis. |  |
+| [`room_type_card`](room_type_card.md) | Zimmerangebot | Ein Hotelzimmer mit Preis pro Nacht, Gästezahl und Buchungslink. |  |
+| [`menu_item`](menu_item.md) | Gericht | Ein Gericht oder Getränk der Speisekarte mit Preis, Beschreibung und Allergenen. |  |
+| [`daily_specials`](daily_specials.md) | Tagesgericht | Das Gericht oder Angebot des Tages eines Restaurants oder Cafés. |  |
+| [`travel_package`](travel_package.md) | Reiseangebot | Eine Reise mit Ziel, Nächten, Reisebeginn, Preis und Buchungslink. |  |
+| [`course_offer`](course_offer.md) | Kursangebot | Ein Kurs mit Beginn, Dauer, Niveau, freien Plätzen, Preis und Anmeldelink. |  |
+| [`donation_progress`](donation_progress.md) | Spendenziel | Ein Spendenziel mit dem bisher gesammelten Betrag als Fortschrittsbalken und Spendenlink. |  |
+| [`donate_button`](donate_button.md) | Spendenschaltfläche | Eine Schaltfläche, die zur Spendenseite führt. |  |
+| [`donation_amount_picker`](donation_amount_picker.md) | Spendenbeträge | Vorgegebene Spendenbeträge zur Auswahl, jeder ein Link zur Spendenseite mit diesem Betrag. |  |
+| [`crowdfunding_rewards`](crowdfunding_rewards.md) | Crowdfunding-Dankeschön | Eine Belohnungsstufe einer Crowdfunding-Kampagne mit Betrag, Lieferung, Unterstützern und verbleibender Anzahl. |  |
+| [`auction_lot`](auction_lot.md) | Auktionslos | Ein Artikel in einer Auktion mit aktuellem Gebot, Zahl der Gebote und verbleibender Zeit. |  |
+| [`classified_ad`](classified_ad.md) | Kleinanzeige | Eine Kleinanzeige mit Artikel, Preis, Zustand, Ort und Kontakt. |  |
+| [`seller_info`](seller_info.md) | Verkäuferinformationen | Der Verkäufer eines Marktplatzangebots mit Bewertung, Ort und Link zum Verkäufer. |  |
+| [`utm_link`](utm_link.md) | Kampagnenlink | Ein Link im Satz, an dessen Adresse Kampagnenparameter (Quelle, Medium, Name) angehängt werden. |  |
+| [`hashtag_campaign`](hashtag_campaign.md) | Kampagnen-Hashtag | Der Hashtag einer Kampagne im Satz, optional verlinkt. |  |
+| [`affiliate_program_cta`](affiliate_program_cta.md) | Einladung zum Partnerprogramm | Eine Einladung zum Partnerprogramm mit Provision und Bewerbungslink. |  |
+| [`community_invite`](community_invite.md) | Community-Einladung | Eine Einladung in eine Community, ein Forum oder eine Gruppe, mit Mitgliedern und Link. |  |
+| [`order_tracking_link`](order_tracking_link.md) | Sendungsverfolgung | Ein Link zur Verfolgung einer Bestellung oder Sendung. |  |
+| [`voucher_instructions`](voucher_instructions.md) | Einlösehinweise | Die Schritte zum Einlösen eines Gutscheins oder Geschenkgutscheins, mit seinem Code. |  |
+| [`gift_option`](gift_option.md) | Geschenkoption | Ein Hinweis, dass eine Bestellung als Geschenk verpackt oder mit Gruß versandt werden kann, und was es kostet. |  |
+| [`bulk_order_inquiry`](bulk_order_inquiry.md) | Großbestellanfrage | Eine Einladung, Preise für große Mengen anzufragen, ab einer Mindestmenge. |  |
+| [`trade_account_cta`](trade_account_cta.md) | Einladung zum Geschäftskundenkonto | Eine Einladung an Unternehmen, ein Geschäftskundenkonto mit seinen Vorteilen zu eröffnen. |  |
+| [`price_on_request`](price_on_request.md) | Preis auf Anfrage | Ein Hinweis „Preis auf Anfrage“ im Satz, der zur Anfrage verlinkt. |  |
+| [`reservation_deposit`](reservation_deposit.md) | Reservierungsanzahlung | Die Anzahlung für eine Reservierung, und ob sie erstattet wird. |  |
+| [`license_key_display`](license_key_display.md) | Lizenzschlüssel | Ein Software-Lizenzschlüssel zum Kopieren, mit Produkt und Version. |  |
+| [`pay_later_notice`](pay_later_notice.md) | Hinweis auf späteres Bezahlen | Ein Hinweis, dass der Leser innerhalb einer Frist bezahlen kann, mit Anbieter und Bedingungen. |  |
+| [`click_and_collect`](click_and_collect.md) | Online bestellen, im Geschäft abholen | Online bestellen und im Geschäft abholen, mit der Zeit bis zur Abholbereitschaft. |  |
+| [`same_day_delivery`](same_day_delivery.md) | Lieferung am selben Tag | Ein Hinweis, dass Bestellungen bis zu einer Uhrzeit noch am selben Tag ankommen, in einer Region. |  |
+| [`unboxing_list`](unboxing_list.md) | Lieferumfang | Die Liste von allem, was mit einem Produkt geliefert wird. |  |
+| [`renewal_reminder`](renewal_reminder.md) | Verlängerungserinnerung | Eine Erinnerung, dass ein Abo oder eine Lizenz zu einem Datum endet, mit Verlängerungslink. |  |
+| [`event_promo`](event_promo.md) | Veranstaltungswerbung | Werbung für eine Veranstaltung mit Datum, Ort, Bild und Link. |  |
+| [`review_request`](review_request.md) | Bewertungsbitte | Eine Bitte an den Kunden, ein gekauftes Produkt zu bewerten, mit Link zum Bewertungsformular. |  |
+| [`membership_join`](membership_join.md) | Einladung zur Mitgliedschaft | Eine Einladung, Mitglied zu werden, mit Preis und Vorteilen. |  |
+| [`comparison_pick`](comparison_pick.md) | Vergleichsauszeichnung | Eine redaktionelle Auszeichnung in einem Vergleich, etwa Testsieger oder Preis-Leistungs-Sieger, im Satz. |  |
+| [`price_disclaimer`](price_disclaimer.md) | Preishinweis mit Stand | Ein Hinweis, dass sich Preise seit einem Datum geändert haben können, wie auf Vergleichs- und Affiliate-Seiten. |  |
+| [`service_card`](service_card.md) | Dienstleistungskarte | Eine Dienstleistung des Unternehmens, mit Umfang, Einsatzgebiet und Link. |  |
+| [`pre_sale_access`](pre_sale_access.md) | Vorverkaufszugang | Früher Zugang zu einem Sale oder Tickets für Mitglieder, mit Startdatum und Zugangscode. |  |
+| [`rrp_price`](rrp_price.md) | Unverbindliche Preisempfehlung | Ein Preis im Vergleich zur unverbindlichen Preisempfehlung des Herstellers, im Satz. |  |
+| [`savings_badge`](savings_badge.md) | Ersparnis | Der Betrag, den der Leser spart, etwa 20 EUR gespart, im Satz. |  |
+| [`quantity_discount_notice`](quantity_discount_notice.md) | Mengenrabatt | Ein Rabatt ab einer Menge, etwa 10 Prozent ab drei Stück, im Satz. |  |
+| [`warranty_extension_offer`](warranty_extension_offer.md) | Garantieverlängerung | Ein Angebot, die Garantie eines Produkts um Jahre zu verlängern, mit Preis. |  |
+| [`insurance_offer`](insurance_offer.md) | Versicherungsangebot | Eine Versicherung zum Kauf, etwa Geräte- oder Reiseversicherung, mit Anbieter und Preis. |  |
 
-150 Tags.
+200 Tags.

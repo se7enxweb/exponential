@@ -1,0 +1,10 @@
+{* Library tag crowdfunding_rewards (content.ini [crowdfunding_rewards]). A reward tier of a crowdfunding campaign with pledge, estimated delivery, backers and items left.
+   Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
+   Override this template per design. *}
+<section class="exp-tag exp-tag-crowdfunding-rewards exp-cm exp-cm--block" data-exp-tag="crowdfunding_rewards"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<h3 class="exp-cm__title exp-tag-crowdfunding-rewards__title" id="{$customtag.id}">{$customtag.attr.title}</h3>{/if}
+{if $customtag.attr.pledge|ne( '' )}<p class="exp-cm__price"><span class="exp-cm__price-label">{'Pledge amount:'|i18n( 'design/standard/content/datatype/customtag' )}</span> <data class="exp-cm__amount" value="{$customtag.attr.pledge}">{$customtag.attr.pledge}</data> <span class="exp-cm__currency">{$customtag.attr.currency|upcase}</span></p>{/if}
+{if or( $customtag.attr.date|ne( '' ), $customtag.attr.backers|ne( '' ), $customtag.attr.stock|ne( '' ) )}<dl class="exp-cm__facts">{if $customtag.attr.date|ne( '' )}<div class="exp-cm__fact"><dt>{'Date'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd><time datetime="{$customtag.attr.date}">{$customtag.value.date.timestamp|l10n( 'shortdate' )}</time></dd></div>{/if}{if $customtag.attr.backers|ne( '' )}<div class="exp-cm__fact"><dt>{'Backers'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd>{$customtag.attr.backers}</dd></div>{/if}{if $customtag.attr.stock|ne( '' )}<div class="exp-cm__fact"><dt>{'Items left'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd>{$customtag.attr.stock}</dd></div>{/if}</dl>{/if}
+{if $content|trim|ne( '' )}<div class="exp-cm__body">{$content}</div>{/if}
+{if $customtag.attr.url|ne( '' )}<p class="exp-cm__actions"><a class="exp-cm__action" href="{$customtag.attr.url}">{if $customtag.attr.label|ne( '' )}{$customtag.attr.label}{else}{'Back this project'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</a></p>{/if}
+</section>{$customtag.assets}

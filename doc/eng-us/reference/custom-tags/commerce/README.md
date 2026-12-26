@@ -156,5 +156,55 @@ Tags marked "default" are in the curated default set (`LibraryTagSet=default`); 
 | [`catalog_download`](catalog_download.md) | Catalogue download | A download of the product catalogue as a file, with format and size. |  |
 | [`brand_story`](brand_story.md) | Brand story | The story of a brand: where it comes from and what it stands for. |  |
 | [`roi_calculator`](roi_calculator.md) | Return on investment calculator | A calculator for the return on an investment in percent. |  |
+| [`savings_calculator`](savings_calculator.md) | Savings calculator | A calculator for the balance of a monthly saving plan with interest. |  |
+| [`loan_payment_calculator`](loan_payment_calculator.md) | Loan payment calculator | A calculator for the monthly payment of a loan. |  |
+| [`email_this_page`](email_this_page.md) | E-mail this page | A link inside a sentence that opens a new e-mail with the address of the page. |  |
+| [`mortgage_calculator`](mortgage_calculator.md) | Mortgage calculator | A calculator for the monthly payment of a mortgage from price, deposit, rate and years. |  |
+| [`print_this_page`](print_this_page.md) | Print this page | A button inside a sentence that opens the print dialog for the page. |  |
+| [`unit_price_calculator`](unit_price_calculator.md) | Unit price calculator | A calculator for the price per unit from a total price and a quantity. |  |
+| [`property_listing_card`](property_listing_card.md) | Property listing | A house or flat for sale or rent with price, rooms, living area, location and image. |  |
+| [`open_house_schedule`](open_house_schedule.md) | Open house | A viewing date of a property with time, address and a link to register. |  |
+| [`car_listing`](car_listing.md) | Vehicle listing | A car or other vehicle for sale with make, model, year, mileage, fuel and price. |  |
+| [`room_type_card`](room_type_card.md) | Hotel room offer | A hotel room with its rate per night, guests and a link to book. |  |
+| [`menu_item`](menu_item.md) | Menu item | A dish or drink on a menu with its price, description and allergens. |  |
+| [`daily_specials`](daily_specials.md) | Daily special | The dish or offer of the day of a restaurant or café. |  |
+| [`travel_package`](travel_package.md) | Travel package | A trip with destination, nights, start date, price and a link to book. |  |
+| [`course_offer`](course_offer.md) | Course offer | A course with start date, length, level, free seats, price and a link to enrol. |  |
+| [`donation_progress`](donation_progress.md) | Fundraising goal | A fundraising goal with the amount raised so far as a progress bar and a link to give. |  |
+| [`donate_button`](donate_button.md) | Donate button | A button that leads to the donation page. |  |
+| [`donation_amount_picker`](donation_amount_picker.md) | Donation amounts | Preset donation amounts the reader picks, each a link to the donation page with that amount. |  |
+| [`crowdfunding_rewards`](crowdfunding_rewards.md) | Crowdfunding reward | A reward tier of a crowdfunding campaign with pledge, estimated delivery, backers and items left. |  |
+| [`auction_lot`](auction_lot.md) | Auction lot | An item at auction with its current bid, number of bids and the time left. |  |
+| [`classified_ad`](classified_ad.md) | Classified ad | A small ad with item, price, condition, location and contact. |  |
+| [`seller_info`](seller_info.md) | Seller information | The seller of a marketplace offer with rating, location and a link to the seller. |  |
+| [`utm_link`](utm_link.md) | Campaign link | A link inside a sentence with campaign parameters (source, medium, name) added to its address. |  |
+| [`hashtag_campaign`](hashtag_campaign.md) | Campaign hashtag | The hashtag of a campaign inside a sentence, optionally linked. |  |
+| [`affiliate_program_cta`](affiliate_program_cta.md) | Affiliate program invitation | An invitation to join the affiliate program with the commission and a link to apply. |  |
+| [`community_invite`](community_invite.md) | Community invitation | An invitation to join a community, forum or group, with members and a link. |  |
+| [`order_tracking_link`](order_tracking_link.md) | Order tracking link | A link to track an order or parcel. |  |
+| [`voucher_instructions`](voucher_instructions.md) | Voucher instructions | The steps to redeem a voucher or gift card, with its code. |  |
+| [`gift_option`](gift_option.md) | Gift option | A note that an order can be gift wrapped or sent with a message, and what it costs. |  |
+| [`bulk_order_inquiry`](bulk_order_inquiry.md) | Bulk order inquiry | An invitation to ask for prices of large quantities, from a minimum quantity. |  |
+| [`trade_account_cta`](trade_account_cta.md) | Business account invitation | An invitation for businesses to open a trade account with its benefits. |  |
+| [`price_on_request`](price_on_request.md) | Price on request | A "price on request" note inside a sentence that links to the inquiry. |  |
+| [`reservation_deposit`](reservation_deposit.md) | Reservation deposit | The deposit needed to reserve, and whether it is refunded. |  |
+| [`license_key_display`](license_key_display.md) | License key | A software license key the customer can copy, with the product and version. |  |
+| [`pay_later_notice`](pay_later_notice.md) | Pay later notice | A note that the reader can pay within a number of days, with the provider and terms. |  |
+| [`click_and_collect`](click_and_collect.md) | Click and collect | Ordering online and collecting in a store, with how soon the order is ready. |  |
+| [`same_day_delivery`](same_day_delivery.md) | Same-day delivery | A note that orders placed before a time arrive the same day, in a region. |  |
+| [`unboxing_list`](unboxing_list.md) | What is in the box | The list of everything that comes in the box with a product. |  |
+| [`renewal_reminder`](renewal_reminder.md) | Renewal reminder | A reminder that a subscription or license ends on a date, with a link to renew. |  |
+| [`event_promo`](event_promo.md) | Event promotion | A promotion of an event with date, place, image and a link to it. |  |
+| [`review_request`](review_request.md) | Review request | A request to the customer to review a product they bought, with a link to the review form. |  |
+| [`membership_join`](membership_join.md) | Membership invitation | An invitation to become a member, with the price and the benefits. |  |
+| [`comparison_pick`](comparison_pick.md) | Comparison award | An editorial award in a comparison, such as best overall or best value, inside a sentence. |  |
+| [`price_disclaimer`](price_disclaimer.md) | Price disclaimer | A note that prices may have changed since a date, as used on comparison and affiliate pages. |  |
+| [`service_card`](service_card.md) | Service card | A service the business offers, with what it includes, the area served and a link. |  |
+| [`pre_sale_access`](pre_sale_access.md) | Pre-sale access | Early access to a sale or tickets for members, with the start date and an access code. |  |
+| [`rrp_price`](rrp_price.md) | Recommended retail price | A price compared with the manufacturer's recommended retail price, inside a sentence. |  |
+| [`savings_badge`](savings_badge.md) | Savings badge | The amount the reader saves, such as save 20 EUR, inside a sentence. |  |
+| [`quantity_discount_notice`](quantity_discount_notice.md) | Quantity discount note | A discount from a quantity, such as 10 percent off from three items, inside a sentence. |  |
+| [`warranty_extension_offer`](warranty_extension_offer.md) | Warranty extension offer | An offer to extend the warranty of a product by years, with price. |  |
+| [`insurance_offer`](insurance_offer.md) | Insurance offer | An insurance added to a purchase, such as device or travel insurance, with provider and price. |  |
 
-150 tags.
+200 tags.

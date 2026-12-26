@@ -1,0 +1,4 @@
+{* Library tag utm_link (content.ini [utm_link]). A link inside a sentence with campaign parameters (source, medium, name) added to its address.
+   Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
+   Override this template per design. *}
+<span class="exp-tag exp-tag-utm-link exp-cm exp-cm--inline" data-exp-tag="utm_link">{if and( $customtag.attr.url|ne( '' ), $customtag.attr.utm_source|ne( '' ), $customtag.attr.utm_medium|ne( '' ), $customtag.attr.utm_campaign|ne( '' ) )}<a class="exp-cm__inline-link" href="{$customtag.attr.url}{if $customtag.value.url|contains( '?' )}&amp;{else}?{/if}utm_source={$customtag.attr.utm_source}&amp;utm_medium={$customtag.attr.utm_medium}&amp;utm_campaign={$customtag.attr.utm_campaign}">{$content}</a>{else}{$content}{/if}</span>{$customtag.assets}
