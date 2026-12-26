@@ -28746,6 +28746,18 @@ Catetan: Pakét moal dicabut pamasanganana.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Tag perpustakaan: ketik atribut salaku name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Tandaan atribut anu wajib ku !, beri pilihan ku =a|b atawa rentang ku =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Setélan tag: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= atawa interactive. Unggal kaluaran mibanda citakanana sorangan.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

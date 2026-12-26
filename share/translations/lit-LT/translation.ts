@@ -28685,6 +28685,18 @@ Pastaba: paketai nebus pašalinti iš įdiegtų (neįdiegiami).</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Bibliotekos žymės: atributą įrašykite formato name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Privalomą atributą pažymėkite su !, parinktis nurodykite su =a|b, o diapazoną su =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Žymės nustatymai: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= arba interactive. Kiekviena išvestis gauna savo šabloną.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

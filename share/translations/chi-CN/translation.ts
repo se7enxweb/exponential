@@ -28744,6 +28744,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>库标签：以 name:type 格式输入属性(text, number, url, color, node, image, select, boolean, date)。</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>用 ! 标记必填属性，用 =a|b 指定选项，或用 =0..10 指定范围。</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>标签设置：label=、family=、alias=、contains=、outputs=email|print、consent=video、schema= 或 interactive。每个输出都有其对应的模板。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

@@ -28688,6 +28688,18 @@ yIqaw: &apos;aplo&apos;mey jomHa&apos;lu&apos;be&apos;.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Sor Daq per chelDI': name:type rur chov (text, number, url, color, node, image, select, boolean, date) rurchu'.</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>buv tlhegh poQ chenmoHmeH ! yIlo', DuHmey nobmeH =a|b yIlo', ghap Hov Dav nobmeH =0..10 yIlo'.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>per DuHmey: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Hoch ghorgh 'oHtaH vay', mIw 'echlet ngaS.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

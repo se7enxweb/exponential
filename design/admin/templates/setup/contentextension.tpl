@@ -124,7 +124,7 @@
 
 <div class="a4-card{if $wizard_settings.parts.customtag|not} is-off{/if}">
 <h2>{'Custom tags'|i18n( 'design/admin/setup/rad/content' )}</h2>
-<span class="a4-meta">{'One per line: a name, a colon, then its attributes. Add the word inline for a tag that sits inside a paragraph rather than replacing one.'|i18n( 'design/admin/setup/rad/content' )} {'Library tags: type an attribute with name:type (text, number, url, color, node, image, select, boolean, date), ! for required, =a|b for options or =0..10 for a range; add label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.'|i18n( 'design/admin/setup/rad/content' )}</span>
+<span class="a4-meta">{'One per line: a name, a colon, then its attributes. Add the word inline for a tag that sits inside a paragraph rather than replacing one.'|i18n( 'design/admin/setup/rad/content' )} {'Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).'|i18n( 'design/admin/setup/rad/content' )} {'Mark a required attribute with !, give options with =a|b or a range with =0..10.'|i18n( 'design/admin/setup/rad/content' )} {'Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.'|i18n( 'design/admin/setup/rad/content' )}</span>
 
 <div class="a4-field">
     <textarea name="tags" rows="4" placeholder="callout: title:text!, variant:select=info|warning, family=layout&#10;highlight: inline">{$wizard_raw.tags|wash}</textarea>

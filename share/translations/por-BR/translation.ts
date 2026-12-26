@@ -30137,6 +30137,18 @@ Nota: Os pacotes não serão desinstalados.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Tags da biblioteca: digite um atributo como name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Marque um atributo obrigatório com !, forneça opções com =a|b ou um intervalo com =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Configurações da tag: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= ou interactive. Cada saída recebe seu template.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

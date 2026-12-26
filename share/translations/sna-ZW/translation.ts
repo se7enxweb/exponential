@@ -28746,6 +28746,18 @@ Chenjerai: Mapakeji acho haazobviswi pakuiswa.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Mategi e layiburari: nyora chimwe chehunhu name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Tsiva chimwe chehunhu chine chisingaperi ne !, pa options nomu =a|b kana range nomu =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Zvigadziriso zvategi: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= kana interactive. Chero output chinowana tembureti yacho.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

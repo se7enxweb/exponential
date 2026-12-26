@@ -54850,6 +54850,18 @@ Devi cambiare la classe del nodo usando la funzione di scambio.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Tag libreria: digitare un attributo come name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Contrassegnare un attributo obbligatorio con !, indicare le opzioni con =a|b o un intervallo con =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Impostazioni tag: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= o interactive. A ogni output è associato il proprio template.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/designextension</name>

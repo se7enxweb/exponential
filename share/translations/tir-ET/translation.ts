@@ -28746,6 +28746,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>መላቕቢ ምልክታት፦ ኣብ ቅርጺ name:type ባህርይ ጽሕፉ (text, number, url, color, node, image, select, boolean, date)።</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>ዝኽሊ ዘለዎ ባህርይ ብ ! ምልክት ግበርዎ፣ ኣማራጺታት ብ =a|b ወይ ስፍሓዊ ወሰኽ ብ =0..10 ሃብ።</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>ቅጥዕታት ምልክት፦ label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= ወይ interactive። ነፍሲ ወኪሉ ውጻኢ ቅጥዒ እቱ ይረክብ።</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

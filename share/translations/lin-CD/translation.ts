@@ -28746,6 +28746,18 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Ba tag ya bibliotɛkɛ: tinda ezaleli lokola name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Elembo ya ezaleli oyo esengami na !, pesa maponi na =a|b to etando na =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Bibongiseli ya tag: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= to interactive. Ebimo nyɔ́nsɔ esangana na modèle na yango.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
