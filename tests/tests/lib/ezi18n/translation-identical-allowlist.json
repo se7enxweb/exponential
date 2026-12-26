@@ -2204,7 +2204,10 @@
         "Register": "German word, same spelling",
         "Winter": "German word, same spelling",
         "Sale": "used in German retail as is",
-        "vs.": "German abbreviation, same spelling"
+        "vs.": "German abbreviation, same spelling",
+        "Marketing": "German writes Marketing, spelled the same",
+        "Navigation": "German word spelled the same",
+        "Neutral": "German word spelled the same"
     },
     "heb-IL": {
         "#level1 - #level2": "only PDF placeholder tokens and a separator; no words to translate",

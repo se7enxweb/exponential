@@ -77,6 +77,15 @@ New keys in `settings/content.ini`, section `[CustomTagSettings]`:
 
 The keys of a tag section are listed in the [developer guide](../../guides/custom-tags-developer.md).
 
+## The editors' custom tag catalog
+
+**Custom tag** in the Online Editor (TinyMCE 3, TinyMCE 8, exp_oe_tiptap) opens the
+[custom tag catalog](../../features/6.0/custom-tag-editors.md) instead of the classic dialog, and `/` at the start of
+an empty paragraph opens it too. The markup it writes, and so the stored XML, is the same. A site that wants the classic
+dialog back sets `ezoe.ini [EditorSettings] CustomTagCatalog=disabled`; `CustomTagSlashInsert=disabled` keeps the
+catalog without slash insert. Editors need no new policy: the catalog's ezjscore calls (`expcustomtag::*`) check that
+the user is signed in and may edit content.
+
 ## Making an existing tag a library tag
 
 Adding `Label=` to a site's own tag section switches it to the library:

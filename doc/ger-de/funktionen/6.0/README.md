@@ -258,6 +258,7 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Der Online-Editor auf TinyMCE 8 (optional, neben TinyMCE 3)](online-editor-tinymce8.md)
 - [Die Custom-Tag-Bibliothek: typisierte Custom Tags mit einem Template pro Ausgabe](custom-tag-bibliothek.md)
 - [Die Custom-Tag-Bibliothek in der CI: Tests in Shards, WCAG 2.2 AA, Übersetzungen und ein 45.000-Tag-Rauchtest](custom-tag-bibliothek-ci.md)
+- [Der Custom-Tag-Katalog in den Editoren: Suche, Favoriten, Live-Vorschau, typisierte Felder, Einfügen mit Schrägstrich](custom-tag-editoren.md)
 - [Galerie und Roadmap der Custom Tags](custom-tag-galerie.md)
 - [Rich Text: Zeichen oberhalb von U+FFFF und TeX-Quelltext in benutzerdefinierten Tags](rich-text-zusatzzeichen-und-tex-quelltext.md)
 - [PDF-Export](pdf-export.md)

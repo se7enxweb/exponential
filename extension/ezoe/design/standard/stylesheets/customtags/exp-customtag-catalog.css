@@ -1,0 +1,270 @@
+/*
+ * The editors' custom tag catalog dialog (javascript/customtags/exp-customtag-catalog.js).
+ * Colors, radius, spacing and fonts come from the admin4 design tokens (--a4-*), which carry their own dark values;
+ * outside admin4 the CSS system colors take over, so the dialog follows the page's color scheme in light and dark.
+ * Guide: doc/eng-us/features/6.0/custom-tag-editors.md
+ */
+.exp-cte {
+    color-scheme: light dark;
+    width: min( 960px, calc( 100vw - 2rem ) );
+    max-height: calc( 100vh - 2rem );
+    padding: 0;
+    border: 1px solid var( --a4-line-strong, GrayText );
+    border-radius: var( --a4-radius, 8px );
+    background: var( --a4-surface, Canvas );
+    color: var( --a4-ink, CanvasText );
+    font: var( --a4-text-body, 15px ) / var( --a4-leading, 1.5 ) var( --a4-font, system-ui, sans-serif );
+    box-shadow: var( --a4-shadow-m, 0 10px 30px rgb( 0 0 0 / .25 ) );
+    overflow: hidden;
+}
+.exp-cte[data-theme="dark"] { color-scheme: dark; }
+.exp-cte[data-theme="light"] { color-scheme: light; }
+.exp-cte::backdrop { background: var( --a4-overlay, rgb( 0 0 0 / .45 ) ); }
+
+.exp-cte__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var( --a4-space-3, .75rem );
+    padding: var( --a4-space-3, .75rem ) var( --a4-space-4, 1rem );
+    border-bottom: 1px solid var( --a4-line, GrayText );
+}
+.exp-cte__title { margin: 0; font-size: var( --a4-text-l, 1.15rem ); font-weight: var( --a4-weight-heading, 600 ); }
+.exp-cte__close {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+    border: 1px solid transparent;
+    border-radius: var( --a4-radius-s, 6px );
+    background: transparent;
+    color: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    cursor: pointer;
+}
+.exp-cte__close:hover { background: var( --a4-soft, ButtonFace ); }
+.exp-cte__body { padding: var( --a4-space-4, 1rem ); overflow: auto; max-height: calc( 100vh - 6rem ); }
+
+.exp-cte :focus-visible { outline: 2px solid var( --a4-ring, Highlight ); outline-offset: 2px; }
+
+.exp-cte__catalog,
+.exp-cte__form-main {
+    display: grid;
+    grid-template-columns: minmax( 0, 3fr ) minmax( 0, 2fr );
+    gap: var( --a4-space-4, 1rem );
+}
+.exp-cte__browse { display: flex; flex-direction: column; gap: var( --a4-space-2, .5rem ); min-width: 0; }
+
+.exp-cte__search,
+.exp-cte__input {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: var( --a4-control-h, 2.25rem );
+    padding: 0 var( --a4-space-2, .5rem );
+    border: 1px solid var( --a4-field-line, GrayText );
+    border-radius: var( --a4-radius-s, 6px );
+    background: var( --a4-field, Field );
+    color: var( --a4-ink, FieldText );
+    font: inherit;
+}
+textarea.exp-cte__input { padding: var( --a4-space-2, .5rem ); resize: vertical; }
+.exp-cte__input--short { max-width: 14rem; }
+.exp-cte__input[aria-invalid="true"] { border-color: var( --a4-bad, Mark ); }
+
+.exp-cte__families { display: flex; flex-wrap: wrap; gap: var( --a4-space-1, .25rem ); }
+.exp-cte__family {
+    padding: var( --a4-space-1, .25rem ) var( --a4-space-2, .5rem );
+    border: 1px solid var( --a4-line, GrayText );
+    border-radius: 999px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: var( --a4-text-s, .875rem );
+    cursor: pointer;
+}
+.exp-cte__family[aria-pressed="true"] {
+    border-color: var( --a4-accent, Highlight );
+    background: var( --a4-accent, Highlight );
+    color: var( --a4-on-accent, HighlightText );
+}
+.exp-cte__count { margin: 0; color: var( --a4-muted, GrayText ); font-size: var( --a4-text-s, .875rem ); }
+
+.exp-cte__list,
+.exp-cte__node-results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var( --a4-line, GrayText );
+    border-radius: var( --a4-radius-s, 6px );
+    max-height: 22rem;
+    overflow: auto;
+}
+.exp-cte__item,
+.exp-cte__node-result {
+    display: flex;
+    align-items: center;
+    gap: var( --a4-space-2, .5rem );
+    padding: var( --a4-space-2, .5rem );
+    border-bottom: 1px solid var( --a4-line, GrayText );
+    cursor: pointer;
+}
+.exp-cte__item:last-child,
+.exp-cte__node-result:last-child { border-bottom: 0; }
+.exp-cte__item[aria-selected="true"],
+.exp-cte__node-result:hover,
+.exp-cte__node-result:focus { background: var( --a4-accent-soft, SelectedItem ); color: var( --a4-ink, SelectedItemText ); }
+.exp-cte__empty { padding: var( --a4-space-3, .75rem ); color: var( --a4-muted, GrayText ); }
+
+.exp-cte__icon {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: var( --a4-radius-s, 6px );
+    background: var( --a4-soft, ButtonFace );
+    color: var( --a4-accent-text, ButtonText );
+    font-weight: var( --a4-weight-bold, 700 );
+}
+.exp-cte__icon img { max-width: 1.4rem; max-height: 1.4rem; }
+.exp-cte__item-text,
+.exp-cte__node-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.exp-cte__item-label { font-weight: var( --a4-weight-medium, 500 ); }
+.exp-cte__item-description,
+.exp-cte__node-meta {
+    color: var( --a4-muted, GrayText );
+    font-size: var( --a4-text-s, .875rem );
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.exp-cte__badge {
+    flex: none;
+    padding: 0 var( --a4-space-2, .5rem );
+    border: 1px solid var( --a4-line, GrayText );
+    border-radius: 999px;
+    color: var( --a4-muted, GrayText );
+    font-size: var( --a4-text-xs, .75rem );
+}
+.exp-cte__star {
+    flex: none;
+    min-width: 2rem;
+    min-height: 2rem;
+    border: 0;
+    background: transparent;
+    color: var( --a4-muted, GrayText );
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+.exp-cte__star[aria-pressed="true"] { color: var( --a4-warn, Mark ); }
+
+.exp-cte__preview {
+    display: flex;
+    flex-direction: column;
+    gap: var( --a4-space-2, .5rem );
+    min-width: 0;
+}
+.exp-cte__preview-title { margin: 0; font-size: var( --a4-text-m, 1rem ); font-weight: var( --a4-weight-heading, 600 ); }
+.exp-cte__preview-message { margin: 0; color: var( --a4-muted, GrayText ); font-size: var( --a4-text-s, .875rem ); }
+.exp-cte__frame {
+    width: 100%;
+    min-height: 16rem;
+    flex: 1;
+    border: 1px solid var( --a4-line, GrayText );
+    border-radius: var( --a4-radius-s, 6px );
+    background: var( --a4-card-bg, Canvas );
+}
+
+.exp-cte__form { display: flex; flex-direction: column; gap: var( --a4-space-3, .75rem ); }
+.exp-cte__form-head { display: flex; flex-direction: column; gap: var( --a4-space-2, .5rem ); align-items: flex-start; }
+.exp-cte__description { margin: 0; color: var( --a4-muted, GrayText ); }
+.exp-cte__back {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var( --a4-accent-text, LinkText );
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.exp-cte__fields { display: flex; flex-direction: column; gap: var( --a4-space-3, .75rem ); min-width: 0; }
+.exp-cte__field { display: flex; flex-direction: column; gap: var( --a4-space-1, .25rem ); }
+.exp-cte__label { font-weight: var( --a4-weight-medium, 500 ); }
+.exp-cte__label--check { display: flex; align-items: center; gap: var( --a4-space-2, .5rem ); }
+.exp-cte__required { color: var( --a4-bad, Mark ); }
+.exp-cte__help { margin: 0; color: var( --a4-muted, GrayText ); font-size: var( --a4-text-s, .875rem ); }
+.exp-cte__field-error,
+.exp-cte__error { margin: 0; color: var( --a4-bad, Mark ); font-size: var( --a4-text-s, .875rem ); }
+.exp-cte__status { margin: 0; color: var( --a4-muted, GrayText ); }
+
+.exp-cte__swatches { display: flex; flex-wrap: wrap; gap: var( --a4-space-2, .5rem ); }
+.exp-cte__swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: var( --a4-space-1, .25rem );
+    padding: var( --a4-space-1, .25rem ) var( --a4-space-2, .5rem );
+    border: 1px solid var( --a4-line, GrayText );
+    border-radius: var( --a4-radius-s, 6px );
+    cursor: pointer;
+}
+.exp-cte__swatch:has( input:checked ) { border-color: var( --a4-accent, Highlight ); }
+.exp-cte__swatch-color {
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    border: 1px solid var( --a4-line-strong, GrayText );
+    background: var( --a4-soft, ButtonFace );
+}
+.exp-cte__swatch-color[data-token="accent"] { background: var( --exp-color-accent, var( --a4-accent, Highlight ) ); }
+.exp-cte__swatch-color[data-token="neutral"] { background: var( --exp-color-neutral, var( --a4-muted, GrayText ) ); }
+.exp-cte__swatch-color[data-token="info"] { background: var( --exp-color-info, var( --a4-info, LinkText ) ); }
+.exp-cte__swatch-color[data-token="success"] { background: var( --exp-color-success, var( --a4-ok, LinkText ) ); }
+.exp-cte__swatch-color[data-token="warning"] { background: var( --exp-color-warning, var( --a4-warn, Mark ) ); }
+.exp-cte__swatch-color[data-token="danger"] { background: var( --exp-color-danger, var( --a4-bad, Mark ) ); }
+
+.exp-cte__node { display: flex; flex-direction: column; gap: var( --a4-space-2, .5rem ); }
+.exp-cte__node-results { max-height: 14rem; }
+.exp-cte__node-chosen {
+    display: flex;
+    align-items: center;
+    gap: var( --a4-space-2, .5rem );
+    padding: var( --a4-space-2, .5rem );
+    border: 1px solid var( --a4-line, GrayText );
+    border-radius: var( --a4-radius-s, 6px );
+    background: var( --a4-card-bg, Canvas );
+}
+.exp-cte__node-thumb { flex: none; width: 3rem; height: 3rem; object-fit: cover; border-radius: var( --a4-radius-s, 6px ); }
+
+.exp-cte__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var( --a4-space-2, .5rem );
+    padding-top: var( --a4-space-3, .75rem );
+    border-top: 1px solid var( --a4-line, GrayText );
+}
+.exp-cte__button {
+    min-height: var( --a4-control-h, 2.25rem );
+    padding: 0 var( --a4-space-4, 1rem );
+    border: 1px solid var( --a4-line-strong, ButtonBorder );
+    border-radius: var( --a4-radius-s, 6px );
+    background: var( --a4-surface, ButtonFace );
+    color: var( --a4-ink, ButtonText );
+    font: inherit;
+    cursor: pointer;
+}
+.exp-cte__button--primary {
+    border-color: var( --a4-accent, Highlight );
+    background: var( --a4-accent, Highlight );
+    color: var( --a4-on-accent, HighlightText );
+}
+.exp-cte__button--primary:hover { background: var( --a4-accent-hover, Highlight ); }
+.exp-cte__button--small { min-height: 1.75rem; padding: 0 var( --a4-space-2, .5rem ); font-size: var( --a4-text-s, .875rem ); }
+
+@media ( max-width: 760px ) {
+    .exp-cte__catalog,
+    .exp-cte__form-main { grid-template-columns: minmax( 0, 1fr ); }
+    .exp-cte__frame { min-height: 10rem; }
+}
+@media ( prefers-reduced-motion: reduce ) {
+    .exp-cte * { scroll-behavior: auto; transition: none; }
+}
