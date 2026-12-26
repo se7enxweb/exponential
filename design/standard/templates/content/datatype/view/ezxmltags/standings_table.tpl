@@ -1,0 +1,9 @@
+{* Library tag standings_table (content.ini [standings_table], data family): The standings of a league or competition: rank, team, games played, won, drawn, lost and points.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/standings_table.md). Override per design. *}
+<figure class="exp-tag exp-tag-standings-table exp-tag-data exp-tag-data--table" data-exp-tag="standings_table"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<figcaption class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</figcaption>{/if}
+{def $st_rank=0}<table class="exp-tag-data__table"><thead><tr><th scope="col">{'Rank'|i18n( 'content/customtags' )}</th><th scope="col">{'Team'|i18n( 'content/customtags' )}</th><th scope="col">{'Played'|i18n( 'content/customtags' )}</th><th scope="col">{'Won'|i18n( 'content/customtags' )}</th><th scope="col">{'Drawn'|i18n( 'content/customtags' )}</th><th scope="col">{'Lost'|i18n( 'content/customtags' )}</th><th scope="col">{'Points'|i18n( 'content/customtags' )}</th></tr></thead><tbody>
+{def $r_p=array() $r_l='' $r_v=array()}{foreach $customtag.value.data|explode( ';' ) as $r_row}{if $r_row|trim|ne( '' )}{set $r_p=$r_row|explode( '=' ) $r_l=$r_p[0]|trim $r_v=array()}{if is_set( $r_p[1] )}{foreach $r_p[1]|explode( ',' ) as $r_x}{set $r_v=$r_v|append( $r_x|trim )}{/foreach}{/if}{set $st_rank=inc( $st_rank )}<tr><td>{$st_rank}</td><th scope="row">{$r_l|wash}</th>{for 0 to 3 as $st_i}<td>{if is_set( $r_v[$st_i] )}{$r_v[$st_i]|wash}{/if}</td>{/for}<td><strong>{if and( is_set( $r_v[2] ), $r_v[1]|is_numeric, $r_v[2]|is_numeric )}{sum( mul( $r_v[1], $customtag.value.win_points ), mul( $r_v[2], $customtag.value.draw_points ) )}{/if}</strong></td></tr>{/if}{/foreach}{undef $r_p $r_l $r_v}
+</tbody></table>{undef $st_rank}
+{if $content|trim|ne( '' )}<div class="exp-tag-data__note">{$content}</div>{/if}
+</figure>{$customtag.assets}

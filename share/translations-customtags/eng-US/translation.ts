@@ -3243,6 +3243,1040 @@
         <source>Center</source>
         <translation>Center</translation>
     </message>
+    <!-- Custom tag family: data -->
+    <message>
+        <source>Bar chart</source>
+        <translation>Bar chart</translation>
+    </message>
+    <message>
+        <source>Compares values across categories as bars, one or more series, side by side or stacked.</source>
+        <translation>Compares values across categories as bars, one or more series, side by side or stacked.</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>Data</translation>
+    </message>
+    <message>
+        <source>Series names</source>
+        <translation>Series names</translation>
+    </message>
+    <message>
+        <source>Orientation</source>
+        <translation>Orientation</translation>
+    </message>
+    <message>
+        <source>Horizontal bars</source>
+        <translation>Horizontal bars</translation>
+    </message>
+    <message>
+        <source>Vertical columns</source>
+        <translation>Vertical columns</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <source>One series</source>
+        <translation>One series</translation>
+    </message>
+    <message>
+        <source>Grouped series</source>
+        <translation>Grouped series</translation>
+    </message>
+    <message>
+        <source>Stacked series</source>
+        <translation>Stacked series</translation>
+    </message>
+    <message>
+        <source>Stacked to 100 %</source>
+        <translation>Stacked to 100 %</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Style</translation>
+    </message>
+    <message>
+        <source>Bars</source>
+        <translation>Bars</translation>
+    </message>
+    <message>
+        <source>Lollipops</source>
+        <translation>Lollipops</translation>
+    </message>
+    <message>
+        <source>Dots</source>
+        <translation>Dots</translation>
+    </message>
+    <message>
+        <source>Source address</source>
+        <translation>Source address</translation>
+    </message>
+    <message>
+        <source>Source format</source>
+        <translation>Source format</translation>
+    </message>
+    <message>
+        <source>JSON</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>RSS or Atom feed</source>
+        <translation>RSS or Atom feed</translation>
+    </message>
+    <message>
+        <source>Path in the source</source>
+        <translation>Path in the source</translation>
+    </message>
+    <message>
+        <source>Label column</source>
+        <translation>Label column</translation>
+    </message>
+    <message>
+        <source>Value columns</source>
+        <translation>Value columns</translation>
+    </message>
+    <message>
+        <source>Line chart</source>
+        <translation>Line chart</translation>
+    </message>
+    <message>
+        <source>Shows how one or more values change over an ordered sequence such as time.</source>
+        <translation>Shows how one or more values change over an ordered sequence such as time.</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Line</translation>
+    </message>
+    <message>
+        <source>Area</source>
+        <translation>Area</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation>Steps</translation>
+    </message>
+    <message>
+        <source>Pie chart</source>
+        <translation>Pie chart</translation>
+    </message>
+    <message>
+        <source>Shows how parts make up a whole, as a pie, a donut, a grid of squares or one segmented bar.</source>
+        <translation>Shows how parts make up a whole, as a pie, a donut, a grid of squares or one segmented bar.</translation>
+    </message>
+    <message>
+        <source>Pie</source>
+        <translation>Pie</translation>
+    </message>
+    <message>
+        <source>Donut</source>
+        <translation>Donut</translation>
+    </message>
+    <message>
+        <source>Grid of squares</source>
+        <translation>Grid of squares</translation>
+    </message>
+    <message>
+        <source>Segmented bar</source>
+        <translation>Segmented bar</translation>
+    </message>
+    <message>
+        <source>Sparkline</source>
+        <translation>Sparkline</translation>
+    </message>
+    <message>
+        <source>A word-sized line chart inside a sentence that shows the trend of a few values.</source>
+        <translation>A word-sized line chart inside a sentence that shows the trend of a few values.</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Values</translation>
+    </message>
+    <message>
+        <source>Accessible description</source>
+        <translation>Accessible description</translation>
+    </message>
+    <message>
+        <source>Scatter plot</source>
+        <translation>Scatter plot</translation>
+    </message>
+    <message>
+        <source>Shows the relation between two measures as points, with an optional third measure as the size of the point.</source>
+        <translation>Shows the relation between two measures as points, with an optional third measure as the size of the point.</translation>
+    </message>
+    <message>
+        <source>Histogram</source>
+        <translation>Histogram</translation>
+    </message>
+    <message>
+        <source>Shows how a list of values is distributed by counting them into equal ranges.</source>
+        <translation>Shows how a list of values is distributed by counting them into equal ranges.</translation>
+    </message>
+    <message>
+        <source>Number of ranges</source>
+        <translation>Number of ranges</translation>
+    </message>
+    <message>
+        <source>Waterfall chart</source>
+        <translation>Waterfall chart</translation>
+    </message>
+    <message>
+        <source>Shows how a starting value is changed by a series of increases and decreases to its end value.</source>
+        <translation>Shows how a starting value is changed by a series of increases and decreases to its end value.</translation>
+    </message>
+    <message>
+        <source>Funnel chart</source>
+        <translation>Funnel chart</translation>
+    </message>
+    <message>
+        <source>Shows how many remain at each stage of a process, such as visitors who become customers.</source>
+        <translation>Shows how many remain at each stage of a process, such as visitors who become customers.</translation>
+    </message>
+    <message>
+        <source>Pareto chart</source>
+        <translation>Pareto chart</translation>
+    </message>
+    <message>
+        <source>Shows causes as columns from largest to smallest with their running share, to find the few that matter most.</source>
+        <translation>Shows causes as columns from largest to smallest with their running share, to find the few that matter most.</translation>
+    </message>
+    <message>
+        <source>Slope chart</source>
+        <translation>Slope chart</translation>
+    </message>
+    <message>
+        <source>Compares each category at two points, such as two years, with a line from the first value to the second.</source>
+        <translation>Compares each category at two points, such as two years, with a line from the first value to the second.</translation>
+    </message>
+    <message>
+        <source>Population pyramid</source>
+        <translation>Population pyramid</translation>
+    </message>
+    <message>
+        <source>Shows two groups by age band as bars to the left and right of a middle line.</source>
+        <translation>Shows two groups by age band as bars to the left and right of a middle line.</translation>
+    </message>
+    <message>
+        <source>Survey scale chart</source>
+        <translation>Survey scale chart</translation>
+    </message>
+    <message>
+        <source>Shows answers on an agreement scale as bars that spread left for disagreement and right for agreement.</source>
+        <translation>Shows answers on an agreement scale as bars that spread left for disagreement and right for agreement.</translation>
+    </message>
+    <message>
+        <source>Box plot</source>
+        <translation>Box plot</translation>
+    </message>
+    <message>
+        <source>Summarizes distributions by their minimum, quartiles, median and maximum, one box per category.</source>
+        <translation>Summarizes distributions by their minimum, quartiles, median and maximum, one box per category.</translation>
+    </message>
+    <message>
+        <source>Candlestick chart</source>
+        <translation>Candlestick chart</translation>
+    </message>
+    <message>
+        <source>Shows the opening, highest, lowest and closing value of a price for each period.</source>
+        <translation>Shows the opening, highest, lowest and closing value of a price for each period.</translation>
+    </message>
+    <message>
+        <source>Range chart</source>
+        <translation>Range chart</translation>
+    </message>
+    <message>
+        <source>Shows the span from a low to a high value for each category, such as daily temperatures.</source>
+        <translation>Shows the span from a low to a high value for each category, such as daily temperatures.</translation>
+    </message>
+    <message>
+        <source>Heat map</source>
+        <translation>Heat map</translation>
+    </message>
+    <message>
+        <source>Shows a grid of values with cells shaded from the smallest to the largest value.</source>
+        <translation>Shows a grid of values with cells shaded from the smallest to the largest value.</translation>
+    </message>
+    <message>
+        <source>Gantt chart</source>
+        <translation>Gantt chart</translation>
+    </message>
+    <message>
+        <source>Shows tasks of a plan as bars from their start to their end on one time scale.</source>
+        <translation>Shows tasks of a plan as bars from their start to their end on one time scale.</translation>
+    </message>
+    <message>
+        <source>Venn diagram</source>
+        <translation>Venn diagram</translation>
+    </message>
+    <message>
+        <source>Shows how two groups overlap: the members of each group and of both.</source>
+        <translation>Shows how two groups overlap: the members of each group and of both.</translation>
+    </message>
+    <message>
+        <source>First group</source>
+        <translation>First group</translation>
+    </message>
+    <message>
+        <source>Only in the first group</source>
+        <translation>Only in the first group</translation>
+    </message>
+    <message>
+        <source>Second group</source>
+        <translation>Second group</translation>
+    </message>
+    <message>
+        <source>Only in the second group</source>
+        <translation>Only in the second group</translation>
+    </message>
+    <message>
+        <source>In both groups</source>
+        <translation>In both groups</translation>
+    </message>
+    <message>
+        <source>Bullet chart</source>
+        <translation>Bullet chart</translation>
+    </message>
+    <message>
+        <source>Shows one measure against its target and against bands for poor, satisfactory and good.</source>
+        <translation>Shows one measure against its target and against bands for poor, satisfactory and good.</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Value</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Target</translation>
+    </message>
+    <message>
+        <source>Upper end of poor</source>
+        <translation>Upper end of poor</translation>
+    </message>
+    <message>
+        <source>Upper end of satisfactory</source>
+        <translation>Upper end of satisfactory</translation>
+    </message>
+    <message>
+        <source>Maximum</source>
+        <translation>Maximum</translation>
+    </message>
+    <message>
+        <source>Organization chart</source>
+        <translation>Organization chart</translation>
+    </message>
+    <message>
+        <source>Shows the structure of an organization as a tree of boxes drawn from a nested list.</source>
+        <translation>Shows the structure of an organization as a tree of boxes drawn from a nested list.</translation>
+    </message>
+    <message>
+        <source>Data table</source>
+        <translation>Data table</translation>
+    </message>
+    <message>
+        <source>A table of rows and columns from typed data or a source, which readers can sort and filter.</source>
+        <translation>A table of rows and columns from typed data or a source, which readers can sort and filter.</translation>
+    </message>
+    <message>
+        <source>Column names</source>
+        <translation>Column names</translation>
+    </message>
+    <message>
+        <source>Readers can sort</source>
+        <translation>Readers can sort</translation>
+    </message>
+    <message>
+        <source>Readers can filter</source>
+        <translation>Readers can filter</translation>
+    </message>
+    <message>
+        <source>Property list</source>
+        <translation>Property list</translation>
+    </message>
+    <message>
+        <source>A list of properties and their values, such as the specification of a device.</source>
+        <translation>A list of properties and their values, such as the specification of a device.</translation>
+    </message>
+    <message>
+        <source>Properties</source>
+        <translation>Properties</translation>
+    </message>
+    <message>
+        <source>Decision matrix</source>
+        <translation>Decision matrix</translation>
+    </message>
+    <message>
+        <source>Scores options against weighted criteria and shows the weighted total of each option.</source>
+        <translation>Scores options against weighted criteria and shows the weighted total of each option.</translation>
+    </message>
+    <message>
+        <source>Criteria with weights</source>
+        <translation>Criteria with weights</translation>
+    </message>
+    <message>
+        <source>Scores per option</source>
+        <translation>Scores per option</translation>
+    </message>
+    <message>
+        <source>Frequency table</source>
+        <translation>Frequency table</translation>
+    </message>
+    <message>
+        <source>Lists categories with their counts and computes the share and the cumulative share of each.</source>
+        <translation>Lists categories with their counts and computes the share and the cumulative share of each.</translation>
+    </message>
+    <message>
+        <source>Change table</source>
+        <translation>Change table</translation>
+    </message>
+    <message>
+        <source>Compares a before and an after value per row and computes the change and the change in percent.</source>
+        <translation>Compares a before and an after value per row and computes the change and the change in percent.</translation>
+    </message>
+    <message>
+        <source>Names of before and after</source>
+        <translation>Names of before and after</translation>
+    </message>
+    <message>
+        <source>Summary statistics</source>
+        <translation>Summary statistics</translation>
+    </message>
+    <message>
+        <source>Computes the count, sum, mean, median, minimum, maximum and standard deviation of a list of values.</source>
+        <translation>Computes the count, sum, mean, median, minimum, maximum and standard deviation of a list of values.</translation>
+    </message>
+    <message>
+        <source>Data dictionary</source>
+        <translation>Data dictionary</translation>
+    </message>
+    <message>
+        <source>Describes the fields of a dataset or a form: name, type, whether it is required, and what it means.</source>
+        <translation>Describes the fields of a dataset or a form: name, type, whether it is required, and what it means.</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Fields</translation>
+    </message>
+    <message>
+        <source>Standings table</source>
+        <translation>Standings table</translation>
+    </message>
+    <message>
+        <source>The standings of a league or competition: rank, team, games played, won, drawn, lost and points.</source>
+        <translation>The standings of a league or competition: rank, team, games played, won, drawn, lost and points.</translation>
+    </message>
+    <message>
+        <source>Teams</source>
+        <translation>Teams</translation>
+    </message>
+    <message>
+        <source>Points for a win</source>
+        <translation>Points for a win</translation>
+    </message>
+    <message>
+        <source>Points for a draw</source>
+        <translation>Points for a draw</translation>
+    </message>
+    <message>
+        <source>Timetable</source>
+        <translation>Timetable</translation>
+    </message>
+    <message>
+        <source>A grid of times and days with what happens in each slot, such as classes, shifts or opening slots.</source>
+        <translation>A grid of times and days with what happens in each slot, such as classes, shifts or opening slots.</translation>
+    </message>
+    <message>
+        <source>Days or columns</source>
+        <translation>Days or columns</translation>
+    </message>
+    <message>
+        <source>Slots</source>
+        <translation>Slots</translation>
+    </message>
+    <message>
+        <source>Conversion table</source>
+        <translation>Conversion table</translation>
+    </message>
+    <message>
+        <source>Lists values in one unit next to their equivalents in another unit, computed with a factor.</source>
+        <translation>Lists values in one unit next to their equivalents in another unit, computed with a factor.</translation>
+    </message>
+    <message>
+        <source>From unit</source>
+        <translation>From unit</translation>
+    </message>
+    <message>
+        <source>To unit</source>
+        <translation>To unit</translation>
+    </message>
+    <message>
+        <source>Factor</source>
+        <translation>Factor</translation>
+    </message>
+    <message>
+        <source>Offset</source>
+        <translation>Offset</translation>
+    </message>
+    <message>
+        <source>Decimal places</source>
+        <translation>Decimal places</translation>
+    </message>
+    <message>
+        <source>Compatibility matrix</source>
+        <translation>Compatibility matrix</translation>
+    </message>
+    <message>
+        <source>Shows which versions or products work together, with supported, partly supported and not supported marks.</source>
+        <translation>Shows which versions or products work together, with supported, partly supported and not supported marks.</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Columns</translation>
+    </message>
+    <message>
+        <source>Rows with marks</source>
+        <translation>Rows with marks</translation>
+    </message>
+    <message>
+        <source>Ranking</source>
+        <translation>Ranking</translation>
+    </message>
+    <message>
+        <source>An ordered list of entries by rank with their score, such as a top ten or a leaderboard.</source>
+        <translation>An ordered list of entries by rank with their score, such as a top ten or a leaderboard.</translation>
+    </message>
+    <message>
+        <source>Entries with scores</source>
+        <translation>Entries with scores</translation>
+    </message>
+    <message>
+        <source>Benchmark results</source>
+        <translation>Benchmark results</translation>
+    </message>
+    <message>
+        <source>Compares measured results of systems or versions as bars, stating whether higher or lower is better.</source>
+        <translation>Compares measured results of systems or versions as bars, stating whether higher or lower is better.</translation>
+    </message>
+    <message>
+        <source>Better is</source>
+        <translation>Better is</translation>
+    </message>
+    <message>
+        <source>Higher</source>
+        <translation>Higher</translation>
+    </message>
+    <message>
+        <source>Lower</source>
+        <translation>Lower</translation>
+    </message>
+    <message>
+        <source>Method</source>
+        <translation>Method</translation>
+    </message>
+    <message>
+        <source>Statistic</source>
+        <translation>Statistic</translation>
+    </message>
+    <message>
+        <source>One figure with its label and source, such as a population or a share, typed or read from a data source.</source>
+        <translation>One figure with its label and source, such as a population or a share, typed or read from a data source.</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>Figure</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Source address for the figure</source>
+        <translation>Source address for the figure</translation>
+    </message>
+    <message>
+        <source>Key figures</source>
+        <translation>Key figures</translation>
+    </message>
+    <message>
+        <source>A group of statistics shown side by side, such as the main facts of a report.</source>
+        <translation>A group of statistics shown side by side, such as the main facts of a report.</translation>
+    </message>
+    <message>
+        <source>Performance indicator</source>
+        <translation>Performance indicator</translation>
+    </message>
+    <message>
+        <source>A key performance indicator with its current value, target and change from the previous period.</source>
+        <translation>A key performance indicator with its current value, target and change from the previous period.</translation>
+    </message>
+    <message>
+        <source>Indicator</source>
+        <translation>Indicator</translation>
+    </message>
+    <message>
+        <source>Previous value</source>
+        <translation>Previous value</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Period</translation>
+    </message>
+    <message>
+        <source>Trend indicator</source>
+        <translation>Trend indicator</translation>
+    </message>
+    <message>
+        <source>An inline change in percent with an arrow that says whether a value went up or down.</source>
+        <translation>An inline change in percent with an arrow that says whether a value went up or down.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Change</translation>
+    </message>
+    <message>
+        <source>Shown as</source>
+        <translation>Shown as</translation>
+    </message>
+    <message>
+        <source>Percent</source>
+        <translation>Percent</translation>
+    </message>
+    <message>
+        <source>Percentage points</source>
+        <translation>Percentage points</translation>
+    </message>
+    <message>
+        <source>Counting figure</source>
+        <translation>Counting figure</translation>
+    </message>
+    <message>
+        <source>A figure that counts up from zero when it comes into view, then stays as the final value.</source>
+        <translation>A figure that counts up from zero when it comes into view, then stays as the final value.</translation>
+    </message>
+    <message>
+        <source>Final value</source>
+        <translation>Final value</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>Prefix</translation>
+    </message>
+    <message>
+        <source>Duration in seconds</source>
+        <translation>Duration in seconds</translation>
+    </message>
+    <message>
+        <source>Progress bar</source>
+        <translation>Progress bar</translation>
+    </message>
+    <message>
+        <source>Shows how far a task or project has come, as a bar with the percentage in words.</source>
+        <translation>Shows how far a task or project has come, as a bar with the percentage in words.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Done</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Total</translation>
+    </message>
+    <message>
+        <source>Accent</source>
+        <translation>Accent</translation>
+    </message>
+    <message>
+        <source>Goal progress</source>
+        <translation>Goal progress</translation>
+    </message>
+    <message>
+        <source>Shows an amount reached against a goal, such as funds raised or signatures collected, with the share and what remains.</source>
+        <translation>Shows an amount reached against a goal, such as funds raised or signatures collected, with the share and what remains.</translation>
+    </message>
+    <message>
+        <source>Reached</source>
+        <translation>Reached</translation>
+    </message>
+    <message>
+        <source>Goal amount</source>
+        <translation>Goal amount</translation>
+    </message>
+    <message>
+        <source>Deadline</source>
+        <translation>Deadline</translation>
+    </message>
+    <message>
+        <source>Gauge</source>
+        <translation>Gauge</translation>
+    </message>
+    <message>
+        <source>Shows one value on a scale from a minimum to a maximum, as a half-circle dial with the value in words.</source>
+        <translation>Shows one value on a scale from a minimum to a maximum, as a half-circle dial with the value in words.</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Minimum</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Ratio</translation>
+    </message>
+    <message>
+        <source>An inline share such as 3 of 4, computed into a percentage in the sentence.</source>
+        <translation>An inline share such as 3 of 4, computed into a percentage in the sentence.</translation>
+    </message>
+    <message>
+        <source>Part</source>
+        <translation>Part</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Show</translation>
+    </message>
+    <message>
+        <source>Part and percentage</source>
+        <translation>Part and percentage</translation>
+    </message>
+    <message>
+        <source>Percentage only</source>
+        <translation>Percentage only</translation>
+    </message>
+    <message>
+        <source>Part only</source>
+        <translation>Part only</translation>
+    </message>
+    <message>
+        <source>Comparison figure</source>
+        <translation>Comparison figure</translation>
+    </message>
+    <message>
+        <source>Compares two figures side by side, such as this year against last year or one option against another.</source>
+        <translation>Compares two figures side by side, such as this year against last year or one option against another.</translation>
+    </message>
+    <message>
+        <source>First label</source>
+        <translation>First label</translation>
+    </message>
+    <message>
+        <source>First figure</source>
+        <translation>First figure</translation>
+    </message>
+    <message>
+        <source>Second label</source>
+        <translation>Second label</translation>
+    </message>
+    <message>
+        <source>Second figure</source>
+        <translation>Second figure</translation>
+    </message>
+    <message>
+        <source>Difficulty level</source>
+        <translation>Difficulty level</translation>
+    </message>
+    <message>
+        <source>Shows a level on a short scale, such as the difficulty of a recipe, a hike or a course.</source>
+        <translation>Shows a level on a short scale, such as the difficulty of a recipe, a hike or a course.</translation>
+    </message>
+    <message>
+        <source>Number of levels</source>
+        <translation>Number of levels</translation>
+    </message>
+    <message>
+        <source>Name of the level</source>
+        <translation>Name of the level</translation>
+    </message>
+    <message>
+        <source>Running counter</source>
+        <translation>Running counter</translation>
+    </message>
+    <message>
+        <source>An estimate that grows at a known rate per second from a starting value, such as energy used since the year began.</source>
+        <translation>An estimate that grows at a known rate per second from a starting value, such as energy used since the year began.</translation>
+    </message>
+    <message>
+        <source>Value at the start date</source>
+        <translation>Value at the start date</translation>
+    </message>
+    <message>
+        <source>Start date</source>
+        <translation>Start date</translation>
+    </message>
+    <message>
+        <source>Increase per second</source>
+        <translation>Increase per second</translation>
+    </message>
+    <message>
+        <source>Word cloud</source>
+        <translation>Word cloud</translation>
+    </message>
+    <message>
+        <source>Shows terms sized by their weight, such as the most frequent words of answers, with the weights in words.</source>
+        <translation>Shows terms sized by their weight, such as the most frequent words of answers, with the weights in words.</translation>
+    </message>
+    <message>
+        <source>Terms with weights</source>
+        <translation>Terms with weights</translation>
+    </message>
+    <message>
+        <source>Frequently asked questions</source>
+        <translation>Frequently asked questions</translation>
+    </message>
+    <message>
+        <source>A list of questions and answers, marked up as a schema.org FAQ page for search engines.</source>
+        <translation>A list of questions and answers, marked up as a schema.org FAQ page for search engines.</translation>
+    </message>
+    <message>
+        <source>Question and answer</source>
+        <translation>Question and answer</translation>
+    </message>
+    <message>
+        <source>One question with its answer inside a list of frequently asked questions; the reader opens the answer.</source>
+        <translation>One question with its answer inside a list of frequently asked questions; the reader opens the answer.</translation>
+    </message>
+    <message>
+        <source>Instructions</source>
+        <translation>Instructions</translation>
+    </message>
+    <message>
+        <source>Step-by-step instructions with total time, cost and the supplies and tools needed, marked up as a schema.org HowTo.</source>
+        <translation>Step-by-step instructions with total time, cost and the supplies and tools needed, marked up as a schema.org HowTo.</translation>
+    </message>
+    <message>
+        <source>Total time in minutes</source>
+        <translation>Total time in minutes</translation>
+    </message>
+    <message>
+        <source>Estimated cost</source>
+        <translation>Estimated cost</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Result</translation>
+    </message>
+    <message>
+        <source>Instruction step</source>
+        <translation>Instruction step</translation>
+    </message>
+    <message>
+        <source>One step of a set of instructions, with an optional short name; numbered in the order of the steps.</source>
+        <translation>One step of a set of instructions, with an optional short name; numbered in the order of the steps.</translation>
+    </message>
+    <message>
+        <source>Short name</source>
+        <translation>Short name</translation>
+    </message>
+    <message>
+        <source>Step number</source>
+        <translation>Step number</translation>
+    </message>
+    <message>
+        <source>There is no data to show.</source>
+        <translation>There is no data to show.</translation>
+    </message>
+    <message>
+        <source>Show the data</source>
+        <translation>Show the data</translation>
+    </message>
+    <message>
+        <source>The data source could not be read.</source>
+        <translation>The data source could not be read.</translation>
+    </message>
+    <message>
+        <source>Data as of %date</source>
+        <translation>Data as of %date</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>Range</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>Count</translation>
+    </message>
+    <message>
+        <source>Only %name</source>
+        <translation>Only %name</translation>
+    </message>
+    <message>
+        <source>Both</source>
+        <translation>Both</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation>Measure</translation>
+    </message>
+    <message>
+        <source>Filter the table</source>
+        <translation>Filter the table</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Option</translation>
+    </message>
+    <message>
+        <source>Weight</source>
+        <translation>Weight</translation>
+    </message>
+    <message>
+        <source>Weighted total</source>
+        <translation>Weighted total</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Frequency</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <translation>Share</translation>
+    </message>
+    <message>
+        <source>Cumulative share</source>
+        <translation>Cumulative share</translation>
+    </message>
+    <message>
+        <source>Before</source>
+        <translation>Before</translation>
+    </message>
+    <message>
+        <source>After</source>
+        <translation>After</translation>
+    </message>
+    <message>
+        <source>Number of values</source>
+        <translation>Number of values</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>Sum</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>Mean</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>Median</translation>
+    </message>
+    <message>
+        <source>Standard deviation</source>
+        <translation>Standard deviation</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Field</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Required</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Description</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Yes</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Rank</source>
+        <translation>Rank</translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation>Team</translation>
+    </message>
+    <message>
+        <source>Played</source>
+        <translation>Played</translation>
+    </message>
+    <message>
+        <source>Won</source>
+        <translation>Won</translation>
+    </message>
+    <message>
+        <source>Drawn</source>
+        <translation>Drawn</translation>
+    </message>
+    <message>
+        <source>Lost</source>
+        <translation>Lost</translation>
+    </message>
+    <message>
+        <source>Supported</source>
+        <translation>Supported</translation>
+    </message>
+    <message>
+        <source>Partly supported</source>
+        <translation>Partly supported</translation>
+    </message>
+    <message>
+        <source>Not supported</source>
+        <translation>Not supported</translation>
+    </message>
+    <message>
+        <source>Lower is better.</source>
+        <translation>Lower is better.</translation>
+    </message>
+    <message>
+        <source>Higher is better.</source>
+        <translation>Higher is better.</translation>
+    </message>
+    <message>
+        <source>up</source>
+        <translation>up</translation>
+    </message>
+    <message>
+        <source>down</source>
+        <translation>down</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>unchanged</translation>
+    </message>
+    <message>
+        <source>pp</source>
+        <translation>pp</translation>
+    </message>
+    <message>
+        <source>%value of %target</source>
+        <translation>%value of %target</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>of %total</translation>
+    </message>
+    <message>
+        <source>Level %level of %max</source>
+        <translation>Level %level of %max</translation>
+    </message>
+    <message>
+        <source>per second</source>
+        <translation>per second</translation>
+    </message>
+    <message>
+        <source>Since %date</source>
+        <translation>Since %date</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+    <message>
+        <source>Step %number</source>
+        <translation>Step %number</translation>
+    </message>
+    <!-- End of custom tag family: data -->
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

@@ -75,6 +75,1080 @@
         <source>Start at (seconds)</source>
         <translation type="unfinished"></translation>
     </message>
+    <!-- Custom tag family: data -->
+    <message>
+        <source>Bar chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compares values across categories as bars, one or more series, side by side or stacked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Series names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Orientation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Horizontal bars</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vertical columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grouped series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stacked series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stacked to 100 %</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bars</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lollipops</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JSON</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RSS or Atom feed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Path in the source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Value columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows how one or more values change over an ordered sequence such as time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Area</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pie chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows how parts make up a whole, as a pie, a donut, a grid of squares or one segmented bar.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pie</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Donut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grid of squares</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Segmented bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sparkline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A word-sized line chart inside a sentence that shows the trend of a few values.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accessible description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scatter plot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows the relation between two measures as points, with an optional third measure as the size of the point.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Histogram</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows how a list of values is distributed by counting them into equal ranges.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of ranges</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Waterfall chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows how a starting value is changed by a series of increases and decreases to its end value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Funnel chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows how many remain at each stage of a process, such as visitors who become customers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pareto chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows causes as columns from largest to smallest with their running share, to find the few that matter most.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slope chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compares each category at two points, such as two years, with a line from the first value to the second.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Population pyramid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows two groups by age band as bars to the left and right of a middle line.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Survey scale chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows answers on an agreement scale as bars that spread left for disagreement and right for agreement.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Box plot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Summarizes distributions by their minimum, quartiles, median and maximum, one box per category.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Candlestick chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows the opening, highest, lowest and closing value of a price for each period.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Range chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows the span from a low to a high value for each category, such as daily temperatures.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heat map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows a grid of values with cells shaded from the smallest to the largest value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gantt chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows tasks of a plan as bars from their start to their end on one time scale.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Venn diagram</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows how two groups overlap: the members of each group and of both.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only in the first group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Second group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only in the second group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In both groups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bullet chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows one measure against its target and against bands for poor, satisfactory and good.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Upper end of poor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Upper end of satisfactory</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Maximum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Organization chart</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows the structure of an organization as a tree of boxes drawn from a nested list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A table of rows and columns from typed data or a source, which readers can sort and filter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Column names</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Readers can sort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Readers can filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Property list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of properties and their values, such as the specification of a device.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Properties</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decision matrix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scores options against weighted criteria and shows the weighted total of each option.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Criteria with weights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scores per option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frequency table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists categories with their counts and computes the share and the cumulative share of each.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compares a before and an after value per row and computes the change and the change in percent.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Names of before and after</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Summary statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Computes the count, sum, mean, median, minimum, maximum and standard deviation of a list of values.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data dictionary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Describes the fields of a dataset or a form: name, type, whether it is required, and what it means.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standings table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The standings of a league or competition: rank, team, games played, won, drawn, lost and points.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Teams</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Points for a win</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Points for a draw</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Timetable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A grid of times and days with what happens in each slot, such as classes, shifts or opening slots.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Days or columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conversion table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists values in one unit next to their equivalents in another unit, computed with a factor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>From unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Factor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decimal places</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compatibility matrix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows which versions or products work together, with supported, partly supported and not supported marks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rows with marks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ranking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An ordered list of entries by rank with their score, such as a top ten or a leaderboard.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Entries with scores</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Benchmark results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compares measured results of systems or versions as bars, stating whether higher or lower is better.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Better is</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Higher</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lower</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Method</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Statistic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One figure with its label and source, such as a population or a share, typed or read from a data source.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source address for the figure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key figures</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A group of statistics shown side by side, such as the main facts of a report.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Performance indicator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A key performance indicator with its current value, target and change from the previous period.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Indicator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trend indicator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline change in percent with an arrow that says whether a value went up or down.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shown as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Counting figure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A figure that counts up from zero when it comes into view, then stays as the final value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Final value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Suffix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duration in seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Progress bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows how far a task or project has come, as a bar with the percentage in words.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Goal progress</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows an amount reached against a goal, such as funds raised or signatures collected, with the share and what remains.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Goal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reached</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Goal amount</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deadline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gauge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows one value on a scale from a minimum to a maximum, as a half-circle dial with the value in words.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline share such as 3 of 4, computed into a percentage in the sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part and percentage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Percentage only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Comparison figure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compares two figures side by side, such as this year against last year or one option against another.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First figure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Second label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Second figure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Difficulty level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows a level on a short scale, such as the difficulty of a recipe, a hike or a course.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of levels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name of the level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Running counter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An estimate that grows at a known rate per second from a starting value, such as energy used since the year began.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Value at the start date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Increase per second</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Word cloud</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows terms sized by their weight, such as the most frequent words of answers, with the weights in words.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terms with weights</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frequently asked questions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of questions and answers, marked up as a schema.org FAQ page for search engines.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Question and answer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One question with its answer inside a list of frequently asked questions; the reader opens the answer.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Question</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Instructions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Step-by-step instructions with total time, cost and the supplies and tools needed, marked up as a schema.org HowTo.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Total time in minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimated cost</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Instruction step</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One step of a set of instructions, with an optional short name; numbered in the order of the steps.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Short name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Step number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>There is no data to show.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the data</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The data source could not be read.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data as of %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only %name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Both</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filter the table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weight</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weighted total</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cumulative share</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Before</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>After</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of values</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard deviation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rank</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Played</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Won</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drawn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lost</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Supported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Partly supported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not supported</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lower is better.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Higher is better.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>pp</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%value of %target</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Level %level of %max</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>per second</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Since %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Step %number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <!-- End of custom tag family: data -->
 </context>
 <!-- Custom tag family: commerce -->
 <context>

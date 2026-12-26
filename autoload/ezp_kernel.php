@@ -1482,6 +1482,7 @@ return array(
       'expCustomTagConsentVideo'                                     => 'kernel/classes/customtags/expcustomtagconsentvideo.php',
       'expCustomTagContext'                                          => 'kernel/classes/customtags/expcustomtagcontext.php',
       'expCustomTagDataProvider'                                     => 'kernel/classes/customtags/expcustomtagdataprovider.php',
+      'expCustomTagDataSource'                                       => 'kernel/classes/customtags/expcustomtagdatasource.php',
       'expCustomTagDefinition'                                       => 'kernel/classes/customtags/expcustomtagdefinition.php',
       'expCustomTagEscaper'                                          => 'kernel/classes/customtags/expcustomtagescaper.php',
       'expCustomTagManifest'                                         => 'kernel/classes/customtags/expcustomtagmanifest.php',

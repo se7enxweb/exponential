@@ -75,6 +75,1081 @@
         <source>Start at (seconds)</source>
         <translation>Start bei (Sekunden)</translation>
     </message>
+    <!-- Custom tag family: data -->
+    <message>
+        <source>Bar chart</source>
+        <translation>Balkendiagramm</translation>
+    </message>
+    <message>
+        <source>Compares values across categories as bars, one or more series, side by side or stacked.</source>
+        <translation>Vergleicht Werte über Kategorien als Balken, mit einer oder mehreren Reihen, nebeneinander oder gestapelt.</translation>
+    </message>
+    <message>
+        <source>Data</source>
+        <translation>Daten</translation>
+    </message>
+    <message>
+        <source>Series names</source>
+        <translation>Namen der Reihen</translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation>Einheit</translation>
+    </message>
+    <message>
+        <source>Orientation</source>
+        <translation>Ausrichtung</translation>
+    </message>
+    <message>
+        <source>Horizontal bars</source>
+        <translation>Waagerechte Balken</translation>
+    </message>
+    <message>
+        <source>Vertical columns</source>
+        <translation>Senkrechte Säulen</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Anordnung</translation>
+    </message>
+    <message>
+        <source>One series</source>
+        <translation>Eine Reihe</translation>
+    </message>
+    <message>
+        <source>Grouped series</source>
+        <translation>Gruppierte Reihen</translation>
+    </message>
+    <message>
+        <source>Stacked series</source>
+        <translation>Gestapelte Reihen</translation>
+    </message>
+    <message>
+        <source>Stacked to 100 %</source>
+        <translation>Gestapelt auf 100 %</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Stil</translation>
+    </message>
+    <message>
+        <source>Bars</source>
+        <translation>Balken</translation>
+    </message>
+    <message>
+        <source>Lollipops</source>
+        <translation>Lollipops</translation>
+    </message>
+    <message>
+        <source>Dots</source>
+        <translation>Punkte</translation>
+    </message>
+    <message>
+        <source>Source address</source>
+        <translation>Adresse der Quelle</translation>
+    </message>
+    <message>
+        <source>Source format</source>
+        <translation>Format der Quelle</translation>
+    </message>
+    <message>
+        <source>JSON</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>CSV</source>
+        <translation>CSV</translation>
+    </message>
+    <message>
+        <source>RSS or Atom feed</source>
+        <translation>RSS- oder Atom-Feed</translation>
+    </message>
+    <message>
+        <source>Path in the source</source>
+        <translation>Pfad in der Quelle</translation>
+    </message>
+    <message>
+        <source>Label column</source>
+        <translation>Spalte der Beschriftung</translation>
+    </message>
+    <message>
+        <source>Value columns</source>
+        <translation>Spalten der Werte</translation>
+    </message>
+    <message>
+        <source>Line chart</source>
+        <translation>Liniendiagramm</translation>
+    </message>
+    <message>
+        <source>Shows how one or more values change over an ordered sequence such as time.</source>
+        <translation>Zeigt, wie sich ein oder mehrere Werte über eine geordnete Folge wie die Zeit ändern.</translation>
+    </message>
+    <message>
+        <source>Line</source>
+        <translation>Linie</translation>
+    </message>
+    <message>
+        <source>Area</source>
+        <translation>Fläche</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation>Stufen</translation>
+    </message>
+    <message>
+        <source>Pie chart</source>
+        <translation>Kreisdiagramm</translation>
+    </message>
+    <message>
+        <source>Shows how parts make up a whole, as a pie, a donut, a grid of squares or one segmented bar.</source>
+        <translation>Zeigt, wie sich Teile zu einem Ganzen fügen, als Kreis, Ring, Raster aus Quadraten oder ein geteilter Balken.</translation>
+    </message>
+    <message>
+        <source>Pie</source>
+        <translation>Kreis</translation>
+    </message>
+    <message>
+        <source>Donut</source>
+        <translation>Ring</translation>
+    </message>
+    <message>
+        <source>Grid of squares</source>
+        <translation>Raster aus Quadraten</translation>
+    </message>
+    <message>
+        <source>Segmented bar</source>
+        <translation>Geteilter Balken</translation>
+    </message>
+    <message>
+        <source>Sparkline</source>
+        <translation>Sparkline</translation>
+    </message>
+    <message>
+        <source>A word-sized line chart inside a sentence that shows the trend of a few values.</source>
+        <translation>Ein wortgroßes Liniendiagramm im Satz, das den Verlauf einiger Werte zeigt.</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Werte</translation>
+    </message>
+    <message>
+        <source>Accessible description</source>
+        <translation>Beschreibung für Screenreader</translation>
+    </message>
+    <message>
+        <source>Scatter plot</source>
+        <translation>Streudiagramm</translation>
+    </message>
+    <message>
+        <source>Shows the relation between two measures as points, with an optional third measure as the size of the point.</source>
+        <translation>Zeigt den Zusammenhang zweier Messgrößen als Punkte, eine dritte Größe auf Wunsch als Punktgröße.</translation>
+    </message>
+    <message>
+        <source>Histogram</source>
+        <translation>Histogramm</translation>
+    </message>
+    <message>
+        <source>Shows how a list of values is distributed by counting them into equal ranges.</source>
+        <translation>Zeigt die Verteilung einer Liste von Werten, gezählt in gleich breite Bereiche.</translation>
+    </message>
+    <message>
+        <source>Number of ranges</source>
+        <translation>Anzahl der Bereiche</translation>
+    </message>
+    <message>
+        <source>Waterfall chart</source>
+        <translation>Wasserfalldiagramm</translation>
+    </message>
+    <message>
+        <source>Shows how a starting value is changed by a series of increases and decreases to its end value.</source>
+        <translation>Zeigt, wie ein Anfangswert durch eine Folge von Zu- und Abnahmen zu seinem Endwert wird.</translation>
+    </message>
+    <message>
+        <source>Funnel chart</source>
+        <translation>Trichterdiagramm</translation>
+    </message>
+    <message>
+        <source>Shows how many remain at each stage of a process, such as visitors who become customers.</source>
+        <translation>Zeigt, wie viele in jeder Stufe eines Ablaufs verbleiben, etwa Besucher, die zu Kunden werden.</translation>
+    </message>
+    <message>
+        <source>Pareto chart</source>
+        <translation>Pareto-Diagramm</translation>
+    </message>
+    <message>
+        <source>Shows causes as columns from largest to smallest with their running share, to find the few that matter most.</source>
+        <translation>Zeigt Ursachen als Säulen von der größten zur kleinsten mit kumuliertem Anteil, um die wichtigsten zu finden.</translation>
+    </message>
+    <message>
+        <source>Slope chart</source>
+        <translation>Steigungsdiagramm</translation>
+    </message>
+    <message>
+        <source>Compares each category at two points, such as two years, with a line from the first value to the second.</source>
+        <translation>Vergleicht jede Kategorie zu zwei Zeitpunkten, etwa zwei Jahren, mit einer Linie vom ersten zum zweiten Wert.</translation>
+    </message>
+    <message>
+        <source>Population pyramid</source>
+        <translation>Bevölkerungspyramide</translation>
+    </message>
+    <message>
+        <source>Shows two groups by age band as bars to the left and right of a middle line.</source>
+        <translation>Zeigt zwei Gruppen nach Altersstufen als Balken links und rechts einer Mittellinie.</translation>
+    </message>
+    <message>
+        <source>Survey scale chart</source>
+        <translation>Skalendiagramm</translation>
+    </message>
+    <message>
+        <source>Shows answers on an agreement scale as bars that spread left for disagreement and right for agreement.</source>
+        <translation>Zeigt Antworten auf einer Zustimmungsskala als Balken, nach links für Ablehnung, nach rechts für Zustimmung.</translation>
+    </message>
+    <message>
+        <source>Box plot</source>
+        <translation>Boxplot</translation>
+    </message>
+    <message>
+        <source>Summarizes distributions by their minimum, quartiles, median and maximum, one box per category.</source>
+        <translation>Fasst Verteilungen durch Minimum, Quartile, Median und Maximum zusammen, eine Box je Kategorie.</translation>
+    </message>
+    <message>
+        <source>Candlestick chart</source>
+        <translation>Kerzendiagramm</translation>
+    </message>
+    <message>
+        <source>Shows the opening, highest, lowest and closing value of a price for each period.</source>
+        <translation>Zeigt Eröffnungs-, Höchst-, Tiefst- und Schlusswert eines Preises für jeden Zeitraum.</translation>
+    </message>
+    <message>
+        <source>Range chart</source>
+        <translation>Spannweitendiagramm</translation>
+    </message>
+    <message>
+        <source>Shows the span from a low to a high value for each category, such as daily temperatures.</source>
+        <translation>Zeigt die Spanne von einem niedrigen zu einem hohen Wert je Kategorie, etwa Tagestemperaturen.</translation>
+    </message>
+    <message>
+        <source>Heat map</source>
+        <translation>Heatmap</translation>
+    </message>
+    <message>
+        <source>Shows a grid of values with cells shaded from the smallest to the largest value.</source>
+        <translation>Zeigt ein Raster von Werten, die Zellen vom kleinsten zum größten Wert abgestuft eingefärbt.</translation>
+    </message>
+    <message>
+        <source>Gantt chart</source>
+        <translation>Gantt-Diagramm</translation>
+    </message>
+    <message>
+        <source>Shows tasks of a plan as bars from their start to their end on one time scale.</source>
+        <translation>Zeigt Aufgaben eines Plans als Balken von Beginn bis Ende auf einer Zeitachse.</translation>
+    </message>
+    <message>
+        <source>Venn diagram</source>
+        <translation>Venn-Diagramm</translation>
+    </message>
+    <message>
+        <source>Shows how two groups overlap: the members of each group and of both.</source>
+        <translation>Zeigt, wie sich zwei Gruppen überschneiden: die Mitglieder jeder Gruppe und beider.</translation>
+    </message>
+    <message>
+        <source>First group</source>
+        <translation>Erste Gruppe</translation>
+    </message>
+    <message>
+        <source>Only in the first group</source>
+        <translation>Nur in der ersten Gruppe</translation>
+    </message>
+    <message>
+        <source>Second group</source>
+        <translation>Zweite Gruppe</translation>
+    </message>
+    <message>
+        <source>Only in the second group</source>
+        <translation>Nur in der zweiten Gruppe</translation>
+    </message>
+    <message>
+        <source>In both groups</source>
+        <translation>In beiden Gruppen</translation>
+    </message>
+    <message>
+        <source>Bullet chart</source>
+        <translation>Bullet-Diagramm</translation>
+    </message>
+    <message>
+        <source>Shows one measure against its target and against bands for poor, satisfactory and good.</source>
+        <translation>Zeigt einen Messwert im Vergleich zu seinem Ziel und zu Bereichen für schwach, befriedigend und gut.</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Wert</translation>
+    </message>
+    <message>
+        <source>Target</source>
+        <translation>Ziel</translation>
+    </message>
+    <message>
+        <source>Upper end of poor</source>
+        <translation>Obergrenze schwach</translation>
+    </message>
+    <message>
+        <source>Upper end of satisfactory</source>
+        <translation>Obergrenze befriedigend</translation>
+    </message>
+    <message>
+        <source>Maximum</source>
+        <translation>Maximum</translation>
+    </message>
+    <message>
+        <source>Organization chart</source>
+        <translation>Organigramm</translation>
+    </message>
+    <message>
+        <source>Shows the structure of an organization as a tree of boxes drawn from a nested list.</source>
+        <translation>Zeigt den Aufbau einer Organisation als Baum aus Kästen, gezeichnet aus einer verschachtelten Liste.</translation>
+    </message>
+    <message>
+        <source>Data table</source>
+        <translation>Datentabelle</translation>
+    </message>
+    <message>
+        <source>A table of rows and columns from typed data or a source, which readers can sort and filter.</source>
+        <translation>Eine Tabelle mit Zeilen und Spalten aus eingegebenen Daten oder einer Quelle, die Leser sortieren und filtern können.</translation>
+    </message>
+    <message>
+        <source>Column names</source>
+        <translation>Spaltennamen</translation>
+    </message>
+    <message>
+        <source>Readers can sort</source>
+        <translation>Leser können sortieren</translation>
+    </message>
+    <message>
+        <source>Readers can filter</source>
+        <translation>Leser können filtern</translation>
+    </message>
+    <message>
+        <source>Property list</source>
+        <translation>Eigenschaftsliste</translation>
+    </message>
+    <message>
+        <source>A list of properties and their values, such as the specification of a device.</source>
+        <translation>Eine Liste von Eigenschaften und ihren Werten, etwa die technischen Daten eines Geräts.</translation>
+    </message>
+    <message>
+        <source>Properties</source>
+        <translation>Eigenschaften</translation>
+    </message>
+    <message>
+        <source>Decision matrix</source>
+        <translation>Entscheidungsmatrix</translation>
+    </message>
+    <message>
+        <source>Scores options against weighted criteria and shows the weighted total of each option.</source>
+        <translation>Bewertet Optionen nach gewichteten Kriterien und zeigt die gewichtete Summe jeder Option.</translation>
+    </message>
+    <message>
+        <source>Criteria with weights</source>
+        <translation>Kriterien mit Gewichten</translation>
+    </message>
+    <message>
+        <source>Scores per option</source>
+        <translation>Bewertungen je Option</translation>
+    </message>
+    <message>
+        <source>Frequency table</source>
+        <translation>Häufigkeitstabelle</translation>
+    </message>
+    <message>
+        <source>Lists categories with their counts and computes the share and the cumulative share of each.</source>
+        <translation>Listet Kategorien mit ihren Anzahlen und berechnet den Anteil und den kumulierten Anteil jeder Kategorie.</translation>
+    </message>
+    <message>
+        <source>Change table</source>
+        <translation>Veränderungstabelle</translation>
+    </message>
+    <message>
+        <source>Compares a before and an after value per row and computes the change and the change in percent.</source>
+        <translation>Vergleicht je Zeile einen Vorher- und einen Nachher-Wert und berechnet die Änderung absolut und in Prozent.</translation>
+    </message>
+    <message>
+        <source>Names of before and after</source>
+        <translation>Namen für vorher und nachher</translation>
+    </message>
+    <message>
+        <source>Summary statistics</source>
+        <translation>Kennwerte einer Reihe</translation>
+    </message>
+    <message>
+        <source>Computes the count, sum, mean, median, minimum, maximum and standard deviation of a list of values.</source>
+        <translation>Berechnet Anzahl, Summe, Mittelwert, Median, Minimum, Maximum und Standardabweichung einer Werteliste.</translation>
+    </message>
+    <message>
+        <source>Data dictionary</source>
+        <translation>Datenwörterbuch</translation>
+    </message>
+    <message>
+        <source>Describes the fields of a dataset or a form: name, type, whether it is required, and what it means.</source>
+        <translation>Beschreibt die Felder eines Datensatzes oder Formulars: Name, Typ, ob Pflicht, und was sie bedeuten.</translation>
+    </message>
+    <message>
+        <source>Fields</source>
+        <translation>Felder</translation>
+    </message>
+    <message>
+        <source>Standings table</source>
+        <translation>Tabellenstand</translation>
+    </message>
+    <message>
+        <source>The standings of a league or competition: rank, team, games played, won, drawn, lost and points.</source>
+        <translation>Der Tabellenstand einer Liga oder eines Wettbewerbs: Rang, Team, Spiele, Siege, Unentschieden, Niederlagen und Punkte.</translation>
+    </message>
+    <message>
+        <source>Teams</source>
+        <translation>Teams</translation>
+    </message>
+    <message>
+        <source>Points for a win</source>
+        <translation>Punkte für einen Sieg</translation>
+    </message>
+    <message>
+        <source>Points for a draw</source>
+        <translation>Punkte für ein Unentschieden</translation>
+    </message>
+    <message>
+        <source>Timetable</source>
+        <translation>Stundenplan</translation>
+    </message>
+    <message>
+        <source>A grid of times and days with what happens in each slot, such as classes, shifts or opening slots.</source>
+        <translation>Ein Raster aus Zeiten und Tagen mit dem, was in jedem Feld stattfindet, etwa Unterricht, Schichten oder Termine.</translation>
+    </message>
+    <message>
+        <source>Days or columns</source>
+        <translation>Tage oder Spalten</translation>
+    </message>
+    <message>
+        <source>Slots</source>
+        <translation>Zeitfelder</translation>
+    </message>
+    <message>
+        <source>Conversion table</source>
+        <translation>Umrechnungstabelle</translation>
+    </message>
+    <message>
+        <source>Lists values in one unit next to their equivalents in another unit, computed with a factor.</source>
+        <translation>Listet Werte in einer Einheit neben ihren Entsprechungen in einer anderen Einheit, berechnet mit einem Faktor.</translation>
+    </message>
+    <message>
+        <source>From unit</source>
+        <translation>Ausgangseinheit</translation>
+    </message>
+    <message>
+        <source>To unit</source>
+        <translation>Zieleinheit</translation>
+    </message>
+    <message>
+        <source>Factor</source>
+        <translation>Faktor</translation>
+    </message>
+    <message>
+        <source>Offset</source>
+        <translation>Verschiebung</translation>
+    </message>
+    <message>
+        <source>Decimal places</source>
+        <translation>Nachkommastellen</translation>
+    </message>
+    <message>
+        <source>Compatibility matrix</source>
+        <translation>Kompatibilitätsmatrix</translation>
+    </message>
+    <message>
+        <source>Shows which versions or products work together, with supported, partly supported and not supported marks.</source>
+        <translation>Zeigt, welche Versionen oder Produkte zusammenarbeiten, mit Markierungen für unterstützt, teilweise und nicht unterstützt.</translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation>Spalten</translation>
+    </message>
+    <message>
+        <source>Rows with marks</source>
+        <translation>Zeilen mit Markierungen</translation>
+    </message>
+    <message>
+        <source>Ranking</source>
+        <translation>Rangliste</translation>
+    </message>
+    <message>
+        <source>An ordered list of entries by rank with their score, such as a top ten or a leaderboard.</source>
+        <translation>Eine geordnete Liste von Einträgen nach Rang mit ihrer Punktzahl, etwa eine Top Ten oder Bestenliste.</translation>
+    </message>
+    <message>
+        <source>Entries with scores</source>
+        <translation>Einträge mit Punkten</translation>
+    </message>
+    <message>
+        <source>Benchmark results</source>
+        <translation>Benchmark-Ergebnisse</translation>
+    </message>
+    <message>
+        <source>Compares measured results of systems or versions as bars, stating whether higher or lower is better.</source>
+        <translation>Vergleicht Messergebnisse von Systemen oder Versionen als Balken und nennt, ob höher oder niedriger besser ist.</translation>
+    </message>
+    <message>
+        <source>Better is</source>
+        <translation>Besser ist</translation>
+    </message>
+    <message>
+        <source>Higher</source>
+        <translation>Höher</translation>
+    </message>
+    <message>
+        <source>Lower</source>
+        <translation>Niedriger</translation>
+    </message>
+    <message>
+        <source>Method</source>
+        <translation>Methode</translation>
+    </message>
+    <message>
+        <source>Statistic</source>
+        <translation>Statistik</translation>
+    </message>
+    <message>
+        <source>One figure with its label and source, such as a population or a share, typed or read from a data source.</source>
+        <translation>Eine Zahl mit Beschriftung und Quelle, etwa eine Einwohnerzahl oder ein Anteil, eingegeben oder aus einer Datenquelle.</translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation>Zahl</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Beschriftung</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Quelle</translation>
+    </message>
+    <message>
+        <source>Source address for the figure</source>
+        <translation>Adresse der Quelle für die Zahl</translation>
+    </message>
+    <message>
+        <source>Key figures</source>
+        <translation>Kennzahlen</translation>
+    </message>
+    <message>
+        <source>A group of statistics shown side by side, such as the main facts of a report.</source>
+        <translation>Eine Gruppe von Statistiken nebeneinander, etwa die wichtigsten Zahlen eines Berichts.</translation>
+    </message>
+    <message>
+        <source>Performance indicator</source>
+        <translation>Leistungskennzahl</translation>
+    </message>
+    <message>
+        <source>A key performance indicator with its current value, target and change from the previous period.</source>
+        <translation>Eine Leistungskennzahl mit aktuellem Wert, Ziel und Veränderung zur Vorperiode.</translation>
+    </message>
+    <message>
+        <source>Indicator</source>
+        <translation>Kennzahl</translation>
+    </message>
+    <message>
+        <source>Previous value</source>
+        <translation>Vorheriger Wert</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Zeitraum</translation>
+    </message>
+    <message>
+        <source>Trend indicator</source>
+        <translation>Trendanzeige</translation>
+    </message>
+    <message>
+        <source>An inline change in percent with an arrow that says whether a value went up or down.</source>
+        <translation>Eine Veränderung in Prozent im Text, mit einem Pfeil, der sagt, ob ein Wert gestiegen oder gesunken ist.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Veränderung</translation>
+    </message>
+    <message>
+        <source>Shown as</source>
+        <translation>Anzeige als</translation>
+    </message>
+    <message>
+        <source>Percent</source>
+        <translation>Prozent</translation>
+    </message>
+    <message>
+        <source>Percentage points</source>
+        <translation>Prozentpunkte</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Zahl</translation>
+    </message>
+    <message>
+        <source>Counting figure</source>
+        <translation>Hochzählende Zahl</translation>
+    </message>
+    <message>
+        <source>A figure that counts up from zero when it comes into view, then stays as the final value.</source>
+        <translation>Eine Zahl, die beim Sichtbarwerden von null hochzählt und dann als Endwert stehen bleibt.</translation>
+    </message>
+    <message>
+        <source>Final value</source>
+        <translation>Endwert</translation>
+    </message>
+    <message>
+        <source>Prefix</source>
+        <translation>Präfix</translation>
+    </message>
+    <message>
+        <source>Suffix</source>
+        <translation>Suffix</translation>
+    </message>
+    <message>
+        <source>Duration in seconds</source>
+        <translation>Dauer in Sekunden</translation>
+    </message>
+    <message>
+        <source>Progress bar</source>
+        <translation>Fortschrittsbalken</translation>
+    </message>
+    <message>
+        <source>Shows how far a task or project has come, as a bar with the percentage in words.</source>
+        <translation>Zeigt, wie weit eine Aufgabe oder ein Projekt ist, als Balken mit dem Prozentwert in Worten.</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Erledigt</translation>
+    </message>
+    <message>
+        <source>Total</source>
+        <translation>Gesamt</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Farbe</translation>
+    </message>
+    <message>
+        <source>Accent</source>
+        <translation>Akzent</translation>
+    </message>
+    <message>
+        <source>Goal progress</source>
+        <translation>Zielfortschritt</translation>
+    </message>
+    <message>
+        <source>Shows an amount reached against a goal, such as funds raised or signatures collected, with the share and what remains.</source>
+        <translation>Zeigt einen erreichten Betrag im Vergleich zum Ziel, etwa gesammelte Spenden oder Unterschriften, mit Anteil und Rest.</translation>
+    </message>
+    <message>
+        <source>Goal</source>
+        <translation>Ziel</translation>
+    </message>
+    <message>
+        <source>Reached</source>
+        <translation>Erreicht</translation>
+    </message>
+    <message>
+        <source>Goal amount</source>
+        <translation>Zielbetrag</translation>
+    </message>
+    <message>
+        <source>Deadline</source>
+        <translation>Frist</translation>
+    </message>
+    <message>
+        <source>Gauge</source>
+        <translation>Messanzeige</translation>
+    </message>
+    <message>
+        <source>Shows one value on a scale from a minimum to a maximum, as a half-circle dial with the value in words.</source>
+        <translation>Zeigt einen Wert auf einer Skala von Minimum bis Maximum, als Halbkreis-Anzeige mit dem Wert in Worten.</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <translation>Minimum</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Verhältnis</translation>
+    </message>
+    <message>
+        <source>An inline share such as 3 of 4, computed into a percentage in the sentence.</source>
+        <translation>Ein Anteil im Text wie 3 von 4, berechnet als Prozentwert im Satz.</translation>
+    </message>
+    <message>
+        <source>Part</source>
+        <translation>Teil</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Anzeigen</translation>
+    </message>
+    <message>
+        <source>Part and percentage</source>
+        <translation>Teil und Prozent</translation>
+    </message>
+    <message>
+        <source>Percentage only</source>
+        <translation>Nur Prozent</translation>
+    </message>
+    <message>
+        <source>Part only</source>
+        <translation>Nur Teil</translation>
+    </message>
+    <message>
+        <source>Comparison figure</source>
+        <translation>Vergleichszahl</translation>
+    </message>
+    <message>
+        <source>Compares two figures side by side, such as this year against last year or one option against another.</source>
+        <translation>Vergleicht zwei Zahlen nebeneinander, etwa dieses Jahr mit dem Vorjahr oder eine Option mit einer anderen.</translation>
+    </message>
+    <message>
+        <source>First label</source>
+        <translation>Erste Beschriftung</translation>
+    </message>
+    <message>
+        <source>First figure</source>
+        <translation>Erste Zahl</translation>
+    </message>
+    <message>
+        <source>Second label</source>
+        <translation>Zweite Beschriftung</translation>
+    </message>
+    <message>
+        <source>Second figure</source>
+        <translation>Zweite Zahl</translation>
+    </message>
+    <message>
+        <source>Difficulty level</source>
+        <translation>Schwierigkeitsgrad</translation>
+    </message>
+    <message>
+        <source>Shows a level on a short scale, such as the difficulty of a recipe, a hike or a course.</source>
+        <translation>Zeigt eine Stufe auf einer kurzen Skala, etwa die Schwierigkeit eines Rezepts, einer Wanderung oder eines Kurses.</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Stufe</translation>
+    </message>
+    <message>
+        <source>Number of levels</source>
+        <translation>Anzahl der Stufen</translation>
+    </message>
+    <message>
+        <source>Name of the level</source>
+        <translation>Name der Stufe</translation>
+    </message>
+    <message>
+        <source>Running counter</source>
+        <translation>Laufender Zähler</translation>
+    </message>
+    <message>
+        <source>An estimate that grows at a known rate per second from a starting value, such as energy used since the year began.</source>
+        <translation>Ein Schätzwert, der von einem Startwert mit bekannter Rate pro Sekunde wächst, etwa der Energieverbrauch seit Jahresbeginn.</translation>
+    </message>
+    <message>
+        <source>Value at the start date</source>
+        <translation>Wert am Startdatum</translation>
+    </message>
+    <message>
+        <source>Start date</source>
+        <translation>Startdatum</translation>
+    </message>
+    <message>
+        <source>Increase per second</source>
+        <translation>Zuwachs pro Sekunde</translation>
+    </message>
+    <message>
+        <source>Word cloud</source>
+        <translation>Wortwolke</translation>
+    </message>
+    <message>
+        <source>Shows terms sized by their weight, such as the most frequent words of answers, with the weights in words.</source>
+        <translation>Zeigt Begriffe nach ihrem Gewicht vergrößert, etwa die häufigsten Wörter von Antworten, mit den Gewichten in Worten.</translation>
+    </message>
+    <message>
+        <source>Terms with weights</source>
+        <translation>Begriffe mit Gewichten</translation>
+    </message>
+    <message>
+        <source>Frequently asked questions</source>
+        <translation>Häufige Fragen</translation>
+    </message>
+    <message>
+        <source>A list of questions and answers, marked up as a schema.org FAQ page for search engines.</source>
+        <translation>Eine Liste von Fragen und Antworten, für Suchmaschinen als schema.org-FAQ-Seite ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Question and answer</source>
+        <translation>Frage und Antwort</translation>
+    </message>
+    <message>
+        <source>One question with its answer inside a list of frequently asked questions; the reader opens the answer.</source>
+        <translation>Eine Frage mit ihrer Antwort in einer Liste häufiger Fragen; der Leser klappt die Antwort auf.</translation>
+    </message>
+    <message>
+        <source>Question</source>
+        <translation>Frage</translation>
+    </message>
+    <message>
+        <source>Instructions</source>
+        <translation>Anleitung</translation>
+    </message>
+    <message>
+        <source>Step-by-step instructions with total time, cost and the supplies and tools needed, marked up as a schema.org HowTo.</source>
+        <translation>Eine Schritt-für-Schritt-Anleitung mit Gesamtzeit, Kosten, Material und Werkzeug, als schema.org-HowTo ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Total time in minutes</source>
+        <translation>Gesamtzeit in Minuten</translation>
+    </message>
+    <message>
+        <source>Estimated cost</source>
+        <translation>Geschätzte Kosten</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Ergebnis</translation>
+    </message>
+    <message>
+        <source>Instruction step</source>
+        <translation>Anleitungsschritt</translation>
+    </message>
+    <message>
+        <source>One step of a set of instructions, with an optional short name; numbered in the order of the steps.</source>
+        <translation>Ein Schritt einer Anleitung, mit optionalem Kurznamen; nummeriert in der Reihenfolge der Schritte.</translation>
+    </message>
+    <message>
+        <source>Short name</source>
+        <translation>Kurzname</translation>
+    </message>
+    <message>
+        <source>Step number</source>
+        <translation>Schrittnummer</translation>
+    </message>
+    <message>
+        <source>There is no data to show.</source>
+        <translation>Es gibt keine Daten zum Anzeigen.</translation>
+    </message>
+    <message>
+        <source>Show the data</source>
+        <translation>Daten anzeigen</translation>
+    </message>
+    <message>
+        <source>The data source could not be read.</source>
+        <translation>Die Datenquelle konnte nicht gelesen werden.</translation>
+    </message>
+    <message>
+        <source>Data as of %date</source>
+        <translation>Datenstand %date</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <translation>Bereich</translation>
+    </message>
+    <message>
+        <source>Count</source>
+        <translation>Anzahl</translation>
+    </message>
+    <message>
+        <source>Only %name</source>
+        <translation>Nur %name</translation>
+    </message>
+    <message>
+        <source>Both</source>
+        <translation>Beide</translation>
+    </message>
+    <message>
+        <source>Measure</source>
+        <translation>Messwert</translation>
+    </message>
+    <message>
+        <source>Filter the table</source>
+        <translation>Tabelle filtern</translation>
+    </message>
+    <message>
+        <source>Option</source>
+        <translation>Option</translation>
+    </message>
+    <message>
+        <source>Weight</source>
+        <translation>Gewicht</translation>
+    </message>
+    <message>
+        <source>Weighted total</source>
+        <translation>Gewichtete Summe</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Häufigkeit</translation>
+    </message>
+    <message>
+        <source>Share</source>
+        <translation>Anteil</translation>
+    </message>
+    <message>
+        <source>Cumulative share</source>
+        <translation>Kumulierter Anteil</translation>
+    </message>
+    <message>
+        <source>Before</source>
+        <translation>Vorher</translation>
+    </message>
+    <message>
+        <source>After</source>
+        <translation>Nachher</translation>
+    </message>
+    <message>
+        <source>Number of values</source>
+        <translation>Anzahl der Werte</translation>
+    </message>
+    <message>
+        <source>Sum</source>
+        <translation>Summe</translation>
+    </message>
+    <message>
+        <source>Mean</source>
+        <translation>Mittelwert</translation>
+    </message>
+    <message>
+        <source>Median</source>
+        <translation>Median</translation>
+    </message>
+    <message>
+        <source>Standard deviation</source>
+        <translation>Standardabweichung</translation>
+    </message>
+    <message>
+        <source>Field</source>
+        <translation>Feld</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Pflicht</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beschreibung</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nein</translation>
+    </message>
+    <message>
+        <source>Rank</source>
+        <translation>Platz</translation>
+    </message>
+    <message>
+        <source>Team</source>
+        <translation>Team</translation>
+    </message>
+    <message>
+        <source>Played</source>
+        <translation>Spiele</translation>
+    </message>
+    <message>
+        <source>Won</source>
+        <translation>Siege</translation>
+    </message>
+    <message>
+        <source>Drawn</source>
+        <translation>Unentschieden</translation>
+    </message>
+    <message>
+        <source>Lost</source>
+        <translation>Niederlagen</translation>
+    </message>
+    <message>
+        <source>Points</source>
+        <translation>Punkte</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Uhrzeit</translation>
+    </message>
+    <message>
+        <source>Supported</source>
+        <translation>Unterstützt</translation>
+    </message>
+    <message>
+        <source>Partly supported</source>
+        <translation>Teilweise unterstützt</translation>
+    </message>
+    <message>
+        <source>Not supported</source>
+        <translation>Nicht unterstützt</translation>
+    </message>
+    <message>
+        <source>Lower is better.</source>
+        <translation>Niedriger ist besser.</translation>
+    </message>
+    <message>
+        <source>Higher is better.</source>
+        <translation>Höher ist besser.</translation>
+    </message>
+    <message>
+        <source>up</source>
+        <translation>gestiegen</translation>
+    </message>
+    <message>
+        <source>down</source>
+        <translation>gesunken</translation>
+    </message>
+    <message>
+        <source>unchanged</source>
+        <translation>unverändert</translation>
+    </message>
+    <message>
+        <source>pp</source>
+        <translation>Pp.</translation>
+    </message>
+    <message>
+        <source>%value of %target</source>
+        <translation>%value von %target</translation>
+    </message>
+    <message>
+        <source>of %total</source>
+        <translation>von %total</translation>
+    </message>
+    <message>
+        <source>Level %level of %max</source>
+        <translation>Stufe %level von %max</translation>
+    </message>
+    <message>
+        <source>per second</source>
+        <translation>pro Sekunde</translation>
+    </message>
+    <message>
+        <source>Since %date</source>
+        <translation>Seit %date</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>Min.</translation>
+    </message>
+    <message>
+        <source>Step %number</source>
+        <translation>Schritt %number</translation>
+    </message>
+    <!-- End of custom tag family: data -->
+
 </context>
 <!-- Custom tag family: commerce -->
 <context>
