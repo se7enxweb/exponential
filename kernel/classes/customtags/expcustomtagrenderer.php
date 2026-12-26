@@ -88,6 +88,7 @@ class expCustomTagRenderer
         $state['count']++;
 
         $consent = false;
+        $facade = null;
         if ( $definition->get( 'consent' ) !== '' )
         {
             $facade = expCustomTagConsent::facade( $definition->get( 'consent' ), $typedValues );
