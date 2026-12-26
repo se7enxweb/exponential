@@ -25534,7 +25534,7 @@ b4bfad8b2ca1ede89f1ebac2864da828  extension/ezjscore/classes/ajaxuploader/ezprel
 086708e7b7c35ad13cbd799aba3cfbbf  extension/ezjscore/classes/ezjsccachemanager.php
 8fa24023960ca540de1c6f051f8f6973  extension/ezjscore/classes/ezjsccssoptimizer.php
 850d8833e4e0e843a9a1b50d9a18755d  extension/ezjscore/classes/ezjscjavascriptoptimizer.php
-517938f4e76efc20a7b5e4d048227445  extension/ezjscore/classes/ezjscpacker.php
+8bb959d1f9cba29262c5d64262f2a569  extension/ezjscore/classes/ezjscpacker.php
 b1fc3cc2d0e269bfc038591848077e6a  extension/ezjscore/classes/ezjscserverfunctions.php
 3f95247124b0deafe05ba39889f39e22  extension/ezjscore/classes/ezjscserverfunctionsajaxuploader.php
 181268324bae7e7ed4ee9fd1c3df39b0  extension/ezjscore/classes/ezjscserverfunctionsjs.php
@@ -34515,3 +34515,5 @@ adc8e06592e357c340e5e8fda9ace01c  share/translations-customtags/yid-US/translati
 f5bbbb1f5800f10475bbc67c5189cab8  share/translations-customtags/zgh-MA/translation.ts
 345cf11684ef831f59027c3ace3ffbbf  share/translations-customtags/zul-ZA/translation.ts
 1d32c8b1866cd96217942e0a1626585b  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
+7de17fa0fcbfe52d2271c8d08f4ebc91  doc/changelogs/6.0/unreleased/ezjscore-packer-missing-optimizer-setting.md
+253a4dfbaf2e086f50b979c5eb61a933  tests/tests/extension/ezjscore/ezjscPackerMissingOptimizerSettingTest.php
