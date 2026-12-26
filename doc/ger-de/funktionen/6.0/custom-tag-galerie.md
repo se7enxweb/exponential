@@ -34,7 +34,7 @@ erscheint mit der nächsten Aktualisierung der Site in der Galerie und wechselt 
   - das Beispiel **in jeder Ausgabe dargestellt**: Web, E-Mail, Druck und Feeds, jeweils mit dem HTML, das sie
     ergeben, und die strukturierte Form, die die REST- und GraphQL-APIs liefern.
 
-Das Beispiel eines Tags ist das auf seiner Referenzseite (`doc/eng-us/reference/custom-tags/`). Ein Tag ohne
+Das Beispiel eines Tags ist die gespeicherte Form auf seiner Seite in der Hilfe (`doc/eng-us/customtags/`). Ein Tag ohne
 Beispiel, etwa ein Tag, das eine Site über eine Erweiterung in ihrer eigenen Dokumentationsinstallation hinzufügt,
 bekommt ein aus seiner Definition erzeugtes Beispiel: jedes Attribut mit seinem Standardwert oder einem gültigen Wert
 seines Typs.

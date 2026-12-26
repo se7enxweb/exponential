@@ -32,7 +32,7 @@ gallery with the site's next update, and moves from *Planned* to *Available* on 
   - the example **rendered in every output**: web, e-mail, print and feeds, each with the HTML it gives, and the
     structured form the REST and GraphQL APIs return.
 
-The example of a tag is the one on its reference page (`doc/eng-us/reference/custom-tags/`). A tag without one, for
+The example of a tag is the stored form on its page in the help ([the custom tags, one page each](../../customtags/README.md)). A tag without one, for
 example a tag a site adds through an extension on its own documentation install, gets an example built from its
 definition: each attribute with its default, or a valid value of its type.
 
