@@ -136,7 +136,15 @@ class eZOEXMLInput extends eZXMLInputHandler
         else if ( $name === 'json_xml_tag_alias' )
             $attr =  json_encode( self::getXmlTagAliasList() );
         else if ( $name === 'custom_tag_definitions' )
+        {
+            // the library tags offered depend on the class attribute (ClassAttributeLibraryTags[])
+            self::$CustomTagClassAttribute = $this->customTagClassAttribute();
+            self::$CustomTagContext = $this->ContentObjectAttribute instanceof eZContentObjectAttribute
+                                    ? expCustomTagRegistry::contextOf( $this->ContentObjectAttribute->object() ) : null;
             $attr = self::getCustomTagDefinitions();
+            self::$CustomTagClassAttribute = null;
+            self::$CustomTagContext = null;
+        }
         else if ( $name === 'custom_tag_controls_enabled' )
             $attr = self::customTagControlsEnabled();
         else if ( $name === 'engine_switch_enabled' )
@@ -297,7 +305,7 @@ class eZOEXMLInput extends eZXMLInputHandler
             $inline = self::customTagIsInline( $tagName );
             $definition = array(
                 'name'       => $tagName,
-                'title'      => isset( $descriptions[$tagName] ) ? $descriptions[$tagName] : $tagName,
+                'title'      => isset( $descriptions[$tagName] ) ? $descriptions[$tagName] : self::customTagTitle( $tagName ),
                 'inline'     => is_string( $inline ) ? 'image' : $inline,
                 'icon'       => is_string( $inline ) ? self::getDesignFile( $inline ) : '',
                 'hidden'     => in_array( (string)$tagName, $hidden, true ),
@@ -307,6 +315,21 @@ class eZOEXMLInput extends eZXMLInputHandler
             $definitions[] = $definition;
         }
         return $definitions;
+    }
+
+    /**
+     * The title of a custom tag in the editor's list without an ezoe.ini CustomTagsDescription[]: the translated label
+     * of a library tag, else the tag name.
+     *
+     * @param string $tagName
+     * @return string
+     */
+    public static function customTagTitle( $tagName )
+    {
+        if ( !class_exists( 'expCustomTagRegistry' ) )
+            return (string)$tagName;
+        $definition = expCustomTagRegistry::instance()->definition( (string)$tagName );
+        return $definition && $definition->isLibrary() ? $definition->translatedLabel() : (string)$tagName;
     }
 
      /**
@@ -422,6 +445,11 @@ class eZOEXMLInput extends eZXMLInputHandler
         );
         $attributeNames = $contentIni->hasVariable( $tagName, 'CustomAttributes' )
                         ? array_unique( $contentIni->variable( $tagName, 'CustomAttributes' ) ) : array();
+        $library = class_exists( 'expCustomTagRegistry' ) ? expCustomTagRegistry::instance( $contentIni )->definition( $tagName ) : null;
+        if ( $library && !$library->isLibrary() )
+            $library = null;
+        if ( $library )
+            $attributeNames = array_values( array_unique( array_merge( $attributeNames, array_keys( $library->attributes() ) ) ) );
         $defaults       = $contentIni->hasVariable( $tagName, 'CustomAttributesDefaults' )
                         ? $contentIni->variable( $tagName, 'CustomAttributesDefaults' ) : array();
         $attributes     = array();
@@ -439,18 +467,26 @@ class eZOEXMLInput extends eZXMLInputHandler
                 return $attributesIni->hasVariable( $section, $name ) ? $attributesIni->variable( $section, $name ) : $default;
             };
 
+            // a typed attribute of a library tag (content.ini AttributeType[] ...) gives what ezoe_attributes.ini does not
+            $typed = $library ? $library->attribute( $attributeName ) : null;
+            $typedSelection = array();
+            if ( $typed && ( $typed->type === 'select' || $typed->type === 'color' ) )
+            {
+                foreach ( $typed->type === 'color' ? expCustomTagAttribute::colorTokens() : $typed->options as $option )
+                    $typedSelection[$option] = $typed->optionLabel( $option );
+            }
             $attributes[] = array(
                 'id'         => $attributeName,
-                'name'       => $setting( 'Name', isset( $labels[$attributeName] ) ? $labels[$attributeName] : ucfirst( $attributeName ) ),
+                'name'       => $setting( 'Name', isset( $labels[$attributeName] ) ? $labels[$attributeName] : ( $typed ? $typed->translatedLabel() : ucfirst( $attributeName ) ) ),
                 'title'      => $setting( 'Title' ),
-                'type'       => $setting( 'Type', 'text' ),
-                'default'    => $setting( 'Default', isset( $defaults[$attributeName] ) ? $defaults[$attributeName] : '' ),
-                'required'   => $setting( 'Required' ) === 'true',
+                'type'       => $setting( 'Type', $typed ? $typed->editorType() : 'text' ),
+                'default'    => $setting( 'Default', isset( $defaults[$attributeName] ) ? $defaults[$attributeName] : ( $typed && $typed->default !== null ? $typed->default : '' ) ),
+                'required'   => $setting( 'Required', $typed && $typed->required ? 'true' : '' ) === 'true',
                 'allowEmpty' => $setting( 'AllowEmpty' ) === 'true',
                 'disabled'   => $setting( 'Disabled' ) === 'true',
-                'selection'  => (object) $setting( 'Selection', array() ),
-                'minimum'    => $setting( 'Minimum', null ),
-                'maximum'    => $setting( 'Maximum', null ),
+                'selection'  => (object) $setting( 'Selection', $typedSelection ),
+                'minimum'    => $setting( 'Minimum', $typed && $typed->type === 'number' ? $typed->min : null ),
+                'maximum'    => $setting( 'Maximum', $typed && $typed->type === 'number' ? $typed->max : null ),
                 'rows'       => (int) $setting( 'Rows', 0 ),
             );
         }
@@ -811,6 +847,13 @@ class eZOEXMLInput extends eZXMLInputHandler
                                         __METHOD__ . ' html from client' );
 
             $parser = new eZOEInputParser();
+            // library custom tags already in the stored text are kept as they are (expCustomTagRegistry)
+            if ( method_exists( $parser, 'setStoredCustomTagText' ) && $contentObjectAttribute instanceof eZContentObjectAttribute )
+            {
+                $parser->setStoredCustomTagText( $contentObjectAttribute->attribute( 'data_text' ) );
+                $parser->CustomTagClassAttribute = eZXMLInputParser::customTagClassAttributeOf( $contentObjectAttribute );
+                $parser->CustomTagContext = $contentObjectAttribute instanceof eZContentObjectAttribute ? expCustomTagRegistry::contextOf( $contentObjectAttribute->object() ) : null;
+            }
             $document = $parser->process( $text );
 
             // Remove last empty paragraph (added in the output part)
@@ -878,6 +921,8 @@ class eZOEXMLInput extends eZXMLInputHandler
                                                      eZContentObject::RELATION_EMBED );
             $contentObject->appendInputRelationList( $parser->getLinkedObjectIDArray(),
                                                      eZContentObject::RELATION_LINK );
+            if ( method_exists( $parser, 'getCustomTagRelatedObjectIDArray' ) )
+                $contentObject->appendInputRelationList( $parser->getCustomTagRelatedObjectIDArray(), eZContentObject::RELATION_EMBED );
 
             $xmlString = eZXMLTextType::domString( $document );
 
@@ -2281,10 +2326,47 @@ class eZOEXMLInput extends eZXMLInputHandler
     public static function hiddenCustomTags( $ini = null )
     {
         $ini = $ini instanceof eZINI ? $ini : eZINI::instance( 'content.ini' );
-        if ( !$ini->hasVariable( 'CustomTagSettings', 'IsHidden' ) )
-            return array();
-        return array_values( array_unique( array_filter( array_map( 'trim', (array)$ini->variable( 'CustomTagSettings', 'IsHidden' ) ), 'strlen' ) ) );
+        $hidden = $ini->hasVariable( 'CustomTagSettings', 'IsHidden' ) ? (array)$ini->variable( 'CustomTagSettings', 'IsHidden' ) : array();
+        // library tags the site, the class attribute or the user's role does not offer (expCustomTagRegistry):
+        // like IsHidden[], still offered for a tag of that name already in the text
+        if ( class_exists( 'expCustomTagRegistry' ) && $ini->hasVariable( 'CustomTagSettings', 'AvailableCustomTags' ) )
+        {
+            $hidden = array_merge( $hidden, expCustomTagRegistry::instance( $ini )->hiddenTags(
+                (array)$ini->variable( 'CustomTagSettings', 'AvailableCustomTags' ), self::$CustomTagClassAttribute, null, self::$CustomTagContext ) );
+        }
+        return array_values( array_unique( array_filter( array_map( 'trim', $hidden ), 'strlen' ) ) );
     }
+
+    /**
+     * <class identifier>/<attribute identifier> of the attribute this editor edits, null when not known.
+     *
+     * @return string|null
+     */
+    protected function customTagClassAttribute()
+    {
+        $attribute = $this->ContentObjectAttribute;
+        if ( !$attribute instanceof eZContentObjectAttribute )
+            return null;
+        $classAttribute = $attribute->contentClassAttribute();
+        $object = $attribute->object();
+        if ( !$classAttribute || !$object )
+            return null;
+        return $object->attribute( 'class_identifier' ) . '/' . $classAttribute->attribute( 'identifier' );
+    }
+
+    /**
+     * The class attribute (<class identifier>/<attribute identifier>) the editor is open for, so the library tags
+     * content.ini [CustomTagSettings] ClassAttributeLibraryTags[] allows there are offered; null when not known.
+     * @var string|null
+     */
+    public static $CustomTagClassAttribute = null;
+
+    /**
+     * The section and location paths of the content the editor is open for (expCustomTagRegistry::contextOf()), for
+     * the Section and Subtree limitations of customtag/use; null when not known.
+     * @var array|null
+     */
+    public static $CustomTagContext = null;
 
     /**
      * The custom tags an editor's tag list offers: $tags without the hidden ones, except $current, the tag being

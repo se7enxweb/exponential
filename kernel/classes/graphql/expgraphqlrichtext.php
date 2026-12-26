@@ -43,8 +43,24 @@ class expGraphQLRichText
         $content = $this->attribute->content();
         if ( !is_object( $content ) || !$content->hasAttribute( 'output' ) )
             return null;
-        $output = $content->attribute( 'output' );
-        return is_object( $output ) ? trim( (string)$output->attribute( 'output_text' ) ) : null;
+        // library custom tags render for the API: no script or style sheet links (expCustomTagContext)
+        return expCustomTagContext::run( 'api', function () use ( $content ) {
+            $output = $content->attribute( 'output' );
+            return is_object( $output ) ? trim( (string)$output->attribute( 'output_text' ) ) : null;
+        } );
+    }
+
+    /**
+     * The custom tags of the text as data (expCustomTagRegistry::apiStructure()): name, the tag it stands for, typed
+     * attributes, problems, text and nested tags.
+     *
+     * @return array[]
+     */
+    public function customTags()
+    {
+        if ( strpos( $this->xml, '<custom' ) === false )
+            return array();
+        return expCustomTagRegistry::instance()->apiStructure( $this->xml );
     }
 
     /** @var array[]|null the resolved links (links()) */

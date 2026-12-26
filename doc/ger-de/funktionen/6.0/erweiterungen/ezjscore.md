@@ -64,6 +64,7 @@ Kernels aus, nicht zur Datei dieser Extension.
 - [jQuery 4 in der Administrationsoberfläche, und YUI ist weg](../jquery4-und-entfernung-von-yui.md)
 - [Entfernte Dienste (expservices)](../entfernte-dienste-expservices.md)
 - [Backend-Dienste von ezjscore](../../../bc/6.0/backend-dienste-ueber-ezjscore.md)
+- [Die Custom-Tag-Bibliothek](../custom-tag-bibliothek.md): Die Skripte und Stylesheets von Bibliothekstags laufen über den Packer (`[CustomTagSettings] AssetPackLevel`) und werden nur eingebunden, wo ein Tag dargestellt wird
 - [Spezifikation der Extension-Metadaten](../../../spezifikationen/6.0/extension-metadaten.md)
 - [Chronik](../../../geschichte/erweiterungen/ezjscore.md) und [Versionshinweise](../../../../changelogs/extensions/ezjscore.md)
 - [Änderungsverzeichnis](../../../geschichte/aenderungsverzeichnis/ezjscore.md)

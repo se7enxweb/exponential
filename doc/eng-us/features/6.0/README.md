@@ -279,6 +279,7 @@ nginx with PHP-FPM keep working as before.
 - [Version preview in other view modes](version-preview-view-modes.md)
 - [Publish without notification](publish-without-notification.md)
 - [The online editor on TinyMCE 8 (opt-in, next to TinyMCE 3)](online-editor-tinymce8.md)
+- [The custom tag library: typed custom tags with a template per output](custom-tag-library.md)
 - [Rich text: characters above U+FFFF and TeX source in custom tags](rich-text-supplementary-characters-and-tex-source.md)
 - [PDF export](pdf-export.md)
 - [RSS: Apple Podcasts feeds, a paged feed list and safer exports](rss-podcast-and-feed-list.md)

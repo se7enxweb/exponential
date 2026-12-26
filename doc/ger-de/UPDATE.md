@@ -177,6 +177,13 @@ Sie `ActiveExtensions[]=exp_request_shield` für **Setup** > **Request Shield**,
 Log. Eine Site mit ungewöhnlichen Adressen kann im Monitor-Modus beginnen. Siehe
 [Request Shield (BC)](bc/6.0/request-shield.md) und die [Anleitung Request Shield](anleitungen/request-shield.md).
 
+**Aktualisierung auf 6.0.15 oder später: die Custom-Tag-Bibliothek.** Custom Tags, deren Abschnitt ein `Label` hat,
+erhalten typisierte Attribute und ein Template pro Ausgabe; der Kernel ergänzt `collapsible_section`, `callout` und
+`video_player`. Gespeicherte Inhalte werden nicht angefasst, und die vorhandenen Tags werden wie zuvor dargestellt.
+Nichts zu tun; leeren Sie einmal den INI-Cache (`php bin/php/ezcache.php --clear-tag=ini`). Eine Site, die die neuen
+Tags nicht anbieten möchte, setzt `content.ini [CustomTagSettings] LibraryTagSet=none`. Siehe
+[Die Custom-Tag-Bibliothek (BC)](bc/6.0/custom-tag-bibliothek.md).
+
 **Aktualisierung auf 6.0.15 oder später: Seitenanker.** Überschriften und Abschnitte können ids und `#`-Links
 bekommen, und ein angeklickter Link hält unter der Kopfzeile der Website. Standardmäßig aus: Nichts ändert sich, bis
 ein Siteaccess `site.ini [PageAnchorSettings] PageAnchors=enabled` setzt. Eine Rückportierung in einer

@@ -45,6 +45,23 @@ class eZPDFXMLOutput extends eZXHTMLXMLOutput
         return $ret;
     }
 
+    /**
+     * Library custom tags render for print in a PDF, all through the shared fallback of the PDF templates
+     * (content/datatype/pdf/ezxmltags/customtag/fallback.tpl): the PDF templates speak the pdf() operator, not HTML.
+     */
+    function initHandlerCustom( $element, &$attributes, &$siblingParams, &$parentParams )
+    {
+        $ret = parent::initHandlerCustom( $element, $attributes, $siblingParams, $parentParams );
+        if ( isset( $ret['tpl_vars']['customtag'] ) )
+            $ret['template_name'] = 'customtag/fallback';
+        return $ret;
+    }
+
+    function customTagContext()
+    {
+        return 'print';
+    }
+
     public $TemplatesPath = 'design:content/datatype/pdf/ezxmltags/';
 }
 

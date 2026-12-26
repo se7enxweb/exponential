@@ -497,8 +497,49 @@ class expGraphQLTypes
                                       // a list: its fields count as often as a list without a limit (DefaultListLimit)
                                       'complexity' => function ( $childrenComplexity ) { return 1 + $childrenComplexity * expGraphQLConnection::complexityCount( array() ); },
                                       'resolve' => function ( expGraphQLRichText $r, $args, $ctx ) { return $r->links( $ctx instanceof expGraphQLContext ? $ctx : null ); } ),
+                    'customTags' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $this->richTextCustomTag() ) ) ),
+                                           'description' => 'The custom tags of the text as data, in the order of the document (nested tags as children): the stored name, the tag it stands for, its typed attributes and its text.',
+                                           'complexity' => function ( $childrenComplexity ) { return 1 + $childrenComplexity * expGraphQLConnection::complexityCount( array() ); },
+                                           'resolve' => function ( expGraphQLRichText $r ) { return $r->customTags(); } ),
                 ),
             ) );
+        } );
+    }
+
+    /** @return ObjectType a custom tag of a rich text field (RichText.customTags) */
+    public function richTextCustomTag()
+    {
+        return $this->once( 'RichTextCustomTag', function () {
+            $value = function ( $key ) {
+                return function ( array $v ) use ( $key ) { return isset( $v[$key] ) ? $v[$key] : null; };
+            };
+            $attribute = new ObjectType( array(
+                'name' => 'RichTextCustomTagAttribute',
+                'description' => 'An attribute of a custom tag: typed and validated for a library tag, as stored for any other.',
+                'fields' => array(
+                    'name' => array( 'type' => Type::nonNull( Type::string() ), 'resolve' => $value( 'name' ) ),
+                    'type' => array( 'type' => Type::nonNull( Type::string() ), 'description' => 'text, textarea, number, url, color, node, image, select, boolean, date or html.', 'resolve' => $value( 'type' ) ),
+                    'value' => array( 'type' => Type::string(), 'description' => 'The value (true/false, an ISO date, a number as text); the default for an invalid stored value; null without one.', 'resolve' => $value( 'value' ) ),
+                ),
+            ) );
+            $self = null;
+            $self = new ObjectType( array(
+                'name' => 'RichTextCustomTag',
+                'description' => 'A custom tag of a rich text field (a <custom> of the stored XML).',
+                'fields' => function () use ( &$self, $attribute, $value ) {
+                    return array(
+                        'name' => array( 'type' => Type::nonNull( Type::string() ), 'description' => 'The name as stored (an alias for an old tag id).', 'resolve' => $value( 'name' ) ),
+                        'tag' => array( 'type' => Type::string(), 'description' => 'The tag the name stands for; null for a tag the site does not define.', 'resolve' => $value( 'tag' ) ),
+                        'library' => array( 'type' => Type::nonNull( Type::boolean() ), 'description' => 'Whether it is a library tag (typed attributes).', 'resolve' => $value( 'library' ) ),
+                        'inline' => array( 'type' => Type::nonNull( Type::boolean() ), 'resolve' => $value( 'inline' ) ),
+                        'attributes' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $attribute ) ) ), 'resolve' => $value( 'attributes' ) ),
+                        'errors' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( Type::string() ) ) ), 'description' => 'What is wrong with the stored values (shown as their defaults).', 'resolve' => $value( 'errors' ) ),
+                        'text' => array( 'type' => Type::string(), 'description' => 'The text inside the tag.', 'resolve' => $value( 'text' ) ),
+                        'children' => array( 'type' => Type::nonNull( Type::listOf( Type::nonNull( $self ) ) ), 'description' => 'The custom tags inside it.', 'resolve' => $value( 'children' ) ),
+                    );
+                },
+            ) );
+            return $self;
         } );
     }
 

@@ -126,13 +126,26 @@ the offset keeps them exact. An unset date is `null`.
 ### Rich text: `ezxmltext` → `RichText`
 
 ```graphql
-type RichText { html: String  text: String  xml: String  excerpt(length: Int = 200): String  links: [RichTextLink!]! }
+type RichText { html: String  text: String  xml: String  excerpt(length: Int = 200): String  links: [RichTextLink!]!
+                customTags: [RichTextCustomTag!]! }
 type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRemoteId: String  objectRemoteId: String
                     href: String  anchor: String }
+type RichTextCustomTag { name: String!  tag: String  library: Boolean!  inline: Boolean!
+                         attributes: [RichTextCustomTagAttribute!]!  errors: [String!]!  text: String
+                         children: [RichTextCustomTag!]! }
+type RichTextCustomTagAttribute { name: String!  type: String!  value: String }
 ```
 
 - `html`: rendered as the site renders it (the siteaccess's templates for custom tags and embeds). Links to content
-  are site addresses of the siteaccess that answers.
+  are site addresses of the siteaccess that answers. Library custom tags render for the API context: no script or
+  style sheet links.
+- `customTags` (6.0.15): every custom tag of the stored XML as data, in the order of the document, nested tags as
+  `children`: the stored `name` (an alias for an old tag id), the `tag` it stands for (null for a tag the site does
+  not define), whether it is a `library` tag, `inline`, its `attributes` (typed and validated for a library tag: the
+  `type` and the `value` as a string, `true`/`false` for a boolean, the ISO date for a date, the default for an
+  invalid stored value), `errors` (what is wrong with the stored values) and its `text`. The REST content API gives
+  the same list (schemas `RichTextCustomTag` and `RichTextCustomTagAttribute`). See
+  [The custom tag library](../features/6.0/custom-tag-library.md).
 - `text`: plain text, for search snippets, meta descriptions, voice.
 - `xml`: the stored XML, for your own renderer (`@exponentialcms/richtext` parses it into a typed tree and renders
   HTML, text or Markdown with your own links and embeds).

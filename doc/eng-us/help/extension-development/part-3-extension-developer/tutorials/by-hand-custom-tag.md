@@ -74,7 +74,16 @@ php bin/php/ezcache.php --clear-all
 Edit an article: the online editor offers the custom tag "mysite_note" with a Variant control. Publish and view the
 article.
 
+## 5. Next: make it a library tag
+
+Since Exponential 6.0.15 one more line, `Label=...` in the tag's section, makes it a library tag: give each attribute
+a type (`AttributeType[...]`), a default and a range, and read the escaped values from `$customtag.attr` in the
+template. The editor then checks the values, newsletters get a static form, and the APIs give the tag as data. See
+[Custom tags: the developer guide](../../../../guides/custom-tags-developer.md).
+
 ## Related pages
+
+- [The custom tag library](../../../../features/6.0/custom-tag-library.md)
 
 - Previous: [By hand: an ezjscore server function](by-hand-ajax-server-function.md)
 - Next: [By hand: translating an extension](by-hand-translation.md)

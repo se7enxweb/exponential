@@ -26,7 +26,8 @@ Redakteure, die das Element bearbeiten dürfen.
    Der Dialog **Insert custom tag** öffnet sich.
 3. Wählen Sie das Tag unter **Tag**.
    Die Felder dieses Tags erscheinen (zum Beispiel ein Titel oder eine Ausrichtung) und ein Beispielbild, wo die
-   Website eines hat.
+   Website eines hat. Ein Feld passt zu seinem Wert: ein Kontrollkästchen für Ja oder Nein, eine Liste zur Auswahl,
+   eine Zahl mit ihrem Bereich.
 4. Füllen Sie die Felder aus und klicken Sie auf **OK**.
    Das Tag erscheint im Text.
 5. Um es später zu ändern, klicken Sie hinein und wählen Sie **Edit custom tag**; **Remove custom tag** nimmt es
@@ -41,12 +42,20 @@ Redakteure, die das Element bearbeiten dürfen.
   Benutzerdefinierte Tags richtet ein, wer die Website baut.
 - **Das Tag sieht auf der Website schlicht aus.** Das Tag hat im Design der Website noch kein Template. Fragen Sie die
   Person, die sich um das Design kümmert.
+- **Beim Speichern wird ein benutzerdefiniertes Tag gemeldet.** Ein Wert passt nicht zum Feld (eine Zahl außerhalb
+  des Bereichs, eine nicht erlaubte Adresse, ein fehlender Pflichttitel), oder das Tag steht an einer Stelle, an der es
+  nicht stehen darf (in einem anderen Tag, das es nicht erlaubt). Die Meldung nennt das Tag und das Feld. Korrigieren
+  Sie es und speichern Sie erneut.
+- **Ein Video zeigt einen Kasten mit einer Schaltfläche statt des Players.** Das ist gewollt: Der Player wird erst von
+  YouTube oder Vimeo geladen, wenn der Leser es wählt. Der Link unter dem Kasten öffnet das Video auf der Website des
+  Anbieters.
 - **Ein Tag umschließt mehr oder weniger als gewollt.** Inline-Tags wie **sub** umschließen nur die markierten Wörter;
   Block-Tags wie **factbox** stehen als eigener Block. Entfernen Sie das Tag, markieren Sie neu und fügen Sie es
   erneut ein.
 
 ## Verwandte Seiten
 
+- [Die Custom-Tag-Bibliothek](../../funktionen/6.0/custom-tag-bibliothek.md)
 - [Tags für formatierten Text](../buch-lernen/rich-text-tags.md#eigene-tags)
 - [Rich Text](../cms-entwickler/rich-text.md), für Website-Entwickler, die Tags hinzufügen
 - [Templates für benutzerdefinierte Tags](../designer/vorlagen/templates-fuer-custom-tags.md)

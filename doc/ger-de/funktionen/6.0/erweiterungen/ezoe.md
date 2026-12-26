@@ -13,6 +13,8 @@ Wie der Editor aufgebaut ist, auf TinyMCE 8 aktualisiert wurde und in Exponentia
 [ezoe und TinyMCE 8](../../../bc/6.0/ezoe-tinymce8.md) und die Funktionsseite
 [Online-Editor auf TinyMCE 8](../online-editor-tinymce8.md). Zeichen oberhalb von U+FFFF und TeX-Quelltext in
 eigenen Tags: [Rich Text: Zeichen oberhalb von U+FFFF und TeX-Quelltext](../rich-text-zusatzzeichen-und-tex-quelltext.md).
+Der Dialog für eigene Tags bietet die Tags der [Custom-Tag-Bibliothek](../custom-tag-bibliothek.md) an, die eine Site
+freischaltet, mit einem Feld pro typisiertem Attribut (6.0.15).
 
 ## Verwandte Seiten
 

@@ -62,6 +62,7 @@ not of this extension's file.
 - [jQuery 4 in the admin, and YUI gone](../jquery4-and-yui-removal.md)
 - [Remote services (expservices)](../remote-services-expservices.md)
 - [Backend ezjscore services](../../../bc/6.0/backend_ezjscore_services.md)
+- [The custom tag library](../custom-tag-library.md): the scripts and style sheets of library tags go through the packer (`[CustomTagSettings] AssetPackLevel`), linked only where a tag renders
 - [Extension metadata specification](../../../specifications/6.0/extension-metadata.md)
 - [Chronicle](../../../history/extensions/ezjscore.md) and [release notes](../../../../changelogs/extensions/ezjscore.md)
 - [Change ledger](../../../history/ledger/ezjscore.md)

@@ -550,6 +550,13 @@ class eZXMLTextType extends eZDataType
         if ( $success )
         {
             $metaData = trim( eZXMLTextType::concatTextContent( $dom->documentElement ) );
+            // the attribute values library custom tags name in SearchText[] (nothing for any other tag)
+            if ( strpos( $text, '<custom' ) !== false )
+            {
+                $tagText = expCustomTagRegistry::instance()->searchText( $dom );
+                if ( $tagText !== '' )
+                    $metaData = trim( $metaData . ' ' . $tagText );
+            }
         }
         return $metaData;
     }

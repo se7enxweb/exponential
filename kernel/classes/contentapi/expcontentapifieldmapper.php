@@ -94,7 +94,21 @@ class expContentApiFieldMapper
                 'text' => $nString + array( 'description' => 'Plain text.' ),
                 'xml' => $nString + array( 'description' => 'The stored XML.' ),
                 'links' => self::listOf( self::ref( 'RichTextLink' ) ) + array(
-                    'description' => 'Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader\'s rights; at most 500 links are resolved, the others have href null). The same as RichText.links in GraphQL.' ) ) ),
+                    'description' => 'Every link of the stored XML, in the order of the document, with the address the site links to (resolved with the reader\'s rights; at most 500 links are resolved, the others have href null). The same as RichText.links in GraphQL.' ),
+                'customTags' => self::listOf( self::ref( 'RichTextCustomTag' ) ) + array(
+                    'description' => 'The custom tags of the stored XML as data, in the order of the document. The same as RichText.customTags in GraphQL.' ) ) ),
+            'RichTextCustomTag' => $object( 'A custom tag of a rich text field (a <custom> of the stored XML): typed attributes for a library tag.', array(
+                'name' => $string + array( 'description' => 'The name as stored (an alias for an old tag id).' ),
+                'tag' => $nString + array( 'description' => 'The tag the name stands for; null for a tag the site does not define.' ),
+                'library' => array( 'type' => 'boolean' ),
+                'inline' => array( 'type' => 'boolean' ),
+                'attributes' => self::listOf( self::ref( 'RichTextCustomTagAttribute' ) ),
+                'errors' => self::listOf( $string ),
+                'text' => $nString,
+                'children' => self::listOf( self::ref( 'RichTextCustomTag' ) ) ) ),
+            'RichTextCustomTagAttribute' => $object( 'An attribute of a custom tag.', array(
+                'name' => $string, 'type' => $string,
+                'value' => $nString + array( 'description' => 'The value (true/false, an ISO date, a number as text); the default for an invalid stored value.' ) ) ),
             'RichTextLink' => $object( 'A link of a rich text field (a <link> of the stored XML) and the address the site itself links to.', array(
                 'urlId' => $nInt + array( 'description' => 'The url_id of the link: an entry of the table of external addresses.' ),
                 'url' => $nString + array( 'description' => 'The external address as stored, as data: http, https, mailto, tel or relative; null for any other scheme and for //host. Link with href.' ),
@@ -285,7 +299,8 @@ class expContentApiFieldMapper
                     if ( !$f->hasContent() )
                         return null;
                     $rich = new expGraphQLRichText( (string)$f->attribute( 'data_text' ), $f );
-                    return array( 'html' => $rich->html(), 'text' => $rich->text(), 'xml' => $rich->xml(), 'links' => $rich->links() );
+                    return array( 'html' => $rich->html(), 'text' => $rich->text(), 'xml' => $rich->xml(), 'links' => $rich->links(),
+                                  'customTags' => $rich->customTags() );
                 }, null ) : self::nullable( self::ref( 'RichText' ) );
             case 'ezimage':
                 return $withValue ? array( function ( eZContentObjectAttribute $f ) use ( $ctx ) { return $f->hasContent() ? $ctx->image( $f ) : null; }, null )

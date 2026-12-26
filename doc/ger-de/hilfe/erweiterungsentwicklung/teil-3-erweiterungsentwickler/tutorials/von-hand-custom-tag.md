@@ -76,8 +76,17 @@ php bin/php/ezcache.php --clear-all
 Bearbeiten Sie einen Artikel: Der Online-Editor bietet das Custom Tag „mysite_note“ mit einem Bedienelement „Variant“
 an. Veröffentlichen Sie den Artikel und sehen Sie ihn sich an.
 
+## 5. Weiter: daraus einen Bibliothekstag machen
+
+Seit Exponential 6.0.15 macht eine weitere Zeile, `Label=...` im Abschnitt des Tags, ihn zu einem Bibliothekstag:
+Geben Sie jedem Attribut einen Typ (`AttributeType[...]`), einen Standardwert und einen Bereich, und lesen Sie im
+Template die maskierten Werte aus `$customtag.attr`. Der Editor prüft dann die Werte, Newsletter erhalten eine
+statische Form, und die APIs liefern den Tag als Daten. Siehe
+[Custom Tags: die Entwickleranleitung](../../../../anleitungen/custom-tags-entwickler.md).
+
 ## Verwandte Seiten
 
+- [Die Custom-Tag-Bibliothek](../../../../funktionen/6.0/custom-tag-bibliothek.md)
 - Zurück: [Von Hand: eine ezjscore-Serverfunktion](von-hand-ajax-serverfunktion.md)
 - Weiter: [Von Hand: eine Erweiterung übersetzen](von-hand-uebersetzung.md)
 - [Das Inhaltsmodell und das Bearbeiten von Inhalten](../../../../anleitungen/inhaltsmodell-und-bearbeitung.md)
