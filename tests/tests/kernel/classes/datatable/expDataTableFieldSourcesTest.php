@@ -95,6 +95,31 @@ class expDataTableFieldSourcesTest extends PHPUnit\Framework\TestCase
         $this->assertMatchesRegularExpression( '/^[a-z][a-z0-9_]{0,29}$/', expDataTableFieldSources::columnName( 'Ünïcødé 99 Wörds!' ) );
     }
 
+    /**
+     * Under a single-byte LC_CTYPE, strtolower() of PHP 8.1 and older changes the lead bytes of UTF-8; the column name
+     * must not depend on the locale an earlier test or the server left behind.
+     */
+    public function testColumnNamesUnderASingleByteLocale()
+    {
+        $previous = setlocale( LC_CTYPE, '0' );
+        $locale = setlocale( LC_CTYPE, 'de_DE.ISO-8859-1', 'de_DE.iso88591', 'en_US.ISO-8859-1', 'en_US.iso88591',
+                                       'en_US.ISO-8859-15', 'en_US.iso885915', 'en_GB.iso885915', 'German_Germany.1252', 'English_United States.1252' );
+        if ( $locale === false )
+        {
+            setlocale( LC_CTYPE, $previous );
+            $this->markTestSkipped( 'no single-byte locale is installed' );
+        }
+        try
+        {
+            $this->assertSame( 'uber_uns', expDataTableFieldSources::columnName( 'Über uns' ), 'locale ' . $locale );
+            $this->assertMatchesRegularExpression( '/^[a-z][a-z0-9_]{0,29}$/', expDataTableFieldSources::columnName( 'Ünïcødé 99 Wörds!' ) );
+        }
+        finally
+        {
+            setlocale( LC_CTYPE, $previous );
+        }
+    }
+
     /** FS-05 */
     public function testTheListRoundTrips()
     {

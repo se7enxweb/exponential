@@ -18,6 +18,7 @@
  *  CS-S10  edge cases: a tag in itself, in a table cell, inline inside a link, with no content
  *  CS-S11  the Tag, Section and Subtree limitations of customtag/use and customtag/trusted
  *  CS-S12  the usage scan (exp:customtag:scan): counts, objects, attributes, unknown tags and aliases
+ *  CS-S13  case changes touch ASCII letters only, whatever LC_CTYPE says
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -340,5 +341,24 @@ class expCustomTagSafetyTest extends eZXMLTextTestCase
         $this->assertSame( array( 'alias', 'collapsible_section' ), array( $byName['Ausklappbarer_Textabschnitt']['status'], $byName['Ausklappbarer_Textabschnitt']['canonical'] ) );
         $this->assertSame( 'unknown', $byName['gone_tag']['status'] );
         $this->assertSame( 'boolean', $byName['gone_tag']['attributes'][0]['type'] );
+    }
+
+    /** CS-S13 */
+    public function testCaseChangesAreLocaleIndependent()
+    {
+        $previous = setlocale( LC_CTYPE, '0' );
+        setlocale( LC_CTYPE, 'de_DE.ISO-8859-1', 'en_US.ISO-8859-1', 'en_US.iso885915', 'en_GB.iso885915', 'C' );
+        try
+        {
+            $this->assertSame( 'über media', expCustomTagEscaper::lower( 'über MEDIA' ) );
+            $this->assertSame( "\xC3\x9Cber", expCustomTagEscaper::lower( "\xC3\x9Cber" ), 'UTF-8 bytes are left alone' );
+            $this->assertSame( 'Title', expCustomTagEscaper::upperFirst( 'title' ) );
+            $this->assertSame( 'über', expCustomTagEscaper::upperFirst( 'über' ) );
+            $this->assertSame( 'https', expCustomTagEscaper::lower( 'HTTPS' ) );
+        }
+        finally
+        {
+            setlocale( LC_CTYPE, $previous );
+        }
     }
 }
