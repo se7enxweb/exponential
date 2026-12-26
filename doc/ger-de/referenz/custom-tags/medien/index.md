@@ -106,7 +106,7 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Wetterkarte](weather_widget.md) `weather_widget` | Eine Live-Wetterkarte rund um einen Ort von Windy, erst nach Zustimmung geladen. |  |
 | [Eingebettete Seite](iframe_embed.md) `iframe_embed` | Eine Seite einer vom Administrator erlaubten Site, in einem Rahmen, der erst nach Zustimmung lädt. |  |
 
-## Drittanbieter (Einwilligung) (56)
+## Drittanbieter (Einwilligung) (106)
 
 | Tag | Beschreibung | Standardsatz |
 | --- | --- | --- |
@@ -166,3 +166,53 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Simplecast-Episode](simplecast_episode.md) `simplecast_episode` | Eine bei Simplecast gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
 | [Libsyn-Episode](libsyn_episode.md) `libsyn_episode` | Eine bei Libsyn gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
 | [Audioboom-Episode](audioboom_episode.md) `audioboom_episode` | Eine bei Audioboom gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [TuneIn-Radiosender](tunein_station.md) `tunein_station` | Ein Radiosender von TuneIn, der erst nach Zustimmung lädt. |  |
+| [Podbean-Episode](podbean_episode.md) `podbean_episode` | Eine bei Podbean gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Spreaker-Episode](spreaker_episode.md) `spreaker_episode` | Eine bei Spreaker gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Captivate-Episode](captivate_episode.md) `captivate_episode` | Eine bei Captivate gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Acast-Episode](acast_episode.md) `acast_episode` | Eine bei Acast gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Omny-Studio-Episode](omny_episode.md) `omny_episode` | Eine bei Omny Studio gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Megaphone-Episode](megaphone_episode.md) `megaphone_episode` | Eine bei Megaphone gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Audius-Player](audius_player.md) `audius_player` | Ein Audius-Titel, -Album oder eine Playlist, erst nach Zustimmung geladen. |  |
+| [TIDAL-Player](tidal_player.md) `tidal_player` | Ein TIDAL-Titel, -Album, eine Playlist oder ein Video, erst nach Zustimmung geladen. |  |
+| [Freesound-Geräusch](freesound_sound.md) `freesound_sound` | Ein Geräusch von Freesound, das erst nach Zustimmung lädt. |  |
+| [Vocaroo-Sprachaufnahme](vocaroo_recording.md) `vocaroo_recording` | Eine Sprachaufnahme von Vocaroo, die erst nach Zustimmung lädt. |  |
+| [iHeart-Podcast](iheart_podcast.md) `iheart_podcast` | Ein Podcast von iHeart, der erst nach Zustimmung lädt. |  |
+| [RedCircle-Episode](redcircle_episode.md) `redcircle_episode` | Eine bei RedCircle gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Ausha-Podcast](ausha_podcast.md) `ausha_podcast` | Ein bei Ausha gehosteter Podcast, der erst nach Zustimmung lädt. |  |
+| [ART19-Episode](art19_episode.md) `art19_episode` | Eine bei ART19 gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [RSS.com-Episode](rss_com_episode.md) `rss_com_episode` | Eine bei RSS.com gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [X-Beitrag](x_post.md) `x_post` | Ein Beitrag von X (früher Twitter), der erst nach Zustimmung lädt. |  |
+| [Mastodon-Beitrag](mastodon_post.md) `mastodon_post` | Ein Beitrag von einem erlaubten Mastodon-Server, erst nach Zustimmung geladen. |  |
+| [Bluesky-Beitrag](bluesky_post.md) `bluesky_post` | Ein Bluesky-Beitrag, der erst nach Zustimmung lädt. |  |
+| [Threads-Beitrag](threads_post.md) `threads_post` | Ein Threads-Beitrag, der erst nach Zustimmung lädt. |  |
+| [Facebook-Beitrag](facebook_post.md) `facebook_post` | Ein öffentlicher Facebook-Beitrag, der erst nach Zustimmung lädt. |  |
+| [Facebook-Seitenchronik](facebook_page.md) `facebook_page` | Die Chronik einer öffentlichen Facebook-Seite, erst nach Zustimmung geladen. |  |
+| [LinkedIn-Beitrag](linkedin_post.md) `linkedin_post` | Ein öffentlicher LinkedIn-Beitrag, der erst nach Zustimmung lädt. |  |
+| [Reddit-Beitrag](reddit_post.md) `reddit_post` | Ein Reddit-Beitrag, der erst nach Zustimmung lädt. |  |
+| [Pinterest-Pin](pinterest_pin.md) `pinterest_pin` | Ein Pinterest-Pin, der erst nach Zustimmung lädt. |  |
+| [Telegram-Beitrag](telegram_post.md) `telegram_post` | Ein Beitrag aus einem öffentlichen Telegram-Kanal, erst nach Zustimmung geladen. |  |
+| [Pixelfed-Beitrag](pixelfed_post.md) `pixelfed_post` | Ein Fotobeitrag von einem erlaubten Pixelfed-Server, erst nach Zustimmung geladen. |  |
+| [Flickr-Foto](flickr_photo.md) `flickr_photo` | Ein Flickr-Foto, das erst nach Zustimmung lädt. |  |
+| [Imgur-Beitrag](imgur_post.md) `imgur_post` | Ein Imgur-Bild oder -Album, das erst nach Zustimmung lädt. |  |
+| [GIPHY-Animation](giphy_gif.md) `giphy_gif` | Eine Animation von GIPHY, die erst nach Zustimmung lädt. |  |
+| [Tenor-Animation](tenor_gif.md) `tenor_gif` | Eine Animation von Tenor, die erst nach Zustimmung lädt. |  |
+| [Behance-Projekt](behance_project.md) `behance_project` | Ein Behance-Portfolioprojekt, das erst nach Zustimmung lädt. |  |
+| [Getty-Images-Foto](getty_image.md) `getty_image` | Ein Foto aus dem kostenlosen Einbettungsangebot von Getty Images, erst nach Zustimmung geladen. |  |
+| [Google-Präsentation](google_slides.md) `google_slides` | Eine geteilte Google-Präsentation, die erst nach Zustimmung lädt. |  |
+| [Google-Docs-Dokument](google_doc.md) `google_doc` | Ein geteiltes oder veröffentlichtes Google-Docs-Dokument, erst nach Zustimmung geladen. |  |
+| [Google-Drive-Ordner](google_drive_folder.md) `google_drive_folder` | Die Dateiliste eines geteilten Google-Drive-Ordners, erst nach Zustimmung geladen. |  |
+| [SlideShare-Präsentation](slideshare_deck.md) `slideshare_deck` | Eine SlideShare-Präsentation, die erst nach Zustimmung lädt. |  |
+| [Speaker-Deck-Präsentation](speakerdeck_deck.md) `speakerdeck_deck` | Eine Speaker-Deck-Präsentation, die erst nach Zustimmung lädt. |  |
+| [Prezi-Präsentation](prezi_presentation.md) `prezi_presentation` | Eine Prezi-Präsentation, die erst nach Zustimmung lädt. |  |
+| [Canva-Design](canva_design.md) `canva_design` | Ein geteiltes Canva-Design oder eine Präsentation, erst nach Zustimmung geladen. |  |
+| [Issuu-Publikation](issuu_publication.md) `issuu_publication` | Ein Magazin oder Katalog von Issuu, der erst nach Zustimmung lädt. |  |
+| [Calameo-Publikation](calameo_publication.md) `calameo_publication` | Eine Publikation von Calameo, die erst nach Zustimmung lädt. |  |
+| [Scribd-Dokument](scribd_document.md) `scribd_document` | Ein Scribd-Dokument, das erst nach Zustimmung lädt. |  |
+| [Office-Dokumentvorschau](document_preview.md) `document_preview` | Eine öffentliche Word-, Excel- oder PowerPoint-Datei im Microsoft-Viewer, erst nach Zustimmung. |  |
+| [Pitch-Präsentation](pitch_presentation.md) `pitch_presentation` | Eine Pitch-Präsentation, die erst nach Zustimmung lädt. |  |
+| [Gamma-Präsentation](gamma_presentation.md) `gamma_presentation` | Eine Gamma-Präsentation oder ein Dokument, erst nach Zustimmung geladen. |  |
+| [Heyzine-Blätterkatalog](heyzine_flipbook.md) `heyzine_flipbook` | Ein Blätterkatalog von Heyzine, der erst nach Zustimmung lädt. |  |
+| [Geteilte Box-Datei](box_file.md) `box_file` | Eine aus Box geteilte Datei oder ein Ordner, erst nach Zustimmung geladen. |  |
+| [OneDrive-Datei](onedrive_file.md) `onedrive_file` | Eine aus OneDrive geteilte Datei, die erst nach Zustimmung lädt. |  |
+| [Coda-Dokument](coda_doc.md) `coda_doc` | Ein veröffentlichtes Coda-Dokument, das erst nach Zustimmung lädt. |  |

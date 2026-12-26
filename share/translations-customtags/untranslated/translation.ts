@@ -104,7 +104,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Behance portfolio project that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Bilibili video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Bluesky post that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -113,6 +121,14 @@
     </message>
     <message>
         <source>A Deezer track, album, playlist or podcast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Flickr photo that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Gamma presentation or document that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -132,6 +148,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Pinterest pin that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Pitch presentation that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Prezi presentation that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Reddit post that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Rumble video that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -140,7 +172,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Scribd document that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A SlideShare presentation that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A SoundCloud track or set that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Speaker Deck presentation that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -156,7 +200,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A TIDAL track, album, playlist or video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A TV series with its network, seasons, years and poster.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Threads post that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -201,6 +253,14 @@
     </message>
     <message>
         <source>A file from the media library with its type, size and a download link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A file or folder shared from Box that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A file shared from OneDrive that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -260,6 +320,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A magazine or catalog from Issuu that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A map picture from the media library with a link to the place on OpenStreetMap, with no third-party requests.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -276,7 +340,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A page-turning flipbook from Heyzine that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A part of a longer video file, from a start time to an end time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A photo from the free Getty Images embed program, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A photo post from a Pixelfed server the site allows, loaded only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -292,6 +368,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A podcast episode hosted on ART19 that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Acast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A podcast episode hosted on Audioboom that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -300,11 +384,39 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A podcast episode hosted on Captivate that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A podcast episode hosted on Libsyn that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A podcast episode hosted on Megaphone that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Omny Studio that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Podbean that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on RSS.com that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on RedCircle that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A podcast episode hosted on Simplecast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Spreaker that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -316,11 +428,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A podcast from iHeart that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast hosted on Ausha that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A podcast or episode from Apple Podcasts that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A podcast show with its cover, host, description and feed address.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A post from X (formerly Twitter) that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A post from a Mastodon server the site allows, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A post from a public Telegram channel, loaded only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -332,7 +464,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A public Facebook post that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A public Facebook video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A public LinkedIn post that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A public Word, Excel or PowerPoint file shown in the Microsoft viewer after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A publication from Calameo that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A published Coda doc that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A radio station from TuneIn that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -372,6 +528,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A shared Canva design or presentation that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A shared Google Slides presentation that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A shared or published Google Docs document that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A shared video, PDF or other file from Google Drive that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -405,6 +573,10 @@
     </message>
     <message>
         <source>A song, album or playlist from Apple Music that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A sound from Freesound that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -504,6 +676,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A voice recording from Vocaroo that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A wide or 360-degree panorama the reader pans by dragging, scrolling or with buttons.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -513,6 +689,14 @@
     </message>
     <message>
         <source>A work of art with the artist, title, year, medium and dimensions, like a museum label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ART19 episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Acast episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -560,7 +744,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>An Audius track, album or playlist that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>An Edpuzzle video lesson with questions that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An Imgur image or album that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -581,6 +773,14 @@
     </message>
     <message>
         <source>An animated GIF or WebP that starts still and plays only when the reader chooses to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An animation from GIPHY that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An animation from Tenor that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -724,6 +924,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Audius player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ausha podcast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Author</source>
         <translation type="unfinished"></translation>
     </message>
@@ -748,7 +956,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Behance project</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Bilibili video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bluesky post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Box shared file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -764,7 +984,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Calameo publication</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Camera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Canva design</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -777,6 +1005,10 @@
     </message>
     <message>
         <source>Captions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Captivate episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -793,6 +1025,10 @@
     </message>
     <message>
         <source>Cloudflare Stream video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coda doc</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -876,6 +1112,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Document address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Down (%)</source>
         <translation type="unfinished"></translation>
     </message>
@@ -944,6 +1184,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Facebook page timeline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Facebook post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Facebook video</source>
         <translation type="unfinished"></translation>
     </message>
@@ -977,6 +1225,10 @@
     </message>
     <message>
         <source>First aired</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flickr photo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1016,6 +1268,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Freesound sound</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>From</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1024,7 +1280,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>GIPHY animation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gamma presentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Getty Images photo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Google Docs document</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Google Drive file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Google Drive folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Google Slides presentation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1045,6 +1325,10 @@
     </message>
     <message>
         <source>Height</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heyzine flipbook</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1124,6 +1408,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Imgur post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Infographic</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1141,6 +1429,10 @@
     </message>
     <message>
         <source>Internet Archive item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Issuu publication</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1224,6 +1516,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>LinkedIn post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Links to follow a podcast in the reader's app: Apple Podcasts, Spotify, another app and the RSS feed.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1284,6 +1580,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Mastodon post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Media credits</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1297,6 +1597,10 @@
     </message>
     <message>
         <source>Medium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Megaphone episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1360,11 +1664,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Office document preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Omny Studio episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>One point on an image with hotspots, with a title and a note.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>One step of a scrollytelling story: an image and the text shown next to it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OneDrive file</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1464,6 +1780,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Pinterest pin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pitch presentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pixelfed post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Platform</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1485,6 +1813,10 @@
     </message>
     <message>
         <source>Play: %label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Podbean episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1528,11 +1860,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Prezi presentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Pronunciation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>RSS feed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RSS.com episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1545,6 +1885,14 @@
     </message>
     <message>
         <source>Read aloud</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RedCircle episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reddit post</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1569,6 +1917,10 @@
     </message>
     <message>
         <source>Sample text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scribd document</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1680,6 +2032,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>SlideShare presentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Small screen image</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1728,11 +2084,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Speaker Deck presentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Spotify address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Spotify player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spreaker episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1796,6 +2160,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>TIDAL player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>TV episode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1808,7 +2176,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Telegram post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Tella recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tenor animation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1832,6 +2208,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The file list of a shared Google Drive folder, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The live stream of a Kick channel, loaded only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1852,7 +2232,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The timeline of a public Facebook page, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>This content cannot be shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Threads post</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1893,6 +2281,10 @@
     </message>
     <message>
         <source>Travel mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TuneIn radio station</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2012,6 +2404,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Vocaroo voice recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Voice speed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2041,6 +2437,10 @@
     </message>
     <message>
         <source>World clock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>X post</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2085,6 +2485,10 @@
     </message>
     <message>
         <source>carousel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>iHeart podcast</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

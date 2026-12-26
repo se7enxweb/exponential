@@ -609,12 +609,68 @@ html[data-theme="dark"] .exp-tag-icon__image, html[data-a4-theme="dark"] .exp-ta
 .exp-tag-consent[data-exp-tag="transistor_episode"] .exp-tag-consent__frame,
 .exp-tag-consent[data-exp-tag="simplecast_episode"] .exp-tag-consent__frame,
 .exp-tag-consent[data-exp-tag="libsyn_episode"] .exp-tag-consent__frame,
-.exp-tag-consent[data-exp-tag="audioboom_episode"] .exp-tag-consent__frame {
+.exp-tag-consent[data-exp-tag="audioboom_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="tunein_station"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="podbean_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="spreaker_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="captivate_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="acast_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="omny_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="megaphone_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="audius_player"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="tidal_player"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="freesound_sound"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="vocaroo_recording"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="iheart_podcast"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="redcircle_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="ausha_podcast"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="art19_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="rss_com_episode"] .exp-tag-consent__frame {
     aspect-ratio: auto;
     height: 10rem;
 }
-.exp-tag-consent[data-exp-tag="instagram_post"] .exp-tag-consent__frame {
+.exp-tag-consent[data-exp-tag="instagram_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="x_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="mastodon_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="bluesky_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="threads_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="facebook_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="facebook_page"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="linkedin_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="reddit_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="pinterest_pin"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="telegram_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="pixelfed_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="flickr_photo"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="imgur_post"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="giphy_gif"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="tenor_gif"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="behance_project"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="getty_image"] .exp-tag-consent__frame {
     aspect-ratio: auto;
     height: 36rem;
+}
+.exp-tag-consent[data-exp-tag="google_doc"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="google_drive_folder"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="issuu_publication"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="calameo_publication"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="scribd_document"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="document_preview"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="heyzine_flipbook"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="box_file"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="onedrive_file"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="coda_doc"] .exp-tag-consent__frame {
+    aspect-ratio: auto;
+    height: 40rem;
+}
+.exp-tag-consent[data-exp-tag="google_slides"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="slideshare_deck"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="speakerdeck_deck"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="prezi_presentation"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="canva_design"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="pitch_presentation"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="gamma_presentation"] .exp-tag-consent__frame {
+    aspect-ratio: auto;
+    height: 30rem;
 }
 /* --- end of generated --- */

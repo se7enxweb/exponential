@@ -106,7 +106,7 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Weather map](weather_widget.md) `weather_widget` | A live weather map around a place from Windy, loaded only after the reader chose to. |  |
 | [Embedded page](iframe_embed.md) `iframe_embed` | A page from a site the administrator allowed, in a frame that loads only after the reader chose to. |  |
 
-## Third-party providers (consent) (56)
+## Third-party providers (consent) (106)
 
 | Tag | Description | Default set |
 | --- | --- | --- |
@@ -166,3 +166,53 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Simplecast episode](simplecast_episode.md) `simplecast_episode` | A podcast episode hosted on Simplecast that loads only after the reader chose to. |  |
 | [Libsyn episode](libsyn_episode.md) `libsyn_episode` | A podcast episode hosted on Libsyn that loads only after the reader chose to. |  |
 | [Audioboom episode](audioboom_episode.md) `audioboom_episode` | A podcast episode hosted on Audioboom that loads only after the reader chose to. |  |
+| [TuneIn radio station](tunein_station.md) `tunein_station` | A radio station from TuneIn that loads only after the reader chose to. |  |
+| [Podbean episode](podbean_episode.md) `podbean_episode` | A podcast episode hosted on Podbean that loads only after the reader chose to. |  |
+| [Spreaker episode](spreaker_episode.md) `spreaker_episode` | A podcast episode hosted on Spreaker that loads only after the reader chose to. |  |
+| [Captivate episode](captivate_episode.md) `captivate_episode` | A podcast episode hosted on Captivate that loads only after the reader chose to. |  |
+| [Acast episode](acast_episode.md) `acast_episode` | A podcast episode hosted on Acast that loads only after the reader chose to. |  |
+| [Omny Studio episode](omny_episode.md) `omny_episode` | A podcast episode hosted on Omny Studio that loads only after the reader chose to. |  |
+| [Megaphone episode](megaphone_episode.md) `megaphone_episode` | A podcast episode hosted on Megaphone that loads only after the reader chose to. |  |
+| [Audius player](audius_player.md) `audius_player` | An Audius track, album or playlist that loads only after the reader chose to. |  |
+| [TIDAL player](tidal_player.md) `tidal_player` | A TIDAL track, album, playlist or video that loads only after the reader chose to. |  |
+| [Freesound sound](freesound_sound.md) `freesound_sound` | A sound from Freesound that loads only after the reader chose to. |  |
+| [Vocaroo voice recording](vocaroo_recording.md) `vocaroo_recording` | A voice recording from Vocaroo that loads only after the reader chose to. |  |
+| [iHeart podcast](iheart_podcast.md) `iheart_podcast` | A podcast from iHeart that loads only after the reader chose to. |  |
+| [RedCircle episode](redcircle_episode.md) `redcircle_episode` | A podcast episode hosted on RedCircle that loads only after the reader chose to. |  |
+| [Ausha podcast](ausha_podcast.md) `ausha_podcast` | A podcast hosted on Ausha that loads only after the reader chose to. |  |
+| [ART19 episode](art19_episode.md) `art19_episode` | A podcast episode hosted on ART19 that loads only after the reader chose to. |  |
+| [RSS.com episode](rss_com_episode.md) `rss_com_episode` | A podcast episode hosted on RSS.com that loads only after the reader chose to. |  |
+| [X post](x_post.md) `x_post` | A post from X (formerly Twitter) that loads only after the reader chose to. |  |
+| [Mastodon post](mastodon_post.md) `mastodon_post` | A post from a Mastodon server the site allows, loaded only after the reader chose to. |  |
+| [Bluesky post](bluesky_post.md) `bluesky_post` | A Bluesky post that loads only after the reader chose to. |  |
+| [Threads post](threads_post.md) `threads_post` | A Threads post that loads only after the reader chose to. |  |
+| [Facebook post](facebook_post.md) `facebook_post` | A public Facebook post that loads only after the reader chose to. |  |
+| [Facebook page timeline](facebook_page.md) `facebook_page` | The timeline of a public Facebook page, loaded only after the reader chose to. |  |
+| [LinkedIn post](linkedin_post.md) `linkedin_post` | A public LinkedIn post that loads only after the reader chose to. |  |
+| [Reddit post](reddit_post.md) `reddit_post` | A Reddit post that loads only after the reader chose to. |  |
+| [Pinterest pin](pinterest_pin.md) `pinterest_pin` | A Pinterest pin that loads only after the reader chose to. |  |
+| [Telegram post](telegram_post.md) `telegram_post` | A post from a public Telegram channel, loaded only after the reader chose to. |  |
+| [Pixelfed post](pixelfed_post.md) `pixelfed_post` | A photo post from a Pixelfed server the site allows, loaded only after the reader chose to. |  |
+| [Flickr photo](flickr_photo.md) `flickr_photo` | A Flickr photo that loads only after the reader chose to. |  |
+| [Imgur post](imgur_post.md) `imgur_post` | An Imgur image or album that loads only after the reader chose to. |  |
+| [GIPHY animation](giphy_gif.md) `giphy_gif` | An animation from GIPHY that loads only after the reader chose to. |  |
+| [Tenor animation](tenor_gif.md) `tenor_gif` | An animation from Tenor that loads only after the reader chose to. |  |
+| [Behance project](behance_project.md) `behance_project` | A Behance portfolio project that loads only after the reader chose to. |  |
+| [Getty Images photo](getty_image.md) `getty_image` | A photo from the free Getty Images embed program, loaded only after the reader chose to. |  |
+| [Google Slides presentation](google_slides.md) `google_slides` | A shared Google Slides presentation that loads only after the reader chose to. |  |
+| [Google Docs document](google_doc.md) `google_doc` | A shared or published Google Docs document that loads only after the reader chose to. |  |
+| [Google Drive folder](google_drive_folder.md) `google_drive_folder` | The file list of a shared Google Drive folder, loaded only after the reader chose to. |  |
+| [SlideShare presentation](slideshare_deck.md) `slideshare_deck` | A SlideShare presentation that loads only after the reader chose to. |  |
+| [Speaker Deck presentation](speakerdeck_deck.md) `speakerdeck_deck` | A Speaker Deck presentation that loads only after the reader chose to. |  |
+| [Prezi presentation](prezi_presentation.md) `prezi_presentation` | A Prezi presentation that loads only after the reader chose to. |  |
+| [Canva design](canva_design.md) `canva_design` | A shared Canva design or presentation that loads only after the reader chose to. |  |
+| [Issuu publication](issuu_publication.md) `issuu_publication` | A magazine or catalog from Issuu that loads only after the reader chose to. |  |
+| [Calameo publication](calameo_publication.md) `calameo_publication` | A publication from Calameo that loads only after the reader chose to. |  |
+| [Scribd document](scribd_document.md) `scribd_document` | A Scribd document that loads only after the reader chose to. |  |
+| [Office document preview](document_preview.md) `document_preview` | A public Word, Excel or PowerPoint file shown in the Microsoft viewer after the reader chose to. |  |
+| [Pitch presentation](pitch_presentation.md) `pitch_presentation` | A Pitch presentation that loads only after the reader chose to. |  |
+| [Gamma presentation](gamma_presentation.md) `gamma_presentation` | A Gamma presentation or document that loads only after the reader chose to. |  |
+| [Heyzine flipbook](heyzine_flipbook.md) `heyzine_flipbook` | A page-turning flipbook from Heyzine that loads only after the reader chose to. |  |
+| [Box shared file](box_file.md) `box_file` | A file or folder shared from Box that loads only after the reader chose to. |  |
+| [OneDrive file](onedrive_file.md) `onedrive_file` | A file shared from OneDrive that loads only after the reader chose to. |  |
+| [Coda doc](coda_doc.md) `coda_doc` | A published Coda doc that loads only after the reader chose to. |  |
