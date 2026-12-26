@@ -538,7 +538,7 @@ e4286f3980c415c880cdb413793a0eea  design/admin/stylesheets/ezinfo.css
 1cd8e920055ad9befb850d5274973a52  design/admin/stylesheets/modules/content.css
 ca62726bb45b47fc29c629e3be22fe01  design/admin/stylesheets/modules/help.css
 6fd4e6a77dd09b5708f0f6ff42bd7439  design/admin/stylesheets/modules/people.css
-06c7198ce8ad8808a275c8f19e47d754  design/admin/stylesheets/modules/setup.css
+e5bc57459d2b0050e363056fc5f4b953  design/admin/stylesheets/modules/setup.css
 870f0f020eb45e6b5b306b731e3371bf  design/admin/stylesheets/modules/structure.css
 3f6cb52db7363b1107114a1554b38a99  design/admin/stylesheets/modules/workflow.css
 f6736900d8e33587c384e14e7705af9d  design/admin/stylesheets/packagecompare.css
@@ -720,7 +720,7 @@ a3894d201b659639b4382bb9e0932416  design/admin/templates/customtag/catalog.tpl
 4b34ee73260869eb3723e74b48f3b6ea  design/admin/templates/customtag/objects.tpl
 48bf272f0438453d3de511af7bbaff92  design/admin/templates/customtag/presets.tpl
 f90b718a042baa98c66e65204ec03f95  design/admin/templates/customtag/state_text.tpl
-a7072c0df9eb1cd07b70cc14ff1713dc  design/admin/templates/customtag/tag.tpl
+c86def0865d2d8d8e987fc1f8d8a72a6  design/admin/templates/customtag/tag.tpl
 8ba449d0461906aa8e5220449b575747  design/admin/templates/customtag/usage.tpl
 5c7af3c96616feaad45a8fb0ee726359  design/admin/templates/dashboard/maintenance.tpl
 51747215279c2fc89e9e10c4e77b8be2  design/admin/templates/dashboard/migrations.tpl
@@ -1385,7 +1385,7 @@ e26094514c3dac416b5fb6be0a9d9e21  design/admin4/stylesheets/ezinfo.css
 1cd8e920055ad9befb850d5274973a52  design/admin4/stylesheets/modules/content.css
 ca62726bb45b47fc29c629e3be22fe01  design/admin4/stylesheets/modules/help.css
 6fd4e6a77dd09b5708f0f6ff42bd7439  design/admin4/stylesheets/modules/people.css
-06c7198ce8ad8808a275c8f19e47d754  design/admin4/stylesheets/modules/setup.css
+e5bc57459d2b0050e363056fc5f4b953  design/admin4/stylesheets/modules/setup.css
 870f0f020eb45e6b5b306b731e3371bf  design/admin4/stylesheets/modules/structure.css
 3f6cb52db7363b1107114a1554b38a99  design/admin4/stylesheets/modules/workflow.css
 62655eab02017f2ff9eac6379e50922d  design/admin4/stylesheets/packagecompare.css
@@ -1588,7 +1588,7 @@ a3894d201b659639b4382bb9e0932416  design/admin4/templates/customtag/catalog.tpl
 4b34ee73260869eb3723e74b48f3b6ea  design/admin4/templates/customtag/objects.tpl
 48bf272f0438453d3de511af7bbaff92  design/admin4/templates/customtag/presets.tpl
 f90b718a042baa98c66e65204ec03f95  design/admin4/templates/customtag/state_text.tpl
-a7072c0df9eb1cd07b70cc14ff1713dc  design/admin4/templates/customtag/tag.tpl
+c86def0865d2d8d8e987fc1f8d8a72a6  design/admin4/templates/customtag/tag.tpl
 8ba449d0461906aa8e5220449b575747  design/admin4/templates/customtag/usage.tpl
 c2f2279dc4eb09341fade0cba9889a20  design/admin4/templates/dashboard/audit.tpl
 5c7af3c96616feaad45a8fb0ee726359  design/admin4/templates/dashboard/maintenance.tpl
@@ -4439,7 +4439,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-908b2d531e89a3eb38cb528fdec7b9f0  doc/changelogs/6.0/6.0.15.md
+9ad402a42b28795192977a92bad87775  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -28296,7 +28296,7 @@ dd6a4bc0e7045930acc5fc8596428b4f  kernel/classes/contentjob/expcontentjobworker.
 56fd189139491f8750a5397ae8e951b9  kernel/classes/cron/expcronlock.php
 d2506b6d9bf45109fc4eeb646ad704eb  kernel/classes/cron/expcronlockdb.php
 0a1d88d2eef412a6f7292b38b97e5ad4  kernel/classes/cron/expcronpartqueuehandler.php
-7a3fe6301c2f00d57721e18e44511f31  kernel/classes/customtags/expcustomtagadmin.php
+7b4fdf14b3e92eec1f91501c64c2ce32  kernel/classes/customtags/expcustomtagadmin.php
 2b80f7f8ac539993cfb65c9e2ebbd8ea  kernel/classes/customtags/expcustomtagconsentembed.php
 6500e9d62f39cd1b2cb36c43405c24b1  kernel/classes/customtags/expcustomtagconsentframe.php
 f456795d9d5de13bc6e8ca572d0289af  kernel/classes/customtags/expcustomtagconsentmap.php
@@ -29370,7 +29370,7 @@ e83a48f4a9f990fd9a201dc7974cf460  kernel/common/ezpi18n.php
 0962b380283b77d7e8d748fd0c4b64c1  kernel/common/ezpsiteaccessurloperator.php
 6bfdf87fcdba86ebd54462c1f88dae6c  kernel/common/ezsimpletagsoperator.php
 0b9b3813c24ead846264af06274b8202  kernel/common/eztemplateautoload.php
-15938dcd6161e38f4139194f96a2194e  kernel/common/eztemplatedesignresource.php
+42e007146f10d24576473cc65eabd74b  kernel/common/eztemplatedesignresource.php
 ac7e3938ab7259fdf202ac413202294f  kernel/common/eztemplatesstatisticsreporter.php
 1aa32dd9cfb3ea04f18ddc493fe13d9b  kernel/common/eztocoperator.php
 cb36361739426650a047ff6ae2fff3d1  kernel/common/eztopmenuoperator.php
@@ -30065,7 +30065,7 @@ f7f5835d0413f040eb2afefd24b85ddb  kernel/private/classes/views/contentfinder/sea
 7eadddc28270cc7d0d1b69efd846e054  kernel/private/classes/views/customtag/catalog.php
 ad80ea1c2d890314556ad063e95b5b0f  kernel/private/classes/views/customtag/page.php
 c76f021060bc63084328875f350e8cc0  kernel/private/classes/views/customtag/presets.php
-8847e4bc04e2fb6ef0f32b49dd177572  kernel/private/classes/views/customtag/preview.php
+ae8369486f7683974a436e43fd35a446  kernel/private/classes/views/customtag/preview.php
 5b1e11fb1270a3935597bfd48995194b  kernel/private/classes/views/customtag/tag.php
 141e4a78d9432df53e95d0aecd00d90e  kernel/private/classes/views/customtag/usage.php
 12f93fb76d4b4e0f545d05b5828fa4cb  kernel/private/classes/views/datatable/conflicts.php
@@ -33401,7 +33401,7 @@ be60639f26f353c955a39d9763a1c2ff  tests/tests/kernel/classes/contentmodel/eZSeri
 0c3e5eb5563703f81e0f593edf4319df  tests/tests/kernel/classes/contentmodel/eZUserAndRoleLiveTest.php
 eb2c636e280d79b5d62f0e8d7921dddd  tests/tests/kernel/classes/contentmodel/expContentModelLiveTestCase.php
 c3d2d62204d86bfb196b30b0e041268d  tests/tests/kernel/classes/contentwriter/expContentWriterTest.php
-1ca60a552861ea0b73e047e909538d7e  tests/tests/kernel/classes/customtags/expCustomTagAdminTest.php
+c65f711e3f02a4f83db3e1e8b6a1f907  tests/tests/kernel/classes/customtags/expCustomTagAdminTest.php
 9082623cd6e07b9934b0b7a1683ea290  tests/tests/kernel/classes/customtags/expCustomTagGalleryWriterTest.php
 023e530bdfed47e832ec9cc068a67096  tests/tests/kernel/classes/customtags/expCustomTagHeadingsTest.php
 44f7702727a319d43ef1b552f235fca6  tests/tests/kernel/classes/customtags/expCustomTagLibraryScaleTest.php
