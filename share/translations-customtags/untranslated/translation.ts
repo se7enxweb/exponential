@@ -100,7 +100,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Bandcamp album or track that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Bilibili video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Dailymotion video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Deezer track, album, playlist or podcast that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -108,11 +120,67 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Mixcloud mix or radio show that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Niconico video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A PDF file from the media library shown in the page, with a download link that always works.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Rumble video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Rutube video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A SoundCloud track or set that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Spotify track, album, playlist or podcast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A StreamYard live or recorded broadcast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A TED talk that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A TV series with its network, seasons, years and poster.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A TikTok video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A VK video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A VideoPress video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Vimeo live event that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Vimeo showcase of several videos that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A YouTube playlist that loads from youtube-nocookie.com only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -137,6 +205,10 @@
     </message>
     <message>
         <source>A film with its poster, director, year, runtime, rating and a trailer link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A film, recording or book from the Internet Archive that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -220,7 +292,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A podcast episode hosted on Audioboom that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Buzzsprout that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Libsyn that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Simplecast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Transistor that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A podcast episode with its player, number, date and show notes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast or episode from Apple Podcasts that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -236,7 +332,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A public Facebook video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A recorded Twitch broadcast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A recording shared from Descript that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -256,11 +360,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A screen recording shared from Tella that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A screenshot shown inside a browser, phone, tablet or laptop frame.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A sequence of large images from a folder, each with its caption, told as a story.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A shared video, PDF or other file from Google Drive that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -280,11 +392,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A short video hosted on Streamable that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A small image from the media library inside a line of text, decorative or with a text alternative.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A small image that opens large in a lightbox, with its caption.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A song, album or playlist from Apple Music that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -320,7 +440,67 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A video from Bunny Stream that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video from Cloudflare Stream that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video from OK that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video from a Brightcove account that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video from a JW Player library that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video from a Kaltura account that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video from a PeerTube instance the site allows, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video hosted on Gumlet that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video hosted on Kinescope that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video hosted on SproutVideo that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video hosted on Vidyard that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A video hosted on Wistia that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video hosted on api.video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video made with Synthesia that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video or sound file from Wikimedia Commons that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video streamed by Mux that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -373,6 +553,22 @@
     </message>
     <message>
         <source>Ambient sound</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An Audiomack song, album or playlist that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An Edpuzzle video lesson with questions that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An Instagram post or reel that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An Odysee video that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -472,7 +668,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Apple Music player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Apple Podcasts address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apple Podcasts player</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -485,6 +689,10 @@
     </message>
     <message>
         <source>Artwork</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audio address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -508,6 +716,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Audioboom episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audiomack player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Author</source>
         <translation type="unfinished"></translation>
     </message>
@@ -520,11 +736,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Bandcamp player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Before image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Before label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bilibili video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brightcove video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bunny Stream video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buzzsprout episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -553,6 +789,10 @@
     </message>
     <message>
         <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cloudflare Stream video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -605,6 +845,14 @@
     </message>
     <message>
         <source>Deep zoom image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deezer player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Descript recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -664,6 +912,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Edpuzzle video lesson</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Embedded page</source>
         <translation type="unfinished"></translation>
     </message>
@@ -689,6 +941,10 @@
     </message>
     <message>
         <source>Exposure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Facebook video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -768,11 +1024,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Google Drive file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Guitar or bass tablature in a fixed-width block with its tuning.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Guitar tablature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gumlet video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -868,7 +1132,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Instagram post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Instrument</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Internet Archive item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JW Player video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kaltura video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -877,6 +1157,14 @@
     </message>
     <message>
         <source>Key: %key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kick live channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kinescope video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -913,6 +1201,10 @@
     </message>
     <message>
         <source>Lens</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Libsyn episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1008,6 +1300,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Mixcloud show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Mood board</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1028,6 +1324,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Mux video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1044,7 +1344,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Niconico video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Number of items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OK video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Odysee video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1117,6 +1429,10 @@
     </message>
     <message>
         <source>Pause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PeerTube video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1236,11 +1552,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Rumble video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Runtime</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Runtime (minutes)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rutube video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1340,6 +1664,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Simplecast episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Size</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1388,6 +1716,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>SoundCloud track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Soundboard</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1397,6 +1729,14 @@
     </message>
     <message>
         <source>Spotify address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spotify player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SproutVideo video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1436,7 +1776,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>StreamYard broadcast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Streamable video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Street View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Synthesia video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TED talk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1449,6 +1805,10 @@
     </message>
     <message>
         <source>Target media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tella recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1472,6 +1832,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The live stream of a Kick channel, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The live stream of a Twitch channel, loaded only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1489,6 +1853,10 @@
     </message>
     <message>
         <source>This content cannot be shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TikTok video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1517,6 +1885,10 @@
     </message>
     <message>
         <source>Transcript</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Transistor episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1557,6 +1929,10 @@
     </message>
     <message>
         <source>Two video files side by side that play, pause and seek together, for before and after.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>VK video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1616,7 +1992,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>VideoPress video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vidyard video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>View the original post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vimeo live event</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vimeo showcase</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1640,6 +2032,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Wikimedia Commons media file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Wistia video</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1653,6 +2049,10 @@
     </message>
     <message>
         <source>Years</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>YouTube playlist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1677,6 +2077,10 @@
     </message>
     <message>
         <source>Zoomable image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>api.video video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

@@ -100,20 +100,88 @@
         <translation>360-Grad-Produktdrehung</translation>
     </message>
     <message>
+        <source>A Bandcamp album or track that loads only after the reader chose to.</source>
+        <translation>Ein Bandcamp-Album oder -Titel, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Bilibili video that loads only after the reader chose to.</source>
+        <translation>Ein Bilibili-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A Dailymotion video that loads only after the reader chose to.</source>
         <translation>Ein Dailymotion-Video, das erst lädt, wenn die Leserin oder der Leser es möchte.</translation>
+    </message>
+    <message>
+        <source>A Deezer track, album, playlist or podcast that loads only after the reader chose to.</source>
+        <translation>Ein Deezer-Titel, -Album, eine Playlist oder ein Podcast, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A Loom screen recording that loads only after the reader chose to.</source>
         <translation>Eine Loom-Bildschirmaufnahme, die erst nach Zustimmung lädt.</translation>
     </message>
     <message>
+        <source>A Mixcloud mix or radio show that loads only after the reader chose to.</source>
+        <translation>Ein Mixcloud-Mix oder eine Radiosendung, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A Niconico video that loads only after the reader chose to.</source>
+        <translation>Ein Niconico-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A PDF file from the media library shown in the page, with a download link that always works.</source>
         <translation>Eine PDF-Datei aus der Mediathek in der Seite angezeigt, mit Download-Link, der immer funktioniert.</translation>
     </message>
     <message>
+        <source>A Rumble video that loads only after the reader chose to.</source>
+        <translation>Ein Rumble-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Rutube video that loads only after the reader chose to.</source>
+        <translation>Ein Rutube-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A SoundCloud track or set that loads only after the reader chose to.</source>
+        <translation>Ein SoundCloud-Titel oder -Set, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Spotify track, album, playlist or podcast that loads only after the reader chose to.</source>
+        <translation>Ein Spotify-Titel, -Album, eine Playlist oder ein Podcast, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A StreamYard live or recorded broadcast that loads only after the reader chose to.</source>
+        <translation>Eine Live- oder aufgezeichnete StreamYard-Übertragung, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A TED talk that loads only after the reader chose to.</source>
+        <translation>Ein TED-Vortrag, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A TV series with its network, seasons, years and poster.</source>
         <translation>Eine Fernsehserie mit Sender, Staffeln, Jahren und Plakat.</translation>
+    </message>
+    <message>
+        <source>A TikTok video that loads only after the reader chose to.</source>
+        <translation>Ein TikTok-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A VK video that loads only after the reader chose to.</source>
+        <translation>Ein VK-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A VideoPress video that loads only after the reader chose to.</source>
+        <translation>Ein VideoPress-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Vimeo live event that loads only after the reader chose to.</source>
+        <translation>Eine Vimeo-Liveveranstaltung, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Vimeo showcase of several videos that loads only after the reader chose to.</source>
+        <translation>Ein Vimeo-Showcase mit mehreren Videos, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A YouTube playlist that loads from youtube-nocookie.com only after the reader chose to.</source>
+        <translation>Eine YouTube-Playlist, die erst nach Zustimmung von youtube-nocookie.com lädt.</translation>
     </message>
     <message>
         <source>A button that reads the text inside the tag aloud with the browser voice.</source>
@@ -138,6 +206,10 @@
     <message>
         <source>A film with its poster, director, year, runtime, rating and a trailer link.</source>
         <translation>Ein Film mit Plakat, Regie, Jahr, Laufzeit, Altersfreigabe und Trailer-Link.</translation>
+    </message>
+    <message>
+        <source>A film, recording or book from the Internet Archive that loads only after the reader chose to.</source>
+        <translation>Ein Film, eine Aufnahme oder ein Buch aus dem Internet Archive, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A grid of buttons that each play one of the sounds in a folder.</source>
@@ -220,8 +292,32 @@
         <translation>Eine Playlist der Audiodateien eines Ordners, nacheinander abgespielt.</translation>
     </message>
     <message>
+        <source>A podcast episode hosted on Audioboom that loads only after the reader chose to.</source>
+        <translation>Eine bei Audioboom gehostete Podcast-Episode, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Buzzsprout that loads only after the reader chose to.</source>
+        <translation>Eine bei Buzzsprout gehostete Podcast-Episode, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Libsyn that loads only after the reader chose to.</source>
+        <translation>Eine bei Libsyn gehostete Podcast-Episode, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Simplecast that loads only after the reader chose to.</source>
+        <translation>Eine bei Simplecast gehostete Podcast-Episode, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A podcast episode hosted on Transistor that loads only after the reader chose to.</source>
+        <translation>Eine bei Transistor gehostete Podcast-Episode, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
         <source>A podcast episode with its player, number, date and show notes.</source>
         <translation>Eine Podcast-Episode mit Player, Nummer, Datum und Shownotes.</translation>
+    </message>
+    <message>
+        <source>A podcast or episode from Apple Podcasts that loads only after the reader chose to.</source>
+        <translation>Ein Podcast oder eine Episode aus Apple Podcasts, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A podcast show with its cover, host, description and feed address.</source>
@@ -236,8 +332,16 @@
         <translation>Ein Posterbild mit Wiedergabetaste, das eine Videodatei in einem Dialog öffnet.</translation>
     </message>
     <message>
+        <source>A public Facebook video that loads only after the reader chose to.</source>
+        <translation>Ein öffentliches Facebook-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A recorded Twitch broadcast that loads only after the reader chose to.</source>
         <translation>Eine aufgezeichnete Twitch-Übertragung, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A recording shared from Descript that loads only after the reader chose to.</source>
+        <translation>Eine aus Descript geteilte Aufnahme, die erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A round portrait of a person or a placeholder with their initials, inside the text.</source>
@@ -256,12 +360,20 @@
         <translation>Ein Muster einer Schriftfamilie in mehreren Größen mit Namen.</translation>
     </message>
     <message>
+        <source>A screen recording shared from Tella that loads only after the reader chose to.</source>
+        <translation>Eine aus Tella geteilte Bildschirmaufnahme, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A screenshot shown inside a browser, phone, tablet or laptop frame.</source>
         <translation>Ein Screenshot in einem Browser-, Telefon-, Tablet- oder Laptop-Rahmen.</translation>
     </message>
     <message>
         <source>A sequence of large images from a folder, each with its caption, told as a story.</source>
         <translation>Eine Folge großer Bilder eines Ordners mit Bildunterschriften, als Geschichte erzählt.</translation>
+    </message>
+    <message>
+        <source>A shared video, PDF or other file from Google Drive that loads only after the reader chose to.</source>
+        <translation>Ein geteiltes Video, PDF oder eine andere Datei aus Google Drive, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A short Twitch clip that loads only after the reader chose to.</source>
@@ -280,12 +392,20 @@
         <translation>Ein kurzer Klang in einer Textzeile, mit einer kleinen Schaltfläche abgespielt.</translation>
     </message>
     <message>
+        <source>A short video hosted on Streamable that loads only after the reader chose to.</source>
+        <translation>Ein kurzes Video bei Streamable, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A small image from the media library inside a line of text, decorative or with a text alternative.</source>
         <translation>Ein kleines Bild aus der Mediathek in einer Textzeile, dekorativ oder mit Textalternative.</translation>
     </message>
     <message>
         <source>A small image that opens large in a lightbox, with its caption.</source>
         <translation>Ein kleines Bild, das sich groß in einer Lightbox öffnet, mit Bildunterschrift.</translation>
+    </message>
+    <message>
+        <source>A song, album or playlist from Apple Music that loads only after the reader chose to.</source>
+        <translation>Ein Song, Album oder eine Playlist aus Apple Music, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A story where an image stays in view and changes as the reader scrolls through the text steps.</source>
@@ -320,8 +440,68 @@
         <translation>Eine Videodatei mit interaktivem Transkript, das dem Video folgt und auf Wunsch zur Zeile springt.</translation>
     </message>
     <message>
+        <source>A video from Bunny Stream that loads only after the reader chose to.</source>
+        <translation>Ein Video aus Bunny Stream, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video from Cloudflare Stream that loads only after the reader chose to.</source>
+        <translation>Ein Video aus Cloudflare Stream, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video from OK that loads only after the reader chose to.</source>
+        <translation>Ein Video von OK, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video from a Brightcove account that loads only after the reader chose to.</source>
+        <translation>Ein Video aus einem Brightcove-Konto, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video from a JW Player library that loads only after the reader chose to.</source>
+        <translation>Ein Video aus einer JW-Player-Bibliothek, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video from a Kaltura account that loads only after the reader chose to.</source>
+        <translation>Ein Video aus einem Kaltura-Konto, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video from a PeerTube instance the site allows, loaded only after the reader chose to.</source>
+        <translation>Ein Video von einer erlaubten PeerTube-Instanz, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A video hosted on Gumlet that loads only after the reader chose to.</source>
+        <translation>Ein bei Gumlet gehostetes Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video hosted on Kinescope that loads only after the reader chose to.</source>
+        <translation>Ein bei Kinescope gehostetes Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video hosted on SproutVideo that loads only after the reader chose to.</source>
+        <translation>Ein bei SproutVideo gehostetes Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video hosted on Vidyard that loads only after the reader chose to.</source>
+        <translation>Ein bei Vidyard gehostetes Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A video hosted on Wistia that loads only after the reader chose to.</source>
         <translation>Ein bei Wistia gehostetes Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video hosted on api.video that loads only after the reader chose to.</source>
+        <translation>Ein bei api.video gehostetes Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video made with Synthesia that loads only after the reader chose to.</source>
+        <translation>Ein mit Synthesia erstelltes Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A video or sound file from Wikimedia Commons that loads only after the reader chose to.</source>
+        <translation>Eine Video- oder Tondatei aus Wikimedia Commons, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A video streamed by Mux that loads only after the reader chose to.</source>
+        <translation>Ein von Mux gestreamtes Video, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A wide or 360-degree panorama the reader pans by dragging, scrolling or with buttons.</source>
@@ -374,6 +554,22 @@
     <message>
         <source>Ambient sound</source>
         <translation>Hintergrundklang</translation>
+    </message>
+    <message>
+        <source>An Audiomack song, album or playlist that loads only after the reader chose to.</source>
+        <translation>Ein Audiomack-Song, -Album oder eine Playlist, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>An Edpuzzle video lesson with questions that loads only after the reader chose to.</source>
+        <translation>Eine Edpuzzle-Videolektion mit Fragen, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>An Instagram post or reel that loads only after the reader chose to.</source>
+        <translation>Ein Instagram-Beitrag oder Reel, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>An Odysee video that loads only after the reader chose to.</source>
+        <translation>Ein Odysee-Video, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>An SVG drawing from the media library, shown as an image with a text alternative.</source>
@@ -472,8 +668,16 @@
         <translation>Blende</translation>
     </message>
     <message>
+        <source>Apple Music player</source>
+        <translation>Apple-Music-Player</translation>
+    </message>
+    <message>
         <source>Apple Podcasts address</source>
         <translation>Apple-Podcasts-Adresse</translation>
+    </message>
+    <message>
+        <source>Apple Podcasts player</source>
+        <translation>Apple-Podcasts-Player</translation>
     </message>
     <message>
         <source>Art-directed picture</source>
@@ -486,6 +690,10 @@
     <message>
         <source>Artwork</source>
         <translation>Kunstwerk</translation>
+    </message>
+    <message>
+        <source>Audio address</source>
+        <translation>Audioadresse</translation>
     </message>
     <message>
         <source>Audio comparison</source>
@@ -508,6 +716,14 @@
         <translation>Hörbuch</translation>
     </message>
     <message>
+        <source>Audioboom episode</source>
+        <translation>Audioboom-Episode</translation>
+    </message>
+    <message>
+        <source>Audiomack player</source>
+        <translation>Audiomack-Player</translation>
+    </message>
+    <message>
         <source>Author</source>
         <translation>Autor</translation>
     </message>
@@ -520,12 +736,32 @@
         <translation>Hintergrundvideo</translation>
     </message>
     <message>
+        <source>Bandcamp player</source>
+        <translation>Bandcamp-Player</translation>
+    </message>
+    <message>
         <source>Before image</source>
         <translation>Bild vorher</translation>
     </message>
     <message>
         <source>Before label</source>
         <translation>Beschriftung vorher</translation>
+    </message>
+    <message>
+        <source>Bilibili video</source>
+        <translation>Bilibili-Video</translation>
+    </message>
+    <message>
+        <source>Brightcove video</source>
+        <translation>Brightcove-Video</translation>
+    </message>
+    <message>
+        <source>Bunny Stream video</source>
+        <translation>Bunny-Stream-Video</translation>
+    </message>
+    <message>
+        <source>Buzzsprout episode</source>
+        <translation>Buzzsprout-Episode</translation>
     </message>
     <message>
         <source>Camera</source>
@@ -554,6 +790,10 @@
     <message>
         <source>Close</source>
         <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>Cloudflare Stream video</source>
+        <translation>Cloudflare-Stream-Video</translation>
     </message>
     <message>
         <source>Color</source>
@@ -606,6 +846,14 @@
     <message>
         <source>Deep zoom image</source>
         <translation>Bild mit Tiefenzoom</translation>
+    </message>
+    <message>
+        <source>Deezer player</source>
+        <translation>Deezer-Player</translation>
+    </message>
+    <message>
+        <source>Descript recording</source>
+        <translation>Descript-Aufnahme</translation>
     </message>
     <message>
         <source>Description of the image</source>
@@ -664,6 +912,10 @@
         <translation>Dauer</translation>
     </message>
     <message>
+        <source>Edpuzzle video lesson</source>
+        <translation>Edpuzzle-Videolektion</translation>
+    </message>
+    <message>
         <source>Embedded page</source>
         <translation>Eingebettete Seite</translation>
     </message>
@@ -690,6 +942,10 @@
     <message>
         <source>Exposure</source>
         <translation>Belichtungszeit</translation>
+    </message>
+    <message>
+        <source>Facebook video</source>
+        <translation>Facebook-Video</translation>
     </message>
     <message>
         <source>Feed</source>
@@ -768,12 +1024,20 @@
         <translation>Bilder eines Ordners in voller Höhe, durch die man wie bei Social-Media-Stories tippt.</translation>
     </message>
     <message>
+        <source>Google Drive file</source>
+        <translation>Google-Drive-Datei</translation>
+    </message>
+    <message>
         <source>Guitar or bass tablature in a fixed-width block with its tuning.</source>
         <translation>Gitarren- oder Basstabulatur in einem Block mit fester Zeichenbreite und Stimmung.</translation>
     </message>
     <message>
         <source>Guitar tablature</source>
         <translation>Gitarrentabulatur</translation>
+    </message>
+    <message>
+        <source>Gumlet video</source>
+        <translation>Gumlet-Video</translation>
     </message>
     <message>
         <source>Heading (degrees)</source>
@@ -868,8 +1132,24 @@
         <translation>Inline-Bild</translation>
     </message>
     <message>
+        <source>Instagram post</source>
+        <translation>Instagram-Beitrag</translation>
+    </message>
+    <message>
         <source>Instrument</source>
         <translation>Musikinstrument</translation>
+    </message>
+    <message>
+        <source>Internet Archive item</source>
+        <translation>Internet-Archive-Objekt</translation>
+    </message>
+    <message>
+        <source>JW Player video</source>
+        <translation>JW-Player-Video</translation>
+    </message>
+    <message>
+        <source>Kaltura video</source>
+        <translation>Kaltura-Video</translation>
     </message>
     <message>
         <source>Key</source>
@@ -878,6 +1158,14 @@
     <message>
         <source>Key: %key</source>
         <translation>Tonart: %key</translation>
+    </message>
+    <message>
+        <source>Kick live channel</source>
+        <translation>Kick-Livekanal</translation>
+    </message>
+    <message>
+        <source>Kinescope video</source>
+        <translation>Kinescope-Video</translation>
     </message>
     <message>
         <source>Label A</source>
@@ -914,6 +1202,10 @@
     <message>
         <source>Lens</source>
         <translation>Objektiv</translation>
+    </message>
+    <message>
+        <source>Libsyn episode</source>
+        <translation>Libsyn-Episode</translation>
     </message>
     <message>
         <source>License</source>
@@ -1008,6 +1300,10 @@
         <translation>Technik</translation>
     </message>
     <message>
+        <source>Mixcloud show</source>
+        <translation>Mixcloud-Sendung</translation>
+    </message>
+    <message>
         <source>Mood board</source>
         <translation>Moodboard</translation>
     </message>
@@ -1028,6 +1324,10 @@
         <translation>Stumm</translation>
     </message>
     <message>
+        <source>Mux video</source>
+        <translation>Mux-Video</translation>
+    </message>
+    <message>
         <source>Name</source>
         <translation>Bezeichnung</translation>
     </message>
@@ -1044,8 +1344,20 @@
         <translation>Weiter</translation>
     </message>
     <message>
+        <source>Niconico video</source>
+        <translation>Niconico-Video</translation>
+    </message>
+    <message>
         <source>Number of items</source>
         <translation>Anzahl der Einträge</translation>
+    </message>
+    <message>
+        <source>OK video</source>
+        <translation>OK-Video</translation>
+    </message>
+    <message>
+        <source>Odysee video</source>
+        <translation>Odysee-Video</translation>
     </message>
     <message>
         <source>One point on an image with hotspots, with a title and a note.</source>
@@ -1118,6 +1430,10 @@
     <message>
         <source>Pause</source>
         <translation>Anhalten</translation>
+    </message>
+    <message>
+        <source>PeerTube video</source>
+        <translation>PeerTube-Video</translation>
     </message>
     <message>
         <source>Phonetic spelling</source>
@@ -1236,12 +1552,20 @@
         <translation>Routenkarte</translation>
     </message>
     <message>
+        <source>Rumble video</source>
+        <translation>Rumble-Video</translation>
+    </message>
+    <message>
         <source>Runtime</source>
         <translation>Laufzeit</translation>
     </message>
     <message>
         <source>Runtime (minutes)</source>
         <translation>Laufzeit (Minuten)</translation>
+    </message>
+    <message>
+        <source>Rutube video</source>
+        <translation>Rutube-Video</translation>
     </message>
     <message>
         <source>Sample text</source>
@@ -1340,6 +1664,10 @@
         <translation>Gebärdensprachvideo</translation>
     </message>
     <message>
+        <source>Simplecast episode</source>
+        <translation>Simplecast-Episode</translation>
+    </message>
+    <message>
         <source>Size</source>
         <translation>Größe</translation>
     </message>
@@ -1388,6 +1716,10 @@
         <translation>Ton an</translation>
     </message>
     <message>
+        <source>SoundCloud track</source>
+        <translation>SoundCloud-Titel</translation>
+    </message>
+    <message>
         <source>Soundboard</source>
         <translation>Geräuschtafel</translation>
     </message>
@@ -1398,6 +1730,14 @@
     <message>
         <source>Spotify address</source>
         <translation>Spotify-Adresse</translation>
+    </message>
+    <message>
+        <source>Spotify player</source>
+        <translation>Spotify-Player</translation>
+    </message>
+    <message>
+        <source>SproutVideo video</source>
+        <translation>SproutVideo-Video</translation>
     </message>
     <message>
         <source>Standard version</source>
@@ -1436,8 +1776,24 @@
         <translation>Streamadresse</translation>
     </message>
     <message>
+        <source>StreamYard broadcast</source>
+        <translation>StreamYard-Übertragung</translation>
+    </message>
+    <message>
+        <source>Streamable video</source>
+        <translation>Streamable-Video</translation>
+    </message>
+    <message>
         <source>Street View</source>
         <translation>Straßenansicht</translation>
+    </message>
+    <message>
+        <source>Synthesia video</source>
+        <translation>Synthesia-Video</translation>
+    </message>
+    <message>
+        <source>TED talk</source>
+        <translation>TED-Vortrag</translation>
     </message>
     <message>
         <source>TV episode</source>
@@ -1450,6 +1806,10 @@
     <message>
         <source>Target media</source>
         <translation>Zielmedium</translation>
+    </message>
+    <message>
+        <source>Tella recording</source>
+        <translation>Tella-Aufnahme</translation>
     </message>
     <message>
         <source>Text version</source>
@@ -1472,6 +1832,10 @@
         <translation>Die Episoden eines Podcast-Ordners, neueste zuerst, jeweils mit Player.</translation>
     </message>
     <message>
+        <source>The live stream of a Kick channel, loaded only after the reader chose to.</source>
+        <translation>Der Livestream eines Kick-Kanals, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
         <source>The live stream of a Twitch channel, loaded only after the reader chose to.</source>
         <translation>Der Livestream eines Twitch-Kanals, erst nach Zustimmung geladen.</translation>
     </message>
@@ -1490,6 +1854,10 @@
     <message>
         <source>This content cannot be shown.</source>
         <translation>Dieser Inhalt kann nicht angezeigt werden.</translation>
+    </message>
+    <message>
+        <source>TikTok video</source>
+        <translation>TikTok-Video</translation>
     </message>
     <message>
         <source>Time</source>
@@ -1518,6 +1886,10 @@
     <message>
         <source>Transcript</source>
         <translation>Transkript</translation>
+    </message>
+    <message>
+        <source>Transistor episode</source>
+        <translation>Transistor-Episode</translation>
     </message>
     <message>
         <source>Travel mode</source>
@@ -1558,6 +1930,10 @@
     <message>
         <source>Two video files side by side that play, pause and seek together, for before and after.</source>
         <translation>Zwei Videodateien nebeneinander, die gemeinsam abspielen, anhalten und springen, für vorher und nachher.</translation>
+    </message>
+    <message>
+        <source>VK video</source>
+        <translation>VK-Video</translation>
     </message>
     <message>
         <source>Value</source>
@@ -1616,8 +1992,24 @@
         <translation>Video mit Transkript</translation>
     </message>
     <message>
+        <source>VideoPress video</source>
+        <translation>VideoPress-Video</translation>
+    </message>
+    <message>
+        <source>Vidyard video</source>
+        <translation>Vidyard-Video</translation>
+    </message>
+    <message>
         <source>View the original post</source>
         <translation>Originalbeitrag ansehen</translation>
+    </message>
+    <message>
+        <source>Vimeo live event</source>
+        <translation>Vimeo-Liveveranstaltung</translation>
+    </message>
+    <message>
+        <source>Vimeo showcase</source>
+        <translation>Vimeo-Showcase</translation>
     </message>
     <message>
         <source>Voice speed</source>
@@ -1640,6 +2032,10 @@
         <translation>Webseite</translation>
     </message>
     <message>
+        <source>Wikimedia Commons media file</source>
+        <translation>Wikimedia-Commons-Mediendatei</translation>
+    </message>
+    <message>
         <source>Wistia video</source>
         <translation>Wistia-Video</translation>
     </message>
@@ -1654,6 +2050,10 @@
     <message>
         <source>Years</source>
         <translation>Jahre</translation>
+    </message>
+    <message>
+        <source>YouTube playlist</source>
+        <translation>YouTube-Playlist</translation>
     </message>
     <message>
         <source>Your browser cannot show the PDF here.</source>
@@ -1678,6 +2078,10 @@
     <message>
         <source>Zoomable image</source>
         <translation>Vergrößerbares Bild</translation>
+    </message>
+    <message>
+        <source>api.video video</source>
+        <translation>api.video-Video</translation>
     </message>
     <message>
         <source>carousel</source>

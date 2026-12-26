@@ -597,4 +597,24 @@ html[data-theme="dark"] .exp-tag-icon__image, html[data-a4-theme="dark"] .exp-ta
 .exp-tag-image-hotspot--y-95 { top: 95%; }
 .exp-tag-image-hotspot--x-100 { left: 100%; }
 .exp-tag-image-hotspot--y-100 { top: 100%; }
+.exp-tag-consent[data-exp-tag="spotify_embed"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="soundcloud_track"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="apple_podcasts_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="apple_music_embed"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="mixcloud_show"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="bandcamp_player"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="deezer_player"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="audiomack_player"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="buzzsprout_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="transistor_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="simplecast_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="libsyn_episode"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="audioboom_episode"] .exp-tag-consent__frame {
+    aspect-ratio: auto;
+    height: 10rem;
+}
+.exp-tag-consent[data-exp-tag="instagram_post"] .exp-tag-consent__frame {
+    aspect-ratio: auto;
+    height: 36rem;
+}
 /* --- end of generated --- */

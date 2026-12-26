@@ -106,7 +106,7 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Wetterkarte](weather_widget.md) `weather_widget` | Eine Live-Wetterkarte rund um einen Ort von Windy, erst nach Zustimmung geladen. |  |
 | [Eingebettete Seite](iframe_embed.md) `iframe_embed` | Eine Seite einer vom Administrator erlaubten Site, in einem Rahmen, der erst nach Zustimmung lädt. |  |
 
-## Drittanbieter (Einwilligung) (6)
+## Drittanbieter (Einwilligung) (56)
 
 | Tag | Beschreibung | Standardsatz |
 | --- | --- | --- |
@@ -116,3 +116,53 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Twitch-Livekanal](twitch_channel.md) `twitch_channel` | Der Livestream eines Twitch-Kanals, erst nach Zustimmung geladen. |  |
 | [Wistia-Video](wistia_video.md) `wistia_video` | Ein bei Wistia gehostetes Video, das erst nach Zustimmung lädt. |  |
 | [Loom-Aufnahme](loom_video.md) `loom_video` | Eine Loom-Bildschirmaufnahme, die erst nach Zustimmung lädt. |  |
+| [Vidyard-Video](vidyard_video.md) `vidyard_video` | Ein bei Vidyard gehostetes Video, das erst nach Zustimmung lädt. |  |
+| [TED-Vortrag](ted_talk.md) `ted_talk` | Ein TED-Vortrag, der erst nach Zustimmung lädt. |  |
+| [Rumble-Video](rumble_video.md) `rumble_video` | Ein Rumble-Video, das erst nach Zustimmung lädt. |  |
+| [Bilibili-Video](bilibili_video.md) `bilibili_video` | Ein Bilibili-Video, das erst nach Zustimmung lädt. |  |
+| [Streamable-Video](streamable_video.md) `streamable_video` | Ein kurzes Video bei Streamable, das erst nach Zustimmung lädt. |  |
+| [Odysee-Video](odysee_video.md) `odysee_video` | Ein Odysee-Video, das erst nach Zustimmung lädt. |  |
+| [YouTube-Playlist](youtube_playlist.md) `youtube_playlist` | Eine YouTube-Playlist, die erst nach Zustimmung von youtube-nocookie.com lädt. |  |
+| [Vimeo-Showcase](vimeo_showcase.md) `vimeo_showcase` | Ein Vimeo-Showcase mit mehreren Videos, der erst nach Zustimmung lädt. |  |
+| [Vimeo-Liveveranstaltung](vimeo_live_event.md) `vimeo_live_event` | Eine Vimeo-Liveveranstaltung, die erst nach Zustimmung lädt. |  |
+| [Facebook-Video](facebook_video.md) `facebook_video` | Ein öffentliches Facebook-Video, das erst nach Zustimmung lädt. |  |
+| [TikTok-Video](tiktok_video.md) `tiktok_video` | Ein TikTok-Video, das erst nach Zustimmung lädt. |  |
+| [Internet-Archive-Objekt](internet_archive_item.md) `internet_archive_item` | Ein Film, eine Aufnahme oder ein Buch aus dem Internet Archive, erst nach Zustimmung geladen. |  |
+| [JW-Player-Video](jwplayer_video.md) `jwplayer_video` | Ein Video aus einer JW-Player-Bibliothek, das erst nach Zustimmung lädt. |  |
+| [Brightcove-Video](brightcove_video.md) `brightcove_video` | Ein Video aus einem Brightcove-Konto, das erst nach Zustimmung lädt. |  |
+| [Mux-Video](mux_video.md) `mux_video` | Ein von Mux gestreamtes Video, das erst nach Zustimmung lädt. |  |
+| [Cloudflare-Stream-Video](cloudflare_stream_video.md) `cloudflare_stream_video` | Ein Video aus Cloudflare Stream, das erst nach Zustimmung lädt. |  |
+| [Bunny-Stream-Video](bunny_stream_video.md) `bunny_stream_video` | Ein Video aus Bunny Stream, das erst nach Zustimmung lädt. |  |
+| [Niconico-Video](niconico_video.md) `niconico_video` | Ein Niconico-Video, das erst nach Zustimmung lädt. |  |
+| [Google-Drive-Datei](google_drive_file.md) `google_drive_file` | Ein geteiltes Video, PDF oder eine andere Datei aus Google Drive, erst nach Zustimmung geladen. |  |
+| [Instagram-Beitrag](instagram_post.md) `instagram_post` | Ein Instagram-Beitrag oder Reel, der erst nach Zustimmung lädt. |  |
+| [Kaltura-Video](kaltura_video.md) `kaltura_video` | Ein Video aus einem Kaltura-Konto, das erst nach Zustimmung lädt. |  |
+| [VK-Video](vk_video.md) `vk_video` | Ein VK-Video, das erst nach Zustimmung lädt. |  |
+| [Kick-Livekanal](kick_channel.md) `kick_channel` | Der Livestream eines Kick-Kanals, erst nach Zustimmung geladen. |  |
+| [SproutVideo-Video](sproutvideo_video.md) `sproutvideo_video` | Ein bei SproutVideo gehostetes Video, das erst nach Zustimmung lädt. |  |
+| [Synthesia-Video](synthesia_video.md) `synthesia_video` | Ein mit Synthesia erstelltes Video, das erst nach Zustimmung lädt. |  |
+| [Descript-Aufnahme](descript_video.md) `descript_video` | Eine aus Descript geteilte Aufnahme, die erst nach Zustimmung lädt. |  |
+| [Tella-Aufnahme](tella_video.md) `tella_video` | Eine aus Tella geteilte Bildschirmaufnahme, die erst nach Zustimmung lädt. |  |
+| [api.video-Video](api_video_video.md) `api_video_video` | Ein bei api.video gehostetes Video, das erst nach Zustimmung lädt. |  |
+| [Gumlet-Video](gumlet_video.md) `gumlet_video` | Ein bei Gumlet gehostetes Video, das erst nach Zustimmung lädt. |  |
+| [Edpuzzle-Videolektion](edpuzzle_lesson.md) `edpuzzle_lesson` | Eine Edpuzzle-Videolektion mit Fragen, die erst nach Zustimmung lädt. |  |
+| [PeerTube-Video](peertube_video.md) `peertube_video` | Ein Video von einer erlaubten PeerTube-Instanz, erst nach Zustimmung geladen. |  |
+| [OK-Video](ok_video.md) `ok_video` | Ein Video von OK, das erst nach Zustimmung lädt. |  |
+| [Rutube-Video](rutube_video.md) `rutube_video` | Ein Rutube-Video, das erst nach Zustimmung lädt. |  |
+| [VideoPress-Video](videopress_video.md) `videopress_video` | Ein VideoPress-Video, das erst nach Zustimmung lädt. |  |
+| [Kinescope-Video](kinescope_video.md) `kinescope_video` | Ein bei Kinescope gehostetes Video, das erst nach Zustimmung lädt. |  |
+| [StreamYard-Übertragung](streamyard_broadcast.md) `streamyard_broadcast` | Eine Live- oder aufgezeichnete StreamYard-Übertragung, erst nach Zustimmung geladen. |  |
+| [Wikimedia-Commons-Mediendatei](wikimedia_commons_media.md) `wikimedia_commons_media` | Eine Video- oder Tondatei aus Wikimedia Commons, erst nach Zustimmung geladen. |  |
+| [Spotify-Player](spotify_embed.md) `spotify_embed` | Ein Spotify-Titel, -Album, eine Playlist oder ein Podcast, erst nach Zustimmung geladen. |  |
+| [SoundCloud-Titel](soundcloud_track.md) `soundcloud_track` | Ein SoundCloud-Titel oder -Set, der erst nach Zustimmung lädt. |  |
+| [Apple-Podcasts-Player](apple_podcasts_episode.md) `apple_podcasts_episode` | Ein Podcast oder eine Episode aus Apple Podcasts, erst nach Zustimmung geladen. |  |
+| [Apple-Music-Player](apple_music_embed.md) `apple_music_embed` | Ein Song, Album oder eine Playlist aus Apple Music, erst nach Zustimmung geladen. |  |
+| [Mixcloud-Sendung](mixcloud_show.md) `mixcloud_show` | Ein Mixcloud-Mix oder eine Radiosendung, erst nach Zustimmung geladen. |  |
+| [Bandcamp-Player](bandcamp_player.md) `bandcamp_player` | Ein Bandcamp-Album oder -Titel, der erst nach Zustimmung lädt. |  |
+| [Deezer-Player](deezer_player.md) `deezer_player` | Ein Deezer-Titel, -Album, eine Playlist oder ein Podcast, erst nach Zustimmung geladen. |  |
+| [Audiomack-Player](audiomack_player.md) `audiomack_player` | Ein Audiomack-Song, -Album oder eine Playlist, erst nach Zustimmung geladen. |  |
+| [Buzzsprout-Episode](buzzsprout_episode.md) `buzzsprout_episode` | Eine bei Buzzsprout gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Transistor-Episode](transistor_episode.md) `transistor_episode` | Eine bei Transistor gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Simplecast-Episode](simplecast_episode.md) `simplecast_episode` | Eine bei Simplecast gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Libsyn-Episode](libsyn_episode.md) `libsyn_episode` | Eine bei Libsyn gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |
+| [Audioboom-Episode](audioboom_episode.md) `audioboom_episode` | Eine bei Audioboom gehostete Podcast-Episode, erst nach Zustimmung geladen. |  |

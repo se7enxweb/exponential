@@ -106,7 +106,7 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Weather map](weather_widget.md) `weather_widget` | A live weather map around a place from Windy, loaded only after the reader chose to. |  |
 | [Embedded page](iframe_embed.md) `iframe_embed` | A page from a site the administrator allowed, in a frame that loads only after the reader chose to. |  |
 
-## Third-party providers (consent) (6)
+## Third-party providers (consent) (56)
 
 | Tag | Description | Default set |
 | --- | --- | --- |
@@ -116,3 +116,53 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Twitch live channel](twitch_channel.md) `twitch_channel` | The live stream of a Twitch channel, loaded only after the reader chose to. |  |
 | [Wistia video](wistia_video.md) `wistia_video` | A video hosted on Wistia that loads only after the reader chose to. |  |
 | [Loom recording](loom_video.md) `loom_video` | A Loom screen recording that loads only after the reader chose to. |  |
+| [Vidyard video](vidyard_video.md) `vidyard_video` | A video hosted on Vidyard that loads only after the reader chose to. |  |
+| [TED talk](ted_talk.md) `ted_talk` | A TED talk that loads only after the reader chose to. |  |
+| [Rumble video](rumble_video.md) `rumble_video` | A Rumble video that loads only after the reader chose to. |  |
+| [Bilibili video](bilibili_video.md) `bilibili_video` | A Bilibili video that loads only after the reader chose to. |  |
+| [Streamable video](streamable_video.md) `streamable_video` | A short video hosted on Streamable that loads only after the reader chose to. |  |
+| [Odysee video](odysee_video.md) `odysee_video` | An Odysee video that loads only after the reader chose to. |  |
+| [YouTube playlist](youtube_playlist.md) `youtube_playlist` | A YouTube playlist that loads from youtube-nocookie.com only after the reader chose to. |  |
+| [Vimeo showcase](vimeo_showcase.md) `vimeo_showcase` | A Vimeo showcase of several videos that loads only after the reader chose to. |  |
+| [Vimeo live event](vimeo_live_event.md) `vimeo_live_event` | A Vimeo live event that loads only after the reader chose to. |  |
+| [Facebook video](facebook_video.md) `facebook_video` | A public Facebook video that loads only after the reader chose to. |  |
+| [TikTok video](tiktok_video.md) `tiktok_video` | A TikTok video that loads only after the reader chose to. |  |
+| [Internet Archive item](internet_archive_item.md) `internet_archive_item` | A film, recording or book from the Internet Archive that loads only after the reader chose to. |  |
+| [JW Player video](jwplayer_video.md) `jwplayer_video` | A video from a JW Player library that loads only after the reader chose to. |  |
+| [Brightcove video](brightcove_video.md) `brightcove_video` | A video from a Brightcove account that loads only after the reader chose to. |  |
+| [Mux video](mux_video.md) `mux_video` | A video streamed by Mux that loads only after the reader chose to. |  |
+| [Cloudflare Stream video](cloudflare_stream_video.md) `cloudflare_stream_video` | A video from Cloudflare Stream that loads only after the reader chose to. |  |
+| [Bunny Stream video](bunny_stream_video.md) `bunny_stream_video` | A video from Bunny Stream that loads only after the reader chose to. |  |
+| [Niconico video](niconico_video.md) `niconico_video` | A Niconico video that loads only after the reader chose to. |  |
+| [Google Drive file](google_drive_file.md) `google_drive_file` | A shared video, PDF or other file from Google Drive that loads only after the reader chose to. |  |
+| [Instagram post](instagram_post.md) `instagram_post` | An Instagram post or reel that loads only after the reader chose to. |  |
+| [Kaltura video](kaltura_video.md) `kaltura_video` | A video from a Kaltura account that loads only after the reader chose to. |  |
+| [VK video](vk_video.md) `vk_video` | A VK video that loads only after the reader chose to. |  |
+| [Kick live channel](kick_channel.md) `kick_channel` | The live stream of a Kick channel, loaded only after the reader chose to. |  |
+| [SproutVideo video](sproutvideo_video.md) `sproutvideo_video` | A video hosted on SproutVideo that loads only after the reader chose to. |  |
+| [Synthesia video](synthesia_video.md) `synthesia_video` | A video made with Synthesia that loads only after the reader chose to. |  |
+| [Descript recording](descript_video.md) `descript_video` | A recording shared from Descript that loads only after the reader chose to. |  |
+| [Tella recording](tella_video.md) `tella_video` | A screen recording shared from Tella that loads only after the reader chose to. |  |
+| [api.video video](api_video_video.md) `api_video_video` | A video hosted on api.video that loads only after the reader chose to. |  |
+| [Gumlet video](gumlet_video.md) `gumlet_video` | A video hosted on Gumlet that loads only after the reader chose to. |  |
+| [Edpuzzle video lesson](edpuzzle_lesson.md) `edpuzzle_lesson` | An Edpuzzle video lesson with questions that loads only after the reader chose to. |  |
+| [PeerTube video](peertube_video.md) `peertube_video` | A video from a PeerTube instance the site allows, loaded only after the reader chose to. |  |
+| [OK video](ok_video.md) `ok_video` | A video from OK that loads only after the reader chose to. |  |
+| [Rutube video](rutube_video.md) `rutube_video` | A Rutube video that loads only after the reader chose to. |  |
+| [VideoPress video](videopress_video.md) `videopress_video` | A VideoPress video that loads only after the reader chose to. |  |
+| [Kinescope video](kinescope_video.md) `kinescope_video` | A video hosted on Kinescope that loads only after the reader chose to. |  |
+| [StreamYard broadcast](streamyard_broadcast.md) `streamyard_broadcast` | A StreamYard live or recorded broadcast that loads only after the reader chose to. |  |
+| [Wikimedia Commons media file](wikimedia_commons_media.md) `wikimedia_commons_media` | A video or sound file from Wikimedia Commons that loads only after the reader chose to. |  |
+| [Spotify player](spotify_embed.md) `spotify_embed` | A Spotify track, album, playlist or podcast that loads only after the reader chose to. |  |
+| [SoundCloud track](soundcloud_track.md) `soundcloud_track` | A SoundCloud track or set that loads only after the reader chose to. |  |
+| [Apple Podcasts player](apple_podcasts_episode.md) `apple_podcasts_episode` | A podcast or episode from Apple Podcasts that loads only after the reader chose to. |  |
+| [Apple Music player](apple_music_embed.md) `apple_music_embed` | A song, album or playlist from Apple Music that loads only after the reader chose to. |  |
+| [Mixcloud show](mixcloud_show.md) `mixcloud_show` | A Mixcloud mix or radio show that loads only after the reader chose to. |  |
+| [Bandcamp player](bandcamp_player.md) `bandcamp_player` | A Bandcamp album or track that loads only after the reader chose to. |  |
+| [Deezer player](deezer_player.md) `deezer_player` | A Deezer track, album, playlist or podcast that loads only after the reader chose to. |  |
+| [Audiomack player](audiomack_player.md) `audiomack_player` | An Audiomack song, album or playlist that loads only after the reader chose to. |  |
+| [Buzzsprout episode](buzzsprout_episode.md) `buzzsprout_episode` | A podcast episode hosted on Buzzsprout that loads only after the reader chose to. |  |
+| [Transistor episode](transistor_episode.md) `transistor_episode` | A podcast episode hosted on Transistor that loads only after the reader chose to. |  |
+| [Simplecast episode](simplecast_episode.md) `simplecast_episode` | A podcast episode hosted on Simplecast that loads only after the reader chose to. |  |
+| [Libsyn episode](libsyn_episode.md) `libsyn_episode` | A podcast episode hosted on Libsyn that loads only after the reader chose to. |  |
+| [Audioboom episode](audioboom_episode.md) `audioboom_episode` | A podcast episode hosted on Audioboom that loads only after the reader chose to. |  |
