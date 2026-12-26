@@ -3,11 +3,11 @@
 Diese Seite ist für Administratoren, die einen KI-Agenten über das Model Context Protocol (MCP) in einer
 Exponential-Installation arbeiten lassen wollen, für Redakteure, die einen Agenten Inhalte für sich schreiben lassen
 wollen, und für Extension-Entwickler, die ihre eigenen Daten als MCP-Werkzeuge anbieten wollen. Sie folgt tron
-**0.0.0.24** (25. Dezember 2026).
+**0.0.0.25** (26. Dezember 2026).
 
-**Stand.** Exponential Tron ist eine öffentliche Vorschau. Die Root-`composer.json` von Exponential verlangt das Paket
+**Stand.** Exponential Tron ist seit 0.0.0.25 stabil. Die Root-`composer.json` von Exponential verlangt das Paket
 `se7enxweb/tron`, also hat jede mit Composer erstellte Installation der Linie 6.0.15 es in `extension/tron` (die
-Bedingung mit `~` lässt `composer update` die neueste Vorschau holen). Es ist **nicht standardmäßig aktiviert**: Nichts
+Bedingung mit `~` lässt `composer update` die neueste Version holen). Es ist **nicht standardmäßig aktiviert**: Nichts
 lauscht und keine Tabellen existieren, bis ein Administrator es einschaltet. Versionen zählen nur an der letzten Stelle
 weiter (0.0.0.9, 0.0.0.10, ...).
 
