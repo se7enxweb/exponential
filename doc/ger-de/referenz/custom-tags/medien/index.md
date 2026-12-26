@@ -106,7 +106,7 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Wetterkarte](weather_widget.md) `weather_widget` | Eine Live-Wetterkarte rund um einen Ort von Windy, erst nach Zustimmung geladen. |  |
 | [Eingebettete Seite](iframe_embed.md) `iframe_embed` | Eine Seite einer vom Administrator erlaubten Site, in einem Rahmen, der erst nach Zustimmung lädt. |  |
 
-## Drittanbieter (Einwilligung) (106)
+## Drittanbieter (Einwilligung) (156)
 
 | Tag | Beschreibung | Standardsatz |
 | --- | --- | --- |
@@ -216,3 +216,53 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Geteilte Box-Datei](box_file.md) `box_file` | Eine aus Box geteilte Datei oder ein Ordner, erst nach Zustimmung geladen. |  |
 | [OneDrive-Datei](onedrive_file.md) `onedrive_file` | Eine aus OneDrive geteilte Datei, die erst nach Zustimmung lädt. |  |
 | [Coda-Dokument](coda_doc.md) `coda_doc` | Ein veröffentlichtes Coda-Dokument, das erst nach Zustimmung lädt. |  |
+| [Präsentation in Microsoft Sway](sway_presentation.md) `sway_presentation` | Eine Microsoft-Sway-Geschichte oder -Präsentation, erst nach Zustimmung geladen. |  |
+| [Visme-Projekt](visme_project.md) `visme_project` | Eine Visme-Präsentation oder Infografik, erst nach Zustimmung geladen. |  |
+| [Piktochart-Grafik](piktochart_visual.md) `piktochart_visual` | Eine Piktochart-Infografik oder ein Bericht, erst nach Zustimmung geladen. |  |
+| [Yumpu-Publikation](yumpu_publication.md) `yumpu_publication` | Ein Magazin von Yumpu, das erst nach Zustimmung lädt. |  |
+| [DocumentCloud-Dokument](documentcloud_document.md) `documentcloud_document` | Ein Quelldokument von DocumentCloud, das erst nach Zustimmung lädt. |  |
+| [IIIF-Viewer](iiif_viewer.md) `iiif_viewer` | Ein IIIF-Manifest eines Museums- oder Bibliotheksobjekts, nach Zustimmung in einem Viewer gezeigt. |  |
+| [CodePen-Demo](codepen_pen.md) `codepen_pen` | Eine CodePen-Demo, die erst nach Zustimmung lädt. |  |
+| [JSFiddle-Demo](jsfiddle_fiddle.md) `jsfiddle_fiddle` | Eine JSFiddle-Demo, die erst nach Zustimmung lädt. |  |
+| [CodeSandbox-Projekt](codesandbox_sandbox.md) `codesandbox_sandbox` | Ein CodeSandbox-Projekt, das erst nach Zustimmung lädt. |  |
+| [StackBlitz-Projekt](stackblitz_project.md) `stackblitz_project` | Ein StackBlitz-Projekt, das erst nach Zustimmung lädt. |  |
+| [Replit-Projekt](replit_project.md) `replit_project` | Ein Replit-Projekt, das erst nach Zustimmung lädt. |  |
+| [p5.js-Sketch](p5js_sketch.md) `p5js_sketch` | Ein p5.js-Sketch, der erst nach Zustimmung lädt. |  |
+| [Scratch-Projekt](scratch_project.md) `scratch_project` | Ein Scratch-Projekt, das erst nach Zustimmung lädt. |  |
+| [asciinema-Terminalaufnahme](asciinema_recording.md) `asciinema_recording` | Eine mit asciinema aufgezeichnete Terminalsitzung, erst nach Zustimmung geladen. |  |
+| [JS-Bin-Demo](jsbin_bin.md) `jsbin_bin` | Eine JS-Bin-Demo, die erst nach Zustimmung lädt. |  |
+| [Trinket-Projekt](trinket_project.md) `trinket_project` | Ein ausführbares Trinket-Projekt, das erst nach Zustimmung lädt. |  |
+| [Tinkercad-Entwurf](tinkercad_design.md) `tinkercad_design` | Ein Tinkercad-3D-Entwurf oder eine Schaltung, erst nach Zustimmung geladen. |  |
+| [Shadertoy-Shader](shadertoy_shader.md) `shadertoy_shader` | Ein Shadertoy-Shader, der angehalten und erst nach Zustimmung lädt. |  |
+| [Figma-Datei](figma_file.md) `figma_file` | Ein Figma-Design, -Prototyp oder -Board, erst nach Zustimmung geladen. |  |
+| [Miro-Board](miro_board.md) `miro_board` | Ein Miro-Whiteboard, das erst nach Zustimmung lädt. |  |
+| [Whimsical-Board](whimsical_board.md) `whimsical_board` | Ein Whimsical-Flussdiagramm, Wireframe oder Board, erst nach Zustimmung geladen. |  |
+| [Lucid-Diagramm](lucid_diagram.md) `lucid_diagram` | Ein Lucidchart- oder Lucidspark-Diagramm, erst nach Zustimmung geladen. |  |
+| [draw.io-Diagramm](drawio_diagram.md) `drawio_diagram` | Eine öffentliche draw.io-Diagrammdatei im diagrams.net-Viewer, erst nach Zustimmung. |  |
+| [Sketchfab-3D-Modell](sketchfab_model.md) `sketchfab_model` | Ein Sketchfab-3D-Modell, das erst nach Zustimmung lädt. |  |
+| [Matterport-3D-Rundgang](matterport_tour.md) `matterport_tour` | Ein Matterport-3D-Rundgang durch einen Raum, erst nach Zustimmung geladen. |  |
+| [Kuula-360-Grad-Tour](kuula_tour.md) `kuula_tour` | Ein Kuula-360-Grad-Foto oder eine Tour, erst nach Zustimmung geladen. |  |
+| [Polycam-3D-Scan](polycam_capture.md) `polycam_capture` | Ein Polycam-3D-Scan, der erst nach Zustimmung lädt. |  |
+| [Spline-3D-Szene](spline_scene.md) `spline_scene` | Eine interaktive Spline-3D-Szene, die erst nach Zustimmung lädt. |  |
+| [Vectary-3D-Modell](vectary_model.md) `vectary_model` | Ein Vectary-3D-Modell, das erst nach Zustimmung lädt. |  |
+| [ThingLink-Szene](thinglink_scene.md) `thinglink_scene` | Ein interaktives ThingLink-Bild, -Video oder eine Tour, erst nach Zustimmung geladen. |  |
+| [Genially-Inhalt](genially_creation.md) `genially_creation` | Eine interaktive Genially-Präsentation oder ein Spiel, erst nach Zustimmung geladen. |  |
+| [H5P-Inhalt](h5p_content.md) `h5p_content` | Interaktiver H5P-Lerninhalt von h5p.org, erst nach Zustimmung geladen. |  |
+| [GeoGebra-Applet](geogebra_applet.md) `geogebra_applet` | Ein GeoGebra-Mathematik-Applet, das erst nach Zustimmung lädt. |  |
+| [p3d.in-3D-Modell](p3d_model.md) `p3d_model` | Ein p3d.in-3D-Modell, das erst nach Zustimmung lädt. |  |
+| [CloudPano-Rundgang](cloudpano_tour.md) `cloudpano_tour` | Ein virtueller CloudPano-Rundgang, der erst nach Zustimmung lädt. |  |
+| [Momento360-Foto](momento360_photo.md) `momento360_photo` | Ein Momento360-360-Grad-Foto, das erst nach Zustimmung lädt. |  |
+| [Roundme-Tour](roundme_tour.md) `roundme_tour` | Eine Roundme-360-Grad-Tour, die erst nach Zustimmung lädt. |  |
+| [Luma-3D-Aufnahme](luma_capture.md) `luma_capture` | Eine Luma-AI-3D-Aufnahme, die erst nach Zustimmung lädt. |  |
+| [PhET-Simulation](phet_simulation.md) `phet_simulation` | Eine PhET-Simulation aus Naturwissenschaft oder Mathematik, erst nach Zustimmung geladen. |  |
+| [LearningApps-Übung](learningapps_app.md) `learningapps_app` | Eine LearningApps-Übung, die erst nach Zustimmung lädt. |  |
+| [Google-My-Maps-Karte](google_my_map.md) `google_my_map` | Eine mit Google My Maps erstellte Karte, erst nach Zustimmung geladen. |  |
+| [uMap-Karte](umap_map.md) `umap_map` | Eine mit uMap erstellte OpenStreetMap-Karte, erst nach Zustimmung geladen. |  |
+| [Felt-Karte](felt_map.md) `felt_map` | Eine Felt-Karte, die erst nach Zustimmung lädt. |  |
+| [ArcGIS-Webkarte](arcgis_map.md) `arcgis_map` | Eine ArcGIS-Webkarte, die erst nach Zustimmung lädt. |  |
+| [ArcGIS-StoryMap](arcgis_storymap.md) `arcgis_storymap` | Eine ArcGIS-StoryMap, die erst nach Zustimmung lädt. |  |
+| [komoot-Tour](komoot_tour.md) `komoot_tour` | Eine Wander- oder Radtour von komoot, die erst nach Zustimmung lädt. |  |
+| [Mapillary-Straßenbild](mapillary_image.md) `mapillary_image` | Ein Straßenbild von Mapillary, das erst nach Zustimmung lädt. |  |
+| [AllTrails-Wanderweg](alltrails_trail.md) `alltrails_trail` | Eine Wegkarte von AllTrails, die erst nach Zustimmung lädt. |  |
+| [Wikiloc-Route](wikiloc_trail.md) `wikiloc_trail` | Eine Route von Wikiloc, die erst nach Zustimmung lädt. |  |
+| [Ride-with-GPS-Route](ridewithgps_route.md) `ridewithgps_route` | Eine Radroute oder Fahrt von Ride with GPS, erst nach Zustimmung geladen. |  |

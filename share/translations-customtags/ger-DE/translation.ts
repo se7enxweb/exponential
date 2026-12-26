@@ -116,12 +116,32 @@
         <translation>Ein Bluesky-Beitrag, der erst nach Zustimmung lädt.</translation>
     </message>
     <message>
+        <source>A CloudPano virtual tour that loads only after the reader chose to.</source>
+        <translation>Ein virtueller CloudPano-Rundgang, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A CodePen demo that loads only after the reader chose to.</source>
+        <translation>Eine CodePen-Demo, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A CodeSandbox project that loads only after the reader chose to.</source>
+        <translation>Ein CodeSandbox-Projekt, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A Dailymotion video that loads only after the reader chose to.</source>
         <translation>Ein Dailymotion-Video, das erst lädt, wenn die Leserin oder der Leser es möchte.</translation>
     </message>
     <message>
         <source>A Deezer track, album, playlist or podcast that loads only after the reader chose to.</source>
         <translation>Ein Deezer-Titel, -Album, eine Playlist oder ein Podcast, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A Felt map that loads only after the reader chose to.</source>
+        <translation>Eine Felt-Karte, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Figma design, prototype or board that loads only after the reader chose to.</source>
+        <translation>Ein Figma-Design, -Prototyp oder -Board, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A Flickr photo that loads only after the reader chose to.</source>
@@ -132,12 +152,60 @@
         <translation>Eine Gamma-Präsentation oder ein Dokument, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
+        <source>A GeoGebra math applet that loads only after the reader chose to.</source>
+        <translation>Ein GeoGebra-Mathematik-Applet, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A IIIF manifest of a museum or library object, shown in a viewer after the reader chose to.</source>
+        <translation>Ein IIIF-Manifest eines Museums- oder Bibliotheksobjekts, nach Zustimmung in einem Viewer gezeigt.</translation>
+    </message>
+    <message>
+        <source>A JS Bin demo that loads only after the reader chose to.</source>
+        <translation>Eine JS-Bin-Demo, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A JSFiddle demo that loads only after the reader chose to.</source>
+        <translation>Eine JSFiddle-Demo, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Kuula 360-degree photo or tour that loads only after the reader chose to.</source>
+        <translation>Ein Kuula-360-Grad-Foto oder eine Tour, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A LearningApps exercise that loads only after the reader chose to.</source>
+        <translation>Eine LearningApps-Übung, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A Loom screen recording that loads only after the reader chose to.</source>
         <translation>Eine Loom-Bildschirmaufnahme, die erst nach Zustimmung lädt.</translation>
     </message>
     <message>
+        <source>A Lucidchart or Lucidspark diagram that loads only after the reader chose to.</source>
+        <translation>Ein Lucidchart- oder Lucidspark-Diagramm, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A Luma AI 3D capture that loads only after the reader chose to.</source>
+        <translation>Eine Luma-AI-3D-Aufnahme, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Matterport 3D walk-through of a space, loaded only after the reader chose to.</source>
+        <translation>Ein Matterport-3D-Rundgang durch einen Raum, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A Microsoft Sway story or presentation that loads only after the reader chose to.</source>
+        <translation>Eine Microsoft-Sway-Geschichte oder -Präsentation, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A Miro whiteboard that loads only after the reader chose to.</source>
+        <translation>Ein Miro-Whiteboard, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A Mixcloud mix or radio show that loads only after the reader chose to.</source>
         <translation>Ein Mixcloud-Mix oder eine Radiosendung, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A Momento360 360-degree photo that loads only after the reader chose to.</source>
+        <translation>Ein Momento360-360-Grad-Foto, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A Niconico video that loads only after the reader chose to.</source>
@@ -148,12 +216,24 @@
         <translation>Eine PDF-Datei aus der Mediathek in der Seite angezeigt, mit Download-Link, der immer funktioniert.</translation>
     </message>
     <message>
+        <source>A PhET science or math simulation that loads only after the reader chose to.</source>
+        <translation>Eine PhET-Simulation aus Naturwissenschaft oder Mathematik, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A Piktochart infographic or report that loads only after the reader chose to.</source>
+        <translation>Eine Piktochart-Infografik oder ein Bericht, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
         <source>A Pinterest pin that loads only after the reader chose to.</source>
         <translation>Ein Pinterest-Pin, der erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A Pitch presentation that loads only after the reader chose to.</source>
         <translation>Eine Pitch-Präsentation, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Polycam 3D scan that loads only after the reader chose to.</source>
+        <translation>Ein Polycam-3D-Scan, der erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A Prezi presentation that loads only after the reader chose to.</source>
@@ -164,6 +244,14 @@
         <translation>Ein Reddit-Beitrag, der erst nach Zustimmung lädt.</translation>
     </message>
     <message>
+        <source>A Replit project that loads only after the reader chose to.</source>
+        <translation>Ein Replit-Projekt, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Roundme 360-degree tour that loads only after the reader chose to.</source>
+        <translation>Eine Roundme-360-Grad-Tour, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A Rumble video that loads only after the reader chose to.</source>
         <translation>Ein Rumble-Video, das erst nach Zustimmung lädt.</translation>
     </message>
@@ -172,8 +260,20 @@
         <translation>Ein Rutube-Video, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
+        <source>A Scratch project that loads only after the reader chose to.</source>
+        <translation>Ein Scratch-Projekt, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A Scribd document that loads only after the reader chose to.</source>
         <translation>Ein Scribd-Dokument, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Shadertoy shader that loads paused, only after the reader chose to.</source>
+        <translation>Ein Shadertoy-Shader, der angehalten und erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Sketchfab 3D model that loads only after the reader chose to.</source>
+        <translation>Ein Sketchfab-3D-Modell, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A SlideShare presentation that loads only after the reader chose to.</source>
@@ -190,6 +290,10 @@
     <message>
         <source>A Spotify track, album, playlist or podcast that loads only after the reader chose to.</source>
         <translation>Ein Spotify-Titel, -Album, eine Playlist oder ein Podcast, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A StackBlitz project that loads only after the reader chose to.</source>
+        <translation>Ein StackBlitz-Projekt, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A StreamYard live or recorded broadcast that loads only after the reader chose to.</source>
@@ -216,8 +320,16 @@
         <translation>Ein TikTok-Video, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
+        <source>A Tinkercad 3D design or circuit that loads only after the reader chose to.</source>
+        <translation>Ein Tinkercad-3D-Entwurf oder eine Schaltung, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
         <source>A VK video that loads only after the reader chose to.</source>
         <translation>Ein VK-Video, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Vectary 3D model that loads only after the reader chose to.</source>
+        <translation>Ein Vectary-3D-Modell, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A VideoPress video that loads only after the reader chose to.</source>
@@ -230,6 +342,14 @@
     <message>
         <source>A Vimeo showcase of several videos that loads only after the reader chose to.</source>
         <translation>Ein Vimeo-Showcase mit mehreren Videos, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A Visme presentation or infographic that loads only after the reader chose to.</source>
+        <translation>Eine Visme-Präsentation oder Infografik, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A Whimsical flowchart, wireframe or board that loads only after the reader chose to.</source>
+        <translation>Ein Whimsical-Flussdiagramm, Wireframe oder Board, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A YouTube playlist that loads from youtube-nocookie.com only after the reader chose to.</source>
@@ -250,6 +370,18 @@
     <message>
         <source>A comic strip of panels from a folder, read in order with a text version of each panel.</source>
         <translation>Ein Comicstrip aus Bildern eines Ordners, der Reihe nach gelesen, mit Textfassung jedes Bildes.</translation>
+    </message>
+    <message>
+        <source>A custom OpenStreetMap map made with uMap, loaded only after the reader chose to.</source>
+        <translation>Eine mit uMap erstellte OpenStreetMap-Karte, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A custom map made with Google My Maps, loaded only after the reader chose to.</source>
+        <translation>Eine mit Google My Maps erstellte Karte, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A cycling route or ride from Ride with GPS, loaded only after the reader chose to.</source>
+        <translation>Eine Radroute oder Fahrt von Ride with GPS, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A file from the media library with its type, size and a download link.</source>
@@ -288,6 +420,10 @@
         <translation>Ein Raster oder eine laufende Zeile mit Kunden- oder Partnerlogos aus einem Ordner.</translation>
     </message>
     <message>
+        <source>A hiking or cycling tour from komoot that loads only after the reader chose to.</source>
+        <translation>Eine Wander- oder Radtour von komoot, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A horizontal strip of short vertical videos from a folder that play when chosen.</source>
         <translation>Eine waagerechte Leiste kurzer Hochkantvideos aus einem Ordner, die auf Wunsch abspielen.</translation>
     </message>
@@ -320,6 +456,10 @@
         <translation>Eine lockere Collage aus Bildern, Farbmustern und Notizen zu einer Gestaltungsidee.</translation>
     </message>
     <message>
+        <source>A magazine from Yumpu that loads only after the reader chose to.</source>
+        <translation>Ein Magazin von Yumpu, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A magazine or catalog from Issuu that loads only after the reader chose to.</source>
         <translation>Ein Magazin oder Katalog von Issuu, der erst nach Zustimmung lädt.</translation>
     </message>
@@ -334,6 +474,14 @@
     <message>
         <source>A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.</source>
         <translation>Ein stummes, wiederholtes Video hinter einem Textabschnitt, mit Pausetaste und Standbild bei reduzierter Bewegung.</translation>
+    </message>
+    <message>
+        <source>A p3d.in 3D model that loads only after the reader chose to.</source>
+        <translation>Ein p3d.in-3D-Modell, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A p5.js sketch that loads only after the reader chose to.</source>
+        <translation>Ein p5.js-Sketch, der erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A page from a site the administrator allowed, in a frame that loads only after the reader chose to.</source>
@@ -480,6 +628,10 @@
         <translation>Eine öffentliche Word-, Excel- oder PowerPoint-Datei im Microsoft-Viewer, erst nach Zustimmung.</translation>
     </message>
     <message>
+        <source>A public draw.io diagram file shown in the diagrams.net viewer after the reader chose to.</source>
+        <translation>Eine öffentliche draw.io-Diagrammdatei im diagrams.net-Viewer, erst nach Zustimmung.</translation>
+    </message>
+    <message>
         <source>A publication from Calameo that loads only after the reader chose to.</source>
         <translation>Eine Publikation von Calameo, die erst nach Zustimmung lädt.</translation>
     </message>
@@ -510,6 +662,10 @@
     <message>
         <source>A row of images from a folder that the reader moves through with buttons, swiping or the arrow keys.</source>
         <translation>Eine Reihe von Bildern eines Ordners, durch die man mit Schaltflächen, Wischen oder Pfeiltasten blättert.</translation>
+    </message>
+    <message>
+        <source>A runnable Trinket code project that loads only after the reader chose to.</source>
+        <translation>Ein ausführbares Trinket-Projekt, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A sample of a font family in several sizes with its name.</source>
@@ -580,16 +736,36 @@
         <translation>Ein Geräusch von Freesound, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
+        <source>A source document from DocumentCloud that loads only after the reader chose to.</source>
+        <translation>Ein Quelldokument von DocumentCloud, das erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A story where an image stays in view and changes as the reader scrolls through the text steps.</source>
         <translation>Eine Geschichte, bei der ein Bild sichtbar bleibt und sich beim Scrollen durch die Textschritte ändert.</translation>
+    </message>
+    <message>
+        <source>A street-level image from Mapillary that loads only after the reader chose to.</source>
+        <translation>Ein Straßenbild von Mapillary, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A street-level view of a place on Google Street View, loaded only after the reader chose to.</source>
         <translation>Eine Straßenansicht eines Ortes in Google Street View, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
+        <source>A terminal session recorded with asciinema, loaded only after the reader chose to.</source>
+        <translation>Eine mit asciinema aufgezeichnete Terminalsitzung, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
         <source>A time in the text, such as 12:30, that jumps to that moment in a video or audio player on the page.</source>
         <translation>Eine Zeitangabe im Text, etwa 12:30, die zu dieser Stelle in einem Video- oder Audioplayer der Seite springt.</translation>
+    </message>
+    <message>
+        <source>A trail from Wikiloc that loads only after the reader chose to.</source>
+        <translation>Eine Route von Wikiloc, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A trail map from AllTrails that loads only after the reader chose to.</source>
+        <translation>Eine Wegkarte von AllTrails, die erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A video file from the media library with a poster image and captions, played in the browser.</source>
@@ -732,12 +908,24 @@
         <translation>Alle Rechte vorbehalten</translation>
     </message>
     <message>
+        <source>AllTrails trail</source>
+        <translation>AllTrails-Wanderweg</translation>
+    </message>
+    <message>
         <source>Alternative text</source>
         <translation>Alternativtext</translation>
     </message>
     <message>
         <source>Ambient sound</source>
         <translation>Hintergrundklang</translation>
+    </message>
+    <message>
+        <source>An ArcGIS StoryMap that loads only after the reader chose to.</source>
+        <translation>Eine ArcGIS-StoryMap, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>An ArcGIS web map that loads only after the reader chose to.</source>
+        <translation>Eine ArcGIS-Webkarte, die erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>An Audiomack song, album or playlist that loads only after the reader chose to.</source>
@@ -840,6 +1028,18 @@
         <translation>Eine Infografik oder ein Diagrammbild mit vollständiger Textfassung zum Aufklappen.</translation>
     </message>
     <message>
+        <source>An interactive Genially presentation or game that loads only after the reader chose to.</source>
+        <translation>Eine interaktive Genially-Präsentation oder ein Spiel, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>An interactive Spline 3D scene that loads only after the reader chose to.</source>
+        <translation>Eine interaktive Spline-3D-Szene, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>An interactive ThingLink image, video or tour that loads only after the reader chose to.</source>
+        <translation>Ein interaktives ThingLink-Bild, -Video oder eine Tour, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
         <source>An object turned around by dragging or with a slider, from a folder of photos taken in a circle.</source>
         <translation>Ein Objekt, das man durch Ziehen oder mit einem Regler dreht, aus einem Ordner rundum aufgenommener Fotos.</translation>
     </message>
@@ -878,6 +1078,14 @@
     <message>
         <source>Apple Podcasts player</source>
         <translation>Apple-Podcasts-Player</translation>
+    </message>
+    <message>
+        <source>ArcGIS StoryMap</source>
+        <translation>ArcGIS-StoryMap</translation>
+    </message>
+    <message>
+        <source>ArcGIS web map</source>
+        <translation>ArcGIS-Webkarte</translation>
     </message>
     <message>
         <source>Art-directed picture</source>
@@ -968,6 +1176,10 @@
         <translation>Bluesky-Beitrag</translation>
     </message>
     <message>
+        <source>Board address</source>
+        <translation>Boardadresse</translation>
+    </message>
+    <message>
         <source>Box shared file</source>
         <translation>Geteilte Box-Datei</translation>
     </message>
@@ -1024,12 +1236,24 @@
         <translation>Schließen</translation>
     </message>
     <message>
+        <source>CloudPano virtual tour</source>
+        <translation>CloudPano-Rundgang</translation>
+    </message>
+    <message>
         <source>Cloudflare Stream video</source>
         <translation>Cloudflare-Stream-Video</translation>
     </message>
     <message>
         <source>Coda doc</source>
         <translation>Coda-Dokument</translation>
+    </message>
+    <message>
+        <source>CodePen demo</source>
+        <translation>CodePen-Demo</translation>
+    </message>
+    <message>
+        <source>CodeSandbox project</source>
+        <translation>CodeSandbox-Projekt</translation>
     </message>
     <message>
         <source>Color</source>
@@ -1114,6 +1338,10 @@
     <message>
         <source>Document address</source>
         <translation>Dokumentadresse</translation>
+    </message>
+    <message>
+        <source>DocumentCloud document</source>
+        <translation>DocumentCloud-Dokument</translation>
     </message>
     <message>
         <source>Down (%)</source>
@@ -1204,6 +1432,14 @@
         <translation>Feed-Adresse</translation>
     </message>
     <message>
+        <source>Felt map</source>
+        <translation>Felt-Karte</translation>
+    </message>
+    <message>
+        <source>Figma file</source>
+        <translation>Figma-Datei</translation>
+    </message>
+    <message>
         <source>Figure</source>
         <translation>Abbildung</translation>
     </message>
@@ -1288,6 +1524,14 @@
         <translation>Gamma-Präsentation</translation>
     </message>
     <message>
+        <source>Genially creation</source>
+        <translation>Genially-Inhalt</translation>
+    </message>
+    <message>
+        <source>GeoGebra applet</source>
+        <translation>GeoGebra-Applet</translation>
+    </message>
+    <message>
         <source>Getty Images photo</source>
         <translation>Getty-Images-Foto</translation>
     </message>
@@ -1304,6 +1548,10 @@
         <translation>Google-Drive-Ordner</translation>
     </message>
     <message>
+        <source>Google My Maps map</source>
+        <translation>Google-My-Maps-Karte</translation>
+    </message>
+    <message>
         <source>Google Slides presentation</source>
         <translation>Google-Präsentation</translation>
     </message>
@@ -1318,6 +1566,10 @@
     <message>
         <source>Gumlet video</source>
         <translation>Gumlet-Video</translation>
+    </message>
+    <message>
+        <source>H5P content</source>
+        <translation>H5P-Inhalt</translation>
     </message>
     <message>
         <source>Heading (degrees)</source>
@@ -1338,6 +1590,10 @@
     <message>
         <source>Hotspot</source>
         <translation>Bildpunkt</translation>
+    </message>
+    <message>
+        <source>IIIF viewer</source>
+        <translation>IIIF-Viewer</translation>
     </message>
     <message>
         <source>ISO</source>
@@ -1428,12 +1684,24 @@
         <translation>Musikinstrument</translation>
     </message>
     <message>
+        <source>Interactive H5P learning content from h5p.org, loaded only after the reader chose to.</source>
+        <translation>Interaktiver H5P-Lerninhalt von h5p.org, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
         <source>Internet Archive item</source>
         <translation>Internet-Archive-Objekt</translation>
     </message>
     <message>
         <source>Issuu publication</source>
         <translation>Issuu-Publikation</translation>
+    </message>
+    <message>
+        <source>JS Bin demo</source>
+        <translation>JS-Bin-Demo</translation>
+    </message>
+    <message>
+        <source>JSFiddle demo</source>
+        <translation>JSFiddle-Demo</translation>
     </message>
     <message>
         <source>JW Player video</source>
@@ -1458,6 +1726,10 @@
     <message>
         <source>Kinescope video</source>
         <translation>Kinescope-Video</translation>
+    </message>
+    <message>
+        <source>Kuula 360 tour</source>
+        <translation>Kuula-360-Grad-Tour</translation>
     </message>
     <message>
         <source>Label A</source>
@@ -1490,6 +1762,10 @@
     <message>
         <source>Layout</source>
         <translation>Anordnung</translation>
+    </message>
+    <message>
+        <source>LearningApps exercise</source>
+        <translation>LearningApps-Übung</translation>
     </message>
     <message>
         <source>Lens</source>
@@ -1568,6 +1844,14 @@
         <translation>Wiederholen</translation>
     </message>
     <message>
+        <source>Lucid diagram</source>
+        <translation>Lucid-Diagramm</translation>
+    </message>
+    <message>
+        <source>Luma 3D capture</source>
+        <translation>Luma-3D-Aufnahme</translation>
+    </message>
+    <message>
         <source>Lyrics by</source>
         <translation>Text von</translation>
     </message>
@@ -1580,8 +1864,20 @@
         <translation>Karte</translation>
     </message>
     <message>
+        <source>Map address</source>
+        <translation>Kartenadresse</translation>
+    </message>
+    <message>
+        <source>Mapillary street image</source>
+        <translation>Mapillary-Straßenbild</translation>
+    </message>
+    <message>
         <source>Mastodon post</source>
         <translation>Mastodon-Beitrag</translation>
+    </message>
+    <message>
+        <source>Matterport 3D tour</source>
+        <translation>Matterport-3D-Rundgang</translation>
     </message>
     <message>
         <source>Media credits</source>
@@ -1604,8 +1900,24 @@
         <translation>Megaphone-Episode</translation>
     </message>
     <message>
+        <source>Microsoft Sway</source>
+        <translation>Präsentation in Microsoft Sway</translation>
+    </message>
+    <message>
+        <source>Miro board</source>
+        <translation>Miro-Board</translation>
+    </message>
+    <message>
         <source>Mixcloud show</source>
         <translation>Mixcloud-Sendung</translation>
+    </message>
+    <message>
+        <source>Model address</source>
+        <translation>Modelladresse</translation>
+    </message>
+    <message>
+        <source>Momento360 photo</source>
+        <translation>Momento360-Foto</translation>
     </message>
     <message>
         <source>Mood board</source>
@@ -1752,6 +2064,10 @@
         <translation>PeerTube-Video</translation>
     </message>
     <message>
+        <source>PhET simulation</source>
+        <translation>PhET-Simulation</translation>
+    </message>
+    <message>
         <source>Phonetic spelling</source>
         <translation>Lautschrift</translation>
     </message>
@@ -1778,6 +2094,10 @@
     <message>
         <source>Photos of the same place over time from a folder, moved through with a time slider.</source>
         <translation>Fotos desselben Ortes über die Zeit aus einem Ordner, mit einem Zeitregler durchlaufen.</translation>
+    </message>
+    <message>
+        <source>Piktochart visual</source>
+        <translation>Piktochart-Grafik</translation>
     </message>
     <message>
         <source>Pinterest pin</source>
@@ -1836,6 +2156,10 @@
         <translation>Podcast-Abo-Links</translation>
     </message>
     <message>
+        <source>Polycam 3D capture</source>
+        <translation>Polycam-3D-Scan</translation>
+    </message>
+    <message>
         <source>Position</source>
         <translation>Stelle</translation>
     </message>
@@ -1862,6 +2186,10 @@
     <message>
         <source>Prezi presentation</source>
         <translation>Prezi-Präsentation</translation>
+    </message>
+    <message>
+        <source>Project address</source>
+        <translation>Projektadresse</translation>
     </message>
     <message>
         <source>Pronunciation</source>
@@ -1896,6 +2224,18 @@
         <translation>Reddit-Beitrag</translation>
     </message>
     <message>
+        <source>Replit project</source>
+        <translation>Replit-Projekt</translation>
+    </message>
+    <message>
+        <source>Ride with GPS route</source>
+        <translation>Ride-with-GPS-Route</translation>
+    </message>
+    <message>
+        <source>Roundme tour</source>
+        <translation>Roundme-Tour</translation>
+    </message>
+    <message>
         <source>Route map</source>
         <translation>Routenkarte</translation>
     </message>
@@ -1918,6 +2258,10 @@
     <message>
         <source>Sample text</source>
         <translation>Beispieltext</translation>
+    </message>
+    <message>
+        <source>Scratch project</source>
+        <translation>Scratch-Projekt</translation>
     </message>
     <message>
         <source>Scribd document</source>
@@ -1972,6 +2316,10 @@
         <translation>Songliste</translation>
     </message>
     <message>
+        <source>Shadertoy shader</source>
+        <translation>Shadertoy-Shader</translation>
+    </message>
+    <message>
         <source>Sheet music</source>
         <translation>Noten</translation>
     </message>
@@ -2022,6 +2370,10 @@
     <message>
         <source>Size</source>
         <translation>Größe</translation>
+    </message>
+    <message>
+        <source>Sketchfab 3D model</source>
+        <translation>Sketchfab-3D-Modell</translation>
     </message>
     <message>
         <source>Slide %n of %count</source>
@@ -2088,6 +2440,10 @@
         <translation>Speaker-Deck-Präsentation</translation>
     </message>
     <message>
+        <source>Spline 3D scene</source>
+        <translation>Spline-3D-Szene</translation>
+    </message>
+    <message>
         <source>Spotify address</source>
         <translation>Spotify-Adresse</translation>
     </message>
@@ -2102,6 +2458,10 @@
     <message>
         <source>SproutVideo video</source>
         <translation>SproutVideo-Video</translation>
+    </message>
+    <message>
+        <source>StackBlitz project</source>
+        <translation>StackBlitz-Projekt</translation>
     </message>
     <message>
         <source>Standard version</source>
@@ -2236,6 +2596,10 @@
         <translation>Die Chronik einer öffentlichen Facebook-Seite, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
+        <source>ThingLink scene</source>
+        <translation>ThingLink-Szene</translation>
+    </message>
+    <message>
         <source>This content cannot be shown.</source>
         <translation>Dieser Inhalt kann nicht angezeigt werden.</translation>
     </message>
@@ -2260,8 +2624,16 @@
         <translation>Zeitzone</translation>
     </message>
     <message>
+        <source>Tinkercad design</source>
+        <translation>Tinkercad-Entwurf</translation>
+    </message>
+    <message>
         <source>To</source>
         <translation>Nach</translation>
+    </message>
+    <message>
+        <source>Tour address</source>
+        <translation>Touradresse</translation>
     </message>
     <message>
         <source>Trailer</source>
@@ -2282,6 +2654,10 @@
     <message>
         <source>Travel mode</source>
         <translation>Verkehrsmittel</translation>
+    </message>
+    <message>
+        <source>Trinket project</source>
+        <translation>Trinket-Projekt</translation>
     </message>
     <message>
         <source>TuneIn radio station</source>
@@ -2330,6 +2706,10 @@
     <message>
         <source>Value</source>
         <translation>Wert</translation>
+    </message>
+    <message>
+        <source>Vectary 3D model</source>
+        <translation>Vectary-3D-Modell</translation>
     </message>
     <message>
         <source>Vector image</source>
@@ -2404,6 +2784,10 @@
         <translation>Vimeo-Showcase</translation>
     </message>
     <message>
+        <source>Visme project</source>
+        <translation>Visme-Projekt</translation>
+    </message>
+    <message>
         <source>Vocaroo voice recording</source>
         <translation>Vocaroo-Sprachaufnahme</translation>
     </message>
@@ -2426,6 +2810,14 @@
     <message>
         <source>Website</source>
         <translation>Webseite</translation>
+    </message>
+    <message>
+        <source>Whimsical board</source>
+        <translation>Whimsical-Board</translation>
+    </message>
+    <message>
+        <source>Wikiloc trail</source>
+        <translation>Wikiloc-Route</translation>
     </message>
     <message>
         <source>Wikimedia Commons media file</source>
@@ -2460,6 +2852,10 @@
         <translation>Ihr Browser kann das PDF hier nicht anzeigen.</translation>
     </message>
     <message>
+        <source>Yumpu publication</source>
+        <translation>Yumpu-Publikation</translation>
+    </message>
+    <message>
         <source>Zoom factor</source>
         <translation>Vergrößerung</translation>
     </message>
@@ -2484,16 +2880,36 @@
         <translation>api.video-Video</translation>
     </message>
     <message>
+        <source>asciinema terminal recording</source>
+        <translation>asciinema-Terminalaufnahme</translation>
+    </message>
+    <message>
         <source>carousel</source>
         <translation>Karussell</translation>
+    </message>
+    <message>
+        <source>draw.io diagram</source>
+        <translation>draw.io-Diagramm</translation>
     </message>
     <message>
         <source>iHeart podcast</source>
         <translation>iHeart-Podcast</translation>
     </message>
     <message>
+        <source>komoot tour</source>
+        <translation>komoot-Tour</translation>
+    </message>
+    <message>
         <source>map on OpenStreetMap</source>
         <translation>Karte auf OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>p3d.in 3D model</source>
+        <translation>p3d.in-3D-Modell</translation>
+    </message>
+    <message>
+        <source>p5.js sketch</source>
+        <translation>p5.js-Sketch</translation>
     </message>
     <message>
         <source>slide</source>
@@ -2502,6 +2918,10 @@
     <message>
         <source>slide deck</source>
         <translation>Foliensatz</translation>
+    </message>
+    <message>
+        <source>uMap map</source>
+        <translation>uMap-Karte</translation>
     </message>
 </context>
 <!-- End of custom tag family: media -->

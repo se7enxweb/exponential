@@ -2,7 +2,7 @@
 
 ### Added
 
-- Added: 200 media custom tags in the kernel library, each with one purpose: images and galleries from the media
+- Added: 250 media custom tags in the kernel library, each with one purpose: images and galleries from the media
   library (figure, gallery, carousel, lightbox, comparison, hotspots, zoom, panorama and more), video and audio players
   with captions, chapters, transcripts and audio description, documents and files, design, music, film and podcast
   tags, maps, and third-party embeds that load nothing from the provider until the reader chose to. Every tag has an

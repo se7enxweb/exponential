@@ -106,7 +106,7 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Weather map](weather_widget.md) `weather_widget` | A live weather map around a place from Windy, loaded only after the reader chose to. |  |
 | [Embedded page](iframe_embed.md) `iframe_embed` | A page from a site the administrator allowed, in a frame that loads only after the reader chose to. |  |
 
-## Third-party providers (consent) (106)
+## Third-party providers (consent) (156)
 
 | Tag | Description | Default set |
 | --- | --- | --- |
@@ -216,3 +216,53 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Box shared file](box_file.md) `box_file` | A file or folder shared from Box that loads only after the reader chose to. |  |
 | [OneDrive file](onedrive_file.md) `onedrive_file` | A file shared from OneDrive that loads only after the reader chose to. |  |
 | [Coda doc](coda_doc.md) `coda_doc` | A published Coda doc that loads only after the reader chose to. |  |
+| [Microsoft Sway](sway_presentation.md) `sway_presentation` | A Microsoft Sway story or presentation that loads only after the reader chose to. |  |
+| [Visme project](visme_project.md) `visme_project` | A Visme presentation or infographic that loads only after the reader chose to. |  |
+| [Piktochart visual](piktochart_visual.md) `piktochart_visual` | A Piktochart infographic or report that loads only after the reader chose to. |  |
+| [Yumpu publication](yumpu_publication.md) `yumpu_publication` | A magazine from Yumpu that loads only after the reader chose to. |  |
+| [DocumentCloud document](documentcloud_document.md) `documentcloud_document` | A source document from DocumentCloud that loads only after the reader chose to. |  |
+| [IIIF viewer](iiif_viewer.md) `iiif_viewer` | A IIIF manifest of a museum or library object, shown in a viewer after the reader chose to. |  |
+| [CodePen demo](codepen_pen.md) `codepen_pen` | A CodePen demo that loads only after the reader chose to. |  |
+| [JSFiddle demo](jsfiddle_fiddle.md) `jsfiddle_fiddle` | A JSFiddle demo that loads only after the reader chose to. |  |
+| [CodeSandbox project](codesandbox_sandbox.md) `codesandbox_sandbox` | A CodeSandbox project that loads only after the reader chose to. |  |
+| [StackBlitz project](stackblitz_project.md) `stackblitz_project` | A StackBlitz project that loads only after the reader chose to. |  |
+| [Replit project](replit_project.md) `replit_project` | A Replit project that loads only after the reader chose to. |  |
+| [p5.js sketch](p5js_sketch.md) `p5js_sketch` | A p5.js sketch that loads only after the reader chose to. |  |
+| [Scratch project](scratch_project.md) `scratch_project` | A Scratch project that loads only after the reader chose to. |  |
+| [asciinema terminal recording](asciinema_recording.md) `asciinema_recording` | A terminal session recorded with asciinema, loaded only after the reader chose to. |  |
+| [JS Bin demo](jsbin_bin.md) `jsbin_bin` | A JS Bin demo that loads only after the reader chose to. |  |
+| [Trinket project](trinket_project.md) `trinket_project` | A runnable Trinket code project that loads only after the reader chose to. |  |
+| [Tinkercad design](tinkercad_design.md) `tinkercad_design` | A Tinkercad 3D design or circuit that loads only after the reader chose to. |  |
+| [Shadertoy shader](shadertoy_shader.md) `shadertoy_shader` | A Shadertoy shader that loads paused, only after the reader chose to. |  |
+| [Figma file](figma_file.md) `figma_file` | A Figma design, prototype or board that loads only after the reader chose to. |  |
+| [Miro board](miro_board.md) `miro_board` | A Miro whiteboard that loads only after the reader chose to. |  |
+| [Whimsical board](whimsical_board.md) `whimsical_board` | A Whimsical flowchart, wireframe or board that loads only after the reader chose to. |  |
+| [Lucid diagram](lucid_diagram.md) `lucid_diagram` | A Lucidchart or Lucidspark diagram that loads only after the reader chose to. |  |
+| [draw.io diagram](drawio_diagram.md) `drawio_diagram` | A public draw.io diagram file shown in the diagrams.net viewer after the reader chose to. |  |
+| [Sketchfab 3D model](sketchfab_model.md) `sketchfab_model` | A Sketchfab 3D model that loads only after the reader chose to. |  |
+| [Matterport 3D tour](matterport_tour.md) `matterport_tour` | A Matterport 3D walk-through of a space, loaded only after the reader chose to. |  |
+| [Kuula 360 tour](kuula_tour.md) `kuula_tour` | A Kuula 360-degree photo or tour that loads only after the reader chose to. |  |
+| [Polycam 3D capture](polycam_capture.md) `polycam_capture` | A Polycam 3D scan that loads only after the reader chose to. |  |
+| [Spline 3D scene](spline_scene.md) `spline_scene` | An interactive Spline 3D scene that loads only after the reader chose to. |  |
+| [Vectary 3D model](vectary_model.md) `vectary_model` | A Vectary 3D model that loads only after the reader chose to. |  |
+| [ThingLink scene](thinglink_scene.md) `thinglink_scene` | An interactive ThingLink image, video or tour that loads only after the reader chose to. |  |
+| [Genially creation](genially_creation.md) `genially_creation` | An interactive Genially presentation or game that loads only after the reader chose to. |  |
+| [H5P content](h5p_content.md) `h5p_content` | Interactive H5P learning content from h5p.org, loaded only after the reader chose to. |  |
+| [GeoGebra applet](geogebra_applet.md) `geogebra_applet` | A GeoGebra math applet that loads only after the reader chose to. |  |
+| [p3d.in 3D model](p3d_model.md) `p3d_model` | A p3d.in 3D model that loads only after the reader chose to. |  |
+| [CloudPano virtual tour](cloudpano_tour.md) `cloudpano_tour` | A CloudPano virtual tour that loads only after the reader chose to. |  |
+| [Momento360 photo](momento360_photo.md) `momento360_photo` | A Momento360 360-degree photo that loads only after the reader chose to. |  |
+| [Roundme tour](roundme_tour.md) `roundme_tour` | A Roundme 360-degree tour that loads only after the reader chose to. |  |
+| [Luma 3D capture](luma_capture.md) `luma_capture` | A Luma AI 3D capture that loads only after the reader chose to. |  |
+| [PhET simulation](phet_simulation.md) `phet_simulation` | A PhET science or math simulation that loads only after the reader chose to. |  |
+| [LearningApps exercise](learningapps_app.md) `learningapps_app` | A LearningApps exercise that loads only after the reader chose to. |  |
+| [Google My Maps map](google_my_map.md) `google_my_map` | A custom map made with Google My Maps, loaded only after the reader chose to. |  |
+| [uMap map](umap_map.md) `umap_map` | A custom OpenStreetMap map made with uMap, loaded only after the reader chose to. |  |
+| [Felt map](felt_map.md) `felt_map` | A Felt map that loads only after the reader chose to. |  |
+| [ArcGIS web map](arcgis_map.md) `arcgis_map` | An ArcGIS web map that loads only after the reader chose to. |  |
+| [ArcGIS StoryMap](arcgis_storymap.md) `arcgis_storymap` | An ArcGIS StoryMap that loads only after the reader chose to. |  |
+| [komoot tour](komoot_tour.md) `komoot_tour` | A hiking or cycling tour from komoot that loads only after the reader chose to. |  |
+| [Mapillary street image](mapillary_image.md) `mapillary_image` | A street-level image from Mapillary that loads only after the reader chose to. |  |
+| [AllTrails trail](alltrails_trail.md) `alltrails_trail` | A trail map from AllTrails that loads only after the reader chose to. |  |
+| [Wikiloc trail](wikiloc_trail.md) `wikiloc_trail` | A trail from Wikiloc that loads only after the reader chose to. |  |
+| [Ride with GPS route](ridewithgps_route.md) `ridewithgps_route` | A cycling route or ride from Ride with GPS, loaded only after the reader chose to. |  |

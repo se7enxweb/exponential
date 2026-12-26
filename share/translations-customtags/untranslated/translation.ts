@@ -116,11 +116,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A CloudPano virtual tour that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A CodePen demo that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A CodeSandbox project that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Dailymotion video that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A Deezer track, album, playlist or podcast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Felt map that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Figma design, prototype or board that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -132,11 +152,59 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A GeoGebra math applet that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A IIIF manifest of a museum or library object, shown in a viewer after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A JS Bin demo that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A JSFiddle demo that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Kuula 360-degree photo or tour that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A LearningApps exercise that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Loom screen recording that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Lucidchart or Lucidspark diagram that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Luma AI 3D capture that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Matterport 3D walk-through of a space, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Microsoft Sway story or presentation that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Miro whiteboard that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Mixcloud mix or radio show that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Momento360 360-degree photo that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -148,11 +216,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A PhET science or math simulation that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Piktochart infographic or report that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Pinterest pin that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A Pitch presentation that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Polycam 3D scan that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -164,6 +244,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Replit project that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Roundme 360-degree tour that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Rumble video that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -172,7 +260,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Scratch project that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A Scribd document that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Shadertoy shader that loads paused, only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Sketchfab 3D model that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -189,6 +289,10 @@
     </message>
     <message>
         <source>A Spotify track, album, playlist or podcast that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A StackBlitz project that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -216,7 +320,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Tinkercad 3D design or circuit that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A VK video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Vectary 3D model that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -229,6 +341,14 @@
     </message>
     <message>
         <source>A Vimeo showcase of several videos that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Visme presentation or infographic that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Whimsical flowchart, wireframe or board that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -249,6 +369,18 @@
     </message>
     <message>
         <source>A comic strip of panels from a folder, read in order with a text version of each panel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A custom OpenStreetMap map made with uMap, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A custom map made with Google My Maps, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A cycling route or ride from Ride with GPS, loaded only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -288,6 +420,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A hiking or cycling tour from komoot that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A horizontal strip of short vertical videos from a folder that play when chosen.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -320,6 +456,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A magazine from Yumpu that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A magazine or catalog from Issuu that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -333,6 +473,14 @@
     </message>
     <message>
         <source>A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A p3d.in 3D model that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A p5.js sketch that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -480,6 +628,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A public draw.io diagram file shown in the diagrams.net viewer after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A publication from Calameo that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -509,6 +661,10 @@
     </message>
     <message>
         <source>A row of images from a folder that the reader moves through with buttons, swiping or the arrow keys.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A runnable Trinket code project that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -580,7 +736,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A source document from DocumentCloud that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A story where an image stays in view and changes as the reader scrolls through the text steps.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A street-level image from Mapillary that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -588,7 +752,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A terminal session recorded with asciinema, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A time in the text, such as 12:30, that jumps to that moment in a video or audio player on the page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A trail from Wikiloc that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A trail map from AllTrails that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -732,11 +908,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>AllTrails trail</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Alternative text</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Ambient sound</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An ArcGIS StoryMap that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An ArcGIS web map that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -840,6 +1028,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>An interactive Genially presentation or game that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An interactive Spline 3D scene that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An interactive ThingLink image, video or tour that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>An object turned around by dragging or with a slider, from a folder of photos taken in a circle.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -877,6 +1077,14 @@
     </message>
     <message>
         <source>Apple Podcasts player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ArcGIS StoryMap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ArcGIS web map</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -968,6 +1176,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Board address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Box shared file</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1024,11 +1236,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>CloudPano virtual tour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Cloudflare Stream video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Coda doc</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CodePen demo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CodeSandbox project</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1113,6 +1337,10 @@
     </message>
     <message>
         <source>Document address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DocumentCloud document</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1204,6 +1432,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Felt map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Figma file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Figure</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1288,6 +1524,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Genially creation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GeoGebra applet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Getty Images photo</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1304,6 +1548,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Google My Maps map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Google Slides presentation</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1317,6 +1565,10 @@
     </message>
     <message>
         <source>Gumlet video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>H5P content</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1337,6 +1589,10 @@
     </message>
     <message>
         <source>Hotspot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IIIF viewer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1428,11 +1684,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Interactive H5P learning content from h5p.org, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Internet Archive item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Issuu publication</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JS Bin demo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JSFiddle demo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1457,6 +1725,10 @@
     </message>
     <message>
         <source>Kinescope video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kuula 360 tour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1489,6 +1761,10 @@
     </message>
     <message>
         <source>Layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LearningApps exercise</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1568,6 +1844,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Lucid diagram</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Luma 3D capture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Lyrics by</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1580,7 +1864,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Map address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mapillary street image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Mastodon post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Matterport 3D tour</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1604,7 +1900,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Microsoft Sway</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Miro board</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Mixcloud show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Model address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Momento360 photo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1752,6 +2064,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>PhET simulation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Phonetic spelling</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1777,6 +2093,10 @@
     </message>
     <message>
         <source>Photos of the same place over time from a folder, moved through with a time slider.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Piktochart visual</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1836,6 +2156,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Polycam 3D capture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Position</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1861,6 +2185,10 @@
     </message>
     <message>
         <source>Prezi presentation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Project address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1896,6 +2224,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Replit project</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ride with GPS route</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roundme tour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Route map</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1917,6 +2257,10 @@
     </message>
     <message>
         <source>Sample text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scratch project</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1972,6 +2316,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Shadertoy shader</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Sheet music</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2021,6 +2369,10 @@
     </message>
     <message>
         <source>Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sketchfab 3D model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2088,6 +2440,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Spline 3D scene</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Spotify address</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2101,6 +2457,10 @@
     </message>
     <message>
         <source>SproutVideo video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>StackBlitz project</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2236,6 +2596,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>ThingLink scene</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>This content cannot be shown.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2260,7 +2624,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Tinkercad design</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tour address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2281,6 +2653,10 @@
     </message>
     <message>
         <source>Travel mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trinket project</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2329,6 +2705,10 @@
     </message>
     <message>
         <source>Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vectary 3D model</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2404,6 +2784,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Visme project</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Vocaroo voice recording</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2425,6 +2809,14 @@
     </message>
     <message>
         <source>Website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whimsical board</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wikiloc trail</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2460,6 +2852,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Yumpu publication</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Zoom factor</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2484,7 +2880,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>asciinema terminal recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>carousel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>draw.io diagram</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2492,7 +2896,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>komoot tour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>map on OpenStreetMap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>p3d.in 3D model</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>p5.js sketch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2501,6 +2917,10 @@
     </message>
     <message>
         <source>slide deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>uMap map</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -659,7 +659,10 @@ html[data-theme="dark"] .exp-tag-icon__image, html[data-a4-theme="dark"] .exp-ta
 .exp-tag-consent[data-exp-tag="heyzine_flipbook"] .exp-tag-consent__frame,
 .exp-tag-consent[data-exp-tag="box_file"] .exp-tag-consent__frame,
 .exp-tag-consent[data-exp-tag="onedrive_file"] .exp-tag-consent__frame,
-.exp-tag-consent[data-exp-tag="coda_doc"] .exp-tag-consent__frame {
+.exp-tag-consent[data-exp-tag="coda_doc"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="yumpu_publication"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="documentcloud_document"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="iiif_viewer"] .exp-tag-consent__frame {
     aspect-ratio: auto;
     height: 40rem;
 }
@@ -669,8 +672,42 @@ html[data-theme="dark"] .exp-tag-icon__image, html[data-a4-theme="dark"] .exp-ta
 .exp-tag-consent[data-exp-tag="prezi_presentation"] .exp-tag-consent__frame,
 .exp-tag-consent[data-exp-tag="canva_design"] .exp-tag-consent__frame,
 .exp-tag-consent[data-exp-tag="pitch_presentation"] .exp-tag-consent__frame,
-.exp-tag-consent[data-exp-tag="gamma_presentation"] .exp-tag-consent__frame {
+.exp-tag-consent[data-exp-tag="gamma_presentation"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="sway_presentation"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="visme_project"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="piktochart_visual"] .exp-tag-consent__frame {
     aspect-ratio: auto;
     height: 30rem;
+}
+.exp-tag-consent[data-exp-tag="codepen_pen"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="jsfiddle_fiddle"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="codesandbox_sandbox"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="stackblitz_project"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="replit_project"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="p5js_sketch"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="scratch_project"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="asciinema_recording"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="jsbin_bin"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="trinket_project"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="shadertoy_shader"] .exp-tag-consent__frame {
+    aspect-ratio: auto;
+    height: 28rem;
+}
+.exp-tag-consent[data-exp-tag="figma_file"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="miro_board"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="whimsical_board"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="lucid_diagram"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="drawio_diagram"] .exp-tag-consent__frame {
+    aspect-ratio: auto;
+    height: 32rem;
+}
+.exp-tag-consent[data-exp-tag="thinglink_scene"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="genially_creation"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="h5p_content"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="geogebra_applet"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="phet_simulation"] .exp-tag-consent__frame,
+.exp-tag-consent[data-exp-tag="learningapps_app"] .exp-tag-consent__frame {
+    aspect-ratio: auto;
+    height: 32rem;
 }
 /* --- end of generated --- */
