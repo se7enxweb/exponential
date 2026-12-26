@@ -80,6 +80,11 @@ Ein Tag, der nicht angeboten wird, wird überall dargestellt, wo Inhalte ihn ber
 Tags ändert nie veröffentlichte Seiten. Vertrauenswürdige Tags (rohes HTML) brauchen zum Speichern zusätzlich die
 Richtlinie `customtag/trusted`.
 
+Dieselben Einstellungen schreibt **Setup > Custom Tags** (`customtag/catalog`, Richtlinie `customtag/manage`): die
+Tags nach Familie durchblättern, jeden im Design der Site hell und dunkel ansehen, ihn pro Siteaccess, Klassenattribut
+oder Rolle ein- oder ausschalten, sehen, welche Tags der Inhalt verwendet (`./console exp:customtag:scan`), und Presets
+verwalten. Siehe [Setup > Custom Tags](custom-tag-verwaltung.md).
+
 ## Ausgaben
 
 Derselbe gespeicherte Tag wird für verschiedene Leser dargestellt. Der Ausgabekontext entscheidet, welches Template
@@ -133,6 +138,7 @@ nicht mehr mit der Bibliothek wachsen.
 
 ## Siehe auch
 
+- [Setup > Custom Tags: Katalog, Live-Vorschau, Schalten, Verwendung und Presets](custom-tag-verwaltung.md)
 - [Referenz der Custom-Tag-Definition](../../referenz/custom-tag-definition.md)
 - [Custom Tags: die Entwickleranleitung](../../anleitungen/custom-tags-entwickler.md)
 - [Upgrade-Hinweise: die Custom-Tag-Bibliothek](../../bc/6.0/custom-tag-bibliothek.md)

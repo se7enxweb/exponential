@@ -76,6 +76,11 @@ siteaccess, as every setting) decides:
 A tag that is not offered still renders wherever content already uses it: switching a tag off never changes
 published pages. Trusted tags (raw HTML) additionally need the policy `customtag/trusted` to be stored.
 
+The same settings are written from **Setup > Custom tags** (`customtag/catalog`, policy `customtag/manage`): browse
+the tags by family, preview each one in the site's design in light and dark mode, switch it on or off per siteaccess,
+class attribute or role, see which tags the content uses (`./console exp:customtag:scan`) and manage presets. See
+[Setup > Custom tags](custom-tag-admin.md).
+
 ## Outputs
 
 The same stored tag renders for different readers. The output context decides which template is used:
@@ -125,6 +130,7 @@ only when it is used once a site lists more than 1,000 tags, so its cost no long
 
 ## See also
 
+- [Setup > Custom tags: catalog, live previews, switching, usage and presets](custom-tag-admin.md)
 - [Custom tag definition reference](../../reference/custom-tag-definition.md)
 - [Custom tags: the developer guide](../../guides/custom-tags-developer.md)
 - [Upgrade notes: the custom tag library](../../bc/6.0/custom-tag-library.md)

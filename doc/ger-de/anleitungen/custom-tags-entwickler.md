@@ -190,8 +190,11 @@ Kennung noch selbst, gewinnt ihr eigener Tag, und der Alias wird ignoriert.
   oder einer Erweiterung, zum Beispiel `AttributeOptions[variant]=info;warning` oder `InDefaultSet=false`.
 - **Tags ein- und ausschalten**: `LibraryTagSet`, `EnabledLibraryTags[]`, `DisabledLibraryTags[]` und
   `ClassAttributeLibraryTags[<class>/<attribute>]` pro Siteaccess; `LibraryRolePolicy=enabled` mit den
-  Rollenrichtlinien `customtag/use` (begrenzt nach Tag) für Redakteure. Voreinstellungen und das Erweitern eines Tags
-  durch einen anderen folgen in einem späteren Release.
+  Rollenrichtlinien `customtag/use` (begrenzt nach Tag) für Redakteure. Setup > Custom Tags schreibt dieselben
+  Einstellungen aus dem Admin ([Setup > Custom Tags](../funktionen/6.0/custom-tag-verwaltung.md)).
+- **Voreinstellungen (Presets)**: Eine Variante eines Tags ist ein Preset, ein Abschnitt `[CustomTagPreset_<id>]` mit
+  `Tag=`, `Label=` und `AttributeValues[<attribut>]=<wert>`; `expCustomTagPresets::forTag( $tag )` liefert die
+  brauchbaren. Das Erweitern eines Tags durch einen anderen folgt in einem späteren Release.
 
 ## Daten für die APIs und den Suchindex
 
