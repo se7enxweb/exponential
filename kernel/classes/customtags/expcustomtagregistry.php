@@ -647,7 +647,10 @@ class expCustomTagRegistry
 
     /**
      * What decides whether the compiled cache is current: the settings files content.ini is read from (names and
-     * times), the override directories and the compiled structure's revision.
+     * times), the override directories, the compiled structure's revision and the [CustomTagSettings] values as they
+     * are in memory. The last one keeps a list changed at run time (setVariable(), injected settings, a test that
+     * offers three tags) from being compiled under the files' signature, where every later request would read the
+     * short list instead of the one in the files.
      *
      * @param eZINI $ini
      * @return string
@@ -661,7 +664,8 @@ class expCustomTagRegistry
             $files[] = $path . '@' . ( is_string( $path ) && file_exists( $path ) ? filemtime( $path ) : 0 );
         }
         return md5( serialize( array( expCustomTagCompiler::REVISION, $ini->FileName, $ini->RootDir, $ini->CacheFile, $files,
-                                      $ini->CacheFile && file_exists( $ini->CacheFile ) ? filemtime( $ini->CacheFile ) : 0 ) ) );
+                                      $ini->CacheFile && file_exists( $ini->CacheFile ) ? filemtime( $ini->CacheFile ) : 0,
+                                      $ini->hasGroup( 'CustomTagSettings' ) ? $ini->group( 'CustomTagSettings' ) : array() ) ) );
     }
 
     /**
