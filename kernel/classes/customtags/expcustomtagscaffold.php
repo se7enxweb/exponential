@@ -49,7 +49,7 @@ class expCustomTagScaffold
             return null;
 
         $tag = array( 'name' => $name, 'inline' => false, 'attributes' => array(), 'types' => array(),
-                      'label' => ucfirst( str_replace( '_', ' ', $name ) ), 'family' => 'general', 'contains' => 'any',
+                      'label' => expCustomTagEscaper::upperFirst( str_replace( '_', ' ', $name ) ), 'family' => 'general', 'contains' => 'any',
                       'aliases' => array(), 'interactive' => false, 'trusted' => false, 'consent' => '', 'schema' => '',
                       'search' => array(), 'outputs' => array(), 'default' => false );
         if ( $colon === false )
@@ -60,7 +60,7 @@ class expCustomTagScaffold
             $word = trim( $word );
             if ( $word === '' )
                 continue;
-            $lower = strtolower( $word );
+            $lower = expCustomTagEscaper::lower( $word );
             if ( in_array( $lower, array( 'inline', 'interactive', 'trusted' ), true ) )
             {
                 $tag[$lower] = true;
@@ -68,7 +68,7 @@ class expCustomTagScaffold
             }
             if ( preg_match( '/^(label|family|contains|alias|consent|schema|search|outputs|default)\s*=\s*(.*)$/i', $word, $m ) )
             {
-                self::applyKey( $tag, strtolower( $m[1] ), trim( $m[2] ) );
+                self::applyKey( $tag, expCustomTagEscaper::lower( $m[1] ), trim( $m[2] ) );
                 continue;
             }
             $attribute = self::parseAttribute( $word );
@@ -424,7 +424,7 @@ class expCustomTagScaffold
         $name = self::identifier( $m[1] );
         if ( $name === '' )
             return null;
-        $type = isset( $m[2] ) && $m[2] !== '' ? strtolower( $m[2] ) : 'text';
+        $type = isset( $m[2] ) && $m[2] !== '' ? expCustomTagEscaper::lower( $m[2] ) : 'text';
         if ( !in_array( $type, expCustomTagAttribute::TYPES, true ) )
             $type = 'text';
         $spec = array( 'name' => $name, 'type' => $type, 'required' => isset( $m[3] ) && $m[3] === '!',
@@ -463,7 +463,7 @@ class expCustomTagScaffold
                 $tag['family'] = self::identifier( $value ) !== '' ? self::identifier( $value ) : 'general';
                 break;
             case 'contains':
-                $tag['contains'] = in_array( strtolower( $value ), expCustomTagCompiler::CONTAINS, true ) ? strtolower( $value ) : 'any';
+                $tag['contains'] = in_array( expCustomTagEscaper::lower( $value ), expCustomTagCompiler::CONTAINS, true ) ? expCustomTagEscaper::lower( $value ) : 'any';
                 break;
             case 'alias':
                 foreach ( explode( '|', $value ) as $alias )
@@ -484,11 +484,11 @@ class expCustomTagScaffold
                 $tag['search'] = array_values( array_filter( array_map( array( __CLASS__, 'identifier' ), explode( '|', $value ) ), 'strlen' ) );
                 break;
             case 'outputs':
-                $tag['outputs'] = array_values( array_intersect( array_map( 'strtolower', array_map( 'trim', explode( '|', $value ) ) ),
+                $tag['outputs'] = array_values( array_intersect( array_map( array( 'expCustomTagEscaper', 'lower' ), array_map( 'trim', explode( '|', $value ) ) ),
                                                                  array( 'email', 'print', 'feed', 'api' ) ) );
                 break;
             case 'default':
-                $tag['default'] = in_array( strtolower( $value ), array( 'true', 'yes', '1' ), true );
+                $tag['default'] = in_array( expCustomTagEscaper::lower( $value ), array( 'true', 'yes', '1' ), true );
                 break;
         }
     }
@@ -501,7 +501,7 @@ class expCustomTagScaffold
      */
     public static function identifier( $value )
     {
-        $value = strtolower( trim( (string)$value ) );
+        $value = expCustomTagEscaper::lower( trim( (string)$value ) );
         $value = preg_replace( '/[^a-z0-9_]+/', '_', $value );
         $value = trim( (string)$value, '_' );
         if ( $value !== '' && !preg_match( '/^[a-z]/', $value ) )
