@@ -31764,7 +31764,7 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
     </message>
     <message>
         <source>content.ini [&lt;tag&gt;] Aliases[]=&lt;old id&gt; and AttributeAliases[&lt;old attribute&gt;]=&lt;attribute&gt;</source>
-        <translation>content.ini [&lt;tag&gt;] Aliases[]=&lt;alte Kennung&gt; und AttributeAliases[&lt;altes Attribut&gt;]=&lt;Attribut&gt;</translation>
+        <translation>content.ini, Abschnitt [&lt;tag&gt;]: Aliases[]=&lt;old id&gt; und AttributeAliases[&lt;old attribute&gt;]=&lt;attribute&gt;</translation>
     </message>
     <message>
         <source>content.ini [&lt;tag&gt;] Interactive=true and JavaScript[]=customtags/&lt;tag&gt;.js</source>
@@ -31772,11 +31772,11 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
     </message>
     <message>
         <source>content.ini [&lt;tag&gt;] Outputs[]=email|print|feed|api</source>
-        <translation>content.ini [&lt;tag&gt;] Outputs[]=email|print|feed|api</translation>
+        <translation>content.ini, Abschnitt [&lt;tag&gt;]: Outputs[]=email|print|feed|api</translation>
     </message>
     <message>
         <source>content.ini [&lt;tag&gt;] SchemaType, SchemaProperty[&lt;property&gt;]=&lt;attribute&gt;|@content|@link|@frame, SearchText[]</source>
-        <translation>content.ini [&lt;tag&gt;] SchemaType, SchemaProperty[&lt;Eigenschaft&gt;]=&lt;Attribut&gt;|@content|@link|@frame, SearchText[]</translation>
+        <translation>content.ini, Abschnitt [&lt;tag&gt;]: SchemaType, SchemaProperty[&lt;property&gt;]=&lt;attribute&gt;|@content|@link|@frame, SearchText[]</translation>
     </message>
     <message>
         <source>content.ini [CustomTagSettings] AvailableCustomTags[] and a [&lt;tag&gt;] section with Label, AttributeType[], Contains and the rest of the library keys</source>
@@ -31784,11 +31784,11 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
     </message>
     <message>
         <source>content.ini [CustomTagSettings] ConsentHandlers[&lt;kind&gt;]=&lt;class&gt; and ConsentFrameHosts[]; a tag uses it with Consent=&lt;kind&gt;</source>
-        <translation>content.ini [CustomTagSettings] ConsentHandlers[&lt;Art&gt;]=&lt;Klasse&gt; und ConsentFrameHosts[]; ein Tag verwendet sie mit Consent=&lt;Art&gt;</translation>
+        <translation>content.ini [CustomTagSettings] ConsentHandlers[&lt;kind&gt;]=&lt;class&gt; und ConsentFrameHosts[]; ein Tag verwendet sie mit Consent=&lt;kind&gt;</translation>
     </message>
     <message>
         <source>content.ini [CustomTagSettings] LibraryTagSet, EnabledLibraryTags[], DisabledLibraryTags[], ClassAttributeLibraryTags[], LibraryRolePolicy; [&lt;tag&gt;] InDefaultSet, Trusted</source>
-        <translation>content.ini [CustomTagSettings] LibraryTagSet, EnabledLibraryTags[], DisabledLibraryTags[], ClassAttributeLibraryTags[], LibraryRolePolicy; [&lt;tag&gt;] InDefaultSet, Trusted</translation>
+        <translation>content.ini [CustomTagSettings] LibraryTagSet, EnabledLibraryTags[], DisabledLibraryTags[], ClassAttributeLibraryTags[], LibraryRolePolicy; Abschnitt [&lt;tag&gt;]: InDefaultSet, Trusted</translation>
     </message>
     <message>
         <source>implements expCustomTagConsentHandler</source>
