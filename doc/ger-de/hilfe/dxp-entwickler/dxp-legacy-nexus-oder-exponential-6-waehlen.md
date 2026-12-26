@@ -3,7 +3,7 @@ title: DXP, Legacy, Nexus oder Exponential 6 wählen
 audience: dxp-developer
 category: dxp-development
 order: 4
-summary: Eine Entscheidungshilfe für Entwickler - welches Produkt der Exponential-Familie zu einem Projekt passt, mit den Fragen, die Sie stellen sollten, einer Vergleichstabelle, die aus den Paketen jeder Distribution gelesen ist, und den Fallen (der Nexus-v5-Starter hat keinen Legacy-Kernel, Nexus 1.3.0.12 hat beide Kernel, die DXP hat keinen Layout-Editor).
+summary: Eine Entscheidungshilfe für Entwickler - welches Produkt der Exponential-Familie zu einem Projekt passt, mit den Fragen, die Sie stellen sollten, einer Vergleichstabelle, die aus den Paketen jeder Distribution gelesen ist, und den Fallen (Nexus hat fünf Linien, von 1.0.0.x bis Nexus 6, jede mit beiden Kerneln; die DXP hat keinen Layout-Editor).
 keywords: wählen, Vergleich, DXP, Legacy, Nexus, Exponential 6, zwei Kernel, Legacy Bridge, Symfony, Layouts, welches Produkt, Entscheidung, choose, comparison, dual kernel, legacy bridge, which product, decision
 type: help
 ---
@@ -34,7 +34,7 @@ entscheiden.
 
 | | Exponential Platform DXP | Exponential Platform Legacy | Exponential Platform Nexus | Exponential 6 |
 |---|---|---|---|---|
-| Kernel | Platform v5; Platform 6 auf Symfony 8 mit DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus der Kernel von Exponential 6 | Platform plus der Kernel von Exponential 6 auf jeder Linie; die aktuelle Linie 1.3.0.x (seit 1.3.0.12) ist DXP 5 mit Exponential Platform Layouts 2, Legacy Bridge 5 und dem v5-Datenbank-Übersetzer ([Nexus mit zwei Kerneln](nexus-zwei-kernel/README.md)); der v5-Starter ist nur Platform | Exponential 6 |
+| Kernel | Platform v5; Platform 6 auf Symfony 8 mit DXP v3.0 ([DXP v3.0](dxp-v3/README.md)) | Platform plus der Kernel von Exponential 6 | Platform plus der Kernel von Exponential 6 auf jeder Linie; die aktuelle Linie 1.3.0.x (seit 1.3.0.12) ist DXP 5 mit Exponential Platform Layouts 2, Legacy Bridge 5 und dem v5-Datenbank-Übersetzer ([Nexus mit zwei Kerneln](nexus-zwei-kernel/README.md)); Nexus 6 (6.0.0.x) läuft auf DXP v3.0 und Symfony 8 mit Legacy Bridge 6; der sofort lauffähige Starter enthält seit 1.0.0.2 beide Kernel | Exponential 6 |
 | Framework | Symfony 7.4 | Symfony (je Linie) | Symfony (je Linie; 7.4 für 1.3 und den v5-Starter) | keines |
 | PHP | 8.3 oder neuer | je Linie | 8.4 bis 8.6 für 1.3; 8.4 oder neuer für den v5-Starter | siehe [Erste Schritte](../erste-schritte.md) |
 | Templates | Twig | Twig und `.tpl` | Twig (und `.tpl` auf den Linien mit zwei Kerneln) | `.tpl` |
@@ -61,17 +61,19 @@ Quellen: die Anforderungen des Metapakets,
 
 ## Fallen
 
-- **"Jedes Nexus ist gleich."** Nexus 1.3.0.12 und neuer betreiben Platform v5 und den Kernel von Exponential 6
-  nebeneinander; der v5-Starter betreibt Platform v5 allein ([Nexus mit zwei Kerneln: hier beginnen](nexus-zwei-kernel/README.md)). Wählen Sie nach Bedarf.
+- **"Jedes Nexus ist gleich."** Jede Linie betreibt den Kernel von Exponential 6 neben der Platform (1.3.0.x seit
+  1.3.0.12, Nexus 6 über Legacy Bridge 6), aber die Linien unterscheiden sich in Plattformgeneration, Symfony und PHP
+  ([Nexus mit zwei Kerneln: hier beginnen](nexus-zwei-kernel/README.md)). Wählen Sie nach Bedarf.
 - **"Die DXP hat einen Layout-Editor."** Hat sie nicht. `se7enxweb/layouts-core` ist der Kern für Modell und Ausgabe
   ([Layouts Core in der DXP](layouts-core-in-der-dxp.md)).
 - **"Legacy bedeutet alt."** "Legacy" ist der Kernel von Exponential 6, der neben einer Symfony-Plattform läuft;
   Exponential 6 selbst ist die gepflegte Linie
   ([Die Produktfamilie kennen](../fuersprecher/die-produktfamilie-kennen.md#häufige-verwechslungen)).
-- **Versionsnummern.** Nexus hat vier Linien, `1.0.0.x` bis `1.3.0.x`; `1.3.0.x` (neuester Tag `1.3.0.12`) ist die
-  aktuelle und der Ort, an dem Sie beginnen. Die Tags `v2.5.0.x`, die GitHub als „Latest“ zeigt, gehören zu `master`,
-  und das ist keine Nexus-Linie. Nennen Sie immer eine Version, wenn Sie ein Nexus-Projekt anlegen
-  (`composer create-project se7enxweb/exponential-platform-nexus:1.3.0.12 nexus`); ohne sie kann Composer einen
+- **Versionsnummern.** Nexus hat fünf Linien, eine je Plattformgeneration: `1.0.0.x` (neuester Tag `1.0.0.18`),
+  `1.1.0.x` (`v1.1.0.17`), `1.2.0.x` (`v1.2.0.11`), `1.3.0.x` (`1.3.0.16`) und Nexus 6 (`6.0.0.x`, `v6.0.0.1`).
+  Beginnen Sie neue Projekte auf `1.3.0.x` oder auf Nexus 6. Die Tags `v2.5.0.x` auf `master` (neuester `v2.5.0.14`)
+  gehören zur Generation 2.5. Nennen Sie immer eine Version, wenn Sie ein Nexus-Projekt anlegen
+  (`composer create-project se7enxweb/exponential-platform-nexus:1.3.0.16 nexus`); ohne sie kann Composer einen
   Upstream-Tag wählen ([Nexus-Starter](../../funktionen/6.0/plattform-nexus-starter.md#was-es-ist)).
 
 ## Später umentscheiden
