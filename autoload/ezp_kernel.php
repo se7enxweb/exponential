@@ -1476,6 +1476,7 @@ return array(
       'expCustomTagEscaper'                                          => 'kernel/classes/customtags/expcustomtagescaper.php',
       'expCustomTagRegistry'                                         => 'kernel/classes/customtags/expcustomtagregistry.php',
       'expCustomTagRenderer'                                         => 'kernel/classes/customtags/expcustomtagrenderer.php',
+      'expCustomTagHeadings'                                         => 'kernel/classes/customtags/expcustomtagheadings.php',
       'expCustomTagScaffold'                                         => 'kernel/classes/customtags/expcustomtagscaffold.php',
       'expCustomTagScanner'                                          => 'kernel/classes/customtags/expcustomtagscanner.php',
       'expCustomTagTranslations'                                     => 'kernel/classes/customtags/expcustomtagtranslations.php',
