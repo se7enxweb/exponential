@@ -597,8 +597,11 @@ still held by another program is named with its process.
 `restart` rebuilds the engine archive first (the running server is left alone if
 that fails), stops as above, starts, and reports success only when every
 instance has a **new** parent and the HTTP port answers a request
-(`GET /Q/health`, any status) within 30 seconds. Otherwise it fails with a
-message and a non-zero exit. Because the stop finds processes without the pid
+(`GET /Q/health`, any status) within `[ControlSettings] StartTimeout` seconds
+(default 120, 5 to 3600). A new parent binds its ports before its warm-up and
+answers only after it, so the time has to cover the warm-up of every instance;
+the wait ends as soon as the server answers, or when no new parent is left.
+Otherwise it fails with a message that names the setting, and a non-zero exit. Because the stop finds processes without the pid
 files, a restart interrupted half-way -- a caller's timeout between "stopped" and
 "started" -- is finished by the next `restart`, and a `start` that finds an
 instance without its parent ends the leftovers first. A `start` never ends a
