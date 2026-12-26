@@ -13,7 +13,7 @@
  *  CT-07  a stored alias renders through its tag with its old attribute names; the schema accepts it on input
  *  CT-08  input: a nesting rule broken is reported; tags that are not library tags pass unchanged
  *  CT-09  the output context: siteaccess setting, push/pop, run()
- *  CT-10  a large library: the schema reads the attributes of a custom tag when it is used, with the same answers
+ *  CT-10  45,000 listed tags: Schema['custom']['customAttributes'] is the same full array as before, from the cache
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
