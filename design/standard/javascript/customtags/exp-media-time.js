@@ -40,6 +40,12 @@
         return parts.reduce(function (sum, n) { return sum * 60 + n; }, 0);
     }
 
+    // The text of a cue without its markup (<v Name>, <i>) and with its entities decoded; the parsed document is
+    // inert: it runs no script and loads nothing
+    function plain(markup) {
+        return (new DOMParser().parseFromString(markup, "text/html").body.textContent || "").trim();
+    }
+
     function transcript(box) {
         var player = target(box);
         if (!player || !window.fetch) {
@@ -52,7 +58,7 @@
             text.replace(/\r/g, "").split("\n\n").forEach(function (block) {
                 var m = block.match(/(\d[\d:.]*)\s+-->\s+(\d[\d:.]*)[^\n]*\n([\s\S]+)/);
                 if (m) {
-                    cues.push({ start: seconds(m[1]), end: seconds(m[2]), text: m[3].replace(/<[^>]+>/g, "").trim() });
+                    cues.push({ start: seconds(m[1]), end: seconds(m[2]), text: plain(m[3]) });
                 }
             });
             if (!cues.length) {
