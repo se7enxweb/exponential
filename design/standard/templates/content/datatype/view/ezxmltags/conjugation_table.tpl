@@ -1,0 +1,7 @@
+{* Library tag conjugation_table (content.ini [conjugation_table], data family): The forms of a verb by person in one or more tenses, such as for a language course.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/conjugation_table.md). Override per design. *}
+<figure class="exp-tag exp-tag-conjugation-table exp-tag-data exp-tag-data--table" data-exp-tag="conjugation_table"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<figcaption class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</figcaption>{/if}
+<table class="exp-tag-data__table" lang="{$customtag.attr.lang}"><thead><tr><th scope="col">{'Person'|i18n( 'content/customtags' )}</th>{foreach $customtag.value.series|explode( ',' ) as $cj_t}<th scope="col">{$cj_t|trim|wash}</th>{/foreach}</tr></thead><tbody>{def $r_p=array() $r_l='' $r_v=array()}{foreach $customtag.value.data|explode( ';' ) as $r_row}{if $r_row|trim|ne( '' )}{set $r_p=$r_row|explode( '=' ) $r_l=$r_p[0]|trim $r_v=array()}{if is_set( $r_p[1] )}{foreach $r_p[1]|explode( ',' ) as $r_x}{set $r_v=$r_v|append( $r_x|trim )}{/foreach}{/if}<tr><th scope="row">{$r_l|wash}</th>{foreach $r_v as $cj_f}<td>{$cj_f|wash}</td>{/foreach}</tr>{/if}{/foreach}{undef $r_p $r_l $r_v}</tbody></table>
+{if $content|trim|ne( '' )}<div class="exp-tag-data__note">{$content}</div>{/if}
+</figure>{$customtag.assets}

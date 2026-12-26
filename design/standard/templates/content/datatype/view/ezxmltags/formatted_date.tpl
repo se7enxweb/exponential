@@ -1,0 +1,5 @@
+{* Library tag formatted_date (content.ini [formatted_date], data family): An inline date written in the reader-facing format of the site language, machine readable for search engines.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/formatted_date.md). Override per design. *}
+<time class="exp-tag exp-tag-formatted-date exp-tag-data exp-tag-data--inline" data-exp-tag="formatted_date" datetime="{$customtag.attr.date}">
+{if $customtag.value.format|eq( 'short' )}{$customtag.value.date.timestamp|l10n( 'shortdate' )}{elseif $customtag.value.format|eq( 'weekday' )}{$customtag.value.date.timestamp|datetime( 'custom', '%l, ' )}{$customtag.value.date.timestamp|l10n( 'date' )}{elseif $customtag.value.format|eq( 'year' )}{$customtag.value.date.timestamp|datetime( 'custom', '%Y' )}{elseif $customtag.value.format|eq( 'month' )}{$customtag.value.date.timestamp|datetime( 'custom', '%F %Y' )}{else}{$customtag.value.date.timestamp|l10n( 'date' )}{/if}
+</time>{$customtag.assets}

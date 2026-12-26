@@ -1,0 +1,3 @@
+{* Library tag clause (content.ini [clause], family layout): a numbered clause of a contract, policy or statute.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-clause" data-exp-tag="clause"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}><p class="exp-tag-clause__title"{if $customtag.attr.title|ne( '' )} id="{$customtag.id}"{/if}>{if $customtag.attr.number|ne( '' )}<span class="exp-tag-clause__number">{$customtag.attr.number}</span> {/if}{$customtag.attr.title}</p><div class="exp-tag-clause__body">{$content}</div></section>{$customtag.assets}

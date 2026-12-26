@@ -1,0 +1,14 @@
+{* Library tag recipe (content.ini [recipe], data family): A recipe with times, servings, category and cuisine; ingredients and steps go inside, marked up as a schema.org Recipe.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/recipe.md). Override per design. *}
+<article class="exp-tag exp-tag-recipe exp-tag-data exp-tag-data--record" data-exp-tag="recipe"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if} itemscope itemtype="https://schema.org/Recipe">
+{if $customtag.attr.title|ne( '' )}<h3 class="exp-tag-data__title" id="{$customtag.id}" itemprop="name">{$customtag.attr.title}</h3>{/if}
+{if or( $customtag.attr.prep_time|ne( '' ), $customtag.attr.cook_time|ne( '' ), $customtag.attr.servings|ne( '' ), $customtag.attr.category|ne( '' ), $customtag.attr.cuisine|ne( '' ), $customtag.attr.diet|ne( '' ) )}<dl class="exp-tag-data__fields">
+{if $customtag.attr.prep_time|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--prep-time"><dt>{'Preparation time in minutes'|i18n( 'content/customtags' )}</dt><dd><meta itemprop="prepTime" content="PT{$customtag.attr.prep_time}M">{$customtag.attr.prep_time} {'min'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.cook_time|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--cook-time"><dt>{'Cooking time in minutes'|i18n( 'content/customtags' )}</dt><dd><meta itemprop="cookTime" content="PT{$customtag.attr.cook_time}M">{$customtag.attr.cook_time} {'min'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.servings|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--servings"><dt>{'Servings'|i18n( 'content/customtags' )}</dt><dd itemprop="recipeYield">{$customtag.attr.servings}</dd></div>{/if}
+{if $customtag.attr.category|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--category"><dt>{'Category'|i18n( 'content/customtags' )}</dt><dd itemprop="recipeCategory">{$customtag.attr.category}</dd></div>{/if}
+{if $customtag.attr.cuisine|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--cuisine"><dt>{'Cuisine'|i18n( 'content/customtags' )}</dt><dd itemprop="recipeCuisine">{$customtag.attr.cuisine}</dd></div>{/if}
+{if $customtag.attr.diet|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--diet"><dt>{'Diet'|i18n( 'content/customtags' )}</dt><dd itemprop="suitableForDiet">{if $customtag.value.diet|eq( '' )}{'None'|i18n( 'content/customtags' )}{/if}{if $customtag.value.diet|eq( 'vegetarian' )}{'Vegetarian'|i18n( 'content/customtags' )}{/if}{if $customtag.value.diet|eq( 'vegan' )}{'Vegan'|i18n( 'content/customtags' )}{/if}{if $customtag.value.diet|eq( 'glutenfree' )}{'Gluten free'|i18n( 'content/customtags' )}{/if}{if $customtag.value.diet|eq( 'lowlactose' )}{'Low lactose'|i18n( 'content/customtags' )}{/if}</dd></div>{/if}
+</dl>{/if}
+<div class="exp-tag-data__body">{$content}</div>
+</article>{$customtag.assets}

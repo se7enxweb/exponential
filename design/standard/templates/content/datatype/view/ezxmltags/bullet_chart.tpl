@@ -1,0 +1,10 @@
+{* Library tag bullet_chart (content.ini [bullet_chart], data family): Shows one measure against its target and against bands for poor, satisfactory and good.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/bullet_chart.md). Override per design. *}
+<figure class="exp-tag exp-tag-bullet-chart exp-tag-data exp-tag-data--chart" data-exp-tag="bullet_chart"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<figcaption class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</figcaption>{/if}
+{def $bu_max=max( 1, $customtag.value.max, $customtag.value.value, $customtag.value.target )}
+<svg class="exp-tag-chart__track exp-tag-chart__track--wide" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><rect class="exp-tag-chart__band exp-tag-chart__band--3" x="0" y="0" width="100" height="12"/>{if $customtag.attr.satisfactory|ne( '' )}<rect class="exp-tag-chart__band exp-tag-chart__band--2" x="0" y="0" width="{div( mul( $customtag.value.satisfactory, 100 ), $bu_max )}" height="12"/>{/if}{if $customtag.attr.poor|ne( '' )}<rect class="exp-tag-chart__band exp-tag-chart__band--1" x="0" y="0" width="{div( mul( $customtag.value.poor, 100 ), $bu_max )}" height="12"/>{/if}<rect class="exp-tag-chart__bar exp-tag-chart__seg--0" x="0" y="4" width="{div( mul( max( 0, $customtag.value.value ), 100 ), $bu_max )}" height="4"/>{if $customtag.attr.target|ne( '' )}<rect class="exp-tag-chart__target" x="{max( 0, sub( div( mul( $customtag.value.target, 100 ), $bu_max ), 0.5 ) )}" y="1" width="1" height="10"/>{/if}</svg>
+<p class="exp-tag-chart__value">{'Measure'|i18n( 'content/customtags' )}: {$customtag.attr.value}{if $customtag.attr.unit|ne( '' )} {$customtag.attr.unit}{/if}{if $customtag.attr.target|ne( '' )} · {'Target'|i18n( 'content/customtags' )}: {$customtag.attr.target}{if $customtag.attr.unit|ne( '' )} {$customtag.attr.unit}{/if}{/if}</p>
+{undef $bu_max}
+{if $content|trim|ne( '' )}<div class="exp-tag-data__note">{$content}</div>{/if}
+</figure>{$customtag.assets}

@@ -1,0 +1,3 @@
+{* Library tag chapter_opener (content.ini [chapter_opener], family layout): the opening of a chapter with its number, title and subtitle.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<header class="exp-tag exp-tag-chapter-opener" data-exp-tag="chapter_opener">{if $customtag.attr.number|ne( '' )}<p class="exp-tag-chapter-opener__number">{'Chapter'|i18n( 'design/standard/content/datatype/customtag' )} {$customtag.attr.number}</p>{/if}<h2 class="exp-tag-chapter-opener__title">{$customtag.attr.title}</h2>{if $customtag.attr.subtitle|ne( '' )}<p class="exp-tag-chapter-opener__subtitle" role="doc-subtitle">{$customtag.attr.subtitle}</p>{/if}</header>{$customtag.assets}

@@ -1,0 +1,3 @@
+{* Library tag expected_result (content.ini [expected_result], family layout): what the reader should see after a step, so they can check they got it right.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-expected-result" data-exp-tag="expected_result" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-expected-result__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Result'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-expected-result__body">{$content}</div></div>{$customtag.assets}

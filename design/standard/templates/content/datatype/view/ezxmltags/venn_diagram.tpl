@@ -1,0 +1,8 @@
+{* Library tag venn_diagram (content.ini [venn_diagram], data family): Shows how two groups overlap: the members of each group and of both.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/venn_diagram.md). Override per design. *}
+<figure class="exp-tag exp-tag-venn-diagram exp-tag-data exp-tag-data--chart" data-exp-tag="venn_diagram"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<figcaption class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</figcaption>{/if}
+<svg class="exp-tag-chart__plot exp-tag-chart__plot--venn" viewBox="0 0 120 70" aria-hidden="true" focusable="false"><circle class="exp-tag-chart__venn exp-tag-chart__seg--0" cx="45" cy="35" r="30"/><circle class="exp-tag-chart__venn exp-tag-chart__seg--1" cx="75" cy="35" r="30"/><text class="exp-tag-chart__venn-text" x="30" y="38">{$customtag.attr.a_count}</text><text class="exp-tag-chart__venn-text" x="60" y="38">{$customtag.attr.both_count}</text><text class="exp-tag-chart__venn-text" x="90" y="38">{$customtag.attr.b_count}</text></svg>
+<ul class="exp-tag-chart__legend"><li><span class="exp-tag-chart__swatch exp-tag-chart__seg--0" aria-hidden="true"></span>{'Only %name'|i18n( 'content/customtags', , hash( '%name', $customtag.attr.a_label ) )}: {$customtag.attr.a_count}</li><li><span class="exp-tag-chart__swatch exp-tag-chart__seg--1" aria-hidden="true"></span>{'Only %name'|i18n( 'content/customtags', , hash( '%name', $customtag.attr.b_label ) )}: {$customtag.attr.b_count}</li><li>{'Both'|i18n( 'content/customtags' )}: {$customtag.attr.both_count}</li></ul>
+{if $content|trim|ne( '' )}<div class="exp-tag-data__note">{$content}</div>{/if}
+</figure>{$customtag.assets}

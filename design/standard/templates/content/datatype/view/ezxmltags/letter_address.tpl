@@ -1,0 +1,3 @@
+{* Library tag letter_address (content.ini [letter_address], family layout): the address of the recipient at the top of a letter, one line per part.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<p class="exp-tag exp-tag-letter-address" data-exp-tag="letter_address">{$customtag.attr.recipient}{if $customtag.attr.company|ne( '' )}<br />{$customtag.attr.company}{/if}{if $customtag.attr.street|ne( '' )}<br />{$customtag.attr.street}{/if}{if or( $customtag.attr.postal_code|ne( '' ), $customtag.attr.city|ne( '' ) )}<br />{$customtag.attr.postal_code} {$customtag.attr.city}{/if}{if $customtag.attr.country|ne( '' )}<br />{$customtag.attr.country}{/if}</p>{$customtag.assets}

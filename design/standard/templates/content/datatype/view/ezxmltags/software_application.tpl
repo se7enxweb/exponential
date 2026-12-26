@@ -1,0 +1,14 @@
+{* Library tag software_application (content.ini [software_application], data family): An application with its category, operating systems, version, license and price, marked up as a schema.org SoftwareApplication.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/software_application.md). Override per design. *}
+<article class="exp-tag exp-tag-software-application exp-tag-data exp-tag-data--record" data-exp-tag="software_application"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<h3 class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</h3>{/if}
+{if or( $customtag.attr.category|ne( '' ), $customtag.attr.os|ne( '' ), $customtag.attr.version|ne( '' ), $customtag.attr.license|ne( '' ), $customtag.attr.price|ne( '' ), $customtag.attr.url|ne( '' ) )}<dl class="exp-tag-data__fields">
+{if $customtag.attr.category|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--category"><dt>{'Category'|i18n( 'content/customtags' )}</dt><dd>{if $customtag.value.category|eq( 'BusinessApplication' )}{'Business'|i18n( 'content/customtags' )}{/if}{if $customtag.value.category|eq( 'DeveloperApplication' )}{'Development'|i18n( 'content/customtags' )}{/if}{if $customtag.value.category|eq( 'EducationalApplication' )}{'Education'|i18n( 'content/customtags' )}{/if}{if $customtag.value.category|eq( 'GameApplication' )}{'Game'|i18n( 'content/customtags' )}{/if}{if $customtag.value.category|eq( 'MultimediaApplication' )}{'Multimedia'|i18n( 'content/customtags' )}{/if}{if $customtag.value.category|eq( 'UtilitiesApplication' )}{'Utility'|i18n( 'content/customtags' )}{/if}</dd></div>{/if}
+{if $customtag.attr.os|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--os"><dt>{'Operating systems'|i18n( 'content/customtags' )}</dt><dd>{$customtag.attr.os}</dd></div>{/if}
+{if $customtag.attr.version|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--version"><dt>{'Version'|i18n( 'content/customtags' )}</dt><dd>{$customtag.attr.version}</dd></div>{/if}
+{if $customtag.attr.license|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--license"><dt>{'License'|i18n( 'content/customtags' )}</dt><dd>{$customtag.attr.license}</dd></div>{/if}
+{if $customtag.attr.price|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--price"><dt>{'Price'|i18n( 'content/customtags' )}</dt><dd>{$customtag.attr.price}</dd></div>{/if}
+{if $customtag.attr.url|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--url"><dt>{'Download or website'|i18n( 'content/customtags' )}</dt><dd><a href="{$customtag.attr.url}" rel="noopener">{$customtag.attr.url}</a></dd></div>{/if}
+</dl>{/if}
+<div class="exp-tag-data__body">{$content}</div>
+</article>{$customtag.jsonld}{$customtag.assets}

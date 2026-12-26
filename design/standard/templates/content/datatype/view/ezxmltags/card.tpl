@@ -1,0 +1,3 @@
+{* Library tag card (content.ini [card], family layout): a self-contained card with a heading and text, optionally linked as a whole.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<article class="exp-tag exp-tag-card exp-tag-card--{$customtag.attr.variant}" data-exp-tag="card" aria-labelledby="{$customtag.id}">{if $customtag.attr.eyebrow|ne( '' )}<p class="exp-tag-card__eyebrow">{$customtag.attr.eyebrow}</p>{/if}<h3 class="exp-tag-card__title" id="{$customtag.id}">{if $customtag.attr.url|ne( '' )}<a class="exp-tag-card__link" href="{$customtag.attr.url}">{$customtag.attr.title}</a>{else}{$customtag.attr.title}{/if}</h3><div class="exp-tag-card__body">{$content}</div></article>{$customtag.assets}

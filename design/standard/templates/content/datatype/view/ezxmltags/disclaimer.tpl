@@ -1,0 +1,3 @@
+{* Library tag disclaimer (content.ini [disclaimer], family layout): a disclaimer or legal notice that limits what the text promises.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-disclaimer" data-exp-tag="disclaimer" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-disclaimer__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Disclaimer'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-disclaimer__body">{$content}</div></aside>{$customtag.assets}

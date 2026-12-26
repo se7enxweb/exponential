@@ -1,0 +1,3 @@
+{* Library tag output_visibility (content.ini [output_visibility], family layout): shows a passage only on the web, only in e-mail or only in print, or hides it in one of them.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+{if eq( $customtag.value.show, 'email_only' )}<div class="exp-tag exp-tag-output-visibility exp-tag-output-visibility--show-{$customtag.attr.show}" data-exp-tag="output_visibility" hidden></div>{else}<div class="exp-tag exp-tag-output-visibility exp-tag-output-visibility--show-{$customtag.attr.show}" data-exp-tag="output_visibility">{$content}</div>{/if}{$customtag.assets}

@@ -1,0 +1,10 @@
+{* Library tag change_table (content.ini [change_table], data family): Compares a before and an after value per row and computes the change and the change in percent.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/change_table.md). Override per design. *}
+<figure class="exp-tag exp-tag-change-table exp-tag-data exp-tag-data--table" data-exp-tag="change_table"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<figcaption class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</figcaption>{/if}
+{def $ct_p=array() $ct_v=array() $ct_a=0 $ct_b=0 $ct_s=array()}{if $customtag.value.series|ne( '' )}{set $ct_s=$customtag.value.series|explode( ',' )}{/if}
+<table class="exp-tag-data__table"><thead><tr><th scope="col">{'Label'|i18n( 'content/customtags' )}</th><th scope="col">{if is_set( $ct_s[0] )}{$ct_s[0]|trim|wash}{else}{'Before'|i18n( 'content/customtags' )}{/if}</th><th scope="col">{if is_set( $ct_s[1] )}{$ct_s[1]|trim|wash}{else}{'After'|i18n( 'content/customtags' )}{/if}</th><th scope="col">{'Change'|i18n( 'content/customtags' )}</th></tr></thead><tbody>
+{foreach $customtag.value.data|explode( ';' ) as $ct_row}{if $ct_row|trim|ne( '' )}{set $ct_p=$ct_row|explode( '=' ) $ct_a=0 $ct_b=0}{if is_set( $ct_p[1] )}{set $ct_v=$ct_p[1]|explode( ',' )}{if $ct_v[0]|trim|is_numeric}{set $ct_a=$ct_v[0]|trim|float}{/if}{if and( is_set( $ct_v[1] ), $ct_v[1]|trim|is_numeric )}{set $ct_b=$ct_v[1]|trim|float}{/if}{/if}<tr><th scope="row">{$ct_p[0]|trim|wash}</th><td>{$ct_a} {$customtag.attr.unit}</td><td>{$ct_b} {$customtag.attr.unit}</td><td class="exp-tag-data__change exp-tag-data__change--{if $ct_b|gt( $ct_a )}up{elseif $ct_b|lt( $ct_a )}down{else}same{/if}">{if $ct_b|gt( $ct_a )}+{/if}{sub( $ct_b, $ct_a )}{if $ct_a|ne( 0 )} ({if $ct_b|gt( $ct_a )}+{/if}{div( round( div( mul( sub( $ct_b, $ct_a ), 1000 ), abs( $ct_a ) ) ), 10 )} %){/if}</td></tr>{/if}{/foreach}
+</tbody></table>{undef}
+{if $content|trim|ne( '' )}<div class="exp-tag-data__note">{$content}</div>{/if}
+</figure>{$customtag.assets}

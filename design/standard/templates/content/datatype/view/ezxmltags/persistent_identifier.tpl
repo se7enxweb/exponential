@@ -1,0 +1,5 @@
+{* Library tag persistent_identifier (content.ini [persistent_identifier], data family): An inline DOI, ORCID, ISBN, ISSN, ROR or Handle identifier, linked to its resolver where there is one.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/persistent_identifier.md). Override per design. *}
+<span class="exp-tag exp-tag-persistent-identifier exp-tag-data exp-tag-data--inline" data-exp-tag="persistent_identifier">
+{def $pi_base=''}{if $customtag.value.scheme|eq( 'doi' )}{set $pi_base='https://doi.org/'}{elseif $customtag.value.scheme|eq( 'orcid' )}{set $pi_base='https://orcid.org/'}{elseif $customtag.value.scheme|eq( 'ror' )}{set $pi_base='https://ror.org/'}{elseif $customtag.value.scheme|eq( 'handle' )}{set $pi_base='https://hdl.handle.net/'}{/if}{$customtag.value.scheme|upcase|wash}: {if $pi_base|ne( '' )}<a href="{$pi_base}{$customtag.attr.value}" rel="noopener">{$customtag.attr.value}</a>{else}{$customtag.attr.value}{/if}{undef $pi_base}
+</span>{$customtag.assets}

@@ -1,6 +1,17 @@
 <?php
 /**
- * The template fetch functions of the customtag module: safe media fetches of the media custom tags
+ * The template fetch functions of the customtag module.
+ *
+ *   fetch( 'customtag', 'data', hash( 'url', $url, 'format', 'json', 'path', 'data.items', 'limit', 20 ) )
+ *       rows of an external JSON, CSV or RSS/Atom source for the data family of the custom tag library, read on
+ *       the server through expCustomTagDataSource: https only, hosts of content.ini [CustomTagDataSettings]
+ *       AllowedHosts[] only, with a timeout, a size limit and a cache (doc/eng-us/reference/custom-tags/data/README.md)
+ *
+ *   fetch( 'customtag', 'content_available' )
+ *       true when the content fetch functions can answer (the database is connected); the tags that list the
+ *       site's own content ask it first and show their empty state otherwise
+ *
+ * The media_* functions are the safe media fetches of the media custom tags
  * (expCustomTagMediaFetch). Every function returns only what the current user may read.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -9,6 +20,32 @@
  */
 
 $FunctionList = array();
+
+$FunctionList['data'] = array( 'name' => 'data',
+                               'call_method' => array( 'class' => 'expCustomTagDataSource',
+                                                       'method' => 'fetchData' ),
+                               'parameter_type' => 'standard',
+                               'parameters' => array( array( 'name' => 'url',
+                                                             'type' => 'string',
+                                                             'required' => true ),
+                                                      array( 'name' => 'format',
+                                                             'type' => 'string',
+                                                             'required' => false,
+                                                             'default' => 'json' ),
+                                                      array( 'name' => 'path',
+                                                             'type' => 'string',
+                                                             'required' => false,
+                                                             'default' => '' ),
+                                                      array( 'name' => 'limit',
+                                                             'type' => 'integer',
+                                                             'required' => false,
+                                                             'default' => 0 ) ) );
+
+$FunctionList['content_available'] = array( 'name' => 'content_available',
+                                            'call_method' => array( 'class' => 'expCustomTagDataSource',
+                                                                    'method' => 'fetchContentAvailable' ),
+                                            'parameter_type' => 'standard',
+                                            'parameters' => array() );
 
 $FunctionList['media_image'] = array( 'name' => 'media_image',
                                       'operation_types' => array( 'read' ),

@@ -1,0 +1,3 @@
+{* Library tag update_notice (content.ini [update_notice], family layout): a dated notice that the text was updated, with what changed.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-update-notice" data-exp-tag="update_notice" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-update-notice__title" id="{$customtag.id}">{'Update'|i18n( 'design/standard/content/datatype/customtag' )} <time datetime="{$customtag.attr.date}">{$customtag.attr.date}</time></p><div class="exp-tag-update-notice__body">{$content}</div></aside>{$customtag.assets}

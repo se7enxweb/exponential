@@ -1828,7 +1828,8 @@
       "tests/tests/extension/ezoe/expOEFormulaTextTest.php"
     ],
     "settings/content.ini": [
-      "tests/tests/extension/ezoe/expOEFormulaTextTest.php"
+      "tests/tests/extension/ezoe/expOEFormulaTextTest.php",
+      "tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php"
     ],
     "settings/ezxml.ini": [
       "tests/tests/kernel/datatypes/ezxmltext/eZXMLInputSupplementaryCharactersTest.php",
@@ -3881,6 +3882,22 @@
     ],
     "bin/php/autoloadoverrides.php": [
       "tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php"
+    ],
+    "design/standard/templates/content/datatype/view/ezxmltags/*.tpl": [
+      "tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php"
+    ],
+    "design/standard/javascript/customtags/*.js": [
+      "tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php"
+    ],
+    "design/standard/stylesheets/customtags/*.css": [
+      "tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php"
+    ],
+    "kernel/classes/customtags/expcustomtagdatasource.php": [
+      "tests/tests/kernel/classes/customtags/expCustomTagDataSourceTest.php",
+      "tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php"
+    ],
+    "kernel/customtag/function_definition.php": [
+      "tests/tests/kernel/classes/customtags/expCustomTagDataSourceTest.php"
     ]
   },
   "generated": {

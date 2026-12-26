@@ -1,0 +1,15 @@
+{* Library tag nutrition_facts (content.ini [nutrition_facts], data family): The nutrition facts of a serving: energy, fat, carbohydrates, sugar, protein, fiber and salt.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/nutrition_facts.md). Override per design. *}
+<section class="exp-tag exp-tag-nutrition-facts exp-tag-data exp-tag-data--record" data-exp-tag="nutrition_facts" itemprop="nutrition" itemscope itemtype="https://schema.org/NutritionInformation">
+{if or( $customtag.attr.serving|ne( '' ), $customtag.attr.calories|ne( '' ), $customtag.attr.fat|ne( '' ), $customtag.attr.saturated_fat|ne( '' ), $customtag.attr.carbohydrates|ne( '' ), $customtag.attr.sugar|ne( '' ), $customtag.attr.protein|ne( '' ), $customtag.attr.fiber|ne( '' ), $customtag.attr.salt|ne( '' ) )}<dl class="exp-tag-data__fields">
+{if $customtag.attr.serving|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--serving"><dt>{'Serving size'|i18n( 'content/customtags' )}</dt><dd itemprop="servingSize">{$customtag.attr.serving}</dd></div>{/if}
+{if $customtag.attr.calories|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--calories"><dt>{'Energy'|i18n( 'content/customtags' )}</dt><dd itemprop="calories">{$customtag.attr.calories} {'kcal'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.fat|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--fat"><dt>{'Fat'|i18n( 'content/customtags' )}</dt><dd itemprop="fatContent">{$customtag.attr.fat} {'g'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.saturated_fat|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--saturated-fat"><dt>{'Saturated fat'|i18n( 'content/customtags' )}</dt><dd itemprop="saturatedFatContent">{$customtag.attr.saturated_fat} {'g'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.carbohydrates|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--carbohydrates"><dt>{'Carbohydrates'|i18n( 'content/customtags' )}</dt><dd itemprop="carbohydrateContent">{$customtag.attr.carbohydrates} {'g'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.sugar|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--sugar"><dt>{'Sugar'|i18n( 'content/customtags' )}</dt><dd itemprop="sugarContent">{$customtag.attr.sugar} {'g'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.protein|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--protein"><dt>{'Protein'|i18n( 'content/customtags' )}</dt><dd itemprop="proteinContent">{$customtag.attr.protein} {'g'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.fiber|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--fiber"><dt>{'Fiber'|i18n( 'content/customtags' )}</dt><dd itemprop="fiberContent">{$customtag.attr.fiber} {'g'|i18n( 'content/customtags' )}</dd></div>{/if}
+{if $customtag.attr.salt|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--salt"><dt>{'Salt'|i18n( 'content/customtags' )}</dt><dd itemprop="sodiumContent">{$customtag.attr.salt} {'g'|i18n( 'content/customtags' )}</dd></div>{/if}
+</dl>{/if}
+</section>{$customtag.assets}

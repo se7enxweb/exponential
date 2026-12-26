@@ -1488,6 +1488,7 @@ return array(
       'expCustomTagConsentWeather'                                   => 'kernel/classes/customtags/expcustomtagconsentweather.php',
       'expCustomTagContext'                                          => 'kernel/classes/customtags/expcustomtagcontext.php',
       'expCustomTagDataProvider'                                     => 'kernel/classes/customtags/expcustomtagdataprovider.php',
+      'expCustomTagDataSource'                                       => 'kernel/classes/customtags/expcustomtagdatasource.php',
       'expCustomTagDefinition'                                       => 'kernel/classes/customtags/expcustomtagdefinition.php',
       'expCustomTagEscaper'                                          => 'kernel/classes/customtags/expcustomtagescaper.php',
       'expCustomTagMediaFetch'                                       => 'kernel/classes/customtags/expcustomtagmediafetch.php',

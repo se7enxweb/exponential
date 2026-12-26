@@ -1,0 +1,3 @@
+{* Library tag epigraph (content.ini [epigraph], family layout): a short quotation at the start of a text or chapter that sets its theme.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<figure class="exp-tag exp-tag-epigraph" data-exp-tag="epigraph" role="doc-epigraph"><blockquote class="exp-tag-epigraph__text">{$content}</blockquote>{if $customtag.attr.author|ne( '' )}<figcaption class="exp-tag-epigraph__author">{$customtag.attr.author}{if $customtag.attr.source|ne( '' )}, <cite>{$customtag.attr.source}</cite>{/if}</figcaption>{/if}</figure>{$customtag.assets}{$customtag.jsonld}

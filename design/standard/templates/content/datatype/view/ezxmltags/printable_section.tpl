@@ -1,0 +1,3 @@
+{* Library tag printable_section (content.ini [printable_section], family layout): a passage with a button that prints only this passage, such as a form, a recipe card or directions.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-printable-section" data-exp-tag="printable_section"><button type="button" class="exp-tag-printable-section__button" hidden>{if $customtag.attr.label|ne( '' )}{$customtag.attr.label}{else}{'Print this section'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</button><div class="exp-tag-printable-section__body">{$content}</div></div>{$customtag.assets}

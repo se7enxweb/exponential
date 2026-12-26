@@ -1,0 +1,3 @@
+{* Library tag reflection_prompt (content.ini [reflection_prompt], family layout): a question that invites the reader to stop and think about what they read.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-reflection-prompt" data-exp-tag="reflection_prompt" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-reflection-prompt__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Think about it'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-reflection-prompt__body">{$content}</div></aside>{$customtag.assets}

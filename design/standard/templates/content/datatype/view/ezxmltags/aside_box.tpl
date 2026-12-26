@@ -1,0 +1,3 @@
+{* Library tag aside_box (content.ini [aside_box], family layout): related content beside the main text, such as background or a side story.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-aside-box exp-tag-aside-box--position-{$customtag.attr.position}" data-exp-tag="aside_box"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>{if $customtag.attr.title|ne( '' )}<p class="exp-tag-aside-box__title" id="{$customtag.id}">{$customtag.attr.title}</p>{/if}<div class="exp-tag-aside-box__body">{$content}</div></aside>{$customtag.assets}

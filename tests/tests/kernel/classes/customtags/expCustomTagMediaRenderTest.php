@@ -320,6 +320,7 @@ class expCustomTagMediaRenderTest extends eZXMLTextTestCase
         {
             $texts = expCustomTagMediaTexts::all();
             $this->assertSame( expCustomTagMediaTexts::SOURCES, array_keys( $texts ) );
+            unset( $texts['Position'] ); // the German word is spelled the same
             foreach ( $texts as $source => $text )
                 $this->assertNotSame( expCustomTagEscaper::html( $source ), $text, "German of: $source" );
         }

@@ -1,0 +1,3 @@
+{* Library tag terminal_session (content.ini [terminal_session], family layout): commands typed in a terminal and their output, with a prompt before each command.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<figure class="exp-tag exp-tag-terminal-session" data-exp-tag="terminal_session">{if $customtag.attr.title|ne( '' )}<figcaption class="exp-tag-terminal-session__title">{$customtag.attr.title}</figcaption>{/if}<pre class="exp-tag-terminal-session__pre" data-exp-prompt="{$customtag.attr.prompt}"><samp>{$content}</samp></pre></figure>{$customtag.assets}

@@ -474,3 +474,11 @@ Exponential Platform has a separate custom tag library with its own definitions
 reference as a manifest (`share/customtags/manifest.json` for the kernel's own tags), from which the Platform side
 drafts its entries, and `./console exp:customtag:parity` compares the two libraries. Keys, type mapping and the
 release order: [Custom tags on Exponential Platform](../guides/custom-tags-platform-library.md).
+
+## 17. The kernel's tag families
+
+Each family of the kernel library has a page of its own with every tag, its attributes and an example:
+
+- [Data and content](custom-tags/data/README.md) (`Family=data`): charts and tables from typed data or from an external
+  source (`[CustomTagDataSettings]`, `fetch( 'customtag', 'data' )`), figures and progress, structured content with
+  schema.org, dates and times, and lists of the site's own content.

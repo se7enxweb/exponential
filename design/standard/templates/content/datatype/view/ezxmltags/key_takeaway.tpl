@@ -1,0 +1,3 @@
+{* Library tag key_takeaway (content.ini [key_takeaway], family layout): the one point the reader should remember, set apart from the text.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-key-takeaway" data-exp-tag="key_takeaway" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-key-takeaway__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Key takeaway'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-key-takeaway__body">{$content}</div></aside>{$customtag.assets}

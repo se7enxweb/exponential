@@ -494,3 +494,11 @@ Exponential Platform hat eine eigene Custom-Tag-Bibliothek mit eigenen Definitio
 Referenz als Manifest (`share/customtags/manifest.json` für die Tags des Kernels), aus dem die Plattform-Seite ihre
 Einträge entwirft, und `./console exp:customtag:parity` vergleicht beide Bibliotheken. Schlüssel, Typzuordnung und
 Reihenfolge der Veröffentlichungen: [Custom Tags auf Exponential Platform](../anleitungen/custom-tags-plattform-bibliothek.md).
+
+## 17. Die Tag-Familien des Kernels
+
+Jede Familie der Kernel-Bibliothek hat eine eigene Seite mit jedem Tag, seinen Attributen und einem Beispiel:
+
+- [Daten und Inhalte](custom-tags/daten/README.md) (`Family=data`): Diagramme und Tabellen aus typisierten Daten oder
+  aus einer externen Quelle (`[CustomTagDataSettings]`, `fetch( 'customtag', 'data' )`), Kennzahlen und Fortschritt,
+  strukturierte Inhalte mit schema.org, Datum und Zeit sowie Listen der eigenen Inhalte der Website.

@@ -1,0 +1,3 @@
+{* Library tag exercise (content.ini [exercise], family layout): a task for the reader to practise what was explained.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-exercise" data-exp-tag="exercise" aria-labelledby="{$customtag.id}"><p class="exp-tag-exercise__title" id="{$customtag.id}">{'Exercise'|i18n( 'design/standard/content/datatype/customtag' )}{if $customtag.attr.number|ne( '' )} {$customtag.attr.number}{/if}{if $customtag.attr.title|ne( '' )}: {$customtag.attr.title}{/if}</p><div class="exp-tag-exercise__body">{$content}</div></section>{$customtag.assets}

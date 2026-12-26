@@ -1,0 +1,3 @@
+{* Library tag continuation_note (content.ini [continuation_note], family layout): tells the reader where a text continues or where it was continued from.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<p class="exp-tag exp-tag-continuation-note exp-tag-continuation-note--direction-{$customtag.attr.direction}" data-exp-tag="continuation_note">{if eq( $customtag.value.direction, 'continued_from' )}{'Continued from'|i18n( 'design/standard/content/datatype/customtag' )}{else}{'Continued on'|i18n( 'design/standard/content/datatype/customtag' )}{/if} <a href="{$customtag.attr.url}">{$customtag.attr.label}</a></p>{$customtag.assets}

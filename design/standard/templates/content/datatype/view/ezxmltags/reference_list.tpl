@@ -1,0 +1,3 @@
+{* Library tag reference_list (content.ini [reference_list], family layout): the list of sources a text cites.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-reference-list" data-exp-tag="reference_list" role="doc-bibliography" aria-labelledby="{$customtag.id}"><h2 class="exp-tag-reference-list__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'References'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</h2><ol class="exp-tag-reference-list__list">{$content}</ol></section>{$customtag.assets}

@@ -1,0 +1,3 @@
+{* Library tag text_size_control (content.ini [text_size_control], family layout): buttons that let the reader make the text larger or smaller.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-text-size-control" data-exp-tag="text_size_control" role="group" aria-label="{'Text size'|i18n( 'design/standard/content/datatype/customtag' )}" hidden><button type="button" class="exp-tag-text-size-control__button" data-exp-step="-1">A&minus;</button><button type="button" class="exp-tag-text-size-control__button" data-exp-step="0">A</button><button type="button" class="exp-tag-text-size-control__button" data-exp-step="1">A+</button></div>{$customtag.assets}

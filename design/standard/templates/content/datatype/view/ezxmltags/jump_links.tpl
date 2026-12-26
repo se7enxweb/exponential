@@ -1,0 +1,3 @@
+{* Library tag jump_links (content.ini [jump_links], family layout): a short list of links to sections further down the page.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<nav class="exp-tag exp-tag-jump-links" data-exp-tag="jump_links" aria-labelledby="{$customtag.id}"><p class="exp-tag-jump-links__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'On this page'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-jump-links__body">{$content}</div></nav>{$customtag.assets}
