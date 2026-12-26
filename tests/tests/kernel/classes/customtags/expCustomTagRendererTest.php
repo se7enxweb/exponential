@@ -228,19 +228,19 @@ class expCustomTagRendererTest extends eZXMLTextTestCase
 
         // typed values: reported in words, the content is not valid until fixed
         list( , $messages, $valid ) = $this->parse( '<custom name="callout" custom:variant="purple">x</custom>' );
-        $this->assertSame( array( "Custom tag 'callout': The attribute 'variant' must be one of: info, tip, warning, danger, success." ), $messages );
+        $this->assertSame( array( "Custom tag 'callout' at /section/paragraph[1]/custom[1]: The attribute 'variant' must be one of: info, tip, warning, danger, success." ), $messages );
         $this->assertFalse( $valid );
         list( , $messages ) = $this->parse( '<custom name="video_player" custom:url="javascript:alert(1)" custom:start="99999">x</custom>' );
-        $this->assertSame( array( "Custom tag 'video_player': The attribute 'url' is not an allowed address.",
-                                  "Custom tag 'video_player': The attribute 'title' is required.",
-                                  "Custom tag 'video_player': The attribute 'start' must be at most 86400." ), $messages );
+        $this->assertSame( array( "Custom tag 'video_player' at /section/paragraph[1]/custom[1]: The attribute 'url' is not an allowed address.",
+                                  "Custom tag 'video_player' at /section/paragraph[1]/custom[1]: The attribute 'title' is required.",
+                                  "Custom tag 'video_player' at /section/paragraph[1]/custom[1]: The attribute 'start' must be at most 86400." ), $messages );
         list( , $messages, $valid ) = $this->parse( '<custom name="Ausklappbarer_Textabschnitt" custom:Name="Old title">x</custom>' );
         $this->assertSame( array(), $messages, 'a stored alias with its old attribute name is valid' );
         $this->assertTrue( $valid );
 
         // a tag that may hold only text, and one with a list of the custom tags it may hold
         expCustomTagRegistry::replaceInstance( expCustomTagRegistry::fromBlocks( array(
-            'CustomTagSettings' => array( 'AvailableCustomTags' => array( 'factbox', 'quote', 'strike', 'sup' ) ),
+            'CustomTagSettings' => array( 'AvailableCustomTags' => array( 'factbox', 'quote', 'strike', 'sup' ), 'LibraryTagSet' => 'all' ),
             'factbox' => array( 'Label' => 'Box', 'CustomAttributes' => array( 'title' ), 'Contains' => 'block', 'AllowedChildren' => array( 'sup' ) ),
             'quote' => array( 'Label' => 'Quote', 'CustomAttributes' => array( 'author' ), 'Contains' => 'text' ),
         ) ) );
@@ -248,11 +248,11 @@ class expCustomTagRendererTest extends eZXMLTextTestCase
         try
         {
             list( , $messages ) = $this->parse( '<custom name="factbox"><custom name="strike">s</custom></custom>' );
-            $this->assertSame( array( "Custom tag 'factbox' may not contain 'custom:strike'." ), $messages );
+            $this->assertSame( array( "Custom tag 'factbox' at /section/paragraph[1]/custom[1] may not contain 'custom:strike'." ), $messages );
             list( , $messages ) = $this->parse( '<custom name="factbox"><custom name="sup">s</custom></custom>' );
             $this->assertSame( array(), $messages );
             list( , $messages ) = $this->parse( '<custom name="quote">only <strong>text</strong></custom>' );
-            $this->assertSame( array( "Custom tag 'quote' may not contain 'strong'." ), $messages );
+            $this->assertSame( array( "Custom tag 'quote' at /section/paragraph[1]/custom[1] may not contain 'strong'." ), $messages );
         }
         finally
         {
