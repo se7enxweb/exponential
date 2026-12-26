@@ -31047,7 +31047,7 @@ dcb0be529f3de24870b2394d954788b8  tests/bin/ezptestrunner.php
 29c58f3d83542e3994216c46e2998d1d  tests/bootstrap.php
 29513a3dd65d617fb046ffdd009e895f  tests/compat/PHPUnit/TextUI/Configuration/Registry.php
 19ed94c070ef621dc71ea38ddf7c6608  tests/customtags/axe-gallery.mjs
-ff4af7d8d2faa616a5b16ce4ca421847  tests/customtags/gallery.css
+8b996c6b637f1625ccd2c2052413c909  tests/customtags/gallery.css
 bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 59b4689fb7226fd9c820b76ab68d979b  tests/settings/site.ini
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
