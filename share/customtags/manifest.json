@@ -1,0 +1,196 @@
+{
+    "schema": "exponential-custom-tags-manifest/1",
+    "kernel_version": "6.0.15",
+    "tag_count": 3,
+    "tags": {
+        "callout": {
+            "id": "callout",
+            "label": "Callout",
+            "description": "A highlighted note that draws attention to a tip, a warning or other information.",
+            "family": "layout",
+            "since": "6.0.15",
+            "icon": "",
+            "inline": false,
+            "in_default_set": true,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "",
+            "schema_properties": [],
+            "search_text": [
+                "title"
+            ],
+            "outputs": [],
+            "javascript": [],
+            "stylesheets": [],
+            "data_provider": "",
+            "attributes": {
+                "variant": {
+                    "type": "select",
+                    "required": false,
+                    "default": "info",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "info",
+                        "tip",
+                        "warning",
+                        "danger",
+                        "success"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Kind",
+                    "option_labels": []
+                },
+                "title": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 120,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Heading",
+                    "option_labels": []
+                }
+            }
+        },
+        "collapsible_section": {
+            "id": "collapsible_section",
+            "label": "Collapsible section",
+            "description": "A section with a visible summary that the reader opens and closes.",
+            "family": "layout",
+            "since": "6.0.15",
+            "icon": "",
+            "inline": false,
+            "in_default_set": true,
+            "aliases": [
+                "Ausklappbarer_Textabschnitt"
+            ],
+            "attribute_aliases": {
+                "Name": "title"
+            },
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": false,
+            "consent": "",
+            "schema_type": "",
+            "schema_properties": [],
+            "search_text": [
+                "title"
+            ],
+            "outputs": [
+                "email"
+            ],
+            "javascript": [],
+            "stylesheets": [],
+            "data_provider": "",
+            "attributes": {
+                "title": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Summary",
+                    "option_labels": []
+                },
+                "open": {
+                    "type": "boolean",
+                    "required": false,
+                    "default": "false",
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Open at first",
+                    "option_labels": []
+                }
+            }
+        },
+        "video_player": {
+            "id": "video_player",
+            "label": "Video player",
+            "description": "A YouTube or Vimeo video that loads only after the reader chose to, with a link that works without JavaScript.",
+            "family": "media",
+            "since": "6.0.15",
+            "icon": "",
+            "inline": false,
+            "in_default_set": true,
+            "aliases": [],
+            "attribute_aliases": [],
+            "contains": "block",
+            "allowed_children": [],
+            "trusted": false,
+            "interactive": true,
+            "consent": "video",
+            "schema_type": "VideoObject",
+            "schema_properties": {
+                "description": "@content",
+                "embedUrl": "@frame",
+                "name": "title",
+                "url": "@link"
+            },
+            "search_text": [
+                "title"
+            ],
+            "outputs": [],
+            "javascript": [
+                "customtags/exp-consent-facade.js"
+            ],
+            "stylesheets": [],
+            "data_provider": "",
+            "attributes": {
+                "url": {
+                    "type": "url",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [
+                        "https"
+                    ],
+                    "label": "Video address",
+                    "option_labels": []
+                },
+                "title": {
+                    "type": "text",
+                    "required": true,
+                    "default": null,
+                    "min": null,
+                    "max": 200,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Title",
+                    "option_labels": []
+                },
+                "start": {
+                    "type": "number",
+                    "required": false,
+                    "default": null,
+                    "min": 0,
+                    "max": 86400,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Start at (seconds)",
+                    "option_labels": []
+                }
+            }
+        }
+    }
+}

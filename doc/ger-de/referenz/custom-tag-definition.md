@@ -398,3 +398,11 @@ RAD-Assistenten verwendet) schreibt sie für einen neuen Tag als `doc/customtags
    (`images/<id>-dialog.png`, 1440 px breit, heller Modus; die Tags von 6.0.15 bekommen ihre, sobald eine Site 6.0.15
    ausführt).
 6. **Ausgaben**: das HTML von Web, E-Mail und Druck und die API-Struktur (`customTags`).
+
+## 16. Exponential Platform
+
+Exponential Platform hat eine eigene Custom-Tag-Bibliothek mit eigenen Definitionen
+(`se7enxweb/exponential-platform-custom-tags-bundle`). `./console exp:customtag:export` schreibt die Definitionen dieser
+Referenz als Manifest (`share/customtags/manifest.json` für die Tags des Kernels), aus dem die Plattform-Seite ihre
+Einträge entwirft, und `./console exp:customtag:parity` vergleicht beide Bibliotheken. Schlüssel, Typzuordnung und
+Reihenfolge der Veröffentlichungen: [Custom Tags auf Exponential Platform](../anleitungen/custom-tags-plattform-bibliothek.md).

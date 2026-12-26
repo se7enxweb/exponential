@@ -62,6 +62,8 @@ Jeder Befehl von `./console` (`bin/php/console`): Jedes `bin/php/<name>.php` ist
 | [exp:expclusters3migrate](expclusters3migrate.md) | exp:cluster:s3:migrate | Die Dateien der Cluster-Metadaten von der DFS-Freigabe (NFS oder lokal) in den S3-Bucket kopieren; fortsetzbar |
 | [exp:expclusterstatus](expclusterstatus.md) | exp:cluster:status | Der Zustand dieser Installation auf jedem Host aus settings/cluster.ini: Version, PHP, Git-Head, Wartungsmodus und Velocity |
 | [exp:expcontentjob](expcontentjob.md) |  | Inhaltsaufträge ausführen, auflisten, fortsetzen und abbrechen: große Teilbäume stapelweise entfernen und kopieren |
+| [exp:expcustomtagexport](expcustomtagexport.md) | exp:customtag:export | Write the manifest of the custom tag library (JSON, translated labels on request), for the draft generator and the parity check of the Exponential Platform custom tag library |
+| [exp:expcustomtagparity](expcustomtagparity.md) | exp:customtag:parity | Compare the custom tag library with the Exponential Platform custom tag library (exponential:custom-tags:list --json): ids, aliases, inline, attributes, types, options |
 | [exp:expcosmosdbimport](expcosmosdbimport.md) | exp:cosmosdb:import | Die Container einer Azure-Cosmos-DB-for-NoSQL-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren |
 | [exp:expcouchbaseimport](expcouchbaseimport.md) | exp:couchbase:import | Die Sammlungen eines Couchbase-Scope in die Datenbank der Website oder eine Datentabellen-Verbindung importieren |
 | [exp:expcouchdbimport](expcouchdbimport.md) | exp:couchdb:import | Die Dokumente einer Apache-CouchDB-Datenbank in die Datenbank der Website oder eine Datentabellen-Verbindung importieren |

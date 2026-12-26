@@ -275,10 +275,9 @@ when there are any, for CI; `--json` prints the report as JSON. In PHP: `expCust
 - [Upgrade notes: the custom tag library](../bc/6.0/custom-tag-library.md)
 - [Templates for custom tags](../help/designers/templates/custom-tags-templates.md)
 - [Tutorial: a custom tag by hand](../help/extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md)
+- [Custom tags on Exponential Platform: the Platform library and the kernel library](custom-tags-platform-library.md)
 
 ## Coming next
 
 - A node picker with a preview for `node` and `image` attributes in the dialog, the admin4 editor's dialog, and custom
   tag support in the third editor (`exp_oe_tiptap`): the editor work of 6.0.15.
-- `exp:customtag:export-platform`: a command that writes the library's definitions in the configuration format of
-  the Exponential Platform's rich text, so the same tags can be defined there.

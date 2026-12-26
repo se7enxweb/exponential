@@ -31,6 +31,11 @@
   `RichTextCustomTagAttribute`.
 - Added: the [custom tag definition reference](../eng-us/reference/custom-tag-definition.md), the developer guide [Custom tags](../eng-us/guides/custom-tags-developer.md) and the upgrade notes
   [The custom tag library](../eng-us/bc/6.0/custom-tag-library.md), in English and German.
+- Added: `./console exp:customtag:export` writes the manifest of the custom tag library (JSON, byte-stable, translated
+  labels with `--labels`, `--check` compares) and `share/customtags/manifest.json` carries the manifest of the kernel's
+  own tags; `./console exp:customtag:parity` compares the library with the Exponential Platform custom tag library
+  (`se7enxweb/exponential-platform-custom-tags-bundle`). Guide: [Custom tags on Exponential Platform](../eng-us/guides/custom-tags-platform-library.md),
+  in English and German.
 
 ### Updated
 

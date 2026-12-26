@@ -382,3 +382,11 @@ the RAD wizard) writes them for a new tag as `doc/customtags/<id>.md`:
 5. **Inserting it with the online editor**: the steps, the dialog fields of its attributes, and a screenshot of the
    dialog (`images/<id>-dialog.png`, 1440 px wide, light mode; the 6.0.15 tags get theirs once a site runs 6.0.15).
 6. **Outputs**: the HTML of web, e-mail and print, and the API structure (`customTags`).
+
+## 16. Exponential Platform
+
+Exponential Platform has a separate custom tag library with its own definitions
+(`se7enxweb/exponential-platform-custom-tags-bundle`). `./console exp:customtag:export` writes the definitions of this
+reference as a manifest (`share/customtags/manifest.json` for the kernel's own tags), from which the Platform side
+drafts its entries, and `./console exp:customtag:parity` compares the two libraries. Keys, type mapping and the
+release order: [Custom tags on Exponential Platform](../guides/custom-tags-platform-library.md).
