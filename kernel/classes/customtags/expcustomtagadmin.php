@@ -385,27 +385,58 @@ class expCustomTagAdmin
      * Roles are assigned in Roles and policies; this page only shows them.
      *
      * @param string $tag
-     * @return array[] role_id, role, policy_id, function, tags (the Tag limitation, empty for every tag), grants
+     * @return array[] roleRows()
      */
     public static function rolesFor( $tag )
     {
         $db = eZDB::instance();
+        // original_id: the copy of a policy that is being edited, not a policy in force
         $rows = $db->arrayQuery( "SELECT r.id AS role_id, r.name AS role, p.id AS policy_id, p.module_name, p.function_name"
-                               . " FROM ezpolicy p, ezrole r WHERE p.role_id = r.id AND r.version = 0"
+                               . " FROM ezpolicy p, ezrole r WHERE p.role_id = r.id AND r.version = 0 AND p.original_id = 0"
                                . " AND ( p.module_name = '*' OR ( p.module_name = 'customtag' AND p.function_name IN ( '*', 'use' ) ) )"
-                               . " ORDER BY r.name, p.id" );
-        $out = array();
+                               . " ORDER BY r.name, r.id, p.id" );
+        $policies = array();
         foreach ( is_array( $rows ) ? $rows : array() as $row )
         {
-            $tags = array();
+            $row['tags'] = array();
             foreach ( (array)$db->arrayQuery( "SELECT v.value FROM ezpolicy_limitation l, ezpolicy_limitation_value v"
                                             . " WHERE v.limitation_id = l.id AND l.identifier = 'Tag' AND l.policy_id = " . (int)$row['policy_id'] ) as $value )
-                $tags[] = (string)$value['value'];
-            $out[] = array( 'role_id' => (int)$row['role_id'], 'role' => (string)$row['role'], 'policy_id' => (int)$row['policy_id'],
-                            'function' => $row['module_name'] === '*' ? '*/*' : 'customtag/' . $row['function_name'],
-                            'tags' => $tags, 'grants' => !$tags || in_array( (string)$tag, $tags, true ) );
+                $row['tags'][] = (string)$value['value'];
+            $policies[] = $row;
         }
-        return $out;
+        return self::roleRows( $policies, $tag );
+    }
+
+    /**
+     * One row per role from its policies: a role grants the tag when one of its policies does.
+     *
+     * @param array[] $policies role_id, role, module_name, function_name, tags (the Tag limitation, empty for every tag)
+     * @param string $tag
+     * @return array[] role_id, role, function (the policies, comma separated), tags (empty for every tag), grants
+     */
+    public static function roleRows( array $policies, $tag )
+    {
+        $out = array();
+        $every = array();
+        foreach ( $policies as $policy )
+        {
+            $id = (int)$policy['role_id'];
+            $function = $policy['module_name'] === '*' ? '*/*' : 'customtag/' . $policy['function_name'];
+            if ( !isset( $out[$id] ) )
+                $out[$id] = array( 'role_id' => $id, 'role' => (string)$policy['role'], 'function' => array(), 'tags' => array(), 'grants' => false );
+            $out[$id]['function'][$function] = $function;
+            $out[$id]['tags'] = array_merge( $out[$id]['tags'], $policy['tags'] );
+            if ( !$policy['tags'] )
+                $every[$id] = true;
+            if ( !$policy['tags'] || in_array( (string)$tag, $policy['tags'], true ) )
+                $out[$id]['grants'] = true;
+        }
+        foreach ( $out as $id => $row )
+        {
+            $out[$id]['function'] = implode( ', ', $row['function'] );
+            $out[$id]['tags'] = isset( $every[$id] ) ? array() : array_values( array_unique( $row['tags'] ) );
+        }
+        return array_values( $out );
     }
 
     /**
@@ -430,6 +461,32 @@ class expCustomTagAdmin
     }
 
     // ------------------------------------------------------------------------------------------------ preview
+
+    /**
+     * The style sheets of a list that exist in a design, each once, in the order of the list.
+     *
+     * @param array $files names below stylesheets/ (design.ini CSSFileList[], FrontendCSSFileList[])
+     * @param string[] $bases the design directories (eZTemplateDesignResource::allDesignBases())
+     * @return string[]
+     */
+    public static function existingStyleSheets( array $files, array $bases )
+    {
+        $out = array();
+        foreach ( $files as $file )
+        {
+            if ( !is_string( $file ) || $file === '' || in_array( $file, $out, true ) )
+                continue;
+            foreach ( $bases as $base )
+            {
+                if ( is_file( $base . '/stylesheets/' . $file ) )
+                {
+                    $out[] = $file;
+                    break;
+                }
+            }
+        }
+        return $out;
+    }
 
     /**
      * The value of each attribute for a preview: the value given when it is valid, else the default, else a

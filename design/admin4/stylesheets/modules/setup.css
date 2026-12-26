@@ -1542,6 +1542,7 @@ label.a4-package-option-label {
    two frames side by side, light and dark, and one above the other on a narrow window */
 .a4-setup-customtag-previews { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a4-space-3); }
 .a4-setup-customtag-preview { margin: 0; min-width: 0; }
+.a4-setup-customtag-preview > figcaption { display: flex; align-items: center; gap: var(--a4-space-1); margin-bottom: var(--a4-space-1); }
 .a4-setup-customtag-frame { display: block; width: 100%; min-height: 16rem; border: 1px solid var(--a4-line); border-radius: var(--a4-radius-s); background: var(--a4-soft); }
 .a4-setup-customtag-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
 @media (max-width: 960px) {

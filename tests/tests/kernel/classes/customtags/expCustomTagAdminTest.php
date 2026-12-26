@@ -255,6 +255,56 @@ class expCustomTagAdminTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( '<custom name="note">Note</custom>', $inline );
     }
 
+    /** CA-10: the preview links only the style sheets the siteaccess's design has */
+    public function testPreviewStyleSheetsExistInTheDesign()
+    {
+        mkdir( $this->root . 'design/site/stylesheets/libs', 0775, true );
+        mkdir( $this->root . 'design/standard/stylesheets', 0775, true );
+        touch( $this->root . 'design/site/stylesheets/libs/icons.css' );
+        touch( $this->root . 'design/site/stylesheets/main.css' );
+        touch( $this->root . 'design/standard/stylesheets/customtags-preview.css' );
+        $bases = array( $this->root . 'design/site', $this->root . 'design/standard' );
+        $this->assertSame( array( 'main.css', 'libs/icons.css', 'customtags-preview.css' ), expCustomTagAdmin::existingStyleSheets(
+            array( 'main.css', 'missing.css', '', array(), 'libs/icons.css', 'libs', 'main.css', 'customtags-preview.css' ), $bases ) );
+        $this->assertSame( array(), expCustomTagAdmin::existingStyleSheets( array( 'main.css' ), array( $this->root . 'design/standard' ) ) );
+    }
+
+    /** CA-11: another siteaccess loaded in the same request gets its own design directories */
+    public function testDesignBasesAreForgottenWithTheDesignSettings()
+    {
+        $names = array( 'eZTemplateDesignResourceBases', 'eZTemplateDesignSetting' );
+        $before = array_intersect_key( $GLOBALS, array_flip( $names ) );
+        try
+        {
+            $GLOBALS['eZTemplateDesignResourceBases'] = array( 'design/admin' );
+            eZTemplateDesignResource::clearInMemoryCache();
+            $this->assertArrayNotHasKey( 'eZTemplateDesignResourceBases', $GLOBALS );
+        }
+        finally
+        {
+            foreach ( $names as $name )
+            {
+                unset( $GLOBALS[$name] );
+                if ( array_key_exists( $name, $before ) )
+                    $GLOBALS[$name] = $before[$name];
+            }
+        }
+    }
+
+    /** CA-12: a role with several policies is one row */
+    public function testRolesAreListedOnce()
+    {
+        $policy = array( 'role_id' => '2', 'role' => 'Administrator', 'module_name' => '*', 'function_name' => '*', 'tags' => array() );
+        $editor = array( 'role_id' => '5', 'role' => 'Editor', 'module_name' => 'customtag', 'function_name' => 'use' );
+        $rows = expCustomTagAdmin::roleRows( array( $policy, $policy, $editor + array( 'tags' => array( 'box' ) ), $editor + array( 'tags' => array( 'note', 'box' ) ) ), 'note' );
+        $this->assertSame( array(
+            array( 'role_id' => 2, 'role' => 'Administrator', 'function' => '*/*', 'tags' => array(), 'grants' => true ),
+            array( 'role_id' => 5, 'role' => 'Editor', 'function' => 'customtag/use', 'tags' => array( 'box', 'note' ), 'grants' => true ) ), $rows );
+        $this->assertFalse( expCustomTagAdmin::roleRows( array( $editor + array( 'tags' => array( 'box' ) ) ), 'banner' )[0]['grants'] );
+        $all = expCustomTagAdmin::roleRows( array( $editor + array( 'tags' => array( 'box' ) ), array( 'function_name' => '*', 'tags' => array() ) + $editor ), 'banner' );
+        $this->assertSame( array( 'customtag/use, customtag/*', array(), true ), array( $all[0]['function'], $all[0]['tags'], $all[0]['grants'] ) );
+    }
+
     /** CA-09 */
     public function testViewsPolicyAndMenu()
     {

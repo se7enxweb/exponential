@@ -64,7 +64,8 @@ class Preview extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'theme', $theme );
         $tpl->setVariable( 'lang', (string)\eZLocale::instance()->httpLocaleCode() );
         $tpl->setVariable( 'errors', $sample['errors'] );
-        $tpl->setVariable( 'stylesheets', array_values( array_unique( array_filter( $stylesheets, 'is_string' ) ) ) );
+        // a list of design.ini can name files of another design: only those this siteaccess's design has
+        $tpl->setVariable( 'stylesheets', \expCustomTagAdmin::existingStyleSheets( $stylesheets, \eZTemplateDesignResource::allDesignBases() ) );
         header( 'X-Robots-Tag: noindex' );
         $Result = array();
         $Result['content'] = $tpl->fetch( 'design:customtag/preview.tpl' );

@@ -64,13 +64,13 @@
             <div class="a4-actions a4-field-wide"><button type="submit" class="a4-btn" data-customtag-refresh="1"><span class="a4-icon a4-bi-eye" aria-hidden="true"></span>{'Show the preview'|i18n( 'design/admin/customtag' )}</button></div>
         </form>
         <div class="a4-setup-customtag-previews">
-            <figure class="a4-figure a4-setup-customtag-preview">
-                <iframe class="a4-setup-customtag-frame" name="exp-customtag-preview-light" title="{'Preview in light mode'|i18n( 'design/admin/customtag' )|wash}" src={concat( $preview, '/(theme)/light' )|ezurl} loading="lazy"></iframe>
+            <figure class="a4-setup-customtag-preview">
                 <figcaption class="a4-embed-caption"><span class="a4-icon a4-bi-sun" aria-hidden="true"></span>{'Light'|i18n( 'design/admin/customtag' )}</figcaption>
+                <iframe class="a4-setup-customtag-frame" name="exp-customtag-preview-light" title="{'Preview in light mode'|i18n( 'design/admin/customtag' )|wash}" src={concat( $preview, '/(theme)/light' )|ezurl} loading="lazy"></iframe>
             </figure>
-            <figure class="a4-figure a4-setup-customtag-preview">
-                <iframe class="a4-setup-customtag-frame" name="exp-customtag-preview-dark" title="{'Preview in dark mode'|i18n( 'design/admin/customtag' )|wash}" src={concat( $preview, '/(theme)/dark' )|ezurl} loading="lazy"></iframe>
+            <figure class="a4-setup-customtag-preview">
                 <figcaption class="a4-embed-caption"><span class="a4-icon a4-bi-moon" aria-hidden="true"></span>{'Dark'|i18n( 'design/admin/customtag' )}</figcaption>
+                <iframe class="a4-setup-customtag-frame" name="exp-customtag-preview-dark" title="{'Preview in dark mode'|i18n( 'design/admin/customtag' )|wash}" src={concat( $preview, '/(theme)/dark' )|ezurl} loading="lazy"></iframe>
             </figure>
         </div>
     </div>
@@ -80,16 +80,16 @@
 <section class="a4-card a4-section" aria-labelledby="customtag-definition">
     <div class="a4-card-head"><h2 class="a4-h3 a4-card-title" id="customtag-definition">{'Definition'|i18n( 'design/admin/customtag' )}</h2></div>
     <div class="a4-card-body">
-        <dl class="a4-facts is-rows">
-            <dt>{'Family'|i18n( 'design/admin/customtag' )}</dt><dd>{include uri='design:customtag/family_text.tpl' family=$tag.family}</dd>
-            {if $tag.since}<dt>{'Since'|i18n( 'design/admin/customtag' )}</dt><dd>{$tag.since|wash}</dd>{/if}
-            <dt>{'Placement'|i18n( 'design/admin/customtag' )}</dt><dd>{if $tag.inline}{'inline'|i18n( 'design/admin/customtag' )}{else}{'block'|i18n( 'design/admin/customtag' )}{/if}{if $tag.contains}, {'contains: %contains'|i18n( 'design/admin/customtag',, hash( '%contains', $tag.contains ) )|wash}{/if}</dd>
-            <dt>{'Default set'|i18n( 'design/admin/customtag' )}</dt><dd>{if $tag.default_set}{'Yes'|i18n( 'design/admin/customtag' )}{else}{'No'|i18n( 'design/admin/customtag' )}{/if}</dd>
-            <dt>{'Outputs'|i18n( 'design/admin/customtag' )}</dt><dd>{$tag.outputs|implode( ', ' )|wash}</dd>
-            {if $tag.aliases|count}<dt>{'Also stored as'|i18n( 'design/admin/customtag' )}</dt><dd>{$tag.aliases|implode( ', ' )|wash}</dd>{/if}
-            {if $tag.consent}<dt>{'Consent facade'|i18n( 'design/admin/customtag' )}</dt><dd>{$tag.consent|wash}</dd>{/if}
-            {if $tag.schema_type}<dt>schema.org</dt><dd>{$tag.schema_type|wash}</dd>{/if}
-            {if $tag.trusted}<dt>{'Trusted'|i18n( 'design/admin/customtag' )}</dt><dd>{'Writes raw HTML; storing it needs customtag/trusted.'|i18n( 'design/admin/customtag' )}</dd>{/if}
+        <dl class="a4-facts">
+            <div class="a4-field-wide"><dt>{'Family'|i18n( 'design/admin/customtag' )}</dt><dd>{include uri='design:customtag/family_text.tpl' family=$tag.family}</dd></div>
+            {if $tag.since}<div class="a4-field-wide"><dt>{'Since'|i18n( 'design/admin/customtag' )}</dt><dd>{$tag.since|wash}</dd></div>{/if}
+            <div class="a4-field-wide"><dt>{'Placement'|i18n( 'design/admin/customtag' )}</dt><dd>{if $tag.inline}{'inline'|i18n( 'design/admin/customtag' )}{else}{'block'|i18n( 'design/admin/customtag' )}{/if}{if $tag.contains}, {'contains: %contains'|i18n( 'design/admin/customtag',, hash( '%contains', $tag.contains ) )|wash}{/if}</dd></div>
+            <div class="a4-field-wide"><dt>{'Default set'|i18n( 'design/admin/customtag' )}</dt><dd>{if $tag.default_set}{'Yes'|i18n( 'design/admin/customtag' )}{else}{'No'|i18n( 'design/admin/customtag' )}{/if}</dd></div>
+            <div class="a4-field-wide"><dt>{'Outputs'|i18n( 'design/admin/customtag' )}</dt><dd>{$tag.outputs|implode( ', ' )|wash}</dd></div>
+            {if $tag.aliases|count}<div class="a4-field-wide"><dt>{'Also stored as'|i18n( 'design/admin/customtag' )}</dt><dd>{$tag.aliases|implode( ', ' )|wash}</dd></div>{/if}
+            {if $tag.consent}<div class="a4-field-wide"><dt>{'Consent facade'|i18n( 'design/admin/customtag' )}</dt><dd>{$tag.consent|wash}</dd></div>{/if}
+            {if $tag.schema_type}<div class="a4-field-wide"><dt>schema.org</dt><dd>{$tag.schema_type|wash}</dd></div>{/if}
+            {if $tag.trusted}<div class="a4-field-wide"><dt>{'Trusted'|i18n( 'design/admin/customtag' )}</dt><dd>{'Writes raw HTML; storing it needs customtag/trusted.'|i18n( 'design/admin/customtag' )}</dd></div>{/if}
         </dl>
     </div>
     {if $attributes|count}
