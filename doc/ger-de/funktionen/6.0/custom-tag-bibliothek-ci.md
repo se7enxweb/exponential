@@ -101,15 +101,17 @@ Quelltexte, übersetzt im Kontext `content/customtags` des eigenen Katalogs der 
 leer ist, nicht als unfertig oder veraltet markiert ist und die Platzhalter der Quelle behält (`%1`, `%name`);
 eine Sprache ohne Katalog zählt jeden Text als fehlend.
 
-Die Sprachen der Repository-Variable `CUSTOMTAG_TRANSLATIONS_REQUIRED` lassen den Job bei einem fehlenden Text
-scheitern; Vorgabe ist `ger-DE`. Die übrigen Sprachen werden in der Job-Zusammenfassung gezählt und als eine Warnung
-gemeldet. Sobald die maschinell vorübersetzende Übersetzungskette jede Admin-Sprache abdeckt, wird die Variable auf
-`all` gesetzt:
+Jede Admin-Sprache ist gefordert (Entscheidung: Ein Tag gilt erst mit Beschriftungen und Hilfe in allen als fertig).
+Die maschinell vorübersetzende Übersetzungskette füllt die Kataloge: `./console exp:customtag:strings --family=<familie>`
+schreibt die Texte, `./console exp:i18n:draft translate --catalogue=share/translations-customtags` übersetzt sie vor,
+in jede Sprache. Die Repository-Variable `CUSTOMTAG_TRANSLATIONS_REQUIRED` kann die Prüfung auf eine Liste von
+Sprachen lockern (zum Beispiel `ger-DE`); die übrigen werden dann in der Job-Zusammenfassung gezählt und als eine
+Warnung gemeldet:
 
 ```bash
-gh variable set CUSTOMTAG_TRANSLATIONS_REQUIRED --body all -R se7enxweb/exponential
-python3 .github/scripts/customtag_translations.py --require all          # dieselbe Prüfung von Hand
+python3 .github/scripts/customtag_translations.py                        # jede Sprache, wie die CI
 python3 .github/scripts/customtag_translations.py --tags callout,video_player --list-missing 50
+gh variable set CUSTOMTAG_TRANSLATIONS_REQUIRED --body ger-DE -R se7enxweb/exponential   # lockern (nicht die Vorgabe)
 ```
 
 ## Der 45.000-Tag-Rauchtest

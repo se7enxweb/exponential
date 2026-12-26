@@ -100,14 +100,16 @@ strings, translated in the context `content/customtags` of the library's own cat
 which is neither empty nor marked unfinished or obsolete and which keeps the source's placeholders (`%1`, `%name`);
 a locale without a catalogue counts every string as missing.
 
-The locales in the repository variable `CUSTOMTAG_TRANSLATIONS_REQUIRED` fail the job when a string is missing; the
-default is `ger-DE`. The other locales are counted in the job summary and as one warning. Once the machine-drafted
-translation pipeline covers every admin language, the variable is set to `all`:
+Every admin locale is required (decision: a tag counts as done only with its labels and help in all of them). The
+machine-drafted translation pipeline fills the catalogues: `./console exp:customtag:strings --family=<family>` writes
+the strings, `./console exp:i18n:draft translate --catalogue=share/translations-customtags` drafts them into every
+locale. The repository variable `CUSTOMTAG_TRANSLATIONS_REQUIRED` can relax the check to a list of locales (for
+example `ger-DE`); the others are then counted in the job summary and as one warning:
 
 ```bash
-gh variable set CUSTOMTAG_TRANSLATIONS_REQUIRED --body all -R se7enxweb/exponential
-python3 .github/scripts/customtag_translations.py --require all          # the same check by hand
+python3 .github/scripts/customtag_translations.py                        # every locale, as CI
 python3 .github/scripts/customtag_translations.py --tags callout,video_player --list-missing 50
+gh variable set CUSTOMTAG_TRANSLATIONS_REQUIRED --body ger-DE -R se7enxweb/exponential   # relax (not the default)
 ```
 
 ## The 45,000-tag smoke test

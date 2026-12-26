@@ -16,9 +16,9 @@ run checks the whole library.
 
 Every admin locale (each directory of share/translations except untranslated and the source language eng-US) is
 reported; a locale without a catalogue counts every string as missing. The locales of --require (default: the
-environment variable CUSTOMTAG_TRANSLATIONS_REQUIRED, else ger-DE)
-fail the check when a string is missing; "all" requires every locale, the setting for once the machine-drafted
-translation pipeline covers every admin language (decisions 32 and 33). The others are counted as warnings.
+environment variable CUSTOMTAG_TRANSLATIONS_REQUIRED, else "all": every locale, as the translation pipeline
+exp:customtag:strings + exp:i18n:draft fills the catalogues) fail the check when a string is missing; a list such as
+ger-DE requires only those, and the others are then counted as warnings.
 Exit code 1 on a missing string in a required locale.
 """
 
@@ -96,7 +96,7 @@ def catalogue(locale):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    parser.add_argument('--require', default=os.environ.get('CUSTOMTAG_TRANSLATIONS_REQUIRED') or 'ger-DE')
+    parser.add_argument('--require', default=os.environ.get('CUSTOMTAG_TRANSLATIONS_REQUIRED') or 'all')
     parser.add_argument('--family', default='')
     parser.add_argument('--tags', help='only these tags (comma separated; a pull request checks the tags it changes)')
     parser.add_argument('--summary')

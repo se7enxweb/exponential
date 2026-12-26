@@ -11,10 +11,10 @@ bc0e813ae82b679a29bca8f2e79cfd2b  .github/PULL_REQUEST_TEMPLATE.md
 8fe2fdb4518283799c82843714155961  .github/dependabot.yml
 615b46b2d4c1115974bae173147c099f  .github/scripts/ci_health_report.py
 c6933944d7163d3844ee0a344f3547e8  .github/scripts/customtag_select.py
-8779120f95a463c05cbb00afa75d2311  .github/scripts/customtag_translations.py
+1d17735615e82acfc889c5938a5ddeea  .github/scripts/customtag_translations.py
 97744f968bee29d5f51e33e0ee6d081f  .github/workflows/ci-health.yml
 535040d1b5274ef45de36d58436ed63a  .github/workflows/codeql.yml
-052fcd3568555b2bf95b7f90cd0dcd67  .github/workflows/customtags.yml
+78c08ce3dc362bed480e3e4fdd8dc8f5  .github/workflows/customtags.yml
 b01aeb0e279572ac4b23ece36022f3fc  .github/workflows/manifest.yml
 da95c25de5cf680a0401729bea98f9e7  .github/workflows/mongowire.yml
 e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
@@ -3679,7 +3679,7 @@ a4048f8ac59e8dfa64b8412d8b751c1f  doc/changelogs/6.0/6.0.6.md
 47413b72481c822a7a6b621d984e9a62  doc/changelogs/6.0/6.0.8.md
 610b48c7a8a5bad574fbee57d4ec8ea0  doc/changelogs/6.0/6.0.9.md
 406db7d7822370489aedaea8e3e829d0  doc/changelogs/6.0/unreleased/README.md
-d915c7c1dbb4e151bdcf8732bbb7167f  doc/changelogs/6.0/unreleased/customtags-ci-gates.md
+3306d8734c543db917681817294afa1f  doc/changelogs/6.0/unreleased/customtags-ci-gates.md
 16e70da72703957885d94fd2f97a0a25  doc/changelogs/README.md
 0c1895951409ad84bf2e63a6b5e9822c  doc/changelogs/extensions/AdminAid.md
 783edefb5d438cf48e79587a0e5de7d0  doc/changelogs/extensions/README.md
@@ -7335,7 +7335,7 @@ e37ff9e9d23c49c89dc1a5bdb3f64abb  doc/eng-us/features/6.0/country-groups.md
 7e9c44d045f0cba1878d3f393142a17c  doc/eng-us/features/6.0/cronjob-single-run.md
 f58ef44439a83c0f3bd4e9ede1173901  doc/eng-us/features/6.0/cronjobs-console.md
 49183904218a17f119fbc88d9bbf6ccb  doc/eng-us/features/6.0/custom-items-per-page.md
-8c560d1fef76591ad0853c2bb82afffc  doc/eng-us/features/6.0/custom-tag-library-ci.md
+05f8a8324cd309ee4cc810fad62729f6  doc/eng-us/features/6.0/custom-tag-library-ci.md
 a0d405c4943be339155094bc42efa97c  doc/eng-us/features/6.0/data-tables.md
 038ad003cc7c482d85ba9496eb507bf6  doc/eng-us/features/6.0/debug-output-improvements.md
 3c75965ad82e4b28d309521a6f7cec41  doc/eng-us/features/6.0/default-extension-distribution.md
@@ -18062,7 +18062,7 @@ d32da02fcdd8bbaa86a6b08e0b6b2cb5  doc/ger-de/funktionen/6.0/cluster-befehle.md
 c60cd2b24e9d7d010b86a57124ae2ab2  doc/ger-de/funktionen/6.0/content-security-policy.md
 1242ab657fedf66ac0d81c8127d723ad  doc/ger-de/funktionen/6.0/cronjobs-in-der-konsole.md
 792de119377b83087fa9175b15ce5c4a  doc/ger-de/funktionen/6.0/cronjobs-pausieren.md
-4f768832ff29be16a8296288c221b7a7  doc/ger-de/funktionen/6.0/custom-tag-bibliothek-ci.md
+c6a8753d03edd24223e654ee1227a5f8  doc/ger-de/funktionen/6.0/custom-tag-bibliothek-ci.md
 37a62cced52abd4fabed4c65fd131e8b  doc/ger-de/funktionen/6.0/dateikonsistenzpruefung.md
 2f0b8be9427eae7f0c1e891cf35cd9d2  doc/ger-de/funktionen/6.0/datentabellen.md
 9fa97c0f8e47e189f172c2cfdabd9d20  doc/ger-de/funktionen/6.0/durch-deployment-verwaltet.md
@@ -34322,7 +34322,7 @@ f9c6ee6c6294d55c1f1405be006e3855  design/standard/templates/content/datatype/vie
 61689a75e034af242e2aaeb9ee95e596  design/standard/templates/content/datatype/view/ezxmltags/customtag/fallback.tpl
 82b5545bd78d019e760a34140fbb42c1  design/standard/templates/content/datatype/view/ezxmltags/email/collapsible_section.tpl
 65af17977526aa9b2b2cf42762a9365e  design/standard/templates/content/datatype/view/ezxmltags/video_player.tpl
-a7cd3b1d874533f74b23e9187964ac96  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
+0d9b50b52505f643ec5b9d99cda5ca08  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
 f3bd1d5b57382e1d3c957b394aa2f72b  doc/eng-us/bc/6.0/custom-tag-library.md
 c6a380fc03c89c72b5dd735afd7f70ab  doc/eng-us/customtags/README.md
 eb864a001bb3f2a54d0a936dc1617685  doc/eng-us/customtags/callout.md

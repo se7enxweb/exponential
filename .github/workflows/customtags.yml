@@ -13,9 +13,10 @@ name: Custom tags
 #   accessibility    a gallery page per family (every tag rendered with its defaults), checked with axe-core against
 #                    WCAG 2.2 AA in light and in dark mode; the pages and the report are kept as an artifact
 #   translations     every Label, Description and AttributeLabel in every admin locale (context content/customtags):
-#                    the locales of the repository variable CUSTOMTAG_TRANSLATIONS_REQUIRED (default ger-DE; "all"
-#                    once the translation pipeline covers every admin language) fail the check, the others are
-#                    counted. A pull request checks the tags whose sections it adds or changes.
+#                    the locales of the repository variable CUSTOMTAG_TRANSLATIONS_REQUIRED (default "all": every
+#                    admin locale, as the translation pipeline exp:customtag:strings + exp:i18n:draft fills them; a
+#                    list such as ger-DE relaxes it) fail the check. A pull request checks the tags whose sections it
+#                    adds or changes.
 #   performance      the 45,000-tag smoke test (compile, cache, a page view, parsing the settings) against generous
 #                    budgets; on a pull request only when a shared part changed
 #
@@ -237,7 +238,7 @@ jobs:
 
       - name: Check the labels and help texts in every admin locale
         env:
-          CUSTOMTAG_TRANSLATIONS_REQUIRED: ${{ vars.CUSTOMTAG_TRANSLATIONS_REQUIRED || 'ger-DE' }}
+          CUSTOMTAG_TRANSLATIONS_REQUIRED: ${{ vars.CUSTOMTAG_TRANSLATIONS_REQUIRED || 'all' }}
           SCOPE: ${{ needs.select.outputs.translation_scope }}
           TAGS: ${{ needs.select.outputs.changed_tags }}
         run: |

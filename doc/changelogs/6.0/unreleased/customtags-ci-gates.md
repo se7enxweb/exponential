@@ -7,9 +7,8 @@
   shared part tests every family), a push to `main` and the nightly run test the whole library. Its jobs: the
   generated tests of every library tag, sharded (`CUSTOMTAG_SHARD=<n>/<N>`, `CUSTOMTAG_FAMILY=<family>,...`); a
   WCAG 2.2 AA check with axe-core of a gallery page per family in light and dark mode, kept as an artifact; a check
-  that every label and help text is translated in every admin locale of the library's catalogue
-  (`CUSTOMTAG_TRANSLATIONS_REQUIRED`, `ger-DE` by default, `all` once the translation pipeline covers every admin
-  language); and a 45,000-tag performance smoke test of the compiler, the cache and a page view. See
+  that every label and help text is translated in every admin locale of the library's catalogue (the repository
+  variable `CUSTOMTAG_TRANSLATIONS_REQUIRED` can relax it to a list of locales); and a 45,000-tag performance smoke test of the compiler, the cache and a page view. See
   [The custom tag library in CI](../eng-us/features/6.0/custom-tag-library-ci.md).
 
 ### Updated
