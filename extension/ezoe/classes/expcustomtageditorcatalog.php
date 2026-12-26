@@ -58,7 +58,7 @@ class expCustomTagEditorCatalog
         $registry = class_exists( 'expCustomTagRegistry' ) ? expCustomTagRegistry::instance( $ini ) : null;
         return self::fromDefinitions( $legacy, $registry, function ( $tag, $key ) use ( $ini ) {
             return $ini->hasVariable( $tag, $key ) ? $ini->variable( $tag, $key ) : array();
-        }, array( 'self', 'translate' ) );
+        }, array( __CLASS__, 'translate' ) );
     }
 
     /**
