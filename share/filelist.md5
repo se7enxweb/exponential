@@ -34290,12 +34290,12 @@ d3ffb4cceae50e9685aab7e8e8eab734  tests/tests/kernel/classes/expVelocityDeploySi
 0c23905408deb18211a3303be0259f94  doc/eng-us/examples/commands/expi18ndraft.md
 13b57c23c4d3f66dcaa26752eb10d6ec  doc/eng-us/examples/extension-points/i18n.md
 e9dc06857a4739e493ca724e87dd7172  doc/eng-us/examples/ini-settings/i18n/TranslationDraftSettings.md
-37dba3d27d1fe2a80ec2923f709c7b9c  doc/eng-us/translation-drafts.md
+fc5f9617a90c7bd56e241c8b11d56e8b  doc/eng-us/translation-drafts.md
 5fea9b747e41c884dca44f0ddb998960  doc/ger-de/.examples/descriptions/61-i18n-draft-2026-12-26.json
 0759a0c01081143a47fb9bb9352f5027  doc/ger-de/beispiele/befehle/expi18ndraft.md
 8aeb76123c9bff289d3124f459363c99  doc/ger-de/beispiele/erweiterungspunkte/i18n.md
 368eaddd2300c49a451fb30adf5a49c5  doc/ger-de/beispiele/ini-einstellungen/i18n/TranslationDraftSettings.md
-3d4c4d3eb1baf288af640cec7a2b5576  doc/ger-de/uebersetzungsentwuerfe.md
+8d799d365d781184d915027606d48cfe  doc/ger-de/uebersetzungsentwuerfe.md
 168bd61c02919c47218745f941ccbc15  kernel/classes/i18n/expi18ndraft.php
 f8f100bd61de10b9cc5e2caccc7dd804  kernel/classes/i18n/expi18ndraftengine.php
 9eb2223a2378e4f359e3077d21579e6b  kernel/classes/i18n/expi18ndraftengineexpai.php
