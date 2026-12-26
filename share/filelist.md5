@@ -29659,7 +29659,7 @@ ba6e66cae9f5129ae41b55cec743f423  settings/logfile.ini
 473463c7f61e8acbcf8e30e022d70c59  settings/logviewer.ini
 f38064dccc9974bbc272bd49a25b4a96  settings/mailpreferences.ini
 c1f0320332dab25bd13faf6ea46c6a74  settings/membermanagement.ini
-53cb5edd27c03809244f7d4c9eb78893  settings/menu.ini
+2229423168e6a86f687a081faf887987  settings/menu.ini
 d10f5d6ed391b8a5e1285bc639953fdc  settings/migration.ini
 1ea7a5a7f850ed6ab09c189e4c9eaa40  settings/mime.ini
 c1714a2ade65b2f920be93a087c6b70b  settings/module.ini
@@ -34344,8 +34344,8 @@ a7072c0df9eb1cd07b70cc14ff1713dc  design/admin4/templates/customtag/tag.tpl
 27a1427b22d2cab0fc2ac13ab49208bb  design/standard/stylesheets/customtags-preview.css
 35ab26b7ea1ce5c4ace4fe11945c17ec  design/standard/templates/customtag/preview.tpl
 d488a4a5fc5673f459d12aade306f58e  doc/changelogs/6.0/unreleased/customtags-admin.md
-1001f43154368b926b947b6852eb456e  doc/eng-us/features/6.0/custom-tag-admin.md
-04138a5c4172a57d6bbfc4576be881ef  doc/ger-de/funktionen/6.0/custom-tag-verwaltung.md
+88575120518dae7a643288c0f63264ff  doc/eng-us/features/6.0/custom-tag-admin.md
+69999e361efa60da928cea2ed5b2950c  doc/ger-de/funktionen/6.0/custom-tag-verwaltung.md
 156793c3b863763c54363b04b9e79b4d  kernel/classes/customtags/expcustomtagadmin.php
 297a2498099697efff66fdcf09d33767  kernel/classes/customtags/expcustomtagpresets.php
 d3e54a225e2204933b278c18a779802f  kernel/classes/customtags/expcustomtagusage.php
@@ -34361,4 +34361,4 @@ c76f021060bc63084328875f350e8cc0  kernel/private/classes/views/customtag/presets
 8847e4bc04e2fb6ef0f32b49dd177572  kernel/private/classes/views/customtag/preview.php
 5b1e11fb1270a3935597bfd48995194b  kernel/private/classes/views/customtag/tag.php
 141e4a78d9432df53e95d0aecd00d90e  kernel/private/classes/views/customtag/usage.php
-479d83454bae05c931fcc3ebbb4f4ff7  tests/tests/kernel/classes/customtags/expCustomTagAdminTest.php
+1ca60a552861ea0b73e047e909538d7e  tests/tests/kernel/classes/customtags/expCustomTagAdminTest.php
