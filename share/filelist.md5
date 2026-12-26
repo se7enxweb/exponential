@@ -34299,6 +34299,6 @@ e9dc06857a4739e493ca724e87dd7172  doc/eng-us/examples/ini-settings/i18n/Translat
 168bd61c02919c47218745f941ccbc15  kernel/classes/i18n/expi18ndraft.php
 f8f100bd61de10b9cc5e2caccc7dd804  kernel/classes/i18n/expi18ndraftengine.php
 9eb2223a2378e4f359e3077d21579e6b  kernel/classes/i18n/expi18ndraftengineexpai.php
-edab39351806b3027ab191c7a9bd74a4  kernel/private/classes/commands/expi18ndraft.php
+f4ea7861640ebc5c811a6d4dbf365363  kernel/private/classes/commands/expi18ndraft.php
 3aed8071917021d44c0f6ba960897583  share/translations/glossary.json
-c75ff134dd16f0c0784efb81876d88e8  tests/tests/kernel/classes/i18n/expI18nDraftTest.php
+6e0cc2012e58917b34009acb5db23993  tests/tests/kernel/classes/i18n/expI18nDraftTest.php
