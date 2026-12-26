@@ -34313,7 +34313,7 @@ c9ad9852b2d1ace32f82c4e50ab05a69  kernel/classes/customtags/expcustomtagattribut
 5ad038c9238246b7fb3a5c29b9c3318f  kernel/classes/customtags/expcustomtagcontext.php
 c2290a21a075b7ae4ecc273100586c19  kernel/classes/customtags/expcustomtagdefinition.php
 0e1ba0035fdf6827acc117c8bd7983aa  kernel/classes/customtags/expcustomtagescaper.php
-a7ceb0ce20290009a3566b00aff9165e  kernel/classes/customtags/expcustomtagregistry.php
+8ff227909a6a96636544acacd41ea895  kernel/classes/customtags/expcustomtagregistry.php
 d82566e196c1b198ac2e58093e6194e3  kernel/classes/customtags/expcustomtagrenderer.php
 fe9cef5bb69be0fa68ee48977437544f  kernel/classes/customtags/expcustomtagscaffold.php
 452568d8a839bc105b4f04cf4eb780a7  kernel/customtag/module.php
