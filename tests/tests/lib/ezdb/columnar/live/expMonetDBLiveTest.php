@@ -21,6 +21,9 @@
  *  ML-14 - DROP TABLE drops the sequences of the table's serial columns (so the table can be made again), not one
  *          another table still reads; the reserved extension columns chain, snapshot, details and next through the
  *          schema handler and in statements
+ *  ML-15 - A CREATE TABLE that fails drops the sequence made for it, and a leftover sequence (unused, read by nothing)
+ *          is made again by the retry; a sequence in use or one that handed out a value is left, with the write lock
+ *          and without it
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -467,6 +470,48 @@ unlink( __FILE__ );
             $this->assertTrue( $db->query( $sql ), $sql . ': ' . $db->errorMessage() );
             $rows = $db->arrayQuery( 'SELECT ' . implode( ', ', $columns ) . " FROM $table WHERE {$columns[0]} = '{$columns[0]}'" );
             $this->assertSame( array_combine( $columns, $columns ), $rows[0] );
+        }
+    }
+
+    /** ML-15 */
+    public function testFailedCreateTableLeavesNoSequence()
+    {
+        foreach ( array( 'enabled', 'disabled' ) as $lock )
+        {
+            $db = $this->connect( array( 'Schema' => $this->schema, 'WriteLock' => $lock ) );
+            $handler = new expMonetDBSchema( array( 'instance' => $db ) );
+            $schema = array( 'name' => 'ezf', 'fields' => array( 'id' => array( 'type' => 'auto_increment', 'default' => false ),
+                                                                 'name' => array( 'type' => 'varchar', 'length' => 20, 'not_null' => '1', 'default' => '' ) ),
+                             'indexes' => array( 'PRIMARY' => array( 'type' => 'primary', 'fields' => array( 'id' ) ) ) );
+            $arrays = $handler->generateTableArrays( 'ezf', $schema, array(), false );
+            $this->assertSame( array( 'CREATE SEQUENCE ezf_id_seq AS INTEGER START WITH 1' ), $arrays['sequences'] );
+
+            // the table fails (a column twice): the sequence made just before it goes as well
+            $this->assertTrue( $db->query( $arrays['sequences'][0] ), $lock . ': ' . $db->errorMessage() );
+            $this->assertFalse( $db->query( 'CREATE TABLE ezf (id INTEGER DEFAULT NEXT VALUE FOR ezf_id_seq NOT NULL, a INTEGER, a INTEGER)' ) );
+            $this->assertStringContainsString( 'a', (string)$db->errorMessage(), 'the error is the table\'s' );
+            $this->assertSame( array(), $db->relationList( eZDBInterface::RELATION_SEQUENCE ), $lock . ': no sequence left' );
+
+            // a sequence an earlier run left behind (failed before this fix, or stopped between the statements): the
+            // retry makes it again, and the table takes its first id from it
+            $this->assertTrue( $db->query( $arrays['sequences'][0] ) );
+            foreach ( array_merge( $arrays['sequences'], $arrays['tables'] ) as $sql )
+                $this->assertTrue( $db->query( $sql ), $lock . ': ' . $sql . ': ' . $db->errorMessage() );
+            $db->query( "INSERT INTO ezf (name) VALUES ('a')" );
+            $this->assertSame( 1, $db->lastSerialID( 'ezf', 'id' ) );
+            $this->assertSame( array( 'ezf_id_seq' ), $db->relationList( eZDBInterface::RELATION_SEQUENCE ) );
+
+            // a sequence a table reads, and one that handed out a value, are never dropped: CREATE SEQUENCE fails
+            $this->assertFalse( $db->query( $arrays['sequences'][0] ), $lock . ': ezf reads ezf_id_seq' );
+            $this->assertSame( 1, (int)$db->arrayQuery( 'SELECT COUNT(*) AS n FROM ezf' )[0]['n'] );
+            $this->assertTrue( $db->query( 'CREATE SEQUENCE used_seq AS INTEGER START WITH 1' ) );
+            $this->assertSame( '1', (string)$db->arrayQuery( 'SELECT NEXT VALUE FOR used_seq AS v' )[0]['v'] );
+            $this->assertFalse( $db->query( 'CREATE SEQUENCE used_seq AS INTEGER START WITH 1' ), $lock . ': used_seq handed out 1' );
+            $this->assertSame( '2', (string)$db->arrayQuery( 'SELECT NEXT VALUE FOR used_seq AS v' )[0]['v'] );
+
+            $this->assertTrue( $db->query( 'DROP TABLE ezf' ) );
+            $this->assertTrue( $db->query( 'DROP SEQUENCE used_seq' ) );
+            $this->assertSame( array(), $db->relationList( eZDBInterface::RELATION_SEQUENCE ) );
         }
     }
 

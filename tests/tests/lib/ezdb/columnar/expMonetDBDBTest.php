@@ -136,6 +136,63 @@ class expMonetDBDBTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'INSERT INTO u VALUES (1)' ), $mapi->Sent, 'no lock' );
     }
 
+    public function testSequencesNamedByCreateStatements()
+    {
+        $this->assertSame( 'ezx_id_seq', expMonetDBDB::createdSequence( 'CREATE SEQUENCE EZX_id_seq AS INTEGER START WITH 1' ) );
+        $this->assertSame( 'Mixed_seq', expMonetDBDB::createdSequence( 'CREATE SEQUENCE "Mixed_seq" AS INTEGER' ) );
+        $this->assertNull( expMonetDBDB::createdSequence( 'CREATE TABLE ezx (id INTEGER)' ) );
+        $this->assertSame( array( 'ezx_id_seq', 'Other_seq' ),
+                           expMonetDBDB::sequencesOfCreatedTable( "CREATE TABLE ezx (\n  id INTEGER DEFAULT NEXT VALUE FOR ezx_id_seq NOT NULL,\n"
+                                                                . "  n INTEGER DEFAULT next value for \"site\".\"Other_seq\",\n  m INTEGER DEFAULT NEXT VALUE FOR EZX_ID_SEQ\n)" ) );
+        $this->assertSame( array(), expMonetDBDB::sequencesOfCreatedTable( 'CREATE TABLE ezx (id INTEGER)' ) );
+        $this->assertSame( array(), expMonetDBDB::sequencesOfCreatedTable( 'INSERT INTO ezx (id) VALUES (NEXT VALUE FOR ezx_id_seq)' ) );
+    }
+
+    public function testLeftoverSequenceOfAFailedCreateTable()
+    {
+        $mapi = self::mapi();
+        $db = expColumnarTestKit::monetdb( $mapi, array( 'WriteLock' => 'disabled' ) );
+        $leftover = array( array( 'type' => 'table', 'id' => 2, 'count' => 1, 'columns' => array( 'id' ), 'types' => array( 'int' ), 'rows' => array( array( '7' ) ) ) );
+        $mapi->Answers = array( '/^CREATE TABLE ezx/' => array( array( 'type' => 'error', 'message' => "syntax error, unexpected NEXT in: \"create table ezx\"",
+                                                                        'sqlstate' => '42000' ) ),
+                                '/sys\.sequences s.*s\.name = \'ezx_id_seq\'.*get_value_for/s' => $leftover ) + $mapi->Answers;
+
+        // the CREATE TABLE fails: its sequence, unused and read by nothing, goes with it; the error is the table's
+        $mapi->Sent = array();
+        $this->assertFalse( $db->query( 'CREATE TABLE ezx (id INTEGER DEFAULT NEXT VALUE FOR ezx_id_seq, next INTEGER)' ) );
+        $this->assertSame( 'DROP SEQUENCE "ezx_id_seq"', end( $mapi->Sent ) );
+        $this->assertStringContainsString( 'unexpected NEXT', $db->errorMessage() );
+        $this->assertSame( '42601', $db->errorNumber(), 'the syntax error of the CREATE TABLE' );
+
+        // the retry: a leftover sequence (from before) is dropped and made again, so CREATE SEQUENCE does not fail
+        $mapi->Sent = array();
+        $this->assertTrue( $db->query( 'CREATE SEQUENCE ezx_id_seq AS INTEGER START WITH 1' ) );
+        $this->assertSame( 3, count( $mapi->Sent ) );
+        $this->assertSame( array( 'DROP SEQUENCE "ezx_id_seq"', 'CREATE SEQUENCE ezx_id_seq AS INTEGER START WITH 1' ), array_slice( $mapi->Sent, 1 ) );
+
+        // a sequence in use, or one that has handed out values, is not found by the query: left as it is
+        $mapi->Sent = array();
+        $this->assertTrue( $db->query( 'CREATE SEQUENCE ezy_id_seq AS INTEGER START WITH 1' ) );
+        $this->assertNotContains( 'DROP SEQUENCE "ezy_id_seq"', $mapi->Sent );
+        $this->assertSame( 'CREATE SEQUENCE ezy_id_seq AS INTEGER START WITH 1', end( $mapi->Sent ) );
+
+        // in a transaction the rollback takes the sequence back: nothing dropped after the failure
+        $db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
+        $db->begin();
+        $mapi->Sent = array();
+        try
+        {
+            $db->query( 'CREATE TABLE ezx (id INTEGER DEFAULT NEXT VALUE FOR ezx_id_seq)' );
+            $this->fail( 'no exception' );
+        }
+        catch ( eZDBException $e )
+        {
+            $this->assertStringContainsString( 'unexpected NEXT', $e->getMessage() );
+        }
+        $this->assertSame( array( 'CREATE TABLE ezx (id INTEGER DEFAULT NEXT VALUE FOR ezx_id_seq)' ), $mapi->Sent );
+        $db->rollback();
+    }
+
     public function testValuesIdsAndPaging()
     {
         $mapi = self::mapi();

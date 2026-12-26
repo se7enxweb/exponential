@@ -161,6 +161,8 @@ without `LIMIT`), `MERGE INTO` for upserts, `GROUP_CONCAT( ... ORDER BY ...)`, `
 | `LOCK TABLE ...`, `UNLOCK TABLES` | nothing | the write lock instead |
 | `day` in a statement on `ezgeneral_digest_user_settings`, `records` on `expaudit_file`, `chain` and `snapshot` on `expai_chain_run`, `details` on `expai_probe_result`, `next` on `sqliimport_scheduled`, `remote` on `tron_audit` and `tron_journal_session` | `"day"`, `"records"`, `"chain"`, `"snapshot"`, `"details"`, `"next"`, `"remote"` | the columns of the kernel and its extensions that are reserved words in MonetDB (`sys.keywords` does not list `details` and `snapshot`); `NEXT VALUE FOR` stays as it is |
 | `DROP TABLE` | the table, then the sequences of its serial columns that nothing else reads | in MonetDB a serial column's sequence outlives its table, and the table could not be made again |
+| `CREATE TABLE` that fails | the error, after the sequences its column defaults read are dropped if nothing reads them and they never handed out a value | a serial column's sequence is made just before its table; it stayed, and the next attempt (`exp:migration:resume`, the setup run again) failed with "name already in use" |
+| `CREATE SEQUENCE` of a sequence that is left over | the leftover dropped first, then the sequence made: only one that nothing reads and that never handed out a value | a retry after a run that stopped between the sequence and its table; a sequence in use is never dropped, its `CREATE SEQUENCE` fails as before |
 
 String literals and quoted names are never changed. MonetDB reads C escapes in string literals (`'a\nb'` is a line
 break), so `escapeString()` doubles a backslash as well as a quote. Values come back as text, as from MySQL and
