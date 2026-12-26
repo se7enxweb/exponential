@@ -160,6 +160,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A campaign in which a sponsor doubles every donation until a date or amount.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A car or other vehicle for sale with make, model, year, mileage, fuel and price.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -173,6 +177,10 @@
     </message>
     <message>
         <source>A course with start date, length, level, free seats, price and a link to enrol.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A daily time with lower prices, with the times and the discount.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -197,6 +205,10 @@
     </message>
     <message>
         <source>A dish or drink on a menu with its price, description and allergens.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A download of logos, photos and facts for journalists.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -288,6 +300,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A list of services or items with their prices, such as at a salon or workshop.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A list of the benefits a customer gets, each with a check mark.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -300,6 +316,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A loyalty stamp card with the stamps collected and the stamps needed for the reward.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A mark that a review comes from a customer who bought the product, inside a sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A members-only price inside a sentence, with a link to join.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -308,11 +332,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A note on how the shop reduces or offsets the emissions of shipping, with a link to the details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A note on import duties and taxes for orders shipped abroad.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A note that an order can be gift wrapped or sent with a message, and what it costs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A note that donations are tax deductible and receipts are sent.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A note that orders placed before a time arrive the same day, in a region.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A note that prices are shown in one currency and charged in another.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -324,11 +364,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A note that travellers from outside a country can get the VAT refunded, with a link to the conditions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A notice that a press release may not be published before a date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A notice that a product is sold only to people of a minimum age.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A notice that a sold-out product returns, with a link to be notified.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A notice that an item is sold and shipped by another seller, not by the shop itself.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -340,7 +392,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A notice that the rest of a text is for subscribers, with links to subscribe and sign in.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A notice that the shop or store is closed from one date to another.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A notice that the shop sells only to businesses and prices exclude VAT.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A package of services with what it includes and its price.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -524,6 +588,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A tier of a loyalty program with its benefits.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A trip with destination, nights, start date, price and a link to book.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -533,6 +601,10 @@
     </message>
     <message>
         <source>A wide banner that promotes a campaign, product or page, with image and button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A+</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -588,6 +660,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Agent commission notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alcohol by volume in percent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alcohol content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Alignment</source>
         <translation type="unfinished"></translation>
     </message>
@@ -600,11 +684,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Amenities</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Amount</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Amounts (separated by ;)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An announcement such as a new feature or product, with date and a link to learn more.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -668,6 +760,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>An invitation to reserve a table, with phone, opening hours and a booking link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>An invitation to take part in a survey, with how long it takes and a link to it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -685,6 +781,10 @@
     </message>
     <message>
         <source>An online event with date, time and length, and a link to register.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Announcement</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -760,6 +860,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Battery disposal notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Beginner</source>
         <translation type="unfinished"></translation>
     </message>
@@ -825,6 +929,10 @@
     </message>
     <message>
         <source>Business account invitation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Business customers only notice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -896,6 +1004,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Cancel contract button</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancellation policy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Caption</source>
         <translation type="unfinished"></translation>
     </message>
@@ -936,7 +1052,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Charity registration number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Chat link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check-in and check-out times</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check-in from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check-out until</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -949,6 +1081,10 @@
     </message>
     <message>
         <source>Click to call</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Climate note on shipping</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -972,7 +1108,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Company boilerplate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Comparison award</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compatibility note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compatible with</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Composition</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -981,6 +1133,10 @@
     </message>
     <message>
         <source>Cons (separated by ;)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contract summary</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -996,6 +1152,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Coupon collection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Course offer</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1005,6 +1165,10 @@
     </message>
     <message>
         <source>Currency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Currency notice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1072,6 +1236,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Deposit return note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Destination</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1104,7 +1272,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Donation impact</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Duration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duties and customs note</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1144,11 +1320,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Editorial rating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Editors' choice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Electric</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Electrical waste notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Embargo notice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1172,6 +1360,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Energy class of the building</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Energy demand in kWh/(m²·a)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Energy efficiency class</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1181,6 +1377,10 @@
     </message>
     <message>
         <source>Energy label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Energy performance certificate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1237,6 +1437,10 @@
     </message>
     <message>
         <source>Flash sale countdown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Food business operator</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1332,7 +1536,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>H</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Happy hour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Hashtag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hazard warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1369,6 +1585,10 @@
     </message>
     <message>
         <source>How to reach customer service: phone, e-mail, opening hours and a contact page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How to sign up for text message offers: the keyword to send and the short number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1420,6 +1640,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Integrations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Interest rate in percent</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1453,6 +1677,10 @@
     </message>
     <message>
         <source>Key result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keyword</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1536,6 +1764,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Loyalty tier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Make</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1552,7 +1784,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Marketplace notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Mastodon profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Matching gift</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1565,6 +1805,10 @@
     </message>
     <message>
         <source>Members</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Members-only content notice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1664,11 +1908,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Notice period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Number</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Number of installments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of integrations</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1688,11 +1940,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>One criterion of an editorial rating with its score.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>One feature of a plan, marked as included or not included.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>One figure that shows trust, such as the number of customers, with a caption.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One line of a price list: name, price and a short note.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1713,6 +1973,10 @@
     </message>
     <message>
         <source>Order by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Order deadline notice</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1737,6 +2001,10 @@
     </message>
     <message>
         <source>PLN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Packaging information</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1828,6 +2096,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Press contact</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Press kit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Press mentions</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1857,6 +2133,14 @@
     </message>
     <message>
         <source>Price from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price list item</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2024,6 +2308,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Rating criterion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Rating out of 5</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2064,6 +2352,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Register</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Registration number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Related products</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2072,7 +2368,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Renews automatically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Rental offer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Repairability score</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Repairability score out of 10</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2081,6 +2389,10 @@
     </message>
     <message>
         <source>Responses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Responsible business</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2208,7 +2520,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Service package</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Serving size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Several coupons shown together.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2236,7 +2556,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Short number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Signal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Signal word</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2288,7 +2616,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Sponsors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Spring</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stamp card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stamps collected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stamps needed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2352,6 +2696,22 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>System requirements</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Table reservation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tax-deductible note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tax-free shopping</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Telegram</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2376,6 +2736,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Text message signup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Text of the first option</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2388,6 +2752,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Textile composition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The EU energy efficiency class of a product with a link to the product data sheet.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2396,11 +2764,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The alcohol by volume of a drink inside a sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The allergens a food contains, from the 14 that must be declared.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The amenities of a hotel, room, flat or venue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The amount the reader saves, such as save 20 EUR, inside a sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The announcement of the winners of a giveaway, with the date.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2416,11 +2796,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The button that leads to cancelling a contract online, as consumer law requires.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The certifications and standards a company or product meets.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>The colors, sizes or versions in which a product is available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The commission a buyer or tenant pays to the estate agent.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2432,6 +2820,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The contact for journalists: name, phone and e-mail.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The deposit charged on bottles or containers, refunded on return.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The deposit needed to reserve, and whether it is refunded.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2440,7 +2836,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The energy performance of a building as real estate ads must state: class, demand and certificate type.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The expected delivery time in working days inside a sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The fibre composition of a textile product in percent.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The hardware and software a product needs.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2449,6 +2857,14 @@
     </message>
     <message>
         <source>The hidden preview text of a newsletter that mail programs show after the subject.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key terms of a contract before it is signed: price, term, notice period and renewal.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The last day to order for delivery before a holiday or date.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2484,7 +2900,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The name and address of the business responsible for a food, as food labelling rules require.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The net promoter score of a company with the number of responses and the date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The notice that used batteries must not go in household waste and where they are taken back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2508,11 +2932,35 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The rating of a product by the editors, with an overall score and room for criteria.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The rating on a review platform, as text with a link, without a widget of the platform.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>The registration number of a charity and the register it is listed in.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The repairability score of a device out of 10, with a link to the details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The seller of a marketplace offer with rating, location and a link to the seller.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The signal word and hazard statements of a dangerous product.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The sponsors of an event, project or organization, with thanks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The standard paragraph about the company at the end of a press release.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2521,6 +2969,10 @@
     </message>
     <message>
         <source>The story of a brand: where it comes from and what it stands for.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The take-back of old electrical devices that sellers of electrical goods must explain.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2537,6 +2989,10 @@
     </message>
     <message>
         <source>The time left until a sale ends, with the end date shown without JavaScript.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The tools and services a product works with.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2624,6 +3080,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Until when a booking can be cancelled free of charge, and the fees after that.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Upgrade offer</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2653,6 +3113,10 @@
     </message>
     <message>
         <source>Vehicle listing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Verified purchase badge</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2688,6 +3152,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>What a donation of a given amount achieves.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What a product is packed in and how to dispose of the packaging.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>What is in the box</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2700,6 +3172,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>When guests can check in and must check out.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Where a product was made, inside a sentence.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2709,6 +3185,14 @@
     </message>
     <message>
         <source>Whether a product is in stock, on pre-order or sold out, and from when it is available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Which models or devices a part or accessory fits, inside a sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Winner announcement</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

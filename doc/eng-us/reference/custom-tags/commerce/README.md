@@ -206,5 +206,55 @@ Tags marked "default" are in the curated default set (`LibraryTagSet=default`); 
 | [`quantity_discount_notice`](quantity_discount_notice.md) | Quantity discount note | A discount from a quantity, such as 10 percent off from three items, inside a sentence. |  |
 | [`warranty_extension_offer`](warranty_extension_offer.md) | Warranty extension offer | An offer to extend the warranty of a product by years, with price. |  |
 | [`insurance_offer`](insurance_offer.md) | Insurance offer | An insurance added to a purchase, such as device or travel insurance, with provider and price. |  |
+| [`service_package`](service_package.md) | Service package | A package of services with what it includes and its price. |  |
+| [`announcement`](announcement.md) | Announcement | An announcement such as a new feature or product, with date and a link to learn more. |  |
+| [`integration_grid`](integration_grid.md) | Integrations | The tools and services a product works with. |  |
+| [`system_requirements`](system_requirements.md) | System requirements | The hardware and software a product needs. |  |
+| [`compatibility_note`](compatibility_note.md) | Compatibility note | Which models or devices a part or accessory fits, inside a sentence. |  |
+| [`verified_purchase_badge`](verified_purchase_badge.md) | Verified purchase badge | A mark that a review comes from a customer who bought the product, inside a sentence. |  |
+| [`tax_free_shopping`](tax_free_shopping.md) | Tax-free shopping | A note that travellers from outside a country can get the VAT refunded, with a link to the conditions. |  |
+| [`duty_and_customs_note`](duty_and_customs_note.md) | Duties and customs note | A note on import duties and taxes for orders shipped abroad. |  |
+| [`currency_notice`](currency_notice.md) | Currency notice | A note that prices are shown in one currency and charged in another. |  |
+| [`carbon_offset_note`](carbon_offset_note.md) | Climate note on shipping | A note on how the shop reduces or offsets the emissions of shipping, with a link to the details. |  |
+| [`packaging_info`](packaging_info.md) | Packaging information | What a product is packed in and how to dispose of the packaging. |  |
+| [`repairability_score`](repairability_score.md) | Repairability score | The repairability score of a device out of 10, with a link to the details. |  |
+| [`deposit_return_note`](deposit_return_note.md) | Deposit return note | The deposit charged on bottles or containers, refunded on return. |  |
+| [`weee_notice`](weee_notice.md) | Electrical waste notice | The take-back of old electrical devices that sellers of electrical goods must explain. |  |
+| [`battery_disposal_notice`](battery_disposal_notice.md) | Battery disposal notice | The notice that used batteries must not go in household waste and where they are taken back. |  |
+| [`textile_composition`](textile_composition.md) | Textile composition | The fibre composition of a textile product in percent. |  |
+| [`food_business_operator`](food_business_operator.md) | Food business operator | The name and address of the business responsible for a food, as food labelling rules require. |  |
+| [`alcohol_content`](alcohol_content.md) | Alcohol content | The alcohol by volume of a drink inside a sentence. |  |
+| [`dangerous_goods_warning`](dangerous_goods_warning.md) | Hazard warning | The signal word and hazard statements of a dangerous product. |  |
+| [`cancel_contract_button`](cancel_contract_button.md) | Cancel contract button | The button that leads to cancelling a contract online, as consumer law requires. |  |
+| [`charity_registration_number`](charity_registration_number.md) | Charity registration number | The registration number of a charity and the register it is listed in. |  |
+| [`b2b_only_notice`](b2b_only_notice.md) | Business customers only notice | A notice that the shop sells only to businesses and prices exclude VAT. |  |
+| [`stamp_card`](stamp_card.md) | Stamp card | A loyalty stamp card with the stamps collected and the stamps needed for the reward. |  |
+| [`loyalty_tier`](loyalty_tier.md) | Loyalty tier | A tier of a loyalty program with its benefits. |  |
+| [`winner_announcement`](winner_announcement.md) | Winner announcement | The announcement of the winners of a giveaway, with the date. |  |
+| [`coupon_collection`](coupon_collection.md) | Coupon collection | Several coupons shown together. |  |
+| [`price_list`](price_list.md) | Price list | A list of services or items with their prices, such as at a salon or workshop. |  |
+| [`price_list_item`](price_list_item.md) | Price list item | One line of a price list: name, price and a short note. |  |
+| [`table_reservation`](table_reservation.md) | Table reservation | An invitation to reserve a table, with phone, opening hours and a booking link. |  |
+| [`happy_hour`](happy_hour.md) | Happy hour | A daily time with lower prices, with the times and the discount. |  |
+| [`amenities_list`](amenities_list.md) | Amenities | The amenities of a hotel, room, flat or venue. |  |
+| [`check_in_times`](check_in_times.md) | Check-in and check-out times | When guests can check in and must check out. |  |
+| [`cancellation_policy`](cancellation_policy.md) | Cancellation policy | Until when a booking can be cancelled free of charge, and the fees after that. |  |
+| [`energy_certificate`](energy_certificate.md) | Energy performance certificate | The energy performance of a building as real estate ads must state: class, demand and certificate type. |  |
+| [`commission_notice`](commission_notice.md) | Agent commission notice | The commission a buyer or tenant pays to the estate agent. |  |
+| [`impact_statistic`](impact_statistic.md) | Donation impact | What a donation of a given amount achieves. |  |
+| [`matching_gift_notice`](matching_gift_notice.md) | Matching gift | A campaign in which a sponsor doubles every donation until a date or amount. |  |
+| [`tax_receipt_info`](tax_receipt_info.md) | Tax-deductible note | A note that donations are tax deductible and receipts are sent. |  |
+| [`sponsor_list`](sponsor_list.md) | Sponsors | The sponsors of an event, project or organization, with thanks. |  |
+| [`editorial_rating`](editorial_rating.md) | Editorial rating | The rating of a product by the editors, with an overall score and room for criteria. |  |
+| [`rating_criteria`](rating_criteria.md) | Rating criterion | One criterion of an editorial rating with its score. |  |
+| [`paywall`](paywall.md) | Members-only content notice | A notice that the rest of a text is for subscribers, with links to subscribe and sign in. |  |
+| [`press_contact`](press_contact.md) | Press contact | The contact for journalists: name, phone and e-mail. |  |
+| [`media_kit`](media_kit.md) | Press kit | A download of logos, photos and facts for journalists. |  |
+| [`company_boilerplate`](company_boilerplate.md) | Company boilerplate | The standard paragraph about the company at the end of a press release. |  |
+| [`embargo_notice`](embargo_notice.md) | Embargo notice | A notice that a press release may not be published before a date. |  |
+| [`order_cutoff_notice`](order_cutoff_notice.md) | Order deadline notice | The last day to order for delivery before a holiday or date. |  |
+| [`marketplace_notice`](marketplace_notice.md) | Marketplace notice | A notice that an item is sold and shipped by another seller, not by the shop itself. |  |
+| [`contract_summary`](contract_summary.md) | Contract summary | The key terms of a contract before it is signed: price, term, notice period and renewal. |  |
+| [`sms_signup`](sms_signup.md) | Text message signup | How to sign up for text message offers: the keyword to send and the short number. |  |
 
-200 tags.
+250 tags.

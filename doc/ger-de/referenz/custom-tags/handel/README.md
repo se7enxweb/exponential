@@ -206,5 +206,55 @@ Tags mit „Standard“ sind im kuratierten Standardsatz (`LibraryTagSet=default
 | [`quantity_discount_notice`](quantity_discount_notice.md) | Mengenrabatt | Ein Rabatt ab einer Menge, etwa 10 Prozent ab drei Stück, im Satz. |  |
 | [`warranty_extension_offer`](warranty_extension_offer.md) | Garantieverlängerung | Ein Angebot, die Garantie eines Produkts um Jahre zu verlängern, mit Preis. |  |
 | [`insurance_offer`](insurance_offer.md) | Versicherungsangebot | Eine Versicherung zum Kauf, etwa Geräte- oder Reiseversicherung, mit Anbieter und Preis. |  |
+| [`service_package`](service_package.md) | Leistungspaket | Ein Paket von Dienstleistungen mit Leistungsumfang und Preis. |  |
+| [`announcement`](announcement.md) | Ankündigung | Eine Ankündigung wie eine neue Funktion oder ein neues Produkt, mit Datum und Link zu mehr Informationen. |  |
+| [`integration_grid`](integration_grid.md) | Integrationen | Die Werkzeuge und Dienste, mit denen ein Produkt zusammenarbeitet. |  |
+| [`system_requirements`](system_requirements.md) | Systemanforderungen | Die Hardware und Software, die ein Produkt braucht. |  |
+| [`compatibility_note`](compatibility_note.md) | Kompatibilitätshinweis | Für welche Modelle oder Geräte ein Teil oder Zubehör passt, im Satz. |  |
+| [`verified_purchase_badge`](verified_purchase_badge.md) | Verifizierter Kauf | Eine Kennzeichnung, dass eine Bewertung von einem Kunden stammt, der das Produkt gekauft hat, im Satz. |  |
+| [`tax_free_shopping`](tax_free_shopping.md) | Steuerfreies Einkaufen | Ein Hinweis, dass Reisende von außerhalb eines Landes die Mehrwertsteuer erstattet bekommen, mit Link zu den Bedingungen. |  |
+| [`duty_and_customs_note`](duty_and_customs_note.md) | Hinweis zu Zoll und Einfuhrabgaben | Ein Hinweis zu Zöllen und Einfuhrsteuern bei Lieferungen ins Ausland. |  |
+| [`currency_notice`](currency_notice.md) | Währungshinweis | Ein Hinweis, dass Preise in einer Währung angezeigt und in einer anderen berechnet werden. |  |
+| [`carbon_offset_note`](carbon_offset_note.md) | Klimahinweis zum Versand | Ein Hinweis, wie der Shop die Emissionen des Versands verringert oder ausgleicht, mit Link zu den Details. |  |
+| [`packaging_info`](packaging_info.md) | Verpackungsinformationen | Worin ein Produkt verpackt ist und wie die Verpackung entsorgt wird. |  |
+| [`repairability_score`](repairability_score.md) | Reparierbarkeitsindex | Der Reparierbarkeitsindex eines Geräts von 10, mit Link zu den Details. |  |
+| [`deposit_return_note`](deposit_return_note.md) | Pfandhinweis | Das Pfand auf Flaschen oder Behälter, das bei Rückgabe erstattet wird. |  |
+| [`weee_notice`](weee_notice.md) | Hinweis zu Elektroaltgeräten | Die Rücknahme von Elektroaltgeräten, über die Händler von Elektrogeräten informieren müssen. |  |
+| [`battery_disposal_notice`](battery_disposal_notice.md) | Hinweis zur Batterieentsorgung | Der Hinweis, dass Altbatterien nicht in den Hausmüll gehören und wo sie zurückgenommen werden. |  |
+| [`textile_composition`](textile_composition.md) | Textilkennzeichnung | Die Faserzusammensetzung eines Textilprodukts in Prozent. |  |
+| [`food_business_operator`](food_business_operator.md) | Lebensmittelunternehmer | Name und Anschrift des für ein Lebensmittel verantwortlichen Unternehmens, wie es die Kennzeichnungsregeln verlangen. |  |
+| [`alcohol_content`](alcohol_content.md) | Alkoholgehalt | Der Alkoholgehalt eines Getränks in Volumenprozent, im Satz. |  |
+| [`dangerous_goods_warning`](dangerous_goods_warning.md) | Gefahrenhinweis | Das Signalwort und die Gefahrenhinweise eines gefährlichen Produkts. |  |
+| [`cancel_contract_button`](cancel_contract_button.md) | Kündigungsschaltfläche | Die Schaltfläche, die zur Online-Kündigung eines Vertrags führt, wie es das Verbraucherrecht verlangt. |  |
+| [`charity_registration_number`](charity_registration_number.md) | Registernummer der gemeinnützigen Organisation | Die Registernummer einer gemeinnützigen Organisation und das Register, in dem sie eingetragen ist. |  |
+| [`b2b_only_notice`](b2b_only_notice.md) | Hinweis nur für Geschäftskunden | Ein Hinweis, dass der Shop nur an Unternehmen verkauft und Preise ohne Mehrwertsteuer gelten. |  |
+| [`stamp_card`](stamp_card.md) | Stempelkarte | Eine Stempelkarte mit gesammelten Stempeln und den für die Belohnung nötigen. |  |
+| [`loyalty_tier`](loyalty_tier.md) | Treuestufe | Eine Stufe eines Treueprogramms mit ihren Vorteilen. |  |
+| [`winner_announcement`](winner_announcement.md) | Gewinnerbekanntgabe | Die Bekanntgabe der Gewinner eines Gewinnspiels, mit Datum. |  |
+| [`coupon_collection`](coupon_collection.md) | Gutscheinsammlung | Mehrere Gutscheine zusammen. |  |
+| [`price_list`](price_list.md) | Preisliste | Eine Liste von Leistungen oder Artikeln mit Preisen, etwa im Salon oder in der Werkstatt. |  |
+| [`price_list_item`](price_list_item.md) | Preislisteneintrag | Eine Zeile einer Preisliste: Name, Preis und kurzer Hinweis. |  |
+| [`table_reservation`](table_reservation.md) | Tischreservierung | Eine Einladung, einen Tisch zu reservieren, mit Telefon, Öffnungszeiten und Buchungslink. |  |
+| [`happy_hour`](happy_hour.md) | Happy Hour | Eine tägliche Zeit mit günstigeren Preisen, mit Uhrzeit und Rabatt. |  |
+| [`amenities_list`](amenities_list.md) | Ausstattung | Die Ausstattung eines Hotels, Zimmers, einer Wohnung oder eines Veranstaltungsorts. |  |
+| [`check_in_times`](check_in_times.md) | An- und Abreisezeiten | Ab wann Gäste anreisen können und bis wann sie abreisen müssen. |  |
+| [`cancellation_policy`](cancellation_policy.md) | Stornobedingungen | Bis wann eine Buchung kostenlos storniert werden kann und welche Gebühren danach gelten. |  |
+| [`energy_certificate`](energy_certificate.md) | Energieausweis | Die Energiekennwerte eines Gebäudes, wie sie Immobilienanzeigen nennen müssen: Klasse, Bedarf und Ausweisart. |  |
+| [`commission_notice`](commission_notice.md) | Hinweis zur Maklerprovision | Die Provision, die Käufer oder Mieter an den Makler zahlen. |  |
+| [`impact_statistic`](impact_statistic.md) | Spendenwirkung | Was eine Spende in bestimmter Höhe bewirkt. |  |
+| [`matching_gift_notice`](matching_gift_notice.md) | Verdopplungsaktion | Eine Aktion, in der ein Förderer jede Spende bis zu einem Datum oder Betrag verdoppelt. |  |
+| [`tax_receipt_info`](tax_receipt_info.md) | Hinweis zur Absetzbarkeit | Ein Hinweis, dass Spenden steuerlich absetzbar sind und Bescheinigungen verschickt werden. |  |
+| [`sponsor_list`](sponsor_list.md) | Sponsoren | Die Sponsoren einer Veranstaltung, eines Projekts oder einer Organisation, mit Dank. |  |
+| [`editorial_rating`](editorial_rating.md) | Redaktionelle Bewertung | Die Bewertung eines Produkts durch die Redaktion, mit Gesamtnote und Platz für Kriterien. |  |
+| [`rating_criteria`](rating_criteria.md) | Bewertungskriterium | Ein Kriterium einer redaktionellen Bewertung mit seiner Note. |  |
+| [`paywall`](paywall.md) | Hinweis auf Mitgliederinhalt | Ein Hinweis, dass der Rest eines Textes für Abonnenten ist, mit Links zum Abonnieren und Anmelden. |  |
+| [`press_contact`](press_contact.md) | Pressekontakt | Der Kontakt für Journalisten: Name, Telefon und E-Mail. |  |
+| [`media_kit`](media_kit.md) | Pressemappe | Ein Download von Logos, Fotos und Fakten für Journalisten. |  |
+| [`company_boilerplate`](company_boilerplate.md) | Unternehmensprofil | Der Standardabsatz über das Unternehmen am Ende einer Pressemitteilung. |  |
+| [`embargo_notice`](embargo_notice.md) | Sperrfristhinweis | Ein Hinweis, dass eine Pressemitteilung nicht vor einem Datum veröffentlicht werden darf. |  |
+| [`order_cutoff_notice`](order_cutoff_notice.md) | Bestellschlusshinweis | Der letzte Bestelltag für eine Lieferung vor einem Feiertag oder Datum. |  |
+| [`marketplace_notice`](marketplace_notice.md) | Marktplatzhinweis | Ein Hinweis, dass ein Artikel von einem anderen Verkäufer verkauft und versandt wird, nicht vom Shop selbst. |  |
+| [`contract_summary`](contract_summary.md) | Vertragszusammenfassung | Die wesentlichen Vertragsbedingungen vor Abschluss: Preis, Laufzeit, Kündigungsfrist und Verlängerung. |  |
+| [`sms_signup`](sms_signup.md) | SMS-Anmeldung | Wie man sich für Angebote per SMS anmeldet: das Stichwort und die Kurzwahl. |  |
 
-200 Tags.
+250 Tags.
