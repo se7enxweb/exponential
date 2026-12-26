@@ -3,11 +3,11 @@
 Diese Seite ist für Administratoren, die einen KI-Agenten über das Model Context Protocol (MCP) in einer
 Exponential-Installation arbeiten lassen wollen, für Redakteure, die einen Agenten Inhalte für sich schreiben lassen
 wollen, und für Extension-Entwickler, die ihre eigenen Daten als MCP-Werkzeuge anbieten wollen. Sie folgt tron
-**0.0.0.24** (25. Dezember 2026).
+**0.0.0.25** (26. Dezember 2026).
 
-**Stand.** Exponential Tron ist eine öffentliche Vorschau. Die Root-`composer.json` von Exponential verlangt das Paket
+**Stand.** Exponential Tron ist seit 0.0.0.25 stabil. Die Root-`composer.json` von Exponential verlangt das Paket
 `se7enxweb/tron`, also hat jede mit Composer erstellte Installation der Linie 6.0.15 es in `extension/tron` (die
-Bedingung mit `~` lässt `composer update` die neueste Vorschau holen). Es ist **nicht standardmäßig aktiviert**: Nichts
+Bedingung mit `~` lässt `composer update` die neueste Version holen). Es ist **nicht standardmäßig aktiviert**: Nichts
 lauscht und keine Tabellen existieren, bis ein Administrator es einschaltet. Versionen zählen nur an der letzten Stelle
 weiter (0.0.0.9, 0.0.0.10, ...).
 
@@ -78,7 +78,8 @@ Im Wurzelverzeichnis der Installation, als der Benutzer, dem die Dateien gehöre
    ./console exp:velocity deploy
    ```
 
-4. Die Tabellen anlegen (sieben `tron_*`-Tabellen; idempotent; `--dry-run` gibt das SQL aus) und prüfen:
+4. Die Tabellen anlegen (die `tron_*`-Tabellen aus `share/db_schema.dba`, über die Schemaschicht des Kernels auf
+   jeder Datenbank; idempotent; `--dry-run` gibt die Anweisungen der Datenbank aus) und prüfen:
 
    ```bash
    <php> extension/tron/bin/php/tron.php install --siteaccess=<sa>
@@ -697,7 +698,7 @@ dunklen Modus und sind ins Englische und Deutsche übersetzt.
     --json='{"tool":"content_draft_create","arguments":{"parent_node_id":2,"class":"folder","fields":{"name":"Drafts"}}}'
 ```
 
-Exit-Codes: 0 PASS, 1 FAIL, 2 Aufruffehler. `bin/php/tron-schema.php` gibt das SQL pro Datenbank aus;
+Exit-Codes: 0 PASS, 1 FAIL, 2 Aufruffehler. `bin/php/tron-schema.php` schreibt und prüft `share/db_schema.dba`;
 `bin/php/tron-skills.php` prüft, probiert, führt aus und gibt Skills frei.
 
 ## Cluster, mehrere Sites und Hosting
@@ -717,12 +718,36 @@ Exit-Codes: 0 PASS, 1 FAIL, 2 Aufruffehler. `bin/php/tron-schema.php` gibt das S
 |---|---|
 | Exponential | der 6.x-Kernel; erprobt auf 6.0.15 |
 | PHP | 7.4 bis 8.6, jede Version getestet |
-| Datenbanken | MariaDB / MySQL, PostgreSQL und SQLite für Trons eigene Tabellen; Oracle und MongoDB sind geplant |
+| Datenbanken | MySQL, MariaDB, PostgreSQL, SQLite, Oracle, Microsoft SQL Server und MongoDB, jede in der CI mit der ganzen Testsuite auf der Datenbank erprobt; dazu jede andere Datenbank mit Kernel-Treiber und Schema-Handler |
 | Laufzeiten | Apache mit PHP-FPM und Velocity erprobt; nginx mit PHP-FPM sollte funktionieren |
 | MCP | 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 |
 
 Auf der Roadmap, ohne Datum: Anmeldung mit OAuth 2.1, Tokens in Selbstbedienung, Ratenbegrenzung, Streaming mit
 Fortschritt und Abbruch, und Änderungsbenachrichtigungen.
+
+### Datenbanken
+
+Tron legt seine Tabellen in der Datenbank der Installation ab und arbeitet über den Kernel: Der Treiber des Kernels
+führt jede Anweisung aus, und die Schemaschicht des Kernels legt die Tabellen aus einer einzigen, von der Datenbank
+unabhängigen Datei an, `extension/tron/share/db_schema.dba`. Tron läuft also überall, wo Exponential läuft. Die sieben
+meistgenutzten Datenbanken sind bei jeder Änderung erprobt, jede in einem eigenen CI-Lauf, der das Schema installiert
+und die ganze Testsuite auf der Datenbank ausführt:
+
+| Datenbank | `DatabaseImplementation` | Erprobt |
+|---|---|---|
+| MySQL | `mysqli` | MySQL 8.4 in der CI |
+| MariaDB | `mysqli` | MariaDB 11.4 in der CI |
+| PostgreSQL | `postgresql` | PostgreSQL 17 in der CI; echte Installationen |
+| SQLite | `sqlite3` | SQLite 3 in der CI |
+| Oracle | `oracle` (Erweiterung ezoracle) | Oracle Database Free 23 in der CI |
+| Microsoft SQL Server | `sqlserver` | SQL Server 2022 in der CI |
+| MongoDB | `mongodb` | MongoDB 7 in der CI; die MongoDB-Demodatenbank |
+
+`tron.php install` übergibt die fehlenden Tabellen dem Schema-Handler der Datenbank der Installation (InnoDB-Tabellen
+auf MySQL, Sequenzen auf Oracle, IDENTITY-Spalten auf SQL Server, Collections mit eindeutigen Indizes auf MongoDB) und
+nennt die Datenbank, ihren Handler und ob sie Transaktionen hat. Ein Upgrade behält vorhandene Tabellen. MongoDB hat
+keine Transaktionen; ein Probelauf schreibt dort die geänderten Zeilen gleich danach zurück. Einzelheiten: Trons
+`doc/compatibility.md`.
 
 ## Fehlersuche
 
