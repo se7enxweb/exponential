@@ -3926,7 +3926,7 @@ dfbe5b08839ffcb2e80c97a9356c1f21  doc/eng-us/bc/6.0/trash.md
 69d804d80e2da3a6139cf129f4fba8de  doc/eng-us/bc/6.0/user-account-approval.md
 7928239ba6369a6bb899ee998ce94b05  doc/eng-us/bc/6.0/user-password-change.md
 e37c2dcbaa794657ef0b6ade79057808  doc/eng-us/bc/6.0/velocity-engine-upgrade-notes.md
-b1b79ab748ef9b2629a215f8ec161a3b  doc/eng-us/bc/6.0/velocity-engines.md
+eb954dea07ef9775a845899a35977eee  doc/eng-us/bc/6.0/velocity-engines.md
 308dc577e917e96bd27c826e958d21b4  doc/eng-us/bc/6.0/velocity-ondisk-layout.md
 65a2f3ec93ee202f7c34571c0a139f3b  doc/eng-us/bc/6.0/velocity-protocols.md
 4a126e058dbc83024b374941e06092ab  doc/eng-us/bc/6.0/view-count-multi-site.md
@@ -26720,7 +26720,7 @@ a6b32c02eac02ad5e5f60eeebec0f065  kernel/classes/expuserloginintegrity.php
 994a41f36df41651c09a64dc422f6a57  kernel/classes/expvelocity.php
 19e11caccded54f40d509fb860ec029e  kernel/classes/expvelocityconfig.php
 c6d0dd156c86b1fa03d195490e8603ba  kernel/classes/expvelocityconfiglayout.php
-f012d755f6e2b5f80441460a4cb32bc5  kernel/classes/expvelocitydeploy.php
+0bbcff5c0b8548410696dc28723136d0  kernel/classes/expvelocitydeploy.php
 d4a33999bc67e09109fbc95799795fe4  kernel/classes/expvelocityfrankenphp.php
 5651f9df3e33e698bd1dd080c379ef12  kernel/classes/expvelocityfrankenphpinstaller.php
 e390716f8c889a9f43929c077f85fe9f  kernel/classes/expvelocitymarkers.php
@@ -34283,5 +34283,5 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 19222392f1486c08856c6e6e4368ebc8  kernel/private/classes/expautoloadoverridesdoctor.php
 6563690383c12b187eaa50b9db03a192  tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php
 e8bef6f03a2aaa045ca11d235985f015  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
-0df1753a9b882a716c55b72e231226dc  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
+d3ffb4cceae50e9685aab7e8e8eab734  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
 0a4a8d59d6604642e38982e4c92491ad  tests/tests/kernel/classes/expVelocityStartTimeoutTest.php
