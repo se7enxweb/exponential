@@ -7317,7 +7317,7 @@ dabff75a311362f40ae3a24bf5b55b51  doc/eng-us/features/6.0/cache-until.md
 9190c04f882edc9cb782b949391fbd25  doc/eng-us/features/6.0/clean-install-defaults.md
 1bc8032cb457d723299ccf788cb7a19f  doc/eng-us/features/6.0/cloud-nosql-import.md
 86597994d5677dec2673d4953564c126  doc/eng-us/features/6.0/cluster-commands.md
-acde3ac498adaf04365ba10472ded61b  doc/eng-us/features/6.0/columnar-databases.md
+5fdbfff064406d5b7279d1b64eeacef1  doc/eng-us/features/6.0/columnar-databases.md
 3dbc9977f0761b8864aacf4497879bed  doc/eng-us/features/6.0/content-checks.md
 1556c10374f1697edaeff2d30c5b4474  doc/eng-us/features/6.0/content-finder.md
 e06cc3abd3b3ab1521656a5918d0204f  doc/eng-us/features/6.0/content-hide-event.md
@@ -18228,7 +18228,7 @@ f5fb128cb0497fa6c520ac09a69c23a3  doc/ger-de/funktionen/6.0/sichere-weiterleitun
 10dde52679c491e41c5216b23cacfa18  doc/ger-de/funktionen/6.0/smarty-templates.md
 048b85449fe4f1d1f763247b12b53ae7  doc/ger-de/funktionen/6.0/soap-client-tls.md
 c622d935f4e14bd1f509b16f2c08c311  doc/ger-de/funktionen/6.0/sortierung-der-bestellliste.md
-1ec24b5166bb6ee8cf92dd86acd2ad97  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
+835a79c4e068aa0612711cae5da7d590  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
 b537aa8c6d256ebf7b81e16a1aca8bce  doc/ger-de/funktionen/6.0/speculation-rules.md
 917991a439b8296bd9f2ca49bde82efe  doc/ger-de/funktionen/6.0/sqlite-datenbank.md
 daa2b8034eb8a5eafbed24d7fd3360d7  doc/ger-de/funktionen/6.0/sqlite-dfs-cluster.md
@@ -28942,7 +28942,7 @@ b4feca53c1a1550f85b69bfaa8caeab6  lib/ezdb/classes/explibsqlconnection.php
 4a617a0dfa85427ecd1f59da7a3a0944  lib/ezdb/classes/explibsqlprofile.php
 7da76532d1bbe4ab8b3e99e942c7a1bc  lib/ezdb/classes/explibsqlresult.php
 c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
-eb2b45bde670ca431269a9a1029316cf  lib/ezdb/classes/expmonetdbdb.php
+9dd757e69f13e13c3ae45e2d352009ab  lib/ezdb/classes/expmonetdbdb.php
 8c1a98614a9e5de21c067c91877e2053  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
 dc2e896da50f5efca007e7dccd956061  lib/ezdb/classes/expmongodb.php
@@ -32959,12 +32959,12 @@ a34331cc3c8b53d9fb98ae744227955b  tests/tests/lib/ezdb/columnar/expClickHouseDia
 507a09525f159990b3aa78b57067d2ef  tests/tests/lib/ezdb/columnar/expClickHouseHttpTest.php
 d1be0474d26d0296eb5ec6979a203130  tests/tests/lib/ezdb/columnar/expClickHouseSchemaTest.php
 53c2eeb65641eb89977516a75ec7f10a  tests/tests/lib/ezdb/columnar/expColumnarTestKit.php
-024ee0e17ca0f2850e57943067d2de6d  tests/tests/lib/ezdb/columnar/expMonetDBDBTest.php
+af45aab7c7ee9e01787df1725532de8f  tests/tests/lib/ezdb/columnar/expMonetDBDBTest.php
 756f4950f6e84cbed00838a2e78a76e9  tests/tests/lib/ezdb/columnar/expMonetDBDialectTest.php
 d01ee9288e0d3308514766d9f4f54f56  tests/tests/lib/ezdb/columnar/expMonetDBMapiTest.php
 b1333796db73698657089d12eb47c660  tests/tests/lib/ezdb/columnar/expMonetDBSchemaTest.php
 eba3fbeee8617ac59bb4b32995fd2611  tests/tests/lib/ezdb/columnar/live/expClickHouseLiveTest.php
-25b1d52b8c862f2ccc6cf47d44801c51  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
+903aaca861647009848434ae6bf970fa  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
 300be83b0130f7204036b2f1b54f6e22  tests/tests/lib/ezdb/eZDBExceptionCodeTest.php
 21c2bb2553193dcd8b830599d2e874a2  tests/tests/lib/ezdb/eZDBInterfaceHelpersTest.php
 c9f8655269a6d767e56cc39b7544f715  tests/tests/lib/ezdb/eZDBInterfaceTest.php
@@ -34287,3 +34287,4 @@ dbe1cfc8ebe2e9a1579fcefa791bae74  doc/eng-us/bc/6.0/autoload-overrides.md
 d3ffb4cceae50e9685aab7e8e8eab734  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
 0a4a8d59d6604642e38982e4c92491ad  tests/tests/kernel/classes/expVelocityStartTimeoutTest.php
 fffa53739e5bbd7888315ccfa4c4055a  doc/changelogs/6.0/unreleased/fix-monetdb-reserved-remote-column.md
+310e10d444872a8b33794539d7d25d04  doc/changelogs/6.0/unreleased/fix-monetdb-leftover-sequence.md
