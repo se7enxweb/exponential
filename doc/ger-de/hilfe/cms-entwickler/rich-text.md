@@ -102,6 +102,14 @@ bietet es in seinem Dialog für eigene Tags an. Das vollständige Rezept mit Att
 [Templates für eigene Tags](../designer/vorlagen/templates-fuer-custom-tags.md) und das Tutorial
 [Ein eigenes Tag von Hand](../erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-custom-tag.md).
 
+Seit 6.0.15 liefert der Kernel außerdem eine **Custom-Tag-Bibliothek**: Tags, deren Abschnitt ein `Label` hat,
+erhalten typisierte und geprüfte Attribute (text, number, url, select, boolean, date und mehr),
+Verschachtelungsregeln, ein Template pro Ausgabe (Web, Newsletter, Druck, Feeds und die APIs), schema.org-Daten und
+Suchtext, und der Kernel ergänzt `collapsible_section`, `callout` und `video_player`. Das Feld `RichText` von REST und
+GraphQL liefert jeden Tag als Daten in `customTags`. Siehe
+[Die Custom-Tag-Bibliothek](../../funktionen/6.0/custom-tag-bibliothek.md) und
+[Custom Tags: die Entwickleranleitung](../../anleitungen/custom-tags-entwickler.md).
+
 Verwenden Sie eigene Tags, statt Redakteure Markup einfügen zu lassen: So bleiben HTML, Styles und Content Security
 Policy im Design
 ([Content Security Policy für Erweiterungen](../erweiterungsentwicklung/teil-3-erweiterungsentwickler/content-security-policy-fuer-erweiterungen.md)).
@@ -136,6 +144,7 @@ Wenn Sie von einer Plattform kommen, die Rich Text als DocBook speichert: siehe
 
 ## Verwandte Seiten
 
+- [Die Custom-Tag-Bibliothek](../../funktionen/6.0/custom-tag-bibliothek.md)
 - [Datentypen wählen](datentypen-waehlen.md)
 - [Rich Text: zusätzliche Unicode-Zeichen und TeX-Quelltext](../../funktionen/6.0/rich-text-zusatzzeichen-und-tex-quelltext.md)
 - [Attribute view gui](../designer/vorlagen/attribute-view-gui.md)

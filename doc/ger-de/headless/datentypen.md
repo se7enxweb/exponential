@@ -128,13 +128,27 @@ ein; der Versatz hält sie exakt. Ein nicht gesetztes Datum ist `null`.
 ### Rich Text: `ezxmltext` → `RichText`
 
 ```graphql
-type RichText { html: String  text: String  xml: String  excerpt(length: Int = 200): String  links: [RichTextLink!]! }
+type RichText { html: String  text: String  xml: String  excerpt(length: Int = 200): String  links: [RichTextLink!]!
+                customTags: [RichTextCustomTag!]! }
 type RichTextLink { urlId: Int  url: String  nodeId: Int  objectId: Int  nodeRemoteId: String  objectRemoteId: String
                     href: String  anchor: String }
+type RichTextCustomTag { name: String!  tag: String  library: Boolean!  inline: Boolean!
+                         attributes: [RichTextCustomTagAttribute!]!  errors: [String!]!  text: String
+                         children: [RichTextCustomTag!]! }
+type RichTextCustomTagAttribute { name: String!  type: String!  value: String }
 ```
 
 - `html`: so gerendert, wie die Site es rendert (die Templates des Siteaccess für eigene Tags und Einbettungen). Links
-  auf Inhalte sind Site-Adressen des Siteaccess, der antwortet.
+  auf Inhalte sind Site-Adressen des Siteaccess, der antwortet. Bibliothekstags werden für den API-Kontext
+  dargestellt: ohne Skript- und Stylesheet-Links.
+- `customTags` (6.0.15): jeder Custom Tag des gespeicherten XML als Daten, in der Reihenfolge des Dokuments,
+  verschachtelte Tags als `children`: der gespeicherte `name` (ein Alias für eine alte Tag-Kennung), der `tag`, für den
+  er steht (null für einen Tag, den die Site nicht definiert), ob er ein `library`-Tag ist, `inline`, seine
+  `attributes` (für einen Bibliothekstag typisiert und geprüft: der `type` und der `value` als Zeichenkette,
+  `true`/`false` für einen Boolean, das ISO-Datum für ein Datum, der Standardwert für einen ungültigen gespeicherten
+  Wert), `errors` (was an den gespeicherten Werten falsch ist) und sein `text`. Die REST-Inhalts-API liefert dieselbe
+  Liste (Schemas `RichTextCustomTag` und `RichTextCustomTagAttribute`). Siehe
+  [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag-bibliothek.md).
 - `text`: reiner Text, für Such-Snippets, Meta-Beschreibungen, Sprachausgabe.
 - `xml`: das gespeicherte XML, für Ihren eigenen Renderer (`@exponentialcms/richtext` zerlegt es in einen typisierten
   Baum und rendert HTML, Text oder Markdown mit Ihren eigenen Links und Einbettungen).

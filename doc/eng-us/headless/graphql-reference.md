@@ -540,7 +540,9 @@ Short form; the complete shapes are on [Datatypes in GraphQL](datatypes.md).
 - `RichText` has `html` (rendered as the site renders it), `text` (plain), `xml` (stored),
   `excerpt(length: 200)` (plain text cut at a word) and `links: [RichTextLink!]!` (every link of the XML with
   `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href` and `anchor`; `href` is the address
-  the site links to, resolved with the reader's rights, `null` for content the reader may not read). See
+  the site links to, resolved with the reader's rights, `null` for content the reader may not read) and
+  `customTags: [RichTextCustomTag!]!` (every custom tag of the XML as data: name, tag, typed attributes, errors,
+  text and nested children; 6.0.15). See
   [Datatypes in GraphQL](datatypes.md#rich-text-ezxmltext--richtext).
 
 ## Tags, layouts, migrations and the website sidebar

@@ -193,6 +193,12 @@ clear the template compile cache once (`php bin/php/ezcache.php --clear-id=templ
 [DegradedRenderSettings] StoreOnDatabaseError=enabled` restores the old behavior. See
 [No cache entries from a failing database (BC)](bc/6.0/degraded-render-cache.md).
 
+**Updating to 6.0.15 or later: the custom tag library.** Custom tags whose section has a `Label` get typed
+attributes and a template per output; the kernel adds `collapsible_section`, `callout` and `video_player`. Stored
+content is not touched and the existing tags render as before. Nothing to do; clear the INI cache once
+(`php bin/php/ezcache.php --clear-tag=ini`). A site that does not want the new tags offered sets `content.ini
+[CustomTagSettings] LibraryTagSet=none`. See [The custom tag library (BC)](bc/6.0/custom-tag-library.md).
+
 **Updating to 6.0.15 or later: page anchors.** Headings and sections can get ids and `#` links, and a followed link
 stops below the site's header. It is off by default: nothing changes until a siteaccess sets `site.ini
 [PageAnchorSettings] PageAnchors=enabled`. A backport carried in a design extension steps aside by itself. See

@@ -70,6 +70,7 @@ nutzen Sie [die Anleitungen](anleitungen/README.md); für die Geschichte hinter 
 - **content tree** (Inhaltsbaum): die Hierarchie der **nodes**, die der Admin zeigt; Knoten 1 ist seine Wurzel. [Inhaltsmodell](anleitungen/inhaltsmodell-und-bearbeitung.md).
 - **content view cache** (Cache der Inhaltsansicht): das gespeicherte Ergebnis des Renderns der Ansicht eines Knotens; geleert durch `exp:cache`. [Cache-Steuerung](bc/6.0/cache-konsole.md).
 - **coverage** (Abdeckung): der generierte Nachweis, dass jede Änderung in der Dokumentation berücksichtigt ist. [Abdeckung](geschichte/abdeckung.md).
+- **custom tag library** (Custom-Tag-Bibliothek): die Custom Tags für Rich Text, deren Abschnitt in `content.ini` ein `Label` hat (6.0.15): typisierte und geprüfte Attribute, Verschachtelungsregeln, Aliase für alte Kennungen, ein Template pro Ausgabe (Web, E-Mail, Druck, Feeds, APIs), schema.org-Daten, Suchtext, eine Einwilligungsfassade für Inhalte von Drittanbietern. [Die Custom-Tag-Bibliothek](funktionen/6.0/custom-tag-bibliothek.md), [Entwickleranleitung](anleitungen/custom-tags-entwickler.md).
 - **cron / cronjob part** (Cronjob-Teil): eine geplante Wartungsaufgabe (`cron:<name>`, ausgeführt von `runcronjobs.php`). [Cronjobs in der Konsole](funktionen/6.0/cronjobs-in-der-konsole.md), [Eine Website betreiben](anleitungen/betrieb-einer-website.md).
 
 ## D

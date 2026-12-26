@@ -25,6 +25,7 @@ Editors who may edit the item.
    The dialog **Insert custom tag** opens.
 3. Choose the tag under **Tag**.
    The fields of that tag appear (for example a title or an alignment), and an example image where the site has one.
+   A field matches its value: a check box for yes or no, a list to choose from, a number with its range.
 4. Fill in the fields and click **OK**.
    The tag appears in the text.
 5. To change it later, click inside it and choose **Edit custom tag**; **Remove custom tag** takes it out again.
@@ -37,11 +38,17 @@ Editors who may edit the item.
   whoever builds the site.
 - **The tag looks plain on the site.** The tag has no template in the site's design yet. Ask whoever looks after the
   design.
+- **Saving reports a custom tag.** A value does not fit the field (a number out of range, an address that is not
+  allowed, a required title missing), or the tag sits where it may not (inside another tag that does not allow it).
+  The message names the tag and the field. Correct it and save again.
+- **A video shows a box with a button instead of the player.** That is on purpose: the player loads from YouTube or
+  Vimeo only when the reader chooses to. The link below the box opens the video on the provider's site.
 - **A tag wraps more or less than you meant.** Inline tags such as **sub** wrap the selected words only; block tags
   such as **factbox** stand as a block of their own. Remove the tag, select again and insert it anew.
 
 ## Related pages
 
+- [The custom tag library](../../features/6.0/custom-tag-library.md)
 - [Rich text tags](../book-learning/rich-text-tags.md#custom-tags)
 - [Rich text](../cms-developers/rich-text.md), for site builders who add tags
 - [Custom tags templates](../designers/templates/custom-tags-templates.md)

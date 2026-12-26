@@ -550,7 +550,8 @@ Die Kurzform; die vollständigen Gestalten stehen unter [Datentypen in GraphQL](
   `excerpt(length: 200)` (reiner Text, an einer Wortgrenze gekürzt) und `links: [RichTextLink!]!` (jeder Link des XML
   mit `urlId`, `url`, `nodeId`, `objectId`, `nodeRemoteId`, `objectRemoteId`, `href` und `anchor`; `href` ist die
   Adresse, auf die die Website verlinkt, mit den Rechten des Lesers aufgelöst, `null` für Inhalte, die er nicht lesen
-  darf). Siehe [Datentypen in GraphQL](datentypen.md#rich-text-ezxmltext--richtext).
+  darf) und `customTags: [RichTextCustomTag!]!` (jeder Custom Tag des XML als Daten: Name, Tag, typisierte Attribute,
+  Fehler, Text und verschachtelte Kinder; 6.0.15). Siehe [Datentypen in GraphQL](datentypen.md#rich-text-ezxmltext--richtext).
 
 ## Tags, Layouts, Migrationen und die Website-Seitenleiste
 

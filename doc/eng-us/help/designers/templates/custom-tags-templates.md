@@ -18,18 +18,20 @@ formula. A **custom tag** is a named tag in the XML; it is rendered by a templat
 2. [Its template](#its-template)
 3. [Custom attributes](#custom-attributes)
 4. [Rules](#rules)
+5. [Library tags: typed attributes and $customtag](#library-tags-typed-attributes-and-customtag)
 
 ## Declaring a custom tag
 
 `settings/content.ini [CustomTagSettings]` lists the tags; the kernel ships `factbox`, `quote`, `strike`, `sub`, `sup`
-(`strike`, `sub` and `sup` with `IsInline[...]=true`). A theme adds its own in its `content.ini.append.php`:
+(`strike`, `sub` and `sup` with `IsInline[...]=true`), and since 6.0.15 the library tags `collapsible_section`,
+`callout` and `video_player`. Give your own tags a prefix (`exp_note` below) so they never collide with a kernel tag. A theme adds its own in its `content.ini.append.php`:
 
 ```ini
 [CustomTagSettings]
-AvailableCustomTags[]=callout
-IsInline[callout]=false
+AvailableCustomTags[]=exp_note
+IsInline[exp_note]=false
 
-[callout]
+[exp_note]
 CustomAttributes[]
 CustomAttributes[]=kind
 ```
@@ -44,8 +46,8 @@ The output handler uses the tag's name as the template name (`initHandlerCustom`
 `kernel/classes/datatypes/ezxmltext/handlers/output/ezxhtmlxmloutput.php`; only plain names are allowed):
 
 ```tpl
-{* design/mytheme/templates/content/datatype/view/ezxmltags/callout.tpl *}
-<aside class="callout callout-{first_set( $kind, 'note' )|wash}">
+{* design/mytheme/templates/content/datatype/view/ezxmltags/exp_note.tpl *}
+<aside class="exp-note exp-note-{first_set( $kind, 'note' )|wash}">
     {$content}
 </aside>
 ```
@@ -64,7 +66,26 @@ editor input. Give every attribute a sensible default with `first_set`.
 - No `style=""` built from attributes: map an attribute to a class instead.
 - Semantic elements: `<aside>` for a fact box, `<blockquote>` for a quote, `<s>` for strike.
 
+## Library tags: typed attributes and $customtag
+
+Since Exponential 6.0.15 a tag section with a `Label` is a library tag. Its attributes have types
+(`AttributeType[kind]=select`, `AttributeOptions[kind]=note;warning`), and its template gets `$customtag`: the values
+already escaped in `$customtag.attr`, the typed values in `$customtag.value`, a unique `$customtag.id`, and
+`$customtag.assets` with the tag's style sheet and script links. An `email/<tag>.tpl` next to the web template is used
+in newsletters, and the shared base templates in `ezxmltags/customtag/` (the consent facade, the static fallback)
+keep a tag's own template short:
+
+```tpl
+{* ezxmltags/exp_note.tpl of a library tag *}
+<aside class="exp-tag exp-note exp-note--{$customtag.attr.kind}" data-exp-tag="exp_note">{$content}</aside>{$customtag.assets}
+```
+
+A tag without a `Label` works exactly as before. All keys, outputs and the consent facade:
+[Custom tags: the developer guide](../../../guides/custom-tags-developer.md).
+
 ## Related pages
+
+- [The custom tag library](../../../features/6.0/custom-tag-library.md)
 
 - [Rich text templates](rich-text-templates.md)
 - [Designs and siteaccesses](../theme-design/designs-and-siteaccesses.md)

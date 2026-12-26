@@ -40,7 +40,7 @@ The PHP comment wrapper keeps the file from being served as text. `Name[]=value`
 | Mail | `site.ini` | `[MailSettings]` (the site's; read it, do not set it) |
 | Modules | `module.ini` | `[ModuleSettings] ExtensionRepositories[]`, `ModuleList[]` |
 | Datatypes | `content.ini` | `[DataTypeSettings] ExtensionDirectories[]`, `AvailableDataTypes[]` |
-| Custom tags | `content.ini` | `[CustomTagSettings] AvailableCustomTags[]` and a section per tag |
+| Custom tags | `content.ini` | `[CustomTagSettings] AvailableCustomTags[]` and a section per tag; a `Label` makes it a library tag with `AttributeType[]`, `Contains`, `Aliases[]`, `Outputs[]` ([developer guide](../../../guides/custom-tags-developer.md)) |
 | Workflow event types | `workflow.ini` | `[EventSettings] ExtensionDirectories[]`, `AvailableEventTypes[]` |
 | Cronjob parts | `cronjob.ini` | `[CronjobSettings] ExtensionDirectories[]`, `[CronjobPart-<name>] Scripts[]` |
 | Designs | `design.ini` | `[ExtensionSettings] DesignExtensions[]` |

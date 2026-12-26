@@ -19,18 +19,21 @@ nach ihm benannt ist.
 2. [Sein Template](#sein-template)
 3. [Eigene Attribute](#eigene-attribute)
 4. [Regeln](#regeln)
+5. [Bibliothekstags: typisierte Attribute und $customtag](#bibliothekstags-typisierte-attribute-und-customtag)
 
 ## Einen Custom Tag deklarieren
 
 `settings/content.ini [CustomTagSettings]` listet die Tags; der Kernel liefert `factbox`, `quote`, `strike`, `sub`, `sup` mit
-(`strike`, `sub` und `sup` mit `IsInline[...]=true`). Ein Theme fügt in seiner `content.ini.append.php` eigene hinzu:
+(`strike`, `sub` und `sup` mit `IsInline[...]=true`), seit 6.0.15 außerdem die Bibliothekstags `collapsible_section`,
+`callout` und `video_player`. Geben Sie Ihren eigenen Tags ein Präfix (`exp_note` unten), damit sie nie mit einem
+Kernel-Tag kollidieren. Ein Theme fügt in seiner `content.ini.append.php` eigene hinzu:
 
 ```ini
 [CustomTagSettings]
-AvailableCustomTags[]=callout
-IsInline[callout]=false
+AvailableCustomTags[]=exp_note
+IsInline[exp_note]=false
 
-[callout]
+[exp_note]
 CustomAttributes[]
 CustomAttributes[]=kind
 ```
@@ -45,8 +48,8 @@ Der Ausgabe-Handler verwendet den Namen des Tags als Template-Namen (`initHandle
 `kernel/classes/datatypes/ezxmltext/handlers/output/ezxhtmlxmloutput.php`; nur einfache Namen sind erlaubt):
 
 ```tpl
-{* design/mytheme/templates/content/datatype/view/ezxmltags/callout.tpl *}
-<aside class="callout callout-{first_set( $kind, 'note' )|wash}">
+{* design/mytheme/templates/content/datatype/view/ezxmltags/exp_note.tpl *}
+<aside class="exp-note exp-note-{first_set( $kind, 'note' )|wash}">
     {$content}
 </aside>
 ```
@@ -66,8 +69,26 @@ sind Eingaben von Redakteuren. Geben Sie jedem Attribut mit `first_set` einen si
 - Kein `style=""`, das aus Attributen gebaut wird: Ordnen Sie ein Attribut stattdessen einer Klasse zu.
 - Semantische Elemente: `<aside>` für einen Infokasten, `<blockquote>` für ein Zitat, `<s>` für Durchgestrichenes.
 
+## Bibliothekstags: typisierte Attribute und $customtag
+
+Seit Exponential 6.0.15 ist ein Tag-Abschnitt mit einem `Label` ein Bibliothekstag. Seine Attribute haben Typen
+(`AttributeType[kind]=select`, `AttributeOptions[kind]=note;warning`), und sein Template erhält `$customtag`: die
+bereits maskierten Werte in `$customtag.attr`, die typisierten Werte in `$customtag.value`, eine eindeutige
+`$customtag.id` und `$customtag.assets` mit den Stylesheet- und Skript-Links des Tags. Ein `email/<tag>.tpl` neben dem
+Web-Template wird in Newslettern verwendet, und die gemeinsamen Basis-Templates in `ezxmltags/customtag/` (die
+Einwilligungsfassade, die statische Ersatzform) halten das eigene Template eines Tags kurz:
+
+```tpl
+{* ezxmltags/exp_note.tpl of a library tag *}
+<aside class="exp-tag exp-note exp-note--{$customtag.attr.kind}" data-exp-tag="exp_note">{$content}</aside>{$customtag.assets}
+```
+
+Ein Tag ohne `Label` funktioniert genau wie zuvor. Alle Schlüssel, Ausgaben und die Einwilligungsfassade:
+[Custom Tags: die Entwickleranleitung](../../../anleitungen/custom-tags-entwickler.md).
+
 ## Verwandte Seiten
 
+- [Die Custom-Tag-Bibliothek](../../../funktionen/6.0/custom-tag-bibliothek.md)
 - [Rich-Text-Templates](rich-text-templates.md)
 - [Designs und Siteaccesses](../theme-design/designs-und-siteaccesses.md)
 - [Freie Dokumentation](../../freie-dokumentation.md): Diese Seite darf unter der GNU FDL 1.3 frei kopiert, übersetzt und verbessert werden.

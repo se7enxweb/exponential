@@ -69,6 +69,7 @@ order. A term in **bold** inside a definition has its own entry. For a first wal
 - **content tree**: the hierarchy of **nodes** shown in the admin; node 1 is its root. [Content model](guides/content-model-and-editing.md).
 - **content view cache**: the stored result of rendering a node's view; cleared by `exp:cache`. [Cache control](bc/6.0/cache-console.md).
 - **coverage**: the generated proof that every change is accounted for in the documentation. [Coverage](history/coverage.md).
+- **custom tag library**: the custom tags of rich text whose `content.ini` section has a `Label` (6.0.15): typed and validated attributes, nesting rules, aliases for old ids, a template per output (web, e-mail, print, feeds, APIs), schema.org data, search text, a consent facade for third-party content. [The custom tag library](features/6.0/custom-tag-library.md), [developer guide](guides/custom-tags-developer.md).
 - **cron / cronjob part**: a scheduled maintenance task (`cron:<name>`, run by `runcronjobs.php`). [Cronjobs in the console](features/6.0/cronjobs-console.md), [Operating a site](guides/operating-a-site.md).
 
 ## D

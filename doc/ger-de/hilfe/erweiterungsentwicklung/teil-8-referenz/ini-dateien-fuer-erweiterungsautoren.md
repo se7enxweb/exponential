@@ -40,7 +40,7 @@ Liste an; eine leere Zeile `Name[]` davor leert sie zuerst.
 | E-Mail | `site.ini` | `[MailSettings]` (die der Website; lesen Sie sie, setzen Sie sie nicht) |
 | Module | `module.ini` | `[ModuleSettings] ExtensionRepositories[]`, `ModuleList[]` |
 | Datentypen | `content.ini` | `[DataTypeSettings] ExtensionDirectories[]`, `AvailableDataTypes[]` |
-| Benutzerdefinierte Tags | `content.ini` | `[CustomTagSettings] AvailableCustomTags[]` und ein Abschnitt je Tag |
+| Benutzerdefinierte Tags | `content.ini` | `[CustomTagSettings] AvailableCustomTags[]` und ein Abschnitt je Tag; ein `Label` macht daraus einen Bibliothekstag mit `AttributeType[]`, `Contains`, `Aliases[]`, `Outputs[]` ([Entwickleranleitung](../../../anleitungen/custom-tags-entwickler.md)) |
 | Workflow-Ereignistypen | `workflow.ini` | `[EventSettings] ExtensionDirectories[]`, `AvailableEventTypes[]` |
 | Cronjob-Teile | `cronjob.ini` | `[CronjobSettings] ExtensionDirectories[]`, `[CronjobPart-<name>] Scripts[]` |
 | Designs | `design.ini` | `[ExtensionSettings] DesignExtensions[]` |

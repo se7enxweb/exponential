@@ -100,6 +100,13 @@ offers it in its custom tag dialog. The full recipe, with attributes and accessi
 [Custom tags templates](../designers/templates/custom-tags-templates.md), and the tutorial
 [A custom tag by hand](../extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md).
 
+Since 6.0.15 the kernel also ships a **custom tag library**: tags whose section has a `Label` get typed and
+validated attributes (text, number, url, select, boolean, date and more), nesting rules, a template per output (web,
+newsletter, print, feeds and the APIs), schema.org data and search text, and the kernel adds `collapsible_section`,
+`callout` and `video_player`. The REST and GraphQL `RichText` field gives every tag as data in `customTags`. See
+[The custom tag library](../../features/6.0/custom-tag-library.md) and
+[Custom tags: the developer guide](../../guides/custom-tags-developer.md).
+
 Use custom tags instead of letting editors paste markup: you keep the HTML, the styles and the content security policy
 in the design ([Content security policy for extensions](../extension-development/part-3-extension-developer/content-security-policy-for-extensions.md)).
 
@@ -131,6 +138,7 @@ Coming from a platform that stores DocBook rich text: see
 
 ## Related pages
 
+- [The custom tag library](../../features/6.0/custom-tag-library.md)
 - [Choosing datatypes](choosing-datatypes.md)
 - [Rich text supplementary characters and TeX source](../../features/6.0/rich-text-supplementary-characters-and-tex-source.md)
 - [Attribute view gui](../designers/templates/attribute-view-gui.md)
