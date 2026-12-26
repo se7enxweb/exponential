@@ -4,7 +4,8 @@
  * --exp-color-* / --exp-radius tokens they fall back to) and the tags follow it, in light and dark mode. No
  * per-element styles; a design overrides a tag with its own rules for the exp-tag-<name> class.
  *
- * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * License: GNU General Public License v2.0 (or any later version)
  */
 :root {
     --exp-tag-radius: var(--exp-radius, 0.375rem);
