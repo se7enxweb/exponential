@@ -76,4 +76,19 @@
         <translation>Start bei (Sekunden)</translation>
     </message>
 </context>
+<context>
+    <name>design/standard/content/datatype/customtag</name>
+    <message>
+        <source>Load from %provider</source>
+        <translation>Von %provider laden</translation>
+    </message>
+    <message>
+        <source>This content cannot be shown.</source>
+        <translation>Dieser Inhalt kann nicht angezeigt werden.</translation>
+    </message>
+    <message>
+        <source>This content is hosted by %provider. When you load it, %provider receives data about your visit.</source>
+        <translation>Dieser Inhalt wird von %provider bereitgestellt. Wenn Sie ihn laden, erhält %provider Daten über Ihren Besuch.</translation>
+    </message>
+</context>
 </TS>

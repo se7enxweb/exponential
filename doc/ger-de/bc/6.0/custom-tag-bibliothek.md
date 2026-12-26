@@ -54,7 +54,7 @@ beschrieben; diese Seite führt auf, was ein Upgrade ändert.
 | Rollen | erweitert | Neues Modul `customtag`; nichts braucht es, es sei denn, eine Site setzt `LibraryRolePolicy=enabled` oder verwendet einen Tag mit `Trusted=true`. |
 | Caches | erweitert | Neuer Cache unter `var/cache/customtags/`, geleert mit dem INI-Cache. |
 | Konsole | erweitert | Neue Befehle `exp:customtag:create`, `exp:customtag:scan` und `exp:customtag:strings`. |
-| Übersetzungen | erweitert | Die Texte der Bibliothekstags haben einen eigenen Katalog, `share/translations-customtags/<locale>/translation.ts`; die Kataloge der Administration bleiben unverändert. Eine Übersetzung im Kontext `content/customtags` eines normalen Katalogs wird weiter verwendet, wenn der Tag-Katalog sie nicht hat. |
+| Übersetzungen | erweitert | Die Texte der Bibliothekstags und die Texte, die ihre Templates schreiben (Kontext `design/standard/content/datatype/customtag`), haben einen eigenen Katalog, `share/translations-customtags/<locale>/translation.ts`; die Kataloge der Administration bleiben unverändert. Eine Übersetzung im Kontext `content/customtags` eines normalen Katalogs wird weiter verwendet, wenn der Tag-Katalog sie nicht hat. |
 
 Eines wird dargestellt, wo zuvor nichts dargestellt wurde: Die deutschen Tags der Jumper-Erweiterung werden auf einer
 Site, die sie nicht definiert, jetzt über `collapsible_section` dargestellt. Eine Site, die sie definiert, behält ihre

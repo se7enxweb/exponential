@@ -7,7 +7,10 @@
  * one is written to debug.log as "Missing translation", thousands of lines a minute.
  *
  *  TS-01 - eng-US, ger-DE and untranslated validate against the schema the translator uses
- *  TS-02 - every 'text'|i18n( 'design/...' ) of the templates under design/ is in eng-US, ger-DE and untranslated
+ *  TS-02 - every 'text'|i18n( 'design/...' ) of the templates under design/ is in eng-US, ger-DE and untranslated;
+ *          a text a library custom tag's template writes (contexts design/standard/content/datatype/customtag and
+ *          content/customtags) is in those files of the tag catalogue, share/translations-customtags, instead
+ *  TS-03 - no text of those two contexts is in the administration's files, and in ger-DE each has its translation
  *
  * Run: php vendor/bin/phpunit tests/tests/design/TranslationFilesValidTest.php
  *
@@ -20,16 +23,19 @@ class TranslationFilesValidTest extends PHPUnit\Framework\TestCase
 {
     const LOCALES = array( 'eng-US', 'ger-DE', 'untranslated' );
 
+    /** The contexts of the tag catalogue (expCustomTagTranslations) */
+    const TAG_CONTEXTS = array( 'design/standard/content/datatype/customtag', 'content/customtags' );
+
     private static function root()
     {
         return dirname( __DIR__, 3 );
     }
 
-    private static function load( $locale )
+    private static function load( $locale, $catalogue = 'translations' )
     {
         $dom = new DOMDocument();
         $dom->preserveWhiteSpace = false;
-        self::assertTrue( $dom->load( self::root() . "/share/translations/$locale/translation.ts" ), "$locale parses" );
+        self::assertTrue( $dom->load( self::root() . "/share/$catalogue/$locale/translation.ts" ), "$catalogue/$locale parses" );
         return $dom;
     }
 
@@ -74,7 +80,7 @@ class TranslationFilesValidTest extends PHPUnit\Framework\TestCase
             $code = file_get_contents( $file->getPathname() );
             if ( strpos( $code, 'i18n(' ) === false )
                 continue;
-            preg_match_all( "/'((?:[^'\\\\\\n]|\\\\.){0,400})'\\s*\\|\\s*i18n\\(\\s*'(design\\/[^'\\n]{1,200})'/", $code, $m, PREG_SET_ORDER );
+            preg_match_all( "/'((?:[^'\\\\\\n]|\\\\.){0,400})'\\s*\\|\\s*i18n\\(\\s*'(design\\/[^'\\n]{1,200}|content\\/customtags)'/", $code, $m, PREG_SET_ORDER );
             foreach ( $m as $match )
                 // The text as the template engine reads it: \' is a quote and \} a closing brace (which would
                 // otherwise end the tag), the way the translation file has them
@@ -89,18 +95,48 @@ class TranslationFilesValidTest extends PHPUnit\Framework\TestCase
     #[PHPUnit\Framework\Attributes\DataProvider( 'locales' )]
     public function testEveryTemplateTextIsInTheFile( $locale )
     {
-        $known = array();
-        foreach ( ( new DOMXPath( self::load( $locale ) ) )->query( '//context' ) as $context )
-        {
-            $name = $context->getElementsByTagName( 'name' )->item( 0 )->textContent;
-            foreach ( $context->getElementsByTagName( 'source' ) as $source )
-                $known[$name][$source->textContent] = true;
-        }
+        $known = array_diff_key( self::sources( $locale, 'translations' ), array_flip( self::TAG_CONTEXTS ) )
+               + array_intersect_key( self::sources( $locale, 'translations-customtags' ), array_flip( self::TAG_CONTEXTS ) );
         $missing = array();
         foreach ( self::templateTexts() as $context => $sources )
             foreach ( $sources as $source => $template )
                 if ( !isset( $known[$context][$source] ) )
                     $missing[] = "$context | $source | $template";
-        $this->assertSame( array(), array_slice( $missing, 0, 20 ), count( $missing ) . " template texts are not in share/translations/$locale/translation.ts" );
+        $this->assertSame( array(), array_slice( $missing, 0, 20 ), count( $missing ) . " template texts are not in share/translations/$locale/translation.ts (a custom tag's: share/translations-customtags)" );
+    }
+
+    /** context => source => true, of a catalogue file */
+    private static function sources( $locale, $catalogue )
+    {
+        $known = array();
+        foreach ( ( new DOMXPath( self::load( $locale, $catalogue ) ) )->query( '//context' ) as $context )
+        {
+            $name = $context->getElementsByTagName( 'name' )->item( 0 )->textContent;
+            foreach ( $context->getElementsByTagName( 'source' ) as $source )
+                $known[$name][$source->textContent] = true;
+        }
+        return $known;
+    }
+
+    /**
+     * TS-03: a tag text in the administration's files makes every language of the administration incomplete.
+     */
+    public function testTagTextsAreInTheTagCatalogueOnly()
+    {
+        foreach ( self::LOCALES as $locale )
+        {
+            $found = array_intersect_key( self::sources( $locale, 'translations' ), array_flip( self::TAG_CONTEXTS ) );
+            $this->assertSame( array(), $found, "share/translations/$locale has custom tag texts; they belong in share/translations-customtags/$locale" );
+        }
+        $texts = array_intersect_key( self::templateTexts(), array_flip( self::TAG_CONTEXTS ) );
+        $missing = array();
+        foreach ( $texts as $context => $sources )
+        {
+            $translated = expCustomTagTranslations::parse( self::root() . '/share/translations-customtags/ger-DE/translation.ts', $context );
+            foreach ( $sources as $source => $template )
+                if ( !isset( $translated[$source] ) )
+                    $missing[] = "$context | $source | $template";
+        }
+        $this->assertSame( array(), array_slice( $missing, 0, 20 ), count( $missing ) . ' tag template texts have no German translation' );
     }
 }
