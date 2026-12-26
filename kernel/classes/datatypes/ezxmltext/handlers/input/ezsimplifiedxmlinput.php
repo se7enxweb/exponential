@@ -93,6 +93,10 @@ class eZSimplifiedXMLInput extends eZXMLInputHandler
             eZDebugSetting::writeDebug( 'kernel-datatype-ezxmltext', $text, 'eZSimplifiedXMLInput::validateInput text' );
 
             $parser = new eZSimplifiedXMLInputParser( $contentObjectID, true, eZXMLInputParser::ERROR_ALL, true );
+            // library custom tags already in the stored text are kept as they are (expCustomTagRegistry)
+            if ( $contentObjectAttribute instanceof eZContentObjectAttribute )
+                $parser->setStoredCustomTagText( $contentObjectAttribute->attribute( 'data_text' ) );
+            $parser->CustomTagClassAttribute = eZXMLInputParser::customTagClassAttributeOf( $contentObjectAttribute );
             $document = $parser->process( $text );
 
             if ( !is_object( $document ) )
@@ -127,6 +131,7 @@ class eZSimplifiedXMLInput extends eZXMLInputHandler
             $contentObject = $contentObjectAttribute->attribute( 'object' );
             $contentObject->appendInputRelationList( $parser->getRelatedObjectIDArray(), eZContentObject::RELATION_EMBED );
             $contentObject->appendInputRelationList( $parser->getLinkedObjectIDArray(), eZContentObject::RELATION_LINK );
+            $contentObject->appendInputRelationList( $parser->getCustomTagRelatedObjectIDArray(), eZContentObject::RELATION_EMBED );
 
             $contentObjectAttribute->setAttribute( 'data_text', $xmlString );
             return eZInputValidator::STATE_ACCEPTED;

@@ -829,6 +829,12 @@ class eZOEXMLInput extends eZXMLInputHandler
                                         __METHOD__ . ' html from client' );
 
             $parser = new eZOEInputParser();
+            // library custom tags already in the stored text are kept as they are (expCustomTagRegistry)
+            if ( method_exists( $parser, 'setStoredCustomTagText' ) && $contentObjectAttribute instanceof eZContentObjectAttribute )
+            {
+                $parser->setStoredCustomTagText( $contentObjectAttribute->attribute( 'data_text' ) );
+                $parser->CustomTagClassAttribute = eZXMLInputParser::customTagClassAttributeOf( $contentObjectAttribute );
+            }
             $document = $parser->process( $text );
 
             // Remove last empty paragraph (added in the output part)
@@ -896,6 +902,8 @@ class eZOEXMLInput extends eZXMLInputHandler
                                                      eZContentObject::RELATION_EMBED );
             $contentObject->appendInputRelationList( $parser->getLinkedObjectIDArray(),
                                                      eZContentObject::RELATION_LINK );
+            if ( method_exists( $parser, 'getCustomTagRelatedObjectIDArray' ) )
+                $contentObject->appendInputRelationList( $parser->getCustomTagRelatedObjectIDArray(), eZContentObject::RELATION_EMBED );
 
             $xmlString = eZXMLTextType::domString( $document );
 
