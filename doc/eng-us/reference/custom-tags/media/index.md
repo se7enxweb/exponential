@@ -2,7 +2,7 @@
 
 The media family of the kernel custom tag library (Exponential 6.0.15): images and galleries from the media library, video and audio players, documents, design and music tags, maps, and third-party embeds behind the consent facade. Every tag has its own page with its attributes and an example. Third-party tags load nothing from the provider until the reader chose to; first-party tags read the media library through the safe fetches of the customtag module (`fetch( 'customtag', 'media_image' )` and the like), which return only what the reader may see.
 
-## Images, video, audio and documents from the media library (50)
+## Images, video, audio and documents from the media library (89)
 
 | Tag | Description | Default set |
 | --- | --- | --- |
@@ -56,3 +56,63 @@ The media family of the kernel custom tag library (Exponential 6.0.15): images a
 | [Annotated image](annotated_image.md) `annotated_image` | An image with numbered markers and a matching list of notes below it. |  |
 | [360 product spin](image_spin.md) `image_spin` | An object turned around by dragging or with a slider, from a folder of photos taken in a circle. |  |
 | [Image swap](image_hover_swap.md) `image_hover_swap` | An image that changes to a second one when the reader points at it, focuses it or presses a button. |  |
+| [Social post card](social_post_card.md) `social_post_card` | A post from a social network shown as a static card with a link, with no third-party requests. |  |
+| [Music track](music_track.md) `music_track` | A music track with its artist, album, duration and an optional player. |  |
+| [Album track list](album_tracklist.md) `album_tracklist` | An album with its cover, artist, year and the list of its tracks. |  |
+| [Radio stream](radio_player.md) `radio_player` | A live internet radio stream with a play and stop button that loads nothing until played. |  |
+| [Ambient sound](ambient_sound_toggle.md) `ambient_sound_toggle` | Optional background sound that is off until the reader switches it on. |  |
+| [Scrollytelling](scrollytelling.md) `scrollytelling` | A story where an image stays in view and changes as the reader scrolls through the text steps. |  |
+| [Scrollytelling step](scrollytelling_step.md) `scrollytelling_step` | One step of a scrollytelling story: an image and the text shown next to it. |  |
+| [Photo credit](photo_credit.md) `photo_credit` | A short credit line for a photo or other media, with an optional link to the creator. |  |
+| [Media license](image_license.md) `image_license` | A license badge for media, such as a Creative Commons license, linked to the license text. |  |
+| [Image with visible description](alt_text_reveal.md) `alt_text_reveal` | An image whose text alternative every reader can open and read below it. |  |
+| [Light and dark image](theme_image.md) `theme_image` | An image with a second version that is shown when the reader uses dark mode. |  |
+| [Art-directed picture](responsive_picture.md) `responsive_picture` | An image with a different crop or picture for small screens. |  |
+| [Infographic](infographic.md) `infographic` | An infographic or chart image with a full text version the reader can open. | yes |
+| [Comic strip](comic_strip.md) `comic_strip` | A comic strip of panels from a folder, read in order with a text version of each panel. |  |
+| [Image time-lapse](image_timelapse.md) `image_timelapse` | Photos of the same place over time from a folder, moved through with a time slider. |  |
+| [Audio comparison](audio_compare.md) `audio_compare` | Two recordings, such as before and after, switched at the same moment to hear the difference. |  |
+| [Soundboard](soundboard.md) `soundboard` | A grid of buttons that each play one of the sounds in a folder. |  |
+| [Read aloud](read_aloud.md) `read_aloud` | A button that reads the text inside the tag aloud with the browser voice. |  |
+| [Photo details](photo_metadata.md) `photo_metadata` | The camera, lens and exposure settings of a photo, as photographers note them. |  |
+| [Image download](image_download.md) `image_download` | An image offered for download in several sizes, such as a press photo or wallpaper. |  |
+| [Film](movie.md) `movie` | A film with its poster, director, year, runtime, rating and a trailer link. |  |
+| [TV episode](tv_episode.md) `tv_episode` | An episode of a TV series with its season, number, air date and summary. |  |
+| [TV series](tv_series.md) `tv_series` | A TV series with its network, seasons, years and poster. |  |
+| [Audiobook](audiobook.md) `audiobook` | An audiobook with its author, narrator, duration, cover and a sample to listen to. |  |
+| [Podcast](podcast_series.md) `podcast_series` | A podcast show with its cover, host, description and feed address. |  |
+| [Podcast subscribe links](podcast_subscribe.md) `podcast_subscribe` | Links to follow a podcast in the reader's app: Apple Podcasts, Spotify, another app and the RSS feed. |  |
+| [Podcast episode list](podcast_episode_list.md) `podcast_episode_list` | The episodes in a podcast folder, newest first, each with a player. |  |
+| [Song lyrics](lyrics.md) `lyrics` | The lyrics of a song with its verses and chorus, and who wrote them. |  |
+| [Sheet music](sheet_music.md) `sheet_music` | Sheet music as an image or PDF, with the composer, key and instrument. |  |
+| [Chord chart](chord_chart.md) `chord_chart` | Song text with chords above the words, kept in their place on every screen. |  |
+| [Guitar tablature](guitar_tab.md) `guitar_tab` | Guitar or bass tablature in a fixed-width block with its tuning. |  |
+| [Setlist](setlist.md) `setlist` | The songs played at a concert, in order, with the venue and date. |  |
+| [Media credits](media_credits.md) `media_credits` | A list of the people and sources behind the images, video and sound of a page. |  |
+| [Sensitive media](sensitive_media.md) `sensitive_media` | Images or video hidden behind a content warning until the reader chooses to see them. |  |
+| [Flipbook](flipbook.md) `flipbook` | The pages of a magazine or brochure from a folder of page images, turned one spread at a time. |  |
+| [Video loop](video_loop.md) `video_loop` | A short silent video clip that loops like an animated image, with a pause button. |  |
+| [Video clip](video_clip.md) `video_clip` | A part of a longer video file, from a start time to an end time. |  |
+| [Sign language video](sign_language_video.md) `sign_language_video` | A video file with a sign language interpreter video shown beside it and kept in step. |  |
+| [Media timestamp](media_timestamp.md) `media_timestamp` | A time in the text, such as 12:30, that jumps to that moment in a video or audio player on the page. |  |
+
+## Maps and allowed pages (consent) (5)
+
+| Tag | Description | Default set |
+| --- | --- | --- |
+| [Map](map.md) `map` | A place on OpenStreetMap or Google Maps that loads only after the reader chose to, with a link that always works. | yes |
+| [Route map](map_route.md) `map_route` | Directions from one place to another on Google Maps, loaded only after the reader chose to. |  |
+| [Street View](street_view.md) `street_view` | A street-level view of a place on Google Street View, loaded only after the reader chose to. |  |
+| [Weather map](weather_widget.md) `weather_widget` | A live weather map around a place from Windy, loaded only after the reader chose to. |  |
+| [Embedded page](iframe_embed.md) `iframe_embed` | A page from a site the administrator allowed, in a frame that loads only after the reader chose to. |  |
+
+## Third-party providers (consent) (6)
+
+| Tag | Description | Default set |
+| --- | --- | --- |
+| [Dailymotion video](dailymotion_video.md) `dailymotion_video` | A Dailymotion video that loads only after the reader chose to. |  |
+| [Twitch video](twitch_video.md) `twitch_video` | A recorded Twitch broadcast that loads only after the reader chose to. |  |
+| [Twitch clip](twitch_clip.md) `twitch_clip` | A short Twitch clip that loads only after the reader chose to. |  |
+| [Twitch live channel](twitch_channel.md) `twitch_channel` | The live stream of a Twitch channel, loaded only after the reader chose to. |  |
+| [Wistia video](wistia_video.md) `wistia_video` | A video hosted on Wistia that loads only after the reader chose to. |  |
+| [Loom recording](loom_video.md) `loom_video` | A Loom screen recording that loads only after the reader chose to. |  |

@@ -23,7 +23,12 @@ class expCustomTagMediaRenderTest extends eZXMLTextTestCase
     const ROOT = '<?xml version="1.0" encoding="utf-8"?><section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/">';
 
     const EXAMPLES = array(
-
+        'dailymotion_video' => 'https://www.dailymotion.com/video/x8abcd1',
+        'twitch_video' => 'https://www.twitch.tv/videos/1234567890',
+        'twitch_clip' => 'https://clips.twitch.tv/BrightClipName-AbCdEf123',
+        'twitch_channel' => 'https://www.twitch.tv/examplechannel',
+        'wistia_video' => 'https://example.wistia.com/medias/abc123def4',
+        'loom_video' => 'https://www.loom.com/share/0123456789abcdef0123456789abcdef',
     );
 
     /** @var array|null the module path list before the test */
@@ -128,6 +133,31 @@ class expCustomTagMediaRenderTest extends eZXMLTextTestCase
                 $values[$name] = $value;
         }
         return $values;
+    }
+
+    #[PHPUnit\Framework\Attributes\DataProvider( 'providerTags' )]
+    public function testProviderExample( $tag, $url )
+    {
+        $definition = expCustomTagRegistry::instance()->definition( $tag );
+        $attributes = $definition->attributes();
+        $this->assertNull( $attributes['url']->validate( $url ), "$tag: the example address is valid" );
+        $html = $this->render( $tag, array( 'provider' => $attributes['provider']->default, 'url' => $url, 'title' => 'Example' ) );
+        $this->assertStringContainsString( 'data-exp-consent-frame="https://', $html, "$tag: facade with an allowed frame" );
+        $this->assertStringNotContainsString( '<iframe', $html, "$tag: nothing loaded before consent" );
+        $this->assertStringContainsString( 'class="exp-tag-consent__link" href="https://', $html, "$tag: link" );
+        $email = $this->render( $tag, array( 'provider' => $attributes['provider']->default, 'url' => $url, 'title' => 'Example', 'poster' => '42' ), 'email' );
+        $this->assertStringNotContainsString( '<script', $email, "$tag: e-mail" );
+        $this->assertStringContainsString( 'href="https://', $email, "$tag: e-mail link" );
+    }
+
+    #[PHPUnit\Framework\Attributes\DataProvider( 'providerTags' )]
+    public function testProviderRefusesOtherAddresses( $tag, $url )
+    {
+        $provider = expCustomTagRegistry::instance()->definition( $tag )->attributes()['provider']->default;
+        foreach ( array( 'javascript:alert(1)', $url . '"onload="x', 'https://evil.example/' . $url ) as $bad )
+            $this->assertNull( expCustomTagMediaProviders::resolve( $provider, $bad ), "$tag: $bad" );
+        if ( strpos( $url, 'youtube' ) === false && strpos( $url, 'youtu.be' ) === false )
+            $this->assertNull( expCustomTagMediaProviders::resolve( $provider, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' ), "$tag: another provider" );
     }
 
     public function testTextsHaveGerman()

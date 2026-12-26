@@ -84,6 +84,10 @@
         <translation>%count Bilder</translation>
     </message>
     <message>
+        <source>%n min</source>
+        <translation>%n Min.</translation>
+    </message>
+    <message>
         <source>%n of %count</source>
         <translation>%n von %count</translation>
     </message>
@@ -96,8 +100,24 @@
         <translation>360-Grad-Produktdrehung</translation>
     </message>
     <message>
+        <source>A Dailymotion video that loads only after the reader chose to.</source>
+        <translation>Ein Dailymotion-Video, das erst lädt, wenn die Leserin oder der Leser es möchte.</translation>
+    </message>
+    <message>
+        <source>A Loom screen recording that loads only after the reader chose to.</source>
+        <translation>Eine Loom-Bildschirmaufnahme, die erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
         <source>A PDF file from the media library shown in the page, with a download link that always works.</source>
         <translation>Eine PDF-Datei aus der Mediathek in der Seite angezeigt, mit Download-Link, der immer funktioniert.</translation>
+    </message>
+    <message>
+        <source>A TV series with its network, seasons, years and poster.</source>
+        <translation>Eine Fernsehserie mit Sender, Staffeln, Jahren und Plakat.</translation>
+    </message>
+    <message>
+        <source>A button that reads the text inside the tag aloud with the browser voice.</source>
+        <translation>Eine Schaltfläche, die den Text im Tag mit der Stimme des Browsers vorliest.</translation>
     </message>
     <message>
         <source>A collage of images from a folder in a fixed pattern of large and small tiles.</source>
@@ -108,8 +128,20 @@
         <translation>Ein Farbmuster mit Name und Wert, im Text.</translation>
     </message>
     <message>
+        <source>A comic strip of panels from a folder, read in order with a text version of each panel.</source>
+        <translation>Ein Comicstrip aus Bildern eines Ordners, der Reihe nach gelesen, mit Textfassung jedes Bildes.</translation>
+    </message>
+    <message>
         <source>A file from the media library with its type, size and a download link.</source>
         <translation>Eine Datei aus der Mediathek mit Typ, Größe und Download-Link.</translation>
+    </message>
+    <message>
+        <source>A film with its poster, director, year, runtime, rating and a trailer link.</source>
+        <translation>Ein Film mit Plakat, Regie, Jahr, Laufzeit, Altersfreigabe und Trailer-Link.</translation>
+    </message>
+    <message>
+        <source>A grid of buttons that each play one of the sounds in a folder.</source>
+        <translation>Ein Raster aus Schaltflächen, die je einen der Klänge eines Ordners abspielen.</translation>
     </message>
     <message>
         <source>A grid of images from a folder or from the images placed inside it, opened large in a lightbox.</source>
@@ -132,8 +164,24 @@
         <translation>Ein großes Bild zum Hineinzoomen und Verschieben, für Karten, Pläne und Kunstwerke.</translation>
     </message>
     <message>
+        <source>A license badge for media, such as a Creative Commons license, linked to the license text.</source>
+        <translation>Ein Lizenzhinweis für Medien, etwa eine Creative-Commons-Lizenz, verlinkt mit dem Lizenztext.</translation>
+    </message>
+    <message>
         <source>A list of the files in a folder with their types, sizes and download links.</source>
         <translation>Eine Liste der Dateien eines Ordners mit Typ, Größe und Download-Link.</translation>
+    </message>
+    <message>
+        <source>A list of the people and sources behind the images, video and sound of a page.</source>
+        <translation>Eine Liste der Personen und Quellen hinter Bildern, Video und Ton einer Seite.</translation>
+    </message>
+    <message>
+        <source>A live internet radio stream with a play and stop button that loads nothing until played.</source>
+        <translation>Ein Live-Internetradio mit Start- und Stopptaste, das bis zum Abspielen nichts lädt.</translation>
+    </message>
+    <message>
+        <source>A live weather map around a place from Windy, loaded only after the reader chose to.</source>
+        <translation>Eine Live-Wetterkarte rund um einen Ort von Windy, erst nach Zustimmung geladen.</translation>
     </message>
     <message>
         <source>A loose collage of images, color swatches and notes for a design idea.</source>
@@ -144,8 +192,24 @@
         <translation>Ein Kartenbild aus der Mediathek mit Link zum Ort auf OpenStreetMap, ohne Anfragen an Dritte.</translation>
     </message>
     <message>
+        <source>A music track with its artist, album, duration and an optional player.</source>
+        <translation>Ein Musiktitel mit Künstler, Album, Dauer und optionalem Player.</translation>
+    </message>
+    <message>
         <source>A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.</source>
         <translation>Ein stummes, wiederholtes Video hinter einem Textabschnitt, mit Pausetaste und Standbild bei reduzierter Bewegung.</translation>
+    </message>
+    <message>
+        <source>A page from a site the administrator allowed, in a frame that loads only after the reader chose to.</source>
+        <translation>Eine Seite einer vom Administrator erlaubten Site, in einem Rahmen, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A part of a longer video file, from a start time to an end time.</source>
+        <translation>Ein Teil einer längeren Videodatei, von einer Start- bis zu einer Endzeit.</translation>
+    </message>
+    <message>
+        <source>A place on OpenStreetMap or Google Maps that loads only after the reader chose to, with a link that always works.</source>
+        <translation>Ein Ort auf OpenStreetMap oder Google Maps, der erst nach Zustimmung lädt, mit einem Link, der immer funktioniert.</translation>
     </message>
     <message>
         <source>A player for the video files in a folder with a list to choose the next one.</source>
@@ -160,8 +224,20 @@
         <translation>Eine Podcast-Episode mit Player, Nummer, Datum und Shownotes.</translation>
     </message>
     <message>
+        <source>A podcast show with its cover, host, description and feed address.</source>
+        <translation>Eine Podcast-Sendung mit Cover, Moderation, Beschreibung und Feed-Adresse.</translation>
+    </message>
+    <message>
+        <source>A post from a social network shown as a static card with a link, with no third-party requests.</source>
+        <translation>Ein Beitrag aus einem sozialen Netzwerk als statische Karte mit Link, ohne Anfragen an Dritte.</translation>
+    </message>
+    <message>
         <source>A poster image with a play button that opens a video file in a dialog.</source>
         <translation>Ein Posterbild mit Wiedergabetaste, das eine Videodatei in einem Dialog öffnet.</translation>
+    </message>
+    <message>
+        <source>A recorded Twitch broadcast that loads only after the reader chose to.</source>
+        <translation>Eine aufgezeichnete Twitch-Übertragung, die erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A round portrait of a person or a placeholder with their initials, inside the text.</source>
@@ -188,6 +264,18 @@
         <translation>Eine Folge großer Bilder eines Ordners mit Bildunterschriften, als Geschichte erzählt.</translation>
     </message>
     <message>
+        <source>A short Twitch clip that loads only after the reader chose to.</source>
+        <translation>Ein kurzer Twitch-Clip, der erst nach Zustimmung lädt.</translation>
+    </message>
+    <message>
+        <source>A short credit line for a photo or other media, with an optional link to the creator.</source>
+        <translation>Eine kurze Nachweiszeile für ein Foto oder anderes Medium, mit optionalem Link zur Urheberin oder zum Urheber.</translation>
+    </message>
+    <message>
+        <source>A short silent video clip that loops like an animated image, with a pause button.</source>
+        <translation>Ein kurzer stummer Videoclip, der wie ein animiertes Bild wiederholt, mit Pausetaste.</translation>
+    </message>
+    <message>
         <source>A short sound inside a line of text, played with a small button.</source>
         <translation>Ein kurzer Klang in einer Textzeile, mit einer kleinen Schaltfläche abgespielt.</translation>
     </message>
@@ -200,6 +288,18 @@
         <translation>Ein kleines Bild, das sich groß in einer Lightbox öffnet, mit Bildunterschrift.</translation>
     </message>
     <message>
+        <source>A story where an image stays in view and changes as the reader scrolls through the text steps.</source>
+        <translation>Eine Geschichte, bei der ein Bild sichtbar bleibt und sich beim Scrollen durch die Textschritte ändert.</translation>
+    </message>
+    <message>
+        <source>A street-level view of a place on Google Street View, loaded only after the reader chose to.</source>
+        <translation>Eine Straßenansicht eines Ortes in Google Street View, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>A time in the text, such as 12:30, that jumps to that moment in a video or audio player on the page.</source>
+        <translation>Eine Zeitangabe im Text, etwa 12:30, die zu dieser Stelle in einem Video- oder Audioplayer der Seite springt.</translation>
+    </message>
+    <message>
         <source>A video file from the media library with a poster image and captions, played in the browser.</source>
         <translation>Eine Videodatei aus der Mediathek mit Posterbild und Untertiteln, im Browser abgespielt.</translation>
     </message>
@@ -208,12 +308,20 @@
         <translation>Eine Videodatei mit Kapitelliste, die zur jeweiligen Stelle im Video springt.</translation>
     </message>
     <message>
+        <source>A video file with a sign language interpreter video shown beside it and kept in step.</source>
+        <translation>Eine Videodatei mit einem Gebärdensprachvideo daneben, das synchron läuft.</translation>
+    </message>
+    <message>
         <source>A video file with a switch to a version that has an audio description for blind and partially sighted readers.</source>
         <translation>Eine Videodatei mit Umschalter auf eine Fassung mit Audiodeskription für blinde und sehbehinderte Menschen.</translation>
     </message>
     <message>
         <source>A video file with an interactive transcript that follows the video and jumps to a line when chosen.</source>
         <translation>Eine Videodatei mit interaktivem Transkript, das dem Video folgt und auf Wunsch zur Zeile springt.</translation>
+    </message>
+    <message>
+        <source>A video hosted on Wistia that loads only after the reader chose to.</source>
+        <translation>Ein bei Wistia gehostetes Video, das erst nach Zustimmung lädt.</translation>
     </message>
     <message>
         <source>A wide or 360-degree panorama the reader pans by dragging, scrolling or with buttons.</source>
@@ -244,6 +352,14 @@
         <translation>Beschriftung nachher</translation>
     </message>
     <message>
+        <source>Album</source>
+        <translation>Albumtitel</translation>
+    </message>
+    <message>
+        <source>Album track list</source>
+        <translation>Album-Titelliste</translation>
+    </message>
+    <message>
         <source>Alignment</source>
         <translation>Ausrichtung</translation>
     </message>
@@ -256,8 +372,16 @@
         <translation>Alternativtext</translation>
     </message>
     <message>
+        <source>Ambient sound</source>
+        <translation>Hintergrundklang</translation>
+    </message>
+    <message>
         <source>An SVG drawing from the media library, shown as an image with a text alternative.</source>
         <translation>Eine SVG-Zeichnung aus der Mediathek, als Bild mit Textalternative gezeigt.</translation>
+    </message>
+    <message>
+        <source>An album with its cover, artist, year and the list of its tracks.</source>
+        <translation>Ein Album mit Cover, Künstler, Jahr und der Liste seiner Titel.</translation>
     </message>
     <message>
         <source>An animated GIF or WebP that starts still and plays only when the reader chooses to.</source>
@@ -268,6 +392,14 @@
         <translation>Eine Audiodatei aus der Mediathek mit Player, Titel und Link zum Transkript.</translation>
     </message>
     <message>
+        <source>An audiobook with its author, narrator, duration, cover and a sample to listen to.</source>
+        <translation>Ein Hörbuch mit Autor, Sprecher, Dauer, Cover und einer Hörprobe.</translation>
+    </message>
+    <message>
+        <source>An episode of a TV series with its season, number, air date and summary.</source>
+        <translation>Eine Folge einer Fernsehserie mit Staffel, Nummer, Sendetermin und Zusammenfassung.</translation>
+    </message>
+    <message>
         <source>An icon from the icon set of the site, decorative or with a label for screen readers.</source>
         <translation>Ein Symbol aus dem Symbolsatz der Site, dekorativ oder mit Beschriftung für Screenreader.</translation>
     </message>
@@ -276,12 +408,28 @@
         <translation>Ein Bild aus der Mediathek mit Bildunterschrift, Bildnachweis und Lizenz.</translation>
     </message>
     <message>
+        <source>An image offered for download in several sizes, such as a press photo or wallpaper.</source>
+        <translation>Ein Bild zum Download in mehreren Größen, etwa ein Pressefoto oder Hintergrundbild.</translation>
+    </message>
+    <message>
         <source>An image that changes to a second one when the reader points at it, focuses it or presses a button.</source>
         <translation>Ein Bild, das zu einem zweiten wechselt, wenn man darauf zeigt, es fokussiert oder eine Schaltfläche drückt.</translation>
     </message>
     <message>
+        <source>An image whose text alternative every reader can open and read below it.</source>
+        <translation>Ein Bild, dessen Textalternative alle Lesenden darunter öffnen und lesen können.</translation>
+    </message>
+    <message>
+        <source>An image with a different crop or picture for small screens.</source>
+        <translation>Ein Bild mit anderem Ausschnitt oder Motiv für kleine Bildschirme.</translation>
+    </message>
+    <message>
         <source>An image with a magnifier that shows details when the reader points at it or presses a button.</source>
         <translation>Ein Bild mit Lupe, die Details zeigt, wenn man darauf zeigt oder eine Schaltfläche drückt.</translation>
+    </message>
+    <message>
+        <source>An image with a second version that is shown when the reader uses dark mode.</source>
+        <translation>Ein Bild mit einer zweiten Fassung, die im dunklen Modus gezeigt wird.</translation>
     </message>
     <message>
         <source>An image with numbered markers and a matching list of notes below it.</source>
@@ -290,6 +438,10 @@
     <message>
         <source>An image with numbered points that open a short note when chosen.</source>
         <translation>Ein Bild mit nummerierten Punkten, die beim Auswählen eine kurze Notiz öffnen.</translation>
+    </message>
+    <message>
+        <source>An infographic or chart image with a full text version the reader can open.</source>
+        <translation>Eine Infografik oder ein Diagrammbild mit vollständiger Textfassung zum Aufklappen.</translation>
     </message>
     <message>
         <source>An object turned around by dragging or with a slider, from a folder of photos taken in a circle.</source>
@@ -316,12 +468,28 @@
         <translation>Anmerkungen</translation>
     </message>
     <message>
+        <source>Aperture</source>
+        <translation>Blende</translation>
+    </message>
+    <message>
+        <source>Apple Podcasts address</source>
+        <translation>Apple-Podcasts-Adresse</translation>
+    </message>
+    <message>
+        <source>Art-directed picture</source>
+        <translation>Bild mit Bildausschnitten</translation>
+    </message>
+    <message>
         <source>Artist</source>
         <translation>Künstler</translation>
     </message>
     <message>
         <source>Artwork</source>
         <translation>Kunstwerk</translation>
+    </message>
+    <message>
+        <source>Audio comparison</source>
+        <translation>Klangvergleich</translation>
     </message>
     <message>
         <source>Audio file</source>
@@ -334,6 +502,14 @@
     <message>
         <source>Audio playlist</source>
         <translation>Audio-Playlist</translation>
+    </message>
+    <message>
+        <source>Audiobook</source>
+        <translation>Hörbuch</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>Autor</translation>
     </message>
     <message>
         <source>Avatar</source>
@@ -352,12 +528,28 @@
         <translation>Beschriftung vorher</translation>
     </message>
     <message>
+        <source>Camera</source>
+        <translation>Kamera</translation>
+    </message>
+    <message>
+        <source>Capo %n</source>
+        <translation>Kapodaster %n</translation>
+    </message>
+    <message>
+        <source>Capo (fret)</source>
+        <translation>Kapodaster (Bund)</translation>
+    </message>
+    <message>
         <source>Captions</source>
         <translation>Untertitel</translation>
     </message>
     <message>
         <source>Chapters</source>
         <translation>Kapitel</translation>
+    </message>
+    <message>
+        <source>Chord chart</source>
+        <translation>Akkordblatt</translation>
     </message>
     <message>
         <source>Close</source>
@@ -380,6 +572,14 @@
         <translation>Spalten</translation>
     </message>
     <message>
+        <source>Comic strip</source>
+        <translation>Comicstrip</translation>
+    </message>
+    <message>
+        <source>Composer</source>
+        <translation>Komponist</translation>
+    </message>
+    <message>
         <source>Cover image</source>
         <translation>Titelbild</translation>
     </message>
@@ -392,12 +592,24 @@
         <translation>Auf gleiche Form zuschneiden</translation>
     </message>
     <message>
+        <source>Dailymotion video</source>
+        <translation>Dailymotion-Video</translation>
+    </message>
+    <message>
+        <source>Dark mode image</source>
+        <translation>Bild für den dunklen Modus</translation>
+    </message>
+    <message>
         <source>Date</source>
         <translation>Datum</translation>
     </message>
     <message>
         <source>Deep zoom image</source>
         <translation>Bild mit Tiefenzoom</translation>
+    </message>
+    <message>
+        <source>Description of the image</source>
+        <translation>Bildbeschreibung</translation>
     </message>
     <message>
         <source>Dimensions</source>
@@ -408,8 +620,20 @@
         <translation>Richtung</translation>
     </message>
     <message>
+        <source>Directions from one place to another on Google Maps, loaded only after the reader chose to.</source>
+        <translation>Eine Wegbeschreibung von einem Ort zu einem anderen auf Google Maps, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>Director</source>
+        <translation>Regie</translation>
+    </message>
+    <message>
         <source>Down (%)</source>
         <translation>Senkrecht (%)</translation>
+    </message>
+    <message>
+        <source>Download sizes</source>
+        <translation>Download-Größen</translation>
     </message>
     <message>
         <source>Download the PDF (%size)</source>
@@ -418,6 +642,14 @@
     <message>
         <source>Download the audio file</source>
         <translation>Audiodatei herunterladen</translation>
+    </message>
+    <message>
+        <source>Download the publication</source>
+        <translation>Publikation herunterladen</translation>
+    </message>
+    <message>
+        <source>Download the score</source>
+        <translation>Noten herunterladen</translation>
     </message>
     <message>
         <source>Download the slides</source>
@@ -432,6 +664,18 @@
         <translation>Dauer</translation>
     </message>
     <message>
+        <source>Embedded page</source>
+        <translation>Eingebettete Seite</translation>
+    </message>
+    <message>
+        <source>End at (seconds)</source>
+        <translation>Ende bei (Sekunden)</translation>
+    </message>
+    <message>
+        <source>Episode</source>
+        <translation>Folge</translation>
+    </message>
+    <message>
         <source>Episode %n</source>
         <translation>Folge %n</translation>
     </message>
@@ -442,6 +686,18 @@
     <message>
         <source>Episode number</source>
         <translation>Episodennummer</translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation>Belichtungszeit</translation>
+    </message>
+    <message>
+        <source>Feed</source>
+        <translation>Feed-Adresse</translation>
+    </message>
+    <message>
+        <source>Feed address</source>
+        <translation>Feed-Adresse</translation>
     </message>
     <message>
         <source>Figure</source>
@@ -460,8 +716,28 @@
         <translation>Dateiliste</translation>
     </message>
     <message>
+        <source>Film</source>
+        <translation>Spielfilm</translation>
+    </message>
+    <message>
+        <source>First aired</source>
+        <translation>Erstausstrahlung</translation>
+    </message>
+    <message>
+        <source>Flipbook</source>
+        <translation>Blätterbuch</translation>
+    </message>
+    <message>
+        <source>Focal length</source>
+        <translation>Brennweite</translation>
+    </message>
+    <message>
         <source>Folder</source>
         <translation>Ordner</translation>
+    </message>
+    <message>
+        <source>Follow the podcast</source>
+        <translation>Podcast abonnieren</translation>
     </message>
     <message>
         <source>Font family</source>
@@ -484,16 +760,40 @@
         <translation>Ordner der Einzelbilder</translation>
     </message>
     <message>
+        <source>From</source>
+        <translation>Von</translation>
+    </message>
+    <message>
         <source>Full-height images from a folder that the reader taps through one by one, like social media stories.</source>
         <translation>Bilder eines Ordners in voller Höhe, durch die man wie bei Social-Media-Stories tippt.</translation>
+    </message>
+    <message>
+        <source>Guitar or bass tablature in a fixed-width block with its tuning.</source>
+        <translation>Gitarren- oder Basstabulatur in einem Block mit fester Zeichenbreite und Stimmung.</translation>
+    </message>
+    <message>
+        <source>Guitar tablature</source>
+        <translation>Gitarrentabulatur</translation>
+    </message>
+    <message>
+        <source>Heading (degrees)</source>
+        <translation>Blickrichtung (Grad)</translation>
     </message>
     <message>
         <source>Height</source>
         <translation>Höhe</translation>
     </message>
     <message>
+        <source>Host</source>
+        <translation>Moderation</translation>
+    </message>
+    <message>
         <source>Hotspot</source>
         <translation>Bildpunkt</translation>
+    </message>
+    <message>
+        <source>ISO</source>
+        <translation>ISO-Wert</translation>
     </message>
     <message>
         <source>Icon</source>
@@ -516,6 +816,14 @@
         <translation>Bildvergleich</translation>
     </message>
     <message>
+        <source>Image description</source>
+        <translation>Bildbeschreibung</translation>
+    </message>
+    <message>
+        <source>Image download</source>
+        <translation>Bild-Download</translation>
+    </message>
+    <message>
         <source>Image folder</source>
         <translation>Bilderordner</translation>
     </message>
@@ -536,12 +844,48 @@
         <translation>Bildwechsel</translation>
     </message>
     <message>
+        <source>Image time-lapse</source>
+        <translation>Bild-Zeitraffer</translation>
+    </message>
+    <message>
         <source>Image with hotspots</source>
         <translation>Bild mit Hotspots</translation>
     </message>
     <message>
+        <source>Image with visible description</source>
+        <translation>Bild mit sichtbarer Beschreibung</translation>
+    </message>
+    <message>
+        <source>Images or video hidden behind a content warning until the reader chooses to see them.</source>
+        <translation>Bilder oder Videos hinter einem Inhaltshinweis, bis man sie sehen möchte.</translation>
+    </message>
+    <message>
+        <source>Infographic</source>
+        <translation>Infografik</translation>
+    </message>
+    <message>
         <source>Inline image</source>
         <translation>Inline-Bild</translation>
+    </message>
+    <message>
+        <source>Instrument</source>
+        <translation>Musikinstrument</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Tonart</translation>
+    </message>
+    <message>
+        <source>Key: %key</source>
+        <translation>Tonart: %key</translation>
+    </message>
+    <message>
+        <source>Label A</source>
+        <translation>Beschriftung A</translation>
+    </message>
+    <message>
+        <source>Label B</source>
+        <translation>Beschriftung B</translation>
     </message>
     <message>
         <source>Label for screen readers</source>
@@ -552,16 +896,32 @@
         <translation>Sprache</translation>
     </message>
     <message>
+        <source>Large (%w x %h pixels)</source>
+        <translation>Groß (%w x %h Pixel)</translation>
+    </message>
+    <message>
         <source>Latitude</source>
         <translation>Breitengrad</translation>
+    </message>
+    <message>
+        <source>Layer</source>
+        <translation>Ebene</translation>
     </message>
     <message>
         <source>Layout</source>
         <translation>Anordnung</translation>
     </message>
     <message>
+        <source>Lens</source>
+        <translation>Objektiv</translation>
+    </message>
+    <message>
         <source>License</source>
         <translation>Lizenz</translation>
+    </message>
+    <message>
+        <source>Light and dark image</source>
+        <translation>Bild für hell und dunkel</translation>
     </message>
     <message>
         <source>Lightbox image</source>
@@ -572,12 +932,24 @@
         <translation>Verweis</translation>
     </message>
     <message>
+        <source>Links to follow a podcast in the reader's app: Apple Podcasts, Spotify, another app and the RSS feed.</source>
+        <translation>Links zum Abonnieren eines Podcasts in der eigenen App: Apple Podcasts, Spotify, eine weitere App und der RSS-Feed.</translation>
+    </message>
+    <message>
         <source>Listen</source>
         <translation>Anhören</translation>
     </message>
     <message>
+        <source>Listen to a sample</source>
+        <translation>Hörprobe anhören</translation>
+    </message>
+    <message>
         <source>Listen to the pronunciation</source>
         <translation>Aussprache anhören</translation>
+    </message>
+    <message>
+        <source>Listen to the stream</source>
+        <translation>Stream anhören</translation>
     </message>
     <message>
         <source>Logo</source>
@@ -600,12 +972,36 @@
         <translation>Nach rechts schauen</translation>
     </message>
     <message>
+        <source>Loom recording</source>
+        <translation>Loom-Aufnahme</translation>
+    </message>
+    <message>
         <source>Loop</source>
         <translation>Wiederholen</translation>
     </message>
     <message>
+        <source>Lyrics by</source>
+        <translation>Text von</translation>
+    </message>
+    <message>
+        <source>Lyrics:</source>
+        <translation>Text:</translation>
+    </message>
+    <message>
+        <source>Map</source>
+        <translation>Karte</translation>
+    </message>
+    <message>
         <source>Media credits</source>
         <translation>Mediennachweise</translation>
+    </message>
+    <message>
+        <source>Media license</source>
+        <translation>Medienlizenz</translation>
+    </message>
+    <message>
+        <source>Media timestamp</source>
+        <translation>Medien-Zeitmarke</translation>
     </message>
     <message>
         <source>Medium</source>
@@ -616,12 +1012,32 @@
         <translation>Moodboard</translation>
     </message>
     <message>
+        <source>Music by</source>
+        <translation>Musik von</translation>
+    </message>
+    <message>
+        <source>Music track</source>
+        <translation>Musiktitel</translation>
+    </message>
+    <message>
+        <source>Music:</source>
+        <translation>Musik:</translation>
+    </message>
+    <message>
         <source>Muted</source>
         <translation>Stumm</translation>
     </message>
     <message>
         <source>Name</source>
         <translation>Bezeichnung</translation>
+    </message>
+    <message>
+        <source>Narrator</source>
+        <translation>Sprecher</translation>
+    </message>
+    <message>
+        <source>Network</source>
+        <translation>Sender</translation>
     </message>
     <message>
         <source>Next</source>
@@ -636,6 +1052,10 @@
         <translation>Ein Punkt auf einem Bild mit Hotspots, mit Titel und Notiz.</translation>
     </message>
     <message>
+        <source>One step of a scrollytelling story: an image and the text shown next to it.</source>
+        <translation>Ein Schritt einer Scrollytelling-Geschichte: ein Bild und der Text daneben.</translation>
+    </message>
+    <message>
         <source>Open in a lightbox</source>
         <translation>In einer Lightbox öffnen</translation>
     </message>
@@ -648,12 +1068,44 @@
         <translation>Großes Bild öffnen</translation>
     </message>
     <message>
+        <source>Optional background sound that is off until the reader switches it on.</source>
+        <translation>Optionaler Hintergrundklang, der aus ist, bis man ihn einschaltet.</translation>
+    </message>
+    <message>
+        <source>Original size</source>
+        <translation>Originalgröße</translation>
+    </message>
+    <message>
+        <source>Other app</source>
+        <translation>Weitere App</translation>
+    </message>
+    <message>
+        <source>Other app address</source>
+        <translation>Adresse einer weiteren App</translation>
+    </message>
+    <message>
         <source>PDF viewer</source>
         <translation>PDF-Viewer</translation>
     </message>
     <message>
         <source>Page</source>
         <translation>Seite</translation>
+    </message>
+    <message>
+        <source>Page %n</source>
+        <translation>Seite %n</translation>
+    </message>
+    <message>
+        <source>Page address</source>
+        <translation>Seitenadresse</translation>
+    </message>
+    <message>
+        <source>Pages folder</source>
+        <translation>Seitenordner</translation>
+    </message>
+    <message>
+        <source>Panels per row</source>
+        <translation>Bilder pro Zeile</translation>
     </message>
     <message>
         <source>Panorama, scroll to look around</source>
@@ -672,8 +1124,32 @@
         <translation>Lautschrift</translation>
     </message>
     <message>
+        <source>Photo credit</source>
+        <translation>Fotonachweis</translation>
+    </message>
+    <message>
+        <source>Photo details</source>
+        <translation>Fotodetails</translation>
+    </message>
+    <message>
         <source>Photo essay</source>
         <translation>Fotoessay</translation>
+    </message>
+    <message>
+        <source>Photo:</source>
+        <translation>Foto:</translation>
+    </message>
+    <message>
+        <source>Photographer</source>
+        <translation>Fotograf</translation>
+    </message>
+    <message>
+        <source>Photos of the same place over time from a folder, moved through with a time slider.</source>
+        <translation>Fotos desselben Ortes über die Zeit aus einem Ordner, mit einem Zeitregler durchlaufen.</translation>
+    </message>
+    <message>
+        <source>Platform</source>
+        <translation>Plattform</translation>
     </message>
     <message>
         <source>Play</source>
@@ -696,12 +1172,28 @@
         <translation>Abspielen: %label</translation>
     </message>
     <message>
+        <source>Podcast</source>
+        <translation>Podcast-Sendung</translation>
+    </message>
+    <message>
         <source>Podcast episode</source>
         <translation>Podcast-Episode</translation>
     </message>
     <message>
+        <source>Podcast episode list</source>
+        <translation>Podcast-Episodenliste</translation>
+    </message>
+    <message>
+        <source>Podcast subscribe links</source>
+        <translation>Podcast-Abo-Links</translation>
+    </message>
+    <message>
         <source>Position</source>
         <translation>Stelle</translation>
+    </message>
+    <message>
+        <source>Post address</source>
+        <translation>Beitragsadresse</translation>
     </message>
     <message>
         <source>Poster image</source>
@@ -712,6 +1204,10 @@
         <translation>Präsentationsfolien, als Bilder in einen Ordner exportiert, einzeln mit Foliennummer gezeigt.</translation>
     </message>
     <message>
+        <source>Preview image (e-mail)</source>
+        <translation>Vorschaubild (E-Mail)</translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation>Zurück</translation>
     </message>
@@ -720,8 +1216,32 @@
         <translation>Aussprache</translation>
     </message>
     <message>
+        <source>RSS feed</source>
+        <translation>RSS-Feed</translation>
+    </message>
+    <message>
+        <source>Radio stream</source>
+        <translation>Radiostream</translation>
+    </message>
+    <message>
+        <source>Rating</source>
+        <translation>Altersfreigabe</translation>
+    </message>
+    <message>
         <source>Read aloud</source>
         <translation>Vorlesen</translation>
+    </message>
+    <message>
+        <source>Route map</source>
+        <translation>Routenkarte</translation>
+    </message>
+    <message>
+        <source>Runtime</source>
+        <translation>Laufzeit</translation>
+    </message>
+    <message>
+        <source>Runtime (minutes)</source>
+        <translation>Laufzeit (Minuten)</translation>
     </message>
     <message>
         <source>Sample text</source>
@@ -732,6 +1252,14 @@
         <translation>Laufende Zeile</translation>
     </message>
     <message>
+        <source>Scrollytelling</source>
+        <translation>Scroll-Erzählung</translation>
+    </message>
+    <message>
+        <source>Scrollytelling step</source>
+        <translation>Scrollytelling-Schritt</translation>
+    </message>
+    <message>
         <source>Season</source>
         <translation>Staffel</translation>
     </message>
@@ -740,12 +1268,40 @@
         <translation>Staffel %n</translation>
     </message>
     <message>
+        <source>Seasons</source>
+        <translation>Staffeln</translation>
+    </message>
+    <message>
         <source>Second video</source>
         <translation>Zweites Video</translation>
     </message>
     <message>
         <source>Seconds per slide</source>
         <translation>Sekunden pro Folie</translation>
+    </message>
+    <message>
+        <source>Sensitive media</source>
+        <translation>Sensible Medien</translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation>Serie</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Dienst</translation>
+    </message>
+    <message>
+        <source>Setlist</source>
+        <translation>Songliste</translation>
+    </message>
+    <message>
+        <source>Sheet music</source>
+        <translation>Noten</translation>
+    </message>
+    <message>
+        <source>Sheet music as an image or PDF, with the composer, key and instrument.</source>
+        <translation>Noten als Bild oder PDF, mit Komponist, Tonart und Instrument.</translation>
     </message>
     <message>
         <source>Short video strip</source>
@@ -768,8 +1324,20 @@
         <translation>Größe zeigen</translation>
     </message>
     <message>
+        <source>Show the content</source>
+        <translation>Inhalt zeigen</translation>
+    </message>
+    <message>
         <source>Show the other image</source>
         <translation>Anderes Bild zeigen</translation>
+    </message>
+    <message>
+        <source>Sign language interpretation</source>
+        <translation>Gebärdensprachdolmetschung</translation>
+    </message>
+    <message>
+        <source>Sign language video</source>
+        <translation>Gebärdensprachvideo</translation>
     </message>
     <message>
         <source>Size</source>
@@ -784,6 +1352,30 @@
         <translation>Foliensatz</translation>
     </message>
     <message>
+        <source>Small screen image</source>
+        <translation>Bild für kleine Bildschirme</translation>
+    </message>
+    <message>
+        <source>Social post card</source>
+        <translation>Social-Media-Karte</translation>
+    </message>
+    <message>
+        <source>Song lyrics</source>
+        <translation>Liedtext</translation>
+    </message>
+    <message>
+        <source>Song text with chords above the words, kept in their place on every screen.</source>
+        <translation>Liedtext mit Akkorden über den Wörtern, auf jedem Bildschirm an ihrer Stelle.</translation>
+    </message>
+    <message>
+        <source>Sound A</source>
+        <translation>Klang A</translation>
+    </message>
+    <message>
+        <source>Sound B</source>
+        <translation>Klang B</translation>
+    </message>
+    <message>
         <source>Sound clip</source>
         <translation>Klangbeispiel</translation>
     </message>
@@ -794,6 +1386,18 @@
     <message>
         <source>Sound on</source>
         <translation>Ton an</translation>
+    </message>
+    <message>
+        <source>Soundboard</source>
+        <translation>Geräuschtafel</translation>
+    </message>
+    <message>
+        <source>Source address</source>
+        <translation>Quelladresse</translation>
+    </message>
+    <message>
+        <source>Spotify address</source>
+        <translation>Spotify-Adresse</translation>
     </message>
     <message>
         <source>Standard version</source>
@@ -808,6 +1412,14 @@
         <translation>Statische Karte</translation>
     </message>
     <message>
+        <source>Station</source>
+        <translation>Sender</translation>
+    </message>
+    <message>
+        <source>Sticky side</source>
+        <translation>Fixierte Seite</translation>
+    </message>
+    <message>
         <source>Still image</source>
         <translation>Standbild</translation>
     </message>
@@ -820,28 +1432,128 @@
         <translation>Story-Ansicht</translation>
     </message>
     <message>
+        <source>Stream address</source>
+        <translation>Streamadresse</translation>
+    </message>
+    <message>
+        <source>Street View</source>
+        <translation>Straßenansicht</translation>
+    </message>
+    <message>
+        <source>TV episode</source>
+        <translation>Fernsehfolge</translation>
+    </message>
+    <message>
+        <source>TV series</source>
+        <translation>Fernsehserie</translation>
+    </message>
+    <message>
+        <source>Target media</source>
+        <translation>Zielmedium</translation>
+    </message>
+    <message>
+        <source>Text version</source>
+        <translation>Textfassung</translation>
+    </message>
+    <message>
+        <source>The camera, lens and exposure settings of a photo, as photographers note them.</source>
+        <translation>Kamera, Objektiv und Belichtungswerte eines Fotos, wie Fotografen sie angeben.</translation>
+    </message>
+    <message>
+        <source>The content is shown on the web page.</source>
+        <translation>Der Inhalt wird auf der Webseite gezeigt.</translation>
+    </message>
+    <message>
         <source>The current local time of a place in another time zone.</source>
         <translation>Die aktuelle Ortszeit eines Ortes in einer anderen Zeitzone.</translation>
+    </message>
+    <message>
+        <source>The episodes in a podcast folder, newest first, each with a player.</source>
+        <translation>Die Episoden eines Podcast-Ordners, neueste zuerst, jeweils mit Player.</translation>
+    </message>
+    <message>
+        <source>The live stream of a Twitch channel, loaded only after the reader chose to.</source>
+        <translation>Der Livestream eines Twitch-Kanals, erst nach Zustimmung geladen.</translation>
+    </message>
+    <message>
+        <source>The lyrics of a song with its verses and chorus, and who wrote them.</source>
+        <translation>Der Text eines Liedes mit Strophen und Refrain und seinen Urhebern.</translation>
+    </message>
+    <message>
+        <source>The pages of a magazine or brochure from a folder of page images, turned one spread at a time.</source>
+        <translation>Die Seiten eines Magazins oder einer Broschüre aus einem Ordner mit Seitenbildern, Doppelseite für Doppelseite geblättert.</translation>
+    </message>
+    <message>
+        <source>The songs played at a concert, in order, with the venue and date.</source>
+        <translation>Die bei einem Konzert gespielten Lieder in Reihenfolge, mit Spielort und Datum.</translation>
     </message>
     <message>
         <source>This content cannot be shown.</source>
         <translation>Dieser Inhalt kann nicht angezeigt werden.</translation>
     </message>
     <message>
+        <source>Time</source>
+        <translation>Zeit</translation>
+    </message>
+    <message>
+        <source>Time (seconds)</source>
+        <translation>Zeit (Sekunden)</translation>
+    </message>
+    <message>
         <source>Time zone</source>
         <translation>Zeitzone</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Nach</translation>
+    </message>
+    <message>
+        <source>Trailer</source>
+        <translation>Vorschau</translation>
+    </message>
+    <message>
+        <source>Trailer address</source>
+        <translation>Trailer-Adresse</translation>
     </message>
     <message>
         <source>Transcript</source>
         <translation>Transkript</translation>
     </message>
     <message>
+        <source>Travel mode</source>
+        <translation>Verkehrsmittel</translation>
+    </message>
+    <message>
+        <source>Tuning</source>
+        <translation>Stimmung</translation>
+    </message>
+    <message>
+        <source>Tuning: %tuning</source>
+        <translation>Stimmung: %tuning</translation>
+    </message>
+    <message>
         <source>Turn</source>
         <translation>Drehen</translation>
     </message>
     <message>
+        <source>Twitch clip</source>
+        <translation>Twitch-Clip</translation>
+    </message>
+    <message>
+        <source>Twitch live channel</source>
+        <translation>Twitch-Livekanal</translation>
+    </message>
+    <message>
+        <source>Twitch video</source>
+        <translation>Twitch-Video</translation>
+    </message>
+    <message>
         <source>Two images of the same view, before and after, compared with a slider.</source>
         <translation>Zwei Bilder derselben Ansicht, vorher und nachher, mit einem Schieberegler verglichen.</translation>
+    </message>
+    <message>
+        <source>Two recordings, such as before and after, switched at the same moment to hear the difference.</source>
+        <translation>Zwei Aufnahmen, etwa vorher und nachher, im selben Moment umgeschaltet, um den Unterschied zu hören.</translation>
     </message>
     <message>
         <source>Two video files side by side that play, pause and seek together, for before and after.</source>
@@ -856,8 +1568,16 @@
         <translation>Vektorgrafik</translation>
     </message>
     <message>
+        <source>Venue</source>
+        <translation>Spielort</translation>
+    </message>
+    <message>
         <source>Version with audio description</source>
         <translation>Fassung mit Audiodeskription</translation>
+    </message>
+    <message>
+        <source>Video clip</source>
+        <translation>Videoausschnitt</translation>
     </message>
     <message>
         <source>Video comparison</source>
@@ -870,6 +1590,10 @@
     <message>
         <source>Video grid</source>
         <translation>Videoraster</translation>
+    </message>
+    <message>
+        <source>Video loop</source>
+        <translation>Videoschleife</translation>
     </message>
     <message>
         <source>Video playlist</source>
@@ -892,12 +1616,32 @@
         <translation>Video mit Transkript</translation>
     </message>
     <message>
+        <source>View the original post</source>
+        <translation>Originalbeitrag ansehen</translation>
+    </message>
+    <message>
+        <source>Voice speed</source>
+        <translation>Sprechtempo</translation>
+    </message>
+    <message>
         <source>Watch</source>
         <translation>Ansehen</translation>
     </message>
     <message>
+        <source>Watch the trailer</source>
+        <translation>Trailer ansehen</translation>
+    </message>
+    <message>
+        <source>Weather map</source>
+        <translation>Wetterkarte</translation>
+    </message>
+    <message>
         <source>Website</source>
         <translation>Webseite</translation>
+    </message>
+    <message>
+        <source>Wistia video</source>
+        <translation>Wistia-Video</translation>
     </message>
     <message>
         <source>World clock</source>
@@ -906,6 +1650,10 @@
     <message>
         <source>Year</source>
         <translation>Jahr</translation>
+    </message>
+    <message>
+        <source>Years</source>
+        <translation>Jahre</translation>
     </message>
     <message>
         <source>Your browser cannot show the PDF here.</source>

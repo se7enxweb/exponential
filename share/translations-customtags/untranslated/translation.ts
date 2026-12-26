@@ -84,6 +84,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>%n min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>%n of %count</source>
         <translation type="unfinished"></translation>
     </message>
@@ -96,7 +100,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A Dailymotion video that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Loom screen recording that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A PDF file from the media library shown in the page, with a download link that always works.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A TV series with its network, seasons, years and poster.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A button that reads the text inside the tag aloud with the browser voice.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -108,7 +128,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A comic strip of panels from a folder, read in order with a text version of each panel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A file from the media library with its type, size and a download link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A film with its poster, director, year, runtime, rating and a trailer link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A grid of buttons that each play one of the sounds in a folder.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -132,7 +164,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A license badge for media, such as a Creative Commons license, linked to the license text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A list of the files in a folder with their types, sizes and download links.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of the people and sources behind the images, video and sound of a page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A live internet radio stream with a play and stop button that loads nothing until played.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A live weather map around a place from Windy, loaded only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -144,7 +192,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A music track with its artist, album, duration and an optional player.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A page from a site the administrator allowed, in a frame that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A part of a longer video file, from a start time to an end time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A place on OpenStreetMap or Google Maps that loads only after the reader chose to, with a link that always works.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -160,7 +224,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A podcast show with its cover, host, description and feed address.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A post from a social network shown as a static card with a link, with no third-party requests.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A poster image with a play button that opens a video file in a dialog.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A recorded Twitch broadcast that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -188,6 +264,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A short Twitch clip that loads only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short credit line for a photo or other media, with an optional link to the creator.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short silent video clip that loops like an animated image, with a pause button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A short sound inside a line of text, played with a small button.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -200,6 +288,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A story where an image stays in view and changes as the reader scrolls through the text steps.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A street-level view of a place on Google Street View, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A time in the text, such as 12:30, that jumps to that moment in a video or audio player on the page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A video file from the media library with a poster image and captions, played in the browser.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -208,11 +308,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>A video file with a sign language interpreter video shown beside it and kept in step.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>A video file with a switch to a version that has an audio description for blind and partially sighted readers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A video file with an interactive transcript that follows the video and jumps to a line when chosen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video hosted on Wistia that loads only after the reader chose to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -244,6 +352,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Album</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Album track list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Alignment</source>
         <translation type="unfinished"></translation>
     </message>
@@ -256,7 +372,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Ambient sound</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>An SVG drawing from the media library, shown as an image with a text alternative.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An album with its cover, artist, year and the list of its tracks.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -268,6 +392,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>An audiobook with its author, narrator, duration, cover and a sample to listen to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An episode of a TV series with its season, number, air date and summary.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>An icon from the icon set of the site, decorative or with a label for screen readers.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -276,11 +408,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>An image offered for download in several sizes, such as a press photo or wallpaper.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>An image that changes to a second one when the reader points at it, focuses it or presses a button.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>An image whose text alternative every reader can open and read below it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An image with a different crop or picture for small screens.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>An image with a magnifier that shows details when the reader points at it or presses a button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An image with a second version that is shown when the reader uses dark mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -289,6 +437,10 @@
     </message>
     <message>
         <source>An image with numbered points that open a short note when chosen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An infographic or chart image with a full text version the reader can open.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -316,11 +468,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Aperture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apple Podcasts address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Art-directed picture</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Artist</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Artwork</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audio comparison</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -333,6 +501,14 @@
     </message>
     <message>
         <source>Audio playlist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audiobook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Author</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -352,11 +528,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Camera</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Capo %n</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Capo (fret)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Captions</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Chapters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Chord chart</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -380,6 +572,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Comic strip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Composer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Cover image</source>
         <translation type="unfinished"></translation>
     </message>
@@ -392,11 +592,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Dailymotion video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dark mode image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Deep zoom image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Description of the image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -408,7 +620,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Directions from one place to another on Google Maps, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Director</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Down (%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download sizes</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -417,6 +641,14 @@
     </message>
     <message>
         <source>Download the audio file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download the publication</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download the score</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -432,6 +664,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Embedded page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End at (seconds)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Episode %n</source>
         <translation type="unfinished"></translation>
     </message>
@@ -441,6 +685,18 @@
     </message>
     <message>
         <source>Episode number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exposure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feed address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -460,7 +716,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Film</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First aired</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flipbook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Focal length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Follow the podcast</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -484,7 +760,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>From</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Full-height images from a folder that the reader taps through one by one, like social media stories.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Guitar or bass tablature in a fixed-width block with its tuning.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Guitar tablature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heading (degrees)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -492,7 +784,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Host</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Hotspot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ISO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -516,6 +816,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Image description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image download</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Image folder</source>
         <translation type="unfinished"></translation>
     </message>
@@ -536,11 +844,47 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Image time-lapse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Image with hotspots</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Image with visible description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Images or video hidden behind a content warning until the reader chooses to see them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Infographic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Inline image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Instrument</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key: %key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label A</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label B</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -552,7 +896,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Large (%w x %h pixels)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Latitude</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Layer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -560,7 +912,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Lens</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>License</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Light and dark image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -572,11 +932,23 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Links to follow a podcast in the reader's app: Apple Podcasts, Spotify, another app and the RSS feed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Listen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Listen to a sample</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Listen to the pronunciation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Listen to the stream</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -600,11 +972,35 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Loom recording</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Loop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Lyrics by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lyrics:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Media credits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Media license</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Media timestamp</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -616,11 +1012,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Music by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Music track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Music:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Muted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Narrator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -636,6 +1052,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>One step of a scrollytelling story: an image and the text shown next to it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Open in a lightbox</source>
         <translation type="unfinished"></translation>
     </message>
@@ -648,11 +1068,43 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Optional background sound that is off until the reader switches it on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Other app</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Other app address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>PDF viewer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Page %n</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Page address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pages folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Panels per row</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -672,7 +1124,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Photo credit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Photo details</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Photo essay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Photo:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Photographer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Photos of the same place over time from a folder, moved through with a time slider.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Platform</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -696,11 +1172,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Podcast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Podcast episode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Podcast episode list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Podcast subscribe links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Post address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -712,6 +1204,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Preview image (e-mail)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Previous</source>
         <translation type="unfinished"></translation>
     </message>
@@ -720,7 +1216,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>RSS feed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Radio stream</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Read aloud</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Route map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Runtime</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Runtime (minutes)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -732,6 +1252,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Scrollytelling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scrollytelling step</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Season</source>
         <translation type="unfinished"></translation>
     </message>
@@ -740,11 +1268,39 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Seasons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Second video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Seconds per slide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sensitive media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Setlist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet music</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sheet music as an image or PDF, with the composer, key and instrument.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -768,7 +1324,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Show the content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Show the other image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sign language interpretation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sign language video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -784,6 +1352,30 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Small screen image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Social post card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Song lyrics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Song text with chords above the words, kept in their place on every screen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound A</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound B</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Sound clip</source>
         <translation type="unfinished"></translation>
     </message>
@@ -793,6 +1385,18 @@
     </message>
     <message>
         <source>Sound on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Soundboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spotify address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -808,6 +1412,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sticky side</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Still image</source>
         <translation type="unfinished"></translation>
     </message>
@@ -820,7 +1432,59 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Stream address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Street View</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TV episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TV series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Target media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The camera, lens and exposure settings of a photo, as photographers note them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The content is shown on the web page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The current local time of a place in another time zone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The episodes in a podcast folder, newest first, each with a player.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The live stream of a Twitch channel, loaded only after the reader chose to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The lyrics of a song with its verses and chorus, and who wrote them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The pages of a magazine or brochure from a folder of page images, turned one spread at a time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The songs played at a concert, in order, with the venue and date.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -828,7 +1492,27 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time (seconds)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Time zone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trailer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trailer address</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -836,11 +1520,39 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Travel mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tuning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tuning: %tuning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Turn</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Twitch clip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Twitch live channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Twitch video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Two images of the same view, before and after, compared with a slider.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Two recordings, such as before and after, switched at the same moment to hear the difference.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -856,7 +1568,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Venue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Version with audio description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video clip</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -869,6 +1589,10 @@
     </message>
     <message>
         <source>Video grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video loop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -892,11 +1616,31 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>View the original post</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Voice speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Watch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Watch the trailer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weather map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wistia video</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -905,6 +1649,10 @@
     </message>
     <message>
         <source>Year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Years</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

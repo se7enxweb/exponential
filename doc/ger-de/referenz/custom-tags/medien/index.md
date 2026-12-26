@@ -2,7 +2,7 @@
 
 Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): Bilder und Galerien aus der Mediathek, Video- und Audioplayer, Dokumente, Gestaltungs- und Musik-Tags, Karten und Einbettungen von Drittanbietern hinter der Einwilligungsfassade. Jedes Tag hat eine eigene Seite mit Attributen und Beispiel. Tags von Drittanbietern laden nichts vom Anbieter, bevor die Leserin oder der Leser zustimmt; eigene Tags lesen die Mediathek über die sicheren Fetch-Funktionen des Moduls customtag (`fetch( 'customtag', 'media_image' )` und ähnliche), die nur liefern, was die Leserin oder der Leser sehen darf.
 
-## Bilder, Video, Audio und Dokumente aus der Mediathek (50)
+## Bilder, Video, Audio und Dokumente aus der Mediathek (89)
 
 | Tag | Beschreibung | Standardsatz |
 | --- | --- | --- |
@@ -56,3 +56,63 @@ Die Familie Medien der Custom-Tag-Bibliothek des Kernels (Exponential 6.0.15): B
 | [Beschriftetes Bild](annotated_image.md) `annotated_image` | Ein Bild mit nummerierten Markierungen und einer passenden Liste von Anmerkungen darunter. |  |
 | [360-Grad-Produktdrehung](image_spin.md) `image_spin` | Ein Objekt, das man durch Ziehen oder mit einem Regler dreht, aus einem Ordner rundum aufgenommener Fotos. |  |
 | [Bildwechsel](image_hover_swap.md) `image_hover_swap` | Ein Bild, das zu einem zweiten wechselt, wenn man darauf zeigt, es fokussiert oder eine Schaltfläche drückt. |  |
+| [Social-Media-Karte](social_post_card.md) `social_post_card` | Ein Beitrag aus einem sozialen Netzwerk als statische Karte mit Link, ohne Anfragen an Dritte. |  |
+| [Musiktitel](music_track.md) `music_track` | Ein Musiktitel mit Künstler, Album, Dauer und optionalem Player. |  |
+| [Album-Titelliste](album_tracklist.md) `album_tracklist` | Ein Album mit Cover, Künstler, Jahr und der Liste seiner Titel. |  |
+| [Radiostream](radio_player.md) `radio_player` | Ein Live-Internetradio mit Start- und Stopptaste, das bis zum Abspielen nichts lädt. |  |
+| [Hintergrundklang](ambient_sound_toggle.md) `ambient_sound_toggle` | Optionaler Hintergrundklang, der aus ist, bis man ihn einschaltet. |  |
+| [Scroll-Erzählung](scrollytelling.md) `scrollytelling` | Eine Geschichte, bei der ein Bild sichtbar bleibt und sich beim Scrollen durch die Textschritte ändert. |  |
+| [Scrollytelling-Schritt](scrollytelling_step.md) `scrollytelling_step` | Ein Schritt einer Scrollytelling-Geschichte: ein Bild und der Text daneben. |  |
+| [Fotonachweis](photo_credit.md) `photo_credit` | Eine kurze Nachweiszeile für ein Foto oder anderes Medium, mit optionalem Link zur Urheberin oder zum Urheber. |  |
+| [Medienlizenz](image_license.md) `image_license` | Ein Lizenzhinweis für Medien, etwa eine Creative-Commons-Lizenz, verlinkt mit dem Lizenztext. |  |
+| [Bild mit sichtbarer Beschreibung](alt_text_reveal.md) `alt_text_reveal` | Ein Bild, dessen Textalternative alle Lesenden darunter öffnen und lesen können. |  |
+| [Bild für hell und dunkel](theme_image.md) `theme_image` | Ein Bild mit einer zweiten Fassung, die im dunklen Modus gezeigt wird. |  |
+| [Bild mit Bildausschnitten](responsive_picture.md) `responsive_picture` | Ein Bild mit anderem Ausschnitt oder Motiv für kleine Bildschirme. |  |
+| [Infografik](infographic.md) `infographic` | Eine Infografik oder ein Diagrammbild mit vollständiger Textfassung zum Aufklappen. | ja |
+| [Comicstrip](comic_strip.md) `comic_strip` | Ein Comicstrip aus Bildern eines Ordners, der Reihe nach gelesen, mit Textfassung jedes Bildes. |  |
+| [Bild-Zeitraffer](image_timelapse.md) `image_timelapse` | Fotos desselben Ortes über die Zeit aus einem Ordner, mit einem Zeitregler durchlaufen. |  |
+| [Klangvergleich](audio_compare.md) `audio_compare` | Zwei Aufnahmen, etwa vorher und nachher, im selben Moment umgeschaltet, um den Unterschied zu hören. |  |
+| [Geräuschtafel](soundboard.md) `soundboard` | Ein Raster aus Schaltflächen, die je einen der Klänge eines Ordners abspielen. |  |
+| [Vorlesen](read_aloud.md) `read_aloud` | Eine Schaltfläche, die den Text im Tag mit der Stimme des Browsers vorliest. |  |
+| [Fotodetails](photo_metadata.md) `photo_metadata` | Kamera, Objektiv und Belichtungswerte eines Fotos, wie Fotografen sie angeben. |  |
+| [Bild-Download](image_download.md) `image_download` | Ein Bild zum Download in mehreren Größen, etwa ein Pressefoto oder Hintergrundbild. |  |
+| [Spielfilm](movie.md) `movie` | Ein Film mit Plakat, Regie, Jahr, Laufzeit, Altersfreigabe und Trailer-Link. |  |
+| [Fernsehfolge](tv_episode.md) `tv_episode` | Eine Folge einer Fernsehserie mit Staffel, Nummer, Sendetermin und Zusammenfassung. |  |
+| [Fernsehserie](tv_series.md) `tv_series` | Eine Fernsehserie mit Sender, Staffeln, Jahren und Plakat. |  |
+| [Hörbuch](audiobook.md) `audiobook` | Ein Hörbuch mit Autor, Sprecher, Dauer, Cover und einer Hörprobe. |  |
+| [Podcast-Sendung](podcast_series.md) `podcast_series` | Eine Podcast-Sendung mit Cover, Moderation, Beschreibung und Feed-Adresse. |  |
+| [Podcast-Abo-Links](podcast_subscribe.md) `podcast_subscribe` | Links zum Abonnieren eines Podcasts in der eigenen App: Apple Podcasts, Spotify, eine weitere App und der RSS-Feed. |  |
+| [Podcast-Episodenliste](podcast_episode_list.md) `podcast_episode_list` | Die Episoden eines Podcast-Ordners, neueste zuerst, jeweils mit Player. |  |
+| [Liedtext](lyrics.md) `lyrics` | Der Text eines Liedes mit Strophen und Refrain und seinen Urhebern. |  |
+| [Noten](sheet_music.md) `sheet_music` | Noten als Bild oder PDF, mit Komponist, Tonart und Instrument. |  |
+| [Akkordblatt](chord_chart.md) `chord_chart` | Liedtext mit Akkorden über den Wörtern, auf jedem Bildschirm an ihrer Stelle. |  |
+| [Gitarrentabulatur](guitar_tab.md) `guitar_tab` | Gitarren- oder Basstabulatur in einem Block mit fester Zeichenbreite und Stimmung. |  |
+| [Songliste](setlist.md) `setlist` | Die bei einem Konzert gespielten Lieder in Reihenfolge, mit Spielort und Datum. |  |
+| [Mediennachweise](media_credits.md) `media_credits` | Eine Liste der Personen und Quellen hinter Bildern, Video und Ton einer Seite. |  |
+| [Sensible Medien](sensitive_media.md) `sensitive_media` | Bilder oder Videos hinter einem Inhaltshinweis, bis man sie sehen möchte. |  |
+| [Blätterbuch](flipbook.md) `flipbook` | Die Seiten eines Magazins oder einer Broschüre aus einem Ordner mit Seitenbildern, Doppelseite für Doppelseite geblättert. |  |
+| [Videoschleife](video_loop.md) `video_loop` | Ein kurzer stummer Videoclip, der wie ein animiertes Bild wiederholt, mit Pausetaste. |  |
+| [Videoausschnitt](video_clip.md) `video_clip` | Ein Teil einer längeren Videodatei, von einer Start- bis zu einer Endzeit. |  |
+| [Gebärdensprachvideo](sign_language_video.md) `sign_language_video` | Eine Videodatei mit einem Gebärdensprachvideo daneben, das synchron läuft. |  |
+| [Medien-Zeitmarke](media_timestamp.md) `media_timestamp` | Eine Zeitangabe im Text, etwa 12:30, die zu dieser Stelle in einem Video- oder Audioplayer der Seite springt. |  |
+
+## Karten und erlaubte Seiten (Einwilligung) (5)
+
+| Tag | Beschreibung | Standardsatz |
+| --- | --- | --- |
+| [Karte](map.md) `map` | Ein Ort auf OpenStreetMap oder Google Maps, der erst nach Zustimmung lädt, mit einem Link, der immer funktioniert. | ja |
+| [Routenkarte](map_route.md) `map_route` | Eine Wegbeschreibung von einem Ort zu einem anderen auf Google Maps, erst nach Zustimmung geladen. |  |
+| [Straßenansicht](street_view.md) `street_view` | Eine Straßenansicht eines Ortes in Google Street View, erst nach Zustimmung geladen. |  |
+| [Wetterkarte](weather_widget.md) `weather_widget` | Eine Live-Wetterkarte rund um einen Ort von Windy, erst nach Zustimmung geladen. |  |
+| [Eingebettete Seite](iframe_embed.md) `iframe_embed` | Eine Seite einer vom Administrator erlaubten Site, in einem Rahmen, der erst nach Zustimmung lädt. |  |
+
+## Drittanbieter (Einwilligung) (6)
+
+| Tag | Beschreibung | Standardsatz |
+| --- | --- | --- |
+| [Dailymotion-Video](dailymotion_video.md) `dailymotion_video` | Ein Dailymotion-Video, das erst lädt, wenn die Leserin oder der Leser es möchte. |  |
+| [Twitch-Video](twitch_video.md) `twitch_video` | Eine aufgezeichnete Twitch-Übertragung, die erst nach Zustimmung lädt. |  |
+| [Twitch-Clip](twitch_clip.md) `twitch_clip` | Ein kurzer Twitch-Clip, der erst nach Zustimmung lädt. |  |
+| [Twitch-Livekanal](twitch_channel.md) `twitch_channel` | Der Livestream eines Twitch-Kanals, erst nach Zustimmung geladen. |  |
+| [Wistia-Video](wistia_video.md) `wistia_video` | Ein bei Wistia gehostetes Video, das erst nach Zustimmung lädt. |  |
+| [Loom-Aufnahme](loom_video.md) `loom_video` | Eine Loom-Bildschirmaufnahme, die erst nach Zustimmung lädt. |  |

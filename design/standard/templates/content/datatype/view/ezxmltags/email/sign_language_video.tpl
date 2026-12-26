@@ -1,0 +1,2 @@
+{* sign_language_video in e-mail: links to both videos. *}
+{def $file=fetch( 'customtag', 'media_file', hash( 'node_id', $customtag.value.file ) )}{def $sign=fetch( 'customtag', 'media_file', hash( 'node_id', $customtag.value.sign ) )}{include uri='design:content/datatype/view/ezxmltags/customtag/media_email_files.tpl' customtag=$customtag content=$content files=array( $file, $sign )}{undef $file $sign}
