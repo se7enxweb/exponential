@@ -6,7 +6,7 @@ siteaccess in light and dark mode, switch it on or off for a siteaccess, a class
 the content uses, and manage presets. Every change goes into `content.ini` through the INI editor: the page writes
 the same settings you would write by hand.
 
-The page is in the Setup menu, in the group "System" after Cache. Its policy is `customtag/manage`.
+The page is in the Setup menu, in the group "System" after Cache and Image aliases. Its policy is `customtag/manage`.
 
 ## The catalog
 

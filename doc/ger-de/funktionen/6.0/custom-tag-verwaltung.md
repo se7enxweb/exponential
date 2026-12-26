@@ -6,7 +6,7 @@ Tag im Design eines Siteaccess im hellen und im dunklen Modus, schalten ihn für
 oder eine Rolle ein oder aus, sehen, welche Tags der Inhalt verwendet, und verwalten Presets. Jede Änderung geht über
 den INI-Editor in die `content.ini`: Die Seite schreibt dieselben Einstellungen, die Sie auch von Hand schreiben würden.
 
-Die Seite steht im Setup-Menü in der Gruppe „System“ nach Cache. Ihre Richtlinie ist `customtag/manage`.
+Die Seite steht im Setup-Menü in der Gruppe „System“ nach Cache und Bild-Aliasen. Ihre Richtlinie ist `customtag/manage`.
 
 ## Der Katalog
 

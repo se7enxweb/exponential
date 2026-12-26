@@ -271,7 +271,7 @@ class expCustomTagAdminTest extends PHPUnit\Framework\TestCase
         $menu = (string)file_get_contents( $root . 'settings/menu.ini' );
         $this->assertStringContainsString( 'Links[custom_tags]=customtag/catalog', $menu );
         $this->assertStringContainsString( 'PolicyList_custom_tags[]=customtag/manage', $menu );
-        $this->assertStringContainsString( "GroupLinks_system[]=cache\nGroupLinks_system[]=custom_tags", $menu );
+        $this->assertStringContainsString( "GroupLinks_system[]=image_aliases\nGroupLinks_system[]=custom_tags", $menu );
         foreach ( array( 'catalog', 'tag', 'usage', 'presets', 'messages', 'objects', 'state_text', 'family_text' ) as $template )
             $this->assertFileEquals( $root . 'design/admin4/templates/customtag/' . $template . '.tpl', $root . 'design/admin/templates/customtag/' . $template . '.tpl' );
         $this->assertFileEquals( $root . 'design/admin4/javascript/page/customtag_preview.js', $root . 'design/admin/javascript/page/customtag_preview.js' );
