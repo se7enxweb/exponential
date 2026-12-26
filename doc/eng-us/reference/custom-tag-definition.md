@@ -218,8 +218,28 @@ current locale only where a tag is offered or rendered, compiles it into a PHP a
 `var/cache/customtags/translations/` (rebuilt when a catalogue file changes), and falls back to the regular catalogues,
 so a translation a site keeps there still works.
 
+**The texts of the templates are in the same catalogue.** A text a tag's template writes itself uses the context
+`design/standard/content/datatype/customtag`:
+
+```smarty
+{'Choose a plan'|i18n( 'design/standard/content/datatype/customtag' )}
+{'%1 left in stock'|i18n( 'design/standard/content/datatype/customtag', , array( $customtag.attr.count ) )}
+```
+
+The `i18n` operator and `ezpI18n::tr()` look such a text up in this order, in every output (web, e-mail, print, API):
+
+1. the tag catalogue of the current locale: the kernel's, then the extensions', whose text wins. A locale without a
+   tag catalogue follows the translation fallbacks (`i18n.ini [TranslationSettings]`), as the administration does;
+2. the regular catalogues (`share/translations/`, an extension's `translations/`);
+3. the English text of the template.
+
+Only literal texts are collected: write the text and the context in single quotes, not in variables. The texts never
+belong in `share/translations/`: a test fails when one is there, because each would make every language of the
+administration incomplete. A text needs English (`eng-US`, `untranslated`) and German (`ger-DE`) in the tag catalogue
+before it is merged; the other languages may follow, and show the English text until then.
+
 **Adding the translations of new tags.** `exp:customtag:strings` collects every string of the library tags from
-`content.ini`; `exp:i18n:draft` translates them into every catalogue and checks each translation with the rules of
+`content.ini` and every text of their templates, each with its context; `exp:i18n:draft` translates them into every catalogue and checks each translation with the rules of
 the shipped catalogues:
 
 ```bash
@@ -228,16 +248,15 @@ the shipped catalogues:
 ./console exp:i18n:draft status --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags --check
 ```
 
-- The input file (`var/tmp/customtags/<family>.json`) is generated from `content.ini` for each run and never
-  committed; `content.ini` is the source of truth.
+- The input file (`var/tmp/customtags/<family>.json`) is generated from `content.ini` and the templates for each
+  run and never committed; they are the source of truth.
 - The catalogues (`share/translations-customtags/*/translation.ts`) are committed with the tags in the same pull
-  request. `status --check` must exit 0 before it is pushed.
+  request, English and German at least: `status --check --locale=eng-US,ger-DE` must exit 0 before it is pushed.
 - Without a machine engine, `export --out=var/tmp/customtags/drafts` writes worklists for translators, and `import`
   reads them back after the same checks.
 
-A text a template writes itself (`{'Choose a plan'|i18n( ... )}`) must be in every complete administration catalogue,
-because the catalogue tests count template texts; a kernel tag gets such texts from PHP instead (as the consent facade
-does with `$customtag.consent.notice`) or keeps them in its definition.
+Compiled templates hold their translated texts: after a change of a catalogue, clear the template cache too
+(`php bin/php/ezcache.php --clear-tag=template --allow-root-user`).
 
 ## 10. A complete example
 
