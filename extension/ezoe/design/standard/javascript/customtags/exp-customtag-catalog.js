@@ -15,7 +15,7 @@
  *
  * No innerHTML anywhere: every name, label and value reaches the page through textContent, attributes or
  * properties; the preview is server-rendered HTML shown in a sandboxed frame without scripts.
- * Vanilla JavaScript, no jQuery. Guide: doc/eng-us/features/6.0/custom-tag-editors.md
+ * Vanilla JavaScript, no framework. Guide: doc/eng-us/features/6.0/custom-tag-editors.md
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
