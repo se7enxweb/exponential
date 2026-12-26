@@ -39,6 +39,11 @@ class expMonetDBDialectTest extends PHPUnit\Framework\TestCase
                                                           'SELECT id, "chain", "snapshot" FROM expai_chain_run WHERE "chain" = \'a\'' ),
             'next on its table, NEXT VALUE FOR stays' => array( 'CREATE TABLE sqliimport_scheduled ( id integer DEFAULT NEXT VALUE FOR sqliimport_scheduled_id_seq NOT NULL, next integer DEFAULT 0 NOT NULL )',
                                                                 'CREATE TABLE sqliimport_scheduled ( id integer DEFAULT NEXT VALUE FOR sqliimport_scheduled_id_seq NOT NULL, "next" integer DEFAULT 0 NOT NULL )' ),
+            'remote on either of its tables' => array( 'INSERT INTO tron_audit (created, remote) VALUES (1, \'remote\')',
+                                                       'INSERT INTO tron_audit (created, "remote") VALUES (1, \'remote\')' ),
+            'remote on its second table' => array( 'SELECT id FROM tron_journal_session WHERE remote = \'a\'',
+                                                   'SELECT id FROM tron_journal_session WHERE "remote" = \'a\'' ),
+            'remote elsewhere stays' => array( 'SELECT remote FROM t', 'SELECT remote FROM t' ),
             'backslash before a quote in a literal' => array( "SELECT 'a\\'`b' FROM `t`", "SELECT 'a\\'`b' FROM \"t\"" ),
             'trailing space' => array( "SELECT 1 \n", 'SELECT 1' ),
         );
