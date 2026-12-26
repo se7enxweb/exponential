@@ -1,6 +1,6 @@
 # Aspect ratio box (`aspect_box`)
 
-A block custom tag of the family layout, since 6.0.15, switched on with `[CustomTagSettings] EnabledLibraryTags[]`. A box that keeps a fixed ratio of width to height, for a picture or a short text. The box grows when its text needs more room, so nothing is cut off.
+A block custom tag of the family layout, since 6.0.15, switched on with `[CustomTagSettings] EnabledLibraryTags[]`. A box that keeps a fixed ratio of width to height, for a picture or a short text. A picture fills the box and is cropped to its ratio. The box grows when its text needs more room, so no text is cut off.
 
 Format of every part: [Custom tag definition reference](../reference/custom-tag-definition.md); the family: [overview](README.md).
 

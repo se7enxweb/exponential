@@ -1,6 +1,6 @@
 # Seitenverhältnis-Box (`aspect_box`)
 
-Ein Block-Custom-Tag der Familie layout, seit 6.0.15, eingeschaltet mit `[CustomTagSettings] EnabledLibraryTags[]`. Eine Box mit festem Verhältnis von Breite zu Höhe, für ein Bild oder einen kurzen Text. Die Box wächst, wenn ihr Text mehr Platz braucht; nichts wird abgeschnitten.
+Ein Block-Custom-Tag der Familie layout, seit 6.0.15, eingeschaltet mit `[CustomTagSettings] EnabledLibraryTags[]`. Eine Box mit festem Verhältnis von Breite zu Höhe, für ein Bild oder einen kurzen Text. Ein Bild füllt die Box und wird auf ihr Verhältnis zugeschnitten. Die Box wächst, wenn ihr Text mehr Platz braucht; kein Text wird abgeschnitten.
 
 Das Format jedes Teils: [Referenz der Custom-Tag-Definition](../referenz/custom-tag-definition.md); die Familie: [Übersicht](README.md).
 

@@ -1152,10 +1152,10 @@ del.exp-tag-diff-block__line { background: color-mix(in srgb, var(--exp-tag-dang
 .exp-tag-emoji { font-style: normal; font-weight: normal; }
 
 /* aspect_box */
-.exp-tag-aspect-box { display: grid; align-content: center; aspect-ratio: 16 / 9; border-radius: var(--exp-tag-radius); background: var(--exp-tag-surface); }
+.exp-tag-aspect-box { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; aspect-ratio: 16 / 9; border-radius: var(--exp-tag-radius); background: var(--exp-tag-surface); }
 .exp-tag-aspect-box--ratio-standard { aspect-ratio: 4 / 3; } .exp-tag-aspect-box--ratio-square { aspect-ratio: 1; } .exp-tag-aspect-box--ratio-portrait { aspect-ratio: 3 / 4; }
 .exp-tag-aspect-box > * { min-width: 0; margin: 0; padding: var(--exp-tag-space); }
-.exp-tag-aspect-box img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.exp-tag-aspect-box img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; object-fit: cover; }
 
 /* translator_note */
 .exp-tag-translator-note { border-left: 0.25rem solid var(--exp-tag-neutral); background: var(--exp-tag-surface); border-radius: var(--exp-tag-radius); padding: var(--exp-tag-space); }
