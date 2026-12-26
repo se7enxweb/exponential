@@ -27,6 +27,7 @@ class expCustomTagHeadingsTest extends eZXMLTextTestCase
 
     protected function tearDown(): void
     {
+        expCustomTagRegistry::replaceInstance( null );
         expCustomTagRegistry::resetInstances();
         parent::tearDown();
     }
