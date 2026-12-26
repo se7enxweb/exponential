@@ -32,7 +32,7 @@ location, the registering setting, the contract and the kernel file of every poi
 
 | Group | Extension points | Book chapters |
 |---|---|---|
-| Content | datatype, content class, XML custom tag, XML text input and output handlers, information collection behavior, view cache clearing rules, asynchronous publishing filter | [Datatypes](../part-3-extension-developer/datatypes.md), [custom tag tutorial](../part-3-extension-developer/tutorials/by-hand-custom-tag.md) |
+| Content | datatype, content class, XML custom tag (library tags: output templates, aliases, consent facade kinds, schema.org mappings, script modules), XML text input and output handlers, information collection behavior, view cache clearing rules, asynchronous publishing filter | [Datatypes](../part-3-extension-developer/datatypes.md), [custom tag tutorial](../part-3-extension-developer/tutorials/by-hand-custom-tag.md), [custom tags developer guide](../../../guides/custom-tags-developer.md) |
 | Templates and design | template operator, template fetch function, attribute operator, template function, fetch alias, design extension, template override set, icon theme | [Template operators](../part-3-extension-developer/template-operators.md), [Fetch functions](../part-3-extension-developer/fetch-functions.md), [Template functions](../part-3-extension-developer/template-functions.md), [Part 6](../part-6-theme-developers/README.md) |
 | Modules and views | module, module over existing tables, view for an existing module, policy function and limitation, content policy limitation, REST provider, REST route filter, server-side Ajax function, registry declared in `rad.ini` | [Modules and views](../part-3-extension-developer/modules-and-views.md), [Policy functions](../part-3-extension-developer/policy-functions-and-access.md), [Ajax](../part-3-extension-developer/ajax-with-ezjscore-server-functions.md) |
 | Workflow, events and jobs | workflow event type, trigger, notification event type and handler, cronjob script and part, cronjob part left out, kernel event listener, filter event listener | [Workflow event types](../part-3-extension-developer/workflow-event-types.md), [Cronjob parts](../part-3-extension-developer/cronjob-parts.md), [Events and filters](../part-3-extension-developer/events-and-filters.md) |
@@ -40,7 +40,7 @@ location, the registering setting, the contract and the kernel file of every poi
 | Packaging and shop | package handlers, payment gateways, VAT, shipping, basket info and exchange rate handlers | [Handlers named by settings](../part-3-extension-developer/handlers-named-by-settings.md) |
 | Users, access and language | URL alias filter, mobile device filter, REST filters, user login handler, additional extension roots, extension root filter, site extension, writing settings from code, siteaccess settings extension, translation, RSS import handler | [Translations](../part-3-extension-developer/translations-in-an-extension.md), [Settings](../part-3-extension-developer/settings-in-an-extension.md) |
 
-The catalogue counts 70 extension points, 65 of them with a tool in **Setup > RAD**.
+The catalogue counts 81 extension points, 74 of them with a tool in **Setup > RAD**.
 
 ## What is actually there
 

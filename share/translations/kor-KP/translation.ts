@@ -28746,6 +28746,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>라이브러리 태그: 속성을 name:type (text, number, url, color, node, image, select, boolean, date)으로 입력합니다.</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>필수 속성은 !로 표시하고, 선택항목은 =a|b, 범위는 =0..10으로 지정합니다.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>태그 설정: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= 또는 interactive. 각 출력에 해당되는 견본이 적용됩니다.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

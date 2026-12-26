@@ -325,6 +325,11 @@ Outputs[]=email
   `tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php`.
 - Die Eingabeprüfungen aus §13 gelten: Ein fehlender Pflichtwert, ein Wert des falschen Typs und ein unbekanntes
   Attribut werden für einen neuen Tag abgelehnt, und ein gespeicherter Tag bleibt unverändert.
+- Die Galerieseite seiner Familie besteht die WCAG-2.2-AA-Regeln von axe-core hell und dunkel, `Label`,
+  `Description` und `AttributeLabel[]` sind in jeder geforderten Sprache übersetzt, und die Bibliothek besteht
+  weiterhin den 45.000-Tag-Rauchtest. Die CI führt all das in einem eigenen Workflow aus, bei einem Pull Request für
+  die geänderten Familien und jede Nacht für die ganze Bibliothek: siehe
+  [Die Custom-Tag-Bibliothek in der CI](../funktionen/6.0/custom-tag-bibliothek-ci.md).
 
 ## 12. Die gespeicherte Form (ezxml)
 
@@ -447,3 +452,11 @@ RAD-Assistenten verwendet) schreibt sie für einen neuen Tag als `doc/customtags
    (`images/<id>-dialog.png`, 1440 px breit, heller Modus; die Tags von 6.0.15 bekommen ihre, sobald eine Site 6.0.15
    ausführt).
 6. **Ausgaben**: das HTML von Web, E-Mail und Druck und die API-Struktur (`customTags`).
+
+## 16. Exponential Platform
+
+Exponential Platform hat eine eigene Custom-Tag-Bibliothek mit eigenen Definitionen
+(`se7enxweb/exponential-platform-custom-tags-bundle`). `./console exp:customtag:export` schreibt die Definitionen dieser
+Referenz als Manifest (`share/customtags/manifest.json` für die Tags des Kernels), aus dem die Plattform-Seite ihre
+Einträge entwirft, und `./console exp:customtag:parity` vergleicht beide Bibliotheken. Schlüssel, Typzuordnung und
+Reihenfolge der Veröffentlichungen: [Custom Tags auf Exponential Platform](../anleitungen/custom-tags-plattform-bibliothek.md).

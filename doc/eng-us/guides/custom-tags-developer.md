@@ -53,6 +53,18 @@ and its template `design/<design>/templates/content/datatype/view/ezxmltags/prom
 Clear the INI cache (`php bin/php/ezcache.php --clear-tag=ini`; it clears the compiled tag cache too) and the tag is
 in the online editor, with a required text field and a list.
 
+The fastest way to write all of it is the content extension wizard (Setup, RAD, Content extension) with one line
+per tag:
+
+```
+promo_box: title:text!, tone:select=calm|loud, family=commerce, label=Promo box, search=title, default=true
+```
+
+The line syntax: `id: attribute[:type][!][=a|b, =min..max or =default], ...` and the words and keys `inline`,
+`interactive`, `trusted`, `label=`, `family=`, `contains=`, `alias=a|b`, `consent=`, `schema=`, `search=a|b`,
+`outputs=email|print|feed|api` and `default=true`. The wizard and the console scaffold use the same generator
+(`expCustomTagScaffold`), so both write the same settings and templates.
+
 ## The keys of a tag section
 
 | Key | Meaning |
@@ -232,6 +244,35 @@ escaped value of `$customtag.attr`) and `editorType()` (the dialog field: `text`
 only what the current user may read and never returns markup; the result is cached with the rendered text, so it must
 not depend on the request beyond the user's rights.
 
+### A table of contents of the text's headings
+
+The kernel's data provider `expCustomTagHeadings` gives a tag the headings of the text it stands in, on the server, so
+a table of contents works in every output (web, e-mail, print and PDF, the HTML of the APIs) and without JavaScript:
+
+```ini
+[page_contents]
+Label=Contents
+CustomAttributes[]
+CustomAttributes[]=depth
+AttributeType[depth]=select
+AttributeOptions[depth]=two;three;four
+AttributeDefault[depth]=three
+DataProvider=expCustomTagHeadings
+Contains=none
+```
+
+```smarty
+{if $customtag.data.count}<nav class="exp-tag exp-tag-page-contents" data-exp-tag="page_contents" aria-labelledby="{$customtag.id}"><p id="{$customtag.id}">{$customtag.label}</p>{$customtag.data.list}</nav>{/if}
+```
+
+- `$customtag.data.headings` lists `level`, `text`, `anchor` and `number` of each heading down to `depth` (a number of
+  heading levels, or `two` = the top headings, `three`, `four`); `$customtag.data.list` is the nested `<ol>`, escaped;
+  `$customtag.data.count` is 0 when the text has no headings, and the template then prints nothing.
+- Each link goes to the anchor the output gives every heading (`id="eztoc<attribute id>_<number>"`, from
+  `header.tpl`), so the links work with the page anchors filter on or off; there is no second rule for ids.
+- Headings inside the tag itself are left out. Stored, the tag is
+  `<paragraph><custom name="page_contents" custom:depth="three"></custom></paragraph>`.
+
 ## Safety rules
 
 - **Escaped by default.** `$customtag.attr` is escaped for HTML; `$customtag.value` goes through `|wash`. Raw HTML only
@@ -285,11 +326,10 @@ when there are any, for CI; `--json` prints the report as JSON. In PHP: `expCust
 - [Upgrade notes: the custom tag library](../bc/6.0/custom-tag-library.md)
 - [Templates for custom tags](../help/designers/templates/custom-tags-templates.md)
 - [Tutorial: a custom tag by hand](../help/extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md)
+- [Custom tags on Exponential Platform: the Platform library and the kernel library](custom-tags-platform-library.md)
 - [The custom tag gallery and roadmap](../features/6.0/custom-tag-gallery.md): every tag rendered live, and the planned tags
 
 ## Coming next
 
 - A node picker with a preview for `node` and `image` attributes in the dialog, the admin4 editor's dialog, and custom
   tag support in the third editor (`exp_oe_tiptap`): the editor work of 6.0.15.
-- `exp:customtag:export-platform`: a command that writes the library's definitions in the configuration format of
-  the Exponential Platform's rich text, so the same tags can be defined there.

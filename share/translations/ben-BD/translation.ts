@@ -28744,6 +28744,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>লাইব্রেরি ট্যাগ: name:type (text, number, url, color, node, image, select, boolean, date) আকারে একটি অ্যাট্রিবিউট লিখুন।</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>আবশ্যক অ্যাট্রিবিউট ! দিয়ে চিহ্নিত করুন, অপশন দিন =a|b দিয়ে অথবা =0..10 দিয়ে একটি পরিসর দিন।</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>ট্যাগ সেটিংস: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= অথবা interactive। প্রতিটি আউটপুট তার টেমপ্লেট পায়।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

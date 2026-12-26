@@ -108,7 +108,7 @@ Mehr als ein Verzeichnis für Extensions ist möglich, zum Beispiel für die eig
 derselben Version in beiden. Die Anleitung [Extensions](anleitungen/extensions.md), Abschnitt 6.1, schreibt eine
 vollständige mit einem Modul, einer Ansicht und einem Template und zeigt das erwartete Ergebnis jedes Schritts.
 
-**Mit den RAD-Werkzeugen.** **Setup > RAD** (`/setup/rad`) kennt 68 Erweiterungspunkte, 64 davon mit einem Werkzeug,
+**Mit den RAD-Werkzeugen.** **Setup > RAD** (`/setup/rad`) kennt 81 Erweiterungspunkte, 74 davon mit einem Werkzeug,
 das eine vollständige Extension schreibt. Die Assistenten und ihre Adressen:
 
 | Sie wollen | Öffnen Sie |
@@ -117,7 +117,7 @@ das eine vollständige Extension schreibt. Die Assistenten und ihre Adressen:
 | Template-Operatoren, Fetch-Funktionen, Template-Funktionen | `/setup/templateoperator` |
 | Einen Handler, der einen Teil des Systems ersetzt (Anmeldung, E-Mail, Sitzung, Suche, Mehrwertsteuer und Versand im Shop, REST-Filter ...) | `/setup/handlerextension/<art>` |
 | Eine Extension, die nur Einstellungen trägt | `/setup/settingsextension` |
-| Eine Inhaltsklasse, als Skript geschrieben | `/setup/contentextension` |
+| Eine Inhaltsklasse, als Skript geschrieben, Custom Tags für Rich Text (Bibliothekstags mit typisierten Attributen und einem Template pro Ausgabe), Übersetzungen | `/setup/contentextension` |
 | Einen Datentyp | `/setup/datatype` |
 | Ein Workflow-Ereignis | `/setup/workflowevent` |
 | Ein Modul mit Ansichten, oder ein Modul über vorhandenen Datenbanktabellen | `/setup/moduleextension`, `/setup/modulewizard` |
@@ -271,6 +271,7 @@ Schnittstelle der Komponenten und Tokens: [Gestaltung von admin4](bc/6.0/admin4-
 | Dass beim Veröffentlichen, vor einer Anmeldung, an der Kasse ... etwas geschieht | Ein Workflow-Ereignis, an einen Auslöser gebunden; RAD `/setup/workflowevent` | [Workflows](anleitungen/workflows.md) |
 | Regelmäßige Arbeit im Hintergrund | Einen Cronjob-Teil: `cronjobs/<teil>.php`, eingetragen in `cronjob.ini.append.php` (`ExtensionDirectories[]=<name>` und `[CronjobPart-<teil>]`) | [Cronjobs](anleitungen/cronjobs.md) |
 | Inhaltsklassen, die mit der Extension ausgeliefert werden | Eine Inhaltsklasse, als Skript geschrieben; RAD `/setup/contentextension` | [Erweiterungspunkte](bc/6.0/rad-erweiterungspunkte.md) |
+| Einen Custom Tag für Rich Text | Ein Abschnitt von `content.ini.append.php` mit einem `Label` (typisierte Attribute, Verschachtelung, Aliase, Ausgaben, schema.org) und ein Template in `ezxmltags/`; RAD `/setup/contentextension`, eine Zeile pro Tag | [Custom Tags: die Entwickleranleitung](anleitungen/custom-tags-entwickler.md) |
 
 Einen Cronjob-Teil einer Extension listet `./console list cron` als `cron:<teil>`, und er läuft mit
 `php runcronjobs.php <teil>`.

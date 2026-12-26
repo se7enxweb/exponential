@@ -28746,6 +28746,18 @@ Muitte: Páhkaid sajáiduhttin ii sihkkojuvvo.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Gilkor bibliotehkat: čális attribuhta nugo name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Merke gáibiduvvon attribuhta merkkiin !, attán molssaeavttuid =a|b dahje réaiđu =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Gilkkorheivehusat: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= dahje interactive. Jus ihrat output oažžu iežas málle.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

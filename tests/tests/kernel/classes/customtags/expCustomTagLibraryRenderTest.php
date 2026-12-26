@@ -2,7 +2,11 @@
 /**
  * Every library tag of the kernel's settings/content.ini, generated: it compiles, its defaults are valid, and it
  * renders with its defaults and with hostile values in each output it has, with the real templates. No database.
- * Shard with CUSTOMTAG_SHARD=<n>/<count> (for example 1/4) to split a large library over CI jobs.
+ * Shard with CUSTOMTAG_SHARD=<n>/<count> (for example 1/4) to split a large library over CI jobs, and choose
+ * families with CUSTOMTAG_FAMILY=<family>[,<family>...] (empty or "all": every family). The class is in the group
+ * customtag-library, which phpunit.xml leaves out of the usual run: the library grows to thousands of tags, so CI
+ * runs it in its own workflow (.github/workflows/customtags.yml), sharded. Run it by hand with
+ *   php vendor/bin/phpunit --group customtag-library tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php
  *
  *  CL-01  the definition: Label, Description, Family and Since set; ids and attribute names in the format; defaults
  *         valid for their types; consent and schema keys known
@@ -12,10 +16,12 @@
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package tests
+ * @group customtag-library
  */
 
 require_once dirname( __DIR__ ) . '/xmltext/eZXMLTextTestFixtures.php';
 
+#[PHPUnit\Framework\Attributes\Group( 'customtag-library' )]
 class expCustomTagLibraryRenderTest extends eZXMLTextTestCase
 {
     const ROOT = '<?xml version="1.0" encoding="utf-8"?><section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/">';
@@ -24,9 +30,15 @@ class expCustomTagLibraryRenderTest extends eZXMLTextTestCase
     public static function libraryTags()
     {
         $registry = expCustomTagRegistry::fromBlocks( eZINI::instance( 'content.ini' )->groups() );
+        $families = array_filter( array_map( 'trim', explode( ',', strtolower( (string)getenv( 'CUSTOMTAG_FAMILY' ) ) ) ) );
+        if ( in_array( 'all', $families, true ) )
+            $families = array();
         $names = array();
         foreach ( $registry->libraryDefinitions() as $definition )
-            $names[] = $definition->name();
+        {
+            if ( !$families || in_array( (string)$definition->get( 'family' ), $families, true ) )
+                $names[] = $definition->name();
+        }
         sort( $names );
         $shard = getenv( 'CUSTOMTAG_SHARD' );
         if ( $shard && preg_match( '#^(\d+)/(\d+)$#', $shard, $m ) && (int)$m[2] > 0 )
@@ -58,7 +70,7 @@ class expCustomTagLibraryRenderTest extends eZXMLTextTestCase
     }
 
     /** A value of each attribute: the default, or a valid one; $hostile puts HOSTILE into every text-like value. */
-    private static function tagBody( expCustomTagDefinition $definition, $hostile )
+    public static function tagBody( expCustomTagDefinition $definition, $hostile )
     {
         $attributes = '';
         foreach ( $definition->attributes() as $name => $attribute )

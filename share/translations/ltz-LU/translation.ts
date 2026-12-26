@@ -28746,6 +28746,18 @@ Hiweis: D'Packagen ginn net desinstalléiert.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Bibliothéks-Tags: gitt en Attribut als name:type un (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Markéiert e Pflichtattribut mat !, gitt Optiounen un mat =a|b oder e Beräich mat =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Tag-Astellungen: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= oder interactive. All Output kritt seng Schabloun.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

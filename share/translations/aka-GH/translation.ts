@@ -28746,6 +28746,18 @@ Makyerɛ: Wɔrenyi boa no afi mu a wɔde ahyɛ mu.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Nsɛnkyerɛnne a ɛwɔ adekorabea mu: kyerɛw su sɛ name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Fa !ye su a ɛho hia no sɛnkyerɛnne, fa =a|b ma nneɛma a wobɛpaw anaa fa =0..10 ma ano hyɛ.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Nsɛnkyerɛnne nhyehyɛeɛ: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= anaa interactive. Adwuma biara a ebefi mu nya ne nhwɛsoɔ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

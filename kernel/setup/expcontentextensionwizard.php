@@ -62,8 +62,8 @@ class expContentExtensionWizard extends expExtensionWizard
             'label'   => 'XML custom tag',
             'default' => false,
             'summary' => 'A tag authors can use in rich text.',
-            'what'    => 'Rich text allows a <custom> tag with a name on it. Each name is a tag of its own with its own attributes and its own template, which is how a warning box, a pull quote or an embedded thing gets into content without a datatype or a module.',
-            'note'    => 'Inline tags sit inside a paragraph and block tags replace one. Getting that wrong produces markup that validates and lays out wrongly, which is harder to spot than markup that does not validate at all.' ),
+            'what'    => 'Rich text allows a <custom> tag with a name on it. Each name is a tag of its own with its own attributes and its own template, which is how a warning box, a pull quote or an embedded thing gets into content without a datatype or a module. The wizard writes library tags: typed and validated attributes, nesting rules, aliases for old ids, a template for every output and, where asked, schema.org data and a script module.',
+            'note'    => 'Inline tags sit inside a paragraph and block tags replace one. Getting that wrong produces markup that validates and lays out wrongly, which is harder to spot than markup that does not validate at all. The tag templates read $customtag, whose values are already escaped.' ),
 
         'translation' => array(
             'label'   => 'Translation',
@@ -287,56 +287,16 @@ class expContentExtensionWizard extends expExtensionWizard
     }
 
     /**
-     * The custom tags, one per line: a name, then its attributes.
+     * The custom tags, one per line: an id, then its attributes, flags and keys, read by the generator the console
+     * scaffold uses too (expCustomTagScaffold::parseLine(): "callout: title:text!, variant:select=info|warning,
+     * family=layout, alias=Old_Id, outputs=email").
      *
      * @param mixed $value
      * @return array
      */
     public static function tagList( $value )
     {
-        if ( !is_scalar( $value ) )
-            return array();
-
-        $tags = array();
-
-        foreach ( preg_split( '/[\r\n]+/', (string) $value ) as $line )
-        {
-            $line = trim( $line );
-            if ( $line === '' )
-                continue;
-
-            $colon = strpos( $line, ':' );
-            $name  = self::safeIdentifier( $colon === false ? $line : substr( $line, 0, $colon ) );
-
-            if ( $name === '' )
-                continue;
-
-            $attributes = array();
-            $inline     = false;
-
-            if ( $colon !== false )
-                foreach ( explode( ',', substr( $line, $colon + 1 ) ) as $word )
-                {
-                    $word = self::safeIdentifier( $word );
-
-                    if ( $word === '' )
-                        continue;
-
-                    if ( $word === 'inline' )
-                        $inline = true;
-                    else
-                        $attributes[] = $word;
-                }
-
-            $tags[] = array( 'name'       => $name,
-                             'inline'     => $inline,
-                             'attributes' => array_values( array_unique( $attributes ) ) );
-
-            if ( count( $tags ) >= 30 )
-                break;
-        }
-
-        return $tags;
+        return expCustomTagScaffold::parseLines( $value, 30 );
     }
 
     /**
@@ -559,10 +519,9 @@ class expContentExtensionWizard extends expExtensionWizard
         if ( in_array( 'class', $topics, true ) )
             $files['bin/install_' . $settings['class'] . '.php'] = self::classScript( $settings );
 
+        // the template of every output, and the script of an interactive tag, from the shared generator
         if ( in_array( 'customtag', $topics, true ) )
-            foreach ( $settings['tags'] as $tag )
-                $files['design/' . $settings['name'] . '/templates/content/datatype/view/ezxmltags/'
-                       . $tag['name'] . '.tpl'] = self::tagTemplate( $settings, $tag );
+            $files = array_merge( $files, expCustomTagScaffold::files( $settings['tags'], $settings['name'] ) );
 
         if ( in_array( 'translation', $topics, true ) )
             $files['translations/' . $settings['locale'] . '/translation.ts'] = self::translation( $settings );
@@ -745,7 +704,7 @@ class expContentExtensionWizard extends expExtensionWizard
     // ── Custom tags ──────────────────────────────────────────────────────────
 
     /**
-     * The template one custom tag is drawn with.
+     * The web template of one tag (expCustomTagScaffold::webTemplate()).
      *
      * @param array $settings
      * @param array $tag
@@ -753,49 +712,11 @@ class expContentExtensionWizard extends expExtensionWizard
      */
     protected static function tagTemplate( array $settings, array $tag )
     {
-        $element = $tag['inline'] ? 'span' : 'div';
-
-        $tpl  = "{* The " . self::commentText( $tag['name'] ) . " custom tag.\n\n";
-        $tpl .= "   Drawn wherever an author writes <custom name=\"" . self::commentText( $tag['name'] ) . "\">\n";
-        $tpl .= "   in a rich text field. \$content is what they wrote inside it and has\n";
-        $tpl .= "   already been rendered, so it must not be washed again - but anything\n";
-        $tpl .= "   taken out of \$classification or \$custom_parameters must be. *}\n\n";
-
-        if ( count( $tag['attributes'] ) )
-        {
-            $tpl .= "{* The attributes this tag declares. Each is whatever the author typed,\n";
-            $tpl .= "   which is why every one of them is washed on the way out. *}\n";
-            foreach ( $tag['attributes'] as $attribute )
-                $tpl .= "{def \$" . $attribute . "=cond( is_set( \$custom_parameters."
-                      . $attribute . " ), \$custom_parameters." . $attribute . ", '' )}\n";
-            $tpl .= "\n";
-        }
-
-        $tpl .= "<" . $element . " class=\"custom-tag " . $tag['name'] . "\">\n";
-
-        foreach ( $tag['attributes'] as $attribute )
-        {
-            $tpl .= "{if ne( \$" . $attribute . ", '' )}";
-            $tpl .= "<" . ( $tag['inline'] ? 'span' : 'div' ) . " class=\"" . $tag['name'] . "-"
-                  . $attribute . "\">{\$" . $attribute . "|wash}</"
-                  . ( $tag['inline'] ? 'span' : 'div' ) . ">{/if}\n";
-        }
-
-        $tpl .= "{\$content}\n";
-        $tpl .= "</" . $element . ">\n";
-
-        if ( count( $tag['attributes'] ) )
-        {
-            $tpl .= "\n";
-            foreach ( $tag['attributes'] as $attribute )
-                $tpl .= "{undef \$" . $attribute . "}\n";
-        }
-
-        return $tpl;
+        return expCustomTagScaffold::webTemplate( $tag );
     }
 
     /**
-     * content.ini: the tags, and what each may carry.
+     * content.ini: the tags, and the library definition of each (expCustomTagScaffold).
      *
      * @param array $settings
      * @return string
@@ -803,46 +724,9 @@ class expContentExtensionWizard extends expExtensionWizard
     protected static function contentIni( array $settings )
     {
         $ini  = self::iniHeader( $settings, 'Custom tags' );
-        $ini .= "[CustomTagSettings]\n";
-        $ini .= "# Adding to the list rather than replacing it. A bare AvailableCustomTags[]\n";
-        $ini .= "# above these lines would remove every tag the system already has, and every\n";
-        $ini .= "# piece of content using one would stop rendering it.\n";
-
+        $ini .= expCustomTagScaffold::settingsLines( $settings['tags'] );
         foreach ( $settings['tags'] as $tag )
-            $ini .= "AvailableCustomTags[]=" . $tag['name'] . "\n";
-
-        $inline = array();
-        foreach ( $settings['tags'] as $tag )
-            if ( $tag['inline'] )
-                $inline[] = $tag['name'];
-
-        if ( count( $inline ) )
-        {
-            $ini .= "\n# Inline tags sit inside a paragraph. Block tags replace one, and a block\n";
-            $ini .= "# tag used inline produces markup that lays out wrongly while validating.\n";
-            foreach ( $inline as $name )
-                $ini .= "IsInline[" . $name . "]=true\n";
-        }
-
-        foreach ( $settings['tags'] as $tag )
-        {
-            $ini .= "\n[" . $tag['name'] . "]\n";
-
-            if ( count( $tag['attributes'] ) === 0 )
-            {
-                $ini .= "# This tag carries nothing but what the author writes inside it.\n";
-                $ini .= "CustomAttributes[]\n";
-                continue;
-            }
-
-            $ini .= "# What an author may set on the tag. Anything not listed here cannot be\n";
-            $ini .= "# set at all, which is the only validation a custom tag has.\n";
-            $ini .= "CustomAttributes[]\n";
-
-            foreach ( $tag['attributes'] as $attribute )
-                $ini .= "CustomAttributes[]=" . $attribute . "\n";
-        }
-
+            $ini .= expCustomTagScaffold::section( $tag );
         $ini .= "\n*/ ?>\n";
 
         return $ini;

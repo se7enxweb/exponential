@@ -28746,6 +28746,18 @@ Sylwer: ni fydd y pecynnau'n cael eu dadosod.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Tagiau'r llyfrgell: teipiwch briodoledd fel name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Marciwch briodoledd gofynnol gyda !, rhowch opsiynau gyda =a|b neu ystod gyda =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Gosodiadau tag: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= neu interactive. Mae pob allbwn yn cael ei dempled.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

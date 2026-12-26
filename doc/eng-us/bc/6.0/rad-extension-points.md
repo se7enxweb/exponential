@@ -10,7 +10,7 @@ to be discoverable only by reading the kernel.
 
 | | |
 |---|---|
-| What changed | `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) lists every extension point, and **Setup > RAD** is drawn from it: 70 extension points, 65 with a tool. |
+| What changed | `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) lists every extension point, and **Setup > RAD** is drawn from it: 81 extension points, 74 with a tool. |
 | Who is affected | Nobody is forced to change. Extension developers get one place to look. |
 | How to check | Open **Setup > RAD** (`/setup/rad`) in the admin. |
 | How to fix | Nothing to fix. Prefer a registered mechanism over a kernel class override (see **override** below). |
@@ -59,18 +59,109 @@ A type of content: its attributes, their datatypes, and how an instance of it is
 | Mechanism | file |
 | Kernel | `kernel/classes/ezcontentclass.php` |
 
-### XML custom tag  
+### XML custom tag (library tag)  
 *Tool:* `/setup/contentextension`
 
-A tag authors can use in rich text, with its own attributes and its own template.
+A tag authors can use in rich text. A section with a Label makes it a library tag: typed and validated attributes, nesting rules, an English id with aliases for old ids, a template for every output on the shared base templates, schema.org and search index declarations, and switched on per site, class attribute or role. The wizard writes it with expCustomTagScaffold, the generator the console scaffold shares.
 
 | | |
 |---|---|
-| Code | `extension/<name>/design/standard/templates/content/datatype/view/ezxmltags/<tag>.tpl` |
-| Registered by | content.ini [CustomTagSettings] AvailableCustomTags[] and a [<tag>] section |
-| Contract | `A template, plus ini describing the attributes` |
+| Code | `extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/<tag>.tpl` |
+| Registered by | content.ini [CustomTagSettings] AvailableCustomTags[] and a [<tag>] section with Label, AttributeType[], Contains and the rest of the library keys |
+| Contract | `A template reading $customtag (escaped by default), plus ini describing the tag` |
 | Mechanism | design |
-| Kernel | `settings/content.ini` |
+| Kernel | `kernel/classes/customtags/expcustomtagregistry.php` |
+
+### Custom tag output template  
+*Tool:* `/setup/contentextension`
+
+The form of a library tag in one output other than the web page: e-mail (static, for newsletters), print, feed or api. Listed in the tag's Outputs[]; without one, an interactive tag falls back to the shared static template.
+
+| | |
+|---|---|
+| Code | `extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/<output>/<tag>.tpl` |
+| Registered by | content.ini [<tag>] Outputs[]=email\|print\|feed\|api |
+| Contract | `A template reading $customtag and $content; static outputs use no script and no style sheet` |
+| Mechanism | design |
+| Kernel | `kernel/classes/customtags/expcustomtagrenderer.php` |
+
+### Custom tag shared base template  
+*Tool:* `/setup/designextension`
+
+The templates library tags are built on: the consent facade of third-party tags and the static fallback of interactive tags in e-mail and print. A design replaces one to change every tag that uses it.
+
+| | |
+|---|---|
+| Code | `extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/customtag/consent.tpl and fallback.tpl` |
+| Registered by | Nothing: a design that has the template replaces the standard one |
+| Contract | `A template reading $customtag and $content` |
+| Mechanism | design |
+| Kernel | `design/standard/templates/content/datatype/view/ezxmltags/customtag/consent.tpl` |
+
+### Custom tag alias  
+*Tool:* `/setup/contentextension`
+
+An old or translated tag id that keeps rendering through a library tag, with its old attribute names mapped to the new ones. Stored content is never rewritten; a site that still defines the old id keeps its own tag.
+
+| | |
+|---|---|
+| Code | `extension/<name>/settings/content.ini.append.php` |
+| Registered by | content.ini [<tag>] Aliases[]=<old id> and AttributeAliases[<old attribute>]=<attribute> |
+| Contract | `Settings only` |
+| Mechanism | ini |
+| Kernel | `kernel/classes/customtags/expcustomtagcompiler.php` |
+
+### Custom tag enabling and policies  
+*Tool:* `/setup/settingsextension`
+
+Which library tags editors are offered for new content: the curated default set, all or none, more or fewer per siteaccess, a list per class attribute, and the role policies customtag/use and customtag/trusted (raw HTML). Stored tags always render.
+
+| | |
+|---|---|
+| Code | `settings/siteaccess/<siteaccess>/content.ini.append.php or extension/<name>/settings/content.ini.append.php` |
+| Registered by | content.ini [CustomTagSettings] LibraryTagSet, EnabledLibraryTags[], DisabledLibraryTags[], ClassAttributeLibraryTags[], LibraryRolePolicy; [<tag>] InDefaultSet, Trusted |
+| Contract | `Settings and role policies` |
+| Mechanism | ini |
+| Kernel | `kernel/customtag/module.php` |
+
+### Custom tag consent facade kind  
+*Tool:* none, written by hand
+
+A kind of third-party content (video, maps, posts) a library tag shows behind the consent facade: the page loads nothing from the provider until the reader chooses to, and only from allowed hosts.
+
+| | |
+|---|---|
+| Code | `extension/<name>/classes/<class>.php` |
+| Registered by | content.ini [CustomTagSettings] ConsentHandlers[<kind>]=<class> and ConsentFrameHosts[]; a tag uses it with Consent=<kind> |
+| Contract | `implements expCustomTagConsentHandler` |
+| Mechanism | autoload |
+| Kernel | `kernel/classes/customtags/expcustomtagconsenthandler.php` |
+
+### Custom tag schema.org and search mapping  
+*Tool:* `/setup/contentextension`
+
+What a library tag tells search engines and the search index: a schema.org JSON-LD type with properties taken from its attributes, its text or its consent facade, and the attributes the search index gets.
+
+| | |
+|---|---|
+| Code | `extension/<name>/settings/content.ini.append.php` |
+| Registered by | content.ini [<tag>] SchemaType, SchemaProperty[<property>]=<attribute>\|@content\|@link\|@frame, SearchText[] |
+| Contract | `Settings only` |
+| Mechanism | ini |
+| Kernel | `kernel/classes/customtags/expcustomtagrenderer.php` |
+
+### Custom tag script module  
+*Tool:* `/setup/contentextension`
+
+The vanilla JavaScript of an interactive library tag (no jQuery), linked as a module through the ezjscore packer only on pages that render the tag. The tag should work without it where it can.
+
+| | |
+|---|---|
+| Code | `extension/<name>/design/<design>/javascript/customtags/<tag>.js` |
+| Registered by | content.ini [<tag>] Interactive=true and JavaScript[]=customtags/<tag>.js |
+| Contract | `A script that runs once per page and finds its tags by data-exp-tag` |
+| Mechanism | design |
+| Kernel | `kernel/classes/customtags/expcustomtagassets.php` |
 
 ### XML text input handler  
 *Tool:* `/setup/handlerextension/xmlinput`
