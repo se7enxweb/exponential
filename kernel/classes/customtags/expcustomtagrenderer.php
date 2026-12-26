@@ -97,6 +97,8 @@ class expCustomTagRenderer
                 foreach ( $facade as $key => $value )
                     $consent[$key] = expCustomTagEscaper::html( $value );
             }
+            // the facade's texts, translated here so the shared template carries none of its own
+            $consent = expCustomTagConsent::texts( $consent, $facade ? (string)$facade['provider_name'] : '' );
         }
 
         $customtag = array(
@@ -113,6 +115,7 @@ class expCustomTagRenderer
             'assets' => expCustomTagAssets::html( $definition, $context, $state['emitted'] ),
             'jsonld' => $context === 'web' ? self::jsonLd( $definition, $typedValues, $element, $consent ? $facade : null ) : '',
             'consent' => $consent,
+            'consent_unavailable' => $definition->get( 'consent' ) !== '' ? expCustomTagConsent::text( 'This content cannot be shown.' ) : '',
             'interactive' => $definition->isInteractive(),
         );
 
