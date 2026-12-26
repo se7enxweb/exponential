@@ -97,6 +97,7 @@ class eZSimplifiedXMLInput extends eZXMLInputHandler
             if ( $contentObjectAttribute instanceof eZContentObjectAttribute )
                 $parser->setStoredCustomTagText( $contentObjectAttribute->attribute( 'data_text' ) );
             $parser->CustomTagClassAttribute = eZXMLInputParser::customTagClassAttributeOf( $contentObjectAttribute );
+            $parser->CustomTagContext = $contentObjectAttribute instanceof eZContentObjectAttribute ? expCustomTagRegistry::contextOf( $contentObjectAttribute->object() ) : null;
             $document = $parser->process( $text );
 
             if ( !is_object( $document ) )

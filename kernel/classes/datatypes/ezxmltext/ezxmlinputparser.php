@@ -1143,7 +1143,7 @@ class eZXMLInputParser
         }
 
         $path = $this->customTagPath( $element );
-        if ( !$registry->mayStore( $name ) )
+        if ( !$registry->mayStore( $name, null, $this->CustomTagContext ) )
         {
             $this->handleError( self::ERROR_SCHEMA,
                                 ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' at %2 may only be used with the permission for trusted custom tags.",
@@ -1155,7 +1155,7 @@ class eZXMLInputParser
         $existingName = !empty( $this->StoredCustomTagNames[$name] );
         if ( $existingName )
             $this->StoredCustomTagNames[$name]--;
-        if ( !$existingName && !$registry->isOffered( $definition->name(), $this->CustomTagClassAttribute ) )
+        if ( !$existingName && !$registry->isOffered( $definition->name(), $this->CustomTagClassAttribute, null, $this->CustomTagContext ) )
         {
             $this->handleError( self::ERROR_SCHEMA,
                                 ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' at %2 is not offered here.",
@@ -1364,6 +1364,10 @@ class eZXMLInputParser
 
     /** @var int[] the objects named by node and image attributes of library custom tags */
     public $CustomTagRelatedObjectIDArray = array();
+
+    /** @var array|null the section and location paths of the content, for the Section and Subtree limitations
+     *  of the customtag policies (expCustomTagRegistry::contextOf()) */
+    public $CustomTagContext = null;
 
     /** @var string|null <class identifier>/<attribute identifier> of the text, for the offered tag set */
     public $CustomTagClassAttribute = null;

@@ -139,8 +139,11 @@ class eZOEXMLInput extends eZXMLInputHandler
         {
             // the library tags offered depend on the class attribute (ClassAttributeLibraryTags[])
             self::$CustomTagClassAttribute = $this->customTagClassAttribute();
+            self::$CustomTagContext = $this->ContentObjectAttribute instanceof eZContentObjectAttribute
+                                    ? expCustomTagRegistry::contextOf( $this->ContentObjectAttribute->object() ) : null;
             $attr = self::getCustomTagDefinitions();
             self::$CustomTagClassAttribute = null;
+            self::$CustomTagContext = null;
         }
         else if ( $name === 'custom_tag_controls_enabled' )
             $attr = self::customTagControlsEnabled();
@@ -455,7 +458,7 @@ class eZOEXMLInput extends eZXMLInputHandler
             if ( $typed && ( $typed->type === 'select' || $typed->type === 'color' ) )
             {
                 foreach ( $typed->type === 'color' ? expCustomTagAttribute::colorTokens() : $typed->options as $option )
-                    $typedSelection[$option] = $option;
+                    $typedSelection[$option] = $typed->optionLabel( $option );
             }
             $attributes[] = array(
                 'id'         => $attributeName,
@@ -834,6 +837,7 @@ class eZOEXMLInput extends eZXMLInputHandler
             {
                 $parser->setStoredCustomTagText( $contentObjectAttribute->attribute( 'data_text' ) );
                 $parser->CustomTagClassAttribute = eZXMLInputParser::customTagClassAttributeOf( $contentObjectAttribute );
+                $parser->CustomTagContext = $contentObjectAttribute instanceof eZContentObjectAttribute ? expCustomTagRegistry::contextOf( $contentObjectAttribute->object() ) : null;
             }
             $document = $parser->process( $text );
 
@@ -2313,7 +2317,7 @@ class eZOEXMLInput extends eZXMLInputHandler
         if ( class_exists( 'expCustomTagRegistry' ) && $ini->hasVariable( 'CustomTagSettings', 'AvailableCustomTags' ) )
         {
             $hidden = array_merge( $hidden, expCustomTagRegistry::instance( $ini )->hiddenTags(
-                (array)$ini->variable( 'CustomTagSettings', 'AvailableCustomTags' ), self::$CustomTagClassAttribute ) );
+                (array)$ini->variable( 'CustomTagSettings', 'AvailableCustomTags' ), self::$CustomTagClassAttribute, null, self::$CustomTagContext ) );
         }
         return array_values( array_unique( array_filter( array_map( 'trim', $hidden ), 'strlen' ) ) );
     }
@@ -2341,6 +2345,13 @@ class eZOEXMLInput extends eZXMLInputHandler
      * @var string|null
      */
     public static $CustomTagClassAttribute = null;
+
+    /**
+     * The section and location paths of the content the editor is open for (expCustomTagRegistry::contextOf()), for
+     * the Section and Subtree limitations of customtag/use; null when not known.
+     * @var array|null
+     */
+    public static $CustomTagContext = null;
 
     /**
      * The custom tags an editor's tag list offers: $tags without the hidden ones, except $current, the tag being
