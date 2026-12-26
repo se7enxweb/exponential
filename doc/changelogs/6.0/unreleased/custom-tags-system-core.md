@@ -24,6 +24,10 @@
   select options (`AttributeOptionLabel[]`).
 - Added: `exp:customtag:scan` lists the custom tags stored content uses, with their attributes, sample values and
   whether the site defines them; `--unknown` for CI.
+- Added: the translation catalogue of library custom tags, `share/translations-customtags/<locale>/translation.ts` (and
+  `translations-customtags/` of extensions), read by `expCustomTagTranslations` only where tags are offered or rendered,
+  with a compiled cache; `exp:customtag:strings` writes the strings of the library tags as the input of
+  `exp:i18n:draft`. The three new tags are translated into German.
 - Added: a documentation page for each new tag (stored ezxml, hand-typed input, the online editor's dialog, the output
   of every context); `exp:customtag:create` writes one for every new tag.
 - Added: `RichText.customTags` in GraphQL and in the REST content API: every custom tag of a field as data with

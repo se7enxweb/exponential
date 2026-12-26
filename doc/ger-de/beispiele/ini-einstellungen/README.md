@@ -54,7 +54,7 @@ Jede ausgelieferte INI-Datei des Kernels und der mitgelieferten Erweiterungen, e
 | [file.ini](file/README.md) | Kernel | 8 |
 | [graphql.ini](graphql/README.md) | Kernel | 4 |
 | [httpcache.ini](httpcache/README.md) | Kernel | 2 |
-| [i18n.ini](i18n/README.md) | Kernel | 2 |
+| [i18n.ini](i18n/README.md) | Kernel | 3 |
 | [icon.ini](icon/README.md) | Kernel | 3 |
 | [image.ini](image/README.md) | Kernel | 23 |
 | [ini.ini](ini/README.md) | Kernel | 1 |

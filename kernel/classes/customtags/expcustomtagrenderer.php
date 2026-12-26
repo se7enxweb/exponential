@@ -106,7 +106,7 @@ class expCustomTagRenderer
             'name' => expCustomTagEscaper::html( $name ),
             'tag' => $tag,
             'alias' => $alias,
-            'label' => expCustomTagEscaper::html( $definition->label() ),
+            'label' => expCustomTagEscaper::html( $definition->translatedLabel() ),
             'family' => $definition->get( 'family', '' ),
             'context' => $context,
             'attr' => $printable,

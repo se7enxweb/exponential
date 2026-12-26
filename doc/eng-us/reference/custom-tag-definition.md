@@ -20,6 +20,7 @@ Every tag page follows [§15](#15-documenting-a-tag); the three tags of 6.0.15 a
 | PDF template | `design/standard/templates/content/datatype/pdf/ezxmltags/<id>.tpl` (else `customtag/fallback.tpl`) | the same |
 | Script | `design/standard/javascript/customtags/<id>.js` | `extension/<ext>/design/<design>/javascript/customtags/<id>.js` |
 | Style sheet | the shared `design/standard/stylesheets/customtags.css`; a family file `customtags/<family>.css` when a family needs its own rules | `.../stylesheets/customtags/<name>.css` |
+| Translations | `share/translations-customtags/<locale>/translation.ts` (§9) | `extension/<ext>/translations-customtags/<locale>/translation.ts` |
 
 Never write a bare `AvailableCustomTags[]` (an empty value) in an `.append.php`: it removes every tag declared
 before it.
@@ -90,7 +91,7 @@ of the keys below apply.
 | `AttributeValidation[<a>]` | text/url: a PCRE pattern without delimiters, matched against the whole value |
 | `AttributeSchemes[<a>]` | url: `https;mailto` (default `SafeUrlSchemes[]`) |
 | `AttributeLabel[<a>]` | English field label (§9) |
-| `AttributeOptionLabel[<a>/<value>]` | select: the English label of one option, shown in the editor's drop-down list (§9); the value when missing |
+| `AttributeOptionLabel[<a>/<value>]` | select: the English label of one option, shown translated in the editor's drop-down list (§9); the value when missing |
 
 **Attribute types of extensions.** `[CustomTagSettings] AttributeTypeHandlers[<type>]=<class>` adds a type; the class
 implements `expCustomTagAttributeType` (`validate()`, `normalize()`, `canonical()`, `printable()` and `editorType()`,
@@ -166,7 +167,7 @@ library tag without one.
 | `$customtag.name` | the stored name (escaped) |
 | `$customtag.tag` | the tag id |
 | `$customtag.alias` | true when the stored name is an alias |
-| `$customtag.label`, `$customtag.family` | from the definition |
+| `$customtag.label`, `$customtag.family` | from the definition; the label translated (§9) |
 | `$customtag.context` | `web`, `email`, `print`, `feed`, `api` |
 | `$customtag.attr.<a>` | escaped, printable values (§4.2) |
 | `$customtag.value.<a>` | typed values; print with `|wash` |
@@ -203,14 +204,40 @@ library tag without one.
 
 ## 9. Translations
 
-`Label`, `Description` and `AttributeLabel[]` are English source strings. Their translations go into the
-catalogues (`share/translations/<locale>/translation.ts`) in the context `content/customtags`, with the English
-text as the source; so do the labels of `AttributeOptionLabel[]`. Write them so a machine draft and a glossary check
-can translate them: short, literal, no idioms.
+`Label`, `Description`, `AttributeLabel[]` and `AttributeOptionLabel[]` are English source strings in the context
+`content/customtags`. Write them so a machine draft and a glossary check can translate them: short, literal, no idioms.
+The same text in many tags (`Title`, `Heading`) is one message, translated once.
 
-A text a template writes itself (`{'Choose a plan'|i18n( ... )}`) must be in every complete catalogue, because the
-catalogue tests count template texts; a kernel tag gets such texts from PHP instead (as the consent facade does with
-`$customtag.consent.notice`) or keeps them in its definition.
+**Their catalogue is separate.** The translations live in `share/translations-customtags/<locale>/translation.ts`, one
+file per administration language (the same locale codes as `share/translations/`), never in the administration's
+catalogue `share/translations/<locale>/translation.ts`: a library of tens of thousands of tags would make that catalogue
+ten times larger, and `ezlupdate` would mark the strings obsolete because no template holds them. An extension ships
+its own tags' translations in `extension/<ext>/translations-customtags/<locale>/translation.ts` (read when the extension
+is in `site.ini [RegionalSettings] TranslationExtensions[]`). `expCustomTagTranslations` reads the catalogue of the
+current locale only where a tag is offered or rendered, compiles it into a PHP array below
+`var/cache/customtags/translations/` (rebuilt when a catalogue file changes), and falls back to the regular catalogues,
+so a translation a site keeps there still works.
+
+**Adding the translations of new tags.** `exp:customtag:strings` collects every string of the library tags from
+`content.ini`; `exp:i18n:draft` translates them into every catalogue and checks each translation with the rules of
+the shipped catalogues:
+
+```bash
+./console exp:customtag:strings --family=media --output=var/tmp/customtags/media.json
+./console exp:i18n:draft translate -s admin --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags
+./console exp:i18n:draft status --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags --check
+```
+
+- The input file (`var/tmp/customtags/<family>.json`) is generated from `content.ini` for each run and never
+  committed; `content.ini` is the source of truth.
+- The catalogues (`share/translations-customtags/*/translation.ts`) are committed with the tags in the same pull
+  request. `status --check` must exit 0 before it is pushed.
+- Without a machine engine, `export --out=var/tmp/customtags/drafts` writes worklists for translators, and `import`
+  reads them back after the same checks.
+
+A text a template writes itself (`{'Choose a plan'|i18n( ... )}`) must be in every complete administration catalogue,
+because the catalogue tests count template texts; a kernel tag gets such texts from PHP instead (as the consent facade
+does with `$customtag.consent.notice`) or keeps them in its definition.
 
 ## 10. A complete example
 

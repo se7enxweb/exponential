@@ -20,6 +20,11 @@ AttributeType[variant]=select
 AttributeOptions[variant]=info;tip;warning;danger;success
 AttributeDefault[variant]=info
 AttributeLabel[variant]=Kind
+AttributeOptionLabel[variant/info]=Information
+AttributeOptionLabel[variant/tip]=Tip
+AttributeOptionLabel[variant/warning]=Warning
+AttributeOptionLabel[variant/danger]=Danger
+AttributeOptionLabel[variant/success]=Success
 AttributeType[title]=text
 AttributeMax[title]=120
 AttributeLabel[title]=Heading
@@ -63,7 +68,7 @@ gives
 
 | Attribute | Type | Field in the dialog | Required |
 |---|---|---|---|
-| `variant` | select | drop-down list: info, tip, warning, danger, success (default info) | no |
+| `variant` | select | drop-down list: Information, Tip, Warning, Danger, Success (default Information), labels translated | no |
 | `title` | text | text field (Heading, at most 120 characters) | no |
 
 The dialog shows these fields in this order; its screenshot (`images/callout-dialog.png`) is added once a site runs 6.0.15.

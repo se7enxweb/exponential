@@ -20,6 +20,7 @@ drei Tags von 6.0.15 sind so in [den Custom Tags](../customtags/README.md) dokum
 | PDF-Template | `design/standard/templates/content/datatype/pdf/ezxmltags/<id>.tpl` (sonst `customtag/fallback.tpl`) | dasselbe |
 | Skript | `design/standard/javascript/customtags/<id>.js` | `extension/<ext>/design/<design>/javascript/customtags/<id>.js` |
 | Stylesheet | das gemeinsame `design/standard/stylesheets/customtags.css`; eine Familiendatei `customtags/<family>.css`, wenn eine Familie eigene Regeln braucht | `.../stylesheets/customtags/<name>.css` |
+| Übersetzungen | `share/translations-customtags/<locale>/translation.ts` (§9) | `extension/<ext>/translations-customtags/<locale>/translation.ts` |
 
 Schreiben Sie nie ein leeres `AvailableCustomTags[]` (ohne Wert) in eine `.append.php`: Es entfernt jeden zuvor
 deklarierten Tag.
@@ -93,7 +94,7 @@ das nur in `AttributeType[]` genannt ist, wird ebenfalls hinzugefügt.
 | `AttributeValidation[<a>]` | text/url: ein PCRE-Muster ohne Begrenzer, gegen den ganzen Wert geprüft |
 | `AttributeSchemes[<a>]` | url: `https;mailto` (Standard `SafeUrlSchemes[]`) |
 | `AttributeLabel[<a>]` | englische Feldbeschriftung (§9) |
-| `AttributeOptionLabel[<a>/<value>]` | select: die englische Beschriftung einer Option, in der Auswahlliste des Editors gezeigt (§9); ohne sie der Wert |
+| `AttributeOptionLabel[<a>/<value>]` | select: die englische Beschriftung einer Option, übersetzt in der Auswahlliste des Editors gezeigt (§9); ohne sie der Wert |
 
 **Attributtypen aus Erweiterungen.** `[CustomTagSettings] AttributeTypeHandlers[<type>]=<class>` fügt einen Typ hinzu;
 die Klasse implementiert `expCustomTagAttributeType` (`validate()`, `normalize()`, `canonical()`, `printable()` und
@@ -171,7 +172,7 @@ Template `pdf/ezxmltags/customtag/fallback.tpl`.
 | `$customtag.name` | der gespeicherte Name (maskiert) |
 | `$customtag.tag` | die Tag-Kennung |
 | `$customtag.alias` | wahr, wenn der gespeicherte Name ein Alias ist |
-| `$customtag.label`, `$customtag.family` | aus der Definition |
+| `$customtag.label`, `$customtag.family` | aus der Definition; die Beschriftung übersetzt (§9) |
 | `$customtag.context` | `web`, `email`, `print`, `feed`, `api` |
 | `$customtag.attr.<a>` | maskierte, ausgabefertige Werte (§4.2) |
 | `$customtag.value.<a>` | typisierte Werte; mit `|wash` ausgeben |
@@ -209,12 +210,39 @@ Template `pdf/ezxmltags/customtag/fallback.tpl`.
 
 ## 9. Übersetzungen
 
-`Label`, `Description` und `AttributeLabel[]` sind englische Quelltexte. Ihre Übersetzungen kommen in die Kataloge
-(`share/translations/<locale>/translation.ts`) im Kontext `content/customtags`, mit dem englischen Text als Quelle;
-ebenso die Beschriftungen aus `AttributeOptionLabel[]`. Schreiben Sie sie so, dass ein maschineller Entwurf und eine
-Glossarprüfung sie übersetzen können: kurz, wörtlich, ohne Redewendungen.
+`Label`, `Description`, `AttributeLabel[]` und `AttributeOptionLabel[]` sind englische Quelltexte im Kontext
+`content/customtags`. Schreiben Sie sie so, dass ein maschineller Entwurf und eine Glossarprüfung sie übersetzen
+können: kurz, wörtlich, ohne Redewendungen. Derselbe Text in vielen Tags (`Title`, `Heading`) ist eine Meldung und wird
+einmal übersetzt.
 
-Ein Text, den ein Template selbst schreibt (`{'Choose a plan'|i18n( ... )}`), muss in jedem vollständigen Katalog
+**Sie haben einen eigenen Katalog.** Die Übersetzungen stehen in `share/translations-customtags/<locale>/translation.ts`,
+eine Datei je Sprache der Administration (dieselben Locale-Codes wie in `share/translations/`), nie im Katalog der
+Administration `share/translations/<locale>/translation.ts`: Eine Bibliothek aus Zehntausenden Tags würde diesen Katalog
+zehnmal so groß machen, und `ezlupdate` würde die Texte als veraltet markieren, weil kein Template sie enthält. Eine
+Erweiterung liefert die Übersetzungen ihrer Tags in `extension/<ext>/translations-customtags/<locale>/translation.ts`
+mit (gelesen, wenn die Erweiterung in `site.ini [RegionalSettings] TranslationExtensions[]` steht).
+`expCustomTagTranslations` liest den Katalog der aktuellen Sprache nur dort, wo ein Tag angeboten oder dargestellt wird,
+übersetzt ihn in ein PHP-Array unter `var/cache/customtags/translations/` (neu, wenn sich eine Katalogdatei ändert) und
+greift sonst auf die normalen Kataloge zurück, sodass eine Übersetzung, die eine Site dort führt, weiter gilt.
+
+**Übersetzungen neuer Tags hinzufügen.** `exp:customtag:strings` sammelt alle Texte der Bibliothekstags aus
+`content.ini`; `exp:i18n:draft` übersetzt sie in jeden Katalog und prüft jede Übersetzung mit den Regeln der
+ausgelieferten Kataloge:
+
+```bash
+./console exp:customtag:strings --family=media --output=var/tmp/customtags/media.json
+./console exp:i18n:draft translate -s admin --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags
+./console exp:i18n:draft status --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags --check
+```
+
+- Die Eingabedatei (`var/tmp/customtags/<family>.json`) wird bei jedem Lauf aus `content.ini` erzeugt und nie
+  committet; `content.ini` ist die Quelle.
+- Die Kataloge (`share/translations-customtags/*/translation.ts`) werden mit den Tags im selben Pull Request
+  committet. `status --check` muss vor dem Push mit 0 enden.
+- Ohne maschinelle Engine schreibt `export --out=var/tmp/customtags/drafts` Arbeitslisten für Übersetzer, und `import`
+  liest sie nach denselben Prüfungen wieder ein.
+
+Ein Text, den ein Template selbst schreibt (`{'Choose a plan'|i18n( ... )}`), muss in jedem vollständigen Katalog der Administration
 stehen, weil die Katalogtests Template-Texte zählen; ein Kernel-Tag bekommt solche Texte stattdessen aus PHP (wie die
 Einwilligungsfassade mit `$customtag.consent.notice`) oder führt sie in seiner Definition.
 

@@ -112,7 +112,13 @@ class expCustomTagAttribute
     {
         if ( !isset( $this->optionLabels[$option] ) )
             return (string)$option;
-        return class_exists( 'ezpI18n' ) ? ezpI18n::tr( 'content/customtags', $this->optionLabels[$option] ) : $this->optionLabels[$option];
+        return expCustomTagTranslations::tr( $this->optionLabels[$option] );
+    }
+
+    /** @return string the label in the current language (expCustomTagTranslations) */
+    public function translatedLabel()
+    {
+        return expCustomTagTranslations::tr( $this->label );
     }
 
     /** @var array option => English label */
