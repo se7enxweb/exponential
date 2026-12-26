@@ -51,10 +51,10 @@
  *                                      (no reload, see fpmRevalidateWait()), or
  *                                      systemctl reload <[DeploySettings] PhpFpmService>
  *   7  restart Velocity                bin/php/velocity.php restart
- *  7a  restart the vcc instances       vcc restart <site>, once per enabled vcc instance
- *      serving this installation       (Velocity behind Plesk, systemd vcc@<instance>) with a
- *                                      site whose document root is this installation (vccInstances());
- *                                      SKIP where vcc is not installed (other hosts, Windows)
+ *  7a  restart the other Velocity     systemctl restart <service>, once per systemd service running a
+ *      servers serving this            Velocity server whose enabled site (sites-enabled of /etc/vc or
+ *      installation                    /etc/qbix) or --root is this installation (velocitySites()),
+ *                                      then wait until it answers; SKIP where there is none
  *   8  ezjscore-packer (--packer), then the content, exphttpcache and
  *      template-block caches, one id per call: the packer first, so no cached
  *      page keeps the names of packed files it removed
@@ -162,7 +162,7 @@ class expVelocityDeploy
         $steps[] = $this->archiveStep();
         $steps[] = $this->fpmStep();
         $steps[] = $this->velocityStep();
-        $steps[] = $this->vccStep();
+        $steps[] = $this->sitesStep();
 
         // --packer: the packed scripts and styles first, then every cache that names packed files (content,
         // exphttpcache, template-block, and Velocity's response cache after them). A page rendered between a
@@ -1336,174 +1336,130 @@ class expVelocityDeploy
     }
 
     /**
-     * The step that restarts the vcc instances serving this installation.
+     * The step that restarts the other Velocity servers serving this installation.
      *
-     * On a node where Velocity runs behind Plesk, the sites are served by vcc's own instances (systemd units
-     * vcc@<instance>, managed with the vcc program), not by the Velocity of bin/php/velocity.php. Each instance
-     * loads the installation's classes when it starts, so after a PHP change it keeps running the old code until it
-     * is restarted: a kernel class added by the change is not found, and the pages that use it answer 500. The
-     * instances are found by the document roots of their sites (vccInstances()), never by their names, and each one
-     * is restarted once with vcc restart, which waits until it answers.
+     * A node can serve the installation from Velocity servers other than the one bin/php/velocity.php restarts: a
+     * server per site of the Debian-style layout (sites-enabled/<site>.conf under /etc/vc or /etc/qbix), each run by
+     * its own systemd service, as a hosting panel or a packaged install sets them up. Each one loads the
+     * installation's classes when it starts, so after a PHP change it keeps running the old code until it is
+     * restarted: a kernel class added by the change is not found, and the pages that use it answer 500. The servers
+     * are found by what they serve (sitePlan()), never by their names: a running server whose enabled site file has
+     * a host with this installation as its document root, or whose --root is this installation. Each systemd service
+     * running one is restarted once (a stop drains the connections first) and the step waits until it answers again.
      *
      * @return array
      */
-    protected function vccStep()
+    protected function sitesStep()
     {
-        $vcc = self::vccBinary();
-        $step = array( 'id' => 'vcc', 'label' => 'restart vcc instances',
-                       'command' => ( $vcc !== '' ? $vcc : 'vcc' ) . ' restart <site>', 'skip' => '' );
+        $step = array( 'id' => 'sites', 'label' => 'restart Velocity sites',
+                       'command' => 'systemctl restart <service>', 'skip' => '' );
         if ( empty( $this->options['velocity'] ) )
             $step['skip'] = 'skipped (--no-velocity)';
-        elseif ( $vcc === '' )
-            $step['skip'] = 'no vcc on this system (velocity.ini [DeploySettings] VccBinary)';
+        elseif ( PHP_OS_FAMILY === 'Windows' || !is_dir( '/proc' ) )
+            $step['skip'] = 'no Velocity site servers to find on this system';
 
         $self = $this;
         $root = $this->root;
-        $describe = function ( array $instances ) {
+        $own = $this->velocity->pidFile();
+        $describe = function ( array $services ) {
             $names = array();
-            foreach ( $instances as $instance => $entry )
-                $names[] = $instance . ' (' . implode( ', ', $entry['sites'] ) . ')';
+            foreach ( $services as $service => $entry )
+                $names[] = $service . ' (' . implode( ', ', $entry['sites'] ) . ')';
             return implode( '; ', $names );
         };
-        $step['dry'] = function () use ( $root, $describe ) {
-            list( $instances, $note ) = self::vccInstances( $root );
-            return $instances ? 'would restart ' . $describe( $instances ) : $note;
+        $step['dry'] = function () use ( $root, $own, $describe ) {
+            list( $plan, $note ) = self::velocitySites( $root, $own );
+            return $plan['services'] ? 'would restart ' . $describe( $plan['services'] ) . ( $note !== '' ? '; ' . $note : '' ) : $note;
         };
-        $step['run'] = function () use ( $self, $vcc, $root, $describe ) {
-            list( $instances, $note ) = self::vccInstances( $root );
-            if ( !$instances )
+        $step['run'] = function () use ( $self, $root, $own, $describe ) {
+            list( $plan, $note ) = self::velocitySites( $root, $own );
+            if ( !$plan['services'] )
                 return array( null, $note );
             if ( function_exists( 'posix_geteuid' ) && posix_geteuid() !== 0 )
-                return array( null, 'not root, so not restarted: run vcc restart for ' . $describe( $instances ) . ' as root' );
+                return array( null, 'not root, so not restarted: run systemctl restart for ' . $describe( $plan['services'] ) . ' as root' );
+            $systemctl = '';
+            foreach ( array( '/usr/bin/systemctl', '/bin/systemctl' ) as $candidate )
+                if ( is_file( $candidate ) && is_executable( $candidate ) )
+                    $systemctl = $candidate;
+            if ( $systemctl === '' )
+                return array( null, 'no systemctl, so not restarted: restart ' . $describe( $plan['services'] ) );
             $done = array();
-            foreach ( $instances as $instance => $entry )
+            foreach ( $plan['services'] as $service => $entry )
             {
-                list( $code, $output ) = $self->runCommand( array( $vcc, 'restart', $entry['site'], '--json' ) );
-                $result = self::vccJson( $output );
-                $message = is_array( $result ) && isset( $result['data'] )
-                         ? (string)( $result['data']['message'] ?? $result['data']['error'] ?? '' ) : '';
-                if ( $message === '' )
-                    $message = trim( implode( ' ', array_slice( $output, -3 ) ) );
-                // 3: vcc no longer serves the site from a vcc instance (a site file left enabled): nothing to restart
-                if ( $code === 3 && strpos( $message, 'not served by a vcc instance' ) !== false )
-                {
-                    $done[] = $instance . ' not restarted: ' . $message;
-                    continue;
-                }
+                $started = microtime( true );
+                list( $code, $output ) = $self->runCommand( array( $systemctl, 'restart', $service ) );
                 if ( $code !== 0 )
-                    return array( false, 'vcc restart ' . $entry['site'] . ' failed (exit ' . $code . '): ' . $message
+                    return array( false, 'systemctl restart ' . $service . ' failed (exit ' . $code . '): '
+                                         . trim( implode( ' ', array_slice( $output, -3 ) ) )
                                          . ( $done ? '; restarted before it: ' . implode( '; ', $done ) : '' ) );
-                $done[] = $message !== '' ? $message : $instance . ' restarted';
+                if ( !self::waitForAnswer( $entry['host'], $entry['port'], self::SITE_ANSWER_TIMEOUT ) )
+                    return array( false, $service . ' restarted but does not answer on ' . $entry['host'] . ':' . $entry['port']
+                                         . ' after ' . self::SITE_ANSWER_TIMEOUT . 's'
+                                         . ( $done ? '; restarted before it: ' . implode( '; ', $done ) : '' ) );
+                $done[] = sprintf( '%s restarted (answers, %.1fs)', $service, microtime( true ) - $started );
             }
-            return array( true, implode( '; ', $done ) );
+            return array( true, implode( '; ', $done ) . ( $note !== '' ? '; ' . $note : '' ) );
         };
         return $step;
     }
 
-    /**
-     * The vcc program: velocity.ini [DeploySettings] VccBinary (a path, or disabled), else the first of
-     * /usr/local/sbin/vcc, /usr/local/bin/vcc, /usr/sbin/vcc, /usr/bin/vcc that can be run; '' on Windows or when
-     * there is none.
-     *
-     * @return string
-     */
-    public static function vccBinary()
-    {
-        if ( PHP_OS_FAMILY === 'Windows' )
-            return '';
-        $setting = '';
-        if ( class_exists( 'eZINI' ) )
-        {
-            $ini = eZINI::instance( 'velocity.ini' );
-            if ( $ini->hasVariable( 'DeploySettings', 'VccBinary' ) )
-                $setting = trim( (string)$ini->variable( 'DeploySettings', 'VccBinary' ) );
-        }
-        if ( in_array( strtolower( $setting ), array( 'disabled', 'none', 'false' ), true ) )
-            return '';
-        $candidates = $setting !== '' && strtolower( $setting ) !== 'auto' ? array( $setting )
-                    : array( '/usr/local/sbin/vcc', '/usr/local/bin/vcc', '/usr/sbin/vcc', '/usr/bin/vcc' );
-        foreach ( $candidates as $candidate )
-            if ( is_file( $candidate ) && is_executable( $candidate ) )
-                return $candidate;
-        return '';
-    }
+    /** Seconds a restarted site server has to answer again (its warm-up loads the installation) */
+    const SITE_ANSWER_TIMEOUT = 180;
 
     /**
-     * The vcc instances that serve this installation, read from the Velocity site files vcc writes for its
-     * instances and enables (<vc_conf_dir>/sites-enabled/vcc-<instance>.conf; vc_conf_dir of /etc/vcc/vcc.ini,
-     * default /etc/vc): each names its Plesk sites (_sites) and the document root of every host. vccPlan() keeps the
-     * instances with a site whose document root is this installation. No vcc command runs for it: vcc status probes
-     * every site and takes minutes on a node with many.
+     * The site directories of the Debian-style layout: sites-enabled of /etc/vc (the distribution's) and of
+     * /etc/qbix (the engine's base tree).
      *
-     * @param string $root the installation root
-     * @param string $iniFile vcc.ini
-     * @return array array( instance => array( site, sites ), note )
-     */
-    public static function vccInstances( $root, $iniFile = '/etc/vcc/vcc.ini' )
-    {
-        $dir = self::vccConfDir( $iniFile ) . '/sites-enabled';
-        $files = self::vccSiteFiles( $dir );
-        if ( !$files )
-            return array( array(), 'no vcc instance enabled on this node (none in ' . $dir . ')' );
-        $instances = self::vccPlan( $files, $root );
-        if ( !$instances )
-            return array( array(), 'no vcc instance serves this installation (' . count( $files ) . ' enabled in ' . $dir
-                                   . ', none with ' . $root . ' as document root)' );
-        return array( $instances, '' );
-    }
-
-    /**
-     * The enabled vcc instances of a sites-enabled directory: instance => array( sites (its Plesk sites, _sites),
-     * roots (host => document root, vccHostRoots()) ).
-     *
-     * @param string $dir <vc_conf_dir>/sites-enabled
      * @return array
      */
-    public static function vccSiteFiles( $dir )
+    public static function siteDirs()
+    {
+        return array( '/etc/vc/sites-enabled', '/etc/qbix/sites-enabled' );
+    }
+
+    /**
+     * The Velocity servers to restart for this installation, read from the enabled site files and the running
+     * processes: array( array( services => sitePlan(), manual => ... ), note ).
+     *
+     * @param string $root the installation root
+     * @param string $ownPidFile the pid file of the installation's own server (restarted by the step before)
+     * @param array|null $dirs sites-enabled directories, siteDirs() when null
+     * @param string $proc the proc file system
+     * @return array
+     */
+    public static function velocitySites( $root, $ownPidFile, $dirs = null, $proc = '/proc' )
+    {
+        $files = self::siteFiles( $dirs === null ? self::siteDirs() : $dirs );
+        $plan = self::sitePlan( $files, self::runningServers( $proc ), $root, $ownPidFile );
+        $notes = array();
+        foreach ( $plan['manual'] as $server )
+            $notes[] = 'pid ' . $server['pid'] . ' (' . $server['site'] . ') serves this installation but is not run by a systemd service: restart it by hand';
+        if ( !$plan['services'] && !$plan['manual'] )
+            $notes[] = 'no other Velocity server serves this installation (' . count( $files ) . ' enabled sites)';
+        return array( $plan, implode( '; ', $notes ) );
+    }
+
+    /**
+     * The enabled site files of sites-enabled directories: real path => host => document root (hostRoots()).
+     *
+     * @param array $dirs
+     * @return array
+     */
+    public static function siteFiles( array $dirs )
     {
         $files = array();
-        foreach ( (array)glob( rtrim( $dir, '/' ) . '/vcc-*.conf' ) as $file )
+        foreach ( $dirs as $dir )
         {
-            if ( !is_string( $file ) || !is_readable( $file ) )
-                continue;
-            $json = (string)file_get_contents( $file );
-            $data = json_decode( $json, true );
-            $sites = is_array( $data ) && isset( $data['_sites'] ) && is_array( $data['_sites'] )
-                   ? array_values( array_filter( $data['_sites'], 'is_string' ) ) : array();
-            $files[substr( basename( $file, '.conf' ), 4 )] = array( 'sites' => $sites, 'roots' => self::vccHostRoots( $json ) );
+            foreach ( (array)glob( rtrim( $dir, '/' ) . '/*.conf' ) as $file )
+            {
+                if ( !is_string( $file ) || !is_readable( $file ) )
+                    continue;
+                $real = realpath( $file );
+                $files[$real !== false ? $real : $file] = self::hostRoots( (string)file_get_contents( $file ) );
+            }
         }
         ksort( $files );
         return $files;
-    }
-
-    /**
-     * The first JSON document in a command's output (vcc prints one, over several lines).
-     *
-     * @param array $lines
-     * @return array|null
-     */
-    public static function vccJson( array $lines )
-    {
-        $text = implode( "\n", $lines );
-        $start = strpos( $text, '{' );
-        if ( $start === false )
-            return null;
-        $end = strrpos( $text, '}' );
-        $data = json_decode( substr( $text, $start, $end - $start + 1 ), true );
-        return is_array( $data ) ? $data : null;
-    }
-
-    /**
-     * Where vcc keeps the Velocity configuration: vc_conf_dir of vcc.ini, default /etc/vc.
-     *
-     * @param string $iniFile vcc.ini
-     * @return string
-     */
-    public static function vccConfDir( $iniFile )
-    {
-        $ini = is_readable( $iniFile ) ? @parse_ini_file( $iniFile, false, INI_SCANNER_RAW ) : false;
-        $dir = is_array( $ini ) && isset( $ini['vc_conf_dir'] ) ? trim( (string)$ini['vc_conf_dir'] ) : '';
-        return rtrim( $dir !== '' ? $dir : '/etc/vc', '/' );
     }
 
     /**
@@ -1513,7 +1469,7 @@ class expVelocityDeploy
      * @param string $json the file's contents
      * @return array
      */
-    public static function vccHostRoots( $json )
+    public static function hostRoots( $json )
     {
         $data = json_decode( (string)$json, true );
         $hosts = is_array( $data ) && isset( $data['Q']['webserver']['hosts'] ) && is_array( $data['Q']['webserver']['hosts'] )
@@ -1537,7 +1493,7 @@ class expVelocityDeploy
      * @param string $root
      * @return bool
      */
-    public static function vccServesRoot( $docroot, $root )
+    public static function servesRoot( $docroot, $root )
     {
         $real = realpath( $root );
         if ( $docroot === '' || $real === false )
@@ -1552,29 +1508,133 @@ class expVelocityDeploy
     }
 
     /**
-     * The instances to restart: those with a site whose document root serves $root (vccServesRoot()), each once,
-     * with the first such site (the one vcc restart is given) and all of them. A site is one of the instance's Plesk
-     * sites (_sites); its document root is its host's in the site file.
+     * The running Velocity servers, read from the proc file system: the processes of qbixserver (.php, .phar or the
+     * binary) whose parent is not one too (workers are left out), each with its pid, --config, --root, --pid,
+     * --host, --port and the systemd service that runs it ('' when none: a scope, a shell).
      *
-     * @param array $files from vccSiteFiles()
-     * @param string $root the installation root
-     * @return array instance => array( site, sites )
+     * @param string $proc
+     * @return array
      */
-    public static function vccPlan( array $files, $root )
+    public static function runningServers( $proc = '/proc' )
     {
-        $instances = array();
-        foreach ( $files as $instance => $file )
+        $found = array();
+        foreach ( (array)glob( rtrim( $proc, '/' ) . '/[1-9]*', GLOB_ONLYDIR ) as $dir )
         {
-            foreach ( $file['sites'] as $site )
+            $cmdline = @file_get_contents( $dir . '/cmdline' );
+            if ( !is_string( $cmdline ) || $cmdline === '' )
+                continue;
+            $args = explode( "\0", rtrim( $cmdline, "\0" ) );
+            $at = null;
+            foreach ( $args as $i => $arg )
+                if ( preg_match( '/^qbixserver(\.php|\.phar)?$/', basename( $arg ) ) )
+                {
+                    $at = $i;
+                    break;
+                }
+            if ( $at === null )
+                continue;
+            $opts = array( 'config' => '', 'root' => '', 'pid' => '', 'host' => '127.0.0.1', 'port' => 0 );
+            $rest = array_slice( $args, $at + 1 );
+            foreach ( $rest as $i => $arg )
             {
-                if ( !isset( $file['roots'][$site] ) || !self::vccServesRoot( $file['roots'][$site], $root ) )
+                if ( !preg_match( '/^--(config|root|pid|host|port)(?:=(.*))?$/s', $arg, $m ) )
                     continue;
-                if ( !isset( $instances[$instance] ) )
-                    $instances[$instance] = array( 'site' => $site, 'sites' => array() );
-                $instances[$instance]['sites'][] = $site;
+                $value = isset( $m[2] ) ? $m[2] : ( isset( $rest[$i + 1] ) ? $rest[$i + 1] : '' );
+                $opts[$m[1]] = $m[1] === 'port' ? (int)$value : $value;
             }
+            $stat = (string)@file_get_contents( $dir . '/stat' );
+            $ppid = preg_match( '/^\d+\s+\(.*\)\s+\S\s+(\d+)/s', $stat, $m ) ? (int)$m[1] : 0;
+            $service = '';
+            foreach ( preg_split( '/\r?\n/', (string)@file_get_contents( $dir . '/cgroup' ) ) as $line )
+                if ( preg_match( '#/([^/]+\.service)$#', trim( $line ), $m ) )
+                    $service = $m[1];
+            $found[(int)basename( $dir )] = $opts + array( 'pid' => '', 'ppid' => $ppid, 'service' => $service );
         }
-        return $instances;
+        $servers = array();
+        foreach ( $found as $pid => $server )
+            if ( !isset( $found[$server['ppid']] ) )
+                $servers[] = array( 'process' => $pid ) + $server;
+        return $servers;
+    }
+
+    /**
+     * The servers to restart: those serving $root, by an enabled site file with a host whose document root serves
+     * it (servesRoot()) or by their --root, other than the installation's own server ($ownPidFile, and the pid
+     * files of its further instances). services: service => array( sites, pids, host, port ), each service once;
+     * manual: the servers no systemd service runs.
+     *
+     * @param array $files from siteFiles()
+     * @param array $servers from runningServers()
+     * @param string $root the installation root
+     * @param string $ownPidFile
+     * @return array
+     */
+    public static function sitePlan( array $files, array $servers, $root, $ownPidFile )
+    {
+        $own = '';
+        if ( $ownPidFile !== '' )
+            $own = '#^' . preg_quote( preg_replace( '/\.pid$/', '', $ownPidFile ), '#' ) . '(\.\d+)?\.pid$#';
+        $plan = array( 'services' => array(), 'manual' => array() );
+        foreach ( $servers as $server )
+        {
+            if ( $own !== '' && $server['pid'] !== '' && preg_match( $own, $server['pid'] ) )
+                continue;
+            $config = $server['config'] !== '' ? realpath( $server['config'] ) : false;
+            $serves = $server['root'] !== '' && self::servesRoot( $server['root'], $root );
+            if ( !$serves && $config !== false && isset( $files[$config] ) )
+                foreach ( $files[$config] as $docroot )
+                    if ( self::servesRoot( $docroot, $root ) )
+                    {
+                        $serves = true;
+                        break;
+                    }
+            if ( !$serves )
+                continue;
+            $site = $server['config'] !== '' ? basename( $server['config'], '.conf' ) : basename( $server['root'] );
+            if ( $server['service'] === '' )
+            {
+                $plan['manual'][] = array( 'pid' => $server['process'], 'site' => $site );
+                continue;
+            }
+            $entry =& $plan['services'][$server['service']];
+            if ( $entry === null )
+                $entry = array( 'sites' => array(), 'pids' => array(), 'host' => $server['host'], 'port' => $server['port'] );
+            if ( !in_array( $site, $entry['sites'], true ) )
+                $entry['sites'][] = $site;
+            $entry['pids'][] = $server['process'];
+            unset( $entry );
+        }
+        ksort( $plan['services'] );
+        return $plan;
+    }
+
+    /**
+     * Wait until host:port accepts a connection, at most $timeout seconds. A server with no port known (0) is not
+     * waited for.
+     *
+     * @param string $host
+     * @param int $port
+     * @param int $timeout
+     * @return bool
+     */
+    public static function waitForAnswer( $host, $port, $timeout )
+    {
+        if ( (int)$port <= 0 )
+            return true;
+        $host = in_array( $host, array( '', '0.0.0.0', '::', '[::]' ), true ) ? '127.0.0.1' : $host;
+        $deadline = microtime( true ) + $timeout;
+        do
+        {
+            $socket = @fsockopen( $host, (int)$port, $errno, $errstr, 1.0 );
+            if ( is_resource( $socket ) )
+            {
+                fclose( $socket );
+                return true;
+            }
+            usleep( 500000 );
+        }
+        while ( microtime( true ) < $deadline );
+        return false;
     }
 
     /** @return string the installation root, for the step closures */
