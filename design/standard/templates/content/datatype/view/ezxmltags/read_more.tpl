@@ -1,0 +1,3 @@
+{* Library tag read_more (content.ini [read_more], family layout): shows the first lines of a long passage and the rest after the reader asks for it.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-read-more exp-tag-read-more--lines-{$customtag.attr.lines}" data-exp-tag="read_more" id="{$customtag.id}"><div class="exp-tag-read-more__body">{$content}</div><button type="button" class="exp-tag-read-more__toggle" aria-expanded="false" aria-controls="{$customtag.id}" hidden>{if $customtag.attr.label|ne( '' )}{$customtag.attr.label}{else}{'Read more'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</button></div>{$customtag.assets}

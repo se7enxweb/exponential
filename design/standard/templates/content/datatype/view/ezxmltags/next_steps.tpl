@@ -1,0 +1,3 @@
+{* Library tag next_steps (content.ini [next_steps], family layout): where to go from here: follow-up tasks and further guides at the end of a text.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-next-steps" data-exp-tag="next_steps" aria-labelledby="{$customtag.id}"><p class="exp-tag-next-steps__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Next steps'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-next-steps__body">{$content}</div></aside>{$customtag.assets}

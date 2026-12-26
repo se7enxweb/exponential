@@ -1,0 +1,3 @@
+{* Library tag pro_con_list (content.ini [pro_con_list], family layout): the list of advantages or of disadvantages in a pros and cons tag.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-pro-con-list exp-tag-pro-con-list--kind-{$customtag.attr.kind}" data-exp-tag="pro_con_list"><p class="exp-tag-pro-con-list__title">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{if eq( $customtag.value.kind, 'con' )}{'Cons'|i18n( 'design/standard/content/datatype/customtag' )}{else}{'Pros'|i18n( 'design/standard/content/datatype/customtag' )}{/if}{/if}</p><div class="exp-tag-pro-con-list__body">{$content}</div></div>{$customtag.assets}

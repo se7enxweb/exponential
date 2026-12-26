@@ -1,0 +1,3 @@
+{* Library tag objectives (content.ini [objectives], family layout): what the reader will be able to do after the lesson or guide.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-objectives" data-exp-tag="objectives" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-objectives__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'What you will learn'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-objectives__body">{$content}</div></aside>{$customtag.assets}

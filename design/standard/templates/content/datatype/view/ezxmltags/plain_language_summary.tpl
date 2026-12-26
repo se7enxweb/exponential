@@ -1,0 +1,3 @@
+{* Library tag plain_language_summary (content.ini [plain_language_summary], family layout): a summary of the text in plain, easy words for readers who need it.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-plain-language-summary" data-exp-tag="plain_language_summary" aria-labelledby="{$customtag.id}"{if $customtag.attr.lang|ne( '' )} lang="{$customtag.attr.lang}"{/if}><p class="exp-tag-plain-language-summary__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'In plain language'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-plain-language-summary__body">{$content}</div></section>{$customtag.assets}

@@ -1,0 +1,3 @@
+{* Library tag document_excerpt (content.ini [document_excerpt], family layout): an excerpt reproduced from a document, letter or record, with its source.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<figure class="exp-tag exp-tag-document-excerpt" data-exp-tag="document_excerpt"><blockquote class="exp-tag-document-excerpt__text"{if $customtag.attr.url|ne( '' )} cite="{$customtag.attr.url}"{/if}>{$content}</blockquote>{if $customtag.attr.source|ne( '' )}<figcaption class="exp-tag-document-excerpt__source">{if $customtag.attr.url|ne( '' )}<a href="{$customtag.attr.url}">{$customtag.attr.source}</a>{else}{$customtag.attr.source}{/if}</figcaption>{/if}</figure>{$customtag.assets}

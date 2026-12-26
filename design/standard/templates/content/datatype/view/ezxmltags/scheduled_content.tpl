@@ -1,0 +1,3 @@
+{* Library tag scheduled_content (content.ini [scheduled_content], family layout): a passage shown only from a start date and until an end date.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+{if and( or( $customtag.attr.start|eq( '' ), ge( currentdate()|datetime( 'custom', '%Y-%m-%d' ), $customtag.attr.start ) ), or( $customtag.attr.end|eq( '' ), le( currentdate()|datetime( 'custom', '%Y-%m-%d' ), $customtag.attr.end ) ) )}<div class="exp-tag exp-tag-scheduled-content" data-exp-tag="scheduled_content">{$content}</div>{else}<div class="exp-tag exp-tag-scheduled-content" data-exp-tag="scheduled_content" hidden></div>{/if}{$customtag.assets}

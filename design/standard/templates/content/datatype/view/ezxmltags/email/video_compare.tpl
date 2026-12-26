@@ -1,0 +1,2 @@
+{* video_compare in e-mail: links to both files. *}
+{def $first=fetch( 'customtag', 'media_file', hash( 'node_id', $customtag.value.before ) )}{def $second=fetch( 'customtag', 'media_file', hash( 'node_id', $customtag.value.after ) )}{include uri='design:content/datatype/view/ezxmltags/customtag/media_email_files.tpl' customtag=$customtag content=$content files=array( $first, $second )}{undef $first $second}

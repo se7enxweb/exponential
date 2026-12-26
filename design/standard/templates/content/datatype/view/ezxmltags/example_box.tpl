@@ -1,0 +1,3 @@
+{* Library tag example_box (content.ini [example_box], family layout): a worked example that illustrates the text around it.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-example-box" data-exp-tag="example_box" role="doc-example" aria-labelledby="{$customtag.id}"><p class="exp-tag-example-box__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Example'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-example-box__body">{$content}</div></aside>{$customtag.assets}

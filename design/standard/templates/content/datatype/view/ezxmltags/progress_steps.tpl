@@ -1,0 +1,3 @@
+{* Library tag progress_steps (content.ini [progress_steps], family layout): shows which step of a multi-part guide or process the reader is on.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<p class="exp-tag exp-tag-progress-steps" data-exp-tag="progress_steps">{'Step %current of %total'|i18n( 'design/standard/content/datatype/customtag', , hash( '%current', $customtag.attr.current, '%total', $customtag.attr.total ) )}<span class="exp-tag-progress-steps__bar" aria-hidden="true">{for 1 to $customtag.value.total as $i}<span class="exp-tag-progress-steps__segment{if le( $i, $customtag.value.current )} exp-tag-progress-steps__segment--done{/if}"></span>{/for}</span></p>{$customtag.assets}

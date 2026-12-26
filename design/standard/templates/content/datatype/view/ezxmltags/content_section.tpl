@@ -1,0 +1,3 @@
+{* Library tag content_section (content.ini [content_section], family layout): a section with its own heading that screen readers list as a region.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-content-section exp-tag-content-section--level-{$customtag.attr.level}" data-exp-tag="content_section" aria-labelledby="{$customtag.id}"><{$customtag.attr.level} class="exp-tag-content-section__title" id="{$customtag.id}">{$customtag.attr.title}</{$customtag.attr.level}><div class="exp-tag-content-section__body">{$content}</div></section>{$customtag.assets}

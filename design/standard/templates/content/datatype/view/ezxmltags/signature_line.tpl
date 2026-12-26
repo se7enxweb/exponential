@@ -1,0 +1,3 @@
+{* Library tag signature_line (content.ini [signature_line], family layout): a blank line for a handwritten signature on printouts, with a caption below.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-signature-line" data-exp-tag="signature_line"><span class="exp-tag-signature-line__line" aria-hidden="true"></span><p class="exp-tag-signature-line__caption">{if $customtag.attr.caption|ne( '' )}{$customtag.attr.caption}{else}{'Place, date, signature'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p></div>{$customtag.assets}

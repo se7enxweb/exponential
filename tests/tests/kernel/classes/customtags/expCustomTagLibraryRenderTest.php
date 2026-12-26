@@ -61,6 +61,9 @@ class expCustomTagLibraryRenderTest extends eZXMLTextTestCase
             if ( !in_array( $definition->name(), $schema->Schema['custom']['tagList'], true ) )
                 $schema->Schema['custom']['tagList'][] = $definition->name();
             $schema->Schema['custom']['customAttributes'][$definition->name()] = $definition->storableAttributeNames();
+            // inline tags render inside their paragraph, as with the installation's IsInline[] settings
+            if ( $definition->inline() === true )
+                $schema->Schema['custom']['isInline'][$definition->name()] = 'true';
         }
     }
 
@@ -113,6 +116,43 @@ class expCustomTagLibraryRenderTest extends eZXMLTextTestCase
             $handler = new eZXHTMLXMLOutput( self::ROOT . $body . '</section>', false );
             return (string)$handler->outputText();
         } );
+    }
+
+    /**
+     * Two families that define the same tag would mix their settings without a word: the INI parser joins sections of
+     * one name. Read from the file, because the parsed settings no longer show it.
+     */
+    public function testNamesAreUnique()
+    {
+        $sections = $offered = $aliases = array();
+        $section = '';
+        foreach ( file( 'settings/content.ini', FILE_IGNORE_NEW_LINES ) as $line )
+        {
+            if ( preg_match( '/^\[([^\]]+)\]\s*$/', $line, $m ) )
+            {
+                $section = $m[1];
+                $sections[] = $section;
+            }
+            else if ( preg_match( '/^AvailableCustomTags\[\]=(\S+)/', $line, $m ) )
+                $offered[] = $m[1];
+            else if ( preg_match( '/^Aliases\[\]=(\S+)/', $line, $m ) )
+                $aliases[] = array( $m[1], $section );
+        }
+        $twice = function ( array $names ) {
+            return array_keys( array_filter( array_count_values( $names ), function ( $count ) { return $count > 1; } ) );
+        };
+        $this->assertGreaterThan( 5, count( $offered ), 'the tags of content.ini were read' );
+        $this->assertSame( array(), $twice( $sections ), 'sections of settings/content.ini that occur more than once' );
+        $this->assertSame( array(), $twice( $offered ), 'AvailableCustomTags[] entries that occur more than once' );
+        $this->assertSame( array(), $twice( array_column( $aliases, 0 ) ), 'aliases of more than one tag' );
+        $ids = array_merge( $sections, $offered );
+        $clashes = array();
+        foreach ( $aliases as list( $alias, $tag ) )
+        {
+            if ( in_array( $alias, $ids, true ) )
+                $clashes[] = "$alias (alias of $tag)";
+        }
+        $this->assertSame( array(), $clashes, 'aliases that are also the id of a tag' );
     }
 
     #[PHPUnit\Framework\Attributes\DataProvider( 'libraryTags' )]

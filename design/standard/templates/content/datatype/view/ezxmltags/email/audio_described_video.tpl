@@ -1,0 +1,2 @@
+{* audio_described_video in e-mail: links to both versions. *}
+{def $file=fetch( 'customtag', 'media_file', hash( 'node_id', $customtag.value.file ) )}{def $described=fetch( 'customtag', 'media_file', hash( 'node_id', $customtag.value.described ) )}{include uri='design:content/datatype/view/ezxmltags/customtag/media_email_files.tpl' customtag=$customtag content=$content files=array( $file, $described )}{undef $file $described}

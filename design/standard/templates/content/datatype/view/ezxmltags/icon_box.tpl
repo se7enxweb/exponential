@@ -1,0 +1,3 @@
+{* Library tag icon_box (content.ini [icon_box], family layout): a short text with a heading and a symbol above it, for features or key points.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-icon-box exp-tag-icon-box--symbol-{$customtag.attr.symbol} exp-tag-icon-box--color-{$customtag.attr.color}" data-exp-tag="icon_box"><span class="exp-tag-icon-box__symbol" aria-hidden="true"></span><h3 class="exp-tag-icon-box__title">{$customtag.attr.title}</h3><div class="exp-tag-icon-box__body">{$content}</div></div>{$customtag.assets}

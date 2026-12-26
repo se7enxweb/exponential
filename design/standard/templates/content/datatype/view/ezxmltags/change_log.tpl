@@ -1,0 +1,3 @@
+{* Library tag change_log (content.ini [change_log], family layout): a list of changes grouped by version, newest first.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-change-log" data-exp-tag="change_log"{if $customtag.attr.version|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>{if $customtag.attr.version|ne( '' )}<h3 class="exp-tag-change-log__title" id="{$customtag.id}">{$customtag.attr.version}{if $customtag.attr.date|ne( '' )} <time datetime="{$customtag.attr.date}">{$customtag.attr.date}</time>{/if}</h3>{/if}<div class="exp-tag-change-log__body">{$content}</div></section>{$customtag.assets}

@@ -1,0 +1,3 @@
+{* Library tag skip_link (content.ini [skip_link], family layout): a link before a long block, such as a large table or embedded content, that lets keyboard users skip past it.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-skip-link" data-exp-tag="skip_link"><a class="exp-tag-skip-link__link" href="#{$customtag.id}-end">{if $customtag.attr.label|ne( '' )}{$customtag.attr.label}{else}{'Skip this part'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</a>{$content}<span id="{$customtag.id}-end" class="exp-tag-skip-link__end" tabindex="-1"></span></div>{$customtag.assets}

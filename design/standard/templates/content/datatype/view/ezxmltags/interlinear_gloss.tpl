@@ -1,0 +1,3 @@
+{* Library tag interlinear_gloss (content.ini [interlinear_gloss], family layout): a linguistic example with the original line, a word-by-word gloss and a free translation.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<figure class="exp-tag exp-tag-interlinear-gloss" data-exp-tag="interlinear_gloss"><p class="exp-tag-interlinear-gloss__original"{if $customtag.attr.lang|ne( '' )} lang="{$customtag.attr.lang}"{/if}>{$customtag.attr.original}</p><p class="exp-tag-interlinear-gloss__gloss">{$customtag.attr.gloss}</p>{if $customtag.attr.translation|ne( '' )}<p class="exp-tag-interlinear-gloss__translation">‘{$customtag.attr.translation}’</p>{/if}</figure>{$customtag.assets}
