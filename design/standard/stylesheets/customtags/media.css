@@ -537,8 +537,8 @@ html[data-theme="dark"] .exp-tag-icon__image, html[data-a4-theme="dark"] .exp-ta
 .exp-tag-scrollytelling__sticky { position: sticky; top: var(--exp-tag-space); align-self: start; }
 .exp-tag-scrollytelling--right.exp-tag-scrollytelling--ready .exp-tag-scrollytelling__sticky { order: 2; }
 .exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step__media { display: none; }
-.exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step { min-height: 60vh; opacity: 0.55; }
-.exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step[data-exp-current] { opacity: 1; }
+.exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step { min-height: 60vh; padding-inline-start: var(--exp-tag-space); border-inline-start: 0.25rem solid transparent; }
+.exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step[data-exp-current] { border-inline-start-color: var(--exp-tag-accent); }
 @media (max-width: 48em) { .exp-tag-scrollytelling--ready { display: block; } .exp-tag-scrollytelling--ready .exp-tag-scrollytelling-step__media { display: block; } .exp-tag-scrollytelling__sticky { display: none; } }
 .exp-tag-world-clock__time { font-variant-numeric: tabular-nums; }
 .exp-tag-read-aloud__controls { margin-bottom: var(--exp-tag-media-gap); }
