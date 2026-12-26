@@ -3,7 +3,8 @@
 The exact format of a library custom tag in Exponential 6.0.15: the `content.ini` keys, the values each accepts,
 the templates and their variables. Write kernel tags and site tags against this page. The introduction is the
 [developer guide](../guides/custom-tags-developer.md); what the library is, the
-[feature page](../features/6.0/custom-tag-library.md).
+[feature page](../features/6.0/custom-tag-library.md). The tags of the kernel library, family by family:
+[commerce](custom-tags/commerce/README.md).
 
 How a tag looks in stored rich text, how it is typed by hand and how it is inserted with the online editor:
 [§12](#12-the-stored-form-ezxml), [§13](#13-typing-a-tag-by-hand) and [§14](#14-inserting-a-tag-with-the-online-editor).

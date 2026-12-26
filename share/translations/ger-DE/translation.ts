@@ -96304,4 +96304,493 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <translation>Das Attribut „%name“ hat das falsche Format.</translation>
     </message>
 </context>
+<!-- Custom tag family: commerce -->
+<context>
+    <name>design/standard/content/datatype/customtag</name>
+    <message>
+        <source>%1 left in stock</source>
+        <translation>Noch %1 auf Lager</translation>
+    </message>
+    <message>
+        <source>%1 out of 5</source>
+        <translation>%1 von 5</translation>
+    </message>
+    <message>
+        <source>%1 per %2 %3</source>
+        <translation>%1 je %2 %3</translation>
+    </message>
+    <message>
+        <source>%1-day money-back guarantee</source>
+        <translation>%1 Tage Geld-zurück-Garantie</translation>
+    </message>
+    <message>
+        <source>%d days, %h hours and %m minutes left</source>
+        <translation>Noch %d Tage, %h Stunden und %m Minuten</translation>
+    </message>
+    <message>
+        <source>(%1 reviews)</source>
+        <translation>(%1 Bewertungen)</translation>
+    </message>
+    <message>
+        <source>(Ad)</source>
+        <translation>(Werbung)</translation>
+    </message>
+    <message>
+        <source>Add to basket</source>
+        <translation>In den Warenkorb</translation>
+    </message>
+    <message>
+        <source>Add to wish list</source>
+        <translation>Auf den Wunschzettel</translation>
+    </message>
+    <message>
+        <source>Advertisement</source>
+        <translation>Werbung</translation>
+    </message>
+    <message>
+        <source>All reviews</source>
+        <translation>Alle Bewertungen</translation>
+    </message>
+    <message>
+        <source>Apple Pay</source>
+        <translation>Apple Pay</translation>
+    </message>
+    <message>
+        <source>Available for pre-order</source>
+        <translation>Vorbestellbar</translation>
+    </message>
+    <message>
+        <source>Available on back order</source>
+        <translation>Nachbestellbar</translation>
+    </message>
+    <message>
+        <source>Bank transfer</source>
+        <translation>Überweisung</translation>
+    </message>
+    <message>
+        <source>Bestseller</source>
+        <translation>Bestseller</translation>
+    </message>
+    <message>
+        <source>Bluesky</source>
+        <translation>Bluesky</translation>
+    </message>
+    <message>
+        <source>Brand</source>
+        <translation>Marke</translation>
+    </message>
+    <message>
+        <source>Cash on delivery</source>
+        <translation>Nachnahme</translation>
+    </message>
+    <message>
+        <source>Certified</source>
+        <translation>Zertifiziert</translation>
+    </message>
+    <message>
+        <source>Choose this plan</source>
+        <translation>Diesen Tarif wählen</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>Code copied</source>
+        <translation>Code kopiert</translation>
+    </message>
+    <message>
+        <source>Compare all plans</source>
+        <translation>Alle Tarife vergleichen</translation>
+    </message>
+    <message>
+        <source>Cons</source>
+        <translation>Nachteile</translation>
+    </message>
+    <message>
+        <source>Copy code</source>
+        <translation>Code kopieren</translation>
+    </message>
+    <message>
+        <source>Credit card</source>
+        <translation>Kreditkarte</translation>
+    </message>
+    <message>
+        <source>Cryptocurrency</source>
+        <translation>Kryptowährung</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Debit card</source>
+        <translation>Debitkarte</translation>
+    </message>
+    <message>
+        <source>Delivery in %1 to %2 working days</source>
+        <translation>Lieferung in %1 bis %2 Werktagen</translation>
+    </message>
+    <message>
+        <source>Discontinued</source>
+        <translation>Nicht mehr erhältlich</translation>
+    </message>
+    <message>
+        <source>Discount:</source>
+        <translation>Rabatt:</translation>
+    </message>
+    <message>
+        <source>E-mail</source>
+        <translation>E-Mail</translation>
+    </message>
+    <message>
+        <source>E-mail address</source>
+        <translation>E-Mail-Adresse</translation>
+    </message>
+    <message>
+        <source>Eco</source>
+        <translation>Öko</translation>
+    </message>
+    <message>
+        <source>Encrypted connection</source>
+        <translation>Verschlüsselte Verbindung</translation>
+    </message>
+    <message>
+        <source>Ends on</source>
+        <translation>Endet am</translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation>Exklusiv</translation>
+    </message>
+    <message>
+        <source>Facebook</source>
+        <translation>Facebook</translation>
+    </message>
+    <message>
+        <source>File format</source>
+        <translation>Dateiformat</translation>
+    </message>
+    <message>
+        <source>File size</source>
+        <translation>Dateigröße</translation>
+    </message>
+    <message>
+        <source>Free returns: no</source>
+        <translation>Kostenlose Rücksendung: nein</translation>
+    </message>
+    <message>
+        <source>Free returns: yes</source>
+        <translation>Kostenlose Rücksendung: ja</translation>
+    </message>
+    <message>
+        <source>Free shipping on orders from %1</source>
+        <translation>Kostenloser Versand ab %1 Bestellwert</translation>
+    </message>
+    <message>
+        <source>Get it free</source>
+        <translation>Kostenlos erhalten</translation>
+    </message>
+    <message>
+        <source>Get started</source>
+        <translation>Jetzt starten</translation>
+    </message>
+    <message>
+        <source>Get the offer</source>
+        <translation>Zum Angebot</translation>
+    </message>
+    <message>
+        <source>GitHub</source>
+        <translation>GitHub</translation>
+    </message>
+    <message>
+        <source>Google Pay</source>
+        <translation>Google Pay</translation>
+    </message>
+    <message>
+        <source>Guarantee</source>
+        <translation>Garantie</translation>
+    </message>
+    <message>
+        <source>In stock</source>
+        <translation>Auf Lager</translation>
+    </message>
+    <message>
+        <source>Included: no</source>
+        <translation>Enthalten: nein</translation>
+    </message>
+    <message>
+        <source>Included: yes</source>
+        <translation>Enthalten: ja</translation>
+    </message>
+    <message>
+        <source>Instagram</source>
+        <translation>Instagram</translation>
+    </message>
+    <message>
+        <source>Invoice</source>
+        <translation>Rechnung</translation>
+    </message>
+    <message>
+        <source>Klarna</source>
+        <translation>Klarna</translation>
+    </message>
+    <message>
+        <source>Learn more</source>
+        <translation>Mehr erfahren</translation>
+    </message>
+    <message>
+        <source>Limited</source>
+        <translation>Limitiert</translation>
+    </message>
+    <message>
+        <source>Limited availability</source>
+        <translation>Begrenzt verfügbar</translation>
+    </message>
+    <message>
+        <source>LinkedIn</source>
+        <translation>LinkedIn</translation>
+    </message>
+    <message>
+        <source>Lowest price in the last %2 days: %1</source>
+        <translation>Niedrigster Preis der letzten %2 Tage: %1</translation>
+    </message>
+    <message>
+        <source>Mastodon</source>
+        <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>More information</source>
+        <translation>Weitere Informationen</translation>
+    </message>
+    <message>
+        <source>More options</source>
+        <translation>Weitere Möglichkeiten</translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation>Neu</translation>
+    </message>
+    <message>
+        <source>No VAT charged under the small business rule</source>
+        <translation>Kein Ausweis der Umsatzsteuer nach der Kleinunternehmerregelung</translation>
+    </message>
+    <message>
+        <source>Order this product in our shop.</source>
+        <translation>Bestellen Sie dieses Produkt in unserem Shop.</translation>
+    </message>
+    <message>
+        <source>Out of stock</source>
+        <translation>Nicht auf Lager</translation>
+    </message>
+    <message>
+        <source>Paid partnership</source>
+        <translation>Bezahlte Partnerschaft</translation>
+    </message>
+    <message>
+        <source>PayPal</source>
+        <translation>PayPal</translation>
+    </message>
+    <message>
+        <source>Pixelfed</source>
+        <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Previous price:</source>
+        <translation>Vorheriger Preis:</translation>
+    </message>
+    <message>
+        <source>Privacy protected</source>
+        <translation>Datenschutz geprüft</translation>
+    </message>
+    <message>
+        <source>Product provided free of charge</source>
+        <translation>Produkt kostenlos zur Verfügung gestellt</translation>
+    </message>
+    <message>
+        <source>Pros</source>
+        <translation>Vorteile</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Menge</translation>
+    </message>
+    <message>
+        <source>Read the reviews</source>
+        <translation>Bewertungen lesen</translation>
+    </message>
+    <message>
+        <source>Recommended</source>
+        <translation>Empfohlen</translation>
+    </message>
+    <message>
+        <source>Reddit</source>
+        <translation>Reddit</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation>Region</translation>
+    </message>
+    <message>
+        <source>Returns within %1 days</source>
+        <translation>Rückgabe innerhalb von %1 Tagen</translation>
+    </message>
+    <message>
+        <source>Reviewed product</source>
+        <translation>Bewertetes Produkt</translation>
+    </message>
+    <message>
+        <source>SEPA direct debit</source>
+        <translation>SEPA-Lastschrift</translation>
+    </message>
+    <message>
+        <source>SKU</source>
+        <translation>Artikelnummer</translation>
+    </message>
+    <message>
+        <source>Sale</source>
+        <translation>Sale</translation>
+    </message>
+    <message>
+        <source>Secure payment</source>
+        <translation>Sichere Zahlung</translation>
+    </message>
+    <message>
+        <source>See the offers</source>
+        <translation>Zu den Angeboten</translation>
+    </message>
+    <message>
+        <source>Share this page</source>
+        <translation>Diese Seite teilen</translation>
+    </message>
+    <message>
+        <source>Shop</source>
+        <translation>Shop</translation>
+    </message>
+    <message>
+        <source>Shop now</source>
+        <translation>Jetzt einkaufen</translation>
+    </message>
+    <message>
+        <source>Shop the sale</source>
+        <translation>Zum Sale</translation>
+    </message>
+    <message>
+        <source>Sponsored</source>
+        <translation>Gesponsert</translation>
+    </message>
+    <message>
+        <source>Subscribe</source>
+        <translation>Abonnieren</translation>
+    </message>
+    <message>
+        <source>TWINT</source>
+        <translation>TWINT</translation>
+    </message>
+    <message>
+        <source>Telegram</source>
+        <translation>Telegram</translation>
+    </message>
+    <message>
+        <source>Terms and conditions</source>
+        <translation>Bedingungen</translation>
+    </message>
+    <message>
+        <source>This offer has ended.</source>
+        <translation>Dieses Angebot ist beendet.</translation>
+    </message>
+    <message>
+        <source>This text contains affiliate links</source>
+        <translation>Dieser Text enthält Affiliate-Links</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation>Threads</translation>
+    </message>
+    <message>
+        <source>Valid until</source>
+        <translation>Gültig bis</translation>
+    </message>
+    <message>
+        <source>Verified shop</source>
+        <translation>Geprüfter Shop</translation>
+    </message>
+    <message>
+        <source>View product</source>
+        <translation>Zum Produkt</translation>
+    </message>
+    <message>
+        <source>WhatsApp</source>
+        <translation>WhatsApp</translation>
+    </message>
+    <message>
+        <source>Write a review</source>
+        <translation>Bewertung schreiben</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>XING</source>
+        <translation>XING</translation>
+    </message>
+    <message>
+        <source>YouTube</source>
+        <translation>YouTube</translation>
+    </message>
+    <message>
+        <source>excl. VAT</source>
+        <translation>zzgl. MwSt.</translation>
+    </message>
+    <message>
+        <source>from %1 to %2</source>
+        <translation>von %1 bis %2</translation>
+    </message>
+    <message>
+        <source>giropay</source>
+        <translation>giropay</translation>
+    </message>
+    <message>
+        <source>iDEAL</source>
+        <translation>iDEAL</translation>
+    </message>
+    <message>
+        <source>incl. VAT</source>
+        <translation>inkl. MwSt.</translation>
+    </message>
+    <message>
+        <source>incl. VAT, free shipping</source>
+        <translation>inkl. MwSt., versandkostenfrei</translation>
+    </message>
+    <message>
+        <source>incl. VAT, plus shipping</source>
+        <translation>inkl. MwSt., zzgl. Versand</translation>
+    </message>
+    <message>
+        <source>one-time</source>
+        <translation>einmalig</translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation>pro Tag</translation>
+    </message>
+    <message>
+        <source>per month</source>
+        <translation>pro Monat</translation>
+    </message>
+    <message>
+        <source>per week</source>
+        <translation>pro Woche</translation>
+    </message>
+    <message>
+        <source>per year</source>
+        <translation>pro Jahr</translation>
+    </message>
+    <message>
+        <source>vs.</source>
+        <translation>vs.</translation>
+    </message>
+</context>
+<!-- End of custom tag family: commerce -->
 </TS>

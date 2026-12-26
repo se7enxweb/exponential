@@ -3,7 +3,8 @@
 Das genaue Format eines Bibliothekstags in Exponential 6.0.15: die Schlüssel in `content.ini`, die Werte, die jeder
 annimmt, die Templates und ihre Variablen. Schreiben Sie Kernel-Tags und Site-Tags nach dieser Seite. Die Einführung
 ist die [Entwickleranleitung](../anleitungen/custom-tags-entwickler.md); was die Bibliothek ist, beschreibt die
-[Funktionsseite](../funktionen/6.0/custom-tag-bibliothek.md).
+[Funktionsseite](../funktionen/6.0/custom-tag-bibliothek.md). Die Tags der Kernel-Bibliothek, Familie für Familie:
+[Handel und Marketing](custom-tags/handel/README.md).
 
 Wie ein Tag im gespeicherten Rich Text aussieht, wie er von Hand geschrieben und wie er mit dem Online-Editor
 eingefügt wird: [§12](#12-die-gespeicherte-form-ezxml), [§13](#13-einen-tag-von-hand-schreiben) und

@@ -76,4 +76,917 @@
         <translation type="unfinished"></translation>
     </message>
 </context>
+<!-- Custom tag family: commerce -->
+<context>
+    <name>content/customtags</name>
+    <message>
+        <source>A badge for secure payment, encryption, a certificate or a guarantee, with a link to the details.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A banner for a sale with its discount, end date and a link to the offers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A bar that tells the reader shipping is free from a given order value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A bar with a call to action that stays at the bottom or top of the screen while the reader scrolls, until closed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A button that puts a product of the shop into the basket.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A button that puts a product of the shop on the reader's wish list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A clear notice that content is advertising, sponsored, contains affiliate links or was a gift.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A discount code the reader can copy, with what it gives and until when it is valid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A discount in percent, such as minus 20 percent, inside a sentence or on a product.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A free download such as a guide or checklist that the reader gets in exchange for signing up.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A headline with a short text and one or two buttons that ask the reader to act.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A link to a partner shop inside a sentence, marked as an advertising link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A link to a product inside a sentence, with its price.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of customer reviews of a product, with the average rating on top.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of the key features of a product, each marked with a check.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A money-back guarantee for a number of days, with a link to its terms.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A price inside a sentence, with its currency and billing period.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A price range from the lowest to the highest price inside a sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A product with image, price, availability and a link to buy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A promotion code inside a sentence, with a button that copies it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A reduced price inside a sentence, with the previous price struck through.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A review of a product or service by a customer, with rating, author and date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A row of short promises such as free shipping, easy returns and secure payment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short label on a product, such as new, bestseller or limited.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A sign-up form for a newsletter of the site, with a link to the full form in e-mail.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A single prominent button that links to the next step.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A slim bar at the top of the page with a short promotion that the reader can close.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A special offer with its price, validity, terms and a link to it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A table of plans with their prices and a call to action.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A table that compares the specifications of products side by side.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A wide banner that promotes a campaign, product or page, with image and button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AUD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add to basket button</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add to wish list button</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advertisement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advertising disclosure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Affiliate link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alignment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Availability</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Available for pre-order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Available on back order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BRL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bestseller</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Billing period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bluesky profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bottom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Brand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Button text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CAD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CHF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CNY</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CZK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Call to action</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Call to action banner</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Call to action button</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Center</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Certified</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cons (separated by ;)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coupon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Customer review</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DKK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deal box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Discontinued</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Discount badge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Discount in percent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>EUR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Eco</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Emphasis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encrypted connection</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ends on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exclusive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Facebook page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feature comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fewest days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flash sale countdown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Free from order value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Free returns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Free shipping bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GBP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GitHub profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Guarantee</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Headline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How and how fast the shop ships, what it costs and from when it is free.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many days the reader has to return a product and whether returns are free.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How many items of a product are left.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>INR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In stock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Included</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Instagram profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Items left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JPY</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Large</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lead magnet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limited</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Limited availability</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Link address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LinkedIn profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Links to share the page on social networks and by e-mail, with no trackers and no third-party scripts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Links to the organization's profiles on social networks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Low stock notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lowest previous price</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mastodon profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Money-back guarantee</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More information address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Most days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NOK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Networks (separated by ;)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Newsletter list ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Newsletter signup</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No VAT charged under the small business rule</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of reviews</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One feature of a plan, marked as included or not included.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One plan with its price, billing period, features and a button to choose it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Out of stock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PLN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Paid partnership</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Payment methods</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Payment methods (separated by ;)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pixelfed profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plan feature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous price</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price up to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pricing plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Primary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Privacy protected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product badge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product features</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product object ID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product provided free of charge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product rating</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product reviews</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Product specifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Promo code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Promotion bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pros (separated by ;)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pros and cons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rating out of 5</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recommended</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reference quantity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Return policy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Review summary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reviewed product</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SEK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SKU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sale</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sale banner</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sale price</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Second button text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Second link address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Second option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Secondary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Secure payment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Several testimonials side by side that the reader scrolls through.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shipping information</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Small</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Social follow links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Social share links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Specification comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sponsored</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sticky call to action bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terms and conditions address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Testimonial slider</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text of the first option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text of the second option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text to share</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The advantages and disadvantages of a product or option in two lists.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The average rating and number of reviews, with room for a breakdown and a link to all reviews.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The average rating of a product with the number of reviews and a link to them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The legal note next to a price: VAT included or excluded, plus shipping, or free shipping.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The lowest price of the last 30 days before a price reduction, as EU price rules require.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The payment methods the shop accepts, as a list of names.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The price per unit of measure, such as per kilogram or litre, as price rules require.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The technical data of a product, as a table or a list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The time left until a sale ends, with the end date shown without JavaScript.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This text contains affiliate links</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trust badge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trust badges</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Two options side by side, such as us and them, each with a name and a short text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>USD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unit price</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>VAT notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Valid until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Verified shop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Whether a product is in stock, on pre-order or sold out, and from when it is available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>YouTube channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>excl. VAT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>incl. VAT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>incl. VAT, free shipping</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>incl. VAT, plus shipping</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>one-time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>per day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>per month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>per week</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>per year</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<!-- End of custom tag family: commerce -->
 </TS>

@@ -1,0 +1,8 @@
+{* Library tag trust_badge (content.ini [trust_badge]). A badge for secure payment, encryption, a certificate or a guarantee, with a link to the details.
+   Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
+   Override this template per design. *}
+<div class="exp-tag exp-tag-trust-badge exp-cm exp-cm--block exp-tag-trust-badge--{$customtag.attr.kind} exp-cm--{$customtag.attr.kind}" data-exp-tag="trust_badge">
+<p class="exp-cm__badges"><span class="exp-cm__status exp-cm__status--{$customtag.attr.kind}">{if eq( $customtag.attr.kind, 'secure_payment' )}{'Secure payment'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.kind, 'encrypted' )}{'Encrypted connection'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.kind, 'verified_shop' )}{'Verified shop'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.kind, 'certified' )}{'Certified'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.kind, 'guarantee' )}{'Guarantee'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.kind, 'privacy' )}{'Privacy protected'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</span></p>
+{if $customtag.attr.text|ne( '' )}<p class="exp-cm__lead exp-tag-trust-badge__text">{$customtag.attr.text|nl2br}</p>{/if}
+{if $customtag.attr.info_url|ne( '' )}<p class="exp-cm__links">{if $customtag.attr.info_url|ne( '' )}<a class="exp-cm__link" href="{$customtag.attr.info_url}">{'More information'|i18n( 'design/standard/content/datatype/customtag' )}</a> {/if}</p>{/if}
+</div>{$customtag.assets}

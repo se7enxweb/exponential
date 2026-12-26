@@ -1,0 +1,4 @@
+{* Library tag affiliate_link (content.ini [affiliate_link]). A link to a partner shop inside a sentence, marked as an advertising link.
+   Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
+   Override this template per design. *}
+<span class="exp-tag exp-tag-affiliate-link exp-cm exp-cm--inline" data-exp-tag="affiliate_link">{if $customtag.attr.url|ne( '' )}<a class="exp-cm__inline-link" href="{$customtag.attr.url}" rel="sponsored noopener">{$content}</a>{else}{$content}{/if} <span class="exp-cm__ad-mark">{'(Ad)'|i18n( 'design/standard/content/datatype/customtag' )}</span> {if $customtag.attr.merchant|ne( '' )}<span class="exp-cm__fact"><span class="exp-cm__fact-label">{'Shop'|i18n( 'design/standard/content/datatype/customtag' )}</span> {$customtag.attr.merchant}</span>{/if}</span>{$customtag.assets}
