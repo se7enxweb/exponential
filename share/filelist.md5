@@ -953,7 +953,7 @@ dcdfd28ff236916b7773ca84b5d3172e  design/admin/templates/settings/exp_origin.tpl
 772a20191cb2aac85068e3f9d45dcce5  design/admin/templates/setup/aliases.tpl
 48c5d66440615497b8e1c231c9cfb78d  design/admin/templates/setup/aliases_setting_row.tpl
 aa828a678fdb4699e3f5933543f89c87  design/admin/templates/setup/cache.tpl
-98118ae9ddcbbb63024645a31b8ed87c  design/admin/templates/setup/contentextension.tpl
+dfed3a9969087c2b804028d452d905e5  design/admin/templates/setup/contentextension.tpl
 c254aa5b740c924280c4fa4d4e8e2abc  design/admin/templates/setup/cronjobs.tpl
 21606eed72d8b173c6560d2322727acd  design/admin/templates/setup/datatype.tpl
 afea2c896730f8b9142080fee6e1ebdd  design/admin/templates/setup/designextension.tpl
@@ -1840,7 +1840,7 @@ dcdfd28ff236916b7773ca84b5d3172e  design/admin4/templates/settings/exp_origin.tp
 772a20191cb2aac85068e3f9d45dcce5  design/admin4/templates/setup/aliases.tpl
 48c5d66440615497b8e1c231c9cfb78d  design/admin4/templates/setup/aliases_setting_row.tpl
 1df6bb983123de25dc5614b51d182e09  design/admin4/templates/setup/cache.tpl
-682182a548a1e25eb4f35f6bc290931b  design/admin4/templates/setup/contentextension.tpl
+f4bba04ed9ac88ab110146c0df2423c8  design/admin4/templates/setup/contentextension.tpl
 bcc6fac52cd63e0ba2bcce141517af36  design/admin4/templates/setup/cronjobs.tpl
 9dea9c5c21de708a71ae4f2992dc3abb  design/admin4/templates/setup/datatype.tpl
 a315b9c16918314f9c19ab0edd9f8b90  design/admin4/templates/setup/designextension.tpl
@@ -3769,7 +3769,7 @@ bbcfbb1065eefc4a3f53987a1bad5fb1  doc/changelogs/extensions/xrowmetadata.md
 3006c71e654fec0874e5feb055cd2101  doc/eng-us/CONFIGURING.md
 ca2fd187fc38c1a85b1db747913fb559  doc/eng-us/DISTRIBUTIONS.md
 194ccdb8124602f41e166134633141d7  doc/eng-us/EXPONENTIAL_WORLD.md
-1a0f9a488eebafbe02f267758e268563  doc/eng-us/EXTENDING.md
+1ef8ee6a96e2ecbca6c7073d8c146a83  doc/eng-us/EXTENDING.md
 ba34fdb46710aeaf4d07089fce9a4354  doc/eng-us/HISTORY.md
 4cb13e05296602943b5f74e0d61264c4  doc/eng-us/INSTALL.md
 a380925ee61c7241b4f04ced540c371e  doc/eng-us/INTEGRATING.md
@@ -3896,8 +3896,8 @@ c3c77b9b6528c2dfd2249211aea7403f  doc/eng-us/bc/6.0/php8.md
 85b860e5a60e498f119c2ea570eb6b9e  doc/eng-us/bc/6.0/phpunitv13forPHP841.md
 d838886287123b5404fb65715661d60d  doc/eng-us/bc/6.0/platform-package-forks-and-command-renames.md
 06d671c6584a989b477f9332224dd1db  doc/eng-us/bc/6.0/preload.md
-63825c6ee1f5acf1a10b145d30b77585  doc/eng-us/bc/6.0/rad-extension-points.md
-ce738886977278be943451e45fd98a94  doc/eng-us/bc/6.0/rad-extension-surface.md
+314e18b870406740c4afc838dda3e388  doc/eng-us/bc/6.0/rad-extension-points.md
+dc42948d1658abc44806dd4f618fd170  doc/eng-us/bc/6.0/rad-extension-surface.md
 9512bd3007f2fa5c5ede9f050f49297e  doc/eng-us/bc/6.0/rad-security.md
 4a8181eadee679b8558fe125d10df9c1  doc/eng-us/bc/6.0/redirect-query-and-image-alias-guards.md
 66d5117dc8ba671ea91285819924bb12  doc/eng-us/bc/6.0/repair.md
@@ -9707,7 +9707,7 @@ a24b22226d9a99cdd35ca5d8697b7fff  doc/eng-us/help/extension-development/part-3-e
 fbc61ef4db24718bc0ec20286e486cee  doc/eng-us/help/extension-development/part-3-extension-developer/tutorials/README.md
 c077985caa03cbc88d77f81dbf55f9b2  doc/eng-us/help/extension-development/part-3-extension-developer/tutorials/by-hand-ajax-server-function.md
 2ad21161fb22f98fcb732add61e911f4  doc/eng-us/help/extension-development/part-3-extension-developer/tutorials/by-hand-cronjob-part.md
-10b28929fb717e46b952a5438384c325  doc/eng-us/help/extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md
+91c2d407249c8d67197fc92392dd73bf  doc/eng-us/help/extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md
 7cde2951f1dcbeadd252b09c04cf7f39  doc/eng-us/help/extension-development/part-3-extension-developer/tutorials/by-hand-datatype.md
 3b12c0c02a419c63bb272fa09d59fa5c  doc/eng-us/help/extension-development/part-3-extension-developer/tutorials/by-hand-fetch-function.md
 b670fa62660530d47d6ed1bb123966f5  doc/eng-us/help/extension-development/part-3-extension-developer/tutorials/by-hand-help-pages-for-your-extension.md
@@ -9811,7 +9811,7 @@ c2351d9b0edbfafcbfbe4989148211c9  doc/eng-us/help/extension-development/part-8-r
 08916aa60ccd29f2cbb9c5d9d3af8680  doc/eng-us/help/extension-development/part-8-reference/error-codes-and-module-results.md
 e64f8bbf5968d8295404c2695920399b  doc/eng-us/help/extension-development/part-8-reference/expservices.md
 67bee7984073ddcc61260e3d2fbf6608  doc/eng-us/help/extension-development/part-8-reference/expui-javascript-api.md
-8d205c4ab5716efdd6b50646b385362a  doc/eng-us/help/extension-development/part-8-reference/extension-points-at-a-glance.md
+3d8e2c39a7f80777aab64d65b7085cf9  doc/eng-us/help/extension-development/part-8-reference/extension-points-at-a-glance.md
 95ee0357df8f4b2edcfc13ba8670f5af  doc/eng-us/help/extension-development/part-8-reference/ezcontentclass.md
 7d5240e9b8d47370d6cfbdf4505b6321  doc/eng-us/help/extension-development/part-8-reference/ezcontentobject.md
 57f6af328d772f4d8753818d0a7e9b8a  doc/eng-us/help/extension-development/part-8-reference/ezcontentobjecttreenode.md
@@ -12134,7 +12134,7 @@ c519b720841c5eb290b6b48559e63e32  doc/eng-us/help/php-developers/database-and-li
 85d9d447a97422ce9843ee63eb5efae1  doc/eng-us/help/php-developers/escaping-output-from-php.md
 0c3d5cae7034d016dd7d9f1ae8a1ecc0  doc/eng-us/help/php-developers/events-listeners-and-filters.md
 365bba2e18e36feadd4a75525f85073d  doc/eng-us/help/php-developers/exponential-for-php-developers.md
-ed96fb943f495d774248c5f741cfcbb3  doc/eng-us/help/php-developers/extension-points-from-php.md
+4b09353ccb144b622c1863bcb84094e8  doc/eng-us/help/php-developers/extension-points-from-php.md
 8128e1f92c5b9b636c99451e1340169e  doc/eng-us/help/php-developers/ezjscore-json-endpoints-in-php.md
 e0d82786356d7624cd1e081afbb99c99  doc/eng-us/help/php-developers/frankenphp-for-php-developers.md
 eba37445db957c3fe0bdc1d14226aeed  doc/eng-us/help/php-developers/git-hooks-and-make-targets.md
@@ -14301,7 +14301,7 @@ d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-eve
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
 f36934c6952f8c82fa5d13a0572bbf5e  doc/ger-de/EXPONENTIAL_WORLD.md
-ca62ffb4a2bc1eee057c7dc3e362c907  doc/ger-de/EXTENDING.md
+0b1ee4be2a338c4eb6c9601c9f7e78a7  doc/ger-de/EXTENDING.md
 72a6daa6760de22190206de884484e7d  doc/ger-de/HISTORY.md
 123d9526e82059766f003a1c2f232513  doc/ger-de/INSTALL.md
 b7a81df7be7b8219e79a2e3208318402  doc/ger-de/INTEGRATING.md
@@ -14643,8 +14643,8 @@ d2f8403906212d10b165b1b9653b9193  doc/ger-de/bc/6.0/phpunitv13-fuer-php841.md
 813e73f951bc569481f43b5ab5d181b4  doc/ger-de/bc/6.0/phpunitv13.md
 1a4fbbf0c8ae53abb98f2d8bbcd418ec  doc/ger-de/bc/6.0/plattform-paket-forks-und-umbenannte-befehle.md
 6185d5f20eeac76275fe2ffee80602cf  doc/ger-de/bc/6.0/preload.md
-9e473aad59a3bf695c0f619d993960b6  doc/ger-de/bc/6.0/rad-erweiterungsoberflaeche.md
-3068d0c1cf11755c08651cb89e66b8ef  doc/ger-de/bc/6.0/rad-erweiterungspunkte.md
+4fa9d8fbe60ff5ca892954499d254d30  doc/ger-de/bc/6.0/rad-erweiterungsoberflaeche.md
+6044186608028f6898ffbebe6bbdfd70  doc/ger-de/bc/6.0/rad-erweiterungspunkte.md
 d4b8fa2c2bb2774894e82becbb64ef1a  doc/ger-de/bc/6.0/rad-sicherheit.md
 3185cd12de3266e3006aefa143e2330b  doc/ger-de/bc/6.0/redakteur-rolle-richtlinien.md
 a9e1197830ad95e753f4c6f1c38cf693  doc/ger-de/bc/6.0/reparatur.md
@@ -20253,7 +20253,7 @@ b0fb7c196594e42c9d4eabfa7f0695d5  doc/ger-de/hilfe/erweiterungsentwicklung/teil-
 a05755600b3dda3e7e199beee626d875  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/rundgang-durch-die-rad-werkzeuge.md
 5e55c6d52917ac2626216a093ca492f5  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-ajax-serverfunktion.md
 1fa778d2ba01a25154d7b9ead9dd73e4  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-cronjob-teil.md
-a0e19e3e7b81b8255c76e40ad4e21bbc  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-custom-tag.md
+4df096b32939e99f0ff23d1f0714e1a3  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-custom-tag.md
 59248b48818461f74add432efd839b23  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-datentyp.md
 ebb0bbe3001aea1f5cd9d0d661de2a41  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-eigene-tabelle-mit-persistentem-objekt.md
 d915aa28b0d9e93f76c23517b52bd8c1  doc/ger-de/hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-fetch-funktion.md
@@ -20344,7 +20344,7 @@ e1f0f02f296a4901034da3e3f53ca9f0  doc/ger-de/hilfe/erweiterungsentwicklung/teil-
 66acb42a7856b0649e67ba6e8e0e33b7  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/admin4-komponenten-und-tokens.md
 0ee7cebe9d429044787101f2f3547570  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/cache-tags-und-leeren.md
 71f84f354ec19586b14da3dfad4a0637  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/demomodus-fuer-entwickler.md
-0f3199d5815e72e09d623fe6de9780da  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/erweiterungspunkte-auf-einen-blick.md
+1ff316230ecda03bba8f1afb02930f42  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/erweiterungspunkte-auf-einen-blick.md
 b240d9bcfebbef95f7b1a42884a16008  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/expservices.md
 73a48e2e45aa0804362a1ebc6abbe568  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/expui-javascript-api.md
 cd1dab4d6888324f4231240a23db1847  doc/ger-de/hilfe/erweiterungsentwicklung/teil-8-referenz/ezcontentclass.md
@@ -21599,7 +21599,7 @@ a81e6acd39bef9dbf1fd46b9a2111bf3  doc/ger-de/hilfe/php-entwickler/einen-template
 f51486ff410f0b23a26998cdea88a5f3  doc/ger-de/hilfe/php-entwickler/eingaben-validieren-und-casten.md
 d4445409dd64dd9dbabcc3c8c7c66980  doc/ger-de/hilfe/php-entwickler/einstellungen-mit-ezini-lesen.md
 59ed0b5cc6354220e5b4e352eed8ed08  doc/ger-de/hilfe/php-entwickler/ereignisse-listener-und-filter.md
-caa44f6592e7bec6153bdca452770adb  doc/ger-de/hilfe/php-entwickler/erweiterungspunkte-aus-php.md
+153fe0fb830c293e9b4a47453bdb78c3  doc/ger-de/hilfe/php-entwickler/erweiterungspunkte-aus-php.md
 9598a720c380f8eb0edaaeb790ee8341  doc/ger-de/hilfe/php-entwickler/exponential-fuer-php-entwickler.md
 f925c536ed18c7b85ca096e9fdb30f1e  doc/ger-de/hilfe/php-entwickler/ezjscore-json-endpunkte-in-php.md
 7cf9ea0a865e205958db892418ffac25  doc/ger-de/hilfe/php-entwickler/fallen-durch-statischen-zustand.md
@@ -28681,7 +28681,7 @@ e00a6bb669ac961b81d03d54fc70502c  kernel/setup/cache.php
 13c1c1492c14950e4aeae933122e3c0e  kernel/setup/datatype.php
 16c9c919f89bcdf47b694f7a90943d1a  kernel/setup/designextension.php
 5952c3343d4a95ae1c210e93a340fb1c  kernel/setup/expclassloadcheck.php
-a73da593c1c2fd19ce9b804b4dd0d58c  kernel/setup/expcontentextensionwizard.php
+d11977af4f0e138daabb30dc5683c306  kernel/setup/expcontentextensionwizard.php
 8322fad8bec5594d7373d3217fd4a638  kernel/setup/expcronjobrunner.php
 8d180b5c330e4c88c0157ab6df63aa6c  kernel/setup/expdatatypewizard.php
 5b77405d6917901664bc192651f66d23  kernel/setup/expdesignextensionwizard.php
@@ -28693,7 +28693,7 @@ b3a74fa8e0832a2c512b61fcfb54ec0d  kernel/setup/expmoduleextensionwizard.php
 cfb9cc3c1bf7c603910c143db3b0bb31  kernel/setup/expmoduletablewizard.php
 0928633c42dba881d727858f707c0fff  kernel/setup/expmodulewizard.php
 7d6c4413325e3e9cd68b75dd6d7b9c0c  kernel/setup/exppreloadrunner.php
-c79e30f37d2c6b5683a68830b4b12828  kernel/setup/expradcatalogue.php
+bbdff2405efc96b32d8280247973ddf1  kernel/setup/expradcatalogue.php
 f992962ffb9d244f229a771b7aac1792  kernel/setup/expradhealth.php
 0c006018d4f1dd4ffbb8f2c7dfe5ebfe  kernel/setup/expradsurvey.php
 81ec72a938e3e98756227d08ec73d8b1  kernel/setup/expsettingsextensionwizard.php
@@ -29669,7 +29669,7 @@ cd6e72f7a165cd2867446bc7bc7aad5a  settings/package.ini
 70740791dd47b7bc88e4bcaf8009ca70  settings/paymentgateways.ini
 3a13a85a0747ba7150891dfbb20b25db  settings/pdf.ini
 1b117cea0460a8723ee7cf9d5297d9ee  settings/querycache.ini
-21696fbd63b02afd759ad1e39c5a8e8a  settings/rad.ini
+c61cb4034acd7823cb1a7894d3daa9df  settings/rad.ini
 ed3939b3ee8263c326063584d635acc9  settings/requestclassifier.ini
 f7103c5bfddb7fcd5cbd36dc6cab1df1  settings/requestrules.ini
 6deb8449d11ccb0f5ae9b573bf8021a9  settings/rest.ini
@@ -32245,7 +32245,7 @@ fc460c7b983e3d9bed6149086dbd747d  tests/tests/kernel/classes/permissions/eZUserA
 7fad40ba0f77defbfd3272bcb7a45a81  tests/tests/kernel/classes/preload/expPreloadLockAndHistoryTest.php
 dd0fd5598f5041c4419d9efa03b210fd  tests/tests/kernel/classes/processtools/ExpPreloadStartUrlsTest.php
 57e7e1a7a4ca08d28c9348b683fa522d  tests/tests/kernel/classes/processtools/ExpProcessToolsTest.php
-0d15cbf0ed8896a8ce8fae3bd6ffc1a8  tests/tests/kernel/classes/radwizards/expContentExtensionWizardTest.php
+7937e75094dcfea48e767a38634e27f7  tests/tests/kernel/classes/radwizards/expContentExtensionWizardTest.php
 ade480647507b3c1135e0b637f5a8ff1  tests/tests/kernel/classes/radwizards/expDesignExtensionWizardTest.php
 a4c95d070f59aae8c3a21e2e7c471d9e  tests/tests/kernel/classes/radwizards/expExtensionWizardBaseTest.php
 51d2b3f7e49dcd837f4a041c5826bd2f  tests/tests/kernel/classes/radwizards/expModuleExtensionWizardTest.php
@@ -34297,12 +34297,12 @@ a5761ff8b27d957e4ea05de545e59b98  design/standard/templates/content/datatype/vie
 65af17977526aa9b2b2cf42762a9365e  design/standard/templates/content/datatype/view/ezxmltags/video_player.tpl
 cd627547c0cbf3c6c7c85bed4e4a76e9  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
 94a96bda89e66e8aef1095e6426ab664  doc/eng-us/bc/6.0/custom-tag-library.md
-a11d9ee59d97c576fdd1fb51d2f9b802  doc/eng-us/features/6.0/custom-tag-library.md
-d9fcba05cab6803ad21b079bf5095b9e  doc/eng-us/guides/custom-tags-developer.md
+9d338b25ab9668cd0f422c0c04dfd940  doc/eng-us/features/6.0/custom-tag-library.md
+6a0fe839dcb83d6fb673e6c28ddca089  doc/eng-us/guides/custom-tags-developer.md
 a861ae8bb213f33fb6895abc305ac307  doc/eng-us/reference/custom-tag-definition.md
-996ad4efce211c431d6b506e53d0f645  doc/ger-de/anleitungen/custom-tags-entwickler.md
+0533091d548cda958e523d7d820cf1f5  doc/ger-de/anleitungen/custom-tags-entwickler.md
 e8647ab42b122e59270de17d72c41b3a  doc/ger-de/bc/6.0/custom-tag-bibliothek.md
-0a37c98193961196b788d504391c3234  doc/ger-de/funktionen/6.0/custom-tag-bibliothek.md
+ef34d9e34c1658feed297976c0857bc7  doc/ger-de/funktionen/6.0/custom-tag-bibliothek.md
 8c8a507a98c87e58dcdc04515962c8bb  doc/ger-de/referenz/custom-tag-definition.md
 d071eed44355f7906cf646505a8a6874  kernel/classes/customtags/expcustomtagassets.php
 c9ad9852b2d1ace32f82c4e50ab05a69  kernel/classes/customtags/expcustomtagattribute.php
@@ -34322,3 +34322,5 @@ fe9cef5bb69be0fa68ee48977437544f  kernel/classes/customtags/expcustomtagscaffold
 3c09063b79188cfb69d433fcf4d55078  tests/tests/kernel/classes/customtags/expCustomTagRegistryTest.php
 858a57aa619f3b56fed3768deea909a1  tests/tests/kernel/classes/customtags/expCustomTagRendererTest.php
 0c182959a1d0be3b9f6be196e619d4df  tests/tests/kernel/classes/customtags/expCustomTagScaffoldTest.php
+6733e05aa5e18e00a20931fbeb5de1cc  doc/changelogs/6.0/unreleased/custom-tags-rad.md
+5e1cea3ef3480228cd4ee587f1297cc5  tests/tests/kernel/classes/customtags/expCustomTagRadTest.php
