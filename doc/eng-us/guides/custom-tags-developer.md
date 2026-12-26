@@ -314,6 +314,7 @@ when there are any, for CI; `--json` prints the report as JSON. In PHP: `expCust
 - [Upgrade notes: the custom tag library](../bc/6.0/custom-tag-library.md)
 - [Templates for custom tags](../help/designers/templates/custom-tags-templates.md)
 - [Tutorial: a custom tag by hand](../help/extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md)
+- [The custom tag gallery and roadmap](../features/6.0/custom-tag-gallery.md): every tag rendered live, and the planned tags
 
 ## Coming next
 
