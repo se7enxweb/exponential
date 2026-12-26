@@ -40,7 +40,7 @@ class expCustomTagConsent
             return null;
         $frame = (string)$facade['frame'];
         $host = parse_url( $frame, PHP_URL_HOST );
-        if ( strtolower( (string)parse_url( $frame, PHP_URL_SCHEME ) ) !== 'https' || !in_array( strtolower( (string)$host ), self::frameHosts(), true ) )
+        if ( expCustomTagEscaper::lower( (string)parse_url( $frame, PHP_URL_SCHEME ) ) !== 'https' || !in_array( expCustomTagEscaper::lower( (string)$host ), self::frameHosts(), true ) )
             return null;
         $link = isset( $facade['link'] ) ? expCustomTagEscaper::safeUrl( $facade['link'], array( 'https' ) ) : '';
         return array( 'kind' => (string)$kind, 'provider' => (string)$facade['provider'],
@@ -110,9 +110,9 @@ class expCustomTagConsent
     {
         $url = trim( (string)$url );
         $parts = parse_url( $url );
-        if ( !$parts || empty( $parts['host'] ) || !in_array( strtolower( $parts['scheme'] ?? '' ), array( 'https', 'http' ), true ) )
+        if ( !$parts || empty( $parts['host'] ) || !in_array( expCustomTagEscaper::lower( $parts['scheme'] ?? '' ), array( 'https', 'http' ), true ) )
             return null;
-        $host = strtolower( $parts['host'] );
+        $host = expCustomTagEscaper::lower( $parts['host'] );
         $path = isset( $parts['path'] ) ? $parts['path'] : '';
         $start = max( 0, (int)$start );
 
@@ -162,7 +162,7 @@ class expCustomTagConsent
             if ( $ini->hasVariable( 'CustomTagSettings', 'ConsentFrameHosts' ) )
                 $hosts = (array)$ini->variable( 'CustomTagSettings', 'ConsentFrameHosts' );
         }
-        $hosts = array_values( array_filter( array_map( 'strtolower', expCustomTagCompiler::stringList( $hosts ) ) ) );
+        $hosts = array_values( array_filter( array_map( array( 'expCustomTagEscaper', 'lower' ), expCustomTagCompiler::stringList( $hosts ) ) ) );
         return $hosts ? $hosts : self::DEFAULT_FRAME_HOSTS;
     }
 }

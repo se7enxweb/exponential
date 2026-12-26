@@ -31,7 +31,7 @@ class expCustomTagContext
             $ini = eZINI::instance( 'content.ini' );
             if ( $ini->hasVariable( 'CustomTagSettings', 'OutputContext' ) )
             {
-                $context = strtolower( trim( (string)$ini->variable( 'CustomTagSettings', 'OutputContext' ) ) );
+                $context = expCustomTagEscaper::lower( trim( (string)$ini->variable( 'CustomTagSettings', 'OutputContext' ) ) );
                 if ( in_array( $context, expCustomTagCompiler::CONTEXTS, true ) )
                     return $context;
             }

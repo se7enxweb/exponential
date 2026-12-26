@@ -133,7 +133,7 @@ class expCustomTagScanner
     public static function guessType( $value )
     {
         $value = trim( (string)$value );
-        if ( in_array( strtolower( $value ), array( 'true', 'false', 'yes', 'no', 'on', 'off' ), true ) )
+        if ( in_array( expCustomTagEscaper::lower( $value ), array( 'true', 'false', 'yes', 'no', 'on', 'off' ), true ) )
             return 'boolean';
         if ( preg_match( '/^-?[0-9]+(\.[0-9]+)?$/', $value ) )
             return 'number';

@@ -75,7 +75,7 @@ class expCustomTagCompiler
                 unset( $aliases[$alias] );
         }
 
-        $mode = isset( $settings['LibraryTagSet'] ) ? strtolower( trim( (string)$settings['LibraryTagSet'] ) ) : 'default';
+        $mode = isset( $settings['LibraryTagSet'] ) ? expCustomTagEscaper::lower( trim( (string)$settings['LibraryTagSet'] ) ) : 'default';
         if ( !in_array( $mode, array( 'default', 'all', 'none' ), true ) )
             $mode = 'default';
         $enabled = self::stringList( isset( $settings['EnabledLibraryTags'] ) ? $settings['EnabledLibraryTags'] : array() );
@@ -213,7 +213,7 @@ class expCustomTagCompiler
             $attributes[$attributeName] = $attribute->toArray();
         }
 
-        $contains = strtolower( $get( 'Contains', 'any' ) );
+        $contains = expCustomTagEscaper::lower( $get( 'Contains', 'any' ) );
         $outputs = array_values( array_intersect( self::stringList( isset( $section['Outputs'] ) ? $section['Outputs'] : array() ), self::CONTEXTS ) );
         $attributeAliases = array();
         foreach ( $map( 'AttributeAliases' ) as $stored => $attributeName )
@@ -231,7 +231,7 @@ class expCustomTagCompiler
         return $definition + array(
             'label' => $get( 'Label' ),
             'description' => $get( 'Description' ),
-            'family' => strtolower( $get( 'Family', 'general' ) ),
+            'family' => expCustomTagEscaper::lower( $get( 'Family', 'general' ) ),
             'since' => $get( 'Since' ),
             'icon' => $get( 'Icon' ),
             'in_default_set' => $get( 'InDefaultSet' ) === 'true',
