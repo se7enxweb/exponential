@@ -1346,13 +1346,18 @@ class expVelocityDeploy
      * are found by what they serve (sitePlan()), never by their names: a running server whose enabled site file has
      * a host with this installation as its document root, or whose --root is this installation. Each systemd service
      * running one is restarted once (a stop drains the connections first) and the step waits until it answers again.
+     * Only running servers are restarted: a service that is stopped (or stopped itself while idle) is left stopped.
+     * A host with a site restart hook (siteRestartHook(): /etc/vc/hooks/site-restart or /etc/qbix/hooks/site-restart)
+     * has each one restarted by the hook instead, and the hook's exit code decides.
      *
      * @return array
      */
     protected function sitesStep()
     {
+        $hook = self::siteRestartHook();
         $step = array( 'id' => 'sites', 'label' => 'restart Velocity sites',
-                       'command' => 'systemctl restart <service>', 'skip' => '' );
+                       'command' => $hook !== '' ? $hook . ' <site> <service> <host>...' : 'systemctl restart <service>',
+                       'skip' => '' );
         if ( empty( $this->options['velocity'] ) )
             $step['skip'] = 'skipped (--no-velocity)';
         elseif ( PHP_OS_FAMILY === 'Windows' || !is_dir( '/proc' ) )
@@ -1369,7 +1374,13 @@ class expVelocityDeploy
         };
         $step['dry'] = function () use ( $root, $own, $describe ) {
             list( $plan, $note ) = self::velocitySites( $root, $own );
-            return $plan['services'] ? 'would restart ' . $describe( $plan['services'] ) . ( $note !== '' ? '; ' . $note : '' ) : $note;
+            if ( !$plan['services'] )
+                return $note;
+            $hook = self::siteRestartHook();
+            return ( $hook !== ''
+                       ? 'would run the site restart hook ' . $hook . ' for '
+                       : 'would restart (systemctl restart) ' )
+                   . $describe( $plan['services'] ) . ( $note !== '' ? '; ' . $note : '' );
         };
         $step['run'] = function () use ( $self, $root, $own, $describe ) {
             list( $plan, $note ) = self::velocitySites( $root, $own );
@@ -1377,34 +1388,100 @@ class expVelocityDeploy
                 return array( null, $note );
             if ( function_exists( 'posix_geteuid' ) && posix_geteuid() !== 0 )
                 return array( null, 'not root, so not restarted: run systemctl restart for ' . $describe( $plan['services'] ) . ' as root' );
+            $hook = self::siteRestartHook();
             $systemctl = '';
             foreach ( array( '/usr/bin/systemctl', '/bin/systemctl' ) as $candidate )
                 if ( is_file( $candidate ) && is_executable( $candidate ) )
                     $systemctl = $candidate;
-            if ( $systemctl === '' )
+            if ( $hook === '' && $systemctl === '' )
                 return array( null, 'no systemctl, so not restarted: restart ' . $describe( $plan['services'] ) );
-            $done = array();
-            foreach ( $plan['services'] as $service => $entry )
-            {
-                $started = microtime( true );
-                list( $code, $output ) = $self->runCommand( array( $systemctl, 'restart', $service ) );
-                if ( $code !== 0 )
-                    return array( false, 'systemctl restart ' . $service . ' failed (exit ' . $code . '): '
-                                         . trim( implode( ' ', array_slice( $output, -3 ) ) )
-                                         . ( $done ? '; restarted before it: ' . implode( '; ', $done ) : '' ) );
-                if ( !self::waitForAnswer( $entry['host'], $entry['port'], self::SITE_ANSWER_TIMEOUT ) )
-                    return array( false, $service . ' restarted but does not answer on ' . $entry['host'] . ':' . $entry['port']
-                                         . ' after ' . self::SITE_ANSWER_TIMEOUT . 's'
-                                         . ( $done ? '; restarted before it: ' . implode( '; ', $done ) : '' ) );
-                $done[] = sprintf( '%s restarted (answers, %.1fs)', $service, microtime( true ) - $started );
-            }
-            return array( true, implode( '; ', $done ) . ( $note !== '' ? '; ' . $note : '' ) );
+            list( $ok, $message ) = self::restartSiteServices( $plan['services'], $hook, $systemctl,
+                function ( array $command ) use ( $self ) { return $self->runCommand( $command ); },
+                function ( $host, $port ) { return expVelocityDeploy::waitForAnswer( $host, $port, expVelocityDeploy::SITE_ANSWER_TIMEOUT ); } );
+            return array( $ok, $message . ( $ok && $note !== '' ? '; ' . $note : '' ) );
         };
         return $step;
     }
 
     /** Seconds a restarted site server has to answer again (its warm-up loads the installation) */
     const SITE_ANSWER_TIMEOUT = 180;
+
+    /**
+     * Where a host keeps its site restart hook, in the order they are looked at: the distribution's tree (/etc/vc)
+     * first, then the engine's base tree (/etc/qbix), as for siteDirs().
+     *
+     * @return array
+     */
+    public static function siteRestartHookPaths()
+    {
+        return array( '/etc/vc/hooks/site-restart', '/etc/qbix/hooks/site-restart' );
+    }
+
+    /**
+     * The site restart hook of this host: the first executable file of $paths (siteRestartHookPaths() when null),
+     * '' when there is none.
+     *
+     * A host that manages its site servers with its own tool (a hosting panel's, which may check a load balancer,
+     * leave idle servers stopped, warm the pages and purge front caches after a restart) installs a hook, and the
+     * deploy restarts each site server through it instead of with systemctl restart. It is called once per service
+     * as  <hook> <site> <service> [<host> ...]:  the enabled site's name (its file's name without .conf), the systemd
+     * service that runs it, and the hosts of that site file whose document root serves this installation, the
+     * site's own hosts before its aliases. Exit 0 means restarted (or deliberately left as it is); anything else
+     * fails the step with the hook's last lines of output.
+     *
+     * @param array|null $paths
+     * @return string
+     */
+    public static function siteRestartHook( $paths = null )
+    {
+        foreach ( $paths === null ? self::siteRestartHookPaths() : $paths as $path )
+            if ( is_file( $path ) && is_executable( $path ) )
+                return $path;
+        return '';
+    }
+
+    /**
+     * Restart the site servers of sitePlan(): through $hook when there is one (its exit code decides), else with
+     * systemctl restart, each then waited for until it answers. Stops at the first failure.
+     *
+     * @param array $services sitePlan() services
+     * @param string $hook siteRestartHook(), '' for none
+     * @param string $systemctl
+     * @param callable $run function( array $command ): array( exit code, output lines )
+     * @param callable $answers function( $host, $port ): bool, whether a restarted server answers again
+     * @return array array( bool, message )
+     */
+    public static function restartSiteServices( array $services, $hook, $systemctl, $run, $answers )
+    {
+        $done = array();
+        $before = function () use ( &$done ) { return $done ? '; restarted before it: ' . implode( '; ', $done ) : ''; };
+        foreach ( $services as $service => $entry )
+        {
+            $started = microtime( true );
+            if ( $hook !== '' )
+            {
+                $site = isset( $entry['sites'][0] ) ? (string)$entry['sites'][0] : '';
+                $hosts = isset( $entry['hosts'] ) ? (array)$entry['hosts'] : array();
+                list( $code, $output ) = call_user_func( $run, array_merge( array( $hook, $site, $service ), $hosts ) );
+                $said = trim( implode( ' ', array_slice( array_filter( array_map( 'trim', (array)$output ), 'strlen' ), -3 ) ) );
+                if ( $code !== 0 )
+                    return array( false, basename( $hook ) . ' ' . $site . ' failed (exit ' . $code . ')'
+                                         . ( $said !== '' ? ': ' . $said : '' ) . $before() );
+                $done[] = sprintf( '%s via %s (%.1fs)%s', $service, $hook, microtime( true ) - $started,
+                                   $said !== '' ? ': ' . $said : '' );
+                continue;
+            }
+            list( $code, $output ) = call_user_func( $run, array( $systemctl, 'restart', $service ) );
+            if ( $code !== 0 )
+                return array( false, 'systemctl restart ' . $service . ' failed (exit ' . $code . '): '
+                                     . trim( implode( ' ', array_slice( (array)$output, -3 ) ) ) . $before() );
+            if ( !call_user_func( $answers, $entry['host'], $entry['port'] ) )
+                return array( false, $service . ' restarted but does not answer on ' . $entry['host'] . ':' . $entry['port']
+                                     . ' after ' . self::SITE_ANSWER_TIMEOUT . 's' . $before() );
+            $done[] = sprintf( '%s restarted (answers, %.1fs)', $service, microtime( true ) - $started );
+        }
+        return array( true, implode( '; ', $done ) );
+    }
 
     /**
      * The site directories of the Debian-style layout: sites-enabled of /etc/vc (the distribution's) and of
@@ -1598,9 +1675,14 @@ class expVelocityDeploy
             }
             $entry =& $plan['services'][$server['service']];
             if ( $entry === null )
-                $entry = array( 'sites' => array(), 'pids' => array(), 'host' => $server['host'], 'port' => $server['port'] );
+                $entry = array( 'sites' => array(), 'pids' => array(), 'host' => $server['host'], 'port' => $server['port'],
+                                'hosts' => array() );
             if ( !in_array( $site, $entry['sites'], true ) )
                 $entry['sites'][] = $site;
+            if ( $config !== false && isset( $files[$config] ) )
+                foreach ( $files[$config] as $host => $docroot )
+                    if ( !in_array( (string)$host, $entry['hosts'], true ) && self::servesRoot( $docroot, $root ) )
+                        $entry['hosts'][] = (string)$host;
             $entry['pids'][] = $server['process'];
             unset( $entry );
         }

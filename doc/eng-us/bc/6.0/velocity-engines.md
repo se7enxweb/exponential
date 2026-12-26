@@ -97,7 +97,7 @@ php bin/php/console exp:velocity deploy --dry-run --allow-root-user  # what it w
 | 5 | engine archive, when Velocity runs from one | `php bin/php/phar.php build`: rebuilt only when a file in `kernel/`, `lib/` or `autoload/` changed, every file parsed first |
 | 6 | PHP-FPM: wait until its OPcache has revalidated the changed files (no reload), or reload it when that cannot be relied on | `sleep <revalidate_freq + 1>`, or `systemctl reload <[DeploySettings] PhpFpmService>` |
 | 7 | restart Velocity, when it is running | `exp:velocity restart` |
-| 7a | restart the other Velocity servers that serve this installation (a server per site of the Debian-style layout, each run by its own systemd service), once per service; SKIP where there is none | `systemctl restart <service>` |
+| 7a | restart the other Velocity servers that serve this installation (a server per site of the Debian-style layout, each run by its own systemd service), once per service; SKIP where there is none | `systemctl restart <service>`, or the host's site restart hook |
 | 8 | content, exphttpcache, ezjscore-packer (only with `--packer`) and template-block caches, when templates, design files, settings or translations changed | `--clear-id=content`, `--clear-id=exphttpcache`, `--clear-id=ezjscore-packer`, `--clear-id=template-block` |
 | 9 | Velocity's response cache, with step 8 | `exp:velocity cache clear` |
 | 10 | warm-up: `[DeploySettings] WarmUpURL[]` requested once each by a background process | `curl URL...` |
@@ -194,7 +194,31 @@ code. A server that serves the installation but is run by no systemd service
 is named in the output, to restart by hand. The step is skipped with
 `--no-velocity` and on systems without `/proc` (Windows), and, with the
 command to run, when the deploy does not run as root. `--dry-run` lists the
-services it would restart.
+services it would restart, and whether through `systemctl` or the hook.
+
+**A host can restart its site servers its own way: the site restart hook.**
+A hosting panel that manages the site servers may need more than
+`systemctl restart`: refuse to restart the last server of a site that a load
+balancer still sends visitors to, leave a server that stopped itself while
+idle stopped, warm the site's pages, purge a front cache's copies of packed
+files. Such a host installs an executable `hooks/site-restart` in its
+Debian-style tree, `/etc/vc/hooks/site-restart` (or, for the engine's base
+tree, `/etc/qbix/hooks/site-restart`; the first executable one is used). When
+it is there, step 7a runs it once per service instead of `systemctl restart`:
+
+```
+/etc/vc/hooks/site-restart <site> <service> [<host> ...]
+```
+
+`<site>` is the enabled site's name (its `sites-enabled/<site>.conf` without
+`.conf`), `<service>` the systemd service that runs the server, and the hosts
+are those of that site file whose document root serves this installation, the
+site's own hosts before its aliases. Exit 0 means restarted, or deliberately
+left as it is; the step does not wait for the server itself then. Any other
+exit fails the step with the hook's last lines of output, and the deploy stops
+as for a failed `systemctl restart`. Without a hook nothing changes. In both
+cases only running servers are restarted: a stopped service is never started
+by a deploy.
 
 **The first visitor after a deploy does not rebuild the caches.** Step 10
 requests each `[DeploySettings] WarmUpURL[]` once (one after the other, by a
