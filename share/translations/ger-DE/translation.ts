@@ -31898,6 +31898,18 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <translation>Einer pro Zeile: ein Name, ein Doppelpunkt, dann seine Attribute. Fügen Sie das Wort inline hinzu für einen Tag, der innerhalb eines Absatzes steht, statt einen zu ersetzen.</translation>
     </message>
     <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Bibliothekstags: Geben Sie ein Attribut als name:type an (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Markieren Sie ein Pflichtattribut mit !, geben Sie Optionen mit =a|b oder einen Bereich mit =0..10 an.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Tag-Einstellungen: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= oder interactive. Jede Ausgabe erhält ihr Template.</translation>
+    </message>
+    <message>
         <source>A template is written for each, and the ini that allows it. Anything not listed as an attribute cannot be set at all, which is the only validation a custom tag has.</source>
         <translation>Für jeden wird ein Template geschrieben sowie die INI-Datei, die ihn erlaubt. Was nicht als Attribut aufgeführt ist, kann überhaupt nicht gesetzt werden; das ist die einzige Validierung, die ein Custom-Tag hat.</translation>
     </message>
@@ -32092,10 +32104,6 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
-    </message>
-    <message>
-        <source>Library tags: type an attribute with name:type (text, number, url, color, node, image, select, boolean, date), ! for required, =a|b for options or =0..10 for a range; add label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
-        <translation>Bibliothekstags: Geben Sie ein Attribut als name:typ an (text, number, url, color, node, image, select, boolean, date), ! für Pflicht, =a|b für Optionen oder =0..10 für einen Bereich; ergänzen Sie label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= oder interactive. Jede Ausgabe erhält ihr Template.</translation>
     </message>
     <message>
         <source>Rich text allows a &lt;custom&gt; tag with a name on it. Each name is a tag of its own with its own attributes and its own template, which is how a warning box, a pull quote or an embedded thing gets into content without a datatype or a module. The wizard writes library tags: typed and validated attributes, nesting rules, aliases for old ids, a template for every output and, where asked, schema.org data and a script module.</source>
@@ -96220,21 +96228,6 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Option texts of basket and order items (e.g. an engraving)</source>
         <translation>Optionstexte von Warenkorb- und Bestellpositionen (z. B. eine Gravur)</translation>
-    </message>
-</context>
-<context>
-    <name>design/standard/content/datatype/customtag</name>
-    <message>
-        <source>Load from %provider</source>
-        <translation>Von %provider laden</translation>
-    </message>
-    <message>
-        <source>This content cannot be shown.</source>
-        <translation>Dieser Inhalt kann nicht angezeigt werden.</translation>
-    </message>
-    <message>
-        <source>This content is hosted by %provider. When you load it, %provider receives data about your visit.</source>
-        <translation>Dieser Inhalt wird von %provider bereitgestellt. Wenn Sie ihn laden, erhält %provider Daten über Ihren Besuch.</translation>
     </message>
 </context>
 <context>

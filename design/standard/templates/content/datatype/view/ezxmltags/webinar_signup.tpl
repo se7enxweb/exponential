@@ -1,0 +1,9 @@
+{* Library tag webinar_signup (content.ini [webinar_signup]). An online event with date, time and length, and a link to register.
+   Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
+   Override this template per design. *}
+<section class="exp-tag exp-tag-webinar-signup exp-cm exp-cm--block" data-exp-tag="webinar_signup"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<h3 class="exp-cm__title exp-tag-webinar-signup__title" id="{$customtag.id}">{$customtag.attr.title}</h3>{/if}
+{if or( $customtag.attr.date|ne( '' ), $customtag.attr.time|ne( '' ), $customtag.attr.duration|ne( '' ), $customtag.attr.organizer|ne( '' ) )}<dl class="exp-cm__facts">{if $customtag.attr.date|ne( '' )}<div class="exp-cm__fact"><dt>{'Date'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd><time datetime="{$customtag.attr.date}">{$customtag.value.date.timestamp|l10n( 'shortdate' )}</time></dd></div>{/if}{if $customtag.attr.time|ne( '' )}<div class="exp-cm__fact"><dt>{'Time'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd>{$customtag.attr.time}</dd></div>{/if}{if $customtag.attr.duration|ne( '' )}<div class="exp-cm__fact"><dt>{'Duration'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd>{$customtag.attr.duration}</dd></div>{/if}{if $customtag.attr.organizer|ne( '' )}<div class="exp-cm__fact"><dt>{'Organizer'|i18n( 'design/standard/content/datatype/customtag' )}</dt><dd>{$customtag.attr.organizer}</dd></div>{/if}</dl>{/if}
+{if $content|trim|ne( '' )}<div class="exp-cm__body">{$content}</div>{/if}
+{if $customtag.attr.url|ne( '' )}<p class="exp-cm__actions"><a class="exp-cm__action" href="{$customtag.attr.url}">{if $customtag.attr.label|ne( '' )}{$customtag.attr.label}{else}{'Register now'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</a></p>{/if}
+</section>{$customtag.jsonld}{$customtag.assets}

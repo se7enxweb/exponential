@@ -28746,6 +28746,18 @@ Note: The packages will not be uninstalled.</source>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>ߞߏ߲ߘߋ߲ ߓߘߍ ߦߋ߫ ߝߘߏ߬ߓߌߟߊ߫ ߡߊߦߟߍߡߊ߲߫ ߛߎ߲ߞߎߘߊ: name:type ߦߌߟߊ߫ (text, number, url, color, node, image, select, boolean, date) ߸ ߊ߬ ߡߊ߫ ߓߘߴߊ߬ ߘߐߥߛߊ߬.</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>ߊߕߌߙߌߓߌ߲ ߡߍ߲ ߣߊ߬ ߠߊ߫ ߕߊ߬ ߣߍߣߍ߲߫ ߸ ߊ߬ ߝߘߎ߫ ߝߘߏ߬ߓߌߟߊ߫ ߢߊ߬ ! ߟߊ߫ ߸ ߊ߬ ߛߎ߯ߢߊ ߡߊߓߍߟߊ߲߫ ߝߘߏ߬ߓߌߟߊ߫ =a|b ߟߊ߫ ߸ ߥߟߊ߫ =0..10 ߟߊ߫.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>ߓߘߍ ߟߊߓߍ߲ߟߎ: label= (ߦߌߟߊߟߊ߫) ߸ family= (ߛߏ߯ߙߏߟߊ߲) ߸ alias= (ߕߐ߯ ߜߘߍ) ߸ contains= (ߘߐߕߟߊߣߍ߲) ߸ outputs=email|print ߸ ߊ߬ ߣߌ߫ consent=video (ߛߌ߰ ߟߊߝߏߣߍ߲) ߸ schema= ߥߟߊ߫ interactive ߟߊ߫. ߞߏ ߡߍ߲ ߠߎ߬ ߟߊߓߐߢߊ ߣߐ߬ ߸ ߊ߬ߟߎ߬ ߘߋ߲ ߦߴߊ߬ߟߎ߫ ߡߏߘߍߟߌ߲ ߠߎ߬ ߛߐߘߊ߲ ߢߊ ߡߊ߬.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

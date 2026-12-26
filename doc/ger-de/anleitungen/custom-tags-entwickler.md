@@ -55,6 +55,18 @@ und sein Template `design/<design>/templates/content/datatype/view/ezxmltags/pro
 Leeren Sie den INI-Cache (`php bin/php/ezcache.php --clear-tag=ini`; er leert auch den kompilierten Tag-Cache), und
 der Tag steht im Online-Editor, mit einem Pflicht-Textfeld und einer Liste.
 
+Am schnellsten schreiben Sie das alles mit dem Assistenten für Inhaltserweiterungen (Setup, RAD, Inhaltserweiterung),
+mit einer Zeile pro Tag:
+
+```
+promo_box: title:text!, tone:select=calm|loud, family=commerce, label=Promo box, search=title, default=true
+```
+
+Die Zeilensyntax: `id: attribute[:type][!][=a|b, =min..max oder =default], ...` und die Wörter und Schlüssel `inline`,
+`interactive`, `trusted`, `label=`, `family=`, `contains=`, `alias=a|b`, `consent=`, `schema=`, `search=a|b`,
+`outputs=email|print|feed|api` und `default=true`. Der Assistent und das Konsolengerüst verwenden denselben Generator
+(`expCustomTagScaffold`), sodass beide dieselben Einstellungen und Templates schreiben.
+
 ## Die Schlüssel eines Tag-Abschnitts
 
 | Schlüssel | Bedeutung |
@@ -241,6 +253,38 @@ statisches `provide( $definition, $values, $context )` liefert reine Daten, die 
 erhält. Sie holt nur, was der aktuelle Benutzer lesen darf, und liefert nie Markup; das Ergebnis wird mit dem
 dargestellten Text gecacht und darf daher über die Rechte des Benutzers hinaus nicht von der Anfrage abhängen.
 
+### Ein Inhaltsverzeichnis der Überschriften des Textes
+
+Der Datenlieferant `expCustomTagHeadings` des Kernels gibt einem Tag die Überschriften des Textes, in dem er steht,
+auf dem Server; so funktioniert ein Inhaltsverzeichnis in jeder Ausgabe (Web, E-Mail, Druck und PDF, das HTML der APIs)
+und ohne JavaScript:
+
+```ini
+[page_contents]
+Label=Contents
+CustomAttributes[]
+CustomAttributes[]=depth
+AttributeType[depth]=select
+AttributeOptions[depth]=two;three;four
+AttributeDefault[depth]=three
+DataProvider=expCustomTagHeadings
+Contains=none
+```
+
+```smarty
+{if $customtag.data.count}<nav class="exp-tag exp-tag-page-contents" data-exp-tag="page_contents" aria-labelledby="{$customtag.id}"><p id="{$customtag.id}">{$customtag.label}</p>{$customtag.data.list}</nav>{/if}
+```
+
+- `$customtag.data.headings` nennt `level`, `text`, `anchor` und `number` jeder Überschrift bis `depth` (eine Zahl von
+  Überschriftenebenen, oder `two` = die obersten Überschriften, `three`, `four`); `$customtag.data.list` ist die
+  verschachtelte `<ol>`, maskiert; `$customtag.data.count` ist 0, wenn der Text keine Überschriften hat, und das
+  Template gibt dann nichts aus.
+- Jeder Link führt zu dem Anker, den die Ausgabe jeder Überschrift gibt (`id="eztoc<Attribut-ID>_<Nummer>"`, aus
+  `header.tpl`); die Links funktionieren daher mit eingeschaltetem und ausgeschaltetem Seitenanker-Filter, ohne eine
+  zweite Regel für IDs.
+- Überschriften im Tag selbst werden ausgelassen. Gespeichert ist der Tag
+  `<paragraph><custom name="page_contents" custom:depth="three"></custom></paragraph>`.
+
 ## Sicherheitsregeln
 
 - **Standardmäßig maskiert.** `$customtag.attr` ist für HTML maskiert; `$customtag.value` geht durch `|wash`. Rohes
@@ -299,11 +343,10 @@ Site nicht definiert, und endet mit 1, wenn es welche gibt, für CI; `--json` gi
 - [Upgrade-Hinweise: die Custom-Tag-Bibliothek](../bc/6.0/custom-tag-bibliothek.md)
 - [Templates für Custom Tags](../hilfe/designer/vorlagen/templates-fuer-custom-tags.md)
 - [Tutorial: ein Custom Tag von Hand](../hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-custom-tag.md)
+- [Custom Tags auf Exponential Platform: die Plattform-Bibliothek und die Kernel-Bibliothek](custom-tags-plattform-bibliothek.md)
 - [Galerie und Roadmap der Custom Tags](../funktionen/6.0/custom-tag-galerie.md): jedes Tag live dargestellt, und die geplanten Tags
 
 ## Was als Nächstes kommt
 
 - Eine Knotenauswahl mit Vorschau für `node`- und `image`-Attribute im Dialog, der Dialog des admin4-Editors und
   Custom-Tag-Unterstützung im dritten Editor (`exp_oe_tiptap`): die Editor-Arbeiten von 6.0.15.
-- `exp:customtag:export-platform`: ein Befehl, der die Definitionen der Bibliothek im Konfigurationsformat des Rich
-  Text der Exponential Platform schreibt, damit dort dieselben Tags definiert werden können.

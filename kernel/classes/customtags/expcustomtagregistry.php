@@ -70,6 +70,16 @@ class expCustomTagRegistry
         if ( count( self::$instances ) > 16 )
             self::$instances = array();
 
+        // Settings changed in memory (eZINI::setVariable()) are not in the files the signature names: compiled for this
+        // process only, never read from or written to the cache other processes share
+        if ( !empty( $ini->ModifiedBlockValues ) )
+        {
+            $compiled = expCustomTagCompiler::compile( self::blocksOf( $ini ) );
+            $registry = new static( $compiled['index'], null, $compiled['shards'] );
+            $registry->counters['compiled'] = true;
+            return self::$instances[$key] = $registry;
+        }
+
         $signature = self::signature( $ini );
         $directory = self::cacheDirectory() . $signature;
         $index = self::readFile( $directory . '/index.php' );

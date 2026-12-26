@@ -1,0 +1,4 @@
+{* Library tag email_this_page (content.ini [email_this_page]). A link inside a sentence that opens a new e-mail with the address of the page.
+   Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
+   Override this template per design. *}
+<span class="exp-tag exp-tag-email-this-page exp-cm exp-cm--inline" data-exp-tag="email_this_page" data-exp-share-url="{$customtag.attr.url}" data-exp-share-text="{$customtag.attr.share_text}"><a class="exp-cm__inline-link" data-exp-share-mail href="{if $customtag.attr.url|ne( '' )}mailto:?subject={$customtag.value.share_text|urlencode}&amp;body={$customtag.value.url|urlencode}{/if}"{if $customtag.attr.url|eq( '' )} hidden{/if}>{if $content|trim|ne( '' )}{$content}{else}{'E-mail this page'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</a></span>{$customtag.assets}
