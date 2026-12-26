@@ -9,4 +9,4 @@
   times, energy certificates, matching gifts and tax receipts, paywalls, press contacts and media kits, marketplace
   notices and SMS signups; 250 commerce tags in all. Definitions in the commerce block of `settings/content.ini`,
   templates (static e-mail templates where a tag has a script or a form), reference pages in English and German,
-  labels in the custom tag catalogue and template texts in the regular catalogue (German translated).
+  labels and template texts in the custom tag catalogue (German translated).

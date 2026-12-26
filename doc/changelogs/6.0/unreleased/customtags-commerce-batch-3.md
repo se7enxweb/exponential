@@ -8,5 +8,6 @@
   locations, event tickets, customer stories, press quotes, awards and certifications, and a return on investment
   calculator (the calculator script `exp-calculator.js` loads on demand). Definitions in the commerce block of
   `settings/content.ini`, templates (static e-mail templates where a tag has a script or a form), reference pages in
-  English and German, labels in the custom tag catalogue and template texts in the regular catalogue (German
+  English and German, labels and template texts in the custom tag
+  catalogue (German
   translated).

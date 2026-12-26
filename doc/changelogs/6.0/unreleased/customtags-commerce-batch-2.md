@@ -8,5 +8,5 @@
   (the hidden preheader, web version link, sender address, forward to a friend, preferences), referrals, loyalty
   points, gift cards, launch and offer countdowns, back-in-stock and price drop alerts, collapsible promotion terms,
   installment and financing offers. Definitions in the commerce block of `settings/content.ini`, templates (static
-  e-mail templates where a tag has a script or a form), reference pages in English and German, labels in the custom
-  tag catalogue and template texts in the regular catalogue (German translated).
+  e-mail templates where a tag has a script or a form), reference pages in English and German, labels and template texts in the custom tag
+  catalogue (German translated).

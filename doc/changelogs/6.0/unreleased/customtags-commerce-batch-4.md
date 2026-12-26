@@ -7,5 +7,5 @@
   travel packages and courses, donations and crowdfunding rewards, auctions and classified ads, campaign links with
   UTM parameters, click and collect, license keys, event promotions, service cards, warranty extensions and insurance
   offers. Definitions in the commerce block of `settings/content.ini`, templates (static e-mail templates where a tag
-  has a script or a form), reference pages in English and German, labels in the custom tag catalogue and template
-  texts in the regular catalogue (German translated).
+  has a script or a form), reference pages in English and German, labels and template texts in the custom tag
+  catalogue (German translated).
