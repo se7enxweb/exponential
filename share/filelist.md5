@@ -31,7 +31,7 @@ b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
 b7540fdcef018ec86a7185ccc734ac2f  Makefile
-46d7c5927b660b8e28c605d18208b235  README.md
+24bf5bcc9c6c80eff17b15dce9e700af  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
 076189bafe6c902ad834e35625339196  autoload/ezp_kernel.php
@@ -14296,7 +14296,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-153f45953cbd9b599cb0274ada4591f8  doc/ger-de/.paths.json
+2221cbf9be2c78d889071c87d0d11b87  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -34277,10 +34277,11 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 308f8497df5108cc05061ace8a9ff23e  tests/tests/extension/ezjscore/ezjscServerGroupsAreUniqueTest.php
 151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
 12ac744b52d1ce23dc78f2cf967742f0  bin/php/autoloadoverrides.php
-70481a743fed184a934da9e32d008866  doc/eng-us/bc/6.0/autoload-overrides.md
+dbe1cfc8ebe2e9a1579fcefa791bae74  doc/eng-us/bc/6.0/autoload-overrides.md
 91498a90ffeeaad5a60bd8b531f10bc3  doc/eng-us/features/6.0/autoload-overrides.md
 8d48e2aaf65eeb55d2b47a15dd3d72ef  kernel/private/classes/commands/autoloadoverrides.php
 19222392f1486c08856c6e6e4368ebc8  kernel/private/classes/expautoloadoverridesdoctor.php
 6563690383c12b187eaa50b9db03a192  tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php
-e8bef6f03a2aaa045ca11d235985f015  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
+2d95eee69b6e570a0d4ab3048b63f56c  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
 0df1753a9b882a716c55b72e231226dc  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
+947a85865bddb075a25c05ff1852be71  doc/ger-de/bc/6.0/klassen-overrides-aus-erweiterungen.md
