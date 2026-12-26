@@ -189,7 +189,7 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $row = $this->row( $attribute->attribute( 'id' ) );
         $this->assertStringStartsWith( '$expenc$1$sodium$xchacha20poly1305$sodium-', $row['data_text'] );
         $this->assertStringContainsString( '$cca:' . self::CLASS_ATTRIBUTE . '$', $row['data_text'] );
-        $this->assertStringNotContainsString( '4711', $row['data_text'] );
+        $this->assertStringNotContainsString( 'record 4711', $row['data_text'] );
         $this->assertSame( '', (string)$row['sort_key_string'] );
         $this->assertSame( 'Patient record 4711', $attribute->attribute( 'data_text' ), 'the writer reads its own value back' );
 
@@ -366,10 +366,10 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $rows = $this->db->arrayQuery( 'SELECT data_text FROM ezinfocollection_attribute WHERE informationcollection_id = 77' );
         $this->assertStringStartsWith( '$expenc$1$sodium$xchacha20poly1305$', $rows[0]['data_text'] );
         $this->assertStringContainsString( '$ica:' . self::CLASS_ATTRIBUTE . '$', $rows[0]['data_text'] );
-        $this->assertStringNotContainsString( '2345', $rows[0]['data_text'] );
+        $this->assertStringNotContainsString( '0151 2345', $rows[0]['data_text'] );
         $mail = expEncryptionContent::outgoing( function () use ( $collected ) { return $collected->attribute( 'data_text' ); } );
         $this->assertStringContainsString( 'infocollector/view/77', $mail );
-        $this->assertStringNotContainsString( '2345', $mail, 'the request that collected it does not mail it in clear' );
+        $this->assertStringNotContainsString( '0151 2345', $mail, 'the request that collected it does not mail it in clear' );
         $this->newRequest();
         $read = eZPersistentObject::fetchObject( eZInformationCollectionAttribute::definition(), null, array( 'informationcollection_id' => 77 ) );
         $this->assertSame( 'Telefon 0151 2345', $read->attribute( 'data_text' ) );

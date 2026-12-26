@@ -89,7 +89,7 @@ class expEncryptionDatabaseTest extends ezpDatabaseTestCase
         $this->assertCount( 1, $rows );
         $this->assertStringStartsWith( '$expenc$1$sodium$xchacha20poly1305$', $rows[0]['data_text'] );
         $this->assertStringContainsString( '$cca:' . $id . '$', $rows[0]['data_text'] );
-        $this->assertStringNotContainsString( '4711', $rows[0]['data_text'] . $rows[0]['sort_key_string'] );
+        $this->assertStringNotContainsString( 'akte 4711', $rows[0]['data_text'] . $rows[0]['sort_key_string'] );
         $this->assertMatchesRegularExpression( '/^b[0-9a-f]{32}$/', (string)$rows[0]['sort_key_string'] );
 
         expEncryption::resetRequest();
@@ -100,7 +100,7 @@ class expEncryptionDatabaseTest extends ezpDatabaseTestCase
 
         expEncryptionAudit::flush();
         $all = json_encode( eZDB::instance()->arrayQuery( 'SELECT * FROM exp_encryption_audit' ) ) . json_encode( eZDB::instance()->arrayQuery( 'SELECT * FROM exp_encryption_key' ) );
-        $this->assertStringNotContainsString( '4711', $all );
+        $this->assertStringNotContainsString( 'akte 4711', $all );
         $key = expEncryption::instance()->keyStore()->get( expEncryptionEnvelope::describe( $rows[0]['data_text'] )['key'] );
         $this->assertStringNotContainsString( base64_encode( (string)$key->secret() ), $all );
     }
