@@ -16,6 +16,8 @@
  *  CS-S08  attribute types an extension registers (AttributeTypeHandlers[]), option labels, reserved names
  *  CS-S09  DataProvider= gives $customtag.data
  *  CS-S10  edge cases: a tag in itself, in a table cell, inline inside a link, with no content
+ *  CS-S11  the Tag, Section and Subtree limitations of customtag/use and customtag/trusted
+ *  CS-S12  the usage scan (exp:customtag:scan): counts, objects, attributes, unknown tags and aliases
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -51,7 +53,7 @@ class expCustomTagTestRelationParser extends eZXMLTextTestInputParser
 
 class expCustomTagTestNoTrustRegistry extends expCustomTagRegistry
 {
-    public function userMay( $function, $name, $user = null ) { return false; }
+    public function userMay( $function, $name, $user = null, $context = null ) { return false; }
 }
 
 class expCustomTagSafetyTest extends eZXMLTextTestCase
@@ -298,5 +300,45 @@ class expCustomTagSafetyTest extends eZXMLTextTestCase
         }
         $this->assertSame( 2, substr_count( $this->html( $this->parse( $cases['itself'] )[0] ), '<details' ) );
         $this->assertStringContainsString( 'exp-tag-callout', $this->html( $this->parse( $cases['table cell'] )[0] ) );
+    }
+
+    /** CS-S11 */
+    public function testPolicyLimitations()
+    {
+        $context = array( 'section' => 3, 'paths' => array( '/1/2/60/61/' ) );
+        $this->assertTrue( expCustomTagRegistry::limitationsGrant( array(), 'callout', null ) );
+        $this->assertTrue( expCustomTagRegistry::limitationsGrant( array( 'Tag' => array( 'callout' ) ), 'callout', null ) );
+        $this->assertFalse( expCustomTagRegistry::limitationsGrant( array( 'Tag' => array( 'callout' ) ), 'video_player', $context ) );
+        $this->assertTrue( expCustomTagRegistry::limitationsGrant( array( 'Section' => array( '3' ) ), 'callout', $context ) );
+        $this->assertFalse( expCustomTagRegistry::limitationsGrant( array( 'Section' => array( '1' ) ), 'callout', $context ) );
+        $this->assertTrue( expCustomTagRegistry::limitationsGrant( array( 'Subtree' => array( '/1/2/60/' ) ), 'callout', $context ) );
+        $this->assertFalse( expCustomTagRegistry::limitationsGrant( array( 'Subtree' => array( '/1/2/70/' ) ), 'callout', $context ) );
+        $this->assertFalse( expCustomTagRegistry::limitationsGrant( array( 'Subtree' => array( '/1/2/' ) ), 'callout', null ), 'unknown content: no grant' );
+        $this->assertTrue( expCustomTagRegistry::limitationsGrant( array( 'Tag' => array( 'callout' ), 'Section' => array( 3 ), 'Subtree' => array( '/1/2/60/' ) ), 'callout', $context ) );
+    }
+
+    /** CS-S12 */
+    public function testUsageScan()
+    {
+        $scanner = new expCustomTagScanner();
+        $ns = self::ROOT;
+        $scanner->add( $ns . '<paragraph><custom name="factbox" custom:title="A"><paragraph>x</paragraph></custom><custom name="Ausklappbarer_Textabschnitt" custom:Name="M">y</custom></paragraph></section>', 10 );
+        $scanner->add( $ns . '<paragraph><custom name="factbox" custom:title="B" custom:width="300"><paragraph>x</paragraph></custom><custom name="gone_tag" custom:on="yes">z</custom></paragraph></section>', 11 );
+        $scanner->add( '<?xml version="1.0"?><!DOCTYPE section><section><custom name="x"/></section>', 12 );
+        $scanner->add( $ns . '<paragraph>no tags</paragraph></section>', 13 );
+        $report = $scanner->report( null, array( 'factbox', 'quote', 'collapsible_section' ) );
+        $this->assertSame( 4, $report['texts'] );
+        $this->assertSame( 1, $report['unreadable'] );
+        $byName = array_column( $report['tags'], null, 'name' );
+        $this->assertSame( 'factbox', $report['tags'][0]['name'] );
+        $this->assertSame( array( 2, 2, 'listed' ), array( $byName['factbox']['occurrences'], $byName['factbox']['objects'], $byName['factbox']['status'] ) );
+        $attributes = array_column( $byName['factbox']['attributes'], null, 'name' );
+        $this->assertSame( array( 'A', 'B' ), $attributes['title']['samples'] );
+        $this->assertTrue( $attributes['title']['declared'] );
+        $this->assertSame( 'number', $attributes['width']['type'] );
+        $this->assertFalse( $attributes['width']['declared'] );
+        $this->assertSame( array( 'alias', 'collapsible_section' ), array( $byName['Ausklappbarer_Textabschnitt']['status'], $byName['Ausklappbarer_Textabschnitt']['canonical'] ) );
+        $this->assertSame( 'unknown', $byName['gone_tag']['status'] );
+        $this->assertSame( 'boolean', $byName['gone_tag']['attributes'][0]['type'] );
     }
 }
