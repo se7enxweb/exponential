@@ -585,6 +585,16 @@
             -->
             <group>mongodb-live</group>
             <group>network-live</group>
+            <!--
+              The custom tag library (one generated test per tag and output), the gallery pages written for
+              the accessibility check, and the 45,000-tag performance smoke test run in their own workflow,
+              .github/workflows/customtags.yml (sharded, the changed families on a pull request). Run them with
+                php vendor/bin/phpunit - -group customtag-library
+              See doc/eng-us/features/6.0/custom-tag-library-ci.md.
+            -->
+            <group>customtag-library</group>
+            <group>customtag-gallery</group>
+            <group>customtag-scale</group>
         </exclude>
     </groups>
 

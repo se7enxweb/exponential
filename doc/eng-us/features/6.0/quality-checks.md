@@ -183,6 +183,12 @@ package `dev-<sha>` or `1.0.0`, so the three workflows set `COMPOSER_ROOT_VERSIO
 then every pull request failed its installs and with them PHPStan, PHPUnit, the PHP 8.0 job and the sniff tests,
 and the benchmark ran nothing.
 
+The custom tag library has a workflow of its own, `.github/workflows/customtags.yml`: the generated tests of every
+library tag, sharded, a WCAG 2.2 AA check of a gallery page per family in light and dark mode, the translation
+check of the tags' labels and the 45,000-tag smoke test. A pull request runs them for the families it changes, the
+nightly run for the whole library; the PHPUnit workflow leaves these test groups out. See
+[The custom tag library in CI](custom-tag-library-ci.md).
+
 ### Pull requests
 
 A pull request gets the same blocking checks as a push to `main`, on the merge of the branch into `main`. Two of

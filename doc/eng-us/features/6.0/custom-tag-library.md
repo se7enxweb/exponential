@@ -139,6 +139,8 @@ only when it is used once a site lists more than 1,000 tags, so its cost no long
 
 ## See also
 
+- [The custom tag library in CI](custom-tag-library-ci.md): the sharded tests, the WCAG 2.2 AA check, the
+  translation check and the 45,000-tag smoke test
 - [Custom tag definition reference](../../reference/custom-tag-definition.md)
 - [The custom tags, one page each](../../customtags/README.md)
 - [Custom tags: the developer guide](../../guides/custom-tags-developer.md)
