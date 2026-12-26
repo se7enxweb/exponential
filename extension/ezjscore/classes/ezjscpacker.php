@@ -543,7 +543,11 @@ class ezjscPacker
         // Pack all files to save bandwidth
         if ( $data['pack_level'] > 1 )
         {
-            foreach( $ezjscINI->variable( 'eZJSCore', $isCSS ? 'CssOptimizer' : 'JavaScriptOptimizer' ) as $optimizer )
+            // no optimizer when the setting is missing (ezjscore.ini of the extension not read, as in a test run
+            // without the extension's settings): a variable that is not set is false, and foreach() over it warns
+            $optimizerSetting = $isCSS ? 'CssOptimizer' : 'JavaScriptOptimizer';
+            $optimizers = $ezjscINI->hasVariable( 'eZJSCore', $optimizerSetting ) ? (array)$ezjscINI->variable( 'eZJSCore', $optimizerSetting ) : array();
+            foreach( $optimizers as $optimizer )
             {
                 if ( is_callable( array( $optimizer, 'optimize' ) ) )
                     $content = call_user_func( array( $optimizer, 'optimize' ), $content, $data['pack_level'] );
