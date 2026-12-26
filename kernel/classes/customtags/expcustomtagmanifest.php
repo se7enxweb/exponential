@@ -64,7 +64,7 @@ class expCustomTagManifest
         {
             $data['labels'] = $labels;
         }
-        return new static( $data );
+        return new self( $data );
     }
 
     /**
@@ -77,7 +77,7 @@ class expCustomTagManifest
         {
             throw new InvalidArgumentException( 'Not a custom tag manifest (expected schema ' . self::SCHEMA . ')' );
         }
-        return new static( $data );
+        return new self( $data );
     }
 
     /**
