@@ -15514,6 +15514,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>הצפנה</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>תגיות מותאמות אישית</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>עיינו בתגיות המותאמות אישית של טקסט עשיר, צפו בתצוגה מקדימה שלהן והפעילו או כבו אותן.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88655,6 +88663,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>ההזמנה שלכם %number התקבלה. פרטיה נשמרים מוצפנים; קראו אותם לאחר ההתחברות: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>מופעלת</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>כבויה</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>בערכת ברירת המחדל</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>בשימוש בתוכן</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>לא בשימוש</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>כל המצבים</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>תגיות מותאמות אישית</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ערכות קבועות מראש</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ערכה קבועה מראש היא קבוצה בעלת שם של ערכי מאפיינים של תגית אחת, כמו תיבת אזהרה. העורכים מוצאים אותה ליד התגית; הטקסט השמור שומר על התגית ועל ערכיה, ולכן הסרת ערכה אינה משנה שום טקסט.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>הגדרות של</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>כל גישות האתר (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>הצגה</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ערכות קבועות מראש (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>רק התגית %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>הכול</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ערכה קבועה מראש</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>תגית</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ערכים</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>הסרה</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>אין עדיין ערכה קבועה מראש.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>הוספה או החלפה של ערכה קבועה מראש</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>מזהה</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>אותיות קטנות, ספרות וקווים תחתונים; מזהה קיים יוחלף.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>תווית</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>תיאור</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ערכי מאפיינים</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>שורת name=value אחת לכל ערך, לדוגמה variant=warning. כל ערך נבדק מול המאפיין שלו.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>נשמר ב-content.ini של ההגדרות שנבחרו. לפני שמשהו נכתב תתבקשו לאמת שזה אתם.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>שמירת הערכה</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>מה נכתב</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>פועל</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>כבוי</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>תצוגה מקדימה חיה</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>מוצג באמצעות התבניות וגיליונות הסגנון של גישת האתר. דבר אינו נשמר.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>העיצוב של</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>כן</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>לא</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>הטקסט שבתוך התגית</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>הצגת התצוגה המקדימה</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>תצוגה מקדימה במצב בהיר</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>בהיר</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>תצוגה מקדימה במצב כהה</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>כהה</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>הגדרה</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>משפחה</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>מאז</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>מיקום</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>בתוך השורה</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>בלוק</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>מכיל: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ערכת ברירת המחדל</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>פלטים</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>נשמר גם בשם</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>ממלא מקום להסכמה</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>מהימנה</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>כותבת HTML גולמי; שמירתה מחייבת customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>מאפיין</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>סוג</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ברירת מחדל</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>חובה</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>הפעלה וכיבוי</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>כיבוי עבור הגדרות אלה</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>הפעלה עבור הגדרות אלה</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>מאפיין מחלקה</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>מותרת</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>לא מוצעת</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>לאפשר כאן</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>לא להציע כאן</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>למאפיין מחלקה ללא רשימה מוצעות כל תגיות האתר. אי-הצעת תגית בו פותחת את רשימתו עם שאר התגיות שהאתר מציע.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>נכתב ב-content.ini של ההגדרות שנבחרו באמצעות עורך ה-INI, לאחר שאימתתם שזה אתם.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>תפקידים</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>תגית זו מוצעת לעורכים רק כאשר אחד מתפקידיהם מעניק אותה.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>התפקידים אינם קובעים אילו תגיות מוצעות לעורכים (הבחירה עבור האתר כבויה).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>תפקיד</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>מדיניות</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>מעניק תגית זו</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>תגית: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>לאף תפקיד אין מדיניות customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>תפקידים ומדיניות</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>אין ערכה קבועה מראש לתגית זו.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ניהול הערכות</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>שימושים</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count שימושים ב- %objects אובייקטים.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>לא בשימוש בתוכן של הסריקה האחרונה.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>עדיין לא נערכה סריקת שימוש.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>דוח שימוש</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>פריסה וטקסט</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>מדיה</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>נתונים ותוכן</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>מסחר ושיווק</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>אחר</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>ספריית התגיות המותאמות אישית שעורכים מוסיפים לטקסט עשיר. הפעילו או כבו תגית עבור גישת אתר, מאפיין מחלקה או תפקיד; תוכן שמור תמיד מוצג וניתן לעריכה.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>שימוש</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>חיפוש</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>מצב</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>סינון</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>משפחות</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>הכול (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count תגיות, %on מופעלות</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>שימושים לפי הסריקה מתאריך %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>מין</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>מתג</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>נשמר גם בשם %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ערכת ברירת מחדל</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>מהימנה</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>הסכמה</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>סקריפט</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>כיבוי</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>הפעלה</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>אין תגית התואמת לסינון.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>לגישת אתר זו אין תגית מהספרייה.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>בחירות עבור האתר</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>תגיות ספרייה המוצעות לעורכים</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>ערכת ברירת המחדל הנבחרת, עם התגיות שהופעלו וכובו כאן</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>כל תגיות הספרייה, מלבד התגיות שכובו כאן</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ללא תגית מהספרייה</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>להציע לעורכים רק את התגיות שתפקידיהם מעניקים (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>שמירה</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>אילו תגיות מותאמות אישית משמשות בתוכן שפורסם. הסריקה קוראת את הגרסה הנוכחית של כל טקסט עשיר ואינה משנה דבר.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>סריקה כעת</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>שימושים</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>תגיות בשימוש</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>מתוך %count טקסטים עשירים</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>לא ידוע</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>בשימוש אך כבויה</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>תגיות ש- content.ini אינו מגדיר</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>הן מוצגות כטקסט רגיל: הרחבה שהוסרה או שם שהשתנה. הוסיפו כינוי או את ההגדרה. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>בשימוש אך כבויות</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>מה ששמור עדיין מוצג וניתן לעריכה; רק לא מציעים עוד לעורכים את התגיות האלה לתוכן חדש. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>תגיות</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>נסרק בתאריך %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>אובייקטים</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>כינוי של %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ספרייה</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>כבויה</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>התוכן אינו משתמש באף תגית מותאמת אישית.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>אין עדיין סריקה. סרקו כעת, או הריצו ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>הבחירות עבור האתר נשמרו.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>תגית ספרייה לא מוכרת.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>כאשר נבחר "ללא תגית מהספרייה" עבור האתר, לא ניתן להפעיל תגית בודדת. בחרו תחילה את ערכת ברירת המחדל או את כל התגיות.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>התגית %tag הופעלה.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>התגית %tag כובתה.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>התוכן נסרק: %attributes מאפייני טקסט עשיר, %uses שימושים בתגיות מותאמות אישית.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>לא ניתן היה לשמור את הדוח ב- %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>שימוש</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>בחרו מאפיין מחלקה.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>התגית %tag מותרת ב- %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>התגית %tag כבר לא מוצעת ב- %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>הערכה %id הוסרה.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>הערכה %id נשמרה.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ערכות קבועות מראש</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>דבר לא נכתב: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ההגדרות כבר אמרו זאת; דבר לא נכתב.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done נכתב ב- %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>תגיות מותאמות אישית</translation>
     </message>
 </context>
 </TS>

@@ -15573,6 +15573,14 @@ Ko: pakew tɛna sigili bɔ.</translation>
         <source>Encryption</source>
         <translation>Gundoyali</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi kɛrɛnkɛrɛnnenw</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sɛbɛn nafama tagi kɛrɛnkɛrɛnnenw lajɛ, u ɲɛfɛlajɛ kɛ ani k'u mɛnɛ walima k'u faga.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>I ka komandi %number sɔrɔla. A kunnafoniw maralen bɛ gundoyalen; u kalan i donnen kɔ i ka konti la: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>A mɛnɛna</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>A fagara</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Jɛkulu sariyalen kɔnɔ</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>A baara la kɔnɔkow la</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>A tɛ baara la</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Cogoya bɛɛ</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi kɛrɛnkɛrɛnnenw</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Labɛn bilalenw</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Labɛn bilalen ye tagi kelen atiribiw hakɛw jɛkulu tɔgɔlen ye, i n'a fɔ lasɔmini kɛsu. Yɛlɛmabagaw b'a sɔrɔ tagi kɛrɛfɛ; sɛbɛn maralen bɛ tagi n'a hakɛw mara, o la ni i ye labɛn bilalen bɔsi, sɛbɛn si tɛ yɛlɛma.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Labɛnw:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Siti donda bɛɛ (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>A jira</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Labɛn bilalenw (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Tagi %tag dɔrɔn.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Bɛɛ</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Labɛn bilalen</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tagi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Hakɛw</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>A bɔsi</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Labɛn bilalen si tɛ yen fɔlɔ.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Labɛn bilalen dɔ fara a kan walima k'a falen</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Sɛbɛnnidencinw, jatew ani duguma cilaw; ID min bɛ yen, o bɛ falen.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tɔgɔ jiralen</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Ɲɛfɔli</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Atiribi hakɛw</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value kelen sɛbɛnni cira kelen na, misali la variant=warning. Hakɛ kelen-kelen bɛɛ bɛ sɛgɛsɛgɛ ni a ka atiribi ye.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>A bɛ mara content.ini kɔnɔ labɛn sugandilen na. A bɛna a ɲini i fɛ i k'a dafa ko e don sani fɛn o fɛn ka sɛbɛn.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Labɛn bilalen mara</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Fɛn min sɛbɛnna</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Mɛnɛlen</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Fagalen</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Ɲɛfɛlajɛ teliman</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>A jirala ni siti donda modɛliw ni cogoya sɛbɛnw ye. Fɛn si tɛ mara.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Desɛn min bɔra:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Awɔ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ayi</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Sɛbɛn tagi kɔnɔ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Ɲɛfɛlajɛ jira</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Ɲɛfɛlajɛ yeelen cogo la</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Yeelen</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Ɲɛfɛlajɛ dibi cogo la</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dibi</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Ɲɛfɔli jɔnjɔn</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Gwa</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>K'a ta</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Sigiyɔrɔ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>cira kɔnɔ</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bulɔki</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>min b'a kɔnɔ: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Jɛkulu sariyalen</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Bɔtaw</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>A bɛ mara fana i n'a fɔ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Sɔnni datugulan</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Dannamɔgɔ</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>A bɛ HTML jɛlen sɛbɛn; a marali b'a ɲini customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atiribi</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Suguya</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Sariyalen</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>wajibiyalen</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>A mɛnɛ ani k'a faga</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>A faga labɛn ninnu na</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>A mɛnɛ labɛn ninnu na</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Kilasi atiribi</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>a yamaruyara</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>a tɛ di</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>A yamaruya yan</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Kana a di yan</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Kilasi atiribi min tɛ ni lisi ye, siti tagi bɛɛ bɛ di a ma. Ni tagi dɔ ma di a kɔnɔ, o bɛ a ka lisi daminɛ ni tagi tɔw ye siti bɛ minnu di.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>A bɛ sɛbɛn content.ini kɔnɔ labɛn sugandilen na INI yɛlɛmalan fɛ, i ye min dafa ko e don kɔfɛ.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Jɔyɔrɔw</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Tagi in bɛ di yɛlɛmabagaw ma ni u ka jɔyɔrɔ dɔ sɔnna a ma dɔrɔn.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Jɔyɔrɔw tɛ a latigɛ tagi jumɛnw bɛ di yɛlɛmabagaw ma (siti sugandili fagalen don).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Jɔyɔrɔ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Sariya</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>A bɛ sɔn tagi in na</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tagi: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Jɔyɔrɔ si tɛ ni customtag sariya ye.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Jɔyɔrɔw ani sariyaw</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Labɛn bilalen si tɛ tagi in na.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Labɛn bilalenw ɲɛnabɔ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Baara kɛcogo</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count baara %objects objɛ kɔnɔ.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>A ma baara sɛgɛsɛgɛli laban kɔnɔkow la.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Baara sɛgɛsɛgɛli si ma kɛ fɔlɔ.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Baara lakalimayɔrɔ</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Sigicogo ani sɛbɛn</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Mediya</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Kunnafoni ani kɔnɔkow</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Jago ani feereli</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Tɔw</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Tagi kɛrɛnkɛrɛnnenw gafemara, yɛlɛmabagaw bɛ minnu don sɛbɛn nafama kɔnɔ. Tagi dɔ mɛnɛ walima k'a faga siti donda, kilasi atiribi walima jɔyɔrɔ kama; kɔnɔko maralen bɛ jira tuma bɛɛ, a bɛ se ka yɛlɛma fana.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Baara</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ɲini</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Cogoya</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sɛnsɛn</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Gwaw</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Bɛɛ (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tagi, %on mɛnɛlen</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Baara minnu bɔra %date sɛgɛsɛgɛli la.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Sugu</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Faganan</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>A maralen don fana i n'a fɔ %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>jɛkulu sariyalen</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>dannamɔgɔ</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>sɔnni</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>sikiripiti</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>A faga</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>A mɛnɛ</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Tagi si tɛ bɛn sɛnsɛnnan ma.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Siti donda in tɛ ni gafemara tagi si ye.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Siti sugandiliw</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Gafemara tagi minnu bɛ di yɛlɛmabagaw ma</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Jɛkulu sariyalen sugandilen, ni tagi minnu mɛnɛna ani minnu fagara yan</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Gafemara tagi bɛɛ, fo tagi minnu fagara yan</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Gafemara tagi si tɛ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Tagi minnu dafara yɛlɛmabagaw ka jɔyɔrɔw fɛ, o dɔrɔn di u ma (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>A mara</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Kɔnɔko bɔlenw bɛ tagi kɛrɛnkɛrɛnnen jumɛnw na baara. Sɛgɛsɛgɛli bɛ sɛbɛn nafama kelen-kelen bɛɛ sisan wɛrisiyɔn kalan, a tɛ foyi yɛlɛma.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Sisan sɛgɛsɛgɛli kɛ</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>baara</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tagi baaralenw</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>sɛbɛn nafama %count la</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>a ma dɔn</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>a bɛ baara nka a fagalen don</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tagi minnu ɲɛfɔlen tɛ content.ini fɛ</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>U bɛ jira i n'a fɔ sɛbɛn gansan: farafɛn bɔsilen dɔ, walima tɔgɔ yɛlɛmalen dɔ. Tɔgɔ wɛrɛ walima ɲɛfɔli fara a kan. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>A bɛ baara nka a fagalen don</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Maralen bɛ jira hali bi, a bɛ se ka yɛlɛma; tagi ninnu dɔrɔn tɛ di yɛlɛmabagaw ma tugun kɔnɔko kuraw kama. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tagiw</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>A sɛgɛsɛgɛra %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objɛw</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag tɔgɔ wɛrɛ</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>gafemara</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>fagalen</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Kɔnɔko tɛ tagi kɛrɛnkɛrɛnnen si la baara.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Sɛgɛsɛgɛli si ma kɛ fɔlɔ. A sɛgɛsɛgɛ sisan, walima ./console exp:customtag:scan --save boli.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Siti sugandiliw marala.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Gafemara tagi dɔnbali.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Ni "Gafemara tagi si tɛ" sugandira siti la, tagi kelen si tɛ se ka mɛnɛ a kelen na. Jɛkulu sariyalen walima tagi bɛɛ sugandi fɔlɔ.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag mɛnɛna.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag fagara.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Kɔnɔkow sɛgɛsɛgɛra: sɛbɛn nafama atiribi %attributes , tagi kɛrɛnkɛrɛnnen baara %uses .</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Lakalimayɔrɔ ma se ka mara %file kɔnɔ.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Baara hakɛ</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Kilasi atiribi dɔ sugandi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag yamaruyalen don %attribute kɔnɔ.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag tɛ di tugun %attribute kɔnɔ.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Labɛn bilalen %id bɔsira.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Labɛn bilalen %id marala.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Labɛn ɲɛsigilenw</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Foyi ma sɛbɛn: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Labɛnw tun bɛ ten kaban; foyi ma sɛbɛn.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done A sɛbɛnna %file kɔnɔ.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Aw yɛrɛ ka tagiw</translation>
     </message>
 </context>
 </TS>

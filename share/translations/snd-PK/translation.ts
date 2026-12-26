@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ڳجهو ڪوڊ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ڪسٽم ٽيگ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>رچ ٽيڪسٽ جا ڪسٽم ٽيگ ڏسو، انهن جي اڳڪٿي ڏسو ۽ انهن کي چالو يا بند ڪريو.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>توهان جو آرڊر %number ملي ويو. ان جا تفصيل انڪرپٽ ڪري رکيا ويا آهن؛ سائن ان ڪرڻ کان پوءِ پڙهو: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>چالو ڪيل</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>بند ڪيل</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>ڊفالٽ سيٽ ۾</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>مواد ۾ استعمال ٿيل</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>استعمال نه ٿيل</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>سڀ حالتون</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ڪسٽم ٽيگ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>پري سيٽ</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>پري سيٽ هڪ ٽيگ جي خاصيتن جي قدرن جو نالي وارو سيٽ آهي، جهڙوڪ خبرداري وارو خانو. ايڊيٽر ان کي ٽيگ وٽ ڳولين ٿا؛ محفوظ ٿيل متن ٽيگ ۽ ان جا قدر رکي ٿو، تنهنڪري پري سيٽ هٽائڻ سان ڪو به متن نٿو بدلجي.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>سيٽنگون براءِ</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>سڀ سائيٽ رسائيون (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ڏيکاريو</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>پري سيٽ (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>صرف ٽيگ %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>سڀ</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>پري سيٽ</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ٽيگ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>قدر</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>هٽايو</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>اڃا ڪو به پري سيٽ ناهي.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>پري سيٽ شامل ڪريو يا بدلايو</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>سڃاڻپ</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>ننڍا اکر، انگ ۽ انڊر اسڪور؛ موجوده سڃاڻپ بدلجي ويندي.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ليبل</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>وضاحت</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>خاصيتن جا قدر</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>هر سٽ ۾ هڪ name=value، مثال طور variant=warning. هر قدر ان جي خاصيت سان جانچيو ويندو آهي.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>چونڊيل سيٽنگن جي content.ini ۾ محفوظ ٿيندو. ڪجهه به لکجڻ کان اڳ توهان کان تصديق گهري ويندي ته اهي توهان ئي آهيو.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>پري سيٽ محفوظ ڪريو</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>ڇا لکيو ويو</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>چالو</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>بند</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>سڌو پيش منظر</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>سائيٽ رسائي جي ٽيمپليٽن ۽ اسٽائل شيٽن سان رينڊر ٿيل. ڪجهه به محفوظ نٿو ٿئي.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ڊيزائن براءِ</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ها</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>نه</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ٽيگ اندر متن</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>پيش منظر ڏيکاريو</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>روشن موڊ ۾ پيش منظر</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>اونداهي موڊ ۾ پيش منظر</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>اونداهو</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>تعريف</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>خاندان</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>کان وٺي</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>جاءِ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>سٽ اندر</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>بلاڪ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>شامل آهي: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ڊفالٽ سيٽ</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>آئوٽ پُٽ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>هن طور پڻ محفوظ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>رضامندي وارو پردو</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>ڀروسي لائق</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>خام HTML لکي ٿو؛ ان کي محفوظ ڪرڻ لاءِ customtag/trusted گهرجي.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>خاصيت</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>قسم</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ڊفالٽ</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>لازمي</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>چالو ۽ بند ڪريو</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>هنن سيٽنگن لاءِ بند ڪريو</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>هنن سيٽنگن لاءِ چالو ڪريو</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>ڪلاس خاصيت</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>اجازت آهي</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>آڇيل ناهي</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>هتي اجازت ڏيو</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>هتي نه آڇيو</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>بنا فهرست واري ڪلاس خاصيت کي سائيٽ جو هر ٽيگ آڇيو وڃي ٿو. ان ۾ ڪو ٽيگ نه آڇڻ سان ان جي فهرست سائيٽ جي آڇيل ٻين ٽيگن سان شروع ٿئي ٿي.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>توهان جي تصديق کان پوءِ INI ايڊيٽر ذريعي چونڊيل سيٽنگن جي content.ini ۾ لکيو ويو.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ڪردار</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>ايڊيٽرن کي هي ٽيگ صرف تڏهن آڇيو ويندو آهي جڏهن سندن ڪو ڪردار اهو ڏئي.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>ڪردار اهو طئي نٿا ڪن ته ايڊيٽرن کي ڪهڙا ٽيگ آڇيا وڃن (سائيٽ جي چونڊ بند آهي).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ڪردار</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>پاليسي</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>هي ٽيگ ڏئي ٿي</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ٽيگ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ڪنهن به ڪردار وٽ customtag پاليسي ناهي.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ڪردار ۽ پاليسيون</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>هن ٽيگ لاءِ ڪو پري سيٽ ناهي.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>پري سيٽن جو انتظام ڪريو</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>استعمال</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects آبجيڪٽن ۾ %count استعمال.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>آخري اسڪين جي مواد ۾ استعمال ٿيل ناهي.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>اڃا استعمال جو اسڪين ناهي ٿيو.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>استعمال رپورٽ</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>لي آئوٽ ۽ متن</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ميڊيا</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ڊيٽا ۽ مواد</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>واپار ۽ مارڪيٽنگ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>ٻيا</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>ڪسٽم ٽيگن جي لائبريري جيڪي ايڊيٽر رچ ٽيڪسٽ ۾ وجهن ٿا. سائيٽ رسائي، ڪلاس خاصيت يا ڪردار لاءِ ٽيگ چالو يا بند ڪريو؛ محفوظ ٿيل مواد هميشه رينڊر ٿيندو ۽ سنواري سگهبو.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>واهپو</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ڳولا</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالت</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>فلٽر</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>خاندانَ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>سڀ (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ٽيگ، %on چالو</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date جي اسڪين موجب استعمال.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>نوعيت</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>سوئچ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases طور پڻ محفوظ</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ڊفالٽ سيٽ</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ڀروسي وارو</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>رضامندي</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>اسڪرپٽ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>بند ڪريو</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>چالو ڪريو</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ڪو به ٽيگ فلٽر سان نٿو ملي.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>هن سائيٽ رسائي ۾ لائبريري جو ڪو ٽيگ ناهي.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>سائيٽ لاءِ چونڊون</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>ايڊيٽرن کي آڇيل لائبريري ٽيگ</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>چونڊيل ڊفالٽ سيٽ، هتي چالو ۽ بند ڪيل ٽيگن سميت</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>هتي بند ڪيل ٽيگن کان سواءِ لائبريري جو هر ٽيگ</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>لائبريري جو ڪو ٽيگ نه</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>ايڊيٽرن کي صرف اهي ٽيگ آڇيو جيڪي سندن ڪردار ڏين (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>محفوظ ڪريو</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>شايع ٿيل مواد ڪهڙا ڪسٽم ٽيگ استعمال ڪري ٿو. اسڪين هر رچ ٽيڪسٽ جو موجوده ورزن پڙهي ٿو ۽ ڪجهه نٿو بدلي.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>هاڻي اسڪين ڪريو</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>استعمال</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>استعمال ٿيل ٽيگ</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count رچ ٽيڪسٽن مان</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>اڻڄاتل</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>استعمال ٿيل پر بند</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>ٽيگ جن جي content.ini تعريف نٿي ڪري</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>اهي سادي متن طور رينڊر ٿين ٿا: ڪا ايڪسٽينشن هٽائي وئي، يا نالو بدليو. عرف يا تعريف شامل ڪريو. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>استعمال ٿيل پر بند</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>محفوظ ٿيل مواد اڃا رينڊر ٿئي ٿو ۽ سنواري سگهجي ٿو؛ ايڊيٽرن کي صرف نئين مواد لاءِ هي ٽيگ هاڻي نٿا آڇيا وڃن. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ٽيگَ</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date تي اسڪين ٿيو.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>آبجيڪٽ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag جو عرف</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>لائبريري</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>بند ٿيل</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>مواد ڪو به ڪسٽم ٽيگ استعمال نٿو ڪري.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>اڃا ڪو اسڪين ناهي. هاڻي اسڪين ڪريو، يا ./console exp:customtag:scan --save هلايو.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>سائيٽ لاءِ چونڊون محفوظ ٿي ويون.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>اڻڄاتل لائبريري ٽيگ.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>سائيٽ لاءِ "لائبريري جو ڪو ٽيگ نه" هجڻ تي ڪو به ٽيگ اڪيلو چالو نٿو ڪري سگهجي. پهرين ڊفالٽ سيٽ يا سڀ ٽيگ چونڊيو.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag چالو آهي.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag بند آهي.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>مواد اسڪين ٿيو: %attributes رچ ٽيڪسٽ خاصيتون، ڪسٽم ٽيگن جا %uses استعمال.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>رپورٽ %file ۾ رکي نه سگهجي.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>استعمال</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>هڪ ڪلاس خاصيت چونڊيو.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag کي %attribute ۾ اجازت آهي.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag هاڻي %attribute ۾ نٿو آڇيو وڃي.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>پري سيٽ %id هٽايو ويو.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>پري سيٽ %id محفوظ ٿيو.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>پري سيٽ</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ڪجهه به نه لکيو ويو: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>سيٽنگن ۾ اڳ ۾ ئي اهو هو؛ ڪجهه به نه لکيو ويو.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file ۾ لکيو ويو.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ڪسٽم ٽيگ</translation>
     </message>
 </context>
 </TS>

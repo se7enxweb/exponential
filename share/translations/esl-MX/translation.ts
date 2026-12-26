@@ -17011,6 +17011,14 @@ Nota: los paquetes no serán desinstalados.</translation>
         <source>Encryption</source>
         <translation>Cifrado</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetas personalizadas</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Explora, previsualiza y activa o desactiva las etiquetas personalizadas del texto enriquecido.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -92882,6 +92890,632 @@ Gracias por la retroalimentación</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Se recibió su pedido %number. Sus detalles se guardan cifrados; léalos después de iniciar sesión: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Activada</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Desactivada</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>En el conjunto predeterminado</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Usada en el contenido</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Sin uso</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Todos los estados</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetas personalizadas</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Preajustes</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Un preajuste es un conjunto con nombre de valores de atributos de una etiqueta, como un recuadro de advertencia. Los editores lo encuentran junto a la etiqueta; el texto guardado conserva la etiqueta y sus valores, por lo que eliminar un preajuste no cambia ningún texto.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Configuración de</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Todos los accesos al sitio (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Mostrar</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Preajustes (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Solo la etiqueta %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Todos</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Preajuste</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etiqueta</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valores</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Aún no hay ningún preajuste.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Agregar o reemplazar un preajuste</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Clave</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Letras minúsculas, dígitos y guiones bajos; un identificador existente se reemplaza.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Rótulo</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Descripción</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Valores de atributos</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Un name=value por renglón, por ejemplo variant=warning. Cada valor se revisa contra su atributo.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Se guarda en content.ini de la configuración elegida. Se te pedirá verificar que eres tú antes de escribir cualquier cosa.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Guardar el preajuste</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Lo que se escribió</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activo</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Inactivo</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Vista previa en vivo</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Se muestra con las plantillas y las hojas de estilo del acceso al sitio. No se guarda nada.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Diseño de</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sí</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Texto dentro de la etiqueta</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Mostrar la vista previa</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Vista previa en modo claro</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Vista previa en modo oscuro</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Oscuro</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definición</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familia</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Desde</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Colocación</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>en línea</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloque</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>contiene: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Conjunto predeterminado</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Salidas</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>También se guarda como</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Fachada de consentimiento</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>De confianza</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Escribe HTML sin procesar; para guardarla se requiere customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributo</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Predeterminado</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obligatorio</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Activar y desactivar</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Desactivar para esta configuración</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Activar para esta configuración</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atributo de clase</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>permitida</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>no ofrecida</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Permitir aquí</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>No ofrecer aquí</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>A un atributo de clase sin lista se le ofrecen todas las etiquetas del sitio. Dejar de ofrecer una etiqueta en él inicia su lista con las demás etiquetas que ofrece el sitio.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Se escribe en content.ini de la configuración elegida por medio del editor de INI, después de que verifiques que eres tú.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roles</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>A los editores se les ofrece esta etiqueta solo cuando uno de sus roles la otorga.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Los roles no deciden qué etiquetas se ofrecen a los editores (la opción del sitio está desactivada).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rol</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Política</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Otorga esta etiqueta</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Etiqueta: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ningún rol tiene una política customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roles y políticas</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>No hay preajustes para esta etiqueta.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Administrar los preajustes</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Usos</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count usos en %objects objetos.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>No se usa en el contenido del último escaneo.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Aún no hay un escaneo de uso.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Reporte de uso</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Disposición y texto</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Datos y contenido</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Comercio y mercadotecnia</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Otros</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>La biblioteca de etiquetas personalizadas que los editores insertan en el texto enriquecido. Active o desactive una etiqueta para un acceso al sitio, un atributo de clase o un rol; el contenido guardado siempre se muestra y sigue siendo editable.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Uso</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Buscar</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrar</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familias</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Todas (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count etiquetas, %on activadas</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Usos según el escaneo del %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Categoría</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Interruptor</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>También se guarda como %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>conjunto predeterminado</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>de confianza</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>consentimiento</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Desactivar</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ninguna etiqueta coincide con el filtro.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Este acceso al sitio no tiene etiquetas de la biblioteca.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Opciones para el sitio</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Etiquetas de la biblioteca ofrecidas a los editores</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>El conjunto predeterminado seleccionado, con las etiquetas activadas y desactivadas aquí</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Todas las etiquetas de la biblioteca, excepto las desactivadas aquí</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ninguna etiqueta de la biblioteca</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ofrecer a los editores solo las etiquetas que otorgan sus roles (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Qué etiquetas personalizadas usa el contenido publicado. El escaneo lee la versión actual de cada texto enriquecido y no cambia nada.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Escanear ahora</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>usos</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>etiquetas usadas</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>de %count textos enriquecidos</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>desconocidas</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>usadas pero desactivadas</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Etiquetas que content.ini no define</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Se muestran como texto sin formato: una extensión que se eliminó o un nombre que cambió. Agrega un alias o la definición. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Usadas pero desactivadas</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Lo que está guardado se sigue mostrando y se puede editar; solo que ya no se ofrecen estas etiquetas a los editores para contenido nuevo. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Etiquetas</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Escaneado el %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objetos</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias de %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>biblioteca</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>desactivada</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>El contenido no usa ninguna etiqueta personalizada.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Aún no hay escaneo. Escanee ahora o ejecute ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Se guardaron las opciones para el sitio.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Etiqueta de biblioteca desconocida.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Con «Ninguna etiqueta de la biblioteca» para el sitio no se puede activar ninguna etiqueta sola. Elige primero el conjunto predeterminado o todas las etiquetas.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag está activada.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag está desactivada.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Se escaneó el contenido: %attributes atributos de texto enriquecido, %uses usos de etiquetas personalizadas.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>No se pudo conservar el reporte en %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Utilización</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Elige un atributo de clase.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag está permitida en %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ya no se ofrece en %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Se eliminó el preajuste %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Se guardó el preajuste %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Preajustes guardados</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>No se escribió nada: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>La configuración ya lo indicaba; no se escribió nada.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Escrito en %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetas personalizadas</translation>
     </message>
 </context>
 </TS>

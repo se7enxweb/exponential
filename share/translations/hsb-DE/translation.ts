@@ -15573,6 +15573,14 @@ Pokazka: pakety so njewotinstaluja.</translation>
         <source>Encryption</source>
         <translation>Koděrowanje</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Swójske tagi</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Přepytajće swójske tagi formatowaneho teksta, wobhladajće sej jich přehlad a zapińće abo wupińće je.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Waša skazanka %number je so přijała. Jeje podrobnosće so koděrowane zachowuja; čitajće je po přizjewjenju: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Zapinjene</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wupinjene</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>W standardnej sadźbje</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Wužiwane we wobsahu</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Njewužiwane</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Kóždy staw</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Swójske tagi</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Předdefinicije</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Předdefinicija je pomjenowana sadźba hódnotow atributow jednoho taga, na přikład warnowanski kašćik. Editorojo ju pódla taga namakaja; składowany tekst wobchowa tag a jeho hódnoty, tak zo wotstronjenje předdefinicije žadyn tekst njezměni.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Nastajenja za</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Kóždy přistup k sydłu (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Pokazać</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Předdefinicije (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Jenož tag %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Wšě</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Předdefinicija</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Hódnoty</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Wotstronić</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Hišće žana předdefinicija.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Předdefiniciju přidać abo narunać</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Małe pismiki, cyfry a podsmužki; eksistowacy ID so naruna.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Popisk</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Wopisanje</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Hódnoty atributow</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Jedna name=value na linku, na přikład variant=warning. Kóžda hódnota so přećiwo swojemu atributej přepruwuje.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Składuje so w content.ini wubranych nastajenjow. Prjedy hač so něšto pisa, dyrbiće potwjerdźić, zo sće wy to.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Předdefiniciju składować</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Štož je so napisało</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Zapinj.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Wupinjene</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Žiwy přehlad</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Zwobraznjene z předłohami a stilowymi łopjenami přistupa k sydłu. Ničo so njeskładuje.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design za</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Haj</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ně</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Tekst w tagu</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Přehlad pokazać</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Přehlad w swětłym modusu</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Swětły</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Přehlad w ćmowym modusu</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Ćmowy</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definicija</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Swójba</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Wot</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Zaměstnjenje</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>w lince</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>wobsahuje: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Standardna sadźba</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Wudaća</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Składowane tež jako</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Zastupnik za přizwolenje</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Dowěrny</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Pisa surowy HTML; za składowanje je customtag/trusted trěbne.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Družina</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>trěbne</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Zapinać a wupinać</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Za tute nastajenja wupinyć</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Za tute nastajenja zapinyć</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atribut klasy</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>dowolene</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>njeposkićene</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Tu dowolić</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Tu njeposkićeć</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Atributej klasy bjez lisćiny so kóždy tag sydła poskićuje. Hdyž so w nim tag njeposkićuje, započina so jeho lisćina z druhimi tagami, kotrež sydło poskićuje.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Po wašim potwjerdźenju přez INI-editor do content.ini wubranych nastajenjow napisane.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Róle</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Editorojo dóstanu tutón tag jenož, hdyž jedna z jich rólow jón dowoluje.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Róle njepostajeja, kotre tagi so editoram poskićuja (wólba za sydło je wupinjena).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Róla</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Zasada</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Dowoluje tutón tag</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Žana róla nima zasadu customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Róle a zasady</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Žana předdefinicija za tutón tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Předdefinicije zrjadować</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Wužiwanja</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count wužiwanjow w %objects objektach.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>W obsahu poslednjeho skenowanja njewužiwane.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Hišće žane skenowanje wužiwanja.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Rozprawa wo wužiwanju</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Wuhotowanje a tekst</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Medije</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Daty a wobsah</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Wikowanje a marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Druhe</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Knihownja swójskich tagow, kotrež editorojo do formatowaneho teksta zasadźeja. Zapińće abo wupińće tag za přistup k sydłu, atribut klasy abo rólu; składowany wobsah so přeco zwobraznja a hodźi so wobdźěłać.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Wužiwanje</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pytać</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staw</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Swójby</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Wšě (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tagow, %on zapinjenych</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Wužiwanja ze skenowanja %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Sorta</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Přepinač</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Składowane tež jako %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>standardna sadźba</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>dowěrny</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>přizwolenje</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Wupinyć</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Zapinyć</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Žadyn tag filtrej njewotpowěduje.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Tutón přistup k sydłu nima žadyn tag z knihownje.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Wólby za sydło</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tagi z knihownje, kotrež so editoram poskićuja</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Wubrana standardna sadźba z tagami, kotrež su so tu zapinyli a wupinyli</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Kóždy tag z knihownje, nimo tagow, kotrež su tu wupinjene</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Žadyn tag z knihownje</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Editoram jenož tagi poskićeć, kotrež jich róle dowoluja (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Składować</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Kotre swójske tagi wozjewjeny wobsah wužiwa. Skenowanje čita aktualnu wersiju kóždeho formatowaneho teksta a ničo njezměni.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Nětko skenować</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>wužiwanja</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>wužite tagi</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>z %count formatowanych tekstow</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>njeznate</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>wužiwane, ale wupinjene</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tagi, kotrež content.ini njedefinuje</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Zwobraznjeja so jako luty tekst: wotstronjene rozšěrjenje abo změnjene mjeno. Přidajće alias abo definiciju. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Wužiwane, ale wupinjene</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Štož je składowane, so dale zwobraznja a hodźi so wobdźěłać; editoram so tute tagi jenož hižo njeposkićuja za nowy wobsah. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tagi</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skenowane %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objekty</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias za %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>knihownja</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>wupinjene</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Wobsah žadyn swójski tag njewužiwa.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Hišće žane skenowanje. Skenujće nětko abo wuwjedźće ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filter</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Wólby za sydło su so składowali.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Njeznaty tag z knihownje.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Z "Žadyn tag z knihownje" za sydło njeda so jednotliwy tag zapinyć. Wubjerće najprjedy standardnu sadźbu abo kóždy tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag je zapinjeny.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag je wupinjeny.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Wobsah je so skenował: %attributes atributow formatowaneho teksta, %uses wužiwanjow swójskich tagow.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Rozprawa njeda so w %file składować.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Wužiwanje</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Wubjerće atribut klasy.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag je w %attribute dowoleny.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag so w %attribute hižo njeposkićuje.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Předdefinicija %id je so wotstroniła.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Předdefinicija %id je so składowała.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Předdefinicije</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ničo njeje so napisało: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Nastajenja su to hižo prajili; ničo njeje so napisało.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Do %file napisane.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Swójske tagi</translation>
     </message>
 </context>
 </TS>

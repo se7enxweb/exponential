@@ -1,0 +1,11 @@
+/*
+ * The page of the live preview of a library tag (customtag/preview, Setup > Custom tags): the site's own style sheets
+ * come first; this file only gives the frame the color scheme it shows (light or dark) with the system colors, so a
+ * design without a dark mode still shows the tags on a dark background. No colors of its own.
+ * Guide: doc/eng-us/features/6.0/custom-tag-admin.md ("Live preview")
+ */
+html.exp-customtag-preview { color-scheme: light; }
+html.exp-customtag-preview.is-dark { color-scheme: dark; }
+.exp-customtag-preview-body { margin: 0; background: Canvas; color: CanvasText; }
+.exp-customtag-preview-main { padding: 1rem; }
+.exp-customtag-preview-errors { margin: 0 0 1rem; padding: 0.5rem 1rem; border: 1px solid currentColor; font-size: 0.875rem; }

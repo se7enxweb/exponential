@@ -260,6 +260,7 @@ nginx mit PHP-FPM funktionieren weiter wie bisher.
 - [Die Custom-Tag-Bibliothek in der CI: Tests in Shards, WCAG 2.2 AA, Übersetzungen und ein 45.000-Tag-Rauchtest](custom-tag-bibliothek-ci.md)
 - [Der Custom-Tag-Katalog in den Editoren: Suche, Favoriten, Live-Vorschau, typisierte Felder, Einfügen mit Schrägstrich](custom-tag-editoren.md)
 - [Galerie und Roadmap der Custom Tags](custom-tag-galerie.md)
+- [Setup > Custom Tags: Katalog, Live-Vorschau, Schalten, Verwendung und Presets](custom-tag-verwaltung.md)
 - [Rich Text: Zeichen oberhalb von U+FFFF und TeX-Quelltext in benutzerdefinierten Tags](rich-text-zusatzzeichen-und-tex-quelltext.md)
 - [PDF-Export](pdf-export.md)
 - [RSS: Feeds für Apple Podcasts, eine seitenweise Feedliste und sicherere Exporte](rss-podcast-und-feed-liste.md)

@@ -15512,6 +15512,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>暗号化</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>カスタムタグ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>リッチテキストのカスタムタグを一覧表示、プレビューし、有効または無効に切り替えます。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88653,6 +88661,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>ご注文 %number を受け付けました。詳細は暗号化して保管されています。サインイン後にご確認ください: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>有効になっています</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>無効になっています</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>既定のセットに含まれる</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>コンテンツで使用中</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>未使用</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>すべての状態</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>カスタムタグ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>プリセット</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>プリセットは、警告ボックスのような、1つのタグの属性値に名前を付けた組み合わせです。編集者はタグの横で選べます。保存されるテキストにはタグとその値が残るため、プリセットを削除してもテキストは変わりません。</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>次の設定</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>すべてのサイトアクセス (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>表示</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>プリセット (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>タグ %tag のみ。</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>すべて</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>単一のプリセット</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>タグ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>値</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>プリセットはまだありません。</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>プリセットの追加または置換</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>小文字、数字、アンダースコアのみ。既存の id は置き換えられます。</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ラベル</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>説明</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>属性値</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>1行に1つの name=value を指定します (例: variant=warning)。各値は対応する属性に照らして確認されます。</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>選択した設定の content.ini に保存されます。何かを書き込む前に、本人確認が求められます。</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>プリセットを保存</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>書き込んだ内容</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ライブプレビュー</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>サイトアクセスのテンプレートとスタイルシートで表示しています。何も保存されません。</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>次のデザイン</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>はい</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>いいえ</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>タグ内のテキスト</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>プレビューを表示</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>ライトモードでプレビュー</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ライト</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>ダークモードでプレビュー</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ダーク</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>定義</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ファミリー</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>導入バージョン</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>配置</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>インライン</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ブロック</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>含むもの: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>既定のセット</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>出力</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>次の名前でも保存</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>同意前の代替表示</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>信頼済み</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>生の HTML を書き出します。保存するには customtag/trusted が必要です。</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>属性</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>種類</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>既定</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>必須</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>有効と無効の切り替え</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>この設定では無効にする</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>この設定では有効にする</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>クラス属性</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>許可</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>提供されない</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>ここで許可</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ここでは提供しない</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>一覧のないクラス属性には、サイトのすべてのタグが提供されます。そこでタグを提供しないようにすると、サイトが提供する他のタグで一覧が作成されます。</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>本人確認の後、INI エディターを使って、選択した設定の content.ini に書き込みました。</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ロール</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>いずれかのロールで許可されている場合にのみ、編集者にこのタグが提供されます。</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>ロールは編集者に提供するタグを決定しません (サイトのこの選択はオフです)。</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ロール名</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>ポリシー</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>このタグを許可</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>タグ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>customtag ポリシーを持つロールはありません。</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ロールとポリシー</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>このタグのプリセットはありません。</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>プリセットを管理</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>使用数</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects 件のオブジェクトで %count 回使用。</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>前回のスキャンのコンテンツでは使用されていません。</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>使用状況はまだスキャンされていません。</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>使用状況レポート</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>レイアウトとテキスト</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>メディア</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>データとコンテンツ</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>コマースとマーケティング</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>編集者がリッチテキストに挿入するカスタムタグのライブラリです。サイトアクセス、クラス属性、ロールごとにタグを有効または無効にできます。保存済みのコンテンツは常に表示され、編集もできます。</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>使用状況</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>検索</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状態</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>絞り込み</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ファミリー一覧</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>すべて (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>タグ %count 件、有効 %on 件</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date のスキャンによる使用数。</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>区分</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>切り替え</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>次の名前でも保存 %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>既定のセット</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>信頼済み</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>同意</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>スクリプト</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>無効にする</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>有効にする</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>フィルターに一致するタグはありません。</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>このサイトアクセスにはライブラリのタグがありません。</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>サイトの設定</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>編集者に提供するライブラリのタグ</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>厳選された既定のセット (ここで有効・無効にしたタグを反映)</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ここで無効にしたタグを除くすべてのライブラリのタグ</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ライブラリのタグなし</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>ロールが許可するタグだけを編集者に提供する (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>公開済みコンテンツで使われているカスタムタグです。スキャンは各リッチテキストの現在のバージョンを読み取り、何も変更しません。</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>今すぐスキャン</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>回使用</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>種類のタグを使用</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>リッチテキスト %count 件中</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>使用中だが無効</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini で定義されていないタグ</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>削除された拡張機能や変更された名前のため、プレーンテキストとして表示されます。別名か定義を追加してください。 %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>使用中だが無効</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>保存済みの内容は引き続き表示され、編集できます。新しいコンテンツでこれらのタグが編集者に提供されなくなるだけです。 %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>タグ一覧</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date にスキャンしました。</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>オブジェクト</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag の別名</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ライブラリ</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>コンテンツでカスタムタグは使われていません。</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>まだスキャンされていません。今すぐスキャンするか、./console exp:customtag:scan --save を実行してください。</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>サイトの設定を保存しました。</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>不明なライブラリのタグです。</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>サイトが「ライブラリのタグなし」の場合、タグを単独で有効にすることはできません。先に既定のセットかすべてのタグを選択してください。</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag を有効にしました。</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag を無効にしました。</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>コンテンツをスキャンしました: リッチテキスト属性 %attributes 件、カスタムタグの使用 %uses 回。</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>レポートを %file に保存できませんでした。</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>利用状況</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>クラス属性を選択してください。</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag は %attribute で許可されました。</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag は %attribute で提供されなくなりました。</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>プリセット %id を削除しました。</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>プリセット %id を保存しました。</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>プリセット</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>何も書き込まれませんでした: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>設定はすでにその内容です。何も書き込まれませんでした。</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file に書き込みました。</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>カスタムタグ</translation>
     </message>
 </context>
 </TS>

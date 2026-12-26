@@ -15573,6 +15573,14 @@ Hiweis: D'Packagen ginn net desinstalléiert.</translation>
         <source>Encryption</source>
         <translation>Verschlësselung</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Personaliséiert Tags</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Kuckt Iech déi personaliséiert Tags vum formatéierten Text duerch, kuckt d'Virschau a schalt se un oder aus.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Är Bestellung %number ass ukomm. Hir Detailer gi verschlësselt gehalen; liest se, nodeems Dir Iech ugemellt hutt: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Ageschalt</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ausgeschalt</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Am Standard-Set</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Am Inhalt benotzt</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Net benotzt</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>All Zoustand</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Personaliséiert Tags</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Virastellungen</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Eng Virastellung ass eng benannt Sammlung vun Attributwäerter vun engem Tag, z. B. en Warnhiweis. Editeure fannen se nieft dem Tag; de gespäicherten Text behält den Tag a seng Wäerter, dofir ännert d'Ewechhuele vun enger Virastellung keen Text.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Astellunge vun</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>All Site-Zougang (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Weisen</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Virastellungen (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Nëmmen den Tag %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alles</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Virastellung</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Wäerter</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ewechhuelen</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Nach keng Virastellung.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Virastellung derbäisetzen oder ersetzen</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Kleng Buschtawen, Zifferen an Ënnerstrécher; eng existent ID gëtt ersat.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etikett</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beschreiwung</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Attributwäerter</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Ee name=value pro Zeil, z. B. variant=warning. All Wäert gëtt géint säin Attribut gepréift.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Gespäichert an content.ini vun de gewielten Astellungen. Dir gitt gefrot ze bestätegen, datt Dir et sidd, ier eppes geschriwwe gëtt.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Virastellung späicheren</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Wat geschriwwe gouf</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Un</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Aus</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Live-Virschau</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Mat de Schablounen an de Stylesheets vum Site-Zougang gerendert. Et gëtt näischt gespäichert.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design vun</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Jo</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nee</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Text am Tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Virschau weisen</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Virschau am helle Modus</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Hell</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Virschau am däischtere Modus</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Däischter</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definitioun</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Famill</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Zënter</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Placéierung</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>an der Zeil</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>als Block</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>enthält: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Standard-Set</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ausgaben</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Och gespäichert als</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Zoustëmmungs-Fassad</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Vertraut</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Schreift rouen HTML; fir en ze späichere brauch een customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>erfuerderlech</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Un- an ausschalten</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Fir dës Astellungen ausschalten</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Fir dës Astellungen uschalten</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klassenattribut</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>erlaabt</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>net ugebueden</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Hei erlaben</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Hei net ubidden</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>E Klassenattribut ouni Lëscht kritt all Tags vun der Säit ugebueden. Wann een Tag do net ugebuede gëtt, fänkt seng Lëscht mat den aneren Tags un, déi d'Säit ubitt.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>An content.ini vun de gewielten Astellunge mam INI-Editeur geschriwwen, nodeems Dir bestätegt hutt, datt Dir et sidd.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rollen</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Editeure kréien dësen Tag nëmmen ugebueden, wann eng vun hire Rollen en erlaabt.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>D'Rolle leeën net fest, wéi eng Tags den Editeuren ugebuede ginn (d'Wiel fir d'Säit ass aus).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Roll</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Richtlinn</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Erlaabt dësen Tag</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Keng Roll huet eng customtag-Richtlinn.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rollen a Richtlinnen</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Keng Virastellung fir dësen Tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Virastellunge verwalten</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Benotzungen</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count Benotzungen an %objects Objeten.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Net am Inhalt vum leschte Scan benotzt.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Nach kee Benotzungs-Scan.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Benotzungsbericht</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Mise en page an Text</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Medien</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Daten an Inhalt</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Commerce a Marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Aneres</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>D'Bibliothéik vu personaliséierten Tags, déi Editeuren a formatéierten Text asetzen. Schalt en Tag fir e Site-Zougang, e Klassenattribut oder eng Roll un oder aus; gespäicherten Inhalt gëtt ëmmer gewisen a bleift editéierbar.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Benotzung</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Sichen</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Zoustand</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filteren</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Famillen</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Alles (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count Tags, %on ageschalt</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Benotzungen aus dem Scan vum %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Aart</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Schalter</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Och gespäichert als %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>Standard-Set</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>vertraut</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>Zoustëmmung</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>Skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Ausschalten</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Uschalten</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Keen Tag passt zum Filter.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Dëse Site-Zougang huet keen Tag aus der Bibliothéik.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Wiel fir d'Säit</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tags aus der Bibliothéik, déi den Editeuren ugebuede ginn</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Dat ausgewielt Standard-Set, mat den hei un- an ausgeschaltenen Tags</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>All Tag aus der Bibliothéik, ausser deenen hei ausgeschaltenen</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Keen Tag aus der Bibliothéik</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Editeuren nëmmen d'Tags ubidden, déi hir Rollen erlaben (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Späicheren</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Wéi eng personaliséiert Tags de publizéierten Inhalt benotzt. De Scan liest déi aktuell Versioun vun all formatéiertem Text an ännert näischt.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Elo scannen</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>Benotzungen</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>benotzt Tags</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>vun %count formatéierten Texter</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>onbekannt</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>benotzt, awer ausgeschalt</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tags, déi content.ini net definéiert</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Si ginn als einfachen Text gewisen: eng ewechgeholl Extensioun oder en geännerten Numm. Setzt en Alias oder d'Definitioun derbäi. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Benotzt, awer ausgeschalt</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Wat gespäichert ass, gëtt nach gewisen a bleift editéierbar; Editeure kréien dës Tags just net méi fir neien Inhalt ugebueden. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tags</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Gescannt den %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objeten</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>Alias vu %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>Bibliothéik</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ausgeschalt</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Den Inhalt benotzt kee personaliséierten Tag.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Nach kee Scan. Scannt elo oder féiert ./console exp:customtag:scan --save aus.</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>D'Wiel fir d'Säit gouf gespäichert.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Onbekannten Tag aus der Bibliothéik.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Mat „Keen Tag aus der Bibliothéik“ fir d'Säit kann keen Tag eenzel ageschalt ginn. Wielt fir d'éischt d'Standard-Set oder all Tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ass ageschalt.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ass ausgeschalt.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Den Inhalt gouf gescannt: %attributes formatéiert Textattributer, %uses Benotzunge vu personaliséierten Tags.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>De Bericht konnt net an %file gehale ginn.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Benotzung</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Wielt e Klassenattribut.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ass an %attribute erlaabt.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag gëtt an %attribute net méi ugebueden.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>D'Virastellung %id gouf ewechgeholl.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>D'Virastellung %id gouf gespäichert.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Virastellungen</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Näischt gouf geschriwwen: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>D'Astellungen hunn dat scho gesot; näischt gouf geschriwwen.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done An %file geschriwwen.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Personaliséiert Tags</translation>
     </message>
 </context>
 </TS>

@@ -283,6 +283,7 @@ nginx with PHP-FPM keep working as before.
 - [The custom tag library in CI: sharded tests, WCAG 2.2 AA, translations and a 45,000-tag smoke test](custom-tag-library-ci.md)
 - [The custom tag catalog in the editors: search, favorites, live preview, typed widgets, slash insert](custom-tag-editors.md)
 - [The custom tag gallery and roadmap](custom-tag-gallery.md)
+- [Setup > Custom tags: catalog, live previews, switching, usage and presets](custom-tag-admin.md)
 - [Rich text: characters above U+FFFF and TeX source in custom tags](rich-text-supplementary-characters-and-tex-source.md)
 - [PDF export](pdf-export.md)
 - [RSS: Apple Podcasts feeds, a paged feed list and safer exports](rss-podcast-and-feed-list.md)

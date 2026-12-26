@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>စာဝှက်ခြင်း</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>စိတ်ကြိုက်တဂ်များ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>စာသားကြွယ်၏ စိတ်ကြိုက်တဂ်များကို ကြည့်ရှုပါ၊ အစမ်းကြည့်ပါ၊ ဖွင့်ပါ သို့မဟုတ် ပိတ်ပါ။</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>သင့်အော်ဒါ %number ကို လက်ခံရရှိပါပြီ။ ၎င်း၏ အသေးစိတ်များကို စာဝှက်၍ သိမ်းထားသည်၊ ဝင်ရောက်ပြီးနောက် ဖတ်ပါ: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ဖွင့်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ပိတ်ထားသည်</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>မူလအစုထဲတွင်</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>အကြောင်းအရာတွင် သုံးထားသည်</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>မသုံးထားပါ</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>အခြေအနေအားလုံး</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>စိတ်ကြိုက်တဂ်များ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက်များ</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက်ဆိုသည်မှာ တဂ်တစ်ခု၏ ဂုဏ်ရည်တန်ဖိုးများကို အမည်ပေးထားသော အစုဖြစ်သည်၊ ဥပမာ သတိပေးအကွက်။ တည်းဖြတ်သူများသည် ၎င်းကို တဂ်ဘေးတွင် တွေ့နိုင်သည်။ သိမ်းထားသောစာသားသည် တဂ်နှင့် ၎င်း၏တန်ဖိုးများကို ဆက်ထားသဖြင့် ကြိုတင်သတ်မှတ်ချက်ကို ဖယ်ရှားလျှင် စာသား မပြောင်းလဲပါ။</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>ဆက်တင်များ -</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>ဆိုက်ဝင်ရောက်မှုအားလုံး (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ပြရန်</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက်များ (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag တဂ်သာ။</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>အားလုံး</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက်</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>တဂ်</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>တန်ဖိုးများ</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ဖယ်ရှားရန်</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက် မရှိသေးပါ။</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက် ထည့်ရန် သို့မဟုတ် အစားထိုးရန်</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>အိုင်ဒီ</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>စာလုံးသေး၊ ဂဏန်းနှင့် အောက်မျဉ်းများ၊ ရှိပြီးသား အိုင်ဒီကို အစားထိုးမည်။</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>အညွှန်း</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>ဖော်ပြချက်</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ဂုဏ်ရည်တန်ဖိုးများ</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>တစ်ကြောင်းလျှင် name=value တစ်ခု၊ ဥပမာ variant=warning။ တန်ဖိုးတိုင်းကို ၎င်း၏ဂုဏ်ရည်နှင့် စစ်ဆေးသည်။</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ရွေးထားသောဆက်တင်များ၏ content.ini တွင် သိမ်းသည်။ မည်သည့်အရာမျှ မရေးမီ သင်ဖြစ်ကြောင်း အတည်ပြုရန် မေးပါမည်။</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက်ကို သိမ်းရန်</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>ရေးခဲ့သည့်အရာ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ဖွင့်</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ပိတ်</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>တိုက်ရိုက်အစမ်းကြည့်ရှုမှု</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>ဆိုက်ဝင်ရောက်မှု၏ ပုံစံပြားများနှင့် စတိုင်ဖိုင်များဖြင့် ပြထားသည်။ မည်သည့်အရာမျှ မသိမ်းပါ။</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ဒီဇိုင်း -</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ဟုတ်ကဲ့</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>မဟုတ်ပါ</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>တဂ်အတွင်းရှိ စာသား</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>အစမ်းကြည့်ရှုမှုကို ပြရန်</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>အလင်းမုဒ်ဖြင့် အစမ်းကြည့်ရန်</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>အလင်း</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>အမှောင်မုဒ်ဖြင့် အစမ်းကြည့်ရန်</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>အမှောင်</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>အဓိပ္ပာယ်သတ်မှတ်ချက်</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>မိသားစု</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>စတင်သည့်အချိန်</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>နေရာချထားမှု</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>စာကြောင်းအတွင်း</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ဘလောက်</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ပါဝင်သည် - %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>မူလအစု</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>အထွက်များ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>ဤအမည်ဖြင့်လည်း သိမ်းသည်</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>သဘောတူညီချက် အကာ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>ယုံကြည်ရသော</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML အကြမ်းကို ရေးသည်၊ သိမ်းရန် customtag/trusted လိုအပ်သည်။</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ဂုဏ်ရည်</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>အမျိုးအစား</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>မူလ</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>လိုအပ်သည်</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ဖွင့်ရန်နှင့် ပိတ်ရန်</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ဤဆက်တင်များအတွက် ပိတ်ရန်</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ဤဆက်တင်များအတွက် ဖွင့်ရန်</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>အတန်းအစား ဂုဏ်ရည်</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ခွင့်ပြုထားသည်</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>မကမ်းလှမ်းပါ</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>ဤနေရာတွင် ခွင့်ပြုရန်</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ဤနေရာတွင် မကမ်းလှမ်းရန်</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>စာရင်းမရှိသော အတန်းအစား ဂုဏ်ရည်တွင် ဆိုက်၏ တဂ်အားလုံးကို ကမ်းလှမ်းသည်။ ၎င်းတွင် တဂ်တစ်ခုကို မကမ်းလှမ်းလျှင် ဆိုက်ကမ်းလှမ်းသော အခြားတဂ်များဖြင့် စာရင်းစတင်သည်။</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>သင်ဖြစ်ကြောင်း အတည်ပြုပြီးနောက် INI တည်းဖြတ်ကိရိယာမှတစ်ဆင့် ရွေးထားသောဆက်တင်များ၏ content.ini တွင် ရေးပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>အခန်းကဏ္ဍများ</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>တည်းဖြတ်သူ၏ အခန်းကဏ္ဍတစ်ခုခုက ခွင့်ပြုမှသာ ဤတဂ်ကို ကမ်းလှမ်းသည်။</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>တည်းဖြတ်သူများအား မည်သည့်တဂ် ကမ်းလှမ်းမည်ကို အခန်းကဏ္ဍများက မဆုံးဖြတ်ပါ (ဆိုက်အတွက် ဤရွေးချယ်မှု ပိတ်ထားသည်)။</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>အခန်းကဏ္ဍ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>မူဝါဒ</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ဤတဂ်ကို ခွင့်ပြုသည်</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>တဂ် - %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>မည်သည့်အခန်းကဏ္ဍတွင်မျှ customtag မူဝါဒ မရှိပါ။</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>အခန်းကဏ္ဍများနှင့် မူဝါဒများ</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ဤတဂ်အတွက် ကြိုတင်သတ်မှတ်ချက် မရှိပါ။</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက်များကို စီမံရန်</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>အသုံးပြုမှုများ</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>အရာဝတ္ထု %objects ခုတွင် အသုံးပြုမှု %count ကြိမ်။</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>နောက်ဆုံးစကင်န်၏ အကြောင်းအရာတွင် မသုံးထားပါ။</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>အသုံးပြုမှု စကင်န် မလုပ်ရသေးပါ။</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>အသုံးပြုမှု အစီရင်ခံစာ</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>အပြင်အဆင်နှင့် စာသား</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>မီဒီယာ</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ဒေတာနှင့် အကြောင်းအရာ</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>ကုန်သွယ်မှုနှင့် ဈေးကွက်ရှာဖွေရေး</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>အခြား</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>တည်းဖြတ်သူများ စာသားကြွယ်ထဲသို့ ထည့်သည့် စိတ်ကြိုက်တဂ် စာကြည့်တိုက်။ ဆိုက်ဝင်ရောက်မှု၊ အတန်းအစား ဂုဏ်ရည် သို့မဟုတ် အခန်းကဏ္ဍအတွက် တဂ်ကို ဖွင့်ပါ သို့မဟုတ် ပိတ်ပါ။ သိမ်းထားသော အကြောင်းအရာသည် အမြဲပြသပြီး ဆက်လက်တည်းဖြတ်နိုင်သည်။</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>အသုံးပြုမှု</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ရှာဖွေရန်</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>အခြေအနေ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>စစ်ထုတ်ရန်</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>မိသားစုများ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>အားလုံး (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>တဂ် %count ခု၊ ဖွင့်ထားသည် %on ခု</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date စကင်န်မှ အသုံးပြုမှုများ။</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>အမျိုးကွဲ</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>ခလုတ်</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases အဖြစ်လည်း သိမ်းသည်</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>မူလအစု</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ယုံကြည်ရသော</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>သဘောတူညီချက်</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>စခရစ်</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ပိတ်ရန်</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ဖွင့်ရန်</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>စစ်ထုတ်မှုနှင့် ကိုက်ညီသော တဂ် မရှိပါ။</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ဤဆိုက်ဝင်ရောက်မှုတွင် စာကြည့်တိုက်တဂ် မရှိပါ။</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>ဆိုက်အတွက် ရွေးချယ်မှုများ</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>တည်းဖြတ်သူများအား ကမ်းလှမ်းသော စာကြည့်တိုက်တဂ်များ</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>ရွေးစုထားသော မူလအစု၊ ဤနေရာတွင် ဖွင့်ထားသော၊ ပိတ်ထားသော တဂ်များနှင့်အတူ</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ဤနေရာတွင် ပိတ်ထားသည်များမှလွဲ၍ စာကြည့်တိုက်တဂ်အားလုံး</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>စာကြည့်တိုက်တဂ် မထားပါ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>တည်းဖြတ်သူများအား ၎င်းတို့၏ အခန်းကဏ္ဍများ ခွင့်ပြုသော တဂ်များသာ ကမ်းလှမ်းရန် (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>သိမ်းရန်</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ထုတ်ဝေထားသော အကြောင်းအရာ မည်သည့်စိတ်ကြိုက်တဂ်များ သုံးသည်။ စကင်န်သည် စာသားကြွယ်တိုင်း၏ လက်ရှိဗားရှင်းကို ဖတ်ပြီး မည်သည့်အရာမျှ မပြောင်းပါ။</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ယခု စကင်န်လုပ်ရန်</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>အသုံးပြုမှုများ</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>သုံးထားသော တဂ်များ</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>စာသားကြွယ် %count ခုအနက်</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>မသိ</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>သုံးထားသော်လည်း ပိတ်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini တွင် မသတ်မှတ်ထားသော တဂ်များ</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>၎င်းတို့ကို ရိုးရိုးစာသားအဖြစ် ပြသည် - ဖယ်ရှားထားသော တိုးချဲ့မှု သို့မဟုတ် ပြောင်းသွားသော အမည်။ အမည်ပွား သို့မဟုတ် သတ်မှတ်ချက် ထည့်ပါ။ %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>သုံးထားသော်လည်း ပိတ်ထားသည်</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>သိမ်းထားသည်များကို ပြသဆဲဖြစ်ပြီး တည်းဖြတ်နိုင်ဆဲဖြစ်သည်။ အကြောင်းအရာအသစ်အတွက်သာ ဤတဂ်များကို မကမ်းလှမ်းတော့ပါ။ %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>တဂ်များ</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date တွင် စကင်န်လုပ်ခဲ့သည်။</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>အရာဝတ္ထုများ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag ၏ အမည်ပွား</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>စာကြည့်တိုက်</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ပိတ်ထားသော</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>အကြောင်းအရာတွင် စိတ်ကြိုက်တဂ် မသုံးထားပါ။</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>စကင်န် မရှိသေးပါ။ ယခု စကင်န်လုပ်ပါ သို့မဟုတ် ./console exp:customtag:scan --save ကို လုပ်ဆောင်ပါ။</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>ဆိုက်အတွက် ရွေးချယ်မှုများကို သိမ်းပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>မသိသော စာကြည့်တိုက်တဂ်။</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>ဆိုက်အတွက် "စာကြည့်တိုက်တဂ် မထားပါ" ဖြစ်နေလျှင် တဂ်တစ်ခုတည်းကို ဖွင့်၍မရပါ။ မူလအစု သို့မဟုတ် တဂ်အားလုံးကို အရင်ရွေးပါ။</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ကို ဖွင့်ထားသည်။</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ကို ပိတ်ထားသည်။</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>အကြောင်းအရာကို စကင်န်လုပ်ပြီးပါပြီ - စာသားကြွယ် ဂုဏ်ရည် %attributes ခု၊ စိတ်ကြိုက်တဂ် အသုံးပြုမှု %uses ကြိမ်။</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>အစီရင်ခံစာကို %file တွင် မသိမ်းနိုင်ခဲ့ပါ။</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>အသုံးပြုပုံ</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>အတန်းအစား ဂုဏ်ရည်တစ်ခု ရွေးပါ။</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ကို %attribute တွင် ခွင့်ပြုထားသည်။</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ကို %attribute တွင် မကမ်းလှမ်းတော့ပါ။</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက် %id ကို ဖယ်ရှားပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>ကြိုတင်သတ်မှတ်ချက် %id ကို သိမ်းပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ကြိုတင်သတ်မှတ်အစုများ</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>မည်သည့်အရာမျှ မရေးခဲ့ပါ - %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ဆက်တင်များတွင် ထိုအတိုင်း ရှိပြီးသားဖြစ်သည်၊ မည်သည့်အရာမျှ မရေးခဲ့ပါ။</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file တွင် ရေးပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>စိတ်ကြိုက်တဂ်များ</translation>
     </message>
 </context>
 </TS>
