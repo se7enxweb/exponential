@@ -1479,6 +1479,7 @@ return array(
       'expCustomTagManifest'                                         => 'kernel/classes/customtags/expcustomtagmanifest.php',
       'expCustomTagRegistry'                                         => 'kernel/classes/customtags/expcustomtagregistry.php',
       'expCustomTagRenderer'                                         => 'kernel/classes/customtags/expcustomtagrenderer.php',
+      'expCustomTagHeadings'                                         => 'kernel/classes/customtags/expcustomtagheadings.php',
       'expCustomTagScaffold'                                         => 'kernel/classes/customtags/expcustomtagscaffold.php',
       'expCustomTagScanner'                                          => 'kernel/classes/customtags/expcustomtagscanner.php',
       'expCustomTagTranslations'                                     => 'kernel/classes/customtags/expcustomtagtranslations.php',
