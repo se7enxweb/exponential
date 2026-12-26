@@ -34364,7 +34364,7 @@ e3fe4cecdb270b2345f1f8664e1473b9  share/translations-customtags/aka-GH/translati
 1fdb4c77fb5d22dc38b1cba6d1b4e13f  share/translations-customtags/asm-IN/translation.ts
 e4f1db7c72b12f927fc3c49732e63df3  share/translations-customtags/ast-ES/translation.ts
 996eaa4bf879dac152f887cd113cf55a  share/translations-customtags/aze-AZ/translation.ts
-6538feb226f57dd0c6556546e797c881  share/translations-customtags/bam-ML/translation.ts
+5ddce7d18feb45a863818dccad53120e  share/translations-customtags/bam-ML/translation.ts
 03ec6a4316fafdd5619977d77c825bae  share/translations-customtags/bel-BY/translation.ts
 ad734ce36a17e2d8c377f19bf2f8530d  share/translations-customtags/ben-BD/translation.ts
 88464d0efe494362ddef4dd5e9a87f47  share/translations-customtags/bho-IN/translation.ts
@@ -34383,7 +34383,7 @@ b0ae62fc5e5d812af24155183bd5c852  share/translations-customtags/cro-HR/translati
 269dd564a6f5440e452382f12528a4cc  share/translations-customtags/cym-GB/translation.ts
 c22ce5465a1536e784d6a6da24d70542  share/translations-customtags/cze-CZ/translation.ts
 4f70a7b283c4b630495eb2166ed6cfbc  share/translations-customtags/dan-DK/translation.ts
-09a90f1fc36529407157c0c3e0630ba4  share/translations-customtags/div-MV/translation.ts
+bce607768be42c9581c78760f56d327d  share/translations-customtags/div-MV/translation.ts
 520232983394e0cd4e15cf833518fc9b  share/translations-customtags/doi-IN/translation.ts
 ddf4d04ee28ad7c7846151f044a949da  share/translations-customtags/dsb-DE/translation.ts
 c825627cfdea4ed5eeb00969d105dc3b  share/translations-customtags/dut-NL/translation.ts
@@ -34407,7 +34407,7 @@ cf20f614429d8dc52b79e16e57021f0d  share/translations-customtags/fin-FI/translati
 f64d781c736006cb6ddc13e62e26a729  share/translations-customtags/ful-SN/translation.ts
 37d519e9109e1fb36c8e4e1b0780204d  share/translations-customtags/ger-DE/translation.ts
 6df13d77851ca05a7d2b0a4007f46c44  share/translations-customtags/gla-GB/translation.ts
-2cc12c1b476339809965375181042094  share/translations-customtags/gle-IE/translation.ts
+d4991398ea5cc1ad73a0f716e6e9cf84  share/translations-customtags/gle-IE/translation.ts
 ecec10f69e24855eb493e621cb3c5193  share/translations-customtags/glg-ES/translation.ts
 5324b96e4dec74d47e92d3c36a47b965  share/translations-customtags/grn-PY/translation.ts
 bb40e60402e0941b80c094813f7e4254  share/translations-customtags/guj-IN/translation.ts
@@ -34426,7 +34426,7 @@ aa1393bc10a2462b391f754cc38aff4a  share/translations-customtags/ibo-NG/translati
 faa7821edc9e39ff68d6656ef8abe1aa  share/translations-customtags/jav-ID/translation.ts
 0dba3c3848547c9289c7c37115464258  share/translations-customtags/jpn-JP/translation.ts
 8659f08460d707897b440c1671af92b0  share/translations-customtags/kab-DZ/translation.ts
-3dc4e96a445931d09dd81aaec6b32087  share/translations-customtags/kal-GL/translation.ts
+1a11a8ccff408147f6ebceb4fe573852  share/translations-customtags/kal-GL/translation.ts
 7218d26274b18009a0fb13c4907da204  share/translations-customtags/kan-IN/translation.ts
 c175e62de7b69ea331e167a35a3137db  share/translations-customtags/kas-IN/translation.ts
 ebbe791e1572e4b8b50888a7b704135e  share/translations-customtags/kat-GE/translation.ts
@@ -34445,7 +34445,7 @@ c5aa0e02465237bdd67fe75701fc0de7  share/translations-customtags/lat-VA/translati
 0df258c62bb113a96b14bc7fc7aa0a0a  share/translations-customtags/lin-CD/translation.ts
 6f6ba018513c331c4a1f46a65f607ce6  share/translations-customtags/lit-LT/translation.ts
 fff3083dc345803774428e393559c5ef  share/translations-customtags/ltz-LU/translation.ts
-98c4a0139b3d817200187d2a8f682510  share/translations-customtags/lug-UG/translation.ts
+0757ab89e871ac4a65d513d5e73f5d26  share/translations-customtags/lug-UG/translation.ts
 3c3cbf71eaa2fb9300ed1425b51106ea  share/translations-customtags/mai-IN/translation.ts
 139dead9231a9abb922f204ad2626087  share/translations-customtags/mal-IN/translation.ts
 6c754497a79d337c8c89a88e3a7ee80f  share/translations-customtags/mar-IN/translation.ts
@@ -34463,7 +34463,7 @@ c6ae7ad4a551aee900d03818243bea8a  share/translations-customtags/nor-NO/translati
 bef015aff1b8bcc1d45a5d998d151024  share/translations-customtags/oci-FR/translation.ts
 edea9510748c98a845d89e55db1c5345  share/translations-customtags/ori-IN/translation.ts
 dd3fcc61c2c570bae4b047918cf32e53  share/translations-customtags/orm-ET/translation.ts
-37517f9a23b03c06472a7ecb99810c79  share/translations-customtags/pan-IN/translation.ts
+7c33b320b7343a89c5539ff9b3ed8193  share/translations-customtags/pan-IN/translation.ts
 3037118958f65d2f26062f1ade5af045  share/translations-customtags/pcm-NG/translation.ts
 d8b81a8733795a5acec75c74232172e0  share/translations-customtags/pnb-PK/translation.ts
 13a8dcb2fbae47c3de163547ba3b57fd  share/translations-customtags/pol-PL/translation.ts
@@ -34484,7 +34484,7 @@ d89ee16f95479c73b06aee95cefb803e  share/translations-customtags/slk-SK/translati
 a339fc6f44f117b0434666b4a06f0ec0  share/translations-customtags/sme-NO/translation.ts
 fd2845e0aa0b30bf97f38437cc3ef954  share/translations-customtags/sna-ZW/translation.ts
 db34672df14eec3cfc448ad21dfbe8db  share/translations-customtags/snd-PK/translation.ts
-c04dc4b4f3bada97f95143c01b60222c  share/translations-customtags/som-SO/translation.ts
+3e8b2e70476de194e5dbee234f0a5dfa  share/translations-customtags/som-SO/translation.ts
 d3e6d212162b66441a6a767547d8f531  share/translations-customtags/sqi-AL/translation.ts
 392b3e194114dbed8de6a1cb105ea100  share/translations-customtags/srp-RS/translation.ts
 913a1f275a43d99426b0dd83e4ec34be  share/translations-customtags/sun-ID/translation.ts
@@ -34506,7 +34506,7 @@ d5319ba54ff987586467e5b1611caa67  share/translations-customtags/uig-CN/translati
 349e3a3fd643eb0b881282857ad622fb  share/translations-customtags/untranslated/translation.ts
 2f4890f64c1d5cfa7ad039ec42779840  share/translations-customtags/urd-PK/translation.ts
 039eb6ae6afa8404d5206ef2dd7eb3d6  share/translations-customtags/uzb-UZ/translation.ts
-4359427dab23bcb3c5a85610ee384fda  share/translations-customtags/vie-VN/translation.ts
+15163555c74aad94ac71ee25eb3a5375  share/translations-customtags/vie-VN/translation.ts
 57d9fc8b81abb93de775f7cc737d36bf  share/translations-customtags/wol-SN/translation.ts
 dd7359fe4f0a66091a31f9a72ab9f09b  share/translations-customtags/xho-ZA/translation.ts
 adc8e06592e357c340e5e8fda9ace01c  share/translations-customtags/yid-US/translation.ts
