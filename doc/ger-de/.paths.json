@@ -3778,6 +3778,7 @@
     "funktionen/6.0/couchdb-treiber.md": "features/6.0/couchdb-driver.md",
     "funktionen/6.0/cronjobs-in-der-konsole.md": "features/6.0/cronjobs-console.md",
     "funktionen/6.0/cronjobs-pausieren.md": "features/6.0/cronjob-pause.md",
+    "funktionen/6.0/custom-tag-bibliothek-ci.md": "features/6.0/custom-tag-library-ci.md",
     "funktionen/6.0/custom-tag-bibliothek.md": "features/6.0/custom-tag-library.md",
     "funktionen/6.0/custom-tag-editoren.md": "features/6.0/custom-tag-editors.md",
     "funktionen/6.0/custom-tag-galerie.md": "features/6.0/custom-tag-gallery.md",

@@ -307,6 +307,10 @@ Outputs[]=email
   `tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php`.
 - The input checks of §13 hold: a missing required value, a value of the wrong type and an unknown attribute are
   refused for a new tag, and a stored tag is kept unchanged.
+- Its family's gallery page passes axe-core's WCAG 2.2 AA rules in light and dark mode, its `Label`, `Description`
+  and `AttributeLabel[]` are translated in every required locale, and the library still passes the 45,000-tag smoke
+  test. CI runs all of it in its own workflow, for the changed families on a pull request and for the whole library
+  every night: see [The custom tag library in CI](../features/6.0/custom-tag-library-ci.md).
 
 ## 12. The stored form (ezxml)
 
