@@ -34,8 +34,31 @@ Redakteure, die das Element bearbeiten dürfen.
    wieder heraus.
 6. Klicken Sie auf **Zur Veröffentlichung schicken** und prüfen Sie das Ergebnis auf der Website mit **Vorschau**.
 
+## Mit dem Custom-Tag-Katalog (6.0.15)
+
+Wo die Website den Katalog eingeschaltet hat (der Standard in 6.0.15), öffnet **Custom tag** statt der Liste einen
+Katalog, in jedem Editor (TinyMCE 3, TinyMCE 8 und der Tiptap-Editor):
+
+![Der Custom-Tag-Katalog](../../../eng-us/images/customtags/editor-catalog-light-960x2.png)
+
+1. Tippen Sie einige Buchstaben vom Namen des Tags oder wofür es dient, oder wählen Sie über der Liste eine Familie,
+   **Favoriten** oder **Zuletzt verwendet**. Die Vorschau rechts zeigt das markierte Tag so, wie es aussehen wird.
+2. Klicken Sie auf das Tag oder drücken Sie die Eingabetaste. Der Stern an einem Tag nimmt es in Ihre Favoriten auf.
+3. Füllen Sie das Formular aus: Jedes Feld passt zu seinem Wert (eine Liste, ein Datum, eine Farbe, ein
+   Kontrollkästchen). Für einen Verweis auf einen Inhalt tippen Sie einen Teil seines Namens oder seine Knoten-ID in
+   das Feld und wählen ihn aus den Treffern; eine Karte zeigt, was Sie gewählt haben.
+4. Klicken Sie auf **Einfügen**. Um das Tag später zu ändern, klicken Sie hinein und wählen **Edit custom tag**: Das
+   Formular öffnet sich mit seinen Werten; klicken Sie auf **Übernehmen**.
+
+Abkürzung: Tippen Sie `/` am Anfang einer leeren Zeile, um den Katalog ohne Maus zu öffnen. Innerhalb eines Custom
+Tags bietet der Katalog nur die Tags an, die dort stehen dürfen.
+
+![Das Formular eines Tags mit seiner Live-Vorschau](../../../eng-us/images/customtags/editor-form-light-960x2.png)
+
 ## Was schiefgehen kann
 
+- **Der Katalog meldet, dass hier kein Custom Tag stehen darf.** Das Tag, in dem der Cursor steht, erlaubt keine
+  anderen Tags in sich. Setzen Sie den Cursor außerhalb davon.
 - **Der Dialog meldet, dass keine benutzerdefinierten Tags eingerichtet sind.** Ihre Website bietet keine an. Fragen
   Sie einen Administrator.
 - **Das Tag, das Sie brauchen, ist nicht in der Liste.** Es ist auf dieser Website ausgeblendet oder existiert nicht.
@@ -56,6 +79,7 @@ Redakteure, die das Element bearbeiten dürfen.
 ## Verwandte Seiten
 
 - [Die Custom-Tag-Bibliothek](../../funktionen/6.0/custom-tag-bibliothek.md)
+- [Der Custom-Tag-Katalog in den Editoren](../../funktionen/6.0/custom-tag-editoren.md)
 - [Tags für formatierten Text](../buch-lernen/rich-text-tags.md#eigene-tags)
 - [Rich Text](../cms-entwickler/rich-text.md), für Website-Entwickler, die Tags hinzufügen
 - [Templates für benutzerdefinierte Tags](../designer/vorlagen/templates-fuer-custom-tags.md)

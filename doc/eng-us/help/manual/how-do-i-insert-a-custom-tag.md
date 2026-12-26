@@ -4,7 +4,7 @@ audience: editor
 category: manual
 order: 490
 summary: Select the text or put the cursor where it belongs, click Custom tag, choose the tag (fact box, quote, strike, sub, sup or the site's own) and fill in its fields; the site's templates decide how each tag looks.
-keywords: custom tag, factbox, fact box, quote, strike, subscript, superscript, insert custom tag, edit custom tag, remove custom tag, online editor, CustomTagSettings
+keywords: custom tag, custom tag catalog, slash insert, favorites, factbox, fact box, quote, strike, subscript, superscript, insert custom tag, edit custom tag, remove custom tag, online editor, CustomTagSettings
 type: help
 ---
 # How do I insert a custom tag such as a fact box or a quote?
@@ -31,8 +31,30 @@ Editors who may edit the item.
 5. To change it later, click inside it and choose **Edit custom tag**; **Remove custom tag** takes it out again.
 6. Click **Send for publishing**, and check the result on the site with **Preview**.
 
+## With the custom tag catalog (6.0.15)
+
+Where the site has the catalog switched on (the default in 6.0.15), **Custom tag** opens a catalog instead of the
+list, in every editor (TinyMCE 3, TinyMCE 8 and the Tiptap editor):
+
+![The custom tag catalog](../../images/customtags/editor-catalog-light-960x2.png)
+
+1. Type a few letters of the tag's name or what it is for, or choose a family, **Favorites** or **Recently used**
+   above the list. The preview on the right shows the highlighted tag as it will look.
+2. Click the tag, or press Enter. The star on a tag adds it to your favorites.
+3. Fill in the form: each field fits its value (a list, a date, a color, a check box). For a link to content, type part
+   of its name or its node ID under the field and choose it from the results; a card shows what you chose.
+4. Click **Insert**. To change the tag later, click inside it and choose **Edit custom tag**: the form opens with its
+   values; click **Update**.
+
+Shortcut: type `/` at the start of an empty line to open the catalog without the mouse. Inside a custom tag the catalog
+offers only the tags that may go there.
+
+![The form of a tag with its live preview](../../images/customtags/editor-form-light-960x2.png)
+
 ## What can go wrong
 
+- **The catalog says no custom tag may be placed here.** The tag the cursor is in allows no other tags inside it.
+  Move the cursor out of it.
 - **The dialog says no custom tags are configured.** Your site offers none. Ask an administrator.
 - **The tag you need is not in the list.** It is hidden on this site, or does not exist. Custom tags are set up by
   whoever builds the site.
@@ -49,6 +71,7 @@ Editors who may edit the item.
 ## Related pages
 
 - [The custom tag library](../../features/6.0/custom-tag-library.md)
+- [The custom tag catalog in the editors](../../features/6.0/custom-tag-editors.md)
 - [Rich text tags](../book-learning/rich-text-tags.md#custom-tags)
 - [Rich text](../cms-developers/rich-text.md), for site builders who add tags
 - [Custom tags templates](../designers/templates/custom-tags-templates.md)

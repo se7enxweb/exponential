@@ -81,6 +81,15 @@ Neue Schlüssel in `settings/content.ini`, Abschnitt `[CustomTagSettings]`:
 
 Die Schlüssel eines Tag-Abschnitts stehen in der [Entwickleranleitung](../../anleitungen/custom-tags-entwickler.md).
 
+## Der Custom-Tag-Katalog der Editoren
+
+**Custom tag** im Online-Editor (TinyMCE 3, TinyMCE 8, exp_oe_tiptap) öffnet statt des klassischen Dialogs den
+[Custom-Tag-Katalog](../../funktionen/6.0/custom-tag-editoren.md), und `/` am Anfang eines leeren Absatzes öffnet ihn
+ebenfalls. Das Markup, das er schreibt, und damit das gespeicherte XML bleibt gleich. Eine Site, die den klassischen
+Dialog zurückhaben will, setzt `ezoe.ini [EditorSettings] CustomTagCatalog=disabled`; `CustomTagSlashInsert=disabled`
+behält den Katalog ohne Einfügen mit Schrägstrich. Redakteure brauchen keine neue Richtlinie: Die ezjscore-Aufrufe des
+Katalogs (`expcustomtag::*`) prüfen, dass der Benutzer angemeldet ist und Inhalte bearbeiten darf.
+
 ## Einen vorhandenen Tag zum Bibliothekstag machen
 
 Ein `Label=` im Abschnitt eines eigenen Tags der Site stellt ihn auf die Bibliothek um:

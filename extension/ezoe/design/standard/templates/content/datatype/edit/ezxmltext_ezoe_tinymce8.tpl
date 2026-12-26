@@ -180,7 +180,14 @@
         "relation_groups": {json_encode( $relation_groups )},
         "relation_default_group": {json_encode( ezini( 'RelationGroupSettings', 'DefaultGroup', 'content.ini' ) )},
         "compatibility_mode": {cond( ezini('EditorSettings', 'CompatibilityMode', 'ezoe.ini',,true())|eq('enabled'), 'true', 'false' )},
-        "attachment_icon": {json_encode( 'tango/mail-attachment32.png'|ezimage( 'no' ) )}
+        "attachment_icon": {json_encode( 'tango/mail-attachment32.png'|ezimage( 'no' ) )},
+        "customtag_catalog": {ldelim}
+            "script": {json_encode( 'javascript/customtags/exp-customtag-catalog.js'|ezdesign( 'no' ) )},
+            "stylesheet": {json_encode( 'stylesheets/customtags/exp-customtag-catalog.css'|ezdesign( 'no' ) )},
+            "preview_stylesheet": {json_encode( 'stylesheets/customtags/exp-customtag-preview.css'|ezdesign( 'no' ) )},
+            "enabled": {cond( ezini( 'EditorSettings', 'CustomTagCatalog', 'ezoe.ini',,true() )|ne( 'disabled' ), 'true', 'false' )},
+            "slash_insert": {cond( ezini( 'EditorSettings', 'CustomTagSlashInsert', 'ezoe.ini',,true() )|ne( 'disabled' ), 'true', 'false' )}
+        {rdelim}
     {rdelim}
 {rdelim}
 {/set-block}
@@ -196,7 +203,7 @@
 {* lang and dir="rtl" of a text in a right-to-left content language, nothing for a left-to-right one; eZOe8Init reads them.
    ezoe8_start.js starts the editor from the data-ezoe8-* attributes. *}
 <div class="oe-window">
-    <textarea class="box" id="{$attribute_base}_data_text_{$attribute.id}" name="{$attribute_base}_data_text_{$attribute.id}" cols="88" rows="{$editorRow}" aria-label="{$attribute.contentclass_attribute.name|wash}" data-ezoe8-attribute="{$attribute.id}" data-ezoe8-buttons="{json_encode( $layout_settings['buttons'] )|wash}" data-ezoe8-path-location="{$layout_settings['path_location']|wash}" data-ezoe8-rows="{$editorRow}"{include uri='design:parts/exp_content_direction.tpl' exp_locale_code=$attribute.language_code}>{$input_handler.input_xml}</textarea>
+    <textarea class="box" id="{$attribute_base}_data_text_{$attribute.id}" name="{$attribute_base}_data_text_{$attribute.id}" cols="88" rows="{$editorRow}" aria-label="{$attribute.contentclass_attribute.name|wash}" data-ezoe8-attribute="{$attribute.id}" data-ezoe8-buttons="{json_encode( $layout_settings['buttons'] )|wash}" data-ezoe8-path-location="{$layout_settings['path_location']|wash}" data-ezoe8-rows="{$editorRow}" data-exp-customtag-field="{concat( $attribute.object.class_identifier, '/', $attribute.contentclass_attribute.identifier )|wash}"{include uri='design:parts/exp_content_direction.tpl' exp_locale_code=$attribute.language_code}>{$input_handler.input_xml}</textarea>
 </div>
 
 <div class="block">

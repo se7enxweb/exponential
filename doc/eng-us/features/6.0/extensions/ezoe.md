@@ -14,7 +14,9 @@ How the editor is built, upgraded to TinyMCE 8 and configured in Exponential 6 i
 [Online editor on TinyMCE 8](../online-editor-tinymce8.md). Characters above U+FFFF and TeX source in custom tags:
 [Rich text: characters above U+FFFF and TeX source](../rich-text-supplementary-characters-and-tex-source.md).
 The custom tag dialog offers the tags of the [custom tag library](../custom-tag-library.md) a site switches on, with
-a field per typed attribute (6.0.15).
+a field per typed attribute (6.0.15). Insert custom tag opens the [custom tag catalog](../custom-tag-editors.md) in
+TinyMCE 3 and TinyMCE 8: search, families, favorites, recently used, live preview, a widget per attribute type and
+slash insert (`ezoe.ini [EditorSettings] CustomTagCatalog`, `CustomTagSlashInsert`).
 
 ## Related pages
 
