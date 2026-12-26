@@ -126,8 +126,10 @@ class expVelocityDeploySiteServersTest extends ezpTestCase
         $dirs = array( $this->dir . '/vc/sites-enabled', $this->dir . '/qbix/sites-enabled' );
         list( $plan, $note ) = expVelocityDeploy::velocitySites( $root, $own, $dirs, $this->dir . '/proc' );
         self::assertSame( array(
-            'site@alpha-exp1.service' => array( 'sites' => array( 'alpha-exp1' ), 'pids' => array( 100 ), 'host' => '127.0.0.1', 'port' => 7244 ),
-            'site@alpha-exp2.service' => array( 'sites' => array( 'alpha-exp2' ), 'pids' => array( 200 ), 'host' => '127.0.0.1', 'port' => 7243 ),
+            'site@alpha-exp1.service' => array( 'sites' => array( 'alpha-exp1' ), 'pids' => array( 100 ), 'host' => '127.0.0.1', 'port' => 7244,
+                                                'hosts' => array( 'alpha.example', 'admin.alpha.example' ) ),
+            'site@alpha-exp2.service' => array( 'sites' => array( 'alpha-exp2' ), 'pids' => array( 200 ), 'host' => '127.0.0.1', 'port' => 7243,
+                                                'hosts' => array( 'edit.alpha.example' ) ),
         ), $plan['services'] );
         self::assertSame( array( array( 'pid' => 500, 'site' => 'base-site' ) ), $plan['manual'] );
         self::assertStringContainsString( 'pid 500 (base-site) serves this installation but is not run by a systemd service', $note );
@@ -135,6 +137,76 @@ class expVelocityDeploySiteServersTest extends ezpTestCase
         list( $plan, $note ) = expVelocityDeploy::velocitySites( $this->dir . '/other-install', $own, $dirs, $this->dir . '/proc' );
         self::assertSame( array( 'services' => array(), 'manual' => array() ), $plan );
         self::assertStringContainsString( 'no other Velocity server serves this installation (5 enabled sites)', $note );
+    }
+
+    public function testSiteRestartHookIsTheFirstExecutable()
+    {
+        $vc = $this->dir . '/vc/hooks/site-restart';
+        $qbix = $this->dir . '/qbix/hooks/site-restart';
+        @mkdir( dirname( $vc ), 0775, true );
+        @mkdir( dirname( $qbix ), 0775, true );
+        self::assertSame( '', expVelocityDeploy::siteRestartHook( array( $vc, $qbix ) ), 'no hook: systemctl restart' );
+        file_put_contents( $qbix, "#!/bin/sh\n" );
+        chmod( $qbix, 0755 );
+        if ( PHP_OS_FAMILY !== 'Windows' )
+        {
+            file_put_contents( $vc, "#!/bin/sh\n" );
+            chmod( $vc, 0644 );
+            self::assertSame( $qbix, expVelocityDeploy::siteRestartHook( array( $vc, $qbix ) ), 'a file that is not executable is no hook' );
+            chmod( $vc, 0755 );
+            self::assertSame( $vc, expVelocityDeploy::siteRestartHook( array( $vc, $qbix ) ), "the distribution's tree first" );
+        }
+        self::assertSame( array( '/etc/vc/hooks/site-restart', '/etc/qbix/hooks/site-restart' ), expVelocityDeploy::siteRestartHookPaths() );
+    }
+
+    public function testRestartSiteServicesThroughTheHook()
+    {
+        $services = array(
+            'site@a.service' => array( 'sites' => array( 'a' ), 'pids' => array( 1 ), 'host' => '127.0.0.1', 'port' => 7001,
+                                       'hosts' => array( 'a.example', 'www.a.example' ) ),
+            'site@b.service' => array( 'sites' => array( 'b' ), 'pids' => array( 2 ), 'host' => '127.0.0.1', 'port' => 7002, 'hosts' => array() ),
+        );
+        $ran = array();
+        $asked = array();
+        $run = function ( array $command ) use ( &$ran ) { $ran[] = $command; return array( 0, array( 'restarted, warmed', '' ) ); };
+        $answers = function ( $host, $port ) use ( &$asked ) { $asked[] = $port; return true; };
+
+        list( $ok, $message ) = expVelocityDeploy::restartSiteServices( $services, '/etc/vc/hooks/site-restart', '/usr/bin/systemctl', $run, $answers );
+        self::assertTrue( $ok );
+        self::assertSame( array(
+            array( '/etc/vc/hooks/site-restart', 'a', 'site@a.service', 'a.example', 'www.a.example' ),
+            array( '/etc/vc/hooks/site-restart', 'b', 'site@b.service' ),
+        ), $ran, 'the hook instead of systemctl, once per service, with the site, the service and its hosts' );
+        self::assertSame( array(), $asked, "the hook's exit code decides: a server it left stopped is not waited for" );
+        self::assertStringContainsString( 'site@a.service via /etc/vc/hooks/site-restart', $message );
+        self::assertStringContainsString( 'restarted, warmed', $message );
+
+        $ran = array();
+        $refuse = function ( array $command ) use ( &$ran ) { $ran[] = $command; return array( 1, array( 'refused: the last server up' ) ); };
+        list( $ok, $message ) = expVelocityDeploy::restartSiteServices( $services, '/etc/vc/hooks/site-restart', '/usr/bin/systemctl', $refuse, $answers );
+        self::assertFalse( $ok );
+        self::assertCount( 1, $ran, 'stops at the first failure' );
+        self::assertSame( 'site-restart a failed (exit 1): refused: the last server up', $message );
+    }
+
+    public function testRestartSiteServicesWithSystemctl()
+    {
+        $services = array(
+            'site@a.service' => array( 'sites' => array( 'a' ), 'pids' => array( 1 ), 'host' => '127.0.0.1', 'port' => 7001, 'hosts' => array( 'a.example' ) ),
+            'site@b.service' => array( 'sites' => array( 'b' ), 'pids' => array( 2 ), 'host' => '127.0.0.1', 'port' => 7002, 'hosts' => array() ),
+        );
+        $ran = array();
+        $run = function ( array $command ) use ( &$ran ) { $ran[] = $command; return array( 0, array() ); };
+        $asked = array();
+        $answers = function ( $host, $port ) use ( &$asked ) { $asked[] = $port; return $port !== 7002; };
+
+        list( $ok, $message ) = expVelocityDeploy::restartSiteServices( $services, '', '/usr/bin/systemctl', $run, $answers );
+        self::assertFalse( $ok );
+        self::assertSame( array( array( '/usr/bin/systemctl', 'restart', 'site@a.service' ),
+                                 array( '/usr/bin/systemctl', 'restart', 'site@b.service' ) ), $ran );
+        self::assertSame( array( 7001, 7002 ), $asked, 'each restarted server is waited for' );
+        self::assertStringContainsString( 'site@b.service restarted but does not answer on 127.0.0.1:7002', $message );
+        self::assertStringContainsString( 'restarted before it: site@a.service restarted (answers', $message );
     }
 
     public function testRunningServersReadsBothOptionForms()
