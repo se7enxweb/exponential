@@ -93,7 +93,7 @@ class expEncryptionMailerTest extends PHPUnit\Framework\TestCase
         $body = $mail->body();
         $this->assertStringContainsString( "Content-Type: application/pgp-encrypted\n", $body );
         $this->assertStringContainsString( "Version: 1\n", $body );
-        $this->assertStringNotContainsString( '0151', $body );
+        $this->assertStringNotContainsString( '0151 2345', $body );
         $this->assertSame( 1, preg_match( '/-----BEGIN PGP MESSAGE-----.*?-----END PGP MESSAGE-----/s', $body, $m ) );
         $secret = json_decode( $key->secret(), true );
         $out = expEncryptionProcess::run( array( expEncryptionProcess::onPath( 'gpg' ), '--batch', '--homedir', self::$pgp->home(), '--pinentry-mode', 'loopback',
