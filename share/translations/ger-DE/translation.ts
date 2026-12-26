@@ -96775,6 +96775,178 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>Show the word</source>
         <translation>Wort anzeigen</translation>
     </message>
+    <message>
+        <source>Text size</source>
+        <translation>Schriftgröße</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtern</translation>
+    </message>
+    <message>
+        <source>No matches</source>
+        <translation>Keine Treffer</translation>
+    </message>
+    <message>
+        <source>%minutes min read</source>
+        <translation>%minutes Min. Lesezeit</translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation>Vorlesen</translation>
+    </message>
+    <message>
+        <source>Stop reading</source>
+        <translation>Vorlesen beenden</translation>
+    </message>
+    <message>
+        <source>Print this section</source>
+        <translation>Diesen Abschnitt drucken</translation>
+    </message>
+    <message>
+        <source>Full screen</source>
+        <translation>Vollbild</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Zurück</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Weiter</translation>
+    </message>
+    <message>
+        <source>Alphabet</source>
+        <translation>Buchstabenleiste</translation>
+    </message>
+    <message>
+        <source>Skip this part</source>
+        <translation>Diesen Teil überspringen</translation>
+    </message>
+    <message>
+        <source>Old version</source>
+        <translation>Alte Fassung</translation>
+    </message>
+    <message>
+        <source>New version</source>
+        <translation>Neue Fassung</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Muster</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Vertraulich</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Ungültig</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <translation>Entwurf</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>Mitwirkende</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Fortsetzung von</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Fortsetzung auf</translation>
+    </message>
+    <message>
+        <source>Part %part of %total in the series</source>
+        <translation>Teil %part von %total der Serie</translation>
+    </message>
+    <message>
+        <source>Part %part of the series</source>
+        <translation>Teil %part der Serie</translation>
+    </message>
+    <message>
+        <source>This text is only available in this language.</source>
+        <translation>Dieser Text liegt nur in dieser Sprache vor.</translation>
+    </message>
+    <message>
+        <source>This translation may be older than the original.</source>
+        <translation>Diese Übersetzung kann älter als das Original sein.</translation>
+    </message>
+    <message>
+        <source>This text was translated by machine.</source>
+        <translation>Dieser Text wurde maschinell übersetzt.</translation>
+    </message>
+    <message>
+        <source>Read the original</source>
+        <translation>Original lesen</translation>
+    </message>
+    <message>
+        <source>This content was generated with artificial intelligence.</source>
+        <translation>Dieser Inhalt wurde mit künstlicher Intelligenz erzeugt.</translation>
+    </message>
+    <message>
+        <source>This content was generated with artificial intelligence and reviewed by people.</source>
+        <translation>Dieser Inhalt wurde mit künstlicher Intelligenz erzeugt und von Menschen geprüft.</translation>
+    </message>
+    <message>
+        <source>This content was created with the help of artificial intelligence.</source>
+        <translation>Dieser Inhalt entstand mit Unterstützung künstlicher Intelligenz.</translation>
+    </message>
+    <message>
+        <source>This text is from %date and may be out of date.</source>
+        <translation>Dieser Text stammt vom %date und ist möglicherweise veraltet.</translation>
+    </message>
+    <message>
+        <source>In review</source>
+        <translation>In Prüfung</translation>
+    </message>
+    <message>
+        <source>Approved</source>
+        <translation>Freigegeben</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Veraltet</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Öffentlich</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Streng vertraulich</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Intern</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Geändert</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Gefährdet</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Außer Plan</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Im Plan</translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation>Teilnehmende</translation>
+    </message>
+    <message>
+        <source>Place, date, signature</source>
+        <translation>Ort, Datum, Unterschrift</translation>
+    </message>
 </context>
 <!-- End of custom tag family: layout -->
 </TS>

@@ -10,58 +10,6 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Ausklappbarer Abschnitt](collapsible_section.md) (`collapsible_section`) | layout | Ein Abschnitt, den der Leser öffnet und schließt; stellt auch `Ausklappbarer_Textabschnitt` der Jumper-Erweiterung dar. |
 | [Hinweiskasten](callout.md) (`callout`) | layout | Ein hervorgehobener Tipp, eine Warnung oder ein anderer Hinweis. |
 | [Videoplayer](video_player.md) (`video_player`) | media | Ein YouTube- oder Vimeo-Video hinter der Einwilligungsfassade. |
-| [Initiale](drop_cap.md) (`drop_cap`) | layout | Setzt den ersten Buchstaben eines Abschnitts als große Initiale über mehrere Zeilen. |
-| [Untertitel](subheading.md) (`subheading`) | layout | Der Untertitel, der zum Titel eines Textes oder Abschnitts gehört. |
-| [Dachzeile](eyebrow.md) (`eyebrow`) | layout | Eine kurze Zeile über einer Überschrift, die Thema oder Rubrik nennt. |
-| [Ortsmarke](dateline.md) (`dateline`) | layout | Ort und Datum am Anfang einer Meldung, etwa „HAMBURG, 26. Dezember –“. |
-| [Schautext](display_text.md) (`display_text`) | layout | Eine kurze Aussage in sehr großer Schrift, etwa eine Kernbotschaft. |
-| [Textausrichtung](text_align.md) (`text_align`) | layout | Richtet einen Abschnitt am Anfang, mittig, am Ende oder an beiden Rändern aus. |
-| [Senkrechter Text](vertical_text.md) (`vertical_text`) | layout | Von oben nach unten gesetzter Text, wie in traditionellen chinesischen, japanischen oder koreanischen Layouts. |
-| [Absatzeinzüge](paragraph_indent.md) (`paragraph_indent`) | layout | Buchartige Erstzeileneinzüge oder hängende Einzüge für die Absätze eines Abschnitts. |
-| [Über alle Spalten](column_span.md) (`column_span`) | layout | Ein Block in Textspalten, der über alle läuft, etwa eine Zwischenüberschrift. |
-| [Randüberschrift](margin_heading.md) (`margin_heading`) | layout | Eine kurze Überschrift am Rand neben ihrem Abschnitt, wie in Berichten und Rechtstexten. |
-| [Informelle Überschrift](rubric_heading.md) (`rubric_heading`) | layout | Eine überschriftartige Zeile, die einen Abschnitt gliedert, aber nicht ins Inhaltsverzeichnis kommt. |
-| [Verborgene Überschrift](hidden_heading.md) (`hidden_heading`) | layout | Eine Überschrift, mit der Screenreader navigieren, die aber nicht am Bildschirm erscheint. |
-| [Titelseite](title_page.md) (`title_page`) | layout | Die Titelseite eines Berichts oder langen Dokuments: Titel, Untertitel, Autor, Organisation und Datum. |
-| [Geteilte Überschrift](split_heading.md) (`split_heading`) | layout | Eine Überschrift in einer schmalen Spalte neben ihrem Text in einer breiten, ein übliches Layout für Einleitungen. |
-| [Überschriftengruppe](heading_group.md) (`heading_group`) | layout | Eine Überschrift, zusammengehalten mit ihrer Unterzeile oder ihrem Alternativtitel. |
-| [Schriftgrößenregler](text_size_control.md) (`text_size_control`) | layout | Schaltflächen, mit denen der Leser den Text größer oder kleiner stellt. |
-| [Inhaltsumschalter](content_switch.md) (`content_switch`) | layout | Lässt den Leser zwischen Fassungen desselben Inhalts wechseln, etwa metrisch und imperial oder Einsteiger und Profi. |
-| [Inhaltsfassung](content_option.md) (`content_option`) | layout | Eine Fassung des Inhalts in einem Inhaltsumschalter. |
-| [Filterbare Liste](filterable_list.md) (`filterable_list`) | layout | Eine lange Liste mit Suchfeld, die nur die Einträge zeigt, die zur Eingabe des Lesers passen. |
-| [Lesezeit](reading_time.md) (`reading_time`) | layout | Eine Schätzung, wie lange das Lesen des Textes dauert, im Browser gezählt. |
-| [Vorlesen](read_aloud.md) (`read_aloud`) | layout | Eine Schaltfläche, die einen Abschnitt mit der Sprachausgabe des Browsers vorliest. |
-| [Druckbarer Abschnitt](printable_section.md) (`printable_section`) | layout | Ein Abschnitt mit einer Schaltfläche, die nur diesen Abschnitt druckt, etwa ein Formular oder eine Wegbeschreibung. |
-| [Vollbildansicht](fullscreen_section.md) (`fullscreen_section`) | layout | Ein Abschnitt mit einer Schaltfläche für die Vollbildansicht, für breiten Code, Tabellen oder Diagramme. |
-| [Schritt-für-Schritt-Ansicht](walkthrough.md) (`walkthrough`) | layout | Schritte, einzeln gezeigt mit Zurück- und Weiter-Schaltflächen, für geführte Aufgaben. |
-| [Alphabetnavigation](alphabet_nav.md) (`alphabet_nav`) | layout | Eine Reihe von Buchstaben, die zu den Einträgen eines Glossars oder Registers mit diesem Anfangsbuchstaben springen. |
-| [Überspringen-Link](skip_link.md) (`skip_link`) | layout | Ein Link vor einem langen Block, etwa einer großen Tabelle, mit dem Tastaturnutzer ihn überspringen. |
-| [Fremdsprachiger Abschnitt](language_block.md) (`language_block`) | layout | Ein Abschnitt in einer anderen Sprache als die Seite, mit Schreibrichtung, damit er richtig vorgelesen wird. |
-| [Paralleltext](parallel_text.md) (`parallel_text`) | layout | Ein Original und seine Übersetzung nebeneinander, Abschnitt für Abschnitt. |
-| [Interlineare Glossierung](interlinear_gloss.md) (`interlinear_gloss`) | layout | Ein sprachwissenschaftliches Beispiel mit Originalzeile, Wort-für-Wort-Glossierung und freier Übersetzung. |
-| [Nummeriertes Beispiel](numbered_example.md) (`numbered_example`) | layout | Ein mit (1), (2) ... nummerierter Beispielsatz, auf den der Text verweisen kann, wie in der Sprachwissenschaft. |
-| [Textgegenüberstellung](text_comparison.md) (`text_comparison`) | layout | Eine alte und eine neue Fassung nebeneinander, wie in einer Synopse von Änderungen. |
-| [Dokumentauszug](document_excerpt.md) (`document_excerpt`) | layout | Ein wiedergegebener Auszug aus einem Dokument, Brief oder einer Akte, mit Quelle. |
-| [Breiter Block](wide_block.md) (`wide_block`) | layout | Ein Block, breiter als die Textspalte, aber nicht so breit wie das Fenster. |
-| [Wasserzeichen](watermark_block.md) (`watermark_block`) | layout | Zeigt ein Wort wie „Entwurf“ oder „Muster“ blass hinter einem Block. |
-| [Mauerwerk-Raster](masonry_grid.md) (`masonry_grid`) | layout | Blöcke unterschiedlicher Höhe lückenlos in Spalten gepackt, wie an einer Pinnwand. |
-| [Gruppe von Blöcken](group_block.md) (`group_block`) | layout | Gruppiert mehrere Blöcke, damit sie gemeinsam verschoben, verschachtelt und gestaltet werden, ohne sichtbaren Rahmen. |
-| [Formtrenner](shape_divider.md) (`shape_divider`) | layout | Eine dekorative Welle, Schräge oder Kurve zwischen zwei Abschnitten. |
-| [Mitwirkende](credits_section.md) (`credits_section`) | layout | Wer an einem Text oder einer Produktion mitgewirkt hat: Autoren, Fotos, Redaktion, Übersetzung. |
-| [Fortsetzungshinweis](continuation_note.md) (`continuation_note`) | layout | Sagt dem Leser, wo ein Text weitergeht oder woher er fortgesetzt wird. |
-| [Serienhinweis](series_note.md) (`series_note`) | layout | Sagt, dass der Text Teil einer Serie ist, welcher Teil er ist, und verlinkt die Serie. |
-| [Sprachhinweis](language_notice.md) (`language_notice`) | layout | Sagt, dass ein Text nur in einer Sprache vorliegt, maschinell übersetzt wurde oder als Übersetzung veraltet sein kann. |
-| [Herkunftshinweis](content_origin_notice.md) (`content_origin_notice`) | layout | Legt offen, wie der Inhalt entstand, etwa durch künstliche Intelligenz erzeugt oder unterstützt. |
-| [Hinweis auf Alter](outdated_notice.md) (`outdated_notice`) | layout | Sagt Lesern, dass ein Text älter als eine festgelegte Zahl von Jahren ist, berechnet beim Anzeigen. |
-| [Dokumentstatus](document_status.md) (`document_status`) | layout | Der Prüfstand eines Dokuments: Entwurf, in Prüfung, freigegeben oder veraltet. |
-| [Einstufung](classification_label.md) (`classification_label`) | layout | Die Schutzstufe eines Dokuments, etwa öffentlich, intern oder vertraulich. |
-| [Änderungsbalken](change_bar.md) (`change_bar`) | layout | Ein Balken am Rand, der einen seit der letzten Fassung eines Dokuments geänderten Abschnitt markiert. |
-| [Projektstatus](project_status.md) (`project_status`) | layout | Der Stand eines Projekts oder Arbeitspakets: im Plan, gefährdet oder außer Plan, mit Zusammenfassung. |
-| [Besprechungsnotizen](meeting_notes.md) (`meeting_notes`) | layout | Notizen einer Besprechung mit Datum und Teilnehmenden, mit Entscheidungen und Aufgaben. |
-| [Legende der Nummernmarken](marker_legend.md) (`marker_legend`) | layout | Erklärt die Nummernmarken eines Bildes oder Codebeispiels, eine Zeile je Nummer. |
-| [Unterschriftszeile](signature_line.md) (`signature_line`) | layout | Eine leere Linie für eine handschriftliche Unterschrift auf Ausdrucken, mit Beschriftung darunter. |
-| [Zeitgesteuerter Inhalt](scheduled_content.md) (`scheduled_content`) | layout | Ein Abschnitt, der nur ab einem Startdatum und bis zu einem Enddatum gezeigt wird. |
-| [Sprachabhängiger Inhalt](locale_content.md) (`locale_content`) | layout | Ein Abschnitt, der nur in den Siteaccesses eines Gebietsschemas erscheint, etwa ein Hinweis für deutsche Leser. |
 | [Spalten](columns.md) (`columns`) | layout | Inhalt nebeneinander in zwei bis sechs Spalten, die auf kleinen Bildschirmen untereinander stehen. |
 | [Spalte](column.md) (`column`) | layout | Eine Spalte eines Spaltenlayouts. |
 | [Raster](grid.md) (`grid`) | layout | Ein responsives Raster, das so viele Zellen in eine Reihe setzt, wie die Breite erlaubt. |
@@ -260,6 +208,58 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Bezeichnung und Wert](key_value.md) (`key_value`) | layout | Ein kurzes Paar aus Bezeichnung und Wert im Text, etwa „Status: offen“. |
 | [Redaktionskommentar](editor_comment.md) (`editor_comment`) | layout | Ein Kommentar für die Redaktion, der mit dem Text gespeichert, aber nie veröffentlicht wird. |
 | [Schlusszeichen](end_mark.md) (`end_mark`) | layout | Ein kleines Symbol, das das Ende eines Artikels markiert, wie in Zeitschriften. |
+| [Initiale](drop_cap.md) (`drop_cap`) | layout | Setzt den ersten Buchstaben eines Abschnitts als große Initiale über mehrere Zeilen. |
+| [Untertitel](subheading.md) (`subheading`) | layout | Der Untertitel, der zum Titel eines Textes oder Abschnitts gehört. |
+| [Dachzeile](eyebrow.md) (`eyebrow`) | layout | Eine kurze Zeile über einer Überschrift, die Thema oder Rubrik nennt. |
+| [Ortsmarke](dateline.md) (`dateline`) | layout | Ort und Datum am Anfang einer Meldung, etwa „HAMBURG, 26. Dezember –“. |
+| [Schautext](display_text.md) (`display_text`) | layout | Eine kurze Aussage in sehr großer Schrift, etwa eine Kernbotschaft. |
+| [Textausrichtung](text_align.md) (`text_align`) | layout | Richtet einen Abschnitt am Anfang, mittig, am Ende oder an beiden Rändern aus. |
+| [Senkrechter Text](vertical_text.md) (`vertical_text`) | layout | Von oben nach unten gesetzter Text, wie in traditionellen chinesischen, japanischen oder koreanischen Layouts. |
+| [Absatzeinzüge](paragraph_indent.md) (`paragraph_indent`) | layout | Buchartige Erstzeileneinzüge oder hängende Einzüge für die Absätze eines Abschnitts. |
+| [Über alle Spalten](column_span.md) (`column_span`) | layout | Ein Block in Textspalten, der über alle läuft, etwa eine Zwischenüberschrift. |
+| [Randüberschrift](margin_heading.md) (`margin_heading`) | layout | Eine kurze Überschrift am Rand neben ihrem Abschnitt, wie in Berichten und Rechtstexten. |
+| [Informelle Überschrift](rubric_heading.md) (`rubric_heading`) | layout | Eine überschriftartige Zeile, die einen Abschnitt gliedert, aber nicht ins Inhaltsverzeichnis kommt. |
+| [Verborgene Überschrift](hidden_heading.md) (`hidden_heading`) | layout | Eine Überschrift, mit der Screenreader navigieren, die aber nicht am Bildschirm erscheint. |
+| [Titelseite](title_page.md) (`title_page`) | layout | Die Titelseite eines Berichts oder langen Dokuments: Titel, Untertitel, Autor, Organisation und Datum. |
+| [Geteilte Überschrift](split_heading.md) (`split_heading`) | layout | Eine Überschrift in einer schmalen Spalte neben ihrem Text in einer breiten, ein übliches Layout für Einleitungen. |
+| [Überschriftengruppe](heading_group.md) (`heading_group`) | layout | Eine Überschrift, zusammengehalten mit ihrer Unterzeile oder ihrem Alternativtitel. |
+| [Schriftgrößenregler](text_size_control.md) (`text_size_control`) | layout | Schaltflächen, mit denen der Leser den Text größer oder kleiner stellt. |
+| [Inhaltsumschalter](content_switch.md) (`content_switch`) | layout | Lässt den Leser zwischen Fassungen desselben Inhalts wechseln, etwa metrisch und imperial oder Einsteiger und Profi. |
+| [Inhaltsfassung](content_option.md) (`content_option`) | layout | Eine Fassung des Inhalts in einem Inhaltsumschalter. |
+| [Filterbare Liste](filterable_list.md) (`filterable_list`) | layout | Eine lange Liste mit Suchfeld, die nur die Einträge zeigt, die zur Eingabe des Lesers passen. |
+| [Lesezeit](reading_time.md) (`reading_time`) | layout | Eine Schätzung, wie lange das Lesen des Textes dauert, im Browser gezählt. |
+| [Vorlesen](read_aloud.md) (`read_aloud`) | layout | Eine Schaltfläche, die einen Abschnitt mit der Sprachausgabe des Browsers vorliest. |
+| [Druckbarer Abschnitt](printable_section.md) (`printable_section`) | layout | Ein Abschnitt mit einer Schaltfläche, die nur diesen Abschnitt druckt, etwa ein Formular oder eine Wegbeschreibung. |
+| [Vollbildansicht](fullscreen_section.md) (`fullscreen_section`) | layout | Ein Abschnitt mit einer Schaltfläche für die Vollbildansicht, für breiten Code, Tabellen oder Diagramme. |
+| [Schritt-für-Schritt-Ansicht](walkthrough.md) (`walkthrough`) | layout | Schritte, einzeln gezeigt mit Zurück- und Weiter-Schaltflächen, für geführte Aufgaben. |
+| [Alphabetnavigation](alphabet_nav.md) (`alphabet_nav`) | layout | Eine Reihe von Buchstaben, die zu den Einträgen eines Glossars oder Registers mit diesem Anfangsbuchstaben springen. |
+| [Überspringen-Link](skip_link.md) (`skip_link`) | layout | Ein Link vor einem langen Block, etwa einer großen Tabelle, mit dem Tastaturnutzer ihn überspringen. |
+| [Fremdsprachiger Abschnitt](language_block.md) (`language_block`) | layout | Ein Abschnitt in einer anderen Sprache als die Seite, mit Schreibrichtung, damit er richtig vorgelesen wird. |
+| [Paralleltext](parallel_text.md) (`parallel_text`) | layout | Ein Original und seine Übersetzung nebeneinander, Abschnitt für Abschnitt. |
+| [Interlineare Glossierung](interlinear_gloss.md) (`interlinear_gloss`) | layout | Ein sprachwissenschaftliches Beispiel mit Originalzeile, Wort-für-Wort-Glossierung und freier Übersetzung. |
+| [Nummeriertes Beispiel](numbered_example.md) (`numbered_example`) | layout | Ein mit (1), (2) ... nummerierter Beispielsatz, auf den der Text verweisen kann, wie in der Sprachwissenschaft. |
+| [Textgegenüberstellung](text_comparison.md) (`text_comparison`) | layout | Eine alte und eine neue Fassung nebeneinander, wie in einer Synopse von Änderungen. |
+| [Dokumentauszug](document_excerpt.md) (`document_excerpt`) | layout | Ein wiedergegebener Auszug aus einem Dokument, Brief oder einer Akte, mit Quelle. |
+| [Breiter Block](wide_block.md) (`wide_block`) | layout | Ein Block, breiter als die Textspalte, aber nicht so breit wie das Fenster. |
+| [Wasserzeichen](watermark_block.md) (`watermark_block`) | layout | Zeigt ein Wort wie „Entwurf“ oder „Muster“ blass hinter einem Block. |
+| [Mauerwerk-Raster](masonry_grid.md) (`masonry_grid`) | layout | Blöcke unterschiedlicher Höhe lückenlos in Spalten gepackt, wie an einer Pinnwand. |
+| [Gruppe von Blöcken](group_block.md) (`group_block`) | layout | Gruppiert mehrere Blöcke, damit sie gemeinsam verschoben, verschachtelt und gestaltet werden, ohne sichtbaren Rahmen. |
+| [Formtrenner](shape_divider.md) (`shape_divider`) | layout | Eine dekorative Welle, Schräge oder Kurve zwischen zwei Abschnitten. |
+| [Mitwirkende](credits_section.md) (`credits_section`) | layout | Wer an einem Text oder einer Produktion mitgewirkt hat: Autoren, Fotos, Redaktion, Übersetzung. |
+| [Fortsetzungshinweis](continuation_note.md) (`continuation_note`) | layout | Sagt dem Leser, wo ein Text weitergeht oder woher er fortgesetzt wird. |
+| [Serienhinweis](series_note.md) (`series_note`) | layout | Sagt, dass der Text Teil einer Serie ist, welcher Teil er ist, und verlinkt die Serie. |
+| [Sprachhinweis](language_notice.md) (`language_notice`) | layout | Sagt, dass ein Text nur in einer Sprache vorliegt, maschinell übersetzt wurde oder als Übersetzung veraltet sein kann. |
+| [Herkunftshinweis](content_origin_notice.md) (`content_origin_notice`) | layout | Legt offen, wie der Inhalt entstand, etwa durch künstliche Intelligenz erzeugt oder unterstützt. |
+| [Hinweis auf Alter](outdated_notice.md) (`outdated_notice`) | layout | Sagt Lesern, dass ein Text älter als eine festgelegte Zahl von Jahren ist, berechnet beim Anzeigen. |
+| [Dokumentstatus](document_status.md) (`document_status`) | layout | Der Prüfstand eines Dokuments: Entwurf, in Prüfung, freigegeben oder veraltet. |
+| [Einstufung](classification_label.md) (`classification_label`) | layout | Die Schutzstufe eines Dokuments, etwa öffentlich, intern oder vertraulich. |
+| [Änderungsbalken](change_bar.md) (`change_bar`) | layout | Ein Balken am Rand, der einen seit der letzten Fassung eines Dokuments geänderten Abschnitt markiert. |
+| [Projektstatus](project_status.md) (`project_status`) | layout | Der Stand eines Projekts oder Arbeitspakets: im Plan, gefährdet oder außer Plan, mit Zusammenfassung. |
+| [Besprechungsnotizen](meeting_notes.md) (`meeting_notes`) | layout | Notizen einer Besprechung mit Datum und Teilnehmenden, mit Entscheidungen und Aufgaben. |
+| [Legende der Nummernmarken](marker_legend.md) (`marker_legend`) | layout | Erklärt die Nummernmarken eines Bildes oder Codebeispiels, eine Zeile je Nummer. |
+| [Unterschriftszeile](signature_line.md) (`signature_line`) | layout | Eine leere Linie für eine handschriftliche Unterschrift auf Ausdrucken, mit Beschriftung darunter. |
+| [Zeitgesteuerter Inhalt](scheduled_content.md) (`scheduled_content`) | layout | Ein Abschnitt, der nur ab einem Startdatum und bis zu einem Enddatum gezeigt wird. |
+| [Sprachabhängiger Inhalt](locale_content.md) (`locale_content`) | layout | Ein Abschnitt, der nur in den Siteaccesses eines Gebietsschemas erscheint, etwa ein Hinweis für deutsche Leser. |
 
 Die vorhandenen Tags `factbox`, `quote`, `strike`, `sub`, `sup` und die der Erweiterungen behalten ihre Seiten und
 verhalten sich wie zuvor: [Templates für Custom Tags](../hilfe/designer/vorlagen/templates-fuer-custom-tags.md).

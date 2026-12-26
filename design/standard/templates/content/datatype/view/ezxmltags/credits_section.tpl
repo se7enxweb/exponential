@@ -1,0 +1,3 @@
+{* Library tag credits_section (content.ini [credits_section], family layout): who contributed to a text or production: authors, photos, editing, translation.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-credits-section" data-exp-tag="credits_section" role="doc-credits" aria-labelledby="{$customtag.id}"><p class="exp-tag-credits-section__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Credits'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-credits-section__body">{$content}</div></section>{$customtag.assets}

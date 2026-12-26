@@ -2095,5 +2095,533 @@
         <source>Show a hyphen</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Alphabet navigation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A row of letters that jump to the entries of a glossary or index starting with that letter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Letters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A bar in the margin that marks a passage changed since the last version of a document.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Classification label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The information security class of a document, such as public, internal or confidential.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Span all columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A block inside text columns that runs across all of them, such as an intermediate heading.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One version of the content in a content switch.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Option name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content origin notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Discloses how the content was made, such as generated or assisted by artificial intelligence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Origin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content switch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choice label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Continuation note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tells the reader where a text continues or where it was continued from.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Who contributed to a text or production: authors, photos, editing, translation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dateline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The place and date at the start of a news story, such as "HAMBURG, 26 December –".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Display text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short statement set in very large type, such as a key message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Document excerpt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An excerpt reproduced from a document, letter or record, with its source.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Document status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The review state of a document: draft, in review, approved or obsolete.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drop cap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sets the first letter of a passage as a large initial over several lines.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Eyebrow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short label above a heading that names the topic or section, also called a kicker.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filterable list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A long list with a search field that shows only the items that match what the reader types.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Field label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Full screen view</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A passage with a button that shows it full screen, for wide code, tables or diagrams.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Groups several blocks so they move, nest and are styled together, without a visible frame.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Heading group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A heading kept together with its tagline or alternative title.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tagline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hidden heading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A heading that screen readers use to navigate but that is not shown on the screen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Interlinear gloss</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A linguistic example with the original line, a word-by-word gloss and a free translation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Word-by-word gloss</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language passage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A passage in another language than the page, with its direction, so it is read out correctly.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Says that a text is only available in one language, was machine-translated or may be outdated as a translation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address of the original</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language-specific content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A passage shown only in the siteaccesses of one locale, such as a note for German readers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Locale</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Margin heading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short heading set in the margin beside its passage, as in reports and legal texts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marker legend</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Explains the numbered markers of a picture or code example, one line per number.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Masonry grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Blocks of different heights packed into columns without gaps, like a pinboard.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Meeting notes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Notes of a meeting with its date and attendees, holding decisions and action items.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Numbered example</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An example sentence numbered (1), (2) ... so the text can refer to it, as in linguistics.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outdated notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tells readers that a text is older than a set number of years, worked out when the page is shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Date of the text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>After how many years</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Paragraph indents</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Book-style first-line indents or hanging indents for the paragraphs of a passage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Indent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parallel text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An original and its translation side by side, passage by passage.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Printable section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A passage with a button that prints only this passage, such as a form, a recipe card or directions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Project status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The state of a project or work stream: on track, at risk or off track, with a summary.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A button that reads a passage aloud with the speech synthesis of the browser.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reading time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An estimate of how long the text takes to read, counted in the browser.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Words per minute</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Informal heading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A heading-like line that structures a passage but stays out of the table of contents.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scheduled content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A passage shown only from a start date and until an end date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Series note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Says that the text is part of a series, which part it is and links to the series.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Series name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of parts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shape divider</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A decorative wave, slant or curve between two sections.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Signature line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A blank line for a handwritten signature on printouts, with a caption below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Skip link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A link before a long block, such as a large table or embedded content, that lets keyboard users skip past it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Split heading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A heading in a narrow column beside its text in a wide one, a common layout for intro sections.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The subtitle that belongs to the title of a text or section.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text alignment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aligns a passage to the start, center, end or both edges.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An old and a new wording side by side, as in a synopsis of amendments.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label of the old version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label of the new version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text size control</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Buttons that let the reader make the text larger or smaller.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Title page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The title page of a report or long document: title, subtitle, author, organization and date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Organization</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vertical text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Walkthrough</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Steps shown one at a time with previous and next buttons, for guided tasks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Watermark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows a word such as "Draft" or "Sample" faintly behind a block.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wide block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A block that is wider than the text column but not as wide as the window.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

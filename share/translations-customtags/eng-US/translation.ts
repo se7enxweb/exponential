@@ -2095,5 +2095,533 @@
         <source>Show a hyphen</source>
         <translation>Show a hyphen</translation>
     </message>
+    <message>
+        <source>Alphabet navigation</source>
+        <translation>Alphabet navigation</translation>
+    </message>
+    <message>
+        <source>A row of letters that jump to the entries of a glossary or index starting with that letter.</source>
+        <translation>A row of letters that jump to the entries of a glossary or index starting with that letter.</translation>
+    </message>
+    <message>
+        <source>Letters</source>
+        <translation>Letters</translation>
+    </message>
+    <message>
+        <source>Change bar</source>
+        <translation>Change bar</translation>
+    </message>
+    <message>
+        <source>A bar in the margin that marks a passage changed since the last version of a document.</source>
+        <translation>A bar in the margin that marks a passage changed since the last version of a document.</translation>
+    </message>
+    <message>
+        <source>Classification label</source>
+        <translation>Classification label</translation>
+    </message>
+    <message>
+        <source>The information security class of a document, such as public, internal or confidential.</source>
+        <translation>The information security class of a document, such as public, internal or confidential.</translation>
+    </message>
+    <message>
+        <source>Span all columns</source>
+        <translation>Span all columns</translation>
+    </message>
+    <message>
+        <source>A block inside text columns that runs across all of them, such as an intermediate heading.</source>
+        <translation>A block inside text columns that runs across all of them, such as an intermediate heading.</translation>
+    </message>
+    <message>
+        <source>Content option</source>
+        <translation>Content option</translation>
+    </message>
+    <message>
+        <source>One version of the content in a content switch.</source>
+        <translation>One version of the content in a content switch.</translation>
+    </message>
+    <message>
+        <source>Option name</source>
+        <translation>Option name</translation>
+    </message>
+    <message>
+        <source>Content origin notice</source>
+        <translation>Content origin notice</translation>
+    </message>
+    <message>
+        <source>Discloses how the content was made, such as generated or assisted by artificial intelligence.</source>
+        <translation>Discloses how the content was made, such as generated or assisted by artificial intelligence.</translation>
+    </message>
+    <message>
+        <source>Origin</source>
+        <translation>Origin</translation>
+    </message>
+    <message>
+        <source>Content switch</source>
+        <translation>Content switch</translation>
+    </message>
+    <message>
+        <source>Lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert.</source>
+        <translation>Lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert.</translation>
+    </message>
+    <message>
+        <source>Choice label</source>
+        <translation>Choice label</translation>
+    </message>
+    <message>
+        <source>Continuation note</source>
+        <translation>Continuation note</translation>
+    </message>
+    <message>
+        <source>Tells the reader where a text continues or where it was continued from.</source>
+        <translation>Tells the reader where a text continues or where it was continued from.</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Direction</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>Credits</translation>
+    </message>
+    <message>
+        <source>Who contributed to a text or production: authors, photos, editing, translation.</source>
+        <translation>Who contributed to a text or production: authors, photos, editing, translation.</translation>
+    </message>
+    <message>
+        <source>Dateline</source>
+        <translation>Dateline</translation>
+    </message>
+    <message>
+        <source>The place and date at the start of a news story, such as "HAMBURG, 26 December –".</source>
+        <translation>The place and date at the start of a news story, such as "HAMBURG, 26 December –".</translation>
+    </message>
+    <message>
+        <source>Display text</source>
+        <translation>Display text</translation>
+    </message>
+    <message>
+        <source>A short statement set in very large type, such as a key message.</source>
+        <translation>A short statement set in very large type, such as a key message.</translation>
+    </message>
+    <message>
+        <source>Document excerpt</source>
+        <translation>Document excerpt</translation>
+    </message>
+    <message>
+        <source>An excerpt reproduced from a document, letter or record, with its source.</source>
+        <translation>An excerpt reproduced from a document, letter or record, with its source.</translation>
+    </message>
+    <message>
+        <source>Document status</source>
+        <translation>Document status</translation>
+    </message>
+    <message>
+        <source>The review state of a document: draft, in review, approved or obsolete.</source>
+        <translation>The review state of a document: draft, in review, approved or obsolete.</translation>
+    </message>
+    <message>
+        <source>Drop cap</source>
+        <translation>Drop cap</translation>
+    </message>
+    <message>
+        <source>Sets the first letter of a passage as a large initial over several lines.</source>
+        <translation>Sets the first letter of a passage as a large initial over several lines.</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Lines</translation>
+    </message>
+    <message>
+        <source>Eyebrow</source>
+        <translation>Eyebrow</translation>
+    </message>
+    <message>
+        <source>A short label above a heading that names the topic or section, also called a kicker.</source>
+        <translation>A short label above a heading that names the topic or section, also called a kicker.</translation>
+    </message>
+    <message>
+        <source>Filterable list</source>
+        <translation>Filterable list</translation>
+    </message>
+    <message>
+        <source>A long list with a search field that shows only the items that match what the reader types.</source>
+        <translation>A long list with a search field that shows only the items that match what the reader types.</translation>
+    </message>
+    <message>
+        <source>Field label</source>
+        <translation>Field label</translation>
+    </message>
+    <message>
+        <source>Full screen view</source>
+        <translation>Full screen view</translation>
+    </message>
+    <message>
+        <source>A passage with a button that shows it full screen, for wide code, tables or diagrams.</source>
+        <translation>A passage with a button that shows it full screen, for wide code, tables or diagrams.</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Group</translation>
+    </message>
+    <message>
+        <source>Groups several blocks so they move, nest and are styled together, without a visible frame.</source>
+        <translation>Groups several blocks so they move, nest and are styled together, without a visible frame.</translation>
+    </message>
+    <message>
+        <source>Heading group</source>
+        <translation>Heading group</translation>
+    </message>
+    <message>
+        <source>A heading kept together with its tagline or alternative title.</source>
+        <translation>A heading kept together with its tagline or alternative title.</translation>
+    </message>
+    <message>
+        <source>Tagline</source>
+        <translation>Tagline</translation>
+    </message>
+    <message>
+        <source>Hidden heading</source>
+        <translation>Hidden heading</translation>
+    </message>
+    <message>
+        <source>A heading that screen readers use to navigate but that is not shown on the screen.</source>
+        <translation>A heading that screen readers use to navigate but that is not shown on the screen.</translation>
+    </message>
+    <message>
+        <source>Interlinear gloss</source>
+        <translation>Interlinear gloss</translation>
+    </message>
+    <message>
+        <source>A linguistic example with the original line, a word-by-word gloss and a free translation.</source>
+        <translation>A linguistic example with the original line, a word-by-word gloss and a free translation.</translation>
+    </message>
+    <message>
+        <source>Original line</source>
+        <translation>Original line</translation>
+    </message>
+    <message>
+        <source>Word-by-word gloss</source>
+        <translation>Word-by-word gloss</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Translation</translation>
+    </message>
+    <message>
+        <source>Language passage</source>
+        <translation>Language passage</translation>
+    </message>
+    <message>
+        <source>A passage in another language than the page, with its direction, so it is read out correctly.</source>
+        <translation>A passage in another language than the page, with its direction, so it is read out correctly.</translation>
+    </message>
+    <message>
+        <source>Language notice</source>
+        <translation>Language notice</translation>
+    </message>
+    <message>
+        <source>Says that a text is only available in one language, was machine-translated or may be outdated as a translation.</source>
+        <translation>Says that a text is only available in one language, was machine-translated or may be outdated as a translation.</translation>
+    </message>
+    <message>
+        <source>Address of the original</source>
+        <translation>Address of the original</translation>
+    </message>
+    <message>
+        <source>Language-specific content</source>
+        <translation>Language-specific content</translation>
+    </message>
+    <message>
+        <source>A passage shown only in the siteaccesses of one locale, such as a note for German readers.</source>
+        <translation>A passage shown only in the siteaccesses of one locale, such as a note for German readers.</translation>
+    </message>
+    <message>
+        <source>Locale</source>
+        <translation>Locale</translation>
+    </message>
+    <message>
+        <source>Margin heading</source>
+        <translation>Margin heading</translation>
+    </message>
+    <message>
+        <source>A short heading set in the margin beside its passage, as in reports and legal texts.</source>
+        <translation>A short heading set in the margin beside its passage, as in reports and legal texts.</translation>
+    </message>
+    <message>
+        <source>Marker legend</source>
+        <translation>Marker legend</translation>
+    </message>
+    <message>
+        <source>Explains the numbered markers of a picture or code example, one line per number.</source>
+        <translation>Explains the numbered markers of a picture or code example, one line per number.</translation>
+    </message>
+    <message>
+        <source>Masonry grid</source>
+        <translation>Masonry grid</translation>
+    </message>
+    <message>
+        <source>Blocks of different heights packed into columns without gaps, like a pinboard.</source>
+        <translation>Blocks of different heights packed into columns without gaps, like a pinboard.</translation>
+    </message>
+    <message>
+        <source>Meeting notes</source>
+        <translation>Meeting notes</translation>
+    </message>
+    <message>
+        <source>Notes of a meeting with its date and attendees, holding decisions and action items.</source>
+        <translation>Notes of a meeting with its date and attendees, holding decisions and action items.</translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation>Attendees</translation>
+    </message>
+    <message>
+        <source>Numbered example</source>
+        <translation>Numbered example</translation>
+    </message>
+    <message>
+        <source>An example sentence numbered (1), (2) ... so the text can refer to it, as in linguistics.</source>
+        <translation>An example sentence numbered (1), (2) ... so the text can refer to it, as in linguistics.</translation>
+    </message>
+    <message>
+        <source>Outdated notice</source>
+        <translation>Outdated notice</translation>
+    </message>
+    <message>
+        <source>Tells readers that a text is older than a set number of years, worked out when the page is shown.</source>
+        <translation>Tells readers that a text is older than a set number of years, worked out when the page is shown.</translation>
+    </message>
+    <message>
+        <source>Date of the text</source>
+        <translation>Date of the text</translation>
+    </message>
+    <message>
+        <source>After how many years</source>
+        <translation>After how many years</translation>
+    </message>
+    <message>
+        <source>Paragraph indents</source>
+        <translation>Paragraph indents</translation>
+    </message>
+    <message>
+        <source>Book-style first-line indents or hanging indents for the paragraphs of a passage.</source>
+        <translation>Book-style first-line indents or hanging indents for the paragraphs of a passage.</translation>
+    </message>
+    <message>
+        <source>Indent</source>
+        <translation>Indent</translation>
+    </message>
+    <message>
+        <source>Parallel text</source>
+        <translation>Parallel text</translation>
+    </message>
+    <message>
+        <source>An original and its translation side by side, passage by passage.</source>
+        <translation>An original and its translation side by side, passage by passage.</translation>
+    </message>
+    <message>
+        <source>Printable section</source>
+        <translation>Printable section</translation>
+    </message>
+    <message>
+        <source>A passage with a button that prints only this passage, such as a form, a recipe card or directions.</source>
+        <translation>A passage with a button that prints only this passage, such as a form, a recipe card or directions.</translation>
+    </message>
+    <message>
+        <source>Project status</source>
+        <translation>Project status</translation>
+    </message>
+    <message>
+        <source>The state of a project or work stream: on track, at risk or off track, with a summary.</source>
+        <translation>The state of a project or work stream: on track, at risk or off track, with a summary.</translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation>Read aloud</translation>
+    </message>
+    <message>
+        <source>A button that reads a passage aloud with the speech synthesis of the browser.</source>
+        <translation>A button that reads a passage aloud with the speech synthesis of the browser.</translation>
+    </message>
+    <message>
+        <source>Reading time</source>
+        <translation>Reading time</translation>
+    </message>
+    <message>
+        <source>An estimate of how long the text takes to read, counted in the browser.</source>
+        <translation>An estimate of how long the text takes to read, counted in the browser.</translation>
+    </message>
+    <message>
+        <source>Words per minute</source>
+        <translation>Words per minute</translation>
+    </message>
+    <message>
+        <source>Informal heading</source>
+        <translation>Informal heading</translation>
+    </message>
+    <message>
+        <source>A heading-like line that structures a passage but stays out of the table of contents.</source>
+        <translation>A heading-like line that structures a passage but stays out of the table of contents.</translation>
+    </message>
+    <message>
+        <source>Scheduled content</source>
+        <translation>Scheduled content</translation>
+    </message>
+    <message>
+        <source>A passage shown only from a start date and until an end date.</source>
+        <translation>A passage shown only from a start date and until an end date.</translation>
+    </message>
+    <message>
+        <source>Show from</source>
+        <translation>Show from</translation>
+    </message>
+    <message>
+        <source>Show until</source>
+        <translation>Show until</translation>
+    </message>
+    <message>
+        <source>Series note</source>
+        <translation>Series note</translation>
+    </message>
+    <message>
+        <source>Says that the text is part of a series, which part it is and links to the series.</source>
+        <translation>Says that the text is part of a series, which part it is and links to the series.</translation>
+    </message>
+    <message>
+        <source>Series name</source>
+        <translation>Series name</translation>
+    </message>
+    <message>
+        <source>Part</source>
+        <translation>Part</translation>
+    </message>
+    <message>
+        <source>Number of parts</source>
+        <translation>Number of parts</translation>
+    </message>
+    <message>
+        <source>Shape divider</source>
+        <translation>Shape divider</translation>
+    </message>
+    <message>
+        <source>A decorative wave, slant or curve between two sections.</source>
+        <translation>A decorative wave, slant or curve between two sections.</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Shape</translation>
+    </message>
+    <message>
+        <source>Signature line</source>
+        <translation>Signature line</translation>
+    </message>
+    <message>
+        <source>A blank line for a handwritten signature on printouts, with a caption below.</source>
+        <translation>A blank line for a handwritten signature on printouts, with a caption below.</translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation>Caption</translation>
+    </message>
+    <message>
+        <source>Skip link</source>
+        <translation>Skip link</translation>
+    </message>
+    <message>
+        <source>A link before a long block, such as a large table or embedded content, that lets keyboard users skip past it.</source>
+        <translation>A link before a long block, such as a large table or embedded content, that lets keyboard users skip past it.</translation>
+    </message>
+    <message>
+        <source>Split heading</source>
+        <translation>Split heading</translation>
+    </message>
+    <message>
+        <source>A heading in a narrow column beside its text in a wide one, a common layout for intro sections.</source>
+        <translation>A heading in a narrow column beside its text in a wide one, a common layout for intro sections.</translation>
+    </message>
+    <message>
+        <source>The subtitle that belongs to the title of a text or section.</source>
+        <translation>The subtitle that belongs to the title of a text or section.</translation>
+    </message>
+    <message>
+        <source>Text alignment</source>
+        <translation>Text alignment</translation>
+    </message>
+    <message>
+        <source>Aligns a passage to the start, center, end or both edges.</source>
+        <translation>Aligns a passage to the start, center, end or both edges.</translation>
+    </message>
+    <message>
+        <source>Text comparison</source>
+        <translation>Text comparison</translation>
+    </message>
+    <message>
+        <source>An old and a new wording side by side, as in a synopsis of amendments.</source>
+        <translation>An old and a new wording side by side, as in a synopsis of amendments.</translation>
+    </message>
+    <message>
+        <source>Label of the old version</source>
+        <translation>Label of the old version</translation>
+    </message>
+    <message>
+        <source>Label of the new version</source>
+        <translation>Label of the new version</translation>
+    </message>
+    <message>
+        <source>Text size control</source>
+        <translation>Text size control</translation>
+    </message>
+    <message>
+        <source>Buttons that let the reader make the text larger or smaller.</source>
+        <translation>Buttons that let the reader make the text larger or smaller.</translation>
+    </message>
+    <message>
+        <source>Title page</source>
+        <translation>Title page</translation>
+    </message>
+    <message>
+        <source>The title page of a report or long document: title, subtitle, author, organization and date.</source>
+        <translation>The title page of a report or long document: title, subtitle, author, organization and date.</translation>
+    </message>
+    <message>
+        <source>Organization</source>
+        <translation>Organization</translation>
+    </message>
+    <message>
+        <source>Vertical text</source>
+        <translation>Vertical text</translation>
+    </message>
+    <message>
+        <source>Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts.</source>
+        <translation>Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts.</translation>
+    </message>
+    <message>
+        <source>Walkthrough</source>
+        <translation>Walkthrough</translation>
+    </message>
+    <message>
+        <source>Steps shown one at a time with previous and next buttons, for guided tasks.</source>
+        <translation>Steps shown one at a time with previous and next buttons, for guided tasks.</translation>
+    </message>
+    <message>
+        <source>Watermark</source>
+        <translation>Watermark</translation>
+    </message>
+    <message>
+        <source>Shows a word such as "Draft" or "Sample" faintly behind a block.</source>
+        <translation>Shows a word such as "Draft" or "Sample" faintly behind a block.</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
+    </message>
+    <message>
+        <source>Wide block</source>
+        <translation>Wide block</translation>
+    </message>
+    <message>
+        <source>A block that is wider than the text column but not as wide as the window.</source>
+        <translation>A block that is wider than the text column but not as wide as the window.</translation>
+    </message>
 </context>
 </TS>

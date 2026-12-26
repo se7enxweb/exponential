@@ -88910,6 +88910,178 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Show the word</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Text size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No matches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%minutes min read</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop reading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Print this section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Full screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alphabet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Skip this part</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Old version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>New version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part %part of %total in the series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part %part of the series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This text is only available in this language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This translation may be older than the original.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This text was translated by machine.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Read the original</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This content was generated with artificial intelligence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This content was generated with artificial intelligence and reviewed by people.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This content was created with the help of artificial intelligence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This text is from %date and may be out of date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In review</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Approved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place, date, signature</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <!-- End of custom tag family: layout -->
 </TS>

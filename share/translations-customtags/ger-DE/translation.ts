@@ -2095,5 +2095,533 @@
         <source>Show a hyphen</source>
         <translation>Bindestrich zeigen</translation>
     </message>
+    <message>
+        <source>Alphabet navigation</source>
+        <translation>Alphabetnavigation</translation>
+    </message>
+    <message>
+        <source>A row of letters that jump to the entries of a glossary or index starting with that letter.</source>
+        <translation>Eine Reihe von Buchstaben, die zu den Einträgen eines Glossars oder Registers mit diesem Anfangsbuchstaben springen.</translation>
+    </message>
+    <message>
+        <source>Letters</source>
+        <translation>Buchstaben</translation>
+    </message>
+    <message>
+        <source>Change bar</source>
+        <translation>Änderungsbalken</translation>
+    </message>
+    <message>
+        <source>A bar in the margin that marks a passage changed since the last version of a document.</source>
+        <translation>Ein Balken am Rand, der einen seit der letzten Fassung eines Dokuments geänderten Abschnitt markiert.</translation>
+    </message>
+    <message>
+        <source>Classification label</source>
+        <translation>Einstufung</translation>
+    </message>
+    <message>
+        <source>The information security class of a document, such as public, internal or confidential.</source>
+        <translation>Die Schutzstufe eines Dokuments, etwa öffentlich, intern oder vertraulich.</translation>
+    </message>
+    <message>
+        <source>Span all columns</source>
+        <translation>Über alle Spalten</translation>
+    </message>
+    <message>
+        <source>A block inside text columns that runs across all of them, such as an intermediate heading.</source>
+        <translation>Ein Block in Textspalten, der über alle läuft, etwa eine Zwischenüberschrift.</translation>
+    </message>
+    <message>
+        <source>Content option</source>
+        <translation>Inhaltsfassung</translation>
+    </message>
+    <message>
+        <source>One version of the content in a content switch.</source>
+        <translation>Eine Fassung des Inhalts in einem Inhaltsumschalter.</translation>
+    </message>
+    <message>
+        <source>Option name</source>
+        <translation>Name der Fassung</translation>
+    </message>
+    <message>
+        <source>Content origin notice</source>
+        <translation>Herkunftshinweis</translation>
+    </message>
+    <message>
+        <source>Discloses how the content was made, such as generated or assisted by artificial intelligence.</source>
+        <translation>Legt offen, wie der Inhalt entstand, etwa durch künstliche Intelligenz erzeugt oder unterstützt.</translation>
+    </message>
+    <message>
+        <source>Origin</source>
+        <translation>Herkunft</translation>
+    </message>
+    <message>
+        <source>Content switch</source>
+        <translation>Inhaltsumschalter</translation>
+    </message>
+    <message>
+        <source>Lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert.</source>
+        <translation>Lässt den Leser zwischen Fassungen desselben Inhalts wechseln, etwa metrisch und imperial oder Einsteiger und Profi.</translation>
+    </message>
+    <message>
+        <source>Choice label</source>
+        <translation>Beschriftung der Auswahl</translation>
+    </message>
+    <message>
+        <source>Continuation note</source>
+        <translation>Fortsetzungshinweis</translation>
+    </message>
+    <message>
+        <source>Tells the reader where a text continues or where it was continued from.</source>
+        <translation>Sagt dem Leser, wo ein Text weitergeht oder woher er fortgesetzt wird.</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Richtung</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>Mitwirkende</translation>
+    </message>
+    <message>
+        <source>Who contributed to a text or production: authors, photos, editing, translation.</source>
+        <translation>Wer an einem Text oder einer Produktion mitgewirkt hat: Autoren, Fotos, Redaktion, Übersetzung.</translation>
+    </message>
+    <message>
+        <source>Dateline</source>
+        <translation>Ortsmarke</translation>
+    </message>
+    <message>
+        <source>The place and date at the start of a news story, such as "HAMBURG, 26 December –".</source>
+        <translation>Ort und Datum am Anfang einer Meldung, etwa „HAMBURG, 26. Dezember –“.</translation>
+    </message>
+    <message>
+        <source>Display text</source>
+        <translation>Schautext</translation>
+    </message>
+    <message>
+        <source>A short statement set in very large type, such as a key message.</source>
+        <translation>Eine kurze Aussage in sehr großer Schrift, etwa eine Kernbotschaft.</translation>
+    </message>
+    <message>
+        <source>Document excerpt</source>
+        <translation>Dokumentauszug</translation>
+    </message>
+    <message>
+        <source>An excerpt reproduced from a document, letter or record, with its source.</source>
+        <translation>Ein wiedergegebener Auszug aus einem Dokument, Brief oder einer Akte, mit Quelle.</translation>
+    </message>
+    <message>
+        <source>Document status</source>
+        <translation>Dokumentstatus</translation>
+    </message>
+    <message>
+        <source>The review state of a document: draft, in review, approved or obsolete.</source>
+        <translation>Der Prüfstand eines Dokuments: Entwurf, in Prüfung, freigegeben oder veraltet.</translation>
+    </message>
+    <message>
+        <source>Drop cap</source>
+        <translation>Initiale</translation>
+    </message>
+    <message>
+        <source>Sets the first letter of a passage as a large initial over several lines.</source>
+        <translation>Setzt den ersten Buchstaben eines Abschnitts als große Initiale über mehrere Zeilen.</translation>
+    </message>
+    <message>
+        <source>Lines</source>
+        <translation>Zeilen</translation>
+    </message>
+    <message>
+        <source>Eyebrow</source>
+        <translation>Dachzeile</translation>
+    </message>
+    <message>
+        <source>A short label above a heading that names the topic or section, also called a kicker.</source>
+        <translation>Eine kurze Zeile über einer Überschrift, die Thema oder Rubrik nennt.</translation>
+    </message>
+    <message>
+        <source>Filterable list</source>
+        <translation>Filterbare Liste</translation>
+    </message>
+    <message>
+        <source>A long list with a search field that shows only the items that match what the reader types.</source>
+        <translation>Eine lange Liste mit Suchfeld, die nur die Einträge zeigt, die zur Eingabe des Lesers passen.</translation>
+    </message>
+    <message>
+        <source>Field label</source>
+        <translation>Feldbeschriftung</translation>
+    </message>
+    <message>
+        <source>Full screen view</source>
+        <translation>Vollbildansicht</translation>
+    </message>
+    <message>
+        <source>A passage with a button that shows it full screen, for wide code, tables or diagrams.</source>
+        <translation>Ein Abschnitt mit einer Schaltfläche für die Vollbildansicht, für breiten Code, Tabellen oder Diagramme.</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Gruppe von Blöcken</translation>
+    </message>
+    <message>
+        <source>Groups several blocks so they move, nest and are styled together, without a visible frame.</source>
+        <translation>Gruppiert mehrere Blöcke, damit sie gemeinsam verschoben, verschachtelt und gestaltet werden, ohne sichtbaren Rahmen.</translation>
+    </message>
+    <message>
+        <source>Heading group</source>
+        <translation>Überschriftengruppe</translation>
+    </message>
+    <message>
+        <source>A heading kept together with its tagline or alternative title.</source>
+        <translation>Eine Überschrift, zusammengehalten mit ihrer Unterzeile oder ihrem Alternativtitel.</translation>
+    </message>
+    <message>
+        <source>Tagline</source>
+        <translation>Unterzeile</translation>
+    </message>
+    <message>
+        <source>Hidden heading</source>
+        <translation>Verborgene Überschrift</translation>
+    </message>
+    <message>
+        <source>A heading that screen readers use to navigate but that is not shown on the screen.</source>
+        <translation>Eine Überschrift, mit der Screenreader navigieren, die aber nicht am Bildschirm erscheint.</translation>
+    </message>
+    <message>
+        <source>Interlinear gloss</source>
+        <translation>Interlineare Glossierung</translation>
+    </message>
+    <message>
+        <source>A linguistic example with the original line, a word-by-word gloss and a free translation.</source>
+        <translation>Ein sprachwissenschaftliches Beispiel mit Originalzeile, Wort-für-Wort-Glossierung und freier Übersetzung.</translation>
+    </message>
+    <message>
+        <source>Original line</source>
+        <translation>Originalzeile</translation>
+    </message>
+    <message>
+        <source>Word-by-word gloss</source>
+        <translation>Wort-für-Wort-Glossierung</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Übersetzung</translation>
+    </message>
+    <message>
+        <source>Language passage</source>
+        <translation>Fremdsprachiger Abschnitt</translation>
+    </message>
+    <message>
+        <source>A passage in another language than the page, with its direction, so it is read out correctly.</source>
+        <translation>Ein Abschnitt in einer anderen Sprache als die Seite, mit Schreibrichtung, damit er richtig vorgelesen wird.</translation>
+    </message>
+    <message>
+        <source>Language notice</source>
+        <translation>Sprachhinweis</translation>
+    </message>
+    <message>
+        <source>Says that a text is only available in one language, was machine-translated or may be outdated as a translation.</source>
+        <translation>Sagt, dass ein Text nur in einer Sprache vorliegt, maschinell übersetzt wurde oder als Übersetzung veraltet sein kann.</translation>
+    </message>
+    <message>
+        <source>Address of the original</source>
+        <translation>Adresse des Originals</translation>
+    </message>
+    <message>
+        <source>Language-specific content</source>
+        <translation>Sprachabhängiger Inhalt</translation>
+    </message>
+    <message>
+        <source>A passage shown only in the siteaccesses of one locale, such as a note for German readers.</source>
+        <translation>Ein Abschnitt, der nur in den Siteaccesses eines Gebietsschemas erscheint, etwa ein Hinweis für deutsche Leser.</translation>
+    </message>
+    <message>
+        <source>Locale</source>
+        <translation>Gebietsschema</translation>
+    </message>
+    <message>
+        <source>Margin heading</source>
+        <translation>Randüberschrift</translation>
+    </message>
+    <message>
+        <source>A short heading set in the margin beside its passage, as in reports and legal texts.</source>
+        <translation>Eine kurze Überschrift am Rand neben ihrem Abschnitt, wie in Berichten und Rechtstexten.</translation>
+    </message>
+    <message>
+        <source>Marker legend</source>
+        <translation>Legende der Nummernmarken</translation>
+    </message>
+    <message>
+        <source>Explains the numbered markers of a picture or code example, one line per number.</source>
+        <translation>Erklärt die Nummernmarken eines Bildes oder Codebeispiels, eine Zeile je Nummer.</translation>
+    </message>
+    <message>
+        <source>Masonry grid</source>
+        <translation>Mauerwerk-Raster</translation>
+    </message>
+    <message>
+        <source>Blocks of different heights packed into columns without gaps, like a pinboard.</source>
+        <translation>Blöcke unterschiedlicher Höhe lückenlos in Spalten gepackt, wie an einer Pinnwand.</translation>
+    </message>
+    <message>
+        <source>Meeting notes</source>
+        <translation>Besprechungsnotizen</translation>
+    </message>
+    <message>
+        <source>Notes of a meeting with its date and attendees, holding decisions and action items.</source>
+        <translation>Notizen einer Besprechung mit Datum und Teilnehmenden, mit Entscheidungen und Aufgaben.</translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation>Teilnehmende</translation>
+    </message>
+    <message>
+        <source>Numbered example</source>
+        <translation>Nummeriertes Beispiel</translation>
+    </message>
+    <message>
+        <source>An example sentence numbered (1), (2) ... so the text can refer to it, as in linguistics.</source>
+        <translation>Ein mit (1), (2) ... nummerierter Beispielsatz, auf den der Text verweisen kann, wie in der Sprachwissenschaft.</translation>
+    </message>
+    <message>
+        <source>Outdated notice</source>
+        <translation>Hinweis auf Alter</translation>
+    </message>
+    <message>
+        <source>Tells readers that a text is older than a set number of years, worked out when the page is shown.</source>
+        <translation>Sagt Lesern, dass ein Text älter als eine festgelegte Zahl von Jahren ist, berechnet beim Anzeigen.</translation>
+    </message>
+    <message>
+        <source>Date of the text</source>
+        <translation>Datum des Textes</translation>
+    </message>
+    <message>
+        <source>After how many years</source>
+        <translation>Nach wie vielen Jahren</translation>
+    </message>
+    <message>
+        <source>Paragraph indents</source>
+        <translation>Absatzeinzüge</translation>
+    </message>
+    <message>
+        <source>Book-style first-line indents or hanging indents for the paragraphs of a passage.</source>
+        <translation>Buchartige Erstzeileneinzüge oder hängende Einzüge für die Absätze eines Abschnitts.</translation>
+    </message>
+    <message>
+        <source>Indent</source>
+        <translation>Einzug</translation>
+    </message>
+    <message>
+        <source>Parallel text</source>
+        <translation>Paralleltext</translation>
+    </message>
+    <message>
+        <source>An original and its translation side by side, passage by passage.</source>
+        <translation>Ein Original und seine Übersetzung nebeneinander, Abschnitt für Abschnitt.</translation>
+    </message>
+    <message>
+        <source>Printable section</source>
+        <translation>Druckbarer Abschnitt</translation>
+    </message>
+    <message>
+        <source>A passage with a button that prints only this passage, such as a form, a recipe card or directions.</source>
+        <translation>Ein Abschnitt mit einer Schaltfläche, die nur diesen Abschnitt druckt, etwa ein Formular oder eine Wegbeschreibung.</translation>
+    </message>
+    <message>
+        <source>Project status</source>
+        <translation>Projektstatus</translation>
+    </message>
+    <message>
+        <source>The state of a project or work stream: on track, at risk or off track, with a summary.</source>
+        <translation>Der Stand eines Projekts oder Arbeitspakets: im Plan, gefährdet oder außer Plan, mit Zusammenfassung.</translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation>Vorlesen</translation>
+    </message>
+    <message>
+        <source>A button that reads a passage aloud with the speech synthesis of the browser.</source>
+        <translation>Eine Schaltfläche, die einen Abschnitt mit der Sprachausgabe des Browsers vorliest.</translation>
+    </message>
+    <message>
+        <source>Reading time</source>
+        <translation>Lesezeit</translation>
+    </message>
+    <message>
+        <source>An estimate of how long the text takes to read, counted in the browser.</source>
+        <translation>Eine Schätzung, wie lange das Lesen des Textes dauert, im Browser gezählt.</translation>
+    </message>
+    <message>
+        <source>Words per minute</source>
+        <translation>Wörter pro Minute</translation>
+    </message>
+    <message>
+        <source>Informal heading</source>
+        <translation>Informelle Überschrift</translation>
+    </message>
+    <message>
+        <source>A heading-like line that structures a passage but stays out of the table of contents.</source>
+        <translation>Eine überschriftartige Zeile, die einen Abschnitt gliedert, aber nicht ins Inhaltsverzeichnis kommt.</translation>
+    </message>
+    <message>
+        <source>Scheduled content</source>
+        <translation>Zeitgesteuerter Inhalt</translation>
+    </message>
+    <message>
+        <source>A passage shown only from a start date and until an end date.</source>
+        <translation>Ein Abschnitt, der nur ab einem Startdatum und bis zu einem Enddatum gezeigt wird.</translation>
+    </message>
+    <message>
+        <source>Show from</source>
+        <translation>Zeigen ab</translation>
+    </message>
+    <message>
+        <source>Show until</source>
+        <translation>Zeigen bis</translation>
+    </message>
+    <message>
+        <source>Series note</source>
+        <translation>Serienhinweis</translation>
+    </message>
+    <message>
+        <source>Says that the text is part of a series, which part it is and links to the series.</source>
+        <translation>Sagt, dass der Text Teil einer Serie ist, welcher Teil er ist, und verlinkt die Serie.</translation>
+    </message>
+    <message>
+        <source>Series name</source>
+        <translation>Name der Serie</translation>
+    </message>
+    <message>
+        <source>Part</source>
+        <translation>Teil</translation>
+    </message>
+    <message>
+        <source>Number of parts</source>
+        <translation>Anzahl der Teile</translation>
+    </message>
+    <message>
+        <source>Shape divider</source>
+        <translation>Formtrenner</translation>
+    </message>
+    <message>
+        <source>A decorative wave, slant or curve between two sections.</source>
+        <translation>Eine dekorative Welle, Schräge oder Kurve zwischen zwei Abschnitten.</translation>
+    </message>
+    <message>
+        <source>Shape</source>
+        <translation>Form</translation>
+    </message>
+    <message>
+        <source>Signature line</source>
+        <translation>Unterschriftszeile</translation>
+    </message>
+    <message>
+        <source>A blank line for a handwritten signature on printouts, with a caption below.</source>
+        <translation>Eine leere Linie für eine handschriftliche Unterschrift auf Ausdrucken, mit Beschriftung darunter.</translation>
+    </message>
+    <message>
+        <source>Caption</source>
+        <translation>Beschriftung</translation>
+    </message>
+    <message>
+        <source>Skip link</source>
+        <translation>Überspringen-Link</translation>
+    </message>
+    <message>
+        <source>A link before a long block, such as a large table or embedded content, that lets keyboard users skip past it.</source>
+        <translation>Ein Link vor einem langen Block, etwa einer großen Tabelle, mit dem Tastaturnutzer ihn überspringen.</translation>
+    </message>
+    <message>
+        <source>Split heading</source>
+        <translation>Geteilte Überschrift</translation>
+    </message>
+    <message>
+        <source>A heading in a narrow column beside its text in a wide one, a common layout for intro sections.</source>
+        <translation>Eine Überschrift in einer schmalen Spalte neben ihrem Text in einer breiten, ein übliches Layout für Einleitungen.</translation>
+    </message>
+    <message>
+        <source>The subtitle that belongs to the title of a text or section.</source>
+        <translation>Der Untertitel, der zum Titel eines Textes oder Abschnitts gehört.</translation>
+    </message>
+    <message>
+        <source>Text alignment</source>
+        <translation>Textausrichtung</translation>
+    </message>
+    <message>
+        <source>Aligns a passage to the start, center, end or both edges.</source>
+        <translation>Richtet einen Abschnitt am Anfang, mittig, am Ende oder an beiden Rändern aus.</translation>
+    </message>
+    <message>
+        <source>Text comparison</source>
+        <translation>Textgegenüberstellung</translation>
+    </message>
+    <message>
+        <source>An old and a new wording side by side, as in a synopsis of amendments.</source>
+        <translation>Eine alte und eine neue Fassung nebeneinander, wie in einer Synopse von Änderungen.</translation>
+    </message>
+    <message>
+        <source>Label of the old version</source>
+        <translation>Beschriftung der alten Fassung</translation>
+    </message>
+    <message>
+        <source>Label of the new version</source>
+        <translation>Beschriftung der neuen Fassung</translation>
+    </message>
+    <message>
+        <source>Text size control</source>
+        <translation>Schriftgrößenregler</translation>
+    </message>
+    <message>
+        <source>Buttons that let the reader make the text larger or smaller.</source>
+        <translation>Schaltflächen, mit denen der Leser den Text größer oder kleiner stellt.</translation>
+    </message>
+    <message>
+        <source>Title page</source>
+        <translation>Titelseite</translation>
+    </message>
+    <message>
+        <source>The title page of a report or long document: title, subtitle, author, organization and date.</source>
+        <translation>Die Titelseite eines Berichts oder langen Dokuments: Titel, Untertitel, Autor, Organisation und Datum.</translation>
+    </message>
+    <message>
+        <source>Organization</source>
+        <translation>Organisation</translation>
+    </message>
+    <message>
+        <source>Vertical text</source>
+        <translation>Senkrechter Text</translation>
+    </message>
+    <message>
+        <source>Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts.</source>
+        <translation>Von oben nach unten gesetzter Text, wie in traditionellen chinesischen, japanischen oder koreanischen Layouts.</translation>
+    </message>
+    <message>
+        <source>Walkthrough</source>
+        <translation>Schritt-für-Schritt-Ansicht</translation>
+    </message>
+    <message>
+        <source>Steps shown one at a time with previous and next buttons, for guided tasks.</source>
+        <translation>Schritte, einzeln gezeigt mit Zurück- und Weiter-Schaltflächen, für geführte Aufgaben.</translation>
+    </message>
+    <message>
+        <source>Watermark</source>
+        <translation>Wasserzeichen</translation>
+    </message>
+    <message>
+        <source>Shows a word such as "Draft" or "Sample" faintly behind a block.</source>
+        <translation>Zeigt ein Wort wie „Entwurf“ oder „Muster“ blass hinter einem Block.</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Wort</translation>
+    </message>
+    <message>
+        <source>Wide block</source>
+        <translation>Breiter Block</translation>
+    </message>
+    <message>
+        <source>A block that is wider than the text column but not as wide as the window.</source>
+        <translation>Ein Block, breiter als die Textspalte, aber nicht so breit wie das Fenster.</translation>
+    </message>
 </context>
 </TS>

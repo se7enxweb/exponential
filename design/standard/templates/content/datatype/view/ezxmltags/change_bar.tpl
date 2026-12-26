@@ -1,0 +1,3 @@
+{* Library tag change_bar (content.ini [change_bar], family layout): a bar in the margin that marks a passage changed since the last version of a document.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-change-bar" data-exp-tag="change_bar"><span class="exp-tag-sr">{if $customtag.attr.version|ne( '' )}{'Changed in %version'|i18n( 'design/standard/content/datatype/customtag', , hash( '%version', $customtag.attr.version ) )}{else}{'Changed'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</span>{$content}</div>{$customtag.assets}

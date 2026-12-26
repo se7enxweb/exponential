@@ -1,0 +1,3 @@
+{* Library tag fullscreen_section (content.ini [fullscreen_section], family layout): a passage with a button that shows it full screen, for wide code, tables or diagrams.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-fullscreen-section" data-exp-tag="fullscreen_section"><button type="button" class="exp-tag-fullscreen-section__button" hidden>{if $customtag.attr.label|ne( '' )}{$customtag.attr.label}{else}{'Full screen'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</button><div class="exp-tag-fullscreen-section__body">{$content}</div></div>{$customtag.assets}

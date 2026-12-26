@@ -89210,6 +89210,178 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Show the word</source>
         <translation>Show the word</translation>
     </message>
+    <message>
+        <source>Text size</source>
+        <translation>Text size</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filter</translation>
+    </message>
+    <message>
+        <source>No matches</source>
+        <translation>No matches</translation>
+    </message>
+    <message>
+        <source>%minutes min read</source>
+        <translation>%minutes min read</translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation>Read aloud</translation>
+    </message>
+    <message>
+        <source>Stop reading</source>
+        <translation>Stop reading</translation>
+    </message>
+    <message>
+        <source>Print this section</source>
+        <translation>Print this section</translation>
+    </message>
+    <message>
+        <source>Full screen</source>
+        <translation>Full screen</translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation>Previous</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation>Next</translation>
+    </message>
+    <message>
+        <source>Alphabet</source>
+        <translation>Alphabet</translation>
+    </message>
+    <message>
+        <source>Skip this part</source>
+        <translation>Skip this part</translation>
+    </message>
+    <message>
+        <source>Old version</source>
+        <translation>Old version</translation>
+    </message>
+    <message>
+        <source>New version</source>
+        <translation>New version</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Sample</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Confidential</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Void</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <translation>Draft</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>Credits</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Continued from</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Continued on</translation>
+    </message>
+    <message>
+        <source>Part %part of %total in the series</source>
+        <translation>Part %part of %total in the series</translation>
+    </message>
+    <message>
+        <source>Part %part of the series</source>
+        <translation>Part %part of the series</translation>
+    </message>
+    <message>
+        <source>This text is only available in this language.</source>
+        <translation>This text is only available in this language.</translation>
+    </message>
+    <message>
+        <source>This translation may be older than the original.</source>
+        <translation>This translation may be older than the original.</translation>
+    </message>
+    <message>
+        <source>This text was translated by machine.</source>
+        <translation>This text was translated by machine.</translation>
+    </message>
+    <message>
+        <source>Read the original</source>
+        <translation>Read the original</translation>
+    </message>
+    <message>
+        <source>This content was generated with artificial intelligence.</source>
+        <translation>This content was generated with artificial intelligence.</translation>
+    </message>
+    <message>
+        <source>This content was generated with artificial intelligence and reviewed by people.</source>
+        <translation>This content was generated with artificial intelligence and reviewed by people.</translation>
+    </message>
+    <message>
+        <source>This content was created with the help of artificial intelligence.</source>
+        <translation>This content was created with the help of artificial intelligence.</translation>
+    </message>
+    <message>
+        <source>This text is from %date and may be out of date.</source>
+        <translation>This text is from %date and may be out of date.</translation>
+    </message>
+    <message>
+        <source>In review</source>
+        <translation>In review</translation>
+    </message>
+    <message>
+        <source>Approved</source>
+        <translation>Approved</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Obsolete</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Public</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Strictly confidential</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Internal</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Changed</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>At risk</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Off track</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>On track</translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation>Attendees</translation>
+    </message>
+    <message>
+        <source>Place, date, signature</source>
+        <translation>Place, date, signature</translation>
+    </message>
 </context>
 <!-- End of custom tag family: layout -->
 </TS>

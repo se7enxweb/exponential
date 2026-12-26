@@ -1,0 +1,3 @@
+{* Library tag filterable_list (content.ini [filterable_list], family layout): a long list with a search field that shows only the items that match what the reader types.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-filterable-list" data-exp-tag="filterable_list" data-exp-label="{if $customtag.attr.label|ne( '' )}{$customtag.attr.label}{else}{'Filter'|i18n( 'design/standard/content/datatype/customtag' )}{/if}" data-exp-none="{'No matches'|i18n( 'design/standard/content/datatype/customtag' )}">{$content}</div>{$customtag.assets}

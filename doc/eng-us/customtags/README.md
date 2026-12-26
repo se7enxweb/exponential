@@ -10,58 +10,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Collapsible section](collapsible_section.md) (`collapsible_section`) | layout | A section the reader opens and closes; also renders the Jumper extension's `Ausklappbarer_Textabschnitt`. |
 | [Callout](callout.md) (`callout`) | layout | A highlighted tip, warning or other note. |
 | [Video player](video_player.md) (`video_player`) | media | A YouTube or Vimeo video behind the consent facade. |
-| [Drop cap](drop_cap.md) (`drop_cap`) | layout | Sets the first letter of a passage as a large initial over several lines. |
-| [Subtitle](subheading.md) (`subheading`) | layout | The subtitle that belongs to the title of a text or section. |
-| [Eyebrow](eyebrow.md) (`eyebrow`) | layout | A short label above a heading that names the topic or section, also called a kicker. |
-| [Dateline](dateline.md) (`dateline`) | layout | The place and date at the start of a news story, such as "HAMBURG, 26 December –". |
-| [Display text](display_text.md) (`display_text`) | layout | A short statement set in very large type, such as a key message. |
-| [Text alignment](text_align.md) (`text_align`) | layout | Aligns a passage to the start, center, end or both edges. |
-| [Vertical text](vertical_text.md) (`vertical_text`) | layout | Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts. |
-| [Paragraph indents](paragraph_indent.md) (`paragraph_indent`) | layout | Book-style first-line indents or hanging indents for the paragraphs of a passage. |
-| [Span all columns](column_span.md) (`column_span`) | layout | A block inside text columns that runs across all of them, such as an intermediate heading. |
-| [Margin heading](margin_heading.md) (`margin_heading`) | layout | A short heading set in the margin beside its passage, as in reports and legal texts. |
-| [Informal heading](rubric_heading.md) (`rubric_heading`) | layout | A heading-like line that structures a passage but stays out of the table of contents. |
-| [Hidden heading](hidden_heading.md) (`hidden_heading`) | layout | A heading that screen readers use to navigate but that is not shown on the screen. |
-| [Title page](title_page.md) (`title_page`) | layout | The title page of a report or long document: title, subtitle, author, organization and date. |
-| [Split heading](split_heading.md) (`split_heading`) | layout | A heading in a narrow column beside its text in a wide one, a common layout for intro sections. |
-| [Heading group](heading_group.md) (`heading_group`) | layout | A heading kept together with its tagline or alternative title. |
-| [Text size control](text_size_control.md) (`text_size_control`) | layout | Buttons that let the reader make the text larger or smaller. |
-| [Content switch](content_switch.md) (`content_switch`) | layout | Lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert. |
-| [Content option](content_option.md) (`content_option`) | layout | One version of the content in a content switch. |
-| [Filterable list](filterable_list.md) (`filterable_list`) | layout | A long list with a search field that shows only the items that match what the reader types. |
-| [Reading time](reading_time.md) (`reading_time`) | layout | An estimate of how long the text takes to read, counted in the browser. |
-| [Read aloud](read_aloud.md) (`read_aloud`) | layout | A button that reads a passage aloud with the speech synthesis of the browser. |
-| [Printable section](printable_section.md) (`printable_section`) | layout | A passage with a button that prints only this passage, such as a form, a recipe card or directions. |
-| [Full screen view](fullscreen_section.md) (`fullscreen_section`) | layout | A passage with a button that shows it full screen, for wide code, tables or diagrams. |
-| [Walkthrough](walkthrough.md) (`walkthrough`) | layout | Steps shown one at a time with previous and next buttons, for guided tasks. |
-| [Alphabet navigation](alphabet_nav.md) (`alphabet_nav`) | layout | A row of letters that jump to the entries of a glossary or index starting with that letter. |
-| [Skip link](skip_link.md) (`skip_link`) | layout | A link before a long block, such as a large table or embedded content, that lets keyboard users skip past it. |
-| [Language passage](language_block.md) (`language_block`) | layout | A passage in another language than the page, with its direction, so it is read out correctly. |
-| [Parallel text](parallel_text.md) (`parallel_text`) | layout | An original and its translation side by side, passage by passage. |
-| [Interlinear gloss](interlinear_gloss.md) (`interlinear_gloss`) | layout | A linguistic example with the original line, a word-by-word gloss and a free translation. |
-| [Numbered example](numbered_example.md) (`numbered_example`) | layout | An example sentence numbered (1), (2) ... so the text can refer to it, as in linguistics. |
-| [Text comparison](text_comparison.md) (`text_comparison`) | layout | An old and a new wording side by side, as in a synopsis of amendments. |
-| [Document excerpt](document_excerpt.md) (`document_excerpt`) | layout | An excerpt reproduced from a document, letter or record, with its source. |
-| [Wide block](wide_block.md) (`wide_block`) | layout | A block that is wider than the text column but not as wide as the window. |
-| [Watermark](watermark_block.md) (`watermark_block`) | layout | Shows a word such as "Draft" or "Sample" faintly behind a block. |
-| [Masonry grid](masonry_grid.md) (`masonry_grid`) | layout | Blocks of different heights packed into columns without gaps, like a pinboard. |
-| [Group](group_block.md) (`group_block`) | layout | Groups several blocks so they move, nest and are styled together, without a visible frame. |
-| [Shape divider](shape_divider.md) (`shape_divider`) | layout | A decorative wave, slant or curve between two sections. |
-| [Credits](credits_section.md) (`credits_section`) | layout | Who contributed to a text or production: authors, photos, editing, translation. |
-| [Continuation note](continuation_note.md) (`continuation_note`) | layout | Tells the reader where a text continues or where it was continued from. |
-| [Series note](series_note.md) (`series_note`) | layout | Says that the text is part of a series, which part it is and links to the series. |
-| [Language notice](language_notice.md) (`language_notice`) | layout | Says that a text is only available in one language, was machine-translated or may be outdated as a translation. |
-| [Content origin notice](content_origin_notice.md) (`content_origin_notice`) | layout | Discloses how the content was made, such as generated or assisted by artificial intelligence. |
-| [Outdated notice](outdated_notice.md) (`outdated_notice`) | layout | Tells readers that a text is older than a set number of years, worked out when the page is shown. |
-| [Document status](document_status.md) (`document_status`) | layout | The review state of a document: draft, in review, approved or obsolete. |
-| [Classification label](classification_label.md) (`classification_label`) | layout | The information security class of a document, such as public, internal or confidential. |
-| [Change bar](change_bar.md) (`change_bar`) | layout | A bar in the margin that marks a passage changed since the last version of a document. |
-| [Project status](project_status.md) (`project_status`) | layout | The state of a project or work stream: on track, at risk or off track, with a summary. |
-| [Meeting notes](meeting_notes.md) (`meeting_notes`) | layout | Notes of a meeting with its date and attendees, holding decisions and action items. |
-| [Marker legend](marker_legend.md) (`marker_legend`) | layout | Explains the numbered markers of a picture or code example, one line per number. |
-| [Signature line](signature_line.md) (`signature_line`) | layout | A blank line for a handwritten signature on printouts, with a caption below. |
-| [Scheduled content](scheduled_content.md) (`scheduled_content`) | layout | A passage shown only from a start date and until an end date. |
-| [Language-specific content](locale_content.md) (`locale_content`) | layout | A passage shown only in the siteaccesses of one locale, such as a note for German readers. |
 | [Columns](columns.md) (`columns`) | layout | Content side by side in two to six columns that stack on small screens. |
 | [Column](column.md) (`column`) | layout | One column of a columns layout. |
 | [Grid](grid.md) (`grid`) | layout | A responsive grid that fits as many cells in a row as the width allows. |
@@ -260,6 +208,58 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Label and value](key_value.md) (`key_value`) | layout | A short pair of a label and its value inside the text, such as "Status: open". |
 | [Editor comment](editor_comment.md) (`editor_comment`) | layout | A comment for the editors that is stored with the text but never published. |
 | [End mark](end_mark.md) (`end_mark`) | layout | A small symbol that marks the end of an article, as in magazines. |
+| [Drop cap](drop_cap.md) (`drop_cap`) | layout | Sets the first letter of a passage as a large initial over several lines. |
+| [Subtitle](subheading.md) (`subheading`) | layout | The subtitle that belongs to the title of a text or section. |
+| [Eyebrow](eyebrow.md) (`eyebrow`) | layout | A short label above a heading that names the topic or section, also called a kicker. |
+| [Dateline](dateline.md) (`dateline`) | layout | The place and date at the start of a news story, such as "HAMBURG, 26 December –". |
+| [Display text](display_text.md) (`display_text`) | layout | A short statement set in very large type, such as a key message. |
+| [Text alignment](text_align.md) (`text_align`) | layout | Aligns a passage to the start, center, end or both edges. |
+| [Vertical text](vertical_text.md) (`vertical_text`) | layout | Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts. |
+| [Paragraph indents](paragraph_indent.md) (`paragraph_indent`) | layout | Book-style first-line indents or hanging indents for the paragraphs of a passage. |
+| [Span all columns](column_span.md) (`column_span`) | layout | A block inside text columns that runs across all of them, such as an intermediate heading. |
+| [Margin heading](margin_heading.md) (`margin_heading`) | layout | A short heading set in the margin beside its passage, as in reports and legal texts. |
+| [Informal heading](rubric_heading.md) (`rubric_heading`) | layout | A heading-like line that structures a passage but stays out of the table of contents. |
+| [Hidden heading](hidden_heading.md) (`hidden_heading`) | layout | A heading that screen readers use to navigate but that is not shown on the screen. |
+| [Title page](title_page.md) (`title_page`) | layout | The title page of a report or long document: title, subtitle, author, organization and date. |
+| [Split heading](split_heading.md) (`split_heading`) | layout | A heading in a narrow column beside its text in a wide one, a common layout for intro sections. |
+| [Heading group](heading_group.md) (`heading_group`) | layout | A heading kept together with its tagline or alternative title. |
+| [Text size control](text_size_control.md) (`text_size_control`) | layout | Buttons that let the reader make the text larger or smaller. |
+| [Content switch](content_switch.md) (`content_switch`) | layout | Lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert. |
+| [Content option](content_option.md) (`content_option`) | layout | One version of the content in a content switch. |
+| [Filterable list](filterable_list.md) (`filterable_list`) | layout | A long list with a search field that shows only the items that match what the reader types. |
+| [Reading time](reading_time.md) (`reading_time`) | layout | An estimate of how long the text takes to read, counted in the browser. |
+| [Read aloud](read_aloud.md) (`read_aloud`) | layout | A button that reads a passage aloud with the speech synthesis of the browser. |
+| [Printable section](printable_section.md) (`printable_section`) | layout | A passage with a button that prints only this passage, such as a form, a recipe card or directions. |
+| [Full screen view](fullscreen_section.md) (`fullscreen_section`) | layout | A passage with a button that shows it full screen, for wide code, tables or diagrams. |
+| [Walkthrough](walkthrough.md) (`walkthrough`) | layout | Steps shown one at a time with previous and next buttons, for guided tasks. |
+| [Alphabet navigation](alphabet_nav.md) (`alphabet_nav`) | layout | A row of letters that jump to the entries of a glossary or index starting with that letter. |
+| [Skip link](skip_link.md) (`skip_link`) | layout | A link before a long block, such as a large table or embedded content, that lets keyboard users skip past it. |
+| [Language passage](language_block.md) (`language_block`) | layout | A passage in another language than the page, with its direction, so it is read out correctly. |
+| [Parallel text](parallel_text.md) (`parallel_text`) | layout | An original and its translation side by side, passage by passage. |
+| [Interlinear gloss](interlinear_gloss.md) (`interlinear_gloss`) | layout | A linguistic example with the original line, a word-by-word gloss and a free translation. |
+| [Numbered example](numbered_example.md) (`numbered_example`) | layout | An example sentence numbered (1), (2) ... so the text can refer to it, as in linguistics. |
+| [Text comparison](text_comparison.md) (`text_comparison`) | layout | An old and a new wording side by side, as in a synopsis of amendments. |
+| [Document excerpt](document_excerpt.md) (`document_excerpt`) | layout | An excerpt reproduced from a document, letter or record, with its source. |
+| [Wide block](wide_block.md) (`wide_block`) | layout | A block that is wider than the text column but not as wide as the window. |
+| [Watermark](watermark_block.md) (`watermark_block`) | layout | Shows a word such as "Draft" or "Sample" faintly behind a block. |
+| [Masonry grid](masonry_grid.md) (`masonry_grid`) | layout | Blocks of different heights packed into columns without gaps, like a pinboard. |
+| [Group](group_block.md) (`group_block`) | layout | Groups several blocks so they move, nest and are styled together, without a visible frame. |
+| [Shape divider](shape_divider.md) (`shape_divider`) | layout | A decorative wave, slant or curve between two sections. |
+| [Credits](credits_section.md) (`credits_section`) | layout | Who contributed to a text or production: authors, photos, editing, translation. |
+| [Continuation note](continuation_note.md) (`continuation_note`) | layout | Tells the reader where a text continues or where it was continued from. |
+| [Series note](series_note.md) (`series_note`) | layout | Says that the text is part of a series, which part it is and links to the series. |
+| [Language notice](language_notice.md) (`language_notice`) | layout | Says that a text is only available in one language, was machine-translated or may be outdated as a translation. |
+| [Content origin notice](content_origin_notice.md) (`content_origin_notice`) | layout | Discloses how the content was made, such as generated or assisted by artificial intelligence. |
+| [Outdated notice](outdated_notice.md) (`outdated_notice`) | layout | Tells readers that a text is older than a set number of years, worked out when the page is shown. |
+| [Document status](document_status.md) (`document_status`) | layout | The review state of a document: draft, in review, approved or obsolete. |
+| [Classification label](classification_label.md) (`classification_label`) | layout | The information security class of a document, such as public, internal or confidential. |
+| [Change bar](change_bar.md) (`change_bar`) | layout | A bar in the margin that marks a passage changed since the last version of a document. |
+| [Project status](project_status.md) (`project_status`) | layout | The state of a project or work stream: on track, at risk or off track, with a summary. |
+| [Meeting notes](meeting_notes.md) (`meeting_notes`) | layout | Notes of a meeting with its date and attendees, holding decisions and action items. |
+| [Marker legend](marker_legend.md) (`marker_legend`) | layout | Explains the numbered markers of a picture or code example, one line per number. |
+| [Signature line](signature_line.md) (`signature_line`) | layout | A blank line for a handwritten signature on printouts, with a caption below. |
+| [Scheduled content](scheduled_content.md) (`scheduled_content`) | layout | A passage shown only from a start date and until an end date. |
+| [Language-specific content](locale_content.md) (`locale_content`) | layout | A passage shown only in the siteaccesses of one locale, such as a note for German readers. |
 
 The existing tags `factbox`, `quote`, `strike`, `sub`, `sup` and those of extensions keep their pages and behave as
 before: [Templates for custom tags](../help/designers/templates/custom-tags-templates.md).
