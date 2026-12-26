@@ -473,7 +473,7 @@ class expCustomTagAdmin
         switch ( $attribute->type )
         {
             case 'number': return $attribute->min !== null ? (string)$attribute->min : '1';
-            case 'url': return 'https://www.youtube.com/watch?v=dQw4w9WgXcQ';
+            case 'url': return 'https://youtu.be/dQw4w9WgXcQ';
             case 'color': $tokens = expCustomTagAttribute::colorTokens(); return $tokens ? (string)$tokens[0] : 'accent';
             case 'node': case 'image': return '2';
             case 'select': return $attribute->options ? (string)$attribute->options[0] : '';
