@@ -302,11 +302,10 @@ Site nicht definiert, und endet mit 1, wenn es welche gibt, für CI; `--json` gi
 - [Upgrade-Hinweise: die Custom-Tag-Bibliothek](../bc/6.0/custom-tag-bibliothek.md)
 - [Templates für Custom Tags](../hilfe/designer/vorlagen/templates-fuer-custom-tags.md)
 - [Tutorial: ein Custom Tag von Hand](../hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-custom-tag.md)
+- [Custom Tags auf Exponential Platform: die Plattform-Bibliothek und die Kernel-Bibliothek](custom-tags-plattform-bibliothek.md)
 - [Galerie und Roadmap der Custom Tags](../funktionen/6.0/custom-tag-galerie.md): jedes Tag live dargestellt, und die geplanten Tags
 
 ## Was als Nächstes kommt
 
 - Eine Knotenauswahl mit Vorschau für `node`- und `image`-Attribute im Dialog, der Dialog des admin4-Editors und
   Custom-Tag-Unterstützung im dritten Editor (`exp_oe_tiptap`): die Editor-Arbeiten von 6.0.15.
-- `exp:customtag:export-platform`: ein Befehl, der die Definitionen der Bibliothek im Konfigurationsformat des Rich
-  Text der Exponential Platform schreibt, damit dort dieselben Tags definiert werden können.

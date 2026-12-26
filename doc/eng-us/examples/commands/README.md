@@ -62,6 +62,8 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:expclusters3migrate](expclusters3migrate.md) | exp:cluster:s3:migrate | Copy the files of the cluster metadata from the DFS share (NFS or local) into the S3 bucket; resumable |
 | [exp:expclusterstatus](expclusterstatus.md) | exp:cluster:status | The state of this installation on every host of settings/cluster.ini: version, PHP, git head, maintenance and Velocity |
 | [exp:expcontentjob](expcontentjob.md) |  | Run, list, resume and cancel content jobs: large subtree removes and copies in batches |
+| [exp:expcustomtagexport](expcustomtagexport.md) | exp:customtag:export | Write the manifest of the custom tag library (JSON, translated labels on request), for the draft generator and the parity check of the Exponential Platform custom tag library |
+| [exp:expcustomtagparity](expcustomtagparity.md) | exp:customtag:parity | Compare the custom tag library with the Exponential Platform custom tag library (exponential:custom-tags:list --json): ids, aliases, inline, attributes, types, options |
 | [exp:expcosmosdbimport](expcosmosdbimport.md) | exp:cosmosdb:import | Import the containers of an Azure Cosmos DB for NoSQL database into the site's database or a data table connection |
 | [exp:expcouchbaseimport](expcouchbaseimport.md) | exp:couchbase:import | Import the collections of a Couchbase scope into the site's database or a data table connection |
 | [exp:expcouchdbimport](expcouchdbimport.md) | exp:couchdb:import | Import the documents of an Apache CouchDB database into the site's database or a data table connection |
