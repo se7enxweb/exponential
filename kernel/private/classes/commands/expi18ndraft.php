@@ -147,7 +147,7 @@ class Expi18ndraft extends \Exponential\Runnable\Command
         if ( empty( $options['out'] ) || !is_string( $options['out'] ) )
             throw new \RuntimeException( 'export needs --out=<directory>' );
         $dir = self::path( $root, $options['out'] );
-        if ( !is_dir( $dir ) && !mkdir( $dir, 0775, true ) )
+        if ( !is_dir( $dir ) && !\eZDir::mkdir( $dir, false, true ) )
             throw new \RuntimeException( "Cannot create $dir" );
         $written = 0;
         foreach ( $draft->missing( $rows, $locales ) as $locale => $list )
@@ -210,7 +210,7 @@ class Expi18ndraft extends \Exponential\Runnable\Command
         $batch = max( 1, (int) ( isset( $options['batch'] ) ? $options['batch'] : ( isset( $settings['BatchSize'] ) ? $settings['BatchSize'] : 40 ) ) );
         $jobs = max( 1, (int) ( isset( $options['jobs'] ) ? $options['jobs'] : ( isset( $settings['Jobs'] ) ? $settings['Jobs'] : 4 ) ) );
         $out = isset( $options['out'] ) && is_string( $options['out'] ) && $options['out'] !== '' ? self::path( $root, $options['out'] ) : '';
-        if ( $out !== '' && !is_dir( $out ) && !mkdir( $out, 0775, true ) )
+        if ( $out !== '' && !is_dir( $out ) && !\eZDir::mkdir( $out, false, true ) )
             throw new \RuntimeException( "Cannot create $out" );
 
         $failed = $this->applyBase( $draft, $rows, $locales, $options );
