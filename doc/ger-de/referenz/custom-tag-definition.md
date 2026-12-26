@@ -153,6 +153,17 @@ ID. Gespeicherte Texte behalten ihre Form; jede ältere Form (`yes`, `on`, `1`, 
 | `SchemaProperty[<property>]` | die Quelle: ein Attributname, `@content` (der Text des Tags), `@link` oder `@frame` (die Adressen der Einwilligungsfassade) |
 | `SearchText[]` | Attribute, deren Werte der Suchindex zusätzlich zum Text erhält |
 
+### 4.6 Formulare der Editoren
+
+Nur vom [Custom-Tag-Katalog der Editoren](../funktionen/6.0/custom-tag-editoren.md) gelesen:
+
+| Schlüssel | Wert |
+| --- | --- |
+| `AttributeHelp[<a>]` | ein englischer Satz unter dem Feld des Attributs (übersetzt, Kontext `content/customtags`) |
+| `AttributeOptionLabels[<a>]` | select: englische Bezeichnungen der Optionen, `value=Label;value=Label`; eine Option ohne Bezeichnung zeigt ihren Wert in Worten (`left_side`: „Left side“) |
+
+Das Bedienelement des Katalogs für jeden Typ steht auf der [Seite des Katalogs](../funktionen/6.0/custom-tag-editoren.md#ein-bedienelement-je-attributtyp).
+
 ## 5. Die Wahl des Templates
 
 Für einen Bibliothekstag im Ausgabekontext `c`:

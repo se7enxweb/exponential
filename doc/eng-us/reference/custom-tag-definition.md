@@ -148,6 +148,17 @@ keep the form they have; every older form (`yes`, `on`, `1`, `030`) is still rea
 | `SchemaProperty[<property>]` | the source: an attribute name, `@content` (the tag's text), `@link` or `@frame` (the consent facade's addresses) |
 | `SearchText[]` | attributes whose values the search index gets besides the text |
 
+### 4.6 Editor forms
+
+Read by the [custom tag catalog of the editors](../features/6.0/custom-tag-editors.md) only:
+
+| Key | Value |
+| --- | --- |
+| `AttributeHelp[<a>]` | one English sentence shown below the attribute's field (translated, context `content/customtags`) |
+| `AttributeOptionLabels[<a>]` | select: English labels of the options, `value=Label;value=Label`; an option without one shows its value in words (`left_side`: "Left side") |
+
+The catalog's widget for each type is listed on the [catalog page](../features/6.0/custom-tag-editors.md#a-widget-for-each-attribute-type).
+
 ## 5. Choosing the template
 
 For a library tag in output context `c`:
