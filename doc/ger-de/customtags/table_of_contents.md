@@ -1,6 +1,6 @@
 # Inhaltsverzeichnis (`table_of_contents`)
 
-Ein Block-Custom-Tag der Familie layout, seit 6.0.15 in der Standardauswahl. Eine Liste der Überschriften des Textes, im Browser erstellt, mit Links zu jeder. Ohne JavaScript zeigt das Tag seinen eigenen Inhalt; schreiben Sie also bei Bedarf eine Liste als Ersatz hinein. Eine `nav`-Landmarke namens „Inhalt“; die Liste ist eine geordnete Liste von Links. Das Modul `customtags/table_of_contents.js` verbessert ihn nur; ohne es ist er lesbar.
+Ein Block-Custom-Tag der Familie layout, seit 6.0.15 in der Standardauswahl. Eine Liste der Überschriften des Textes, auf dem Server erstellt, mit Links zu jeder. Die Liste entsteht auf dem Server aus den Überschriften des Textes, in dem das Tag steht (Datenlieferant `expCustomTagHeadings`), bis `depth`, und verlinkt auf den Anker, den die Ausgabe jeder Überschrift gibt. Sie braucht kein JavaScript und ist in jeder Ausgabe gleich. Überschriften im Tag selbst werden ausgelassen. Ein Text ohne Überschriften zeigt stattdessen den eigenen Inhalt des Tags; ohne Inhalt gibt das Tag nichts aus. Eine `nav`-Landmarke namens „Inhalt“; die Liste ist eine geordnete Liste von Links.
 
 Das Format jedes Teils: [Referenz der Custom-Tag-Definition](../referenz/custom-tag-definition.md); die Familie: [Übersicht](README.md).
 
@@ -9,7 +9,7 @@ Das Format jedes Teils: [Referenz der Custom-Tag-Definition](../referenz/custom-
 ```ini
 [table_of_contents]
 Label=Table of contents
-Description=A list of the headings of the text, built in the browser, with links to each.
+Description=A list of the headings of the text, made on the server, with links to each.
 Family=layout
 Since=6.0.15
 Icon=toc
@@ -25,9 +25,7 @@ AttributeDefault[depth]=three
 AttributeOptions[depth]=two;three;four
 AttributeLabel[depth]=Deepest heading level
 Contains=block
-Interactive=true
-JavaScript[]
-JavaScript[]=customtags/table_of_contents.js
+DataProvider=expCustomTagHeadings
 StyleSheets[]
 StyleSheets[]=customtags/layout.css
 SearchText[]
@@ -39,7 +37,7 @@ SearchText[]=title
 Der Tag im gespeicherten Rich Text, seine Attribute im Namensraum `custom:` (§12 der Referenz):
 
 ```xml
-<paragraph><custom name="table_of_contents" custom:title="Title" custom:depth="three"><paragraph>Text</paragraph></custom></paragraph>
+<paragraph><custom name="table_of_contents" custom:depth="three"></custom></paragraph><section><header>Install</header><paragraph>Get the package.</paragraph><section><header>Requirements</header><paragraph>PHP and a database.</paragraph></section></section><section><header>Configure</header><paragraph>Choose the settings.</paragraph></section>
 ```
 
 ## Von Hand schreiben
@@ -47,7 +45,7 @@ Der Tag im gespeicherten Rich Text, seine Attribute im Namensraum `custom:` (§1
 In der vereinfachten XML-Eingabe (Importe, die REST- und GraphQL-Content-APIs, `exp:content`-Skripte), ohne das Präfix:
 
 ```xml
-<custom name="table_of_contents" title="Title" depth="three"><paragraph>Text</paragraph></custom>
+<paragraph><custom name="table_of_contents" depth="three"></custom></paragraph><section><header>Install</header><paragraph>Get the package.</paragraph><section><header>Requirements</header><paragraph>PHP and a database.</paragraph></section></section><section><header>Configure</header><paragraph>Choose the settings.</paragraph></section>
 ```
 
 Ein ungültiger Wert wird abgelehnt; zum Beispiel
@@ -72,6 +70,7 @@ ergibt (in der Sprache der Oberfläche)
 | `depth` | select | Auswahlliste: two, three, four (Standard three) | nein |
 
 - `title`: Standard: „Inhalt“.
+- `depth`: `two` nennt die obersten Überschriften, `three` zusätzlich die Ebene darunter, `four` eine weitere.
 
 Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/table_of_contents-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
 
@@ -82,21 +81,19 @@ Das HTML, das jede Ausgabe für das gespeicherte Beispiel oben erhält (ohne die
 **Web**
 
 ```html
-<nav class="exp-tag exp-tag-table-of-contents exp-tag-table-of-contents--depth-three" data-exp-tag="table_of_contents" aria-labelledby="exp-tag-table_of_contents-1"><p class="exp-tag-table-of-contents__title" id="exp-tag-table_of_contents-1">Title</p><div class="exp-tag-table-of-contents__body"><p>Text</p></div></nav>
+<nav class="exp-tag exp-tag-table-of-contents exp-tag-table-of-contents--depth-three" data-exp-tag="table_of_contents" aria-labelledby="exp-tag-table_of_contents-1"><p class="exp-tag-table-of-contents__title" id="exp-tag-table_of_contents-1">Contents</p><ol class="exp-tag-table-of-contents__list"><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-1"><a href="#eztoc1">Install</a><ol class="exp-tag-table-of-contents__list"><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-2"><a href="#eztoc1_1">Requirements</a></li></ol></li><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-1"><a href="#eztoc2">Configure</a></li></ol></nav><a name="eztoc1" id="eztoc1"></a><h2>Install</h2><p>Get the package.</p><a name="eztoc1_1" id="eztoc1_1"></a><h3>Requirements</h3><p>PHP and a database.</p><a name="eztoc2" id="eztoc2"></a><h2>Configure</h2><p>Choose the settings.</p>
 ```
 
 **E-Mail**
 
 ```html
-<div class="exp-tag exp-tag-fallback" data-exp-tag="table_of_contents"><p class="exp-tag-fallback__title"><strong>Title</strong></p><p>Text</p>
-</div>
+<nav class="exp-tag exp-tag-table-of-contents exp-tag-table-of-contents--depth-three" data-exp-tag="table_of_contents" aria-labelledby="exp-tag-table_of_contents-1"><p class="exp-tag-table-of-contents__title" id="exp-tag-table_of_contents-1">Contents</p><ol class="exp-tag-table-of-contents__list"><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-1"><a href="#eztoc1">Install</a><ol class="exp-tag-table-of-contents__list"><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-2"><a href="#eztoc1_1">Requirements</a></li></ol></li><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-1"><a href="#eztoc2">Configure</a></li></ol></nav><a name="eztoc1" id="eztoc1"></a><h2>Install</h2><p>Get the package.</p><a name="eztoc1_1" id="eztoc1_1"></a><h3>Requirements</h3><p>PHP and a database.</p><a name="eztoc2" id="eztoc2"></a><h2>Configure</h2><p>Choose the settings.</p>
 ```
 
 **Druck und PDF**
 
 ```html
-<div class="exp-tag exp-tag-fallback" data-exp-tag="table_of_contents"><p class="exp-tag-fallback__title"><strong>Title</strong></p><p>Text</p>
-</div>
+<nav class="exp-tag exp-tag-table-of-contents exp-tag-table-of-contents--depth-three" data-exp-tag="table_of_contents" aria-labelledby="exp-tag-table_of_contents-1"><p class="exp-tag-table-of-contents__title" id="exp-tag-table_of_contents-1">Contents</p><ol class="exp-tag-table-of-contents__list"><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-1"><a href="#eztoc1">Install</a><ol class="exp-tag-table-of-contents__list"><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-2"><a href="#eztoc1_1">Requirements</a></li></ol></li><li class="exp-tag-table-of-contents__item exp-tag-table-of-contents__item--level-1"><a href="#eztoc2">Configure</a></li></ol></nav><a name="eztoc1" id="eztoc1"></a><h2>Install</h2><p>Get the package.</p><a name="eztoc1_1" id="eztoc1_1"></a><h3>Requirements</h3><p>PHP and a database.</p><a name="eztoc2" id="eztoc2"></a><h2>Configure</h2><p>Choose the settings.</p>
 ```
 
 **API** (`customTags` des Rich-Text-Felds in REST und GraphQL, neben dem HTML):
@@ -112,7 +109,7 @@ Das HTML, das jede Ausgabe für das gespeicherte Beispiel oben erhält (ohne die
       {
         "name": "title",
         "type": "text",
-        "value": "Title"
+        "value": null
       },
       {
         "name": "depth",
@@ -121,7 +118,7 @@ Das HTML, das jede Ausgabe für das gespeicherte Beispiel oben erhält (ohne die
       }
     ],
     "errors": [],
-    "text": "Text",
+    "text": "",
     "children": []
   }
 ]

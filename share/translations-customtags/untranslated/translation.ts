@@ -580,7 +580,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>A list of the headings of the text, built in the browser, with links to each.</source>
+        <source>A list of the headings of the text, made on the server, with links to each.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

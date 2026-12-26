@@ -580,8 +580,8 @@
         <translation>Inhaltsverzeichnis</translation>
     </message>
     <message>
-        <source>A list of the headings of the text, built in the browser, with links to each.</source>
-        <translation>Eine Liste der Überschriften des Textes, im Browser erstellt, mit Links zu jeder.</translation>
+        <source>A list of the headings of the text, made on the server, with links to each.</source>
+        <translation>Eine Liste der Überschriften des Textes, auf dem Server erstellt, mit Links zu jeder.</translation>
     </message>
     <message>
         <source>Deepest heading level</source>

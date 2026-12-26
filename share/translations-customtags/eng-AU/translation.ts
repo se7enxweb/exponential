@@ -3748,8 +3748,8 @@
         <translation>Table of contents</translation>
     </message>
     <message>
-        <source>A list of the headings of the text, built in the browser, with links to each.</source>
-        <translation>A list of the headings of the text, built in the browser, with links to each.</translation>
+        <source>A list of the headings of the text, made on the server, with links to each.</source>
+        <translation>A list of the headings of the text, made on the server, with links to each.</translation>
     </message>
     <message>
         <source>Deepest heading level</source>

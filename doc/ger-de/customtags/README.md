@@ -55,7 +55,7 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Beim Scrollen einblenden](scroll_reveal.md) (`scroll_reveal`) | layout | Blendet einen Block beim Hinscrollen ein oder schiebt ihn herein, außer der Leser wünscht weniger Bewegung. |
 | [Nach oben](back_to_top.md) (`back_to_top`) | layout | Ein Link, der den Leser zum Seitenanfang zurückbringt. |
 | [Sprunglinks](jump_links.md) (`jump_links`) | layout | Eine kurze Liste von Links zu Abschnitten weiter unten auf der Seite. |
-| [Inhaltsverzeichnis](table_of_contents.md) (`table_of_contents`) | layout | Eine Liste der Überschriften des Textes, im Browser erstellt, mit Links zu jeder. |
+| [Inhaltsverzeichnis](table_of_contents.md) (`table_of_contents`) | layout | Eine Liste der Überschriften des Textes, auf dem Server erstellt, mit Links zu jeder. |
 | [Lesefortschritt](reading_progress.md) (`reading_progress`) | layout | Ein schmaler Balken oben im Fenster, der zeigt, wie weit der Leser durch den Text gescrollt hat. |
 | [Drucken-Schaltfläche](print_link.md) (`print_link`) | layout | Eine Schaltfläche, die den Druckdialog des Browsers für die Seite öffnet. |
 | [Das Wichtigste](key_takeaway.md) (`key_takeaway`) | layout | Der eine Punkt, den der Leser behalten soll, vom Text abgesetzt. |

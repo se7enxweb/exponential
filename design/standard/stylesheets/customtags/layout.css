@@ -300,7 +300,7 @@ div.exp-tag-divider::before, div.exp-tag-divider::after { content: ""; flex: 1; 
 .exp-tag-table-of-contents { background: var(--exp-tag-surface); border-radius: var(--exp-tag-radius); padding: var(--exp-tag-space); }
 .exp-tag-table-of-contents__title { margin: 0 0 0.5rem; font-weight: bold; }
 .exp-tag-table-of-contents__list { margin: 0; padding-left: 1.25rem; }
-.exp-tag-table-of-contents__item--h3 { margin-left: 1rem; } .exp-tag-table-of-contents__item--h4 { margin-left: 2rem; }
+.exp-tag-table-of-contents__list .exp-tag-table-of-contents__list { margin-top: 0.25rem; }
 
 /* reading_progress */
 .exp-tag-reading-progress { position: fixed; top: 0; left: 0; right: 0; height: 0.25rem; margin: 0; z-index: 10; background: transparent; }

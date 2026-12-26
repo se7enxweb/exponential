@@ -55,7 +55,7 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Scroll reveal](scroll_reveal.md) (`scroll_reveal`) | layout | Fades or slides a block into view as the reader scrolls to it, unless the reader prefers less motion. |
 | [Back to top](back_to_top.md) (`back_to_top`) | layout | A link that takes the reader back to the top of the page. |
 | [Jump links](jump_links.md) (`jump_links`) | layout | A short list of links to sections further down the page. |
-| [Table of contents](table_of_contents.md) (`table_of_contents`) | layout | A list of the headings of the text, built in the browser, with links to each. |
+| [Table of contents](table_of_contents.md) (`table_of_contents`) | layout | A list of the headings of the text, made on the server, with links to each. |
 | [Reading progress](reading_progress.md) (`reading_progress`) | layout | A thin bar at the top of the window that shows how far the reader has scrolled through the text. |
 | [Print button](print_link.md) (`print_link`) | layout | A button that opens the print dialog of the browser for the page. |
 | [Key takeaway](key_takeaway.md) (`key_takeaway`) | layout | The one point the reader should remember, set apart from the text. |
