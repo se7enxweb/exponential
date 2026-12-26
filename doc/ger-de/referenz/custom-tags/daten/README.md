@@ -55,7 +55,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - Skripte sind Vanilla-Module, die nur die Tags laden, die sie brauchen; ohne Skript bleiben die Tags lesbar.
 - E-Mails erhalten statische Formen: Diagramme werden zu ihren Tabellen, interaktive Tags zur gemeinsamen Ersatzform.
 
-## Die Tags (50)
+## Die Tags (100)
 
 ### Diagramme
 
@@ -118,3 +118,71 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Frage und Antwort](faq_item.md) (`faq_item`): Eine Frage mit ihrer Antwort in einer Liste häufiger Fragen; der Leser klappt die Antwort auf.
 - [Anleitung](howto.md) (`howto`): Eine Schritt-für-Schritt-Anleitung mit Gesamtzeit, Kosten, Material und Werkzeug, als schema.org-HowTo ausgezeichnet.
 - [Anleitungsschritt](howto_step.md) (`howto_step`): Ein Schritt einer Anleitung, mit optionalem Kurznamen; nummeriert in der Reihenfolge der Schritte.
+- [Anleitungstipp](howto_tip.md) (`howto_tip`): Ein Tipp zu einer Anleitung, etwa eine Abkürzung oder ein Hinweis auf einen häufigen Fehler.
+- [Material](howto_supply.md) (`howto_supply`): Etwas, das eine Anleitung verbraucht, etwa Farbe oder Schrauben, mit der benötigten Menge.
+- [Werkzeug](howto_tool.md) (`howto_tool`): Ein Werkzeug, das eine Anleitung braucht und nicht verbraucht, etwa ein Bohrer oder eine Leiter.
+- [Rezept](recipe.md) (`recipe`): Ein Rezept mit Zeiten, Portionen, Kategorie und Küche; Zutaten und Schritte stehen darin, als schema.org-Recipe ausgezeichnet.
+- [Zutat](recipe_ingredient.md) (`recipe_ingredient`): Eine Zutat eines Rezepts mit ihrer Menge, etwa 200 g Mehl.
+- [Nährwerte](nutrition_facts.md) (`nutrition_facts`): Die Nährwerte einer Portion: Energie, Fett, Kohlenhydrate, Zucker, Eiweiß, Ballaststoffe und Salz.
+- [Frage mit Antworten](question_answer.md) (`question_answer`): Eine Frage eines Lesers mit den Antworten darauf, als schema.org-Frage-und-Antwort-Seite ausgezeichnet.
+- [Antwort](qa_answer.md) (`qa_answer`): Eine Antwort auf eine Frage, mit Autor, Datum und Stimmen; eine akzeptierte Antwort ist als solche markiert.
+
+### Veranstaltungen und Pläne
+
+- [Veranstaltung](event.md) (`event`): Eine Veranstaltung mit Datum, Ort, Veranstalter und Status, als schema.org-Event ausgezeichnet.
+- [Programm](agenda.md) (`agenda`): Das Programm einer Veranstaltung oder Sitzung, mit den Programmpunkten in zeitlicher Reihenfolge.
+- [Programmpunkt](agenda_item.md) (`agenda_item`): Ein Programmpunkt mit Uhrzeit, Titel, Sprecher und Raum.
+
+### Redaktionelle Hinweise und Faktenchecks
+
+- [Faktencheck](claim_review.md) (`claim_review`): Prüft eine Behauptung und nennt ein Urteil wie wahr, irreführend oder falsch, als schema.org-ClaimReview ausgezeichnet.
+- [Korrekturhinweis](correction_notice.md) (`correction_notice`): Nennt, dass ein Artikel korrigiert wurde, wann und was falsch war, als schema.org-Korrekturkommentar.
+- [Aktualisierungshinweis](update_note.md) (`update_note`): Nennt, dass ein Artikel nach der Veröffentlichung aktualisiert wurde, wann, und was ergänzt oder geändert wurde.
+- [Prüfdatum](last_reviewed.md) (`last_reviewed`): Nennt, wann der Inhalt zuletzt von einer Fachperson geprüft wurde, und von wem, etwa bei medizinischen oder rechtlichen Seiten.
+- [Methodenhinweis](methodology_note.md) (`methodology_note`): Erklärt, wie Daten erhoben wurden: Methode, Zeitraum, Stichprobengröße und Fehlerspanne.
+- [Liveblog](live_blog.md) (`live_blog`): Laufende Berichterstattung zu einem Ereignis mit zeitgestempelten Updates, neueste zuerst, als schema.org-LiveBlogPosting.
+- [Liveblog-Update](live_blog_update.md) (`live_blog_update`): Ein zeitgestempeltes Update eines Liveblogs mit optionaler Überschrift.
+
+### Datenveröffentlichung und Zitieren
+
+- [Datensatz](dataset.md) (`dataset`): Beschreibt einen veröffentlichten Datensatz mit Lizenz, Abdeckung, Version und Schlagwörtern, als schema.org-Dataset.
+- [Daten-Download](data_download.md) (`data_download`): Eine Datei eines Datensatzes zum Herunterladen, mit Format und Größe, als schema.org-DataDownload.
+- [Datenquelle](data_source.md) (`data_source`): Nennt die Quelle der gezeigten Daten, mit Herausgeber, Adresse und Abrufdatum.
+- [Dokumentinformationen](document_metadata.md) (`document_metadata`): Die Metadaten eines Dokuments: Kennung, Version, Status, Sprache, Autor und Daten.
+- [Lizenzhinweis](license_info.md) (`license_info`): Nennt, unter welcher Lizenz ein Werk nachgenutzt werden darf, wer die Rechte hält, und verlinkt den Lizenztext.
+- [Persistente Kennung](persistent_identifier.md) (`persistent_identifier`): Eine DOI-, ORCID-, ISBN-, ISSN-, ROR- oder Handle-Kennung im Text, mit ihrem Auflöser verlinkt, wo es einen gibt.
+- [Zitiervorschlag](cite_this.md) (`cite_this`): Gibt Lesern ein fertiges Zitat der Seite im Stil APA, MLA oder Chicago, mit einer Schaltfläche zum Kopieren.
+
+### Quellen und Glossare
+
+- [Literaturverzeichnis](bibliography.md) (`bibliography`): Eine nummerierte Liste zitierter oder empfohlener Werke, jeder Eintrag mit Autor, Titel, Jahr und Verlag.
+- [Literatureintrag](bibliography_entry.md) (`bibliography_entry`): Ein Werk in einem Literaturverzeichnis: Autor, Titel, Sammelwerk, Jahr, Verlag, Seiten, DOI und Adresse.
+- [Leseliste](reading_list.md) (`reading_list`): Eine ausgewählte Liste weiterführender Lektüre mit kurzer Einführung, etwa Bücher und Artikel zu einem Thema.
+- [Glossar](glossary.md) (`glossary`): Eine Liste von Begriffen mit ihren Definitionen, als schema.org-DefinedTermSet ausgezeichnet.
+- [Glossareintrag](glossary_entry.md) (`glossary_entry`): Ein Begriff eines Glossars mit seiner Definition, Abkürzung und weiteren Bezeichnungen.
+- [Definierter Begriff](defined_term.md) (`defined_term`): Markiert die Stelle im Text, an der ein Begriff definiert wird, auf Wunsch mit seiner Glossarseite verlinkt.
+
+### Datum, Zeit und Verlauf
+
+- [Zeitleiste](timeline.md) (`timeline`): Eine Folge datierter Ereignisse entlang einer Linie, etwa die Geschichte eines Unternehmens oder Projekts.
+- [Zeitleisteneintrag](timeline_entry.md) (`timeline_entry`): Ein datiertes Ereignis einer Zeitleiste mit Titel; das Datum kann ein Jahr, ein Tag oder eine Spanne sein.
+- [Änderungsprotokoll](changelog.md) (`changelog`): Die Versionsgeschichte eines Produkts mit dem, was jede Version ergänzt, geändert, behoben oder entfernt hat.
+- [Protokolleintrag](changelog_entry.md) (`changelog_entry`): Eine Version in einem Änderungsprotokoll mit Datum und Art der Änderung; die Änderungen stehen darin.
+- [Roadmap](roadmap.md) (`roadmap`): Der geplante Weg eines Produkts oder Projekts, mit Punkten als geplant, in Arbeit, erledigt oder abgesagt markiert.
+- [Roadmap-Punkt](roadmap_item.md) (`roadmap_item`): Ein Punkt einer Roadmap mit Status und Zielzeitraum.
+- [Countdown](countdown.md) (`countdown`): Zählt Tage, Stunden, Minuten und Sekunden bis zu einem Zeitpunkt herunter und meldet, wenn er vorbei ist.
+- [Datum](formatted_date.md) (`formatted_date`): Ein Datum im Text im Format der Website-Sprache, für Suchmaschinen maschinenlesbar.
+- [Relative Zeit](relative_time.md) (`relative_time`): Ein Zeitpunkt im Text, der für den Leser als "vor 3 Tagen" oder "in 2 Stunden" erscheint, mit der genauen Zeit dahinter.
+- [Ortszeit](local_time.md) (`local_time`): Datum und Uhrzeit im Text, in UTC angegeben und in der Zeitzone jedes Lesers gezeigt.
+- [Zeitraum](date_range.md) (`date_range`): Eine Spanne im Text von einem Anfangs- zu einem Enddatum, kompakt geschrieben und maschinenlesbar.
+- [Dauer](duration.md) (`duration`): Eine Zeitdauer im Text wie 1 Std. 30 Min., maschinenlesbar als ISO-8601-Dauer.
+- [Weltuhr](world_clock.md) (`world_clock`): Zeigt die aktuelle Uhrzeit an mehreren Orten zugleich, etwa an den Standorten eines Unternehmens.
+- [Monatskalender](date_calendar.md) (`date_calendar`): Ein Kalender eines Monats mit markierten Tagen, etwa Öffnungstagen, Fristen oder Ferien.
+- [Vergangene Zeit](elapsed_time.md) (`elapsed_time`): Zeigt, wie lange etwas her ist, in Jahren oder Tagen, etwa das Alter eines Unternehmens oder eine Serie.
+- [Fristhinweis](deadline_notice.md) (`deadline_notice`): Nennt eine Frist und ob sie offen ist, bald endet oder abgelaufen ist, etwa für Bewerbungen oder Stellungnahmen.
+- [Sendeplan](broadcast_schedule.md) (`broadcast_schedule`): Das Programm eines Fernseh- oder Radiosenders oder Livestreams für einen Tag, mit den Sendungen in zeitlicher Reihenfolge.
+- [Sendung](broadcast_item.md) (`broadcast_item`): Eine Sendung in einem Sendeplan mit Beginn, Titel, Folge und ob sie live ist.
+
+### Maße, Wissenschaft und Statistik
+
+- [Größe mit Einheit](quantity.md) (`quantity`): Ein Wert mit Einheit im Text, etwa 42 km oder 3,5 kg, maschinenlesbar als schema.org-Wert mit Einheit.

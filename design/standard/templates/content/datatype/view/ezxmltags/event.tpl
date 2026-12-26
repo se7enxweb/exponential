@@ -1,0 +1,16 @@
+{* Library tag event (content.ini [event], data family): An event with its dates, place, organizer and status, marked up as a schema.org Event.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/event.md). Override per design. *}
+<article class="exp-tag exp-tag-event exp-tag-data exp-tag-data--record" data-exp-tag="event"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<h3 class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</h3>{/if}
+{if or( $customtag.attr.start|ne( '' ), $customtag.attr.start_time|ne( '' ), $customtag.attr.end|ne( '' ), $customtag.attr.location|ne( '' ), $customtag.attr.organizer|ne( '' ), $customtag.attr.mode|ne( '' ), $customtag.attr.status|ne( '' ), $customtag.attr.url|ne( '' ) )}<dl class="exp-tag-data__fields">
+{if $customtag.attr.start|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--start"><dt>{'Start date'|i18n( 'content/customtags' )}</dt><dd><time datetime="{$customtag.attr.start}">{$customtag.value.start.timestamp|l10n( 'shortdate' )}</time></dd></div>{/if}
+{if $customtag.attr.start_time|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--start-time"><dt>{'Start time'|i18n( 'content/customtags' )}</dt><dd>{$customtag.attr.start_time}</dd></div>{/if}
+{if $customtag.attr.end|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--end"><dt>{'End date'|i18n( 'content/customtags' )}</dt><dd><time datetime="{$customtag.attr.end}">{$customtag.value.end.timestamp|l10n( 'shortdate' )}</time></dd></div>{/if}
+{if $customtag.attr.location|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--location"><dt>{'Place'|i18n( 'content/customtags' )}</dt><dd>{$customtag.attr.location}</dd></div>{/if}
+{if $customtag.attr.organizer|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--organizer"><dt>{'Organizer'|i18n( 'content/customtags' )}</dt><dd>{$customtag.attr.organizer}</dd></div>{/if}
+{if $customtag.attr.mode|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--mode"><dt>{'Attendance'|i18n( 'content/customtags' )}</dt><dd>{if $customtag.value.mode|eq( 'offline' )}{'In person'|i18n( 'content/customtags' )}{/if}{if $customtag.value.mode|eq( 'online' )}{'Online'|i18n( 'content/customtags' )}{/if}{if $customtag.value.mode|eq( 'mixed' )}{'In person and online'|i18n( 'content/customtags' )}{/if}</dd></div>{/if}
+{if $customtag.attr.status|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--status"><dt>{'Status'|i18n( 'content/customtags' )}</dt><dd>{if $customtag.value.status|eq( 'scheduled' )}{'Scheduled'|i18n( 'content/customtags' )}{/if}{if $customtag.value.status|eq( 'postponed' )}{'Postponed'|i18n( 'content/customtags' )}{/if}{if $customtag.value.status|eq( 'cancelled' )}{'Cancelled'|i18n( 'content/customtags' )}{/if}{if $customtag.value.status|eq( 'moved_online' )}{'Moved online'|i18n( 'content/customtags' )}{/if}</dd></div>{/if}
+{if $customtag.attr.url|ne( '' )}<div class="exp-tag-data__field exp-tag-data__field--url"><dt>{'More information'|i18n( 'content/customtags' )}</dt><dd><a href="{$customtag.attr.url}" rel="noopener">{$customtag.attr.url}</a></dd></div>{/if}
+</dl>{/if}
+<div class="exp-tag-data__body">{$content}</div>
+</article>{$customtag.jsonld}{$customtag.assets}

@@ -937,6 +937,1102 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Instruction tip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A tip that belongs to a set of instructions, such as a shortcut or a warning about a common mistake.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Supply</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Something used up by a set of instructions, such as paint or screws, with the amount needed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tool</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A tool needed for a set of instructions and not used up, such as a drill or a ladder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A recipe with times, servings, category and cuisine; ingredients and steps go inside, marked up as a schema.org Recipe.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preparation time in minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cooking time in minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Servings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cuisine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Diet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vegetarian</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vegan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gluten free</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Low lactose</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ingredient</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One ingredient of a recipe with its amount, such as 200 g flour.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nutrition facts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The nutrition facts of a serving: energy, fat, carbohydrates, sugar, protein, fiber and salt.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Serving size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>kcal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>g</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Saturated fat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Carbohydrates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sugar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Protein</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fiber</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Salt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Question with answers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A question asked by a reader with the answers given to it, marked up as a schema.org question and answer page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Asked by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Asked on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Answer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One answer to a question, with its author, date and votes; an accepted answer is marked as such.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Votes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accepted answer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Event</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An event with its dates, place, organizer and status, marked up as a schema.org Event.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Organizer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Attendance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In person</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In person and online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Postponed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Moved online</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More information</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Agenda</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The program of an event or meeting, with its sessions in order of time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Agenda item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One session of an agenda with its time, title, speaker and room.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speaker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Room</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fact check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reviews a claim and states a verdict such as true, misleading or false, marked up as a schema.org ClaimReview.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Claim</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Made by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Verdict</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>True</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mostly true</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Misleading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>False</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unproven</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reviewed on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Correction notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States that an article was corrected, when, and what was wrong, as a schema.org correction comment.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Corrected on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States that an article was updated after publication, when, and what was added or changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Updated on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Review date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States when the content was last checked by an expert, and by whom, such as for medical or legal pages.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reviewed by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next review</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Methodology note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Explains how data was gathered: the method, the period, the sample size and the margin of error.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sample size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Margin of error</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>percentage points</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conducted by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Live blog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Running coverage of an event with timed updates, newest first, marked up as a schema.org LiveBlogPosting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coverage starts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coverage has ended</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Live blog update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One timed update of a live blog with an optional headline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Headline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dataset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Describes a published dataset with its license, coverage, version and keywords, marked up as a schema.org Dataset.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>License address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time covered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Area covered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last updated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Landing page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Free to use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data download</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A file of a dataset to download, with its format and size, marked up as a schema.org DataDownload.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XML</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parquet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ZIP archive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Names the source of the data shown nearby, with its publisher, address and the date it was retrieved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Table or dataset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Retrieved on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Document information</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The metadata of a document: identifier, version, status, language, author and dates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Identifier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In review</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Approved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Superseded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Withdrawn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Created</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Valid until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>License notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States under which license a work may be reused, who holds the rights, and links the license text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CC BY 4.0</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CC BY-SA 4.0</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CC BY-ND 4.0</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CC BY-NC 4.0</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CC0 1.0 (public domain)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GNU GPL v2 or later</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GNU FDL 1.3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open Database License</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All rights reserved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rights holder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Persistent identifier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline DOI, ORCID, ISBN, ISSN, ROR or Handle identifier, linked to its resolver where there is one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DOI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ORCID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ISBN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ISSN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ROR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Handle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Citation suggestion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gives readers a ready citation of the page in APA, MLA or Chicago style, with a button to copy it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Publisher or site</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Published</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>APA</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MLA</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Chicago</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bibliography</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A numbered list of works cited or recommended, each entry with its author, title, year and publisher.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bibliography entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One work in a bibliography: author, title, container, year, publisher, pages, DOI and address.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Journal or book</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reading list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A curated list of further reading with a short introduction, such as books and articles on a topic.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beginner</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Intermediate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expert</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Glossary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of terms with their definitions, marked up as a schema.org DefinedTermSet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Glossary entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One term of a glossary with its definition, abbreviation and other names.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Term</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Abbreviation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also called</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Defined term</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks the place in the text where a term is defined, optionally linked to its glossary page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Glossary page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Term as listed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Timeline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A sequence of dated events along a line, such as the history of a company or a project.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Timeline entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One dated event of a timeline with a title; the date may be a year, a day or a span.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exact date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changelog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The history of versions of a product with what each version added, changed, fixed or removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changelog entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One version in a changelog with its date and kind of change; the changes are listed inside.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Release date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Release</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Removed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roadmap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The planned course of a product or project, with items marked planned, in progress, done or cancelled.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roadmap item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One item of a roadmap with its status and target period.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Planned</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In progress</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Target period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Countdown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Counts down the days, hours, minutes and seconds to a date and time, and says when it has passed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>UTC offset</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline date written in the reader-facing format of the site language, machine readable for search engines.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Short</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Long</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>With weekday</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Year only</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Month and year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Relative time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline point in time that reads as &quot;3 days ago&quot; or &quot;in 2 hours&quot; for the reader, with the exact time kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Local time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline date and time given in UTC and shown in the time zone of each reader.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Date (UTC)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time (UTC)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Date range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline span from a start date to an end date, written compactly and machine readable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline length of time such as 1 h 30 min, machine readable as an ISO 8601 duration.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>World clock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows the current time in several places at once, such as the offices of a company.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Places with time zones</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Month calendar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A calendar of one month with marked days, such as opening days, deadlines or school holidays.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A day in the month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marked days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Meaning of the marks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Week starts on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Monday</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sunday</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Elapsed time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows how long ago something began, in years or days, such as the age of a company or a record streak.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Count in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Years</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deadline notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States a deadline and whether it is open, closing soon or closed, such as for applications or comments.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Days counted as soon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Broadcast schedule</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The program of a TV or radio channel or a live stream for a day, with its shows in order of time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Broadcast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One show in a broadcast schedule with its start time, title, episode and whether it is live.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Live</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline value with its unit, such as 42 km or 3.5 kg, machine readable as a schema.org quantitative value.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>UN/CEFACT unit code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1081,10 +2177,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Supported</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1146,6 +2238,90 @@
     </message>
     <message>
         <source>Step %number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Correction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last reviewed on %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>by %name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ended</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Retrieved %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Licensed under %license</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cite this page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The date has passed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>hours</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>UTC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>years</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open until %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Closing soon: %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Closed since %date</source>
         <translation type="unfinished"></translation>
     </message>
     <!-- End of custom tag family: data -->

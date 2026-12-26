@@ -937,6 +937,1102 @@
         <translation>Schrittnummer</translation>
     </message>
     <message>
+        <source>Instruction tip</source>
+        <translation>Anleitungstipp</translation>
+    </message>
+    <message>
+        <source>A tip that belongs to a set of instructions, such as a shortcut or a warning about a common mistake.</source>
+        <translation>Ein Tipp zu einer Anleitung, etwa eine Abkürzung oder ein Hinweis auf einen häufigen Fehler.</translation>
+    </message>
+    <message>
+        <source>Supply</source>
+        <translation>Material</translation>
+    </message>
+    <message>
+        <source>Something used up by a set of instructions, such as paint or screws, with the amount needed.</source>
+        <translation>Etwas, das eine Anleitung verbraucht, etwa Farbe oder Schrauben, mit der benötigten Menge.</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>Menge</translation>
+    </message>
+    <message>
+        <source>Tool</source>
+        <translation>Werkzeug</translation>
+    </message>
+    <message>
+        <source>A tool needed for a set of instructions and not used up, such as a drill or a ladder.</source>
+        <translation>Ein Werkzeug, das eine Anleitung braucht und nicht verbraucht, etwa ein Bohrer oder eine Leiter.</translation>
+    </message>
+    <message>
+        <source>Recipe</source>
+        <translation>Rezept</translation>
+    </message>
+    <message>
+        <source>A recipe with times, servings, category and cuisine; ingredients and steps go inside, marked up as a schema.org Recipe.</source>
+        <translation>Ein Rezept mit Zeiten, Portionen, Kategorie und Küche; Zutaten und Schritte stehen darin, als schema.org-Recipe ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Preparation time in minutes</source>
+        <translation>Vorbereitungszeit in Minuten</translation>
+    </message>
+    <message>
+        <source>Cooking time in minutes</source>
+        <translation>Kochzeit in Minuten</translation>
+    </message>
+    <message>
+        <source>Servings</source>
+        <translation>Portionen</translation>
+    </message>
+    <message>
+        <source>Category</source>
+        <translation>Kategorie</translation>
+    </message>
+    <message>
+        <source>Cuisine</source>
+        <translation>Küche</translation>
+    </message>
+    <message>
+        <source>Diet</source>
+        <translation>Ernährungsform</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Keine</translation>
+    </message>
+    <message>
+        <source>Vegetarian</source>
+        <translation>Vegetarisch</translation>
+    </message>
+    <message>
+        <source>Vegan</source>
+        <translation>Vegan</translation>
+    </message>
+    <message>
+        <source>Gluten free</source>
+        <translation>Glutenfrei</translation>
+    </message>
+    <message>
+        <source>Low lactose</source>
+        <translation>Laktosearm</translation>
+    </message>
+    <message>
+        <source>Ingredient</source>
+        <translation>Zutat</translation>
+    </message>
+    <message>
+        <source>One ingredient of a recipe with its amount, such as 200 g flour.</source>
+        <translation>Eine Zutat eines Rezepts mit ihrer Menge, etwa 200 g Mehl.</translation>
+    </message>
+    <message>
+        <source>Note</source>
+        <translation>Hinweis</translation>
+    </message>
+    <message>
+        <source>Nutrition facts</source>
+        <translation>Nährwerte</translation>
+    </message>
+    <message>
+        <source>The nutrition facts of a serving: energy, fat, carbohydrates, sugar, protein, fiber and salt.</source>
+        <translation>Die Nährwerte einer Portion: Energie, Fett, Kohlenhydrate, Zucker, Eiweiß, Ballaststoffe und Salz.</translation>
+    </message>
+    <message>
+        <source>Serving size</source>
+        <translation>Portionsgröße</translation>
+    </message>
+    <message>
+        <source>Energy</source>
+        <translation>Energie</translation>
+    </message>
+    <message>
+        <source>kcal</source>
+        <translation>kcal</translation>
+    </message>
+    <message>
+        <source>Fat</source>
+        <translation>Fett</translation>
+    </message>
+    <message>
+        <source>g</source>
+        <translation>g</translation>
+    </message>
+    <message>
+        <source>Saturated fat</source>
+        <translation>Gesättigte Fettsäuren</translation>
+    </message>
+    <message>
+        <source>Carbohydrates</source>
+        <translation>Kohlenhydrate</translation>
+    </message>
+    <message>
+        <source>Sugar</source>
+        <translation>Zucker</translation>
+    </message>
+    <message>
+        <source>Protein</source>
+        <translation>Eiweiß</translation>
+    </message>
+    <message>
+        <source>Fiber</source>
+        <translation>Ballaststoffe</translation>
+    </message>
+    <message>
+        <source>Salt</source>
+        <translation>Salz</translation>
+    </message>
+    <message>
+        <source>Question with answers</source>
+        <translation>Frage mit Antworten</translation>
+    </message>
+    <message>
+        <source>A question asked by a reader with the answers given to it, marked up as a schema.org question and answer page.</source>
+        <translation>Eine Frage eines Lesers mit den Antworten darauf, als schema.org-Frage-und-Antwort-Seite ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Asked by</source>
+        <translation>Gefragt von</translation>
+    </message>
+    <message>
+        <source>Asked on</source>
+        <translation>Gefragt am</translation>
+    </message>
+    <message>
+        <source>Answer</source>
+        <translation>Antwort</translation>
+    </message>
+    <message>
+        <source>One answer to a question, with its author, date and votes; an accepted answer is marked as such.</source>
+        <translation>Eine Antwort auf eine Frage, mit Autor, Datum und Stimmen; eine akzeptierte Antwort ist als solche markiert.</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>Autor</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Votes</source>
+        <translation>Stimmen</translation>
+    </message>
+    <message>
+        <source>Accepted answer</source>
+        <translation>Akzeptierte Antwort</translation>
+    </message>
+    <message>
+        <source>Event</source>
+        <translation>Veranstaltung</translation>
+    </message>
+    <message>
+        <source>An event with its dates, place, organizer and status, marked up as a schema.org Event.</source>
+        <translation>Eine Veranstaltung mit Datum, Ort, Veranstalter und Status, als schema.org-Event ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Start time</source>
+        <translation>Uhrzeit des Beginns</translation>
+    </message>
+    <message>
+        <source>End date</source>
+        <translation>Ende</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Ort</translation>
+    </message>
+    <message>
+        <source>Organizer</source>
+        <translation>Veranstalter</translation>
+    </message>
+    <message>
+        <source>Attendance</source>
+        <translation>Teilnahme</translation>
+    </message>
+    <message>
+        <source>In person</source>
+        <translation>Vor Ort</translation>
+    </message>
+    <message>
+        <source>Online</source>
+        <translation>Online</translation>
+    </message>
+    <message>
+        <source>In person and online</source>
+        <translation>Vor Ort und online</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Scheduled</source>
+        <translation>Geplant</translation>
+    </message>
+    <message>
+        <source>Postponed</source>
+        <translation>Verschoben</translation>
+    </message>
+    <message>
+        <source>Cancelled</source>
+        <translation>Abgesagt</translation>
+    </message>
+    <message>
+        <source>Moved online</source>
+        <translation>Online verlegt</translation>
+    </message>
+    <message>
+        <source>More information</source>
+        <translation>Weitere Informationen</translation>
+    </message>
+    <message>
+        <source>Agenda</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>The program of an event or meeting, with its sessions in order of time.</source>
+        <translation>Das Programm einer Veranstaltung oder Sitzung, mit den Programmpunkten in zeitlicher Reihenfolge.</translation>
+    </message>
+    <message>
+        <source>Agenda item</source>
+        <translation>Programmpunkt</translation>
+    </message>
+    <message>
+        <source>One session of an agenda with its time, title, speaker and room.</source>
+        <translation>Ein Programmpunkt mit Uhrzeit, Titel, Sprecher und Raum.</translation>
+    </message>
+    <message>
+        <source>End time</source>
+        <translation>Ende</translation>
+    </message>
+    <message>
+        <source>Speaker</source>
+        <translation>Sprecher</translation>
+    </message>
+    <message>
+        <source>Room</source>
+        <translation>Raum</translation>
+    </message>
+    <message>
+        <source>Fact check</source>
+        <translation>Faktencheck</translation>
+    </message>
+    <message>
+        <source>Reviews a claim and states a verdict such as true, misleading or false, marked up as a schema.org ClaimReview.</source>
+        <translation>Prüft eine Behauptung und nennt ein Urteil wie wahr, irreführend oder falsch, als schema.org-ClaimReview ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Claim</source>
+        <translation>Behauptung</translation>
+    </message>
+    <message>
+        <source>Made by</source>
+        <translation>Aufgestellt von</translation>
+    </message>
+    <message>
+        <source>Verdict</source>
+        <translation>Bewertung</translation>
+    </message>
+    <message>
+        <source>True</source>
+        <translation>Wahr</translation>
+    </message>
+    <message>
+        <source>Mostly true</source>
+        <translation>Überwiegend wahr</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>Teils wahr</translation>
+    </message>
+    <message>
+        <source>Misleading</source>
+        <translation>Irreführend</translation>
+    </message>
+    <message>
+        <source>False</source>
+        <translation>Falsch</translation>
+    </message>
+    <message>
+        <source>Unproven</source>
+        <translation>Nicht belegt</translation>
+    </message>
+    <message>
+        <source>Reviewed on</source>
+        <translation>Geprüft am</translation>
+    </message>
+    <message>
+        <source>Correction notice</source>
+        <translation>Korrekturhinweis</translation>
+    </message>
+    <message>
+        <source>States that an article was corrected, when, and what was wrong, as a schema.org correction comment.</source>
+        <translation>Nennt, dass ein Artikel korrigiert wurde, wann und was falsch war, als schema.org-Korrekturkommentar.</translation>
+    </message>
+    <message>
+        <source>Corrected on</source>
+        <translation>Korrigiert am</translation>
+    </message>
+    <message>
+        <source>Update note</source>
+        <translation>Aktualisierungshinweis</translation>
+    </message>
+    <message>
+        <source>States that an article was updated after publication, when, and what was added or changed.</source>
+        <translation>Nennt, dass ein Artikel nach der Veröffentlichung aktualisiert wurde, wann, und was ergänzt oder geändert wurde.</translation>
+    </message>
+    <message>
+        <source>Updated on</source>
+        <translation>Aktualisiert am</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Uhrzeit</translation>
+    </message>
+    <message>
+        <source>Review date</source>
+        <translation>Prüfdatum</translation>
+    </message>
+    <message>
+        <source>States when the content was last checked by an expert, and by whom, such as for medical or legal pages.</source>
+        <translation>Nennt, wann der Inhalt zuletzt von einer Fachperson geprüft wurde, und von wem, etwa bei medizinischen oder rechtlichen Seiten.</translation>
+    </message>
+    <message>
+        <source>Reviewed by</source>
+        <translation>Geprüft von</translation>
+    </message>
+    <message>
+        <source>Next review</source>
+        <translation>Nächste Prüfung</translation>
+    </message>
+    <message>
+        <source>Methodology note</source>
+        <translation>Methodenhinweis</translation>
+    </message>
+    <message>
+        <source>Explains how data was gathered: the method, the period, the sample size and the margin of error.</source>
+        <translation>Erklärt, wie Daten erhoben wurden: Methode, Zeitraum, Stichprobengröße und Fehlerspanne.</translation>
+    </message>
+    <message>
+        <source>Sample size</source>
+        <translation>Stichprobengröße</translation>
+    </message>
+    <message>
+        <source>Margin of error</source>
+        <translation>Fehlerspanne</translation>
+    </message>
+    <message>
+        <source>percentage points</source>
+        <translation>Prozentpunkte</translation>
+    </message>
+    <message>
+        <source>Conducted by</source>
+        <translation>Durchgeführt von</translation>
+    </message>
+    <message>
+        <source>Live blog</source>
+        <translation>Liveblog</translation>
+    </message>
+    <message>
+        <source>Running coverage of an event with timed updates, newest first, marked up as a schema.org LiveBlogPosting.</source>
+        <translation>Laufende Berichterstattung zu einem Ereignis mit zeitgestempelten Updates, neueste zuerst, als schema.org-LiveBlogPosting.</translation>
+    </message>
+    <message>
+        <source>Coverage starts</source>
+        <translation>Beginn der Berichterstattung</translation>
+    </message>
+    <message>
+        <source>Coverage has ended</source>
+        <translation>Berichterstattung beendet</translation>
+    </message>
+    <message>
+        <source>Live blog update</source>
+        <translation>Liveblog-Update</translation>
+    </message>
+    <message>
+        <source>One timed update of a live blog with an optional headline.</source>
+        <translation>Ein zeitgestempeltes Update eines Liveblogs mit optionaler Überschrift.</translation>
+    </message>
+    <message>
+        <source>Headline</source>
+        <translation>Überschrift</translation>
+    </message>
+    <message>
+        <source>Dataset</source>
+        <translation>Datensatz</translation>
+    </message>
+    <message>
+        <source>Describes a published dataset with its license, coverage, version and keywords, marked up as a schema.org Dataset.</source>
+        <translation>Beschreibt einen veröffentlichten Datensatz mit Lizenz, Abdeckung, Version und Schlagwörtern, als schema.org-Dataset.</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <translation>Herausgeber</translation>
+    </message>
+    <message>
+        <source>License address</source>
+        <translation>Adresse der Lizenz</translation>
+    </message>
+    <message>
+        <source>Time covered</source>
+        <translation>Zeitraum</translation>
+    </message>
+    <message>
+        <source>Area covered</source>
+        <translation>Gebiet</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Last updated</source>
+        <translation>Zuletzt aktualisiert</translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation>Schlagwörter</translation>
+    </message>
+    <message>
+        <source>Landing page</source>
+        <translation>Startseite des Datensatzes</translation>
+    </message>
+    <message>
+        <source>Free to use</source>
+        <translation>Frei nutzbar</translation>
+    </message>
+    <message>
+        <source>Data download</source>
+        <translation>Daten-Download</translation>
+    </message>
+    <message>
+        <source>A file of a dataset to download, with its format and size, marked up as a schema.org DataDownload.</source>
+        <translation>Eine Datei eines Datensatzes zum Herunterladen, mit Format und Größe, als schema.org-DataDownload.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>File address</source>
+        <translation>Adresse der Datei</translation>
+    </message>
+    <message>
+        <source>Format</source>
+        <translation>Format</translation>
+    </message>
+    <message>
+        <source>Excel</source>
+        <translation>Excel</translation>
+    </message>
+    <message>
+        <source>XML</source>
+        <translation>XML</translation>
+    </message>
+    <message>
+        <source>Parquet</source>
+        <translation>Parquet</translation>
+    </message>
+    <message>
+        <source>ZIP archive</source>
+        <translation>ZIP-Archiv</translation>
+    </message>
+    <message>
+        <source>PDF</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Anderes</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Größe</translation>
+    </message>
+    <message>
+        <source>Data source</source>
+        <translation>Datenquelle</translation>
+    </message>
+    <message>
+        <source>Names the source of the data shown nearby, with its publisher, address and the date it was retrieved.</source>
+        <translation>Nennt die Quelle der gezeigten Daten, mit Herausgeber, Adresse und Abrufdatum.</translation>
+    </message>
+    <message>
+        <source>Table or dataset</source>
+        <translation>Tabelle oder Datensatz</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>Retrieved on</source>
+        <translation>Abgerufen am</translation>
+    </message>
+    <message>
+        <source>Document information</source>
+        <translation>Dokumentinformationen</translation>
+    </message>
+    <message>
+        <source>The metadata of a document: identifier, version, status, language, author and dates.</source>
+        <translation>Die Metadaten eines Dokuments: Kennung, Version, Status, Sprache, Autor und Daten.</translation>
+    </message>
+    <message>
+        <source>Identifier</source>
+        <translation>Kennung</translation>
+    </message>
+    <message>
+        <source>Draft</source>
+        <translation>Entwurf</translation>
+    </message>
+    <message>
+        <source>In review</source>
+        <translation>In Prüfung</translation>
+    </message>
+    <message>
+        <source>Approved</source>
+        <translation>Freigegeben</translation>
+    </message>
+    <message>
+        <source>Superseded</source>
+        <translation>Ersetzt</translation>
+    </message>
+    <message>
+        <source>Withdrawn</source>
+        <translation>Zurückgezogen</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Sprache</translation>
+    </message>
+    <message>
+        <source>Created</source>
+        <translation>Erstellt</translation>
+    </message>
+    <message>
+        <source>Last changed</source>
+        <translation>Zuletzt geändert</translation>
+    </message>
+    <message>
+        <source>Valid until</source>
+        <translation>Gültig bis</translation>
+    </message>
+    <message>
+        <source>License notice</source>
+        <translation>Lizenzhinweis</translation>
+    </message>
+    <message>
+        <source>States under which license a work may be reused, who holds the rights, and links the license text.</source>
+        <translation>Nennt, unter welcher Lizenz ein Werk nachgenutzt werden darf, wer die Rechte hält, und verlinkt den Lizenztext.</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Lizenz</translation>
+    </message>
+    <message>
+        <source>CC BY 4.0</source>
+        <translation>CC BY 4.0</translation>
+    </message>
+    <message>
+        <source>CC BY-SA 4.0</source>
+        <translation>CC BY-SA 4.0</translation>
+    </message>
+    <message>
+        <source>CC BY-ND 4.0</source>
+        <translation>CC BY-ND 4.0</translation>
+    </message>
+    <message>
+        <source>CC BY-NC 4.0</source>
+        <translation>CC BY-NC 4.0</translation>
+    </message>
+    <message>
+        <source>CC0 1.0 (public domain)</source>
+        <translation>CC0 1.0 (gemeinfrei)</translation>
+    </message>
+    <message>
+        <source>GNU GPL v2 or later</source>
+        <translation>GNU GPL v2 oder später</translation>
+    </message>
+    <message>
+        <source>GNU FDL 1.3</source>
+        <translation>GNU FDL 1.3</translation>
+    </message>
+    <message>
+        <source>Open Database License</source>
+        <translation>Open Database License</translation>
+    </message>
+    <message>
+        <source>All rights reserved</source>
+        <translation>Alle Rechte vorbehalten</translation>
+    </message>
+    <message>
+        <source>Rights holder</source>
+        <translation>Rechteinhaber</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Jahr</translation>
+    </message>
+    <message>
+        <source>Persistent identifier</source>
+        <translation>Persistente Kennung</translation>
+    </message>
+    <message>
+        <source>An inline DOI, ORCID, ISBN, ISSN, ROR or Handle identifier, linked to its resolver where there is one.</source>
+        <translation>Eine DOI-, ORCID-, ISBN-, ISSN-, ROR- oder Handle-Kennung im Text, mit ihrem Auflöser verlinkt, wo es einen gibt.</translation>
+    </message>
+    <message>
+        <source>DOI</source>
+        <translation>DOI</translation>
+    </message>
+    <message>
+        <source>ORCID</source>
+        <translation>ORCID</translation>
+    </message>
+    <message>
+        <source>ISBN</source>
+        <translation>ISBN</translation>
+    </message>
+    <message>
+        <source>ISSN</source>
+        <translation>ISSN</translation>
+    </message>
+    <message>
+        <source>ROR</source>
+        <translation>ROR</translation>
+    </message>
+    <message>
+        <source>Handle</source>
+        <translation>Handle</translation>
+    </message>
+    <message>
+        <source>Citation suggestion</source>
+        <translation>Zitiervorschlag</translation>
+    </message>
+    <message>
+        <source>Gives readers a ready citation of the page in APA, MLA or Chicago style, with a button to copy it.</source>
+        <translation>Gibt Lesern ein fertiges Zitat der Seite im Stil APA, MLA oder Chicago, mit einer Schaltfläche zum Kopieren.</translation>
+    </message>
+    <message>
+        <source>Publisher or site</source>
+        <translation>Herausgeber oder Website</translation>
+    </message>
+    <message>
+        <source>Published</source>
+        <translation>Veröffentlicht</translation>
+    </message>
+    <message>
+        <source>APA</source>
+        <translation>APA</translation>
+    </message>
+    <message>
+        <source>MLA</source>
+        <translation>MLA</translation>
+    </message>
+    <message>
+        <source>Chicago</source>
+        <translation>Chicago</translation>
+    </message>
+    <message>
+        <source>Bibliography</source>
+        <translation>Literaturverzeichnis</translation>
+    </message>
+    <message>
+        <source>A numbered list of works cited or recommended, each entry with its author, title, year and publisher.</source>
+        <translation>Eine nummerierte Liste zitierter oder empfohlener Werke, jeder Eintrag mit Autor, Titel, Jahr und Verlag.</translation>
+    </message>
+    <message>
+        <source>Bibliography entry</source>
+        <translation>Literatureintrag</translation>
+    </message>
+    <message>
+        <source>One work in a bibliography: author, title, container, year, publisher, pages, DOI and address.</source>
+        <translation>Ein Werk in einem Literaturverzeichnis: Autor, Titel, Sammelwerk, Jahr, Verlag, Seiten, DOI und Adresse.</translation>
+    </message>
+    <message>
+        <source>Journal or book</source>
+        <translation>Zeitschrift oder Buch</translation>
+    </message>
+    <message>
+        <source>Pages</source>
+        <translation>Seiten</translation>
+    </message>
+    <message>
+        <source>Reading list</source>
+        <translation>Leseliste</translation>
+    </message>
+    <message>
+        <source>A curated list of further reading with a short introduction, such as books and articles on a topic.</source>
+        <translation>Eine ausgewählte Liste weiterführender Lektüre mit kurzer Einführung, etwa Bücher und Artikel zu einem Thema.</translation>
+    </message>
+    <message>
+        <source>Any</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Beginner</source>
+        <translation>Einsteiger</translation>
+    </message>
+    <message>
+        <source>Intermediate</source>
+        <translation>Fortgeschritten</translation>
+    </message>
+    <message>
+        <source>Expert</source>
+        <translation>Experte</translation>
+    </message>
+    <message>
+        <source>Glossary</source>
+        <translation>Glossar</translation>
+    </message>
+    <message>
+        <source>A list of terms with their definitions, marked up as a schema.org DefinedTermSet.</source>
+        <translation>Eine Liste von Begriffen mit ihren Definitionen, als schema.org-DefinedTermSet ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Glossary entry</source>
+        <translation>Glossareintrag</translation>
+    </message>
+    <message>
+        <source>One term of a glossary with its definition, abbreviation and other names.</source>
+        <translation>Ein Begriff eines Glossars mit seiner Definition, Abkürzung und weiteren Bezeichnungen.</translation>
+    </message>
+    <message>
+        <source>Term</source>
+        <translation>Begriff</translation>
+    </message>
+    <message>
+        <source>Abbreviation</source>
+        <translation>Abkürzung</translation>
+    </message>
+    <message>
+        <source>Also called</source>
+        <translation>Auch genannt</translation>
+    </message>
+    <message>
+        <source>Defined term</source>
+        <translation>Definierter Begriff</translation>
+    </message>
+    <message>
+        <source>Marks the place in the text where a term is defined, optionally linked to its glossary page.</source>
+        <translation>Markiert die Stelle im Text, an der ein Begriff definiert wird, auf Wunsch mit seiner Glossarseite verlinkt.</translation>
+    </message>
+    <message>
+        <source>Glossary page</source>
+        <translation>Glossarseite</translation>
+    </message>
+    <message>
+        <source>Term as listed</source>
+        <translation>Begriff wie im Glossar</translation>
+    </message>
+    <message>
+        <source>Timeline</source>
+        <translation>Zeitleiste</translation>
+    </message>
+    <message>
+        <source>A sequence of dated events along a line, such as the history of a company or a project.</source>
+        <translation>Eine Folge datierter Ereignisse entlang einer Linie, etwa die Geschichte eines Unternehmens oder Projekts.</translation>
+    </message>
+    <message>
+        <source>Timeline entry</source>
+        <translation>Zeitleisteneintrag</translation>
+    </message>
+    <message>
+        <source>One dated event of a timeline with a title; the date may be a year, a day or a span.</source>
+        <translation>Ein datiertes Ereignis einer Zeitleiste mit Titel; das Datum kann ein Jahr, ein Tag oder eine Spanne sein.</translation>
+    </message>
+    <message>
+        <source>When</source>
+        <translation>Wann</translation>
+    </message>
+    <message>
+        <source>Exact date</source>
+        <translation>Genaues Datum</translation>
+    </message>
+    <message>
+        <source>Changelog</source>
+        <translation>Änderungsprotokoll</translation>
+    </message>
+    <message>
+        <source>The history of versions of a product with what each version added, changed, fixed or removed.</source>
+        <translation>Die Versionsgeschichte eines Produkts mit dem, was jede Version ergänzt, geändert, behoben oder entfernt hat.</translation>
+    </message>
+    <message>
+        <source>Changelog entry</source>
+        <translation>Protokolleintrag</translation>
+    </message>
+    <message>
+        <source>One version in a changelog with its date and kind of change; the changes are listed inside.</source>
+        <translation>Eine Version in einem Änderungsprotokoll mit Datum und Art der Änderung; die Änderungen stehen darin.</translation>
+    </message>
+    <message>
+        <source>Release date</source>
+        <translation>Veröffentlicht am</translation>
+    </message>
+    <message>
+        <source>Release</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation>Hinzugefügt</translation>
+    </message>
+    <message>
+        <source>Changed</source>
+        <translation>Geändert</translation>
+    </message>
+    <message>
+        <source>Fixed</source>
+        <translation>Behoben</translation>
+    </message>
+    <message>
+        <source>Removed</source>
+        <translation>Entfernt</translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation>Sicherheit</translation>
+    </message>
+    <message>
+        <source>Roadmap</source>
+        <translation>Roadmap</translation>
+    </message>
+    <message>
+        <source>The planned course of a product or project, with items marked planned, in progress, done or cancelled.</source>
+        <translation>Der geplante Weg eines Produkts oder Projekts, mit Punkten als geplant, in Arbeit, erledigt oder abgesagt markiert.</translation>
+    </message>
+    <message>
+        <source>Roadmap item</source>
+        <translation>Roadmap-Punkt</translation>
+    </message>
+    <message>
+        <source>One item of a roadmap with its status and target period.</source>
+        <translation>Ein Punkt einer Roadmap mit Status und Zielzeitraum.</translation>
+    </message>
+    <message>
+        <source>Planned</source>
+        <translation>Geplant</translation>
+    </message>
+    <message>
+        <source>In progress</source>
+        <translation>In Arbeit</translation>
+    </message>
+    <message>
+        <source>Target period</source>
+        <translation>Zielzeitraum</translation>
+    </message>
+    <message>
+        <source>Countdown</source>
+        <translation>Countdown</translation>
+    </message>
+    <message>
+        <source>Counts down the days, hours, minutes and seconds to a date and time, and says when it has passed.</source>
+        <translation>Zählt Tage, Stunden, Minuten und Sekunden bis zu einem Zeitpunkt herunter und meldet, wenn er vorbei ist.</translation>
+    </message>
+    <message>
+        <source>UTC offset</source>
+        <translation>Abstand zu UTC</translation>
+    </message>
+    <message>
+        <source>An inline date written in the reader-facing format of the site language, machine readable for search engines.</source>
+        <translation>Ein Datum im Text im Format der Website-Sprache, für Suchmaschinen maschinenlesbar.</translation>
+    </message>
+    <message>
+        <source>Short</source>
+        <translation>Kurz</translation>
+    </message>
+    <message>
+        <source>Long</source>
+        <translation>Lang</translation>
+    </message>
+    <message>
+        <source>With weekday</source>
+        <translation>Mit Wochentag</translation>
+    </message>
+    <message>
+        <source>Year only</source>
+        <translation>Nur Jahr</translation>
+    </message>
+    <message>
+        <source>Month and year</source>
+        <translation>Monat und Jahr</translation>
+    </message>
+    <message>
+        <source>Relative time</source>
+        <translation>Relative Zeit</translation>
+    </message>
+    <message>
+        <source>An inline point in time that reads as &quot;3 days ago&quot; or &quot;in 2 hours&quot; for the reader, with the exact time kept.</source>
+        <translation>Ein Zeitpunkt im Text, der für den Leser als &quot;vor 3 Tagen&quot; oder &quot;in 2 Stunden&quot; erscheint, mit der genauen Zeit dahinter.</translation>
+    </message>
+    <message>
+        <source>Local time</source>
+        <translation>Ortszeit</translation>
+    </message>
+    <message>
+        <source>An inline date and time given in UTC and shown in the time zone of each reader.</source>
+        <translation>Datum und Uhrzeit im Text, in UTC angegeben und in der Zeitzone jedes Lesers gezeigt.</translation>
+    </message>
+    <message>
+        <source>Date (UTC)</source>
+        <translation>Datum (UTC)</translation>
+    </message>
+    <message>
+        <source>Time (UTC)</source>
+        <translation>Uhrzeit (UTC)</translation>
+    </message>
+    <message>
+        <source>Date range</source>
+        <translation>Zeitraum</translation>
+    </message>
+    <message>
+        <source>An inline span from a start date to an end date, written compactly and machine readable.</source>
+        <translation>Eine Spanne im Text von einem Anfangs- zu einem Enddatum, kompakt geschrieben und maschinenlesbar.</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Von</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>Bis</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Dauer</translation>
+    </message>
+    <message>
+        <source>An inline length of time such as 1 h 30 min, machine readable as an ISO 8601 duration.</source>
+        <translation>Eine Zeitdauer im Text wie 1 Std. 30 Min., maschinenlesbar als ISO-8601-Dauer.</translation>
+    </message>
+    <message>
+        <source>Hours</source>
+        <translation>Stunden</translation>
+    </message>
+    <message>
+        <source>Minutes</source>
+        <translation>Minuten</translation>
+    </message>
+    <message>
+        <source>World clock</source>
+        <translation>Weltuhr</translation>
+    </message>
+    <message>
+        <source>Shows the current time in several places at once, such as the offices of a company.</source>
+        <translation>Zeigt die aktuelle Uhrzeit an mehreren Orten zugleich, etwa an den Standorten eines Unternehmens.</translation>
+    </message>
+    <message>
+        <source>Places with time zones</source>
+        <translation>Orte mit Zeitzonen</translation>
+    </message>
+    <message>
+        <source>Month calendar</source>
+        <translation>Monatskalender</translation>
+    </message>
+    <message>
+        <source>A calendar of one month with marked days, such as opening days, deadlines or school holidays.</source>
+        <translation>Ein Kalender eines Monats mit markierten Tagen, etwa Öffnungstagen, Fristen oder Ferien.</translation>
+    </message>
+    <message>
+        <source>A day in the month</source>
+        <translation>Ein Tag im Monat</translation>
+    </message>
+    <message>
+        <source>Marked days</source>
+        <translation>Markierte Tage</translation>
+    </message>
+    <message>
+        <source>Meaning of the marks</source>
+        <translation>Bedeutung der Markierung</translation>
+    </message>
+    <message>
+        <source>Week starts on</source>
+        <translation>Woche beginnt am</translation>
+    </message>
+    <message>
+        <source>Monday</source>
+        <translation>Montag</translation>
+    </message>
+    <message>
+        <source>Sunday</source>
+        <translation>Sonntag</translation>
+    </message>
+    <message>
+        <source>Elapsed time</source>
+        <translation>Vergangene Zeit</translation>
+    </message>
+    <message>
+        <source>Shows how long ago something began, in years or days, such as the age of a company or a record streak.</source>
+        <translation>Zeigt, wie lange etwas her ist, in Jahren oder Tagen, etwa das Alter eines Unternehmens oder eine Serie.</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Seit</translation>
+    </message>
+    <message>
+        <source>Count in</source>
+        <translation>Zählen in</translation>
+    </message>
+    <message>
+        <source>Years</source>
+        <translation>Jahren</translation>
+    </message>
+    <message>
+        <source>Days</source>
+        <translation>Tagen</translation>
+    </message>
+    <message>
+        <source>Deadline notice</source>
+        <translation>Fristhinweis</translation>
+    </message>
+    <message>
+        <source>States a deadline and whether it is open, closing soon or closed, such as for applications or comments.</source>
+        <translation>Nennt eine Frist und ob sie offen ist, bald endet oder abgelaufen ist, etwa für Bewerbungen oder Stellungnahmen.</translation>
+    </message>
+    <message>
+        <source>Days counted as soon</source>
+        <translation>Tage, die als bald gelten</translation>
+    </message>
+    <message>
+        <source>Broadcast schedule</source>
+        <translation>Sendeplan</translation>
+    </message>
+    <message>
+        <source>The program of a TV or radio channel or a live stream for a day, with its shows in order of time.</source>
+        <translation>Das Programm eines Fernseh- oder Radiosenders oder Livestreams für einen Tag, mit den Sendungen in zeitlicher Reihenfolge.</translation>
+    </message>
+    <message>
+        <source>Channel</source>
+        <translation>Kanal</translation>
+    </message>
+    <message>
+        <source>Broadcast</source>
+        <translation>Sendung</translation>
+    </message>
+    <message>
+        <source>One show in a broadcast schedule with its start time, title, episode and whether it is live.</source>
+        <translation>Eine Sendung in einem Sendeplan mit Beginn, Titel, Folge und ob sie live ist.</translation>
+    </message>
+    <message>
+        <source>Episode</source>
+        <translation>Folge</translation>
+    </message>
+    <message>
+        <source>Live</source>
+        <translation>Live</translation>
+    </message>
+    <message>
+        <source>Quantity</source>
+        <translation>Größe mit Einheit</translation>
+    </message>
+    <message>
+        <source>An inline value with its unit, such as 42 km or 3.5 kg, machine readable as a schema.org quantitative value.</source>
+        <translation>Ein Wert mit Einheit im Text, etwa 42 km oder 3,5 kg, maschinenlesbar als schema.org-Wert mit Einheit.</translation>
+    </message>
+    <message>
+        <source>UN/CEFACT unit code</source>
+        <translation>UN/CEFACT-Einheitencode</translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation>Es gibt keine Daten zum Anzeigen.</translation>
     </message>
@@ -1081,10 +2177,6 @@
         <translation>Punkte</translation>
     </message>
     <message>
-        <source>Time</source>
-        <translation>Uhrzeit</translation>
-    </message>
-    <message>
         <source>Supported</source>
         <translation>Unterstützt</translation>
     </message>
@@ -1147,6 +2239,90 @@
     <message>
         <source>Step %number</source>
         <translation>Schritt %number</translation>
+    </message>
+    <message>
+        <source>Correction</source>
+        <translation>Korrektur</translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation>Aktualisierung</translation>
+    </message>
+    <message>
+        <source>Last reviewed on %date</source>
+        <translation>Zuletzt geprüft am %date</translation>
+    </message>
+    <message>
+        <source>by %name</source>
+        <translation>von %name</translation>
+    </message>
+    <message>
+        <source>Ended</source>
+        <translation>Beendet</translation>
+    </message>
+    <message>
+        <source>Retrieved %date</source>
+        <translation>Abgerufen am %date</translation>
+    </message>
+    <message>
+        <source>Licensed under %license</source>
+        <translation>Lizenziert unter %license</translation>
+    </message>
+    <message>
+        <source>Cite this page</source>
+        <translation>Diese Seite zitieren</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Kopiert</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopieren</translation>
+    </message>
+    <message>
+        <source>The date has passed.</source>
+        <translation>Der Zeitpunkt ist vorbei.</translation>
+    </message>
+    <message>
+        <source>days</source>
+        <translation>Tage</translation>
+    </message>
+    <message>
+        <source>hours</source>
+        <translation>Stunden</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>Minuten</translation>
+    </message>
+    <message>
+        <source>seconds</source>
+        <translation>Sekunden</translation>
+    </message>
+    <message>
+        <source>UTC</source>
+        <translation>UTC</translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation>Std.</translation>
+    </message>
+    <message>
+        <source>years</source>
+        <translation>Jahre</translation>
+    </message>
+    <message>
+        <source>Open until %date</source>
+        <translation>Offen bis %date</translation>
+    </message>
+    <message>
+        <source>Closing soon: %date</source>
+        <translation>Endet bald: %date</translation>
+    </message>
+    <message>
+        <source>Closed since %date</source>
+        <translation>Geschlossen seit %date</translation>
     </message>
     <!-- End of custom tag family: data -->
 
