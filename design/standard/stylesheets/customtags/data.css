@@ -19,6 +19,7 @@
     --exp-tag-data-track: var(--exp-color-track, #e4e7eb);
     --exp-tag-data-up: var(--exp-tag-success);
     --exp-tag-data-down: var(--exp-tag-danger);
+    --exp-tag-data-ink: var(--exp-color-ink-on-light, #111827); /* text on the light middle steps of the energy scale, the same in both modes */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -494,6 +495,59 @@ a.exp-tag-data {
         grid-row: 2;
     }
 }
+
+/* ---- planning, checklists and labels ---- */
+.exp-tag-data__up { color: var(--exp-tag-data-up); }
+.exp-tag-data__down { color: var(--exp-tag-data-down); }
+.exp-tag-data__checklist {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.exp-tag-data__check { padding: calc(var(--exp-tag-space) / 4) 0; }
+.exp-tag-data__check--yes > span[aria-hidden] { color: var(--exp-tag-data-up); font-weight: bold; }
+.exp-tag-data__check--no { color: var(--exp-tag-neutral); }
+.exp-tag-data__quadrants {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--exp-tag-space);
+}
+.exp-tag-data__quadrant {
+    border: 1px solid var(--exp-tag-border);
+    border-top: 4px solid var(--exp-tag-data-1);
+    border-radius: var(--exp-tag-radius);
+    padding: calc(var(--exp-tag-space) / 2) var(--exp-tag-space);
+}
+.exp-tag-data__quadrant--weaknesses { border-top-color: var(--exp-tag-data-2); }
+.exp-tag-data__quadrant--opportunities { border-top-color: var(--exp-tag-data-3); }
+.exp-tag-data__quadrant--threats { border-top-color: var(--exp-tag-data-7); }
+.exp-tag-data__quadrant h4 { margin: 0 0 calc(var(--exp-tag-space) / 2); }
+.exp-tag-data__energy {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+    max-width: 14rem;
+}
+.exp-tag-data__energy-step {
+    color: var(--exp-tag-surface);
+    font-weight: bold;
+    padding: 0 0.5em;
+    border-radius: var(--exp-tag-radius);
+}
+.exp-tag-data__energy-step--0 { background: var(--exp-tag-data-up); width: 40%; }
+.exp-tag-data__energy-step--1 { background: color-mix(in srgb, var(--exp-tag-data-up) 75%, var(--exp-tag-warning)); width: 50%; }
+.exp-tag-data__energy-step--2 { background: color-mix(in srgb, var(--exp-tag-data-up) 40%, var(--exp-tag-warning)); width: 60%; }
+.exp-tag-data__energy-step--3 { background: var(--exp-tag-warning); width: 70%; }
+.exp-tag-data__energy-step--4 { background: color-mix(in srgb, var(--exp-tag-warning) 60%, var(--exp-tag-danger)); width: 80%; }
+.exp-tag-data__energy-step--5 { background: color-mix(in srgb, var(--exp-tag-warning) 30%, var(--exp-tag-danger)); width: 90%; }
+.exp-tag-data__energy-step--6 { background: var(--exp-tag-danger); width: 100%; }
+.exp-tag-data__energy-step--2,
+.exp-tag-data__energy-step--3,
+.exp-tag-data__energy-step--4 { color: var(--exp-tag-data-ink); }
+.exp-tag-data__energy-step--current { outline: 3px solid var(--exp-tag-text); outline-offset: 1px; }
+.exp-tag-data__files code { white-space: pre; }
 
 /* ---- lists of content and of external entries ---- */
 ul.exp-tag-data__tree {

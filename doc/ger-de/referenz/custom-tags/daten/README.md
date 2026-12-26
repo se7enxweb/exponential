@@ -55,7 +55,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - Skripte sind Vanilla-Module, die nur die Tags laden, die sie brauchen; ohne Skript bleiben die Tags lesbar.
 - E-Mails erhalten statische Formen: Diagramme werden zu ihren Tabellen, interaktive Tags zur gemeinsamen Ersatzform.
 
-## Die Tags (202)
+## Die Tags (250)
 
 ### Diagramme
 
@@ -95,6 +95,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Kompatibilitätsmatrix](compatibility_matrix.md) (`compatibility_matrix`): Zeigt, welche Versionen oder Produkte zusammenarbeiten, mit Markierungen für unterstützt, teilweise und nicht unterstützt.
 - [Rangliste](ranking_list.md) (`ranking_list`): Eine geordnete Liste von Einträgen nach Rang mit ihrer Punktzahl, etwa eine Top Ten oder Bestenliste.
 - [Benchmark-Ergebnisse](benchmark_results.md) (`benchmark_results`): Vergleicht Messergebnisse von Systemen oder Versionen als Balken und nennt, ob höher oder niedriger besser ist.
+- [Kreuztabelle](pivot_summary.md) (`pivot_summary`): Eine Kreuztabelle von Werten nach zwei Merkmalen mit Zeilen- und Spaltensummen, etwa Umsatz nach Region und Quartal.
 
 ### Kennzahlen und Fortschritt
 
@@ -111,6 +112,8 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Schwierigkeitsgrad](difficulty_level.md) (`difficulty_level`): Zeigt eine Stufe auf einer kurzen Skala, etwa die Schwierigkeit eines Rezepts, einer Wanderung oder eines Kurses.
 - [Laufender Zähler](rate_counter.md) (`rate_counter`): Ein Schätzwert, der von einem Startwert mit bekannter Rate pro Sekunde wächst, etwa der Energieverbrauch seit Jahresbeginn.
 - [Wortwolke](word_cloud.md) (`word_cloud`): Zeigt Begriffe nach ihrem Gewicht vergrößert, etwa die häufigsten Wörter von Antworten, mit den Gewichten in Worten.
+- [Wachstumsrate](growth_rate.md) (`growth_rate`): Berechnet die Veränderung zwischen zwei Werten: absolut, in Prozent und über mehrere Jahre die durchschnittliche jährliche Wachstumsrate.
+- [Verfügbarkeitsübersicht](uptime_summary.md) (`uptime_summary`): Die Verfügbarkeit von Diensten über einen Zeitraum in Prozent mit der zulässigen Ausfallzeit, verglichen mit einem Ziel.
 
 ### Fragen, Anleitungen und Rezepte
 
@@ -132,6 +135,8 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Veranstaltung](event.md) (`event`): Eine Veranstaltung mit Datum, Ort, Veranstalter und Status, als schema.org-Event ausgezeichnet.
 - [Programm](agenda.md) (`agenda`): Das Programm einer Veranstaltung oder Sitzung, mit den Programmpunkten in zeitlicher Reihenfolge.
 - [Programmpunkt](agenda_item.md) (`agenda_item`): Ein Programmpunkt mit Uhrzeit, Titel, Sprecher und Raum.
+- [Veranstaltungsreihe](event_series.md) (`event_series`): Eine wiederkehrende Veranstaltungsreihe mit Rhythmus, Zeitraum und Ort; einzelne Termine können darin stehen, als schema.org-EventSeries.
+- [Veranstaltungsort](venue_info.md) (`venue_info`): Die Eckdaten eines Veranstaltungsorts: Adresse, Kapazität, Räume, Parken, Anreise mit öffentlichen Verkehrsmitteln und Barrierefreiheit, als schema.org-EventVenue.
 
 ### Redaktionelle Hinweise und Faktenchecks
 
@@ -164,6 +169,9 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Schätzung](estimate.md) (`estimate`): Ein geschätzter Wert im Text mit Spanne oder Fehler, etwa 1,2 Millionen (1,0 bis 1,4) oder 42 ± 3.
 - [Prüfsumme](checksum.md) (`checksum`): Die Prüfsumme eines Downloads, etwa SHA-256, vollständig gezeigt, mit einer Schaltfläche zum Kopieren.
 - [Fahrzeugdaten](vehicle_specs.md) (`vehicle_specs`): Die Daten eines Fahrzeugs: Hersteller, Modell, Baujahr, Antrieb, Leistung, Verbrauch, Reichweite und Sitzplätze, als schema.org-Vehicle.
+- [Länderdaten](country_facts.md) (`country_facts`): Die Eckdaten eines Landes: Hauptstadt, Einwohner, Fläche, Sprachen, Währung, Vorwahl und Zeitzone, als schema.org-Country.
+- [Sprachdaten](language_info.md) (`language_info`): Die Eckdaten einer Sprache: Sprachfamilie, Sprecher, Schrift, Verbreitung und ISO-Code, als schema.org-Language.
+- [Gebäudedaten](building_info.md) (`building_info`): Die Eckdaten eines Gebäudes: Architekt, Bauzeit, Höhe, Geschosse, Stil und Nutzung, und ob es denkmalgeschützt ist.
 
 ### Datum, Zeit und Verlauf
 
@@ -185,6 +193,9 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Fristhinweis](deadline_notice.md) (`deadline_notice`): Nennt eine Frist und ob sie offen ist, bald endet oder abgelaufen ist, etwa für Bewerbungen oder Stellungnahmen.
 - [Sendeplan](broadcast_schedule.md) (`broadcast_schedule`): Das Programm eines Fernseh- oder Radiosenders oder Livestreams für einen Tag, mit den Sendungen in zeitlicher Reihenfolge.
 - [Sendung](broadcast_item.md) (`broadcast_item`): Eine Sendung in einem Sendeplan mit Beginn, Titel, Folge und ob sie live ist.
+- [Alter](age.md) (`age`): Ein Alter in Jahren im Text, aus einem Geburts- oder Gründungsdatum berechnet und daher beim Erzeugen der Seite immer aktuell.
+- [Feiertage](public_holidays.md) (`public_holidays`): Eine Liste der Feiertage mit Datum und den Regionen, in denen sie gelten.
+- [Saisonkalender](seasonal_calendar.md) (`seasonal_calendar`): In welchen Monaten etwas Saison hat, etwa Obst und Gemüse oder Vogelzug, als Tabelle der zwölf Monate.
 
 ### Maße, Wissenschaft und Statistik
 
@@ -199,6 +210,13 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Umfrageergebnis](survey_results.md) (`survey_results`): Die Antworten auf eine Umfragefrage als Balken mit ihrem Anteil, der Zahl der Befragten und der gestellten Frage.
 - [Abstimmungsergebnis](vote_results.md) (`vote_results`): Das Ergebnis einer Abstimmung oder Wahl: Stimmen je Option oder Kandidat, ihr Anteil, die Beteiligung und ob eine Mehrheit erreicht wurde.
 - [Statistische Angabe](statistical_observation.md) (`statistical_observation`): Eine amtliche statistische Zahl mit dem Gemessenen, Ort, Zeitpunkt und Quelle, als schema.org-Observation ausgezeichnet.
+- [Energielabel](energy_label.md) (`energy_label`): Die EU-Energieeffizienzklasse eines Produkts von A bis G mit dem Jahresverbrauch, die Klasse im Text neben der farbigen Skala.
+- [Chemisches Element](periodic_element.md) (`periodic_element`): Die Daten eines chemischen Elements: Symbol, Ordnungszahl, Atommasse, Gruppe, Periode, Kategorie und Aggregatzustand.
+- [Himmelskörper](celestial_body.md) (`celestial_body`): Die Daten eines Planeten, Mondes, Sterns oder anderen Körpers: Art, Masse, Radius, Entfernung, Umlaufzeit und Entdeckung.
+- [Signifikanztest](significance_test.md) (`significance_test`): Das Ergebnis eines statistischen Tests: Verfahren, Teststatistik, Freiheitsgrade, p-Wert, Effektstärke und ob er auf dem gewählten Niveau signifikant ist.
+- [Wettervorhersage](weather_forecast.md) (`weather_forecast`): Eine Vorhersage für die nächsten Tage mit Wetterlage, Höchst- und Tiefsttemperatur und Regenwahrscheinlichkeit, von Hand oder aus einer Quelle.
+- [Klimatabelle](climate_table.md) (`climate_table`): Das Klima eines Ortes Monat für Monat: mittlere Höchst- und Tiefsttemperatur, Niederschlag und Sonnenstunden.
+- [Gezeitentabelle](tide_table.md) (`tide_table`): Hoch- und Niedrigwasserzeiten und -höhen an einem Ort für einen oder mehrere Tage.
 
 ### Inhalte der Website
 
@@ -240,6 +258,9 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Studiengang](study_program.md) (`study_program`): Ein Studiengang mit Abschluss, Dauer, Leistungspunkten, Sprache, Beginn und Zulassung, als schema.org-EducationalOccupationalProgram.
 - [Nachweis](credential_info.md) (`credential_info`): Ein Abschluss, Zertifikat oder Abzeichen einer Person, mit Aussteller, Datum und einer Adresse zur Prüfung.
 - [Vokabelliste](vocabulary_list.md) (`vocabulary_list`): Wörter in einer Sprache mit Übersetzung und optionalem Beispiel, etwa für eine Sprachlektion.
+- [Notenskala](grade_scale.md) (`grade_scale`): Eine Notenskala mit den Noten, ihren Bezeichnungen und den jeweils nötigen Punkten oder Prozenten.
+- [Bewertungsraster](rubric.md) (`rubric`): Ein Bewertungsraster: Kriterien in Zeilen, Stufen in Spalten und die Beschreibung jeder Stufe in den Zellen.
+- [Konjugationstabelle](conjugation_table.md) (`conjugation_table`): Die Formen eines Verbs nach Person in einer oder mehreren Zeiten, etwa für einen Sprachkurs.
 
 ### Personen, Organisationen und Arbeit
 
@@ -268,6 +289,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Reihe](series_info.md) (`series_info`): Beschreibt eine Reihe von Büchern, Filmen oder Veranstaltungen: Zahl der Teile, Jahre und Reihenfolge.
 - [Ausgabe](publication_issue.md) (`publication_issue`): Eine Ausgabe einer Zeitschrift mit Jahrgang, Nummer, Datum und Seitenzahl, als schema.org-PublicationIssue ausgezeichnet.
 - [Archivale](archive_record.md) (`archive_record`): Eine Archivale mit Signatur, Laufzeit, Umfang, Provenienz und Zugangsbedingungen, nach ISAD(G).
+- [Besetzung](cast_list.md) (`cast_list`): Besetzung und Team einer Produktion: Rolle oder Funktion und Person, etwa für ein Theaterstück, einen Film oder ein Konzert.
 
 ### Software und Betrieb
 
@@ -279,6 +301,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Fehlercodes](error_codes.md) (`error_codes`): Eine Referenztabelle von Fehlercodes mit Bedeutung und Abhilfe, etwa für eine API oder ein Gerät.
 - [Abhängigkeiten](dependency_list.md) (`dependency_list`): Eine Tabelle der Pakete, von denen eine Software abhängt, mit Versionsbedingung, Lizenz und Zweck.
 - [Konfigurationsreferenz](config_reference.md) (`config_reference`): Eine Referenztabelle von Konfigurationseinstellungen mit Typ, Standardwert und Beschreibung.
+- [Dateibaum](file_tree.md) (`file_tree`): Eine Verzeichnisstruktur als verschachtelte Liste, etwa der Aufbau einer Erweiterung oder eines Projekts, mit optionalen Kommentaren.
 
 ### Sport
 
@@ -287,6 +310,10 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Spielplan](fixture_list.md) (`fixture_list`): Die kommenden Spiele einer Mannschaft oder eines Wettbewerbs mit Datum, Uhrzeit, Gegner und Ort.
 - [Sportlerprofil](athlete_profile.md) (`athlete_profile`): Die Eckdaten eines Sportlers: Sportart, Verein, Position, Nationalität, Größe und größte Erfolge.
 - [Rennergebnis](race_results.md) (`race_results`): Die Zieleinlaufliste eines Rennens mit Zeiten, Abständen und Punkten, etwa eines Marathons oder Autorennens.
+- [Tempo](pace.md) (`pace`): Berechnet Tempo und Geschwindigkeit aus Strecke und Zeit, etwa 5:15 min/km und 11,4 km/h für 10 km in 52:30.
+- [Aufstellung](match_lineup.md) (`match_lineup`): Die Aufstellung einer Mannschaft für ein Spiel: Rückennummer, Spieler und Position, die Auswechselspieler danach.
+- [Medaillenspiegel](medal_table.md) (`medal_table`): Gold-, Silber- und Bronzemedaillen je Land oder Team mit Summe, in der angegebenen Reihenfolge.
+- [Rekorde](record_list.md) (`record_list`): Eine Liste von Rekorden mit Inhaber, Leistung, Datum und Ort, etwa Vereins- oder Weltrekorde.
 
 ### Gesundheit und Lebenswissenschaften
 
@@ -300,6 +327,9 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Chemischer Stoff](chemical_substance.md) (`chemical_substance`): Die Eckdaten eines Stoffes: Formel, CAS-Nummer, molare Masse, Schmelz- und Siedepunkt, Dichte und Gefahren.
 - [Gen](gene_info.md) (`gene_info`): Die Eckdaten eines Gens: Symbol, voller Name, Organismus, Lage auf dem Chromosom und das codierte Protein, als schema.org-Gene.
 - [Referenzbereich](reference_range.md) (`reference_range`): Eine Tabelle von Labor- oder Messwerten mit ihren Normalbereichen, etwa Blutwerte, Werte außerhalb markiert.
+- [Allergenkennzeichnung](allergen_info.md) (`allergen_info`): Kennzeichnet, welche der 14 Hauptallergene ein Gericht oder Produkt enthält oder enthalten kann, im Text und nicht nur mit Symbolen.
+- [Einnahmeplan](dosage_schedule.md) (`dosage_schedule`): Wann welches Arzneimittel eingenommen wird: morgens, mittags, abends und zur Nacht, mit Hinweisen, etwa aus einem Medikationsplan.
+- [Trainingsprotokoll](workout_log.md) (`workout_log`): Ein Protokoll von Trainingseinheiten mit Datum, Aktivität, Dauer, Strecke und Anstrengung, mit den Summen darunter.
 
 ### Öffentlicher Sektor und Recht
 
@@ -309,6 +339,13 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Kandidat](election_candidate.md) (`election_candidate`): Ein Kandidat einer Wahl mit Partei, Wahlkreis, Listenplatz, Beruf und Alter.
 - [Norm](standard_reference.md) (`standard_reference`): Ein Verweis im Text auf eine technische Norm wie ISO 9001:2015 oder EN 301 549, mit Titel und Status.
 - [Patent](patent_info.md) (`patent_info`): Ein Patent mit Nummer, Titel, Erfindern, Inhaber, Anmelde- und Erteilungsdatum und Status.
+- [Angaben zur Barrierefreiheit](accessibility_facts.md) (`accessibility_facts`): Nennt die Barrierefreiheit eines Ortes oder einer Veranstaltung, etwa stufenlosen Zugang, barrierefreie Toiletten, Induktionsschleifen und Gebärdensprache.
+- [Produktrückruf](recall_notice.md) (`recall_notice`): Ein Produktrückruf mit Produkt, Chargennummern, Verkaufszeitraum, Gefahr und dem, was Kunden tun sollen.
+- [Störungsmeldung](incident_report.md) (`incident_report`): Ein Bericht über eine Störung: was betroffen war, Beginn und Ende, Auswirkung, Ursache und ergriffene Maßnahmen.
+- [Wartungsfenster](maintenance_window.md) (`maintenance_window`): Kündigt eine geplante Wartung an: betroffene Dienste, Beginn und Ende und die erwartete Auswirkung.
+- [Notrufnummern](emergency_numbers.md) (`emergency_numbers`): Notruf- und Hilfenummern mit ihrem Zweck, jede Nummer ein Link, der sie auf einem Telefon anruft.
+- [Ausschreibung](tender_notice.md) (`tender_notice`): Eine öffentliche Ausschreibung mit Vergabestelle, Aktenzeichen, Verfahren, geschätztem Auftragswert, Frist und Bezugsquelle der Unterlagen.
+- [Amtsinhaber](office_holder.md) (`office_holder`): Eine Person in einem öffentlichen Amt mit Amt, Amtszeit, Partei sowie Vorgänger und Nachfolger.
 
 ### Reisen, Orte und Wetter
 
@@ -318,3 +355,17 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - [Flug](flight_info.md) (`flight_info`): Ein Flug mit Flugnummer, Fluggesellschaft, Abflug- und Zielflughafen, Zeiten und Terminal.
 - [Verbindung](transit_connection.md) (`transit_connection`): Eine Verbindung im öffentlichen Verkehr mit ihren Abschnitten: Linien, Abfahrts- und Ankunftszeiten und Umstiegen.
 - [Wanderweg](trail_info.md) (`trail_info`): Eine Wander- oder Radroute mit Länge, Anstieg, Dauer, Schwierigkeit, Start und Ziel.
+- [Entfernungstabelle](distance_table.md) (`distance_table`): Eine Tabelle der Entfernungen zwischen Orten, jeder Ort Zeile und Spalte, etwa Straßenentfernungen zwischen Städten.
+
+### Planung und Entscheidungen
+
+- [Ziel](objective.md) (`objective`): Ein Ziel mit Verantwortlichem und Zeitraum; seine Schlüsselergebnisse stehen darin, mit ihrem Fortschritt.
+- [Schlüsselergebnis](key_result.md) (`key_result`): Ein messbares Schlüsselergebnis eines Ziels mit Anfangs-, Ist- und Zielwert und dem Fortschritt dazwischen.
+- [Risikoregister](risk_matrix.md) (`risk_matrix`): Ein Register von Risiken mit Eintrittswahrscheinlichkeit und Auswirkung von 1 bis 5, ihrer Punktzahl und der geplanten Maßnahme; hohe Werte sind im Text markiert.
+- [SWOT-Analyse](swot_analysis.md) (`swot_analysis`): Stärken, Schwächen, Chancen und Risiken in vier beschrifteten Feldern, als Liste auf schmalen Bildschirmen und im Druck.
+- [RACI-Matrix](raci_matrix.md) (`raci_matrix`): Wer für jede Aufgabe verantwortlich, rechenschaftspflichtig, zu konsultieren und zu informieren ist, mit für Screenreader erklärten Buchstaben.
+- [Entscheidungsprotokoll](decision_record.md) (`decision_record`): Hält eine Entscheidung fest: Status, Datum, Entscheider, Kontext, betrachtete Optionen und Folgen darin.
+- [Sitzungsprotokoll](meeting_minutes.md) (`meeting_minutes`): Das Protokoll einer Sitzung: Datum, Ort, Leitung, Anwesende und Entschuldigte; Tagesordnungspunkte, Beschlüsse und Aufgaben stehen darin.
+- [Aufgabe](action_item.md) (`action_item`): Eine in einer Sitzung oder einem Plan vereinbarte Aufgabe mit Verantwortlichem, Fälligkeit und Status.
+- [Kostenaufstellung](cost_breakdown.md) (`cost_breakdown`): Wie sich ein Gesamtbetrag aus seinen Posten zusammensetzt, mit Anteil und Summe, etwa die Kosten eines Projekts.
+- [Soll-Ist-Vergleich](budget_vs_actual.md) (`budget_vs_actual`): Geplante gegen tatsächliche Beträge je Posten mit Abweichung, Überschreitungen im Text markiert.

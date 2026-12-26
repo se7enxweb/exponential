@@ -1,0 +1,7 @@
+{* Library tag emergency_numbers (content.ini [emergency_numbers], data family): Emergency and help numbers with what they are for, each number a link that calls it on a phone.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/emergency_numbers.md). Override per design. *}
+<figure class="exp-tag exp-tag-emergency-numbers exp-tag-data exp-tag-data--table" data-exp-tag="emergency_numbers"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<figcaption class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</figcaption>{/if}
+<table class="exp-tag-data__table"><thead><tr><th scope="col">{'Service'|i18n( 'content/customtags' )}</th><th scope="col">{'Number'|i18n( 'content/customtags' )}</th><th scope="col">{'What for'|i18n( 'content/customtags' )}</th></tr></thead><tbody>{def $r_p=array() $r_l='' $r_v=array()}{foreach $customtag.value.data|explode( ';' ) as $r_row}{if $r_row|trim|ne( '' )}{set $r_p=$r_row|explode( '=' ) $r_l=$r_p[0]|trim $r_v=array()}{if is_set( $r_p[1] )}{foreach $r_p[1]|explode( ',' ) as $r_x}{set $r_v=$r_v|append( $r_x|trim )}{/foreach}{/if}<tr><th scope="row">{$r_l|wash}</th><td>{if is_set( $r_v[0] )}<a href="tel:{$r_v[0]|explode( ' ' )|implode( '' )|wash}"><strong>{$r_v[0]|wash}</strong></a>{/if}</td><td>{if is_set( $r_v[1] )}{$r_v[1]|wash}{/if}</td></tr>{/if}{/foreach}{undef $r_p $r_l $r_v}</tbody></table>
+{if $content|trim|ne( '' )}<div class="exp-tag-data__note">{$content}</div>{/if}
+</figure>{$customtag.assets}

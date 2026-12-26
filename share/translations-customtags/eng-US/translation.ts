@@ -7353,6 +7353,1002 @@
         <translation>Seats</translation>
     </message>
     <message>
+        <source>Cross table</source>
+        <translation>Cross table</translation>
+    </message>
+    <message>
+        <source>A cross table of values by two categories with row and column totals, such as sales by region and quarter.</source>
+        <translation>A cross table of values by two categories with row and column totals, such as sales by region and quarter.</translation>
+    </message>
+    <message>
+        <source>Growth rate</source>
+        <translation>Growth rate</translation>
+    </message>
+    <message>
+        <source>Computes the change between two values: absolute, in percent and, over several years, the compound annual growth rate.</source>
+        <translation>Computes the change between two values: absolute, in percent and, over several years, the compound annual growth rate.</translation>
+    </message>
+    <message>
+        <source>Start value</source>
+        <translation>Start value</translation>
+    </message>
+    <message>
+        <source>End value</source>
+        <translation>End value</translation>
+    </message>
+    <message>
+        <source>Years between</source>
+        <translation>Years between</translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation>Age</translation>
+    </message>
+    <message>
+        <source>An inline age in years computed from a date of birth or founding, so it is always current when the page is rendered.</source>
+        <translation>An inline age in years computed from a date of birth or founding, so it is always current when the page is rendered.</translation>
+    </message>
+    <message>
+        <source>Born or founded on</source>
+        <translation>Born or founded on</translation>
+    </message>
+    <message>
+        <source>Event series</source>
+        <translation>Event series</translation>
+    </message>
+    <message>
+        <source>A recurring series of events with its frequency, period and place; the single dates can be listed inside, marked up as a schema.org EventSeries.</source>
+        <translation>A recurring series of events with its frequency, period and place; the single dates can be listed inside, marked up as a schema.org EventSeries.</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation>Frequency</translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation>Weekly</translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation>Monthly</translation>
+    </message>
+    <message>
+        <source>Yearly</source>
+        <translation>Yearly</translation>
+    </message>
+    <message>
+        <source>Irregular</source>
+        <translation>Irregular</translation>
+    </message>
+    <message>
+        <source>The facts of a venue: address, capacity, rooms, parking, public transport and accessibility, marked up as a schema.org EventVenue.</source>
+        <translation>The facts of a venue: address, capacity, rooms, parking, public transport and accessibility, marked up as a schema.org EventVenue.</translation>
+    </message>
+    <message>
+        <source>Capacity</source>
+        <translation>Capacity</translation>
+    </message>
+    <message>
+        <source>Parking</source>
+        <translation>Parking</translation>
+    </message>
+    <message>
+        <source>Public transport</source>
+        <translation>Public transport</translation>
+    </message>
+    <message>
+        <source>Step-free access</source>
+        <translation>Step-free access</translation>
+    </message>
+    <message>
+        <source>Accessibility facts</source>
+        <translation>Accessibility facts</translation>
+    </message>
+    <message>
+        <source>States the accessibility features of a place or event, such as step-free access, accessible toilets, hearing loops and sign language.</source>
+        <translation>States the accessibility features of a place or event, such as step-free access, accessible toilets, hearing loops and sign language.</translation>
+    </message>
+    <message>
+        <source>Accessible toilet</source>
+        <translation>Accessible toilet</translation>
+    </message>
+    <message>
+        <source>Accessible parking</source>
+        <translation>Accessible parking</translation>
+    </message>
+    <message>
+        <source>Hearing loop</source>
+        <translation>Hearing loop</translation>
+    </message>
+    <message>
+        <source>Sign language</source>
+        <translation>Sign language</translation>
+    </message>
+    <message>
+        <source>Assistance dogs welcome</source>
+        <translation>Assistance dogs welcome</translation>
+    </message>
+    <message>
+        <source>Contact for questions</source>
+        <translation>Contact for questions</translation>
+    </message>
+    <message>
+        <source>Road closure</source>
+        <translation>Road closure</translation>
+    </message>
+    <message>
+        <source>Announces the closure of a road or path: the section, from when until when, the reason and the detour.</source>
+        <translation>Announces the closure of a road or path: the section, from when until when, the reason and the detour.</translation>
+    </message>
+    <message>
+        <source>Road</source>
+        <translation>Road</translation>
+    </message>
+    <message>
+        <source>Closed from</source>
+        <translation>Closed from</translation>
+    </message>
+    <message>
+        <source>Closed until</source>
+        <translation>Closed until</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Reason</translation>
+    </message>
+    <message>
+        <source>Detour</source>
+        <translation>Detour</translation>
+    </message>
+    <message>
+        <source>Incident report</source>
+        <translation>Incident report</translation>
+    </message>
+    <message>
+        <source>A report on an incident: what was affected, when it began and ended, impact, cause and the steps taken.</source>
+        <translation>A report on an incident: what was affected, when it began and ended, impact, cause and the steps taken.</translation>
+    </message>
+    <message>
+        <source>Affected</source>
+        <translation>Affected</translation>
+    </message>
+    <message>
+        <source>Began</source>
+        <translation>Began</translation>
+    </message>
+    <message>
+        <source>Time began</source>
+        <translation>Time began</translation>
+    </message>
+    <message>
+        <source>Resolved</source>
+        <translation>Resolved</translation>
+    </message>
+    <message>
+        <source>Time resolved</source>
+        <translation>Time resolved</translation>
+    </message>
+    <message>
+        <source>Severity</source>
+        <translation>Severity</translation>
+    </message>
+    <message>
+        <source>Minor</source>
+        <translation>Minor</translation>
+    </message>
+    <message>
+        <source>Major</source>
+        <translation>Major</translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation>Critical</translation>
+    </message>
+    <message>
+        <source>Cause</source>
+        <translation>Cause</translation>
+    </message>
+    <message>
+        <source>Maintenance window</source>
+        <translation>Maintenance window</translation>
+    </message>
+    <message>
+        <source>Announces planned maintenance: the services affected, start and end and the expected impact.</source>
+        <translation>Announces planned maintenance: the services affected, start and end and the expected impact.</translation>
+    </message>
+    <message>
+        <source>Services affected</source>
+        <translation>Services affected</translation>
+    </message>
+    <message>
+        <source>Time zone</source>
+        <translation>Time zone</translation>
+    </message>
+    <message>
+        <source>Impact</source>
+        <translation>Impact</translation>
+    </message>
+    <message>
+        <source>No interruption expected</source>
+        <translation>No interruption expected</translation>
+    </message>
+    <message>
+        <source>Partial interruption</source>
+        <translation>Partial interruption</translation>
+    </message>
+    <message>
+        <source>Full interruption</source>
+        <translation>Full interruption</translation>
+    </message>
+    <message>
+        <source>Objective</source>
+        <translation>Objective</translation>
+    </message>
+    <message>
+        <source>An objective with its owner and period; its key results are listed inside, with their progress.</source>
+        <translation>An objective with its owner and period; its key results are listed inside, with their progress.</translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation>Owner</translation>
+    </message>
+    <message>
+        <source>One measurable key result of an objective with start, current and target value and the progress between them.</source>
+        <translation>One measurable key result of an objective with start, current and target value and the progress between them.</translation>
+    </message>
+    <message>
+        <source>Risk register</source>
+        <translation>Risk register</translation>
+    </message>
+    <message>
+        <source>A register of risks with likelihood and impact from 1 to 5, their score and the response planned; high scores are marked in text.</source>
+        <translation>A register of risks with likelihood and impact from 1 to 5, their score and the response planned; high scores are marked in text.</translation>
+    </message>
+    <message>
+        <source>Risks: likelihood, impact, response</source>
+        <translation>Risks: likelihood, impact, response</translation>
+    </message>
+    <message>
+        <source>SWOT analysis</source>
+        <translation>SWOT analysis</translation>
+    </message>
+    <message>
+        <source>Strengths, weaknesses, opportunities and threats in four labelled quadrants, as a list in narrow screens and in print.</source>
+        <translation>Strengths, weaknesses, opportunities and threats in four labelled quadrants, as a list in narrow screens and in print.</translation>
+    </message>
+    <message>
+        <source>Strengths</source>
+        <translation>Strengths</translation>
+    </message>
+    <message>
+        <source>Weaknesses</source>
+        <translation>Weaknesses</translation>
+    </message>
+    <message>
+        <source>Opportunities</source>
+        <translation>Opportunities</translation>
+    </message>
+    <message>
+        <source>Threats</source>
+        <translation>Threats</translation>
+    </message>
+    <message>
+        <source>RACI matrix</source>
+        <translation>RACI matrix</translation>
+    </message>
+    <message>
+        <source>Who is responsible, accountable, consulted and informed for each task, with the letters explained for screen readers.</source>
+        <translation>Who is responsible, accountable, consulted and informed for each task, with the letters explained for screen readers.</translation>
+    </message>
+    <message>
+        <source>Tasks with one letter per role</source>
+        <translation>Tasks with one letter per role</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roles</translation>
+    </message>
+    <message>
+        <source>Decision record</source>
+        <translation>Decision record</translation>
+    </message>
+    <message>
+        <source>Records a decision: its status, date, the people deciding, the context, the options considered and the consequences inside.</source>
+        <translation>Records a decision: its status, date, the people deciding, the context, the options considered and the consequences inside.</translation>
+    </message>
+    <message>
+        <source>Proposed</source>
+        <translation>Proposed</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Accepted</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Rejected</translation>
+    </message>
+    <message>
+        <source>Decided on</source>
+        <translation>Decided on</translation>
+    </message>
+    <message>
+        <source>Decided by</source>
+        <translation>Decided by</translation>
+    </message>
+    <message>
+        <source>Meeting minutes</source>
+        <translation>Meeting minutes</translation>
+    </message>
+    <message>
+        <source>The minutes of a meeting: date, place, chair, attendees and apologies; agenda items, decisions and action items go inside.</source>
+        <translation>The minutes of a meeting: date, place, chair, attendees and apologies; agenda items, decisions and action items go inside.</translation>
+    </message>
+    <message>
+        <source>Chair</source>
+        <translation>Chair</translation>
+    </message>
+    <message>
+        <source>Minutes taken by</source>
+        <translation>Minutes taken by</translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation>Attendees</translation>
+    </message>
+    <message>
+        <source>Apologies</source>
+        <translation>Apologies</translation>
+    </message>
+    <message>
+        <source>Action item</source>
+        <translation>Action item</translation>
+    </message>
+    <message>
+        <source>A task agreed in a meeting or plan with the person responsible, the due date and its status.</source>
+        <translation>A task agreed in a meeting or plan with the person responsible, the due date and its status.</translation>
+    </message>
+    <message>
+        <source>Responsible</source>
+        <translation>Responsible</translation>
+    </message>
+    <message>
+        <source>Due</source>
+        <translation>Due</translation>
+    </message>
+    <message>
+        <source>UV index</source>
+        <translation>UV index</translation>
+    </message>
+    <message>
+        <source>The UV index of a place and day with its level and the sun protection it calls for, the level named in text.</source>
+        <translation>The UV index of a place and day with its level and the sun protection it calls for, the level named in text.</translation>
+    </message>
+    <message>
+        <source>Air quality</source>
+        <translation>Air quality</translation>
+    </message>
+    <message>
+        <source>The air quality at a measuring station: the level in words, the index and the pollutant that sets it, with the time of the reading.</source>
+        <translation>The air quality at a measuring station: the level in words, the index and the pollutant that sets it, with the time of the reading.</translation>
+    </message>
+    <message>
+        <source>Good</source>
+        <translation>Good</translation>
+    </message>
+    <message>
+        <source>Fair</source>
+        <translation>Fair</translation>
+    </message>
+    <message>
+        <source>Poor</source>
+        <translation>Poor</translation>
+    </message>
+    <message>
+        <source>Very poor</source>
+        <translation>Very poor</translation>
+    </message>
+    <message>
+        <source>Extremely poor</source>
+        <translation>Extremely poor</translation>
+    </message>
+    <message>
+        <source>Index value</source>
+        <translation>Index value</translation>
+    </message>
+    <message>
+        <source>Main pollutant</source>
+        <translation>Main pollutant</translation>
+    </message>
+    <message>
+        <source>Not given</source>
+        <translation>Not given</translation>
+    </message>
+    <message>
+        <source>Fine particles (PM2.5)</source>
+        <translation>Fine particles (PM2.5)</translation>
+    </message>
+    <message>
+        <source>Particles (PM10)</source>
+        <translation>Particles (PM10)</translation>
+    </message>
+    <message>
+        <source>Ozone</source>
+        <translation>Ozone</translation>
+    </message>
+    <message>
+        <source>Nitrogen dioxide</source>
+        <translation>Nitrogen dioxide</translation>
+    </message>
+    <message>
+        <source>Sulfur dioxide</source>
+        <translation>Sulfur dioxide</translation>
+    </message>
+    <message>
+        <source>Station</source>
+        <translation>Station</translation>
+    </message>
+    <message>
+        <source>Cost breakdown</source>
+        <translation>Cost breakdown</translation>
+    </message>
+    <message>
+        <source>How a total amount is made up of its items, with each share and the total, such as the cost of a project.</source>
+        <translation>How a total amount is made up of its items, with each share and the total, such as the cost of a project.</translation>
+    </message>
+    <message>
+        <source>Items with amounts</source>
+        <translation>Items with amounts</translation>
+    </message>
+    <message>
+        <source>Currency or unit</source>
+        <translation>Currency or unit</translation>
+    </message>
+    <message>
+        <source>Budget and actual</source>
+        <translation>Budget and actual</translation>
+    </message>
+    <message>
+        <source>Planned against actual amounts per item with the difference, over-runs marked in text.</source>
+        <translation>Planned against actual amounts per item with the difference, over-runs marked in text.</translation>
+    </message>
+    <message>
+        <source>Items: budget, actual</source>
+        <translation>Items: budget, actual</translation>
+    </message>
+    <message>
+        <source>Country facts</source>
+        <translation>Country facts</translation>
+    </message>
+    <message>
+        <source>The key facts of a country: capital, population, area, languages, currency, calling code and time zone, marked up as a schema.org Country.</source>
+        <translation>The key facts of a country: capital, population, area, languages, currency, calling code and time zone, marked up as a schema.org Country.</translation>
+    </message>
+    <message>
+        <source>Capital</source>
+        <translation>Capital</translation>
+    </message>
+    <message>
+        <source>Population</source>
+        <translation>Population</translation>
+    </message>
+    <message>
+        <source>km²</source>
+        <translation>km²</translation>
+    </message>
+    <message>
+        <source>Languages</source>
+        <translation>Languages</translation>
+    </message>
+    <message>
+        <source>Calling code</source>
+        <translation>Calling code</translation>
+    </message>
+    <message>
+        <source>ISO code</source>
+        <translation>ISO code</translation>
+    </message>
+    <message>
+        <source>Language facts</source>
+        <translation>Language facts</translation>
+    </message>
+    <message>
+        <source>The key facts of a language: family, speakers, script, where it is spoken and its ISO code, marked up as a schema.org Language.</source>
+        <translation>The key facts of a language: family, speakers, script, where it is spoken and its ISO code, marked up as a schema.org Language.</translation>
+    </message>
+    <message>
+        <source>Native name</source>
+        <translation>Native name</translation>
+    </message>
+    <message>
+        <source>Speakers</source>
+        <translation>Speakers</translation>
+    </message>
+    <message>
+        <source>Script</source>
+        <translation>Script</translation>
+    </message>
+    <message>
+        <source>Spoken in</source>
+        <translation>Spoken in</translation>
+    </message>
+    <message>
+        <source>ISO 639 code</source>
+        <translation>ISO 639 code</translation>
+    </message>
+    <message>
+        <source>Chemical element</source>
+        <translation>Chemical element</translation>
+    </message>
+    <message>
+        <source>The data of a chemical element: symbol, atomic number, atomic mass, group, period, category and state.</source>
+        <translation>The data of a chemical element: symbol, atomic number, atomic mass, group, period, category and state.</translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation>Element</translation>
+    </message>
+    <message>
+        <source>Atomic number</source>
+        <translation>Atomic number</translation>
+    </message>
+    <message>
+        <source>Atomic mass</source>
+        <translation>Atomic mass</translation>
+    </message>
+    <message>
+        <source>u</source>
+        <translation>u</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation>Group</translation>
+    </message>
+    <message>
+        <source>State at 20 °C</source>
+        <translation>State at 20 °C</translation>
+    </message>
+    <message>
+        <source>Solid</source>
+        <translation>Solid</translation>
+    </message>
+    <message>
+        <source>Liquid</source>
+        <translation>Liquid</translation>
+    </message>
+    <message>
+        <source>Gas</source>
+        <translation>Gas</translation>
+    </message>
+    <message>
+        <source>Celestial body</source>
+        <translation>Celestial body</translation>
+    </message>
+    <message>
+        <source>The data of a planet, moon, star or other body: type, mass, radius, distance, orbital period and discovery.</source>
+        <translation>The data of a planet, moon, star or other body: type, mass, radius, distance, orbital period and discovery.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Planet</source>
+        <translation>Planet</translation>
+    </message>
+    <message>
+        <source>Dwarf planet</source>
+        <translation>Dwarf planet</translation>
+    </message>
+    <message>
+        <source>Moon</source>
+        <translation>Moon</translation>
+    </message>
+    <message>
+        <source>Star</source>
+        <translation>Star</translation>
+    </message>
+    <message>
+        <source>Asteroid</source>
+        <translation>Asteroid</translation>
+    </message>
+    <message>
+        <source>Comet</source>
+        <translation>Comet</translation>
+    </message>
+    <message>
+        <source>Galaxy</source>
+        <translation>Galaxy</translation>
+    </message>
+    <message>
+        <source>Mass</source>
+        <translation>Mass</translation>
+    </message>
+    <message>
+        <source>Mean radius</source>
+        <translation>Mean radius</translation>
+    </message>
+    <message>
+        <source>Orbital period</source>
+        <translation>Orbital period</translation>
+    </message>
+    <message>
+        <source>Discovered</source>
+        <translation>Discovered</translation>
+    </message>
+    <message>
+        <source>Building facts</source>
+        <translation>Building facts</translation>
+    </message>
+    <message>
+        <source>The facts of a building: architect, years built, height, floors, style and use, and whether it is listed.</source>
+        <translation>The facts of a building: architect, years built, height, floors, style and use, and whether it is listed.</translation>
+    </message>
+    <message>
+        <source>Architect</source>
+        <translation>Architect</translation>
+    </message>
+    <message>
+        <source>Built</source>
+        <translation>Built</translation>
+    </message>
+    <message>
+        <source>Floors</source>
+        <translation>Floors</translation>
+    </message>
+    <message>
+        <source>Use</source>
+        <translation>Use</translation>
+    </message>
+    <message>
+        <source>Listed building</source>
+        <translation>Listed building</translation>
+    </message>
+    <message>
+        <source>Dosage schedule</source>
+        <translation>Dosage schedule</translation>
+    </message>
+    <message>
+        <source>When to take which medicine: morning, noon, evening and night, with notes, such as from a medication plan.</source>
+        <translation>When to take which medicine: morning, noon, evening and night, with notes, such as from a medication plan.</translation>
+    </message>
+    <message>
+        <source>Medicines: morning, noon, evening, night, note</source>
+        <translation>Medicines: morning, noon, evening, night, note</translation>
+    </message>
+    <message>
+        <source>Emergency numbers</source>
+        <translation>Emergency numbers</translation>
+    </message>
+    <message>
+        <source>Emergency and help numbers with what they are for, each number a link that calls it on a phone.</source>
+        <translation>Emergency and help numbers with what they are for, each number a link that calls it on a phone.</translation>
+    </message>
+    <message>
+        <source>Services: number, what for</source>
+        <translation>Services: number, what for</translation>
+    </message>
+    <message>
+        <source>Grading scale</source>
+        <translation>Grading scale</translation>
+    </message>
+    <message>
+        <source>A grading scale with the grades, their names and the points or percentages needed for each.</source>
+        <translation>A grading scale with the grades, their names and the points or percentages needed for each.</translation>
+    </message>
+    <message>
+        <source>Grades: name, range</source>
+        <translation>Grades: name, range</translation>
+    </message>
+    <message>
+        <source>Rubric</source>
+        <translation>Rubric</translation>
+    </message>
+    <message>
+        <source>An assessment rubric: criteria in rows, levels in columns and the description of each level in the cells.</source>
+        <translation>An assessment rubric: criteria in rows, levels in columns and the description of each level in the cells.</translation>
+    </message>
+    <message>
+        <source>Criteria with one description per level</source>
+        <translation>Criteria with one description per level</translation>
+    </message>
+    <message>
+        <source>Conjugation table</source>
+        <translation>Conjugation table</translation>
+    </message>
+    <message>
+        <source>The forms of a verb by person in one or more tenses, such as for a language course.</source>
+        <translation>The forms of a verb by person in one or more tenses, such as for a language course.</translation>
+    </message>
+    <message>
+        <source>Persons with one form per tense</source>
+        <translation>Persons with one form per tense</translation>
+    </message>
+    <message>
+        <source>Tenses</source>
+        <translation>Tenses</translation>
+    </message>
+    <message>
+        <source>Public holidays</source>
+        <translation>Public holidays</translation>
+    </message>
+    <message>
+        <source>A list of public holidays with their dates and the regions where they apply.</source>
+        <translation>A list of public holidays with their dates and the regions where they apply.</translation>
+    </message>
+    <message>
+        <source>Dates: name, regions</source>
+        <translation>Dates: name, regions</translation>
+    </message>
+    <message>
+        <source>Uptime summary</source>
+        <translation>Uptime summary</translation>
+    </message>
+    <message>
+        <source>The availability of services over a period in percent with the downtime it allows, compared with a target.</source>
+        <translation>The availability of services over a period in percent with the downtime it allows, compared with a target.</translation>
+    </message>
+    <message>
+        <source>Services with uptime in percent</source>
+        <translation>Services with uptime in percent</translation>
+    </message>
+    <message>
+        <source>File tree</source>
+        <translation>File tree</translation>
+    </message>
+    <message>
+        <source>A directory structure as a nested list, such as the layout of an extension or a project, with optional comments.</source>
+        <translation>A directory structure as a nested list, such as the layout of an extension or a project, with optional comments.</translation>
+    </message>
+    <message>
+        <source>Tree</source>
+        <translation>Tree</translation>
+    </message>
+    <message>
+        <source>Significance test</source>
+        <translation>Significance test</translation>
+    </message>
+    <message>
+        <source>The result of a statistical test: the test used, statistic, degrees of freedom, p-value, effect size and whether it is significant at the level chosen.</source>
+        <translation>The result of a statistical test: the test used, statistic, degrees of freedom, p-value, effect size and whether it is significant at the level chosen.</translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation>Test</translation>
+    </message>
+    <message>
+        <source>Test statistic</source>
+        <translation>Test statistic</translation>
+    </message>
+    <message>
+        <source>Degrees of freedom</source>
+        <translation>Degrees of freedom</translation>
+    </message>
+    <message>
+        <source>p-value</source>
+        <translation>p-value</translation>
+    </message>
+    <message>
+        <source>Significance level</source>
+        <translation>Significance level</translation>
+    </message>
+    <message>
+        <source>Effect size</source>
+        <translation>Effect size</translation>
+    </message>
+    <message>
+        <source>Workout log</source>
+        <translation>Workout log</translation>
+    </message>
+    <message>
+        <source>A log of training sessions with date, activity, duration, distance and effort, with the totals below.</source>
+        <translation>A log of training sessions with date, activity, duration, distance and effort, with the totals below.</translation>
+    </message>
+    <message>
+        <source>Sessions: activity, minutes, km, effort 1 to 10</source>
+        <translation>Sessions: activity, minutes, km, effort 1 to 10</translation>
+    </message>
+    <message>
+        <source>Pace</source>
+        <translation>Pace</translation>
+    </message>
+    <message>
+        <source>Computes pace and speed from a distance and a time, such as 5:15 min/km and 11.4 km/h for a 10 km run in 52:30.</source>
+        <translation>Computes pace and speed from a distance and a time, such as 5:15 min/km and 11.4 km/h for a 10 km run in 52:30.</translation>
+    </message>
+    <message>
+        <source>Distance in km</source>
+        <translation>Distance in km</translation>
+    </message>
+    <message>
+        <source>Seasonal calendar</source>
+        <translation>Seasonal calendar</translation>
+    </message>
+    <message>
+        <source>Which months something is in season, such as fruit and vegetables or bird migration, as a table of the twelve months.</source>
+        <translation>Which months something is in season, such as fruit and vegetables or bird migration, as a table of the twelve months.</translation>
+    </message>
+    <message>
+        <source>Items with their months (1 to 12)</source>
+        <translation>Items with their months (1 to 12)</translation>
+    </message>
+    <message>
+        <source>Weather forecast</source>
+        <translation>Weather forecast</translation>
+    </message>
+    <message>
+        <source>A forecast for the coming days with condition, highest and lowest temperature and chance of rain, entered by hand or from a source.</source>
+        <translation>A forecast for the coming days with condition, highest and lowest temperature and chance of rain, entered by hand or from a source.</translation>
+    </message>
+    <message>
+        <source>Days: condition, high, low, chance of rain</source>
+        <translation>Days: condition, high, low, chance of rain</translation>
+    </message>
+    <message>
+        <source>Climate table</source>
+        <translation>Climate table</translation>
+    </message>
+    <message>
+        <source>The climate of a place month by month: average high and low temperature, precipitation and sunshine hours.</source>
+        <translation>The climate of a place month by month: average high and low temperature, precipitation and sunshine hours.</translation>
+    </message>
+    <message>
+        <source>Months: high, low, precipitation, sunshine</source>
+        <translation>Months: high, low, precipitation, sunshine</translation>
+    </message>
+    <message>
+        <source>Reference period</source>
+        <translation>Reference period</translation>
+    </message>
+    <message>
+        <source>Tide table</source>
+        <translation>Tide table</translation>
+    </message>
+    <message>
+        <source>High and low water times and heights at a place for one or more days.</source>
+        <translation>High and low water times and heights at a place for one or more days.</translation>
+    </message>
+    <message>
+        <source>Days with tides</source>
+        <translation>Days with tides</translation>
+    </message>
+    <message>
+        <source>Height unit</source>
+        <translation>Height unit</translation>
+    </message>
+    <message>
+        <source>Distance table</source>
+        <translation>Distance table</translation>
+    </message>
+    <message>
+        <source>A table of distances between places, each place a row and a column, such as road distances between cities.</source>
+        <translation>A table of distances between places, each place a row and a column, such as road distances between cities.</translation>
+    </message>
+    <message>
+        <source>Places with distances to each place</source>
+        <translation>Places with distances to each place</translation>
+    </message>
+    <message>
+        <source>Line-up</source>
+        <translation>Line-up</translation>
+    </message>
+    <message>
+        <source>The line-up of a team for a match: shirt number, player and position, with substitutes after them.</source>
+        <translation>The line-up of a team for a match: shirt number, player and position, with substitutes after them.</translation>
+    </message>
+    <message>
+        <source>Shirt numbers: player, position</source>
+        <translation>Shirt numbers: player, position</translation>
+    </message>
+    <message>
+        <source>Formation</source>
+        <translation>Formation</translation>
+    </message>
+    <message>
+        <source>Medal table</source>
+        <translation>Medal table</translation>
+    </message>
+    <message>
+        <source>Gold, silver and bronze medals per country or team with the total, in the order given.</source>
+        <translation>Gold, silver and bronze medals per country or team with the total, in the order given.</translation>
+    </message>
+    <message>
+        <source>Countries: gold, silver, bronze</source>
+        <translation>Countries: gold, silver, bronze</translation>
+    </message>
+    <message>
+        <source>Records</source>
+        <translation>Records</translation>
+    </message>
+    <message>
+        <source>A list of records with the holder, the mark, the date and the place, such as club or world records.</source>
+        <translation>A list of records with the holder, the mark, the date and the place, such as club or world records.</translation>
+    </message>
+    <message>
+        <source>Disciplines: mark, holder, date, place</source>
+        <translation>Disciplines: mark, holder, date, place</translation>
+    </message>
+    <message>
+        <source>Tender notice</source>
+        <translation>Tender notice</translation>
+    </message>
+    <message>
+        <source>A public procurement notice with the contracting authority, reference, procedure, estimated value, deadline and the place to get the documents.</source>
+        <translation>A public procurement notice with the contracting authority, reference, procedure, estimated value, deadline and the place to get the documents.</translation>
+    </message>
+    <message>
+        <source>Contracting authority</source>
+        <translation>Contracting authority</translation>
+    </message>
+    <message>
+        <source>Procedure</source>
+        <translation>Procedure</translation>
+    </message>
+    <message>
+        <source>Open procedure</source>
+        <translation>Open procedure</translation>
+    </message>
+    <message>
+        <source>Restricted procedure</source>
+        <translation>Restricted procedure</translation>
+    </message>
+    <message>
+        <source>Negotiated procedure</source>
+        <translation>Negotiated procedure</translation>
+    </message>
+    <message>
+        <source>CPV code</source>
+        <translation>CPV code</translation>
+    </message>
+    <message>
+        <source>Estimated value</source>
+        <translation>Estimated value</translation>
+    </message>
+    <message>
+        <source>Tender documents</source>
+        <translation>Tender documents</translation>
+    </message>
+    <message>
+        <source>Office holder</source>
+        <translation>Office holder</translation>
+    </message>
+    <message>
+        <source>A person in public office with the office, the term, party and predecessor and successor.</source>
+        <translation>A person in public office with the office, the term, party and predecessor and successor.</translation>
+    </message>
+    <message>
+        <source>Office</source>
+        <translation>Office</translation>
+    </message>
+    <message>
+        <source>In office since</source>
+        <translation>In office since</translation>
+    </message>
+    <message>
+        <source>In office until</source>
+        <translation>In office until</translation>
+    </message>
+    <message>
+        <source>Predecessor</source>
+        <translation>Predecessor</translation>
+    </message>
+    <message>
+        <source>Successor</source>
+        <translation>Successor</translation>
+    </message>
+    <message>
+        <source>Cast and crew</source>
+        <translation>Cast and crew</translation>
+    </message>
+    <message>
+        <source>The cast and crew of a production: role or function and the person, such as for a play, film or concert.</source>
+        <translation>The cast and crew of a production: role or function and the person, such as for a play, film or concert.</translation>
+    </message>
+    <message>
+        <source>Roles with people</source>
+        <translation>Roles with people</translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation>There is no data to show.</translation>
     </message>
@@ -7405,10 +8401,6 @@
         <translation>Weighted total</translation>
     </message>
     <message>
-        <source>Frequency</source>
-        <translation>Frequency</translation>
-    </message>
-    <message>
         <source>Share</source>
         <translation>Share</translation>
     </message>
@@ -7447,10 +8439,6 @@
     <message>
         <source>Field</source>
         <translation>Field</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <translation>Type</translation>
     </message>
     <message>
         <source>Required</source>
@@ -7747,6 +8735,230 @@
     <message>
         <source>Default</source>
         <translation>Default</translation>
+    </message>
+    <message>
+        <source>Annual growth rate</source>
+        <translation>Annual growth rate</translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation>yes</translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation>no</translation>
+    </message>
+    <message>
+        <source>Risk</source>
+        <translation>Risk</translation>
+    </message>
+    <message>
+        <source>Likelihood</source>
+        <translation>Likelihood</translation>
+    </message>
+    <message>
+        <source>Response</source>
+        <translation>Response</translation>
+    </message>
+    <message>
+        <source>high</source>
+        <translation>high</translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation>medium</translation>
+    </message>
+    <message>
+        <source>low</source>
+        <translation>low</translation>
+    </message>
+    <message>
+        <source>Task</source>
+        <translation>Task</translation>
+    </message>
+    <message>
+        <source>Accountable</source>
+        <translation>Accountable</translation>
+    </message>
+    <message>
+        <source>Consulted</source>
+        <translation>Consulted</translation>
+    </message>
+    <message>
+        <source>Informed</source>
+        <translation>Informed</translation>
+    </message>
+    <message>
+        <source>due %date</source>
+        <translation>due %date</translation>
+    </message>
+    <message>
+        <source>Extreme</source>
+        <translation>Extreme</translation>
+    </message>
+    <message>
+        <source>Very high</source>
+        <translation>Very high</translation>
+    </message>
+    <message>
+        <source>Avoid the sun around midday, stay in the shade and protect skin and eyes fully.</source>
+        <translation>Avoid the sun around midday, stay in the shade and protect skin and eyes fully.</translation>
+    </message>
+    <message>
+        <source>Avoid the sun around midday and wear a shirt, hat, sunglasses and sunscreen.</source>
+        <translation>Avoid the sun around midday and wear a shirt, hat, sunglasses and sunscreen.</translation>
+    </message>
+    <message>
+        <source>Seek shade around midday and wear a hat, sunglasses and sunscreen.</source>
+        <translation>Seek shade around midday and wear a hat, sunglasses and sunscreen.</translation>
+    </message>
+    <message>
+        <source>Seek shade around midday and use sunscreen.</source>
+        <translation>Seek shade around midday and use sunscreen.</translation>
+    </message>
+    <message>
+        <source>No protection needed for most people.</source>
+        <translation>No protection needed for most people.</translation>
+    </message>
+    <message>
+        <source>Index %value</source>
+        <translation>Index %value</translation>
+    </message>
+    <message>
+        <source>Measured</source>
+        <translation>Measured</translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation>Item</translation>
+    </message>
+    <message>
+        <source>Budget</source>
+        <translation>Budget</translation>
+    </message>
+    <message>
+        <source>Actual</source>
+        <translation>Actual</translation>
+    </message>
+    <message>
+        <source>Difference</source>
+        <translation>Difference</translation>
+    </message>
+    <message>
+        <source>over budget</source>
+        <translation>over budget</translation>
+    </message>
+    <message>
+        <source>Morning</source>
+        <translation>Morning</translation>
+    </message>
+    <message>
+        <source>Noon</source>
+        <translation>Noon</translation>
+    </message>
+    <message>
+        <source>Evening</source>
+        <translation>Evening</translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation>Night</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation>Service</translation>
+    </message>
+    <message>
+        <source>What for</source>
+        <translation>What for</translation>
+    </message>
+    <message>
+        <source>Grade</source>
+        <translation>Grade</translation>
+    </message>
+    <message>
+        <source>Criterion</source>
+        <translation>Criterion</translation>
+    </message>
+    <message>
+        <source>Person</source>
+        <translation>Person</translation>
+    </message>
+    <message>
+        <source>Holiday</source>
+        <translation>Holiday</translation>
+    </message>
+    <message>
+        <source>Regions</source>
+        <translation>Regions</translation>
+    </message>
+    <message>
+        <source>Uptime</source>
+        <translation>Uptime</translation>
+    </message>
+    <message>
+        <source>Downtime per 30 days</source>
+        <translation>Downtime per 30 days</translation>
+    </message>
+    <message>
+        <source>below target</source>
+        <translation>below target</translation>
+    </message>
+    <message>
+        <source>Significant at %alpha</source>
+        <translation>Significant at %alpha</translation>
+    </message>
+    <message>
+        <source>Not significant at %alpha</source>
+        <translation>Not significant at %alpha</translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation>Activity</translation>
+    </message>
+    <message>
+        <source>Effort</source>
+        <translation>Effort</translation>
+    </message>
+    <message>
+        <source>in</source>
+        <translation>in</translation>
+    </message>
+    <message>
+        <source>in season</source>
+        <translation>in season</translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation>Month</translation>
+    </message>
+    <message>
+        <source>Sunshine</source>
+        <translation>Sunshine</translation>
+    </message>
+    <message>
+        <source>Tides</source>
+        <translation>Tides</translation>
+    </message>
+    <message>
+        <source>Distances in %unit</source>
+        <translation>Distances in %unit</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Player</translation>
+    </message>
+    <message>
+        <source>Discipline</source>
+        <translation>Discipline</translation>
+    </message>
+    <message>
+        <source>Mark</source>
+        <translation>Mark</translation>
+    </message>
+    <message>
+        <source>Cast</source>
+        <translation>Cast</translation>
     </message>
     <!-- End of custom tag family: data -->
 </context>

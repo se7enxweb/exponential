@@ -4385,6 +4385,1010 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Cross table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A cross table of values by two categories with row and column totals, such as sales by region and quarter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Growth rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Computes the change between two values: absolute, in percent and, over several years, the compound annual growth rate.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Years between</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Age</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline age in years computed from a date of birth or founding, so it is always current when the page is rendered.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Born or founded on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Event series</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A recurring series of events with its frequency, period and place; the single dates can be listed inside, marked up as a schema.org EventSeries.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weekly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Monthly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Yearly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Irregular</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The facts of a venue: address, capacity, rooms, parking, public transport and accessibility, marked up as a schema.org EventVenue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Capacity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rooms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Public transport</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Step-free access</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accessibility facts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States the accessibility features of a place or event, such as step-free access, accessible toilets, hearing loops and sign language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accessible toilet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accessible parking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hearing loop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sign language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Assistance dogs welcome</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contact for questions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Road closure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Announces the closure of a road or path: the section, from when until when, the reason and the detour.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Road</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Closed from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Closed until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Detour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Incident report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A report on an incident: what was affected, when it began and ended, impact, cause and the steps taken.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Affected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Began</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time began</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Resolved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time resolved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Severity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Minor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Major</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Critical</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Maintenance window</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Announces planned maintenance: the services affected, start and end and the expected impact.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Services affected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time zone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Impact</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No interruption expected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Partial interruption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Full interruption</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Objective</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An objective with its owner and period; its key results are listed inside, with their progress.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Owner</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One measurable key result of an objective with start, current and target value and the progress between them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Risk register</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A register of risks with likelihood and impact from 1 to 5, their score and the response planned; high scores are marked in text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Risks: likelihood, impact, response</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SWOT analysis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strengths, weaknesses, opportunities and threats in four labelled quadrants, as a list in narrow screens and in print.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Strengths</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weaknesses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Opportunities</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Threats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RACI matrix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Who is responsible, accountable, consulted and informed for each task, with the letters explained for screen readers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tasks with one letter per role</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decision record</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Records a decision: its status, date, the people deciding, the context, the options considered and the consequences inside.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Proposed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decided on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decided by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Meeting minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The minutes of a meeting: date, place, chair, attendees and apologies; agenda items, decisions and action items go inside.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Chair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Minutes taken by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Attendees</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apologies</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Action item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A task agreed in a meeting or plan with the person responsible, the due date and its status.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Responsible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Due</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>UV index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The UV index of a place and day with its level and the sun protection it calls for, the level named in text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Air quality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The air quality at a measuring station: the level in words, the index and the pollutant that sets it, with the time of the reading.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Good</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Poor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Very poor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extremely poor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Index value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Main pollutant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not given</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fine particles (PM2.5)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Particles (PM10)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ozone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nitrogen dioxide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sulfur dioxide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cost breakdown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How a total amount is made up of its items, with each share and the total, such as the cost of a project.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Items with amounts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Currency or unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Budget and actual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Planned against actual amounts per item with the difference, over-runs marked in text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Items: budget, actual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Country facts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key facts of a country: capital, population, area, languages, currency, calling code and time zone, marked up as a schema.org Country.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Capital</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Population</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>km²</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Languages</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calling code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ISO code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language facts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key facts of a language: family, speakers, script, where it is spoken and its ISO code, marked up as a schema.org Language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Native name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speakers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Script</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spoken in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ISO 639 code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Chemical element</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The data of a chemical element: symbol, atomic number, atomic mass, group, period, category and state.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Element</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Atomic number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Atomic mass</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>u</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>State at 20 °C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Solid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Liquid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gas</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Celestial body</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The data of a planet, moon, star or other body: type, mass, radius, distance, orbital period and discovery.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Planet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dwarf planet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Moon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Star</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Asteroid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Comet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Galaxy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mass</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mean radius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Orbital period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Discovered</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Building facts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The facts of a building: architect, years built, height, floors, style and use, and whether it is listed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Architect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Built</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Floors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Listed building</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dosage schedule</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>When to take which medicine: morning, noon, evening and night, with notes, such as from a medication plan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Medicines: morning, noon, evening, night, note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Emergency numbers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Emergency and help numbers with what they are for, each number a link that calls it on a phone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Services: number, what for</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grading scale</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A grading scale with the grades, their names and the points or percentages needed for each.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grades: name, range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rubric</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An assessment rubric: criteria in rows, levels in columns and the description of each level in the cells.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Criteria with one description per level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conjugation table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The forms of a verb by person in one or more tenses, such as for a language course.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Persons with one form per tense</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tenses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Public holidays</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of public holidays with their dates and the regions where they apply.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dates: name, regions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uptime summary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The availability of services over a period in percent with the downtime it allows, compared with a target.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Services with uptime in percent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File tree</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A directory structure as a nested list, such as the layout of an extension or a project, with optional comments.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tree</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Significance test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The result of a statistical test: the test used, statistic, degrees of freedom, p-value, effect size and whether it is significant at the level chosen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Test statistic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Degrees of freedom</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>p-value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Significance level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Effect size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Workout log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A log of training sessions with date, activity, duration, distance and effort, with the totals below.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sessions: activity, minutes, km, effort 1 to 10</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pace</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Computes pace and speed from a distance and a time, such as 5:15 min/km and 11.4 km/h for a 10 km run in 52:30.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance in km</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Seasonal calendar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Which months something is in season, such as fruit and vegetables or bird migration, as a table of the twelve months.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Items with their months (1 to 12)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weather forecast</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A forecast for the coming days with condition, highest and lowest temperature and chance of rain, entered by hand or from a source.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Days: condition, high, low, chance of rain</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Climate table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The climate of a place month by month: average high and low temperature, precipitation and sunshine hours.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Months: high, low, precipitation, sunshine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reference period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tide table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>High and low water times and heights at a place for one or more days.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Days with tides</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Height unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distance table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A table of distances between places, each place a row and a column, such as road distances between cities.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Places with distances to each place</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The line-up of a team for a match: shirt number, player and position, with substitutes after them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shirt numbers: player, position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Formation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Medal table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gold, silver and bronze medals per country or team with the total, in the order given.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Countries: gold, silver, bronze</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Records</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of records with the holder, the mark, the date and the place, such as club or world records.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disciplines: mark, holder, date, place</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tender notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A public procurement notice with the contracting authority, reference, procedure, estimated value, deadline and the place to get the documents.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contracting authority</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Procedure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open procedure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restricted procedure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Negotiated procedure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CPV code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Estimated value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tender documents</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Office holder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A person in public office with the office, the term, party and predecessor and successor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Office</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In office since</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In office until</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Predecessor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Successor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cast and crew</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The cast and crew of a production: role or function and the person, such as for a play, film or concert.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Roles with people</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4437,10 +5441,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Frequency</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Share</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4478,10 +5478,6 @@
     </message>
     <message>
         <source>Field</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4786,6 +5782,246 @@
     </message>
     <message>
         <source>Default</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Annual growth rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>no</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Risk</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Likelihood</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Response</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>high</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>medium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>low</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Task</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Accountable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Consulted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Informed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>due %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extreme</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Very high</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Avoid the sun around midday, stay in the shade and protect skin and eyes fully.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Avoid the sun around midday and wear a shirt, hat, sunglasses and sunscreen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Seek shade around midday and wear a hat, sunglasses and sunscreen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Seek shade around midday and use sunscreen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No protection needed for most people.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Index %value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Measured</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Budget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Actual</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Difference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>over budget</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Morning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Noon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Evening</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Night</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What for</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Criterion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Person</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Holiday</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Regions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uptime</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Downtime per 30 days</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>below target</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Significant at %alpha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not significant at %alpha</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Activity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Effort</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>in season</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sunshine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tides</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Distances in %unit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Silver</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bronze</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Discipline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cast</source>
         <translation type="unfinished"></translation>
     </message>
     <!-- End of custom tag family: data -->

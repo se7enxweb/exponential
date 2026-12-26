@@ -54,7 +54,7 @@ show only what the reader may read and are cached with the page's view cache lik
 - Scripts are vanilla modules loaded only by the tags that need them, and the tags read well without them.
 - E-mail gets static forms: charts become their tables, interactive tags the shared fallback.
 
-## The tags (202)
+## The tags (250)
 
 ### Charts
 
@@ -94,6 +94,7 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Compatibility matrix](compatibility_matrix.md) (`compatibility_matrix`): Shows which versions or products work together, with supported, partly supported and not supported marks.
 - [Ranking](ranking_list.md) (`ranking_list`): An ordered list of entries by rank with their score, such as a top ten or a leaderboard.
 - [Benchmark results](benchmark_results.md) (`benchmark_results`): Compares measured results of systems or versions as bars, stating whether higher or lower is better.
+- [Cross table](pivot_summary.md) (`pivot_summary`): A cross table of values by two categories with row and column totals, such as sales by region and quarter.
 
 ### Figures and progress
 
@@ -110,6 +111,8 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Difficulty level](difficulty_level.md) (`difficulty_level`): Shows a level on a short scale, such as the difficulty of a recipe, a hike or a course.
 - [Running counter](rate_counter.md) (`rate_counter`): An estimate that grows at a known rate per second from a starting value, such as energy used since the year began.
 - [Word cloud](word_cloud.md) (`word_cloud`): Shows terms sized by their weight, such as the most frequent words of answers, with the weights in words.
+- [Growth rate](growth_rate.md) (`growth_rate`): Computes the change between two values: absolute, in percent and, over several years, the compound annual growth rate.
+- [Uptime summary](uptime_summary.md) (`uptime_summary`): The availability of services over a period in percent with the downtime it allows, compared with a target.
 
 ### Questions, instructions and recipes
 
@@ -131,6 +134,8 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Event](event.md) (`event`): An event with its dates, place, organizer and status, marked up as a schema.org Event.
 - [Agenda](agenda.md) (`agenda`): The program of an event or meeting, with its sessions in order of time.
 - [Agenda item](agenda_item.md) (`agenda_item`): One session of an agenda with its time, title, speaker and room.
+- [Event series](event_series.md) (`event_series`): A recurring series of events with its frequency, period and place; the single dates can be listed inside, marked up as a schema.org EventSeries.
+- [Venue](venue_info.md) (`venue_info`): The facts of a venue: address, capacity, rooms, parking, public transport and accessibility, marked up as a schema.org EventVenue.
 
 ### Editorial notes and fact checks
 
@@ -163,6 +168,9 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Estimate](estimate.md) (`estimate`): An inline estimated value with its range or margin, such as 1.2 million (1.0 to 1.4) or 42 ± 3.
 - [Checksum](checksum.md) (`checksum`): The checksum of a download, such as SHA-256, shown in full with a button to copy it.
 - [Vehicle specifications](vehicle_specs.md) (`vehicle_specs`): The specifications of a vehicle: make, model, year, drive, power, consumption, range and seats, marked up as a schema.org Vehicle.
+- [Country facts](country_facts.md) (`country_facts`): The key facts of a country: capital, population, area, languages, currency, calling code and time zone, marked up as a schema.org Country.
+- [Language facts](language_info.md) (`language_info`): The key facts of a language: family, speakers, script, where it is spoken and its ISO code, marked up as a schema.org Language.
+- [Building facts](building_info.md) (`building_info`): The facts of a building: architect, years built, height, floors, style and use, and whether it is listed.
 
 ### Dates, times and history
 
@@ -184,6 +192,9 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Deadline notice](deadline_notice.md) (`deadline_notice`): States a deadline and whether it is open, closing soon or closed, such as for applications or comments.
 - [Broadcast schedule](broadcast_schedule.md) (`broadcast_schedule`): The program of a TV or radio channel or a live stream for a day, with its shows in order of time.
 - [Broadcast](broadcast_item.md) (`broadcast_item`): One show in a broadcast schedule with its start time, title, episode and whether it is live.
+- [Age](age.md) (`age`): An inline age in years computed from a date of birth or founding, so it is always current when the page is rendered.
+- [Public holidays](public_holidays.md) (`public_holidays`): A list of public holidays with their dates and the regions where they apply.
+- [Seasonal calendar](seasonal_calendar.md) (`seasonal_calendar`): Which months something is in season, such as fruit and vegetables or bird migration, as a table of the twelve months.
 
 ### Measures, science and statistics
 
@@ -198,6 +209,13 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Survey results](survey_results.md) (`survey_results`): The answers to one survey question as bars with their share, the number of respondents and the question asked.
 - [Vote results](vote_results.md) (`vote_results`): The result of a vote or election: votes per option or candidate, their share, the turnout and whether a majority was reached.
 - [Statistical figure](statistical_observation.md) (`statistical_observation`): One official statistical figure with what was measured, where, when and by whom, marked up as a schema.org Observation.
+- [Energy label](energy_label.md) (`energy_label`): The EU energy efficiency class of a product from A to G with its yearly consumption, the class named in text beside the colored scale.
+- [Chemical element](periodic_element.md) (`periodic_element`): The data of a chemical element: symbol, atomic number, atomic mass, group, period, category and state.
+- [Celestial body](celestial_body.md) (`celestial_body`): The data of a planet, moon, star or other body: type, mass, radius, distance, orbital period and discovery.
+- [Significance test](significance_test.md) (`significance_test`): The result of a statistical test: the test used, statistic, degrees of freedom, p-value, effect size and whether it is significant at the level chosen.
+- [Weather forecast](weather_forecast.md) (`weather_forecast`): A forecast for the coming days with condition, highest and lowest temperature and chance of rain, entered by hand or from a source.
+- [Climate table](climate_table.md) (`climate_table`): The climate of a place month by month: average high and low temperature, precipitation and sunshine hours.
+- [Tide table](tide_table.md) (`tide_table`): High and low water times and heights at a place for one or more days.
 
 ### Content from the site
 
@@ -239,6 +257,9 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Study program](study_program.md) (`study_program`): A degree program with its degree, duration, credits, language, start and admission, marked up as a schema.org EducationalOccupationalProgram.
 - [Credential](credential_info.md) (`credential_info`): A degree, certificate or badge someone holds, with its issuer, date and an address to verify it.
 - [Vocabulary list](vocabulary_list.md) (`vocabulary_list`): Words in one language with their translation and an optional example, such as for a language lesson.
+- [Grading scale](grade_scale.md) (`grade_scale`): A grading scale with the grades, their names and the points or percentages needed for each.
+- [Rubric](rubric.md) (`rubric`): An assessment rubric: criteria in rows, levels in columns and the description of each level in the cells.
+- [Conjugation table](conjugation_table.md) (`conjugation_table`): The forms of a verb by person in one or more tenses, such as for a language course.
 
 ### People, organizations and work
 
@@ -267,6 +288,7 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Series](series_info.md) (`series_info`): Describes a series of books, films or events: its number of parts, years and the reading order.
 - [Publication issue](publication_issue.md) (`publication_issue`): One issue of a magazine or journal with volume, number, date and pages, marked up as a schema.org PublicationIssue.
 - [Archive record](archive_record.md) (`archive_record`): An archival record with its reference code, dates, extent, creator and access conditions, after ISAD(G).
+- [Cast and crew](cast_list.md) (`cast_list`): The cast and crew of a production: role or function and the person, such as for a play, film or concert.
 
 ### Software and operations
 
@@ -278,6 +300,7 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Error codes](error_codes.md) (`error_codes`): A reference table of error codes with their meaning and what to do, such as for an API or a device.
 - [Dependencies](dependency_list.md) (`dependency_list`): A table of the packages a software depends on, with version constraint, license and purpose.
 - [Configuration reference](config_reference.md) (`config_reference`): A reference table of configuration settings with their type, default and description.
+- [File tree](file_tree.md) (`file_tree`): A directory structure as a nested list, such as the layout of an extension or a project, with optional comments.
 
 ### Sports
 
@@ -286,6 +309,10 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Fixture list](fixture_list.md) (`fixture_list`): The coming matches of a team or competition with date, time, opponent and venue.
 - [Athlete profile](athlete_profile.md) (`athlete_profile`): The key facts of an athlete: sport, team, position, nationality, height and major achievements.
 - [Race results](race_results.md) (`race_results`): The finishing order of a race with times, gaps and points, such as a marathon or a motor race.
+- [Pace](pace.md) (`pace`): Computes pace and speed from a distance and a time, such as 5:15 min/km and 11.4 km/h for a 10 km run in 52:30.
+- [Line-up](match_lineup.md) (`match_lineup`): The line-up of a team for a match: shirt number, player and position, with substitutes after them.
+- [Medal table](medal_table.md) (`medal_table`): Gold, silver and bronze medals per country or team with the total, in the order given.
+- [Records](record_list.md) (`record_list`): A list of records with the holder, the mark, the date and the place, such as club or world records.
 
 ### Health and life sciences
 
@@ -299,6 +326,9 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Chemical substance](chemical_substance.md) (`chemical_substance`): The key data of a substance: formula, CAS number, molar mass, melting and boiling point, density and hazards.
 - [Gene](gene_info.md) (`gene_info`): The key data of a gene: symbol, full name, organism, chromosome location and the protein it encodes, marked up as a schema.org Gene.
 - [Reference range](reference_range.md) (`reference_range`): A table of laboratory or measured values with their normal ranges, such as blood values, with values outside marked.
+- [Allergen information](allergen_info.md) (`allergen_info`): Marks which of the 14 major food allergens a dish or product contains or may contain, in text and not by symbol alone.
+- [Dosage schedule](dosage_schedule.md) (`dosage_schedule`): When to take which medicine: morning, noon, evening and night, with notes, such as from a medication plan.
+- [Workout log](workout_log.md) (`workout_log`): A log of training sessions with date, activity, duration, distance and effort, with the totals below.
 
 ### Public sector and law
 
@@ -308,6 +338,13 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Candidate](election_candidate.md) (`election_candidate`): A candidate in an election with party, constituency, list position, profession and age.
 - [Standard](standard_reference.md) (`standard_reference`): An inline reference to a technical standard such as ISO 9001:2015 or EN 301 549, with its title and status.
 - [Patent](patent_info.md) (`patent_info`): A patent with its number, title, inventors, holder, filing and grant dates and status.
+- [Accessibility facts](accessibility_facts.md) (`accessibility_facts`): States the accessibility features of a place or event, such as step-free access, accessible toilets, hearing loops and sign language.
+- [Product recall](recall_notice.md) (`recall_notice`): A product recall with the product, batch numbers, period sold, the hazard and what customers should do.
+- [Incident report](incident_report.md) (`incident_report`): A report on an incident: what was affected, when it began and ended, impact, cause and the steps taken.
+- [Maintenance window](maintenance_window.md) (`maintenance_window`): Announces planned maintenance: the services affected, start and end and the expected impact.
+- [Emergency numbers](emergency_numbers.md) (`emergency_numbers`): Emergency and help numbers with what they are for, each number a link that calls it on a phone.
+- [Tender notice](tender_notice.md) (`tender_notice`): A public procurement notice with the contracting authority, reference, procedure, estimated value, deadline and the place to get the documents.
+- [Office holder](office_holder.md) (`office_holder`): A person in public office with the office, the term, party and predecessor and successor.
 
 ### Travel, places and weather
 
@@ -317,3 +354,17 @@ show only what the reader may read and are cached with the page's view cache lik
 - [Flight](flight_info.md) (`flight_info`): A flight with its number, airline, departure and arrival airports and times, and terminal.
 - [Transit connection](transit_connection.md) (`transit_connection`): A public transport connection with its legs: lines, departure and arrival times and changes.
 - [Trail](trail_info.md) (`trail_info`): A hiking or cycling route with length, ascent, duration, difficulty, start and finish.
+- [Distance table](distance_table.md) (`distance_table`): A table of distances between places, each place a row and a column, such as road distances between cities.
+
+### Planning and decisions
+
+- [Objective](objective.md) (`objective`): An objective with its owner and period; its key results are listed inside, with their progress.
+- [Key result](key_result.md) (`key_result`): One measurable key result of an objective with start, current and target value and the progress between them.
+- [Risk register](risk_matrix.md) (`risk_matrix`): A register of risks with likelihood and impact from 1 to 5, their score and the response planned; high scores are marked in text.
+- [SWOT analysis](swot_analysis.md) (`swot_analysis`): Strengths, weaknesses, opportunities and threats in four labelled quadrants, as a list in narrow screens and in print.
+- [RACI matrix](raci_matrix.md) (`raci_matrix`): Who is responsible, accountable, consulted and informed for each task, with the letters explained for screen readers.
+- [Decision record](decision_record.md) (`decision_record`): Records a decision: its status, date, the people deciding, the context, the options considered and the consequences inside.
+- [Meeting minutes](meeting_minutes.md) (`meeting_minutes`): The minutes of a meeting: date, place, chair, attendees and apologies; agenda items, decisions and action items go inside.
+- [Action item](action_item.md) (`action_item`): A task agreed in a meeting or plan with the person responsible, the due date and its status.
+- [Cost breakdown](cost_breakdown.md) (`cost_breakdown`): How a total amount is made up of its items, with each share and the total, such as the cost of a project.
+- [Budget and actual](budget_vs_actual.md) (`budget_vs_actual`): Planned against actual amounts per item with the difference, over-runs marked in text.
