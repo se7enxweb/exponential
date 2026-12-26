@@ -34365,7 +34365,7 @@ e4de82bdbaf359fe3887e84aefd85c6d  kernel/classes/customtags/expcustomtagcompiler
 ef56bbb6037e77e217539c68c18dc37a  kernel/classes/customtags/expcustomtagdataprovider.php
 5ee9614a087a58cd6507129f74c9f5dd  kernel/classes/customtags/expcustomtagdefinition.php
 433a4aa980b31efc27f454748ddb66fa  kernel/classes/customtags/expcustomtagescaper.php
-5f2629604623e001b801d32dbde0aaf9  kernel/classes/customtags/expcustomtagregistry.php
+84b93943c55ccba553f932f580d9e2c6  kernel/classes/customtags/expcustomtagregistry.php
 7e2ddf36d82a27910fe6563e13c09819  kernel/classes/customtags/expcustomtagrenderer.php
 15b1dc500bd29c43b6cbf8b30952d05b  kernel/classes/customtags/expcustomtagscaffold.php
 29ab1fffc21c9ea698490ca995219513  kernel/classes/customtags/expcustomtagscanner.php
@@ -34374,7 +34374,7 @@ ef56bbb6037e77e217539c68c18dc37a  kernel/classes/customtags/expcustomtagdataprov
 1c1e8dff9eb023ce11fbab228db9b65c  tests/tests/kernel/classes/customtags/expCustomTagAttributeTest.php
 6e444063618fa0062b4d7c5fe8ceee50  tests/tests/kernel/classes/customtags/expCustomTagInputCompatibilityTest.php
 7e1e10836f892457a824ab33d1059557  tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php
-3c09063b79188cfb69d433fcf4d55078  tests/tests/kernel/classes/customtags/expCustomTagRegistryTest.php
+b8f95045c8a29d96d1a0369f185e169c  tests/tests/kernel/classes/customtags/expCustomTagRegistryTest.php
 51781ea64437bcb830ce771da0620db4  tests/tests/kernel/classes/customtags/expCustomTagRendererTest.php
 638ceee8817816ce781be9cf5586d6c8  tests/tests/kernel/classes/customtags/expCustomTagSafetyTest.php
 dd72df69c8aed6989c67727b75a2ce20  tests/tests/kernel/classes/customtags/expCustomTagScaffoldTest.php

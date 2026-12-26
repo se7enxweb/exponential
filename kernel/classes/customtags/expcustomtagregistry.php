@@ -660,8 +660,17 @@ class expCustomTagRegistry
             $path = is_array( $file ) ? reset( $file ) : $file;
             $files[] = $path . '@' . ( is_string( $path ) && file_exists( $path ) ? filemtime( $path ) : 0 );
         }
+        // settings changed in memory (setVariable(): tests, previews) are not in the files: their values are part of
+        // the signature, so such a registry never takes, nor leaves behind, the compiled cache of the files alone
+        $modified = array();
+        foreach ( (array)$ini->ModifiedBlockValues as $block => $variables )
+        {
+            if ( $variables && $ini->hasGroup( $block ) )
+                $modified[$block] = $ini->group( $block );
+        }
+        ksort( $modified );
         return md5( serialize( array( expCustomTagCompiler::REVISION, $ini->FileName, $ini->RootDir, $ini->CacheFile, $files,
-                                      $ini->CacheFile && file_exists( $ini->CacheFile ) ? filemtime( $ini->CacheFile ) : 0 ) ) );
+                                      $ini->CacheFile && file_exists( $ini->CacheFile ) ? filemtime( $ini->CacheFile ) : 0, $modified ) ) );
     }
 
     /**

@@ -12,6 +12,8 @@
  *  CR-07  structure(): every custom tag of a text, typed, nested, aliases resolved; searchText() only SearchText[]
  *  CR-08  the kernel's content.ini: the three sample tags are library tags, the alias of the starter content, the
  *         existing tags (factbox, quote, strike, sub, sup) are not library tags
+ *  CR-09  settings changed in memory (setVariable) never write the compiled cache of the settings files: the next
+ *         registry of the unchanged files (the next process) still has every tag
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -212,5 +214,22 @@ class expCustomTagRegistryTest extends PHPUnit\Framework\TestCase
         $values = expCustomTagRegistry::limitationValues();
         $this->assertContains( 'callout', array_column( $values, 'id' ) );
         $this->assertNotContains( 'factbox', array_column( $values, 'id' ) );
+    }
+
+    /** CR-09 */
+    public function testSettingsChangedInMemoryLeaveTheFilesCacheAlone()
+    {
+        $ini = eZINI::instance( 'content.ini' );
+        $saved = $ini->variable( 'CustomTagSettings', 'AvailableCustomTags' );
+        $savedModified = $ini->ModifiedBlockValues;
+        expCustomTagRegistry::resetInstances();
+        $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', array( 'underline' ) );
+        $this->assertNull( expCustomTagRegistry::instance( $ini )->definition( 'factbox' ), 'the changed list' );
+        // the state of the next process: the files' values, nothing changed in memory
+        $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', $saved );
+        $ini->ModifiedBlockValues = $savedModified;
+        expCustomTagRegistry::resetInstances();
+        $this->assertNotNull( expCustomTagRegistry::instance( $ini )->definition( 'factbox' ), 'the files\' own list' );
+        $this->assertNotNull( expCustomTagRegistry::instance( $ini )->definition( 'callout' ) );
     }
 }
