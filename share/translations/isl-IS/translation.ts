@@ -88655,4 +88655,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Pöntun þín %number var móttekin. Upplýsingar hennar eru geymdar dulritaðar; lestu þær eftir innskráningu: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Kveikt</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Slökkt</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Í sjálfgefna safninu</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Notað í efni</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ekki notað</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Allar stöður</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Sérsniðin tög</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Forstillingar</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Forstilling er nefnt safn eigindagilda fyrir eitt tag, til dæmis viðvörunarkassi. Ritstjórar finna hana við hliðina á taginu; vistaði textinn geymir tagið og gildi þess, svo að fjarlæging forstillingar breytir engum texta.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Stillingar fyrir</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Allir vefaðgangar (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Sýna</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Forstillingar (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Aðeins tagið %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Allt</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Forstilling</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Gildi</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjarlægja</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Engin forstilling enn.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Bæta við eða skipta út forstillingu</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Auðkenni</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Lágstafir, tölustafir og undirstrik; auðkenni sem er til verður skipt út.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Merkimiði</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Lýsing</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Eigindagildi</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Eitt name=value í hverri línu, til dæmis variant=warning. Hvert gildi er athugað miðað við eigind sína.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Vistað í content.ini völdu stillinganna. Þú ert beðin(n) um að staðfesta að þetta sért þú áður en nokkuð er skrifað.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Vista forstillinguna</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Það sem var skrifað</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Kveikt á</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Slökkt á</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Lifandi forskoðun</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Birt með sniðmátum og stílblöðum vefaðgangsins. Ekkert er vistað.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Hönnun fyrir</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Já</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nei</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Texti inni í taginu</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Sýna forskoðunina</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Forskoðun í ljósum ham</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ljóst</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Forskoðun í dökkum ham</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dökkt</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Skilgreining</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Fjölskylda</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Síðan</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Staðsetning</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>í línu</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blokk</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>inniheldur: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Sjálfgefið safn</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Úttök</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Einnig vistað sem</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Staðgengill fyrir samþykki</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Treyst</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Skrifar hrátt HTML; til að vista það þarf customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Eigind</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Gerð</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Sjálfgefið</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>nauðsynlegt</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Kveikja og slökkva</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Slökkva fyrir þessar stillingar</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Kveikja fyrir þessar stillingar</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klasaeigind</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>leyft</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ekki í boði</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Leyfa hér</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ekki bjóða hér</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Klasaeigind án lista fær öll tög vefsins í boði. Ef tag er ekki boðið í henni hefst listi hennar með hinum tögunum sem vefurinn býður.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Skrifað í content.ini völdu stillinganna með INI-ritlinum, eftir að þú staðfestir að þetta værir þú.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Hlutverk</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Ritstjórum er aðeins boðið þetta tag þegar eitt af hlutverkum þeirra veitir það.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Hlutverkin ráða ekki hvaða tög ritstjórum eru boðin (valið fyrir vefinn er slökkt).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Hlutverk</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Stefna</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Veitir þetta tag</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ekkert hlutverk hefur customtag-stefnu.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Hlutverk og stefnur</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Engin forstilling fyrir þetta tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Umsjón með forstillingum</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Notkunartilvik</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count notkunartilvik í %objects hlutum.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ekki notað í efni síðustu skönnunar.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Engin notkunarskönnun enn.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Notkunarskýrsla</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Útlit og texti</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Margmiðlun</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Gögn og efni</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Verslun og markaðssetning</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Annað</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Safn sérsniðinna taga sem ritstjórar setja inn í sniðinn texta. Kveiktu eða slökktu á tagi fyrir vefaðgang, klasaeigind eða hlutverk; vistað efni birtist alltaf og er áfram hægt að breyta.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Notkun</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Leita</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staða</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sía</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Fjölskyldur</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Allt (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tög, %on kveikt</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Notkunartilvik úr skönnun %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Tegund</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Rofi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Einnig vistað sem %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>sjálfgefið safn</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>treyst</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>samþykki</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skrifta</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Slökkva</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Kveikja</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ekkert tag passar við síuna.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Þessi vefaðgangur hefur ekkert safnstag.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Val fyrir vefinn</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Safnstög sem ritstjórum eru boðin</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Valda sjálfgefna safnið, með tögunum sem kveikt og slökkt hefur verið á hér</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Öll safnstög, nema þau sem slökkt hefur verið á hér</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ekkert safnstag</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Bjóða ritstjórum aðeins tögin sem hlutverk þeirra veita (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Vista</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Hvaða sérsniðnu tög birt efni notar. Skönnunin les núverandi útgáfu hvers sniðins texta og breytir engu.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skanna núna</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>notkunartilvik</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tög í notkun</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>af %count sniðnum textum</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>óþekkt</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>í notkun en slökkt</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tög sem content.ini skilgreinir ekki</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Þau birtast sem venjulegur texti: viðbót sem var fjarlægð eða nafn sem breyttist. Bættu við samheiti eða skilgreiningu. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Í notkun en slökkt</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Það sem er vistað birtist enn og er hægt að breyta; ritstjórum eru bara ekki lengur boðin þessi tög fyrir nýtt efni. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tögin</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skannað %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Hlutir</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>samheiti fyrir %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>safn</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>slökkt á</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Efnið notar ekkert sérsniðið tag.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Engin skönnun enn. Skannaðu núna eða keyrðu ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Valið fyrir vefinn var vistað.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Óþekkt safnstag.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Með "Ekkert safnstag" fyrir vefinn er ekki hægt að kveikja á einu tagi. Veldu fyrst sjálfgefna safnið eða öll tög.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Kveikt er á %tag .</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Slökkt er á %tag .</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Efnið var skannað: %attributes eigindir sniðins texta, %uses notkunartilvik sérsniðinna taga.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ekki tókst að geyma skýrsluna í %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Notkun</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Veldu klasaeigind.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag er leyft í %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag er ekki lengur boðið í %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Forstillingin %id var fjarlægð.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Forstillingin %id var vistuð.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Forstillingar</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ekkert var skrifað: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Stillingarnar sögðu þetta þegar; ekkert var skrifað.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Skrifað í %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Sérsniðin tög</translation>
+    </message>
+</context>
 </TS>

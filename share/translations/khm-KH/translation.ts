@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ការបញ្ជាទិញ %number របស់អ្នកត្រូវបានទទួល។ ព័ត៌មានលម្អិតរបស់វាត្រូវបានរក្សាទុកជាទម្រង់អ៊ិនគ្រីប; អានវាបន្ទាប់ពីចូល: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>បានបើក</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>បានបិទ</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>នៅក្នុងសំណុំលំនាំដើម</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>បានប្រើក្នុងមាតិកា</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>មិនបានប្រើ</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>គ្រប់ស្ថានភាព</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ស្លាកផ្ទាល់ខ្លួន</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ការកំណត់ជាមុន</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ការកំណត់ជាមុន គឺជាសំណុំតម្លៃលក្ខណៈរបស់ស្លាកមួយដែលមានឈ្មោះ ដូចជាប្រអប់ព្រមាន។ អ្នកកែសម្រួលរកវាឃើញនៅជាប់ស្លាក។ អត្ថបទដែលបានរក្សាទុកនៅតែមានស្លាក និងតម្លៃរបស់វា ដូច្នេះការដកការកំណត់ជាមុនចេញ មិនប្តូរអត្ថបទណាមួយទេ។</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>ការកំណត់របស់</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>គ្រប់ការចូលគេហទំព័រ (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>បង្ហាញ</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ការកំណត់ជាមុន (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>តែស្លាក %tag ប៉ុណ្ណោះ។</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ទាំងអស់</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ការកំណត់ជាមុនមួយ</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ស្លាក</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>តម្លៃ</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ដកចេញ</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>មិនទាន់មានការកំណត់ជាមុនទេ។</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>បន្ថែម ឬជំនួសការកំណត់ជាមុន</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>លេខ</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>អក្សរតូច លេខ និងសញ្ញាគូសក្រោម។ លេខសម្គាល់ដែលមានស្រាប់នឹងត្រូវជំនួស។</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ស្លាកឈ្មោះ</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>ការពិពណ៌នា</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>តម្លៃលក្ខណៈ</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>មួយ name=value ក្នុងមួយបន្ទាត់ ឧទាហរណ៍ variant=warning ។ តម្លៃនីមួយៗត្រូវបានពិនិត្យតាមលក្ខណៈរបស់វា។</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>រក្សាទុកក្នុង content.ini នៃការកំណត់ដែលបានជ្រើស។ អ្នកនឹងត្រូវបានសួរឱ្យផ្ទៀងផ្ទាត់ថាជាអ្នក មុនពេលសរសេរអ្វីមួយ។</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>រក្សាទុកការកំណត់ជាមុន</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>អ្វីដែលបានសរសេរ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>បើក</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>បិទ</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>មើលជាមុនផ្ទាល់</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>បង្ហាញដោយគំរូ និងសន្លឹករចនាបថនៃការចូលគេហទំព័រ។ គ្មានអ្វីត្រូវបានរក្សាទុកទេ។</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ការរចនារបស់</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>បាទ/ចាស</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ទេ</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>អត្ថបទខាងក្នុងស្លាក</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>បង្ហាញការមើលជាមុន</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>មើលជាមុនក្នុងរបៀបភ្លឺ</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ភ្លឺ</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>មើលជាមុនក្នុងរបៀបងងឹត</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ងងឹត</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>និយមន័យ</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ក្រុមគ្រួសារ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>ចាប់តាំងពី</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>ការដាក់ទីតាំង</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ក្នុងបន្ទាត់</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ប្លុក</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>មានផ្ទុក៖ %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>សំណុំលំនាំដើម</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>លទ្ធផលចេញ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>ក៏រក្សាទុកជា</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>ផ្ទាំងជំនួសសុំការយល់ព្រម</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>ទុកចិត្តបាន</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>សរសេរ HTML ដើម។ ការរក្សាទុកវាត្រូវការ customtag/trusted ។</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>លក្ខណៈ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ប្រភេទ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>លំនាំដើម</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ចាំបាច់</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>បើក និងបិទ</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>បិទសម្រាប់ការកំណត់ទាំងនេះ</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>បើកសម្រាប់ការកំណត់ទាំងនេះ</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>លក្ខណៈថ្នាក់</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>បានអនុញ្ញាត</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>មិនបានផ្តល់ជូន</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>អនុញ្ញាតនៅទីនេះ</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>កុំផ្តល់ជូននៅទីនេះ</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>លក្ខណៈថ្នាក់ដែលគ្មានបញ្ជី ត្រូវបានផ្តល់ជូនស្លាកទាំងអស់របស់គេហទំព័រ។ ការមិនផ្តល់ស្លាកមួយក្នុងវា នឹងចាប់ផ្តើមបញ្ជីរបស់វាដោយស្លាកផ្សេងទៀតដែលគេហទំព័រផ្តល់ជូន។</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>បានសរសេរទៅ content.ini នៃការកំណត់ដែលបានជ្រើស តាមកម្មវិធីកែសម្រួល INI បន្ទាប់ពីអ្នកបានផ្ទៀងផ្ទាត់ថាជាអ្នក។</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>តួនាទី</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>អ្នកកែសម្រួលត្រូវបានផ្តល់ស្លាកនេះ តែនៅពេលតួនាទីណាមួយរបស់ពួកគេអនុញ្ញាត។</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>តួនាទីមិនសម្រេចថាស្លាកណាផ្តល់ជូនអ្នកកែសម្រួលទេ (ជម្រើសនេះសម្រាប់គេហទំព័របានបិទ)។</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>តួនាទីមួយ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>គោលការណ៍</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>អនុញ្ញាតស្លាកនេះ</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ស្លាក៖ %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>គ្មានតួនាទីណាមានគោលការណ៍ customtag ទេ។</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>តួនាទី និងគោលការណ៍</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>គ្មានការកំណត់ជាមុនសម្រាប់ស្លាកនេះទេ។</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>គ្រប់គ្រងការកំណត់ជាមុន</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ការប្រើប្រាស់</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>ប្រើ %count ដង ក្នុងវត្ថុ %objects ។</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>មិនបានប្រើក្នុងមាតិកានៃការស្កេនចុងក្រោយទេ។</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>មិនទាន់ស្កេនការប្រើប្រាស់ទេ។</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>របាយការណ៍ប្រើប្រាស់</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>ប្លង់ និងអត្ថបទ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ប្រព័ន្ធផ្សព្វផ្សាយ</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ទិន្នន័យ និងមាតិកា</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>ពាណិជ្ជកម្ម និងទីផ្សារ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>ផ្សេងៗ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>បណ្ណាល័យស្លាកផ្ទាល់ខ្លួន ដែលអ្នកកែសម្រួលបញ្ចូលក្នុងអត្ថបទសម្បូរបែប។ បើក ឬបិទស្លាកសម្រាប់ការចូលគេហទំព័រ លក្ខណៈថ្នាក់ ឬតួនាទី។ មាតិកាដែលបានរក្សាទុកនៅតែបង្ហាញ និងកែបាន។</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ការប្រើ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ស្វែងរក</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ស្ថានភាព</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>តម្រង</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ក្រុមគ្រួសារទាំងអស់</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ទាំងអស់ (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>ស្លាក %count ដែលបានបើក %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>ការប្រើពីការស្កេននៃ %date ។</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ជំពូក</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>កុងតាក់</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>ក៏រក្សាទុកជា %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>សំណុំលំនាំដើម</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ទុកចិត្តបាន</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ការយល់ព្រម</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>ស្គ្រីប</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>បិទស្លាក</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>បើកស្លាក</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>គ្មានស្លាកត្រូវនឹងតម្រងទេ។</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ការចូលគេហទំព័រនេះគ្មានស្លាកបណ្ណាល័យទេ។</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>ជម្រើសសម្រាប់គេហទំព័រ</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>ស្លាកបណ្ណាល័យផ្តល់ជូនអ្នកកែសម្រួល</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>សំណុំលំនាំដើមដែលបានជ្រើសរើស រួមជាមួយស្លាកដែលបានបើក និងបិទនៅទីនេះ</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ស្លាកបណ្ណាល័យទាំងអស់ លើកលែងស្លាកដែលបានបិទនៅទីនេះ</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>គ្មានស្លាកបណ្ណាល័យ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>ផ្តល់ជូនអ្នកកែសម្រួលតែស្លាកដែលតួនាទីរបស់ពួកគេអនុញ្ញាត (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>រក្សាទុក</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ស្លាកផ្ទាល់ខ្លួនណាដែលមាតិកាបានផ្សាយប្រើ។ ការស្កេនអានកំណែបច្ចុប្បន្ននៃអត្ថបទសម្បូរបែបនីមួយៗ ហើយមិនប្តូរអ្វីទេ។</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ស្កេនឥឡូវ</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ការប្រើប្រាស់</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ស្លាកដែលបានប្រើ</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ក្នុងអត្ថបទសម្បូរបែប %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>មិនស្គាល់</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>បានប្រើ តែបានបិទ</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>ស្លាកដែល content.ini មិនបានកំណត់</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ពួកវាបង្ហាញជាអត្ថបទធម្មតា៖ ផ្នែកបន្ថែមត្រូវបានដកចេញ ឬឈ្មោះបានប្តូរ។ បន្ថែមឈ្មោះក្លែង ឬនិយមន័យ។ %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>បានប្រើ ប៉ុន្តែបានបិទ</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>អ្វីដែលបានរក្សាទុកនៅតែបង្ហាញ និងកែបាន។ អ្នកកែសម្រួលគ្រាន់តែមិនត្រូវបានផ្តល់ស្លាកទាំងនេះសម្រាប់មាតិកាថ្មីទៀតទេ។ %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ស្លាកទាំងអស់</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>បានស្កេននៅ %date ។</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>វត្ថុ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>ឈ្មោះក្លែងរបស់ %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>បណ្ណាល័យ</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>បានបិទចោល</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>មាតិកាមិនប្រើស្លាកផ្ទាល់ខ្លួនណាទេ។</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>មិនទាន់ស្កេនទេ។ ស្កេនឥឡូវ ឬដំណើរការ ./console exp:customtag:scan --save ។</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>ជម្រើសសម្រាប់គេហទំព័របានរក្សាទុក។</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>ស្លាកបណ្ណាល័យមិនស្គាល់។</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>នៅពេលគេហទំព័រជ្រើស "គ្មានស្លាកបណ្ណាល័យ" មិនអាចបើកស្លាកតែមួយបានទេ។ សូមជ្រើសសំណុំលំនាំដើម ឬស្លាកទាំងអស់ជាមុនសិន។</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>បានបើក %tag ។</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>បានបិទ %tag ។</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>បានស្កេនមាតិកា៖ លក្ខណៈអត្ថបទសម្បូរបែប %attributes ការប្រើស្លាកផ្ទាល់ខ្លួន %uses ។</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>មិនអាចរក្សារបាយការណ៍ក្នុង %file បានទេ។</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ការប្រើប្រាស់</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>ជ្រើសរើសលក្ខណៈថ្នាក់។</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ត្រូវបានអនុញ្ញាតក្នុង %attribute ។</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag លែងផ្តល់ជូនក្នុង %attribute ហើយ។</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>បានដកការកំណត់ជាមុន %id ចេញ។</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>បានរក្សាទុកការកំណត់ជាមុន %id ។</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ការកំណត់ជាមុន</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>គ្មានអ្វីត្រូវបានសរសេរទេ៖ %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ការកំណត់មានដូច្នេះរួចហើយ។ គ្មានអ្វីត្រូវបានសរសេរទេ។</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done បានសរសេរទៅ %file ។</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ស្លាកផ្ទាល់ខ្លួន</translation>
+    </message>
+</context>
 </TS>

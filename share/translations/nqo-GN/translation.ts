@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ߌ ߟߊ ߞߏߡߊ߲ߘߌ %number ߛߐߘߐ߲ߣߍ߲߫. ߊ ߝߊߙߊߟߊ߲ߓߊߟߌ ߡߊߙߊߣߍ߲ ߜ߳ߎ߲ߘߏߦߊߣߍ߲ ߘߌ; ߊ߬ߟߎ߬ ߞߊߙߊ߲߫ ߌ ߘߏ߲ ߣߍ߲ ߞߐ: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ߊ߬ ߓߘߊ߫ ߟߊߥߙߎ߬ߞߌ߬</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ߊ߬ ߓߘߊ߫ ߝߊ߬ߘߊ߫</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>ߞߙߎߞߙߍ ߓߊߖߎߡߊ ߘߐ߫</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>ߟߊߓߊ߯ߙߊߣߍ߲߫ ߦߋ߫ ߞߐߣߐߞߏ ߘߐ߫</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>ߊ߬ ߡߊ߫ ߟߊߓߊ߯ߙߊ߫</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>ߞߊ߬ߘߊ߲߬ߘߌ ߓߍ߯</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ߘߎ߲߬ߘߎ߬ߡߊ߬ ߟߐ߲ߕߊ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ ߦߋ߫ ߟߐ߲ߕߊ߫ ߞߋߟߋ߲߫ ߊߕߌߙߌߓߌ ߤߊߞߍ ߟߎ߬ ߞߙߎߞߙߍ ߕߐ߮ߡߊ ߟߋ߬ ߘߌ߫߸ ߦߏ߫ ߖߊ߬ߛߙߋ߬ߡߊ߬ߟߌ߬ ߞߣߐߘߏ߲. ߛߓߍߦߟߊ ߟߎ߬ ߘߌ߫ ߊ߬ ߛߐ߬ߘߐ߲߬ ߟߐ߲ߕߊ ߞߍߙߍ߫ ߘߐ߫؛ ߞߟߏߘߋ߲ ߡߊߙߊߣߍ߲ ߓߘߊ߫ ߟߐ߲ߕߊ ߣߌ߫ ߊ߬ ߤߊߞߍ ߟߎ߬ ߡߊߙߊ߫߸ ߏ߬ ߘߐ߫ ߟߊߓߍ߲߫ ߞߘߐ ߓߐߟߌ ߕߍ߫ ߞߟߏߘߋ߲߫ ߛߌ߫ ߡߊߝߊ߬ߟߋ߲߬.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>ߟߊߓߍ߲ߟߎ߬ ߦߋ߫:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>ߞߍߦߙߐ ߛߏ߲߯ߘߊ ߓߍ߯ (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ߊ߬ ߦߌ߬ߘߊ߬</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ ߟߎ߬ (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>ߟߐ߲ߕߊ %tag ߘߐߙߐ߲߫.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ߊ߬ ߓߍ߯</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ ߘߏ߫</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ߟߐ߲ߕߊ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ߤߊߞߍ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ߊ߬ ߓߐ߫</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ߫ ߛߌ߫ ߕߴߦߋ߲߬ ߝߟߐ߫.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ ߘߏ߫ ߝߙߊ߬ ߊ߬ ߞߊ߲߬ ߥߟߊ߫ ߞߵߊ߬ ߣߐ߬ߘߐ߬ߓߌ߬ߟߊ߬</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ߖߊ߬ߓߎ߬ߡߊ</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>ߛߓߍߘߋ߲ ߘߋ߲ߣߍ߲ ߠߎ߬߸ ߖߊ߬ߕߋ߬ߘߋ߲ ߠߎ߬ ߣߌ߫ ߘߎ߰ߡߊ߬ߛߌ߬ߕߊ߬ߡߊ؛ ߖߊ߬ߓߎ߬ߡߊ߬ ߦߋߣߍ߲ ߘߌ߫ ߣߐ߬ߘߐ߬ߓߌ߬ߟߊ߬.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ߘߎ߲߬ߘߎ߬ߕߐ߮</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>ߢߍߝߐߟߌ</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ߊߕߌߙߌߓߌ ߤߊߞߍ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value ߞߋߟߋ߲߫ ߛߌ߬ߕߊ߬ߙߌ߬ ߞߋߟߋ߲ ߘߐ߫߸ ߦߏ߫ variant=warning. ߤߊߞߍ ߓߍ߯ ߝߛߍ߬ߝߛߍ߬ ߕߐ߫ ߊ߬ ߟߊ߫ ߊߕߌߙߌߓߌ ߟߊ߫.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ߊ߬ ߘߌ߫ ߟߊߡߙߊ߫ ߟߊߓߍ߲߫ ߛߎߥߊ߲ߘߌߣߍ߲ ߠߎ߬ content.ini ߟߋ߬ ߘߐ߫. ߡߊ߬ߢߌ߬ߣߌ߲߬ߞߊ߬ߟߌ ߘߌ߫ ߞߍ߫ ߞߏ߫ ߌߟߋ ߟߋ߬߸ ߞߵߊ߬ ߕߘߍ߬ ߝߋ߲߫ ߛߓߍ߫ ߡߊ߫.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ ߟߊߡߙߊ߫</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>ߡߍ߲ ߛߓߍߣߍ߲߫</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ߟߊߥߙߎ߬</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ߝߊߘߊߣߍ߲</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ߘߐߜߍ߫ ߟߊߖߍ߲ߛߍ߲ߣߍ߲</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>ߊ߬ ߦߌ߬ߘߊ߬ߣߍ߲߫ ߞߍߦߙߐ ߛߏ߲߯ߘߊ ߡߏߘߍߟߌ ߣߌ߫ ߛߎ߮ߦߊ ߞߐߕߐ߮ ߟߎ߬ ߟߋ߬ ߘߐ߫. ߝߏߦߌ߬ ߡߊ߫ ߡߊߙߊ߫.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ߞߎ߲߬ߕߋ߬ߟߋ߲ ߦߋ߫:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ߐ߲߬ߐ߲߬ߤߐ߲߬</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ߍ߲߬ߍ߲߫</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ߞߟߏߘߋ߲ ߟߐ߲ߕߊ ߞߣߐ߫</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>ߘߐߜߍ߫ ߟߎ߬ ߦߌ߬ߘߊ߬</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>ߘߐߜߍ߫ ߦߋߟߋ߲ ߢߊ ߘߐ߫</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ߦߋߟߋ߲</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>ߘߐߜߍ߫ ߘߌ߬ߓߌ߬ ߢߊ ߘߐ߫</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ߘߌ߬ߓߌ</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>ߞߘߐߦߌߘߊ</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ߓߌ߬ߟߊ߬ߢߐ߲߮</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>ߞߊ߬ߦߌ߯</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>ߘߐߓߍ߲߬ߢߊ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ߛߌ߬ߕߊ߬ߙߌ ߞߣߐ߫</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ߞߎ߲߬ߘߎ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ߊ߬ ߞߣߐߟߊ: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ߞߙߎߞߙߍ ߓߊߖߎߡߊ</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>ߝߘߊ߫ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>ߊ߬ ߡߊߙߊߣߍ߲߫ ߦߋ߫ ߕߐ߮ ߣߌ߲߬ ߘߌ߫ ߝߣߊ߫</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>ߟߊ߬ߘߌ߬ߢߍ߬ߟߌ ߢߍߕߊ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>ߟߊ߬ߣߐ߰ߦߊ߬ߣߍ߲</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>ߊ߬ ߦߋ߫ HTML ߞߍߘߍ ߟߋ߬ ߛߓߍ߫؛ ߊ߬ ߡߊߙߊ ߡߊߢߌ߬ߣߌ߲߬ ߦߋ߫ customtag/trusted ߟߋ߬ ߟߊ߫.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ߊߕߌߙߌߓߌ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ߛߎߜ߳ߎߦߊ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ߓߊߖߎߡߊ</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ߡߊߞߏߢߊߣߍ߲߫ ߠߋ߬</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ߊ߬ ߟߊߥߙߎ߬ߞߌ߬ ߣߌ߫ ߞߵߊ߬ ߝߊ߬ߘߊ߫</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ߊ߬ ߝߊ߬ߘߊ߫ ߟߊߓߍ߲ ߣߌ߲߬ ߠߎ߬ ߞߏߛߐ߲߬</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ߊ߬ ߟߊߥߙߎ߬ߞߌ߬ ߟߊߓߍ߲ ߣߌ߲߬ ߠߎ߬ ߞߏߛߐ߲߬</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>ߞߌߟߊߛߌ ߊߕߌߙߌߓߌ</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ߊ߬ ߘߌ߬ߢߍ߬ߣߍ߲߬ ߠߋ߬</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ߊ߬ ߡߊ߫ ߘߌ߫</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>ߊ߬ ߘߌ߬ߢߍ߬ ߦߊ߲߬</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ߊ߬ ߡߊߓߌ߬ߟߊ߬ ߘߌߟߌ ߡߊ߬ ߦߊ߲߬</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>ߞߌߟߊߛߌ ߊߕߌߙߌߓߌ߫ ߛߙߍߘߍ߫ ߕߍ߫ ߡߍ߲ ߠߊ߫߸ ߏ߬ ߦߋ߫ ߞߍߦߙߐ ߟߐ߲ߕߊ ߓߍ߯ ߟߋ߬ ߛߐ߬ߘߐ߲߬. ߣߌ߫ ߟߐ߲ߕߊ߫ ߘߏ߫ ߡߊ߫ ߘߌ߫ ߊ߬ ߘߐ߫߸ ߊ߬ ߟߊ߫ ߛߙߍߘߍ ߘߌ߫ ߘߊߡߌ߬ߣߊ߬ ߞߍߦߙߐ ߟߐ߲ߕߊ߫ ߘߌߕߊ ߕߐ߭ ߟߎ߬ ߟߋ߬ ߟߊ߫.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ߊ߬ ߛߓߍߣߍ߲߫ ߦߋ߫ ߟߊߓߍ߲߫ ߛߎߥߊ߲ߘߌߣߍ߲ ߠߎ߬ content.ini ߘߐ߫ INI ߡߊߦߟߍ߬ߡߊ߲߬ߠߊ߲ ߝߍ߬߸ ߌ ߞߵߊ߬ ߟߊߛߙߋߦߊ߫ ߞߏ߫ ߌߟߋ ߟߋ߬ ߞߐ߫.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ߖߐߦߐߙߐ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>ߟߐ߲ߕߊ ߣߌ߲߬ ߘߌ߫ ߘߌ߫ ߡߊߦߟߍ߬ߡߊ߲߬ߓߊ߮ ߟߎ߬ ߡߊ߬ ߣߌ߫ ߊ߬ߟߎ߬ ߟߊ߫ ߖߐߦߐߙߐ ߘߏ߫ ߟߋ߬ ߞߵߊ߬ ߘߌ߬ߢߍ߬.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>ߖߐߦߐߙߐ ߟߎ߬ ߕߍ߫ ߟߐ߲ߕߊ߫ ߘߌߕߊ ߟߎ߬ ߟߋ߬ ߡߊߞߎߟߎ߲߬ (ߞߍߦߙߐ ߛߎߥߊ߲ߘߌߟߌ ߣߌ߲߬ ߝߊߘߊߣߍ߲߫ ߠߋ߬).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ߖߐߦߐߙߐ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>ߞߎ߲߬ߠߊ߬ߛߌ߰ߟߌ</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ߊ߬ ߦߋ߫ ߟߐ߲ߕߊ ߣߌ߲߬ ߠߋ߬ ߘߌ߫</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ߟߐ߲ߕߊ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>customtag ߞߎ߲߬ߠߊ߬ߛߌ߰ߟߌ߬ ߛߌ߫ ߕߍ߫ ߖߐߦߐߙߐ߫ ߛߌ߫ ߟߊ߫.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ߖߐߦߐߙߐ ߣߌ߫ ߞߎ߲߬ߠߊ߬ߛߌ߰ߟߌ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ߫ ߛߌ߫ ߕߍ߫ ߟߐ߲ߕߊ ߣߌ߲߬ ߠߊ߫.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ ߟߎ߬ ߘߊߘߐߓߍ߲߬</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ߟߊߓߊ߯ߙߊߟߌ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>ߟߊߓߊ߯ߙߊߟߌ %count ߝߍ߲߫ %objects ߘߐ߫.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>ߊ߬ ߡߊ߫ ߟߊߓߊ߯ߙߊ߫ ߞߐߣߐߞߏ ߘߐ߫ ߝߛߍ߬ߝߛߍ߬ߟߌ߬ ߟߊߓߊ߲ ߘߐ߫.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>ߟߊߓߊ߯ߙߊߟߌ ߝߛߍ߬ߝߛߍ߬ߟߌ߬ ߡߊ߫ ߞߍ߫ ߝߟߐ߫.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>ߟߊߓߊ߯ߙߊߟߌ ߟߊ߬ߓߊ߲߬ߛߓߍ</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>ߛߌߜ߳ߌߗߏߜ߳ߏ ߣߌ߫ ߞߟߏߘߋ߲</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ߞߊ߲߬ߞߎߡߘߊ</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ߓߟߏߡߟߊ߬ ߣߌ߫ ߞߐߣߐߞߏ</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>ߖߊ߯ߓߊ߯ߦߊ ߣߌ߫ ߝߙߋߞߏ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>ߘߏ߫ ߜߘߍ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>ߘߎ߲߬ߘߎ߬ߡߊ߬ ߟߐ߲ߕߊ ߟߎ߬ ߞߊߝߏߡߊߘߋ߲ ߠߋ߬߸ ߡߊߦߟߍ߬ߡߊ߲߬ߓߊ߮ ߟߎ߬ ߦߋ߫ ߡߍ߲ ߠߎ߬ ߘߏ߲߬ ߞߟߏߘߋ߲߫ ߓߊߖߎߣߍ߲ ߘߐ߫. ߟߐ߲ߕߊ ߟߊߥߙߎ߬ߞߌ߬ ߥߟߊ߫ ߞߵߊ߬ ߝߊ߬ߘߊ߫ ߞߍߦߙߐ ߛߏ߲߯ߘߊ߸ ߞߌߟߊߛߌ ߊߕߌߙߌߓߌ ߥߟߊ߫ ߖߐߦߐߙߐ ߘߏ߫ ߦߋ߫؛ ߞߐߣߐߞߏ ߡߊߙߊߣߍ߲ ߦߌ߬ߘߊ߬ ߕߐ߫ ߕߎߡߊ߫ ߓߍ߯ ߊ߬ ߣߌ߫ ߊ߬ ߘߌ߫ ߛߋ߫ ߡߊߦߟߍ߬ߡߊ߲߬ ߠߊ߫.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ߟߊߓߊ߯ߙߊߢߊ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ߢߌߣߌ߲ߠߌ߲</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ߞߊ߬ߘߊ߲߬ߘߌ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>ߛߍ߲ߛߍ߲ߠߊ߲</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ߓߌ߬ߟߊ߬ߢߐ߲߮ ߠߎ߬</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ߊ߬ ߓߍ߯ (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>ߟߐ߲ߕߊ %count, %on ߟߊߥߙߎߞߌߣߍ߲</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>ߟߊߓߊ߯ߙߊߟߌ ߓߐߣߍ߲߫ %date ߝߛߍ߬ߝߛߍ߬ߟߌ߬ ߟߋ߬ ߘߐ߫.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ߛߌߦߊ</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>ߟߊߥߙߎ߬ߞߌ߬ߟߊ߲</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>ߊ߬ ߡߊߙߊߣߍ߲߫ ߦߋ߫ %aliases ߘߌ߫ ߝߣߊ߫</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ߞߙߎߞߙߍ ߓߊߖߎߡߊ</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ߟߊ߬ߣߐ߰ߦߊ߬ߣߍ߲</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ߟߊ߬ߘߌ߬ߢߍ߬ߟߌ</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>ߛߓߍߟߌ߫ ߖߊ߬ߕߋ߬ߘߊ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ߊ߬ ߝߊ߬ߘߊ߫</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ߊ߬ ߟߊߥߙߎ߬ߞߌ߬</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ߟߐ߲ߕߊ߫ ߛߌ߫ ߕߍ߫ ߛߍ߲ߛߍ߲ߠߊ߲ ߓߍ߲߬.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ߞߊߝߏߡߊߘߋ߲ ߟߐ߲ߕߊ߫ ߛߌ߫ ߕߍ߫ ߞߍߦߙߐ ߛߏ߲߯ߘߊ ߣߌ߲߬ ߠߊ߫.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>ߞߍߦߙߐ ߛߎߥߊ߲ߘߌߟߌ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>ߞߊߝߏߡߊߘߋ߲ ߟߐ߲ߕߊ߫ ߘߌߕߊ ߡߊߦߟߍ߬ߡߊ߲߬ߓߊ߮ ߟߎ߬ ߡߊ߬</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>ߞߙߎߞߙߍ ߓߊߖߎߡߊ߫ ߛߎߥߊ߲ߘߌߣߍ߲߸ ߟߐ߲ߕߊ߫ ߟߊߥߙߎߞߌߣߍ߲ ߣߌ߫ ߝߊߘߊߣߍ߲ ߠߎ߬ ߘߌ߫ ߦߊ߲߬</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ߞߊߝߏߡߊߘߋ߲ ߟߐ߲ߕߊ ߓߍ߯߸ ߝߏ߫ ߡߍ߲ ߠߎ߬ ߝߊߘߊߣߍ߲߫ ߦߊ߲߬</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ߞߊߝߏߡߊߘߋ߲ ߟߐ߲ߕߊ߫ ߛߌ߫ ߕߍ߫</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>ߡߊߦߟߍ߬ߡߊ߲߬ߓߊ߮ ߟߎ߬ ߖߐߦߐߙߐ ߟߎ߬ ߦߋ߫ ߟߐ߲ߕߊ߫ ߡߍ߲ ߠߎ߬ ߘߌ߫߸ ߏ߬ ߟߎ߫ ߘߐߙߐ߲߫ ߘߌ߫ (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ߊ߬ ߟߊߡߙߊ߫</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ߞߐߣߐߞߏ߫ ߟߊߥߙߎߞߌߣߍ߲ ߦߋ߫ ߘߎ߲߬ߘߎ߬ߡߊ߬ ߟߐ߲ߕߊ߫ ߖߎ߬ߡߍ߲ ߠߋ߬ ߟߊߓߊ߯ߙߊ߫. ߝߛߍ߬ߝߛߍ߬ߟߌ ߦߋ߫ ߞߟߏߘߋ߲߫ ߓߊߖߎߣߍ߲ ߓߍ߯ ߥߍߙߌߛߌߦߐ߲߫ ߛߋ߲߬ߠߊ ߟߋ߬ ߞߊ߬ߙߊ߲߬ ߊ߬ ߕߍ߫ ߝߋ߲߫ ߛߌ߫ ߡߊߝߊ߬ߟߋ߲߬.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ߝߛߍ߬ߝߛߍ߬ߟߌ ߞߍ߫ ߕߋ߲߬</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ߟߊߓߊ߯ߙߊߟߌ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ߟߐ߲ߕߊ߫ ߟߊߓߊ߯ߙߊߣߍ߲ ߠߎ߬</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ߞߟߏߘߋ߲߫ ߓߊߖߎߣߍ߲ %count ߘߐ߫</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ߊ߬ ߡߊ߫ ߟߐ߲߫</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ߊ߬ ߟߊߓߊ߯ߙߊ߫ ߘߊ߫ ߞߏ߬ߣߌ߲߬ ߊ߬ ߝߊߘߊߣߍ߲߫ ߠߋ߬</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini ߕߍ߫ ߟߐ߲ߕߊ߫ ߡߍ߲ ߠߎ߬ ߞߘߐߦߌߘߊ߫</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ߊ߬ߟߎ߬ ߦߌ߬ߘߊ߬ ߕߐ߫ ߞߟߏߘߋ߲߫ ߜߘߊ߬ߣߍ߲ ߠߋ߬ ߘߌ߫: ߘߝߊߣߍ߲߫ ߓߐߣߍ߲ ߠߋ߬߸ ߥߟߊ߫ ߕߐ߮ ߡߊߝߊ߬ߟߋ߲߬ߣߍ߲. ߕߐ߮ ߘߏ߫ ߜߘߍ߫ ߥߟߊ߫ ߞߘߐߦߌߘߊ ߝߙߊ߬ ߊ߬ ߞߊ߲߬. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>ߟߊߓߊ߯ߙߊߣߍ߲ ߞߏ߬ߣߌ߲߬ ߝߊߘߊߣߍ߲</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ߡߍ߲ ߠߎ߬ ߡߊߙߊߣߍ߲߫߸ ߏ߬ ߟߎ߬ ߦߌ߬ߘߊ߬ ߦߋ߫ ߛߋ߫ ߟߊ߫ ߊ߬ ߣߌ߫ ߊ߬ ߘߌ߫ ߛߋ߫ ߡߊߦߟߍ߬ߡߊ߲߬ ߠߊ߫؛ ߡߊߦߟߍ߬ߡߊ߲߬ߓߊ߮ ߟߎ߬ ߘߐߙߐ߲߫ ߕߍ߫ ߟߐ߲ߕߊ ߣߌ߲߬ ߠߎ߬ ߛߐ߬ߘߐ߲߬ ߠߊ߫ ߕߎ߲߯ ߞߐߣߐߞߏ߫ ߞߎߘߊ ߞߏߛߐ߲߬. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ߟߐ߲ߕߊ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>ߊ߬ ߝߛߍ߬ߝߛߍ߬ߣߍ߲߫ %date ߟߋ߬.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ߝߍ߲ ߠߎ߬</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag ߕߐ߮ ߘߏ߫ ߜߘߍ</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ߞߊߝߏߡߊߘߋ߲</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ߝߊߘߊߣߍ߲߫ ߠߋ߬</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>ߞߐߣߐߞߏ ߕߍ߫ ߘߎ߲߬ߘߎ߬ߡߊ߬ ߟߐ߲ߕߊ߫ ߛߌ߫ ߟߊߓߊ߯ߙߊ߫.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>ߝߛߍ߬ߝߛߍ߬ߟߌ߬ ߡߊ߫ ߞߍ߫ ߝߟߐ߫. ߊ߬ ߝߛߍ߬ߝߛߍ߬ ߕߋ߲߬߸ ߥߟߊ߫ ./console exp:customtag:scan --save ߘߐߓߊ߯ߙߊ߫.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>ߞߍߦߙߐ ߛߎߥߊ߲ߘߌߟߌ ߓߘߊ߫ ߟߊߡߙߊ߫.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>ߞߊߝߏߡߊߘߋ߲ ߟߐ߲ߕߊ߫ ߟߐ߲ߓߊߟߌ.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>ߣߌ߫ ߞߍߦߙߐ ߦߋ߫ "ߞߊߝߏߡߊߘߋ߲ ߟߐ߲ߕߊ߫ ߛߌ߫ ߕߍ߫" ߟߋ߬ ߘߌ߫߸ ߟߐ߲ߕߊ߫ ߛߌ߫ ߕߍ߫ ߛߋ߫ ߟߊߥߙߎ߬ߞߌ߬ ߟߊ߫ ߊ߬ ߞߋߟߋ߲߫ ߘߌ߫. ߞߙߎߞߙߍ ߓߊߖߎߡߊ ߥߟߊ߫ ߟߐ߲ߕߊ ߓߍ߯ ߟߋ߬ ߛߎߥߊ߲ߘߌ߫ ߝߟߐ߫.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ߓߘߊ߫ ߟߊߥߙߎ߬ߞߌ߬.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ߓߘߊ߫ ߝߊ߬ߘߊ߫.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>ߞߐߣߐߞߏ ߓߘߊ߫ ߝߛߍ߬ߝߛߍ߬: ߞߟߏߘߋ߲߫ ߓߊߖߎߣߍ߲ ߊߕߌߙߌߓߌ %attributes, ߘߎ߲߬ߘߎ߬ߡߊ߬ ߟߐ߲ߕߊ߫ ߟߊߓߊ߯ߙߊߟߌ %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>ߟߊ߬ߓߊ߲߬ߛߓߍ ߡߊ߫ ߛߋ߫ ߟߊߡߙߊ߫ ߟߊ߫ %file ߘߐ߫.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ߟߊߓߊ߯ߙߊ ߛߌߟߊ</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>ߞߌߟߊߛߌ ߊߕߌߙߌߓߌ߫ ߘߏ߫ ߛߎߥߊ߲ߘߌ߫.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ߘߌ߬ߢߍ߬ߣߍ߲߫ ߠߋ߬ %attribute ߘߐ߫.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ߕߍ߫ ߘߌ߫ ߟߊ߫ ߕߎ߲߯ %attribute ߘߐ߫.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ %id ߓߘߊ߫ ߓߐ߫.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ %id ߓߘߊ߫ ߟߊߡߙߊ߫.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ߟߊߓߍ߲߫ ߞߘߐ ߞߙߎߞߙߍ ߟߎ߬</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ߝߏߦߌ߬ ߡߊ߫ ߛߓߍ߫: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ߟߊߓߍ߲ߟߎ߬ ߕߘߍ߬ ߏ߬ ߟߋ߬ ߝߐ߫ ߟߊ߫؛ ߝߏߦߌ߬ ߡߊ߫ ߛߓߍ߫.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done ߊ߬ ߛߓߍߣߍ߲߫ %file ߟߋ߬ ߘߐ߫.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ߘߎ߲߬ߘߎ߬ߡߊ߬ ߟߐ߲ߕߊ</translation>
+    </message>
+</context>
 </TS>

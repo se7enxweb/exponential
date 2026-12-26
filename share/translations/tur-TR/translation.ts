@@ -88630,4 +88630,630 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
         <translation>%number numaralı siparişiniz alındı. Ayrıntıları şifreli olarak saklanır; oturum açtıktan sonra okuyun: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Varsayılan kümede</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>İçerikte kullanılıyor</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Kullanılmıyor</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Tüm durumlar</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Özel etiketler</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ön ayarlar</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ön ayar, bir etiketin uyarı kutusu gibi adlandırılmış bir öznitelik değerleri kümesidir. Editörler onu etiketin yanında bulur; kaydedilen metin etiketi ve değerlerini korur, bu nedenle bir ön ayarı kaldırmak hiçbir metni değiştirmez.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Ayarlar:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Tüm siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Göster</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ön ayarlar (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Yalnızca %tag etiketi.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tümü</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Ön ayar</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etiket</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Değerler</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kaldır</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Henüz ön ayar yok.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ön ayar ekle veya değiştir</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Kimlik</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Küçük harfler, rakamlar ve alt çizgiler; var olan bir kimlik değiştirilir.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ad etiketi</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Açıklama</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Öznitelik değerleri</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Her satıra bir name=value, örneğin variant=warning. Her değer kendi özniteliğine göre denetlenir.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Seçilen ayarların content.ini dosyasına kaydedilir. Herhangi bir şey yazılmadan önce kimliğinizi doğrulamanız istenir.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Ön ayarı kaydet</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Yazılanlar</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Açma</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapama</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Canlı önizleme</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>siteaccess şablonları ve stil sayfaları ile oluşturulur. Hiçbir şey kaydedilmez.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Tasarımı:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Evet</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Hayır</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Etiketin içindeki metin</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Önizlemeyi göster</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Açık modda önizleme</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Aydınlık</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Koyu modda önizleme</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Koyu</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Tanım</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Aile</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>İlk sürüm</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Yerleşim</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>satır içi</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>içerdikleri: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Varsayılan küme</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Çıktılar</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Şu adla da saklanır</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Onay yer tutucusu</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Güvenilir</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ham HTML yazar; saklanması customtag/trusted gerektirir.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Öznitelik</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Varsayılan</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>zorunlu</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Açma ve kapatma</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Bu ayarlar için kapat</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Bu ayarlar için aç</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Sınıf özniteliği</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>izin verildi</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>sunulmuyor</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Burada izin ver</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Burada sunma</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Listesi olmayan bir sınıf özniteliğine sitenin tüm etiketleri sunulur. Orada bir etiketi sunmamak, listesini sitenin sunduğu diğer etiketlerle başlatır.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Kimliğinizi doğruladıktan sonra INI düzenleyicisi aracılığıyla seçilen ayarların content.ini dosyasına yazılır.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roller</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Bu etiket editörlere yalnızca rollerinden biri izin verdiğinde sunulur.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Editörlere hangi etiketlerin sunulacağını roller belirlemez (site için bu seçenek kapalı).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rol</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politika</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Bu etikete izin verir</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Etiket: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Hiçbir rolde customtag politikası yok.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roller ve politikalar</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Bu etiket için ön ayar yok.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Ön ayarları yönet</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Kullanımlar</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects nesnede %count kullanım.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Son taramada içerikte kullanılmıyor.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Henüz kullanım taraması yok.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Kullanım raporu</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Düzen ve metin</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Ortam</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Veri ve içerik</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Ticaret ve pazarlama</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Diğer</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Editörlerin zengin metne eklediği özel etiketlerin kitaplığı. Bir etiketi bir siteaccess, sınıf özniteliği veya rol için açın ya da kapatın; kayıtlı içerik her zaman görüntülenir ve düzenlenebilir kalır.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Kullanım</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ara</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Durum</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrele</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Aileler</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Tümü (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count etiket, %on tanesi açık</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date tarihli taramadaki kullanımlar.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Çeşit</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Değiştir</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases adıyla da saklanır</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>varsayılan küme</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>güvenilir</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>onay</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>betik</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Filtreyle eşleşen etiket yok.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Bu siteaccess için kitaplık etiketi yok.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Site seçenekleri</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Editörlere sunulan kitaplık etiketleri</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Seçilmiş varsayılan küme, burada açılan ve kapatılan etiketlerle</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Burada kapatılanlar dışında tüm kitaplık etiketleri</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Kitaplık etiketi yok</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Editörlere yalnızca rollerinin izin verdiği etiketleri sun (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kaydet</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Yayımlanmış içeriğin hangi özel etiketleri kullandığı. Tarama her zengin metnin geçerli sürümünü okur ve hiçbir şeyi değiştirmez.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Şimdi tara</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>kullanım</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>kullanılan etiket</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count zengin metin içinde</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>bilinmiyor</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>kullanılıyor ama kapalı</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini dosyasının tanımlamadığı etiketler</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Düz metin olarak görüntülenirler: kaldırılmış bir uzantı veya değişmiş bir ad. Bir takma ad veya tanım ekleyin. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Kullanılıyor ama kapalı</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Kayıtlı olanlar görüntülenmeye ve düzenlenebilmeye devam eder; yalnızca bu etiketler artık editörlere yeni içerik için sunulmaz. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Etiketler</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Tarama tarihi: %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Nesneler</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag etiketinin takma adı</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>kitaplık</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>kapalı</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>İçerik hiç özel etiket kullanmıyor.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Henüz tarama yok. Şimdi tarayın veya ./console exp:customtag:scan --save komutunu çalıştırın.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Site seçenekleri kaydedildi.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Bilinmeyen kitaplık etiketi.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Site için "Kitaplık etiketi yok" seçiliyken hiçbir etiket tek başına açılamaz. Önce varsayılan kümeyi veya tüm etiketleri seçin.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag açıldı.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag kapatıldı.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>İçerik tarandı: %attributes zengin metin özniteliği, %uses özel etiket kullanımı.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Rapor %file dosyasında saklanamadı.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Kullanımı</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Bir sınıf özniteliği seçin.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag artık %attribute özniteliğinde izinli.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag artık %attribute özniteliğinde sunulmuyor.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id ön ayarı kaldırıldı.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id ön ayarı kaydedildi.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ön ayarlar</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Hiçbir şey yazılmadı: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Ayarlar zaten böyleydi; hiçbir şey yazılmadı.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file dosyasına yazıldı.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Özel etiketler</translation>
+    </message>
+</context>
 </TS>

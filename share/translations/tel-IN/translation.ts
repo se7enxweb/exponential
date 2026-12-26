@@ -88623,4 +88623,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>మీ ఆర్డర్ %number అందింది. దాని వివరాలు ఎన్‌క్రిప్ట్ చేసి ఉంచబడతాయి; సైన్ ఇన్ చేసిన తర్వాత వాటిని చదవండి: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ఆన్ చేయబడింది</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ఆఫ్ చేయబడింది</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>డిఫాల్ట్ సమితిలో ఉంది</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>కంటెంట్‌లో వాడబడింది</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>వాడలేదు</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>అన్ని స్థితులు</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>అనుకూల ట్యాగ్‌లు</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ప్రీసెట్‌లు</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ప్రీసెట్ అంటే ఒక ట్యాగ్ యొక్క లక్షణ విలువల పేరున్న సమితి, ఉదాహరణకు హెచ్చరిక పెట్టె. సంపాదకులు దాన్ని ట్యాగ్ పక్కన కనుగొంటారు; నిల్వ చేసిన పాఠ్యం ట్యాగ్‌ను, దాని విలువలను ఉంచుకుంటుంది, కాబట్టి ప్రీసెట్‌ను తీసివేస్తే ఏ పాఠ్యమూ మారదు.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>అమరికలు:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>అన్ని సైట్‌యాక్సెస్‌లు (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>చూపు</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ప్రీసెట్‌లు (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag ట్యాగ్ మాత్రమే.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>అన్నీ</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ప్రీసెట్</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ట్యాగ్</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>విలువలు</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>తీసివేయి</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>ఇంకా ప్రీసెట్ లేదు.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>ప్రీసెట్‌ను చేర్చండి లేదా మార్చండి</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ఐడీ</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>చిన్న అక్షరాలు, అంకెలు, అండర్‌స్కోర్‌లు; ఇప్పటికే ఉన్న ఐడీ భర్తీ అవుతుంది.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>లేబుల్</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>వివరణ</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>లక్షణ విలువలు</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ప్రతి పంక్తికి ఒక name=value, ఉదాహరణకు variant=warning. ప్రతి విలువను దాని లక్షణంతో సరిచూస్తారు.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ఎంచుకున్న అమరికల content.ini లో భద్రపరచబడుతుంది. ఏదైనా రాయడానికి ముందు అది మీరేనని ధృవీకరించమని అడుగుతారు.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ప్రీసెట్‌ను భద్రపరచు</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>ఏమి రాయబడింది</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ఆన్</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ఆఫ్</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ప్రత్యక్ష ప్రివ్యూ</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>సైట్‌యాక్సెస్ టెంప్లేట్‌లు, శైలి పత్రాలతో చూపబడింది. ఏదీ నిల్వ చేయబడదు.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>డిజైన్:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>అవును</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>కాదు</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ట్యాగ్ లోపలి పాఠ్యం</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>ప్రివ్యూ చూపు</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>కాంతి విధానంలో ప్రివ్యూ</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>కాంతి</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>చీకటి విధానంలో ప్రివ్యూ</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>చీకటి</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>నిర్వచనం</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>కుటుంబం</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>నుండి</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>స్థానం</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>పంక్తిలో</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>బ్లాక్</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>కలిగి ఉంది: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>డిఫాల్ట్ సమితి</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>అవుట్‌పుట్‌లు</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>ఇలా కూడా నిల్వ అవుతుంది</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>సమ్మతి ముఖద్వారం</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>విశ్వసనీయం</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>ముడి HTML రాస్తుంది; దాన్ని నిల్వ చేయడానికి customtag/trusted అవసరం.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>లక్షణం</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>రకం</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>డిఫాల్ట్</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>తప్పనిసరి</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ఆన్ మరియు ఆఫ్ చేయడం</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ఈ అమరికలకు ఆఫ్ చేయి</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ఈ అమరికలకు ఆన్ చేయి</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>క్లాస్ లక్షణం</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>అనుమతించబడింది</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>అందించబడదు</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>ఇక్కడ అనుమతించు</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ఇక్కడ అందించవద్దు</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>జాబితా లేని క్లాస్ లక్షణానికి సైట్‌లోని ప్రతి ట్యాగ్ అందించబడుతుంది. అందులో ఒక ట్యాగ్‌ను అందించకపోతే, సైట్ అందించే మిగతా ట్యాగ్‌లతో దాని జాబితా మొదలవుతుంది.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>అది మీరేనని ధృవీకరించిన తర్వాత, INI ఎడిటర్ ద్వారా ఎంచుకున్న అమరికల content.ini కి రాయబడింది.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>పాత్రలు</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>సంపాదకుల పాత్రలలో ఒకటి మంజూరు చేసినప్పుడు మాత్రమే వారికి ఈ ట్యాగ్ అందించబడుతుంది.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>సంపాదకులకు ఏ ట్యాగ్‌లు అందాలో పాత్రలు నిర్ణయించవు (సైట్ కోసం ఎంపిక ఆఫ్‌లో ఉంది).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>పాత్ర</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>విధానం</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ఈ ట్యాగ్‌ను మంజూరు చేస్తుంది</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ట్యాగ్: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ఏ పాత్రకూ customtag విధానం లేదు.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>పాత్రలు మరియు విధానాలు</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ఈ ట్యాగ్‌కు ప్రీసెట్ లేదు.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ప్రీసెట్‌లను నిర్వహించు</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>వాడకాలు</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects వస్తువులలో %count వాడకాలు.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>చివరి స్కాన్‌లోని కంటెంట్‌లో వాడలేదు.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>ఇంకా వాడక స్కాన్ లేదు.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>వాడక నివేదిక</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>లేఅవుట్ మరియు పాఠ్యం</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>మీడియా</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>డేటా మరియు కంటెంట్</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>వాణిజ్యం మరియు మార్కెటింగ్</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>ఇతర</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>సంపాదకులు రిచ్ టెక్స్ట్‌లో చొప్పించే అనుకూల ట్యాగ్‌ల గ్రంథాలయం. సైట్‌యాక్సెస్, క్లాస్ లక్షణం లేదా పాత్ర కోసం ట్యాగ్‌ను ఆన్ లేదా ఆఫ్ చేయండి; నిల్వ చేసిన కంటెంట్ ఎప్పుడూ చూపబడుతుంది, సవరించవచ్చు.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>వాడకం</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>వెతుకు</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>స్థితి</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>వడపోత</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>కుటుంబాలు</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>అన్నీ (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ట్యాగ్‌లు, %on ఆన్‌లో ఉన్నాయి</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date స్కాన్ ప్రకారం వాడకాలు.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>తరహా</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>స్విచ్</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases గా కూడా నిల్వ అవుతుంది</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>డిఫాల్ట్ సమితి</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>విశ్వసనీయం</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>సమ్మతి</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>స్క్రిప్ట్</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ఆఫ్ చేయి</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ఆన్ చేయి</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>వడపోతకు సరిపోయే ట్యాగ్ లేదు.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ఈ సైట్‌యాక్సెస్‌లో గ్రంథాలయ ట్యాగ్ లేదు.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>సైట్ కోసం ఎంపికలు</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>సంపాదకులకు అందించే గ్రంథాలయ ట్యాగ్‌లు</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>ఇక్కడ ఆన్, ఆఫ్ చేసిన ట్యాగ్‌లతో కూడిన ఎంపిక చేసిన డిఫాల్ట్ సమితి</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ఇక్కడ ఆఫ్ చేసినవి తప్ప ప్రతి గ్రంథాలయ ట్యాగ్</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ఏ గ్రంథాలయ ట్యాగూ లేదు</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>సంపాదకుల పాత్రలు మంజూరు చేసే ట్యాగ్‌లను మాత్రమే వారికి అందించు (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>భద్రపరచు</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ప్రచురించిన కంటెంట్ ఏ అనుకూల ట్యాగ్‌లను వాడుతోంది. స్కాన్ ప్రతి రిచ్ టెక్స్ట్ ప్రస్తుత వెర్షన్‌ను చదువుతుంది, ఏదీ మార్చదు.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ఇప్పుడే స్కాన్ చేయి</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>వాడకాలు</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>వాడిన ట్యాగ్‌లు</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count రిచ్ టెక్స్ట్‌లలో</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>తెలియదు</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>వాడుతున్నారు కానీ ఆఫ్‌లో ఉంది</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini నిర్వచించని ట్యాగ్‌లు</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>అవి సాధారణ పాఠ్యంగా కనిపిస్తాయి: ఎక్స్‌టెన్షన్ తీసివేయబడింది లేదా పేరు మారింది. మారుపేరు లేదా నిర్వచనం చేర్చండి. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>వాడుతున్నారు కానీ ఆఫ్‌లో ఉంది</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>నిల్వ చేసినవి ఇంకా కనిపిస్తాయి, సవరించవచ్చు; కొత్త కంటెంట్ కోసం మాత్రమే సంపాదకులకు ఈ ట్యాగ్‌లు ఇక అందించబడవు. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ట్యాగ్‌లు</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date న స్కాన్ చేయబడింది.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>వస్తువులు</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag కు మారుపేరు</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>గ్రంథాలయం</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ఆఫ్‌లో ఉంది</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>కంటెంట్ ఏ అనుకూల ట్యాగ్‌నూ వాడదు.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>ఇంకా స్కాన్ లేదు. ఇప్పుడే స్కాన్ చేయండి లేదా ./console exp:customtag:scan --save నడపండి.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>సైట్ కోసం ఎంపికలు భద్రపరచబడ్డాయి.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>తెలియని గ్రంథాలయ ట్యాగ్.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>సైట్‌కు "ఏ గ్రంథాలయ ట్యాగూ లేదు" ఉంటే ఏ ట్యాగ్‌నూ విడిగా ఆన్ చేయలేరు. ముందుగా డిఫాల్ట్ సమితి లేదా అన్ని ట్యాగ్‌లను ఎంచుకోండి.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ఆన్ చేయబడింది.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ఆఫ్ చేయబడింది.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>కంటెంట్ స్కాన్ చేయబడింది: %attributes రిచ్ టెక్స్ట్ లక్షణాలు, అనుకూల ట్యాగ్‌ల %uses వాడకాలు.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>నివేదికను %file లో ఉంచలేకపోయాం.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>వినియోగం</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>ఒక క్లాస్ లక్షణాన్ని ఎంచుకోండి.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ను %attribute లో అనుమతించారు.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ఇక %attribute లో అందించబడదు.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id ప్రీసెట్ తీసివేయబడింది.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id ప్రీసెట్ భద్రపరచబడింది.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ప్రీసెట్‌లు</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ఏమీ రాయలేదు: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>అమరికలు ఇప్పటికే అలాగే ఉన్నాయి; ఏమీ రాయలేదు.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file కి రాయబడింది.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>అనుకూల ట్యాగ్‌లు</translation>
+    </message>
+</context>
 </TS>

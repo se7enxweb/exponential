@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>%number نومۇرلۇق زاكازىڭىز تاپشۇرۇۋېلىندى. ئۇنىڭ تەپسىلاتلىرى شىفىرلىنىپ ساقلىنىدۇ؛ كىرگەندىن كېيىن ئوقۇڭ: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ئېچىۋېتىلدى</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>تاقىۋېتىلدى</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>كۆڭۈلدىكى توپلامدا</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>مەزمۇندا ئىشلىتىلگەن</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>ئىشلىتىلمىگەن</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>بارلىق ھالەتلەر</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ئىختىيارىي بەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ئالدىن تەڭشەكلەر</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ئالدىن تەڭشەك بىر بەلگىنىڭ نام بېرىلگەن خاسلىق قىممەتلىرى توپلىمى، مەسىلەن ئاگاھلاندۇرۇش رامكىسى. تەھرىرلىگۈچىلەر ئۇنى بەلگىنىڭ يېنىدىن تاپىدۇ؛ ساقلانغان تېكىست بەلگە ۋە ئۇنىڭ قىممەتلىرىنى ساقلايدۇ، شۇڭا ئالدىن تەڭشەكنى چىقىرىۋېتىش ھېچقانداق تېكىستنى ئۆزگەرتمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>تەڭشەكلىرى:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>بارلىق siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ئالدىن تەڭشەكلەر (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>پەقەت %tag بەلگىسى.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ھەممىسى</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ئالدىن تەڭشەك</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>بەلگە</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>قىممەتلەر</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>چىقىرىۋەت</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>تېخى ئالدىن تەڭشەك يوق.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>ئالدىن تەڭشەك قوش ياكى ئالماشتۇر</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>كىملىك</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>كىچىك يېزىلىدىغان ھەرپلەر، رەقەملەر ۋە ئاستى سىزىق؛ بار كىملىك ئالماشتۇرۇلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ماۋزۇ</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>چۈشەندۈرۈش</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>خاسلىق قىممەتلىرى</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ھەر قۇرغا بىر name=value ، مەسىلەن variant=warning . ھەر بىر قىممەت ئۆز خاسلىقى بويىچە تەكشۈرۈلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>تاللانغان تەڭشەكلەرنىڭ content.ini ھۆججىتىگە ساقلىنىدۇ. ھەر قانداق نەرسە يېزىلىشتىن بۇرۇن سىلەردىن كىملىكىڭلارنى دەلىللەش تەلەپ قىلىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ئالدىن تەڭشەكنى ساقلا</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>يېزىلغان نەرسە</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ئوچۇق</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>تاقاق</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>جانلىق ئالدىن كۆرۈش</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>siteaccess نىڭ قېلىپلىرى ۋە ئۇسلۇب جەدۋەللىرى بىلەن كۆرسىتىلىدۇ. ھېچنەرسە ساقلانمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>لايىھىسى:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ھەئە</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ياق</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>بەلگە ئىچىدىكى تېكىست</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>ئالدىن كۆرۈشنى كۆرسەت</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>يورۇق ھالەتتە ئالدىن كۆرۈش</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>يورۇق</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>قاراڭغۇ ھالەتتە ئالدىن كۆرۈش</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>قاراڭغۇ</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>ئېنىقلىما</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ئائىلە</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>باشلانغان نەشر</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>ئورۇنلىشىشى</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>قۇر ئىچىدە</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>بۆلەك</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ئۆز ئىچىگە ئالىدۇ: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>كۆڭۈلدىكى توپلام</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>چىقىرىلمىلار</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>يەنە مۇنداق ساقلىنىدۇ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>رازىلىق ئورۇن تۇتقۇچى</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>ئىشەنچلىك</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>خام HTML يازىدۇ؛ ئۇنى ساقلاش ئۈچۈن customtag/trusted كېرەك.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>خاسلىق</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>تىپى</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>كۆڭۈلدىكى</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>زۆرۈر</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ئېچىش ۋە تاقاش</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>بۇ تەڭشەكلەر ئۈچۈن تاقا</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>بۇ تەڭشەكلەر ئۈچۈن ئاچ</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>تىپ خاسلىقى</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ئىجازەت بېرىلگەن</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>تەمىنلەنمەيدۇ</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>بۇ يەردە ئىجازەت بەر</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>بۇ يەردە تەمىنلىمە</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>تىزىملىكى يوق تىپ خاسلىقىغا تور بېكەتنىڭ بارلىق بەلگىلىرى تەمىنلىنىدۇ. ئۇنىڭدا بىر بەلگىنى تەمىنلىمەسلىك ئۇنىڭ تىزىملىكىنى تور بېكەت تەمىنلەيدىغان باشقا بەلگىلەر بىلەن باشلايدۇ.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>كىملىكىڭلارنى دەلىللىگەندىن كېيىن INI تەھرىرلىگۈچ ئارقىلىق تاللانغان تەڭشەكلەرنىڭ content.ini ھۆججىتىگە يېزىلىدۇ.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>روللار</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>تەھرىرلىگۈچىلەرگە بۇ بەلگە پەقەت ئۇلارنىڭ رولىنىڭ بىرى ئىجازەت بەرگەندىلا تەمىنلىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>تەھرىرلىگۈچىلەرگە قايسى بەلگىلەرنىڭ تەمىنلىنىشىنى روللار بەلگىلىمەيدۇ (تور بېكەتنىڭ تاللىشى تاقاق).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>رول</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>سىياسەت</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>بۇ بەلگىگە ئىجازەت بېرىدۇ</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>بەلگە: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ھېچبىر رولدا customtag سىياسىتى يوق.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>روللار ۋە سىياسەتلەر</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>بۇ بەلگىنىڭ ئالدىن تەڭشىكى يوق.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ئالدىن تەڭشەكلەرنى باشقۇر</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ئىشلىتىلىشى</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects ئوبيېكتتا %count قېتىم ئىشلىتىلگەن.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>ئاخىرقى تەكشۈرۈشتە مەزمۇندا ئىشلىتىلمىگەن.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>تېخى ئىشلىتىش تەكشۈرۈشى يوق.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>ئىشلىتىش دوكلاتى</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>ئورۇنلاشتۇرۇش ۋە تېكىست</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ۋاسىتە</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>سانلىق مەلۇمات ۋە مەزمۇن</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>سودا ۋە بازارچىلىق</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>باشقا</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>تەھرىرلىگۈچىلەر مول تېكىستكە قىستۇرىدىغان ئىختىيارىي بەلگىلەر ئامبىرى. بەلگىنى siteaccess ، تىپ خاسلىقى ياكى رول ئۈچۈن ئېچىڭ ياكى تاقاڭ؛ ساقلانغان مەزمۇن ھەمىشە كۆرسىتىلىدۇ ۋە تەھرىرلىگىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ئىشلىتىش ئەھۋالى</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ئىزدە</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ھالەت</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>سۈز</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ئائىلىلەر</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ھەممىسى (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count بەلگە، %on ئوچۇق</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date كۈنىدىكى تەكشۈرۈشتىن ئىشلىتىلىشى.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>خىلى</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>ئالماشتۇر</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>يەنە %aliases نامىدا ساقلىنىدۇ</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>كۆڭۈلدىكى توپلام</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ئىشەنچلىك</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>رازىلىق</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>قوليازما</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>تاقا</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ئاچ</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>سۈزگۈچكە ماس بەلگە يوق.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>بۇ siteaccess دا ئامبار بەلگىسى يوق.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>تور بېكەت تاللاشلىرى</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>تەھرىرلىگۈچىلەرگە تەمىنلىنىدىغان ئامبار بەلگىلىرى</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>تاللانغان كۆڭۈلدىكى توپلام، بۇ يەردە ئېچىلغان ۋە تاقالغان بەلگىلەر بىلەن</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>بۇ يەردە تاقالغانلاردىن باشقا بارلىق ئامبار بەلگىلىرى</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ئامبار بەلگىسى يوق</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>تەھرىرلىگۈچىلەرگە پەقەت روللىرى ئىجازەت بەرگەن بەلگىلەرنىلا تەمىنلە (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ساقلا</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ئېلان قىلىنغان مەزمۇن قايسى ئىختىيارىي بەلگىلەرنى ئىشلىتىدۇ. تەكشۈرۈش ھەر بىر مول تېكىستنىڭ ھازىرقى نەشرىنى ئوقۇيدۇ ۋە ھېچنەرسىنى ئۆزگەرتمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ھازىر تەكشۈر</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ئىشلىتىلىش</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ئىشلىتىلگەن بەلگىلەر</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count مول تېكىست ئىچىدە</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>نامەلۇم</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ئىشلىتىلگەن ئەمما تاقالغان</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini ئېنىقلىمىغان بەلگىلەر</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ئۇلار ئاددىي تېكىست سۈپىتىدە كۆرسىتىلىدۇ: چىقىرىۋېتىلگەن كېڭەيتىلمە ياكى ئۆزگەرگەن نام. تەخەللۇس ياكى ئېنىقلىما قوشۇڭ. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>ئىشلىتىلگەن ئەمما تاقالغان</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ساقلانغان مەزمۇن يەنىلا كۆرسىتىلىدۇ ۋە تەھرىرلىگىلى بولىدۇ؛ پەقەت بۇ بەلگىلەر تەھرىرلىگۈچىلەرگە يېڭى مەزمۇن ئۈچۈن تەمىنلەنمەيدۇ. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>بەلگىلەر</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>تەكشۈرۈلگەن ۋاقىت: %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ئوبيېكتلار</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag نىڭ تەخەللۇسى</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ئامبار</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>تاقالغان</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>مەزمۇندا ھېچقانداق ئىختىيارىي بەلگە ئىشلىتىلمىگەن.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>تېخى تەكشۈرۈش يوق. ھازىر تەكشۈرۈڭ ياكى ./console exp:customtag:scan --save نى ئىجرا قىلىڭ.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>تور بېكەت تاللاشلىرى ساقلاندى.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>نامەلۇم ئامبار بەلگىسى.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>تور بېكەت ئۈچۈن "ئامبار بەلگىسى يوق" تاللانغاندا يەككە بەلگىنى ئاچقىلى بولمايدۇ. ئاۋۋال كۆڭۈلدىكى توپلامنى ياكى بارلىق بەلگىلەرنى تاللاڭ.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ئېچىۋېتىلدى.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag تاقىۋېتىلدى.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>مەزمۇن تەكشۈرۈلدى: %attributes مول تېكىست خاسلىقى، ئىختىيارىي بەلگىلەر %uses قېتىم ئىشلىتىلگەن.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>دوكلاتنى %file دا ساقلىغىلى بولمىدى.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ئىشلىتىلىش ئەھۋالى</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>تىپ خاسلىقىنى تاللاڭ.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ئەمدى %attribute دا ئىجازەت قىلىنىدۇ.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ئەمدى %attribute دا تەمىنلەنمەيدۇ.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>ئالدىن تەڭشەك %id چىقىرىۋېتىلدى.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>ئالدىن تەڭشەك %id ساقلاندى.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ئالدىن تەڭشەكلەر</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ھېچنەرسە يېزىلمىدى: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>تەڭشەكلەر ئاللىقاچان شۇنداق ئىدى؛ ھېچنەرسە يېزىلمىدى.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file غا يېزىلدى.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ئىختىيارىي بەلگىلەر</translation>
+    </message>
+</context>
 </TS>

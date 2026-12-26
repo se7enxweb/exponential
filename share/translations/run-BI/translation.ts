@@ -88625,4 +88625,630 @@ Mukeneye guhindura ubwoko bw'ihuriro mukoresheje igikorwa co guhinduranya.</tran
         <translation>Itegeko ryawe ryo kugura %number ryashitse. Ibisobanuro vyaryo bibikwa bikingiwe; bisome umaze kwinjira: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Vyatsijwe</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Vyazimijwe</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Biri mu mugwi usanzwe</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Vyakoreshejwe mu birimwo</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ntivyakoreshejwe</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ingene vyose vyifashe</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Utwarango tw'umukoresha</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ivyateguwe imbere</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Icateguwe imbere ni umugwi ufise izina w'agaciro k'ibiranga vy'akarango kamwe, nk'agasanduku k'imburi. Abanditsi bakibona iruhande y'akarango; inyandiko yabitswe igumana akarango n'agaciro kako, rero gukuraho icateguwe imbere nta nyandiko bihindura.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Ingene vyateguwe vya</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Uburyo bwose bwo gushika ku rubuga (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Erekana</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ivyateguwe imbere (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Akarango %tag gusa.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Vyose</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Icateguwe imbere</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Akarango</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Agaciro</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kuraho</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Nta categuwe imbere kiriho.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ongerako canke usubirire icateguwe imbere</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Indome ntoya, ibiharuro n'uturongo two hasi; id isanzweho irasubirirwa.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Icanditsweko</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Insiguro</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Agaciro k'ibiranga</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value imwe ku murongo, nk'akarorero variant=warning. Agaciro kose karasuzumwa n'ikiranga cako.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Bibikwa muri content.ini y'ivyateguwe wahisemwo. Ubanza gusabwa kwemeza ko ari wewe imbere y'uko hari icandikwa.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Bika icateguwe imbere</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ivyanditswe</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Birakora</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Birazimye</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Kubanza kuraba ako kanya</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Vyerekanywe n'ibitegererezo be n'impapuro z'imiterere vy'uburyo bwo gushika ku rubuga. Nta kintu kibikwa.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Igishushanyo ca</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ego</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Oya</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Inyandiko iri mu karango</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Erekana kubanza kuraba</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Kubanza kuraba mu buryo bw'umuco</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Umuco</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Kubanza kuraba mu buryo bw'umwiza</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Umwiza</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Insobanuro</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Umuryango</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Kuva</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Aho biri</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>mu murongo</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>igice</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>birimwo: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Umugwi usanzwe</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ivyisohoka</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Kandi bibikwa nka</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Igipfuko c'uruhusha</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Kizigirwa</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Candika HTML idatunganijwe; kubika kubisaba customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ikiranga</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ubwoko</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Isanzwe</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>birakenewe</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Atsa canke uzimye</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Zimya kuri ivyo vyateguwe</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Atsa kuri ivyo vyateguwe</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Ikiranga c'ubwoko</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>biremewe</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ntibitangwa</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Wemerere ngaha</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ntubitange ngaha</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ikiranga c'ubwoko kidafise urutonde gihabwa utwarango twose tw'urubuga. Kudatanga akarango muri co bituma urutonde rwaco rutangurana n'utundi twarango urubuga rutanga.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Vyandikwa muri content.ini y'ivyateguwe wahisemwo biciye mu muhinduzi wa INI, umaze kwemeza ko ari wewe.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Uruhara</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Abanditsi bahabwa aka karango gusa igihe uruhara rumwe rwabo rubibemereye.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Uruhara ntirufata ingingo y'utwarango abanditsi bahabwa (ihitamwo ry'urubuga rirazimye).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Uruhara rumwe</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politike</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Iremera aka karango</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Akarango: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Nta ruhara rufise politike ya customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Uruhara na politike</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Nta categuwe imbere kuri aka karango.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Tunganya ivyateguwe imbere</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Gukoreshwa</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Gukoreshwa %count mu bintu %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ntivyakoreshejwe mu birimwo vy'igenzura riheruka.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Nta genzura ry'ikoreshwa riraba.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Raporo y'ikoreshwa</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Imiterere n'inyandiko</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Itangazamakuru</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Amakuru n'ibirimwo</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Ubudandaji n'ukwamamaza</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Ibindi</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Ububiko bw'utwarango tw'umukoresha abanditsi binjiza mu nyandiko ikungahaye. Atsa canke uzimye akarango ku buryo bwo gushika ku rubuga, ku kiranga c'ubwoko canke ku ruhara; ibirimwo vyabitswe bigaragara igihe cose kandi bishobora guhindurwa.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ikoreshwa</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Irondera</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ingene vyifashe</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Iyungurura</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Imiryango</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Vyose (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Utwarango %count, %on turatsijwe</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Ikoreshwa rivuye mu genzura ryo ku %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Uko biri</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Hindura</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Kandi bibikwa nka %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>umugwi usanzwe</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>kizigirwa</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>uruhusha</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>sikiripiti</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Zimya</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Atsa</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Nta karango gahuye n'iyungurura.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Ubu buryo bwo gushika ku rubuga nta karango k'ububiko bufise.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Amahitamwo y'urubuga</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Utwarango tw'ububiko duhabwa abanditsi</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Umugwi usanzwe watowe, hamwe n'utwarango twatsijwe canke twazimijwe ngaha</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Utwarango twose tw'ububiko, uretse utwazimijwe ngaha</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Nta karango k'ububiko</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ha abanditsi utwarango uruhara rwabo rubemerera gusa (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Bika</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Utwarango tw'umukoresha ibirimwo vyatangajwe bikoresha. Igenzura risoma verisiyo y'ubu y'inyandiko ikungahaye yose kandi nta kintu rihindura.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Genzura ubu</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ikoreshwa</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>utwarango twakoreshejwe</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ku nyandiko zikungahaye %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ntikizwi</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>karakoreshejwe ariko karazimijwe</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Utwarango content.ini idasigura</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Tugaragara nk'inyandiko isanzwe: iyongerwako yakuweho, canke izina ryahindutse. Ongerako irindi zina canke insobanuro. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Twakoreshejwe ariko twazimijwe</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ivyabitswe biracagaragara kandi birashobora guhindurwa; abanditsi ntibacahabwa utwo twarango ku birimwo bishasha gusa. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Utwarango</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Vyagenzuwe %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Ibintu</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>irindi zina rya %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ububiko</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>karazimijwe</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Ibirimwo nta karango k'umukoresha bikoresha.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Nta genzura riraba. Genzura ubu, canke ukoreshe ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Amahitamwo y'urubuga yabitswe.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Akarango k'ububiko katazwi.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Iyo urubuga ruri kuri "Nta karango k'ububiko", nta karango kanyene gashobora kwatswa. Banza uhitemwo umugwi usanzwe canke utwarango twose.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag karatsijwe.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag karazimijwe.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Ibirimwo vyagenzuwe: ibiranga %attributes vy'inyandiko ikungahaye, ikoreshwa %uses ry'utwarango tw'umukoresha.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Raporo ntiyashoboye kubikwa muri %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ukoreshwa</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Hitamwo ikiranga c'ubwoko.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag karemewe muri %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ntikagitangwa muri %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Icateguwe imbere %id cakuweho.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Icateguwe imbere %id cabitswe.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ivyateguwe imbere</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nta kintu canditswe: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Ivyateguwe vyari bisanzwe bivuga ivyo; nta kintu canditswe.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Vyanditswe muri %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Utwarango tw'umukoresha</translation>
+    </message>
+</context>
 </TS>

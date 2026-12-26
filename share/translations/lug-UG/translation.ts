@@ -88625,4 +88625,630 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
         <translation>Oda yo %number efuniddwa. Ebigikwatako biterekebwa nga bisibiddwa; bisome ng'omaze okuyingira: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Zikoleezeddwa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ziggyiddwako</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Mu kibinja ekyabulijjo</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Ekozesebwa mu birimu</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Tekozesebwa</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Buli mbeera</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi ez'enjawulo</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Entegeka eziteekeddwawo</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Entegeka eteekeddwawo kibinja kya miwendo gya bikula bya tagi emu ekiweereddwa erinnya, ng'okulabula. Abalongoosa bagisanga ku mabbali ga tagi; ebiwandiiko ebiterekeddwa bisigaza tagi n'emiwendo gyayo, noolwekyo okuggyawo entegeka tekikyusa kiwandiiko kyonna.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Entegeka za</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Buli mulyango gwa mukutu (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Laga</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Entegeka eziteekeddwawo (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Tagi %tag yokka.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Byonna</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Entegeka eteekeddwawo</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tagi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Emiwendo</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ggyamu</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Tewannabaawo ntegeka eteekeddwawo.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Yongerako oba sikiza entegeka</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Ennamba</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Ennukuta entono, ennamba n'obusaze wansi; ennamba eriwo ejja kusikizibwa.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Akawandiiko</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Ennyinnyonnyola</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Emiwendo gy'ebikula</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value emu ku buli lunyiriri, okugeza variant=warning. Buli muwendo gukeberebwa ku kikula kyagwo.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Kiterekebwa mu content.ini ey'entegeka ezirondeddwa. Ojja kusabibwa okukakasa nti ggwe nga tewannabaawo kiwandiikibwa.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Tereka entegeka</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ebyawandiikiddwa</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Kyaka</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kizikiddwa</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Okusooka okulaba butereevu</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Kiragiddwa ne tempuleeti n'empapula z'emisono eby'omulyango gw'omukutu. Tewali kiterekebwa.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dizayini ya</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Yee</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nedda</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Ebiwandiiko ebiri mu tagi</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Laga okusooka okulaba</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Okusooka okulaba mu mbeera y'ekitangaala</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ekitangaala</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Okusooka okulaba mu mbeera y'ekizikiza</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Ekizikiza</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Ennyinyonnyola y'amakulu</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Ekika ky'oluganda</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Okuva</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Ekifo we kiteekebwa</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>mu lunyiriri</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bbulooka</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>erimu: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Ekibinja ekyabulijjo</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ebivaamu</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Era eterekebwa nga</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Ekisenge ky'okukkiriza</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Yeesigiddwa</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ewandiika HTML etakyusiddwa; okugitereka kyetaaga customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ekikula</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ekika</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Ekyabulijjo</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>kyetaagisa</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Koleeza era ziyiza</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Ggyako ku ntegeka zino</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Koleeza ku ntegeka zino</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Ekikula kya kiraasi</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>kikkiriziddwa</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>tekiweebwayo</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Kkiriza wano</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Tokiwaayo wano</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ekikula kya kiraasi ekitalina lukalala kiweebwa buli tagi y'omukutu. Okulema okuwaayo tagi mu kyo kitandika olukalala lwakyo ne tagi endala omukutu z'ewa.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Kiwandiikiddwa mu content.ini ey'entegeka ezirondeddwa okuyitira mu mulongoosa wa INI, ng'omaze okukakasa nti ggwe.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Obuvunaanyizibwa</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Abalongoosa baweebwa tagi eno singa bumu ku buvunaanyizibwa bwabwe bugibakkiriza lwokka.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Obuvunaanyizibwa tebusalawo tagi ki abalongoosa ze baweebwa (okulonda kw'omukutu kuzikiddwa).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Obuvunaanyizibwa</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Enkola</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Ekkiriza tagi eno</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tagi: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Tewali buvunaanyizibwa bulina nkola ya customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Obuvunaanyizibwa n'enkola</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Tewali ntegeka eteekeddwawo ku tagi eno.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Ddukanya entegeka eziteekeddwawo</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Enkozesa</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Enkozesa %count mu bintu %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Tekozeseddwa mu birimu eby'okukebera okwasembayo.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Tewannabaawo kukebera nkozesa.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Alipoota y'enkozesa</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Enteekateeka n'ebiwandiiko</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Emikutu gy'amawulire</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data n'ebirimu</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Ebyobusuubuzi n'okulanga</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Ebirala</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Etterekero lya tagi ez'enjawulo abalongoosa ze bayingiza mu biwandiiko ebiyooyooteddwa. Koleeza oba ziyiza tagi ku mulyango gw'omukutu, ku kikula kya kiraasi oba ku buvunaanyizibwa; ebirimu ebiterekeddwa bulijjo biragibwa era bisobola okulongoosebwa.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Enkozesa</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Noonya</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Embeera</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sengejja</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ebika by'oluganda</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Byonna (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Tagi %count, ezikoleezeddwa %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Enkozesa okuva ku kukebera okwa %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ekika</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Switi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Era eterekebwa nga %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ekibinja ekyabulijjo</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>yeesigiddwa</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>okukkiriza</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>sikulipiti</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Ziyiza</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Koleeza</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Tewali tagi ekwatagana n'ekisengejja.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Omulyango guno ogw'omukutu tegulina tagi ya tterekero.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Okulonda kw'omukutu</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tagi z'etterekero eziweebwa abalongoosa</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Ekibinja ekyabulijjo ekirondeddwa, ne tagi ezikoleezeddwa oba ezizikiddwa wano</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Buli tagi y'etterekero, okuggyako tagi ezizikiddwa wano</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Tewali tagi ya tterekero</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Waayo abalongoosa tagi zokka obuvunaanyizibwa bwabwe ze bubakkiriza (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tereka</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Tagi ez'enjawulo ebirimu ebifulumiziddwa ze bikozesa. Okukebera kusoma enkyusa eriwo eya buli kiwandiiko ekiyooyooteddwa era tekukyusa kintu kyonna.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Kebera kati</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>enkozesa</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tagi ezikozeseddwa</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ku biwandiiko ebiyooyooteddwa %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>tekimanyiddwa</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ekozesebwa naye nga ezikiddwa</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tagi content.ini z'etannyinyonnyola</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ziragibwa ng'ebiwandiiko bya bulijjo: ekyongerezo ekyaggyibwawo, oba erinnya eryakyuka. Yongerako erinnya eddala oba ennyinyonnyola. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ekozesebwa naye nga ezikiddwa</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ebiterekeddwa bikyalagibwa era bisobola okulongoosebwa; abalongoosa tebakyaweebwa tagi zino ku birimu ebipya byokka. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tagi</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Kyakeberwa %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Ebintu</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>erinnya eddala erya %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>etterekero</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ezikiddwa</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Ebirimu tebikozesa tagi ya njawulo yonna.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Tewannabaawo kukebera. Kebera kati, oba ddusa ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Okulonda kw'omukutu kuterekeddwa.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tagi y'etterekero etemanyiddwa.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Nga "Tewali tagi ya tterekero" elondeddwa ku mukutu tewali tagi esobola kukoleezebwa yokka. Sooka olonde ekibinja ekyabulijjo oba buli tagi.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ekoleezeddwa.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag eziyiziddwa.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Ebirimu bikebereddwa: ebikula by'ebiwandiiko ebiyooyooteddwa %attributes, enkozesa za tagi ez'enjawulo %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Alipoota tesobodde kuterekebwa mu %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Enkozesa</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Londa ekikula kya kiraasi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ekkiriziddwa mu %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag tekyaweebwayo mu %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Entegeka eteekeddwawo %id eggyiddwawo.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Entegeka eteekeddwawo %id eterekeddwa.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Entegeka eziteekeddwawo</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Tewali kiwandiikiddwa: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Entegeka zaali zikyogera dda; tewali kiwandiikiddwa.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Kiwandiikiddwa mu %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi ez'enjawulo</translation>
+    </message>
+</context>
 </TS>

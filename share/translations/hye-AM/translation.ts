@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Ձեր %number պատվերը ստացվել է։ Դրա մանրամասները պահվում են գաղտնագրված. կարդացեք դրանք մուտք գործելուց հետո՝ %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Միացված է</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Անջատված է</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Լռելյայն հավաքածուում</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Օգտագործվում է բովանդակության մեջ</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Չի օգտագործվում</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ցանկացած վիճակ</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Հարմարեցված թեգեր</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Նախադրվածքներ</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Նախադրվածքը մեկ թեգի ատրիբուտների արժեքների անվանված հավաքածու է, օրինակ՝ նախազգուշացման վանդակ։ Խմբագիրները այն գտնում են թեգի կողքին. պահված տեքստը պահպանում է թեգն ու դրա արժեքները, ուստի նախադրվածքի հեռացումը ոչ մի տեքստ չի փոխում։</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Կարգավորումները՝</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Բոլոր կայքի մուտքի կետերը (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Ցույց տալ</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Նախադրվածքներ (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Միայն %tag թեգը։</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Բոլորը</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Նախադրվածք</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Թեգ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Արժեքներ</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Հեռացնել</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Դեռ նախադրվածք չկա։</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ավելացնել կամ փոխարինել նախադրվածքը</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Իդ</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Փոքրատառեր, թվանշաններ և ընդգծման նշաններ. առկա նույնացուցիչը փոխարինվում է։</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Պիտակագիր</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Նկարագրություն</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Ատրիբուտների արժեքներ</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Յուրաքանչյուր տողում մեկ name=value, օրինակ՝ variant=warning։ Յուրաքանչյուր արժեք ստուգվում է իր ատրիբուտի հետ։</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Պահվում է ընտրված կարգավորումների content.ini ֆայլում։ Մինչև որևէ բան գրելը ձեզանից կպահանջվի հաստատել, որ դա դուք եք։</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Պահել նախադրվածքը</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ինչ գրվեց</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Միացված</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Անջատված</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Կենդանի նախադիտում</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Ցուցադրվում է կայքի մուտքի կետի ձևանմուշներով և ոճաթերթերով։ Ոչինչ չի պահվում։</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Դիզայնը՝</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Այո</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ոչ</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Թեգի ներսի տեքստը</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Ցույց տալ նախադիտումը</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Նախադիտում լուսավոր ռեժիմում</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Լուսավոր</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Նախադիտում մուգ ռեժիմում</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Մուգ</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Սահմանում</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Ընտանիք</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Սկսած</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Տեղադրում</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>տողի մեջ</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>բլոկ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>պարունակում է՝ %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Լռելյայն հավաքածու</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Արտածումներ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Պահվում է նաև որպես</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Համաձայնության փոխարինիչ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Վստահելի</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Գրում է հում HTML. պահելու համար անհրաժեշտ է customtag/trusted։</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ատրիբուտ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Տեսակ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Լռելյայն</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>պարտադիր</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Միացնել և անջատել</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Անջատել այս կարգավորումների համար</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Միացնել այս կարգավորումների համար</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Դասի ատրիբուտ</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>թույլատրված է</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>չի առաջարկվում</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Թույլատրել այստեղ</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Այստեղ չառաջարկել</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Առանց ցուցակի դասի ատրիբուտին առաջարկվում են կայքի բոլոր թեգերը։ Դրանում որևէ թեգ չառաջարկելիս ցուցակը սկսվում է կայքի առաջարկած մյուս թեգերով։</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Գրվել է ընտրված կարգավորումների content.ini ֆայլում INI խմբագրիչի միջոցով, այն բանից հետո, երբ հաստատեցիք, որ դա դուք եք։</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Դերեր</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Խմբագիրներին այս թեգն առաջարկվում է միայն այն դեպքում, երբ նրանց դերերից մեկը թույլ է տալիս։</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Դերերը չեն որոշում, թե որ թեգերն են առաջարկվում խմբագիրներին (կայքի համար այդ ընտրությունն անջատված է)։</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Դեր</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Քաղաքականություն</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Տալիս է այս թեգը</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Թեգ՝ %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ոչ մի դեր չունի customtag քաղաքականություն։</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Դերեր և քաղաքականություններ</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Այս թեգի համար նախադրվածք չկա։</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Կառավարել նախադրվածքները</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Օգտագործումներ</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count օգտագործում %objects օբյեկտներում։</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Չի օգտագործվում վերջին սկանավորման բովանդակության մեջ։</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Օգտագործման սկանավորում դեռ չի եղել։</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Օգտագործման հաշվետվություն</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Դասավորություն և տեքստ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Մեդիա</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Տվյալներ և բովանդակություն</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Առևտուր և մարքեթինգ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Այլ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Հարմարեցված թեգերի գրադարան, որոնք խմբագիրները տեղադրում են ձևավորված տեքստի մեջ։ Միացրեք կամ անջատեք թեգը կայքի մուտքի կետի, դասի ատրիբուտի կամ դերի համար. պահված բովանդակությունը միշտ ցուցադրվում է և մնում խմբագրելի։</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Կիրառում</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Որոնել</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Վիճակ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Զտել</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ընտանիքներ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Բոլորը (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count թեգ, %on միացված</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Օգտագործումներ %date օրվա սկանավորումից։</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Տիպ</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Փոխարկիչ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Պահվում է նաև որպես %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>լռելյայն հավաքածու</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>վստահելի</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>համաձայնություն</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>սկրիպտ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Անջատել</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Միացնել</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ոչ մի թեգ չի համապատասխանում զտիչին։</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Այս կայքի մուտքի կետը գրադարանի թեգ չունի։</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Ընտրություններ կայքի համար</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Խմբագիրներին առաջարկվող գրադարանի թեգեր</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Ընտրված լռելյայն հավաքածուն՝ այստեղ միացված և անջատված թեգերով</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Գրադարանի բոլոր թեգերը, բացի այստեղ անջատվածներից</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Գրադարանի ոչ մի թեգ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Խմբագիրներին առաջարկել միայն իրենց դերերի տված թեգերը (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Պահել</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Որ հարմարեցված թեգերն է օգտագործում հրապարակված բովանդակությունը։ Սկանավորումը կարդում է յուրաքանչյուր ձևավորված տեքստի ընթացիկ տարբերակը և ոչինչ չի փոխում։</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Սկանավորել հիմա</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>օգտագործում</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>օգտագործված թեգ</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count ձևավորված տեքստից</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>անհայտ</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>օգտագործվում է, բայց անջատված է</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Թեգեր, որոնք content.ini ֆայլը չի սահմանում</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Դրանք ցուցադրվում են որպես պարզ տեքստ՝ հեռացված ընդլայնում կամ փոխված անուն։ Ավելացրեք փոխանուն կամ սահմանում։ %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Օգտագործվում են, բայց անջատված են</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Պահվածը դեռ ցուցադրվում է և մնում խմբագրելի. խմբագիրներին այս թեգերը պարզապես այլևս չեն առաջարկվում նոր բովանդակության համար։ %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Թեգեր</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Սկանավորվել է %date։</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Օբյեկտներ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag թեգի փոխանունը</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>գրադարան</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>անջատված</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Բովանդակությունը ոչ մի հարմարեցված թեգ չի օգտագործում։</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Սկանավորում դեռ չկա։ Սկանավորեք հիմա կամ գործարկեք ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Կայքի ընտրությունները պահվեցին։</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Գրադարանի անհայտ թեգ։</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Երբ կայքի համար ընտրված է "Գրադարանի ոչ մի թեգ", առանձին թեգ հնարավոր չէ միացնել։ Նախ ընտրեք լռելյայն հավաքածուն կամ բոլոր թեգերը։</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag թեգը միացված է։</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag թեգն անջատված է։</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Բովանդակությունը սկանավորվեց՝ %attributes ձևավորված տեքստի ատրիբուտ, հարմարեցված թեգերի %uses օգտագործում։</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Հաշվետվությունը չհաջողվեց պահել %file ֆայլում։</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Կիրառում</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Ընտրեք դասի ատրիբուտ։</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag թեգը թույլատրված է %attribute ատրիբուտում։</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag թեգն այլևս չի առաջարկվում %attribute ատրիբուտում։</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id նախադրվածքը հեռացվեց։</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id նախադրվածքը պահվեց։</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Նախադրվածքներ</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ոչինչ չգրվեց՝ %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Կարգավորումներն արդեն այդպես էին. ոչինչ չգրվեց։</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Գրվեց %file ֆայլում։</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Հարմարեցված թեգեր</translation>
+    </message>
+</context>
 </TS>

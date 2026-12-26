@@ -90065,4 +90065,630 @@ Vous devrez changer la classe du nœud à l&apos;aide de la fonction d&apos;éch
         <translation>Votre commande %number a été reçue. Ses détails sont conservés chiffrés ; lisez-les après vous être connecté : %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Activée</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Désactivée</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Dans le jeu par défaut</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Utilisée dans le contenu</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Non utilisée</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Tous les états</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Balises personnalisées</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Préréglages</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Un préréglage est un ensemble nommé de valeurs d’attributs d’une balise, comme un encadré d’avertissement. Les rédacteurs le trouvent à côté de la balise ; le texte enregistré conserve la balise et ses valeurs, supprimer un préréglage ne change donc aucun texte.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Paramètres de</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Tous les siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Afficher</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Préréglages (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Uniquement la balise %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tous</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Préréglage</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Balise</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valeurs</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Supprimer</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Aucun préréglage pour le moment.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ajouter ou remplacer un préréglage</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Réf.</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Lettres minuscules, chiffres et traits de soulignement ; un identifiant existant est remplacé.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Libellé</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Texte descriptif</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Valeurs des attributs</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Un name=value par ligne, par exemple variant=warning. Chaque valeur est vérifiée selon son attribut.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Enregistré dans le content.ini des paramètres choisis. Il vous est demandé de confirmer votre identité avant toute écriture.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Enregistrer le préréglage</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ce qui a été écrit</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activé</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Désactivé</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Prévisualisation en direct</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Rendu avec les templates et les feuilles de style du siteaccess. Rien n’est enregistré.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design de</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Oui</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Texte à l’intérieur de la balise</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Afficher la prévisualisation</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Prévisualisation en mode clair</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Clair</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Prévisualisation en mode sombre</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Sombre</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Définition</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Famille</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Depuis</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Emplacement</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>en ligne</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloc</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>contient : %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Jeu par défaut</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Sorties</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Aussi enregistrée sous</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Façade de consentement</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>De confiance</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Écrit du HTML brut ; l’enregistrer nécessite customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Genre de valeur</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Par défaut</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obligatoire</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Activer et désactiver</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Désactiver pour ces paramètres</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Activer pour ces paramètres</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Attribut de classe</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>autorisée</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>non proposée</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Autoriser ici</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ne pas proposer ici</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Un attribut de classe sans liste se voit proposer toutes les balises du site. Ne pas y proposer une balise démarre sa liste avec les autres balises proposées par le site.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Écrit dans le content.ini des paramètres choisis au moyen de l’éditeur INI, après confirmation de votre identité.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rôles</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Cette balise n’est proposée aux rédacteurs que si l’un de leurs rôles l’accorde.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Les rôles ne décident pas des balises proposées aux rédacteurs (l’option du site est désactivée).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rôle</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Règle</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Accorde cette balise</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Balise : %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Aucun rôle n’a de règle customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rôles et règles</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Aucun préréglage pour cette balise.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Gérer les préréglages</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Utilisations</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count utilisations dans %objects objets.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Non utilisée dans le contenu de la dernière analyse.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Aucune analyse d’utilisation pour le moment.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Rapport d’utilisation</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Mise en page et texte</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Médias</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Données et contenu</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Commerce et marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Autre</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>La bibliothèque de balises personnalisées que les rédacteurs insèrent dans le texte enrichi. Activez ou désactivez une balise pour un siteaccess, un attribut de classe ou un rôle ; le contenu enregistré s’affiche toujours et reste modifiable.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Utilisation</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Rechercher</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>État</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrer</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familles</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Toutes (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count balises, dont %on activées</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Utilisations d’après l’analyse du %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Nature</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Interrupteur</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Aussi enregistrée sous %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>jeu par défaut</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>de confiance</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>consentement</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Désactiver</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activer</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Aucune balise ne correspond au filtre.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Ce siteaccess n’a aucune balise de la bibliothèque.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Choix pour le site</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Balises de la bibliothèque proposées aux rédacteurs</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Le jeu par défaut sélectionné, avec les balises activées et désactivées ici</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Toutes les balises de la bibliothèque, sauf celles désactivées ici</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Aucune balise de la bibliothèque</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Proposer aux rédacteurs uniquement les balises accordées par leurs rôles (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Enregistrer</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Quelles balises personnalisées le contenu publié utilise. L’analyse lit la version actuelle de chaque texte enrichi et ne modifie rien.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Analyser maintenant</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>utilisations</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>balises utilisées</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>sur %count textes enrichis</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>inconnues</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>utilisées mais désactivées</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Balises que content.ini ne définit pas</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Elles s’affichent comme du texte brut : une extension supprimée ou un nom qui a changé. Ajoutez un alias ou la définition. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Utilisées mais désactivées</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ce qui est enregistré s’affiche toujours et reste modifiable ; les rédacteurs ne se voient simplement plus proposer ces balises pour du nouveau contenu. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Balises</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Analysé le %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objets</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias de %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliothèque</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>désactivée</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Le contenu n’utilise aucune balise personnalisée.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Aucune analyse pour le moment. Analysez maintenant ou exécutez ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Les choix pour le site ont été enregistrés.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Balise de bibliothèque inconnue.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Avec « Aucune balise de la bibliothèque » pour le site, aucune balise ne peut être activée seule. Choisissez d’abord le jeu par défaut ou toutes les balises.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag est activée.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag est désactivée.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Le contenu a été analysé : %attributes attributs de texte enrichi, %uses utilisations de balises personnalisées.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Le rapport n’a pas pu être conservé dans %file.</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Choisissez un attribut de classe.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag est autorisée dans %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag n’est plus proposée dans %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Le préréglage %id a été supprimé.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Le préréglage %id a été enregistré.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Préréglages enregistrés</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Rien n’a été écrit : %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Les paramètres l’indiquaient déjà ; rien n’a été écrit.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Écrit dans %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Balises personnalisées</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Usage</translation>
+    </message>
+</context>
 </TS>

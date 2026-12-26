@@ -88597,4 +88597,630 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
         <translation>Ne jerure %number oñemog̃uahẽ. Imba'emimi oñeñongatu ñembokañymbyrépe; emoñe'ẽ eike rire: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Ojemyandy</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ojembogue</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Aty ijypykuévape</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Ojepuru tetepýpe</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ndojepurúi</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Opaite teko</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Techaukaha ojejapóva ijehegui</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ñemboheko ojejapopyréva</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ñemboheko ojejapopyréva ha'e peteĩ techaukaha atrivúto repy aty héra oguerekóva, techapyrã kyhyjerã kyta. Mbosako'ihára ojuhu techaukaha ykére; moñe'ẽrã oñeñongatúva oguereko gueteri techaukaha ha irepy, upévare eipe'ávo peteĩ ñemboheko ndoikoe mo'ãi mba'eveichagua moñe'ẽrã.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Ñemboheko mba'éva</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Opaite siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Ehechauka</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ñemboheko ojejapopyréva (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Techaukaha %tag añoite.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Opavave</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Ñemboheko peteĩva</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Techaukaha</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Repykuéra</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eipe'a</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ndaipóri gueteri ñemboheko ojejapopyréva.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Embojoapy térã emyengovia peteĩ ñemboheko</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Kuaaha</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Tai michĩ, papapy ha líña iguýpe; kuaaukaha oĩmava oñemyengovia.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Teramoĩ</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Myesakã</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Atrivúto repykuéra</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Peteĩ name=value peteĩteĩ líñape, techapyrã variant=warning. Opa repy ojehecha iatrivúto rupi.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Oñeñongatu content.ini ñemboheko ojeporavóva pegua. Ojejeruréta ndéve emoañete haguã nde ha'eha ojehai mboyve mba'eve.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Eñongatu ñemboheko</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Mba'épa ojehai</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Hendy</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ogue</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Jehecha ypy ko'ag̃aitéva</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Ojehechauka siteaccess tembiecharã ha estílo kuatia rupive. Ndoñeñongatúi mba'eve.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Ta'ãngarupi mba'éva</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Héẽ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nahániri</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Moñe'ẽrã techaukaha ryepýpe</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Ehechauka jehecha ypy</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Jehecha ypy tesakãme</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Hesakãva</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Jehecha ypy pytũme</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Iñypytũva</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Myesakãha</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Ogaygua</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Guive</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Tenda</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>líña ryepýpe</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>pehẽ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>oguereko: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Aty ijypykuéva</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ñesẽ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Oñeñongatu avei péicha</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Ñemoneĩ rova</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Ojejeroviáva</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ohai HTML haimete; oñeñongatu haguã ojeipota customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atrivúto</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ichagua</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Ijypykuéva</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>tekotevẽva</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Emyandy ha embogue</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Embogue ko'ã ñemboheko peg̃uarã</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Emyandy ko'ã ñemboheko peg̃uarã</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klase atrivúto</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>oñemoneĩva</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>noñekuave'ẽi</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Emoneĩ ko'ápe</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ani ekuave'ẽ ko'ápe</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Klase atrivúto lísta'ỹvape oñekuave'ẽ opaite techaukaha tenda pegua. Peteĩ techaukaha noñekuave'ẽirõ upépe, ilísta oñepyrũ ambue techaukaha tenda okuave'ẽva ndive.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Ojehai content.ini ñemboheko ojeporavóva peguápe INI mbosako'iha rupive, emoañete rire nde ha'eha.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Tembiapokuéra</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Mbosako'ihárape oñekuave'ẽ ko techaukaha peteĩ itembiapo omoneĩramo añoite.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Tembiapo ndoiporavói mba'e techaukahápa oñekuave'ẽta mbosako'ihárape (tenda jeporavo ogue).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Tembiapo</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Póliza</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Ome'ẽ ko techaukaha</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Techaukaha: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ni peteĩ tembiapo ndoguerekói customtag póliza.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Tembiapo ha pólizakuéra</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Ndaipóri ñemboheko ko techaukaha peg̃uarã.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Eñangareko ñemboheko rehe</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Jepuru</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count jepuru %objects mba'épe.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ndojepurúi jesareko paha tetepýpe.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Ndaipóri gueteri jepuru jesareko.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Jepuru marandu</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Ñemohenda ha moñe'ẽrã</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Ta'ãngamýi ha ambue</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Mba'ekuaarã ha tetepy</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Ñemu ha ñemoherakuã</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Ambuéva</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Techaukaha ojejapóva ijehegui renda, mbosako'ihára omoĩva moñe'ẽrã porã ryepýpe. Emyandy térã embogue peteĩ techaukaha siteaccess, klase atrivúto térã tembiapo peg̃uarã; tetepy oñeñongatúva ojehechauka meme ha ikatu gueteri oñemyatyrõ.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Jepuru reko</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Heka</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Teko</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Embogua</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ogayguakuéra</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Opaite (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count techaukaha, %on hendy</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Jepuru jesareko %date guive.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Mba'e reko</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Mbogueha</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Oñeñongatu avei %aliases ramo</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>aty ijypykuéva</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ojejeroviáva</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ñemoneĩ</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>iskrípto</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Embogue</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Emyandy</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ni peteĩ techaukaha ndojojái mbogua ndive.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Ko siteaccess ndoguerekói techaukaha renda pegua.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Jeporavo tenda peg̃uarã</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Techaukaha renda pegua oñekuave'ẽva mbosako'ihárape</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Aty ijypykuéva ojeporavopyréva, umi techaukaha ojemyandy ha ojembogue va'ekue ko'ápe ndive</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Opaite techaukaha renda pegua, umi ojembogue va'ekue ko'ápe'ỹre</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ni peteĩ techaukaha renda pegua</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ekuave'ẽ mbosako'ihárape umi techaukaha itembiapo ome'ẽva añoite (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Eñongatu</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Mba'e techaukaha ojejapóva ijehegui oipuru tetepy oñeherakuãva. Jesareko omoñe'ẽ opa moñe'ẽrã porã peteĩchagua ko'ag̃agua ha nomoambuéi mba'eve.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Ehecha ko'ag̃a</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>jepuru</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>techaukaha ojepurúva</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count moñe'ẽrã porã apytégui</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ojekuaa'ỹva</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ojepuru ha katu ogue</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Techaukaha content.ini nomyesakãiva</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ojehechauka moñe'ẽrã nandíramo: jepysokue ojepe'a va'ekue, térã téra iñambue va'ekue. Embojoapy téra joapy térã myesakãha. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ojepuru ha katu ogue</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Oñeñongatúva ojehechauka gueteri ha ikatu oñemyatyrõ; ko'ã techaukaha noñekuave'ẽvéima mbosako'ihárape tetepy pyahu peg̃uarã añoite. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Techaukahakuéra</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Ojehecha %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Mba'eita</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag réra joapy</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>arandukaty</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ogue</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Tetepy ndoipurúi mba'eveichagua techaukaha ojejapóva ijehegui.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Ndaipóri gueteri jesareko. Ehecha ko'ag̃a, térã emoñepyrũ ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Tenda jeporavo oñeñongatu.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Techaukaha renda pegua ojekuaa'ỹva.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Tendápe oĩramo "Ni peteĩ techaukaha renda pegua" ndaikatúi oñemyandy peteĩ techaukaha año. Eiporavo raẽ aty ijypykuéva térã opaite techaukaha.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ojemyandy.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ojembogue.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Tetepy ojehecha: %attributes moñe'ẽrã porã atrivúto, %uses techaukaha ojejapóva ijehegui jepuru.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Marandu ndaikatúi oñeñongatu %file ryepýpe.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Mba'éichapa ojepuru</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Eiporavo peteĩ klase atrivúto.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag oñemoneĩ %attribute ryepýpe.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag noñekuave'ẽvéima %attribute ryepýpe.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Ñemboheko %id ojepe'a.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Ñemboheko %id oñeñongatu.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ñemboheko oñeñongatúva</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ndojehaíri mba'eve: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Ñemboheko he'íma upéicha; ndojehaíri mba'eve.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Ojehai %file ryepýpe.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Techaukaha ojejapóva ijehegui</translation>
+    </message>
+</context>
 </TS>

@@ -88625,4 +88625,630 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
         <translation>%number mañakuyniykiqa chaskisqañam. Sut'inchayninkunaqa pakasqa waqaychasqa; yaykuspa ñawinchay: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Rawrachisqa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wañuchisqa</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Ñawpaqmanta huñupi</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Ukhunpi llamk'achisqa</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Mana llamk'achisqa</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Llapan imaynakay</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ruwasqa unanchakuna</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ñawpaq churasqakuna</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ñawpaq churasqaqa huk unanchapa kaqnin chaninkunap sutiyuq huñunmi, imaynan yuyachiy kuchu hina. Hukchaqkunaqa unancha ladopi tarinku; waqaychasqa qillqaqa unanchata chaninkunatawan hap'in, chaymi ñawpaq churasqata hurquyqa mana ima qillqatapas t'ikranchu.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Allichaykuna</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Llapan web yaykuna (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Rikuchiy</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ñawpaq churasqakuna (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Unancha %tag chayllan.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Llapan</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Ñawpaq churasqa</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Unancha</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Chanikuna</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Hurquy</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Manaraq ñawpaq churasqa kanchu.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ñawpaq churasqata yapay utaq rantiy</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Uchuy qillqakuna, yupaykuna, uray siq'i; kaq id rantisqa kanqa.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Sutichana</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Sut'ichay</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Kaqnin chanikuna</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Sapa siq'ipi huk name=value, ahinataq variant=warning. Sapa chani kaqninwan qhawasqa.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Akllasqa allichaykunap content.ini nisqapi waqaychakun. Manaraq ima qillqakuchkaptinqa, pi kasqaykita takyachinayki mañakunqa.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Ñawpaq churasqata waqaychay</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ima qillqasqa karqan</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Rawraq</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Wañusqa</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Kawsaq ñawpaq qhaway</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Web yaykunap plantillankunawan, ñawinchaykunawan rikuchisqa. Mana imapas waqaychasqachu.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Siq'iynin</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Arí</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Mana</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Unancha ukhupi qillqa</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Ñawpaq qhawayta rikuchiy</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>K'ancha imaynapi ñawpaq qhaway</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>K'anchaq</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Tutayaq imaynapi ñawpaq qhaway</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tutayaq</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Riqsichiy</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Ayllu</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Kaymanta</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Maypi kasqan</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>siq'i ukhupi</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bluki</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ukhunpi: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Ñawpaqmanta huñu</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Lluqsiykuna</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Kay hinatapas waqaychasqa</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Arí niy qhatana</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Iñisqa</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Chawa HTML qillqan; waqaychaypaq customtag/trusted munakun.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Kaqnin</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Laya</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Ñawpaqmanta</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>munakun</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Rawrachiy, wañuchiy</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Kay allichaykunapaq wañuchiy</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Kay allichaykunapaq rawrachiy</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>T'aqap kaqnin</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>saqisqa</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>mana qusqachu</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Kaypi saqiy</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Kaypi ama quychu</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Mana sinruyuq t'aqa kaqninman web sitiopa llapan unanchankuna qusqa. Huk unanchata mana quspaqa, sinrunqa sitiopa huk unanchakunawan qallarin.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Pi kasqaykita takyachispa qhipa, INI hukchaqwan akllasqa allichaykunap content.ini nisqapi qillqakun.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Ruwanakuna</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Kay unanchaqa hukchaqkunaman qusqa kanqa huk ruwanan saqiptin chayllam.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Ruwanakunaqa mayqin unanchakuna hukchaqkunaman qusqa kasqanta mana akllanchu (sitiopaq chay akllay wañusqa).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Ruwana</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Kamachikuy</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Kay unanchata saqin</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Unancha: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Manan mayqin ruwanapas customtag kamachikuyniyuqchu.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Ruwanakuna, kamachikuykuna</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Kay unanchapaq mana ñawpaq churasqa kanchu.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Ñawpaq churasqakunata kamachiy</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Llamk'achiykuna</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects objetukunapi %count llamk'achiy.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Qhipa maskaypa ukhunpiqa mana llamk'achisqachu.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Manaraq llamk'achiy maskay kanchu.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Llamk'achiy willakuy</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Churanakuy, qillqa</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Uyarina qhawanakuna</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Willakuykuna, ukhun</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Qhatuy, riqsichiy</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Huk</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Ruwasqa unanchakunap qillqa wasinmi, hukchaqkuna sumaq qillqaman churanku. Web yaykunapaq, t'aqa kaqninpaq utaq ruwanapaq unanchata rawrachiy utaq wañuchiy; waqaychasqa ukhunqa sapa kuti rikukun, hukchayta atikun.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Llamk'achiy</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Maskay</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Imaynakay</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Suysuy</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ayllukuna</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Llapan (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count unancha, %on rawrachisqa</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Llamk'achiykuna %date maskaymanta.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ima laya</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>T'ikray</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases hinatapas waqaychasqa</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ñawpaqmanta huñu</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>iñisqa</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>arí niy</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>iskript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Wañuchiy</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Rawrachiy</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Manan mayqin unanchapas suysuyman tupanchu.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Kay web yaykunaqa mana qillqa wasi unanchayuqchu.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Sitiopaq akllaykuna</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Hukchaqkunaman qusqa qillqa wasi unanchakuna</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Akllasqa ñawpaqmanta huñu, kaypi rawrachisqa wañuchisqa unanchakunayuq</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Llapan qillqa wasi unancha, kaypi wañuchisqakunata mana churaspa</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Mana ima qillqa wasi unanchapas</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Hukchaqkunaman ruwananku saqisqan unanchakunallata quy (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Waqaychay</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Mayqin ruwasqa unanchakunatam mast'arisqa ukhun llamk'achin. Maskayqa sapa sumaq qillqap kunan versiyunninta ñawinchan, mana imatapas t'ikranchu.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Kunan maskay</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>llamk'achiy</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>llamk'achisqa unanchakuna</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count sumaq qillqakunamanta</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>mana riqsisqa</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>llamk'achisqa ichaqa wañuchisqa</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini mana riqsichisqan unanchakuna</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ch'uya qillqa hina rikukunku: hurqusqa yapakuq, utaq t'ikrasqa suti. Huk sutita utaq riqsichiyta yapay. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Llamk'achisqa ichaqa wañuchisqa</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Waqaychasqaqa rikukuchkanraq, hukchayta atikunraq; musuq ukhunpaqllam hukchaqkunaman kay unanchakuna mana qusqachu. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Unanchakuna</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Maskasqa %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objetukuna</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag huk sutin</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>qillqa wasi</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>wañuchisqa</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Ukhunqa manan ruwasqa unanchata llamk'achinchu.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Manaraq maskasqachu. Kunan maskay, utaq ./console exp:customtag:scan --save purichiy.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Sitiopaq akllaykuna waqaychasqa.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Mana riqsisqa qillqa wasi unancha.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Sitiopaq "Mana ima qillqa wasi unanchapas" kaptinqa, manan sapallan unanchata rawrachiyta atikunchu. Ñawpaqta ñawpaqmanta huñuta utaq llapan unanchata akllay.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag rawrachisqa.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag wañuchisqa.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Ukhun maskasqa: %attributes sumaq qillqa kaqnin, ruwasqa unanchakunap %uses llamk'achiy.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Willakuyqa %file nisqapi mana waqaychayta atikurqanchu.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Llamk'ayninkuna</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Huk t'aqa kaqninta akllay.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag %attribute ukhupi saqisqa.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag %attribute ukhupi manañan qusqachu.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Ñawpaq churasqa %id hurqusqa.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Ñawpaq churasqa %id waqaychasqa.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ñawpaq churasqakuna</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Mana imapas qillqasqachu: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Allichaykunaqa ñawpaqmantaña chayta nin; mana imapas qillqasqachu.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file nisqapi qillqasqa.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ruwasqa unanchakuna</translation>
+    </message>
+</context>
 </TS>

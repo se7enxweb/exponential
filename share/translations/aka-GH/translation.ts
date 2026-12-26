@@ -88625,4 +88625,630 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
         <translation>Yɛanya w'ahyɛdeɛ %number. Wɔahintaw ne nsɛm mu de asie; kɔ mu na kenkan: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Wɔasɔ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wɔadum</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Ɛwɔ deɛ ɛwɔ hɔ dada no mu</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Wɔde adi dwuma wɔ emu nsɛm mu</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Wɔmfa nni dwuma</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Tebea biara</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Custom nsɛnkyerɛnne</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Nhyehyɛeɛ a wɔasiesie</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Nhyehyɛeɛ a wɔasiesie yɛ nsɛnkyerɛnne baako su ahodoɔ a wɔato din, te sɛ kɔkɔbɔ adaka. Asesafoɔ hu no wɔ nsɛnkyerɛnne no nkyɛn; nsɛm a wɔakora no kura nsɛnkyerɛnne no ne ne su, enti sɛ woyi nhyehyɛeɛ bi fi mu a, nsɛm biara nsesa.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Nhyehyɛeɛ a ɛfa</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Wɛbsaet kwan biara (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Kyerɛ</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Nhyehyɛeɛ a wɔasiesie (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Nsɛnkyerɛnne %tag nko ara.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ne nyinaa</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Nhyehyɛeɛ</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Nsɛnkyerɛ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Bo ahodoɔ</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Yi fi mu</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Nhyehyɛeɛ biara nni hɔ.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Fa nhyehyɛeɛ ka ho anaa sesa</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Nkyerɛwde nketewa, nɔma ne nsensaneɛ a ɛwɔ ase; wɔde foforɔ besi ID a ɛwɔ hɔ dada anan.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Din</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Nkyerɛkyerɛmu</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Su bo ahodoɔ</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value baako wɔ nsensanee biara so, sɛ nhwɛsoɔ variant=warning. Wɔhwɛ bo biara de toto ne su ho.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Wɔkora no wɔ content.ini a ɛfa nhyehyɛeɛ a wɔapaw no mu. Wɔbɛbisa wo sɛ si so dua sɛ ɛyɛ wo ansa na wɔakyerɛw biribiara.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Kora nhyehyɛeɛ no</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Deɛ wɔakyerɛw</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Sɔ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dum</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Hwɛ kane tẽẽ</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Wɔde wɛbsaet kwan no nhwɛsoɔ ne style sheets na ɛkyerɛ. Wɔnkora biribiara.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Nhyehyɛeɛ su a ɛfa</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Aane</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Daabi</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Nsɛm a ɛwɔ nsɛnkyerɛnne no mu</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Kyerɛ hwɛ kane no</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Hwɛ kane wɔ hann tebea mu</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Hann</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Hwɛ kane wɔ sum tebea mu</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Sum</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Nkyerɛaseɛ</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Abusua</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Ɛfiri</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Baabi a ɛda</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>nsensan mu</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blɔk</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ɛkura: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Nea ɛwɔ hɔ dada</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Nea ɛfi mu ba</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Wɔakora no sɛ nso</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Mpene facade</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Wɔgye di</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ɛkyerɛw HTML sɛnea ɛte; sɛ wobɛkora a, ɛhia customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Su</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Suban</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Dada deɛ</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ɛho hia</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Sɔ na dum</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Dum ma nhyehyɛeɛ yi</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Sɔ ma nhyehyɛeɛ yi</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Kuo su</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>wɔama ho kwan</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>wɔmfa mma</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Ma ho kwan wɔ ha</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Mfa mma wɔ ha</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Kuo su a enni list no, wɔde wɛbsaet no nsɛnkyerɛnne nyinaa ma no. Sɛ wode nsɛnkyerɛnne bi amma wɔ mu a, ne list fi ase ne nsɛnkyerɛnne foforɔ a wɛbsaet no de ma.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>INI sesa adwinnadeɛ no na ɛkyerɛw no wɔ content.ini a ɛfa nhyehyɛeɛ a wɔapaw mu, berɛ a woasi so dua sɛ ɛyɛ wo.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Dwumadie ahodoɔ</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Wɔde nsɛnkyerɛnne yi ma asesafoɔ berɛ a wɔn dwumadie no baako ma ho kwan nko ara.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Dwumadie no nkyerɛ nsɛnkyerɛnne a wɔde ma asesafoɔ (paw a ɛfa wɛbsaet no adum).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Dwumadie</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Nhyehyɛeɛ mmara</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Ɛma nsɛnkyerɛnne yi ho kwan</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Nsɛnkyerɛnne: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Dwumadie biara nni customtag nhyehyɛeɛ mmara.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Dwumadie ne nhyehyɛeɛ mmara</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Nhyehyɛeɛ biara nni hɔ ma nsɛnkyerɛnne yi.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Hwɛ nhyehyɛeɛ ahodoɔ no so</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Dwumadie mpɛn</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Wɔde adi dwuma mpɛn %count wɔ nneɛma %objects mu.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Wɔmfa nni dwuma wɔ nhwehwɛmu a etwa to no emu nsɛm mu.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Dwumadie nhwehwɛmu biara nni hɔ.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Dwumadie amanneɛbɔ</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Krataafa nhyehyɛeɛ ne nsɛm</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Nsɛmma</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data ne emu nsɛm</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Aguadi ne dawubɔ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Afoforɔ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Custom nsɛnkyerɛnne a asesafoɔ de hyɛ nsɛm a ɛwɔ su mu no korabea. Sɔ anaa dum nsɛnkyerɛnne ma wɛbsaet kwan, kuo su anaa dwumadie; emu nsɛm a wɔakora no da so kyerɛ na wotumi sesa.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Dwumadie</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Hwehwɛ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tebea</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Twa so</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Abusua ahodoɔ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Ne nyinaa (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count nsɛnkyerɛnne, %on na wɔasɔ</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Dwumadie a ɛfiri %date nhwehwɛmu no mu.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ahodoɔ</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Sɔ/Dum</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Wɔakora no nso sɛ %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>deɛ ɛwɔ hɔ dada</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>wɔgye di</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>mpene</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Dum</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Sɔ</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Nsɛnkyerɛnne biara ne twa so no nhyia.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Wɛbsaet kwan yi nni korabea nsɛnkyerɛnne biara.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Paw a ɛfa wɛbsaet no ho</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Korabea nsɛnkyerɛnne a wɔde ma asesafoɔ</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Nhyehyɛeɛ dada a wɔayiyi, ne nsɛnkyerɛnne a wɔasɔ ne nea wɔadum wɔ ha</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Korabea nsɛnkyerɛnne nyinaa, gye nea wɔadum wɔ ha</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Korabea nsɛnkyerɛnne biara nni hɔ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Fa nsɛnkyerɛnne a asesafoɔ dwumadie ma ho kwan nko ara ma wɔn (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kora</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Custom nsɛnkyerɛnne a emu nsɛm a wɔatintim de di dwuma. Nhwehwɛmu no kenkan nsɛm biara nsakraeɛ a ɛwɔ hɔ seesei na ɛnsesa hwee.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Hwehwɛ mu seesei</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>mpɛn</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>nsɛnkyerɛnne a wɔde adi dwuma</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>wɔ nsɛm %count mu</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>wɔnnim</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>wɔde di dwuma nanso wɔadum</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Nsɛnkyerɛnne a content.ini nkyerɛ aseɛ</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ɛkyerɛ sɛ nsɛm kɛkɛ: ntrɛmu a wɔayi fi hɔ, anaa din a asesa. Fa din foforɔ anaa nkyerɛaseɛ no ka ho. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Wɔde di dwuma nanso wɔadum</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Nea wɔakora no da so kyerɛ na wotumi sesa; wɔnfa nsɛnkyerɛnne yi mma asesafoɔ bio wɔ emu nsɛm foforɔ mu. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Nsɛnkyerɛnne</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Wɔhwehwɛɛ mu %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Nneɛma</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag din foforɔ</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>korabea</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>wɔadum</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Emu nsɛm no mfa custom nsɛnkyerɛnne biara nni dwuma.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Nhwehwɛmu biara nni hɔ. Hwehwɛ mu seesei, anaa ma ./console exp:customtag:scan --save nkɔ so.</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Wɔakora paw a ɛfa wɛbsaet no ho.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Korabea nsɛnkyerɛnne a wɔnnim.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Sɛ “Korabea nsɛnkyerɛnne biara nni hɔ” wɔ wɛbsaet no a, wontumi nsɔ nsɛnkyerɛnne baako pɛ. Di kan paw deɛ ɛwɔ hɔ dada anaa nsɛnkyerɛnne nyinaa.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Wɔasɔ %tag .</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Wɔadum %tag .</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Wɔahwehwɛ emu nsɛm no mu: nsɛm su %attributes , custom nsɛnkyerɛnne dwumadie %uses .</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Wɔantumi ankora amanneɛbɔ no wɔ %file mu.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Sɛnea wɔde di dwuma</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Paw kuo su bi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Wɔama %tag ho kwan wɔ %attribute mu.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Wɔmfa %tag mma bio wɔ %attribute mu.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Wɔayi nhyehyɛeɛ %id afi mu.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Wɔakora nhyehyɛeɛ %id .</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Nhyehyɛeɛ ahodoɔ</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Wɔankyerɛw biribiara: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Nhyehyɛeɛ no aka saa dada; wɔankyerɛw biribiara.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Wɔakyerɛw akɔ %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Nsɛnkyerɛnne soronko</translation>
+    </message>
+</context>
 </TS>

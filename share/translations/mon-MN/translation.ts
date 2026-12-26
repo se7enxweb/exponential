@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Таны %number захиалгыг хүлээн авлаа. Дэлгэрэнгүйг шифрлэж хадгалсан; нэвтэрсний дараа уншина уу: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Асаасан</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Унтраасан</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Өгөгдмөл багцад</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Агуулгад ашигласан</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ашиглаагүй</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Бүх төлөв</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Тусгай шошго</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Урьдчилсан тохиргоонууд</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Урьдчилсан тохиргоо гэдэг нь нэг шошгоны атрибутын утгуудын нэрлэсэн багц, жишээ нь анхааруулгын хайрцаг. Засварлагчид үүнийг шошгоны хажуугаас олно; хадгалсан текст шошго болон түүний утгуудыг хадгалдаг тул урьдчилсан тохиргоог хасахад ямар ч текст өөрчлөгдөхгүй.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Тохиргоо:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Бүх сайтын хандалт (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Харуулах</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Урьдчилсан тохиргоонууд (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Зөвхөн %tag шошго.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Бүгд</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Урьдчилсан тохиргоо</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Шошго</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Утгууд</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Хасах</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Урьдчилсан тохиргоо хараахан алга.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Урьдчилсан тохиргоо нэмэх эсвэл солих</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Дугаар</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Жижиг үсэг, тоо, доогуур зураас; байгаа дугаарыг солино.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Шошгын нэр</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Тайлбар</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Атрибутын утгууд</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Мөр бүрт нэг name=value, жишээ нь variant=warning. Утга бүрийг түүний атрибутаар шалгана.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Сонгосон тохиргооны content.ini файлд хадгална. Юм бичихээс өмнө та мөн болохоо баталгаажуулахыг шаардана.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Урьдчилсан тохиргоог хадгалах</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Юу бичигдсэн</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Идэвхтэй</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Идэвхгүй</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Шууд урьдчилан харах</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Сайтын хандалтын загвар болон хэв маягийн файлуудаар дүрсэлсэн. Юу ч хадгалахгүй.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Дизайн:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Тийм</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Үгүй</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Шошгоны доторх текст</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Урьдчилан харахыг үзүүлэх</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Цайвар горимд урьдчилан харах</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Цайвар</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Бараан горимд урьдчилан харах</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Бараан</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Тодорхойлолт</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Бүлгэм</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Хэзээнээс</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Байрлал</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>мөрөнд</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>блок</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>агуулна: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Өгөгдмөл багц</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Гаралтууд</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Мөн дараах нэрээр хадгалдаг</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Зөвшөөрлийн халхавч</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Итгэмжлэгдсэн</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Боловсруулаагүй HTML бичнэ; хадгалахад customtag/trusted шаардлагатай.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Төрөл</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Өгөгдмөл</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>заавал</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Асаах ба унтраах</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Эдгээр тохиргоонд унтраах</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Эдгээр тохиргоонд асаах</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Ангийн атрибут</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>зөвшөөрсөн</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>санал болгохгүй</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Энд зөвшөөрөх</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Энд санал болгохгүй</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Жагсаалтгүй ангийн атрибутад сайтын бүх шошгыг санал болгоно. Түүнд нэг шошгыг санал болгохгүй бол жагсаалт нь сайтын санал болгодог бусад шошгоор эхэлнэ.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Та мөн болохоо баталгаажуулсны дараа INI засварлагчаар сонгосон тохиргооны content.ini файлд бичсэн.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Үүргүүд</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Засварлагчийн аль нэг үүрэг зөвшөөрсөн үед л энэ шошгыг санал болгоно.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Засварлагчид ямар шошго санал болгохыг үүрэг шийдэхгүй (сайтын энэ сонголт унтраалттай).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Үүрэг</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Бодлого</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Энэ шошгыг зөвшөөрнө</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Шошго: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ямар ч үүрэгт customtag бодлого алга.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Үүрэг ба бодлого</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Энэ шошгод урьдчилсан тохиргоо алга.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Урьдчилсан тохиргоог удирдах</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Хэрэглээ</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects объектод %count удаа ашигласан.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Сүүлийн шалгалтын агуулгад ашиглаагүй.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Хэрэглээний шалгалт хараахан хийгээгүй.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Хэрэглээний тайлан</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Зохион байгуулалт ба текст</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Медиа</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Өгөгдөл ба агуулга</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Худалдаа ба маркетинг</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Бусад</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Засварлагчид баяжуулсан текстэд оруулдаг тусгай шошгоны сан. Сайтын хандалт, ангийн атрибут эсвэл үүрэгт шошгыг асааж унтраана; хадгалсан агуулга үргэлж харагдаж, засах боломжтой хэвээр байна.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Хэрэглээний байдал</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Хайх</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Төлөв</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Шүүх</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Бүлгэмүүд</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Бүгд (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count шошго, %on асаалттай</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date -ны шалгалтаас гарсан хэрэглээ.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Ангилал</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Сэлгүүр</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Мөн %aliases нэрээр хадгалдаг</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>өгөгдмөл багц</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>итгэмжлэгдсэн</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>зөвшөөрөл</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>скрипт</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Унтраах</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Асаах</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Шүүлтүүрт тохирох шошго алга.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Энэ сайтын хандалтад сангийн шошго алга.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Сайтын сонголтууд</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Засварлагчдад санал болгох сангийн шошгонууд</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Сонгож бүрдүүлсэн өгөгдмөл багц, энд асааж унтраасан шошготой</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Энд унтраасныг эс тооцвол сангийн бүх шошго</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Сангийн шошго огт үгүй</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Засварлагчдад зөвхөн үүрэг нь зөвшөөрсөн шошгыг санал болгох (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Хадгалах</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Нийтэлсэн агуулга ямар тусгай шошго ашигладаг вэ. Шалгалт нь баяжуулсан текст бүрийн одоогийн хувилбарыг уншиж, юу ч өөрчлөхгүй.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Одоо шалгах</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>удаа ашигласан</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ашигласан шошго</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count баяжуулсан текстээс</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>тодорхойгүй</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ашиглагдаж байгаа ч унтраалттай</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini тодорхойлоогүй шошгонууд</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Эдгээр нь энгийн текстээр харагдана: хасагдсан өргөтгөл эсвэл өөрчлөгдсөн нэр. Өөр нэр эсвэл тодорхойлолт нэмнэ үү. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ашиглагдаж байгаа ч унтраалттай</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Хадгалсан зүйл харагдсаар, засах боломжтой хэвээр; зөвхөн шинэ агуулгад эдгээр шошгыг засварлагчдад санал болгохоо больсон. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Шошгонууд</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date -нд шалгасан.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Объектууд</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag -ын өөр нэр</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>сан</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>унтраасан</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Агуулга ямар ч тусгай шошго ашиглаагүй.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Шалгалт хараахан алга. Одоо шалгах эсвэл ./console exp:customtag:scan --save ажиллуулна уу.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Сайтын сонголтуудыг хадгаллаа.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Сангийн үл мэдэх шошго.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Сайтад "Сангийн шошго огт үгүй" сонгосон үед нэг шошгыг дангаар асаах боломжгүй. Эхлээд өгөгдмөл багц эсвэл бүх шошгыг сонгоно уу.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag асаалттай боллоо.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag унтраалттай боллоо.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Агуулгыг шалгалаа: %attributes баяжуулсан текстийн атрибут, тусгай шошгоны %uses хэрэглээ.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Тайланг %file файлд хадгалж чадсангүй.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ашиглах заавар</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Ангийн атрибут сонгоно уу.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag шошгыг %attribute -д зөвшөөрлөө.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag шошгыг %attribute -д санал болгохоо больсон.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id урьдчилсан тохиргоог хаслаа.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id урьдчилсан тохиргоог хадгаллаа.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Бэлэн тохиргооны багцууд</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Юу ч бичээгүй: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Тохиргоонд аль хэдийн тийм байсан; юу ч бичээгүй.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file файлд бичсэн.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Тусгай шошго</translation>
+    </message>
+</context>
 </TS>

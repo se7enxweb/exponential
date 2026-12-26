@@ -88623,4 +88623,630 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
         <translation>An karɓi odarka %number. Ana adana bayananta a ɓoye; karanta su bayan ka shiga: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>An kunna</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>An kashe</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Cikin jerin tsoho</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>An yi amfani a abun ciki</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ba a amfani</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Kowane hali</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Alamomin musamman</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Saitunan shiri</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Saitin shiri wani rukuni ne mai suna na ƙimomin sifofi na alama ɗaya, kamar akwatin gargaɗi. Editoci suna samunsa kusa da alamar; rubutun da aka ajiye yana riƙe da alamar da ƙimominta, don haka cire saitin ba ya canza wani rubutu.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Saitunan</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Kowace hanyar shiga shafi (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Nuna</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Saitunan shiri (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Alamar %tag kaɗai.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Duka</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Saitin shiri</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Alama</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Ƙimomi</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Cire</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Babu saitin shiri tukuna.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ƙara ko maye gurbin saitin shiri</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Shaida</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Ƙananan haruffa, lambobi da layin ƙasa; idan lambar tana nan, za a maye gurbinta.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Lakabi</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Bayani</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Ƙimomin sifofi</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Layi ɗaya na name=value, misali variant=warning. Ana duba kowace ƙima da sifarta.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Ana ajiye shi a content.ini na saitunan da aka zaɓa. Za a tambaye ka ka tabbatar kai ne kafin a rubuta komai.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Ajiye saitin shiri</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Abin da aka rubuta</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>A kunne</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>A kashe</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Duba samfoti kai tsaye</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>An nuna shi da samfura da takardun salo na hanyar shiga shafin. Ba a ajiye komai ba.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Ƙirar</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ee</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>A'a</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Rubutun da ke cikin alamar</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Nuna samfoti</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Samfoti a yanayin haske</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Haske</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Samfoti a yanayin duhu</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Duhu</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Ma'ana</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Iyali</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Tun daga</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Wurin sanyawa</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>cikin layi</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>toshe</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ya ƙunshi: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Jerin tsoho</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Abubuwan fitarwa</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ana kuma ajiye shi kamar</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Madadin neman izini</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Amintacce</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Yana rubuta HTML kai tsaye; ajiye shi yana buƙatar customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Sifa</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Nau'i</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Tsoho</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ana buƙata</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Kunna da kashe</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Kashe wa waɗannan saitunan</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Kunna wa waɗannan saitunan</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Sifar aji</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>an yarda</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ba a bayarwa</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Yarda a nan</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Kada ka bayar a nan</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Sifar aji da babu jeri ana ba ta kowace alama ta shafin. Idan ba a bayar da wata alama a cikinta ba, jerinta zai fara da sauran alamomin da shafin yake bayarwa.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>An rubuta shi a content.ini na saitunan da aka zaɓa ta editan INI, bayan ka tabbatar kai ne.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Matsayi</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Ana ba editoci wannan alama ne kawai idan ɗaya daga cikin matsayinsu ya ba su.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Matsayi ba ya ƙayyade alamomin da ake ba editoci (zaɓin na shafin a kashe yake).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Matsayi</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Manufa</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Tana ba da wannan alama</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Alama: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Babu matsayi da yake da manufar customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Matsayi da manufofi</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Babu saitin shiri na wannan alama.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Sarrafa saitunan shiri</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Amfani</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Amfani %count a cikin abubuwa %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ba a amfani da shi a abun cikin binciken ƙarshe.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Ba a yi binciken amfani ba tukuna.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Rahoton amfani</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Tsari da rubutu</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Kafafen labarai</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Bayanai da abun ciki</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Kasuwanci da tallace-tallace</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Sauran</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Ɗakin ajiyar alamomin musamman da editoci suke sakawa a rubutu mai salo. Kunna ko kashe alama ga hanyar shiga shafi, sifar aji ko matsayi; abun ciki da aka ajiye koyaushe yana fitowa kuma ana iya gyara shi.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Amfani</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Nema</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Hali</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Tace</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Iyalai</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Duka (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Alamomi %count, %on a kunne</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Amfani daga binciken %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Iri</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Maɓalli</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ana kuma ajiye shi kamar %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>jerin tsoho</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>amintacce</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>izini</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>rubutun shiri</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Kashe</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Kunna</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Babu alamar da ta dace da tacewa.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Wannan hanyar shiga shafi ba ta da alamar ɗakin ajiya.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Zaɓuɓɓuka na shafin</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Alamomin ɗakin ajiya da ake ba editoci</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Jerin tsoho da aka zaɓa, tare da alamomin da aka kunna da kashewa a nan</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Kowace alamar ɗakin ajiya, banda alamomin da aka kashe a nan</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Babu alamar ɗakin ajiya</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ba editoci kawai alamomin da matsayinsu ya ba su (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ajiye</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Waɗanne alamomin musamman abun ciki da aka wallafa yake amfani da su. Binciken yana karanta sigar yanzu ta kowane rubutu mai salo kuma ba ya canza komai.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Bincika yanzu</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>amfani</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>alamomin da aka yi amfani da su</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>daga cikin rubutu masu salo %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ba a sani ba</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ana amfani amma an kashe</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Alamomin da content.ini bai bayyana ba</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Suna fitowa kamar rubutu kawai: ƙarin da aka cire, ko sunan da ya canza. Ƙara laƙabi ko ma'anar. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ana amfani amma an kashe</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Abin da aka ajiye har yanzu yana fitowa kuma ana iya gyara shi; kawai ba a sake ba editoci waɗannan alamomi don sabon abun ciki. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Alamomi</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>An bincika %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Abubuwa</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>laƙabin %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ɗakin ajiya</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>an kashe</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Abun cikin ba ya amfani da wata alamar musamman.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Babu bincike tukuna. Bincika yanzu, ko gudanar da ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>An ajiye zaɓuɓɓukan na shafin.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Alamar ɗakin ajiya da ba a sani ba.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Idan an zaɓi "Babu alamar ɗakin ajiya" ga shafin, ba za a iya kunna alama ita kaɗai ba. Zaɓi jerin tsoho ko kowace alama tukuna.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>An kunna %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>An kashe %tag.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>An bincika abun cikin: sifofin rubutu mai salo %attributes, amfani %uses na alamomin musamman.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ba a iya ajiye rahoton a %file ba.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Amfani</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Zaɓi sifar aji.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>An yarda da %tag a %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Ba a sake bayar da %tag a %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>An cire saitin shiri %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>An ajiye saitin shiri %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Saitunan shiri</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ba a rubuta komai ba: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Saitunan sun riga sun faɗi haka; ba a rubuta komai ba.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done An rubuta a %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Alamomin musamman</translation>
+    </message>
+</context>
 </TS>

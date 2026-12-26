@@ -88625,4 +88625,630 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
         <translation>Recibióse'l to pidíu %number. Los sos detalles guárdense cifraos; llei-los dempués d'aniciar sesión: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Activada</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Desactivada</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Nel conxuntu predetermináu</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Usada nel conteníu</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ensin usar</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Cualesquier estáu</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetes personalizaes</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Preaxustes</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Un preaxuste ye un conxuntu con nome de valores d'atributu d'una etiqueta, como un cuadru d'avisu. Los editores atópenlu al llau de la etiqueta; el testu guardáu conserva la etiqueta y los sos valores, asina que quitar un preaxuste nun camuda dengún testu.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Axustes de</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Tolos accesos al sitiu (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Amosar</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Preaxustes (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Namái la etiqueta %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Toos</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Preaxuste</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etiqueta</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valores</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Quitar</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Entá nun hai preaxustes.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Amestar o trocar un preaxuste</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Lletres minúscules, númberos y guiones baxos; un ID que yá esista tróquese.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Testu d'etiqueta</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Descripción</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Valores d'atributu</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Un name=value por llinia, por exemplu variant=warning. Cada valor compruébase escontra'l so atributu.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Guárdase en content.ini de los axustes escoyíos. Va pidísete que comprebes que yes tu enantes de que s'escriba nada.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Guardar el preaxuste</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Lo que s'escribió</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Activáu</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desactiváu</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Previsualización en direuto</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Amosao coles plantíes y fueyes d'estilu del accesu al sitiu. Nun se guarda nada.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Diseñu de</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sí</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Testu dientro de la etiqueta</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Amosar la previsualización</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Previsualización en mou claru</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Claru</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Previsualización en mou escuru</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Escuru</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definición</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familia</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Dende</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Allugamientu</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>en llinia</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloque</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>contién: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Conxuntu predetermináu</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Salíes</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Tamién se guarda como</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Fachada de consentimientu</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>De confianza</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Escribe HTML en bruto; pa guardalo fai falta customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributu</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Triba</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Predetermináu</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obligatoriu</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Activar y desactivar</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Desactivar pa estos axustes</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Activar pa estos axustes</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atributu de clas</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>permitida</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>nun s'ufre</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Permitir equí</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Nun ufrir equí</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>A un atributu de clas ensin llista ufrense-y toles etiquetes del sitiu. Nun ufrir una etiqueta nél entama la so llista coles otres etiquetes qu'ufre'l sitiu.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Escríbese en content.ini de los axustes escoyíos al traviés del editor INI, depués de que comprebares que yes tu.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roles</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>A los editores ufre-yos esta etiqueta namái cuando dalgún de los sos roles la concede.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Los roles nun deciden qué etiquetes s'ufren a los editores (la opción del sitiu ta desactivada).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rol</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Política</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Concede esta etiqueta</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Etiqueta: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Dengún rol tien una política customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roles y polítiques</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Nun hai preaxustes pa esta etiqueta.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Xestionar los preaxustes</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Usos</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count usos en %objects oxetos.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ensin usar nel conteníu del últimu escanéu.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Entá nun hai escanéu d'usu.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Informe d'usu</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Maquetación y testu</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Datos y conteníu</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Comerciu y mercadotecnia</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Otres</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>La biblioteca d'etiquetes personalizaes que los editores inxeren nel testu enriquecíu. Activa o desactiva una etiqueta pa un accesu al sitiu, un atributu de clas o un rol; el conteníu guardáu siempre s'amuesa y sigue siendo editable.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Usu</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Guetar</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estáu</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrar</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Toes (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count etiquetes, %on activaes</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Usos del escanéu del %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Xéneru</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Interruptor</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Tamién guardada como %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>conxuntu predetermináu</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>de confianza</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>consentimientu</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Desactivar</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Denguna etiqueta concasa col filtru.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Esti accesu al sitiu nun tien etiquetes de biblioteca.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Opciones pal sitiu</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Etiquetes de biblioteca ufríes a los editores</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>El conxuntu predetermináu escoyíu, coles etiquetes activaes y desactivaes equí</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Toles etiquetes de biblioteca, menos les desactivaes equí</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Denguna etiqueta de biblioteca</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ufrir a los editores namái les etiquetes que concedan los sos roles (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Qué etiquetes personalizaes usa'l conteníu publicáu. L'escanéu llee la versión actual de cada testu enriquecíu y nun camuda nada.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Escaniar agora</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>usos</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>etiquetes usaes</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>de %count testos enriquecíos</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>desconocíu</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>usada pero desactivada</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Etiquetes que content.ini nun define</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Amuésense como testu planu: una estensión que se quitó, o un nome que camudó. Amiesta un nomatu o la definición. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Usaes pero desactivaes</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Lo guardao sigue amosándose y editándose; a los editores yá nun-yos ufren estes etiquetes pa conteníu nuevu. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Etiquetes</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Escaniáu'l %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Oxetos</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>nomatu de %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>biblioteca</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>desactivada</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>El conteníu nun usa denguna etiqueta personalizada.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Entá nun hai escanéu. Escania agora, o executa ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Families</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Guardáronse les opciones del sitiu.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Etiqueta de biblioteca desconocida.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Con "Denguna etiqueta de biblioteca" pal sitiu nun pue activase denguna etiqueta por sí sola. Escueyi primero'l conxuntu predetermináu o toles etiquetes.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ta activada.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ta desactivada.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Escanióse'l conteníu: %attributes atributos de testu enriquecíu, %uses usos d'etiquetes personalizaes.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Nun se pudo guardar l'informe en %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Utilización</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Escueyi un atributu de clas.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ta permitida en %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag yá nun s'ufre en %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Quitóse'l preaxuste %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Guardóse'l preaxuste %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Axustes previos</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nun s'escribió nada: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Los axustes yá lo dicíen; nun s'escribió nada.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Escrito en %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetes a midida</translation>
+    </message>
+</context>
 </TS>

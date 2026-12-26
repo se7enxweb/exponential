@@ -88655,4 +88655,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>تم استلام طلبك %number. تفاصيله محفوظة مشفّرة؛ اقرأها بعد تسجيل الدخول: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>معطّل</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>ضمن المجموعة الافتراضية</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>مستخدم في المحتوى</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>غير مستخدم</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>كل الحالات</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>الوسوم المخصصة</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>الإعدادات المسبقة</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>الإعداد المسبق مجموعة مسمّاة من قيم سمات وسم واحد، مثل مربع تحذير. يجده المحررون بجانب الوسم؛ ويحتفظ النص المخزن بالوسم وقيمه، لذا فإن إزالة إعداد مسبق لا تغيّر أي نص.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>إعدادات</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>كل siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>عرض</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>الإعدادات المسبقة (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>الوسم %tag فقط.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>الكل</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>إعداد مسبق</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>وسم</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>القيم</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>إزالة</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>لا يوجد إعداد مسبق بعد.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>إضافة إعداد مسبق أو استبداله</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>المعرّف</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>أحرف صغيرة وأرقام وشرطات سفلية؛ يُستبدل المعرّف الموجود.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>التسمية</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>الوصف</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>قيم السمات</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>سطر لكل name=value ، مثل variant=warning . تُفحص كل قيمة وفق سمتها.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>يُحفظ في content.ini للإعدادات المختارة. سيُطلب منك التحقق من هويتك قبل كتابة أي شيء.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>حفظ الإعداد المسبق</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>ما تمت كتابته</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>تشغيل</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>إيقاف</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>معاينة مباشرة</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>تُعرض باستخدام قوالب وأوراق أنماط siteaccess. لا يُخزَّن أي شيء.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>تصميم</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>نعم</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>لا</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>النص داخل الوسم</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>إظهار المعاينة</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>معاينة في الوضع الفاتح</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>فاتح</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>معاينة في الوضع الداكن</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>داكن</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>التعريف</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>العائلة</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>منذ</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>الموضع</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ضمن السطر</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>كتلة</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>يحتوي على: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>المجموعة الافتراضية</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>المخرجات</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>يُخزَّن أيضًا باسم</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>واجهة الموافقة</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>موثوق</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>يكتب HTML خامًا؛ ويتطلب تخزينه صلاحية customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>السمة</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>النوع</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>الافتراضي</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>مطلوب</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>التفعيل والتعطيل</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>تعطيل لهذه الإعدادات</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>تفعيل لهذه الإعدادات</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>سمة الفئة</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>مسموح</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>غير معروض</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>السماح هنا</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>عدم العرض هنا</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>سمة الفئة التي لا قائمة لها تُعرض فيها كل وسوم الموقع. وعدم عرض وسم فيها يبدأ قائمتها بالوسوم الأخرى التي يعرضها الموقع.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>يُكتب في content.ini للإعدادات المختارة عبر محرر INI بعد التحقق من هويتك.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>الأدوار</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>لا يُعرض هذا الوسم على المحررين إلا عندما يمنحه أحد أدوارهم.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>لا تحدد الأدوار الوسوم المعروضة على المحررين (خيار الموقع معطّل).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>الدور</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>السياسة</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>يمنح هذا الوسم</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>الوسم: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>لا يملك أي دور سياسة customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>الأدوار والسياسات</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>لا يوجد إعداد مسبق لهذا الوسم.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>إدارة الإعدادات المسبقة</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>مرات الاستخدام</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count استخدام في %objects من الكائنات.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>لم يُستخدم في محتوى آخر فحص.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>لا يوجد فحص للاستخدام بعد.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>تقرير الاستخدام</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>التخطيط والنص</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>الوسائط</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>البيانات والمحتوى</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>التجارة والتسويق</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>أخرى</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>مكتبة الوسوم المخصصة التي يُدرجها المحررون في النص المنسق. فعّل وسمًا أو عطّله لـ siteaccess أو سمة فئة أو دور؛ يظل المحتوى المخزن يُعرض دائمًا ويمكن تحريره.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>الاستخدام</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>بحث</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>الحالة</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>تصفية</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>العائلات</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>الكل (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count وسم، %on منها مفعّلة</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>الاستخدامات من فحص %date .</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>الصنف</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>مفتاح التبديل</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>يُخزَّن أيضًا باسم %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>المجموعة الافتراضية</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>موثوق</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>موافقة</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>برنامج نصي</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>تعطيل</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>تفعيل</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>لا يوجد وسم يطابق التصفية.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>لا يحتوي هذا الـ siteaccess على أي وسم من المكتبة.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>خيارات الموقع</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>وسوم المكتبة المعروضة على المحررين</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>المجموعة الافتراضية المنتقاة، مع الوسوم المفعّلة والمعطّلة هنا</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>كل وسوم المكتبة، باستثناء الوسوم المعطّلة هنا</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>لا وسوم من المكتبة</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>اعرض على المحررين الوسوم التي تمنحها أدوارهم فقط (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>حفظ</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>الوسوم المخصصة التي يستخدمها المحتوى المنشور. يقرأ الفحص الإصدار الحالي من كل نص منسق ولا يغيّر شيئًا.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>افحص الآن</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>استخدامات</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>وسوم مستخدمة</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>من %count من النصوص المنسقة</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>غير معروف</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>مستخدم لكنه معطّل</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>وسوم لا يعرّفها content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>تُعرض كنص عادي: امتداد أُزيل، أو اسم تغيّر. أضف اسمًا بديلًا أو التعريف. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>مستخدمة لكنها معطّلة</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ما هو مخزن يظل يُعرض ويمكن تحريره؛ لكن هذه الوسوم لم تعد تُعرض على المحررين للمحتوى الجديد. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>الوسوم</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>تم الفحص %date .</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>الكائنات</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>اسم بديل لـ %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>المكتبة</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>معطّل</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>لا يستخدم المحتوى أي وسم مخصص.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>لا يوجد فحص بعد. افحص الآن، أو شغّل ./console exp:customtag:scan --save .</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>تم حفظ خيارات الموقع.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>وسم مكتبة غير معروف.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>عند اختيار "لا وسوم من المكتبة" للموقع لا يمكن تفعيل أي وسم بمفرده. اختر المجموعة الافتراضية أو كل الوسوم أولًا.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>تم تفعيل %tag .</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>تم تعطيل %tag .</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>تم فحص المحتوى: %attributes من سمات النص المنسق، %uses من استخدامات الوسوم المخصصة.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>تعذر الاحتفاظ بالتقرير في %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>معدل الاستخدام</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>اختر سمة فئة.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag مسموح به في %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>لم يعد %tag معروضًا في %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>تمت إزالة الإعداد المسبق %id .</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>تم حفظ الإعداد المسبق %id .</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>التهيئات المسبقة</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>لم يُكتب شيء: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>الإعدادات تنص على ذلك بالفعل؛ لم يُكتب شيء.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done كُتب في %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>وسوم مخصصة</translation>
+    </message>
+</context>
 </TS>

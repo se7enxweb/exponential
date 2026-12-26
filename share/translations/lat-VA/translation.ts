@@ -88658,4 +88658,630 @@ Classem nodi functione permutandi mutare debebis.</translation>
         <translation>Mandatum tuum %number acceptum est. Singula eius cryptata servantur; ea post initum lege: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Accensum est</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Exstinctum est</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>In serie praefinita</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>In contentis adhibita</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Non adhibita</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Omnis status</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Notae propriae</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Praeconfigurationes</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Praeconfiguratio est collectio nominata valorum attributorum unius notae, velut capsa monitionis. Redactores eam iuxta notam inveniunt; textus servatus notam et valores eius retinet, itaque praeconfigurationem removere nullum textum mutat.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Optiones pro</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Omnis aditus situs (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Ostendere</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Praeconfigurationes (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Sola nota %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Omnia</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Praeconfiguratio</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Nota</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valores</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Removere</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Nulla adhuc praeconfiguratio.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Praeconfigurationem addere vel substituere</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Signum</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Litterae minusculae, numeri et lineae inferiores; signum iam exstans substituitur.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Titulus</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Descriptio</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Valores attributorum</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Unum name=value in quoque versu, exempli gratia variant=warning. Quisque valor contra attributum suum probatur.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Servatur in content.ini optionum electarum. Antequam quicquam scribatur, rogaberis ut te esse confirmes.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Praeconfigurationem servare</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Quid scriptum sit</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Accensum</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Exstinctum</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Praevisio viva</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Redditum formulis et schedis styli aditus situs. Nihil conditur.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Forma pro</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ita</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Non</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Textus intra notam</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Praevisionem ostendere</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Praevisio in modo claro</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Clarus</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Praevisio in modo obscuro</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Obscurus</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definitio</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familia</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Ex versione</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Collocatio</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>in versu</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>segmentum</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>continet: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Series praefinita</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Exitus</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Etiam conditur ut</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Velum consensus</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Fidum</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML crudum scribit; ad id condendum opus est customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attributum</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Genus</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Praefinitum</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>necessarium</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Accendere et exstinguere</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Exstinguere pro his optionibus</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Accendere pro his optionibus</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Attributum classis</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>permissum</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>non offertur</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Hic permittere</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Hic non offerre</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Attributo classis sine indice omnis nota situs offertur. Si nota in eo non offertur, index eius a ceteris notis quas situs offert incipit.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Scriptum in content.ini optionum electarum per editorem INI, postquam te esse confirmavisti.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Munera</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Redactoribus haec nota offertur tantum cum unum ex muneribus eorum eam concedit.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Munera non decernunt quae notae redactoribus offerantur (haec electio pro situ exstincta est).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Munus</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Regula</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Hanc notam concedit</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Nota: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Nullum munus regulam customtag habet.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Munera et regulae</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Nulla praeconfiguratio huius notae.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Praeconfigurationes curare</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Usus</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count usus in %objects rebus.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>In contentis ultimae inspectionis non adhibita.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Nondum usus inspectus est.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Relatio de usu</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Dispositio et textus</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data et contenta</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Commercium et mercatura</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Alia</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Bibliotheca notarum propriarum quas redactores in textum ornatum inserunt. Notam pro aditu situs, attributo classis vel munere accende vel exstingue; contenta condita semper redduntur et emendari possunt.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Modus utendi</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Quaerere</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrum</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familiae</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Omnia (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count notae, %on accensae</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Usus ex inspectione diei %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Species</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Commutator</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Etiam conditur ut %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>series praefinita</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>fidum</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>consensus</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>scriptum</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Exstinguere</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Accendere</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Nulla nota filtro respondet.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Hic aditus situs nullam notam bibliothecae habet.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Electiones pro situ</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Notae bibliothecae redactoribus oblatae</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Series praefinita selecta, cum notis hic accensis et exstinctis</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Omnis nota bibliothecae, exceptis hic exstinctis</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Nulla nota bibliothecae</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Redactoribus eas tantum notas offerre quas munera eorum concedunt (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Servare</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Quibus notis propriis contenta edita utantur. Inspectio versionem praesentem cuiusque textus ornati legit et nihil mutat.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Nunc inspicere</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>usus</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>notae adhibitae</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ex %count textibus ornatis</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ignotum</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>adhibita sed exstincta</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Notae quas content.ini non definit</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ut textus simplex redduntur: extensio remota est, aut nomen mutatum. Adde nomen alternum vel definitionem. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Adhibitae sed exstinctae</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Quod conditum est adhuc redditur et emendari potest; redactoribus tantum hae notae pro novis contentis iam non offeruntur. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Notae</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Inspectum die %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Res</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>nomen alternum notae %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliotheca</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>exstincta</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Contenta nulla nota propria utuntur.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Nondum inspectum est. Nunc inspice, aut exsequere ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Electiones pro situ servatae sunt.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Nota bibliothecae ignota.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Cum pro situ "Nulla nota bibliothecae" electa sit, nulla nota sola accendi potest. Primum seriem praefinitam vel omnes notas elige.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag accensa est.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag exstincta est.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Contenta inspecta sunt: %attributes attributa textus ornati, %uses usus notarum propriarum.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Relatio in %file servari non potuit.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Usurpatio</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Elige attributum classis.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag in %attribute permittitur.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag in %attribute iam non offertur.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Praeconfiguratio %id remota est.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Praeconfiguratio %id servata est.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Praeconfigurationes</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nihil scriptum est: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Optiones iam ita dicebant; nihil scriptum est.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Scriptum in %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Notae propriae</translation>
+    </message>
+</context>
 </TS>

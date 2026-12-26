@@ -88655,4 +88655,630 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
         <translation>Fuarthas d'ordú %number. Coinnítear a shonraí criptithe; léigh iad tar éis síniú isteach: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Curtha air</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Múchta</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Sa tacar réamhshocraithe</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>In úsáid san ábhar</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Gan úsáid</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Gach staid</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Clibeanna saincheaptha</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Réamhshocruithe</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Is éard is réamhshocrú ann ná tacar ainmnithe de luachanna aitreabúidí clibe amháin, amhail bosca rabhaidh. Aimsíonn eagarthóirí é in aice na clibe; coinníonn an téacs stóráilte an chlib agus a luachanna, mar sin ní athraíonn baint réamhshocraithe aon téacs.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Socruithe</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Gach rochtain suímh (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Taispeáin</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Réamhshocruithe (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>An chlib %tag amháin.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Uile</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Réamhshocrú</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Clib</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Luachanna</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Bain</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Níl aon réamhshocrú ann fós.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Cuir réamhshocrú leis nó cuir ceann ina áit</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Uimhir</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Litreacha beaga, digití agus fostríoca; cuirtear ceann nua in áit aitheantóra atá ann cheana.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Lipéad</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Cur síos</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Luachanna aitreabúidí</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value amháin in aghaidh na líne, mar shampla variant=warning. Seiceáiltear gach luach in aghaidh a aitreabúide.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Sábháiltear é in content.ini na socruithe roghnaithe. Iarrtar ort a dhearbhú gur tusa atá ann sula scríobhtar aon rud.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Sábháil an réamhshocrú</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ar scríobhadh</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ar siúl</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>As</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Réamhamharc beo</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Rindreáilte le teimpléid agus stílbhileoga na rochtana suímh. Ní stóráiltear aon rud.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dearadh</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Tá</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Níl</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Téacs taobh istigh den chlib</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Taispeáin an réamhamharc</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Réamhamharc sa mhód geal</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Geal</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Réamhamharc sa mhód dorcha</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dorcha</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Sainmhíniú</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Fine</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Ó</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Suíomh sa téacs</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>inlíne</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloc</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>tá ann: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Tacar réamhshocraithe</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Aschuir</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Stóráiltear freisin mar</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Aghaidh toilithe</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Iontaofa</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Scríobhann sé HTML amh; teastaíonn customtag/trusted chun é a stóráil.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Aitreabúid</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Cineál</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Réamhshocrú</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>riachtanach</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Cuir air agus múch</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Múch do na socruithe seo</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Cuir air do na socruithe seo</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Aitreabúid aicme</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ceadaithe</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>gan tairiscint</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Ceadaigh anseo</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ná tairg anseo</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Tairgtear gach clib den suíomh d’aitreabúid aicme gan liosta. Má stoptar de chlib a thairiscint inti, tosaíonn a liosta leis na clibeanna eile a thairgeann an suíomh.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Scríobhtar é in content.ini na socruithe roghnaithe tríd an eagarthóir INI, tar éis duit a dhearbhú gur tusa atá ann.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Róil</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Ní thairgtear an chlib seo d’eagarthóirí ach nuair a thugann ceann dá róil í.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Ní chinneann na róil cé na clibeanna a thairgtear d’eagarthóirí (tá rogha an tsuímh múchta).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Ról</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Polasaí</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Deonaíonn an chlib seo</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Clib: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Níl polasaí customtag ag aon ról.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Róil agus polasaithe</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Níl réamhshocrú don chlib seo.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Bainistigh na réamhshocruithe</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Úsáidí</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count úsáid in %objects réad.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Níl sí in úsáid in ábhar na scanta deireanaí.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Níl scanadh úsáide déanta fós.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Tuarascáil úsáide</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Leagan amach agus téacs</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Meáin</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Sonraí agus ábhar</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Tráchtáil agus margaíocht</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Eile</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Leabharlann na gclibeanna saincheaptha a chuireann eagarthóirí isteach i dtéacs saibhir. Cuir clib air nó múch í do rochtain suímh, d’aitreabúid aicme nó do ról; rindreáiltear ábhar stóráilte i gcónaí agus is féidir é a chur in eagar fós.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Úsáid</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Cuardaigh</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Scag</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Fineacha</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Uile (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count clib, %on curtha air</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Úsáidí ó scanadh %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Sórt</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Lasc</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Stóráiltear freisin mar %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>tacar réamhshocraithe</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>iontaofa</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>toiliú</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Múch</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Cuir air</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ní mheaitseálann aon chlib an scagaire.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Níl aon chlib leabharlainne ag an rochtain suímh seo.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Roghanna don suíomh</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Clibeanna leabharlainne a thairgtear d’eagarthóirí</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>An tacar réamhshocraithe roghnaithe, leis na clibeanna a cuireadh air agus a múchadh anseo</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Gach clib leabharlainne, seachas na clibeanna a múchadh anseo</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Gan aon chlib leabharlainne</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ná tairg d’eagarthóirí ach na clibeanna a dheonaíonn a róil (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sábháil</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Cé na clibeanna saincheaptha a úsáideann an t-ábhar foilsithe. Léann an scanadh leagan reatha gach téacs shaibhir agus ní athraíonn sé aon rud.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Scan anois</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>úsáidí</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>clibeanna in úsáid</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>as %count téacs saibhir</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>anaithnid</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>in úsáid ach múchta</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Clibeanna nach sainmhíníonn content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Rindreáiltear iad mar ghnáth-théacs: eisínteacht a baineadh, nó ainm a athraíodh. Cuir ailias nó an sainmhíniú leis. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>In úsáid ach múchta</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Rindreáiltear a bhfuil stóráilte fós agus is féidir é a chur in eagar; ní thairgtear na clibeanna seo d’eagarthóirí d’ábhar nua a thuilleadh, sin an méid. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Clibeanna</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Scanta %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Réada</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>ailias ar %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>leabharlann</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>múchta</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Ní úsáideann an t-ábhar aon chlib saincheaptha.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Níl aon scanadh ann fós. Scan anois, nó rith ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Sábháladh na roghanna don suíomh.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Clib leabharlainne anaithnid.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Le “Gan aon chlib leabharlainne” don suíomh ní féidir aon chlib a chur air ina haonar. Roghnaigh an tacar réamhshocraithe nó gach clib ar dtús.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Tá %tag curtha air.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Tá %tag múchta.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Scanadh an t-ábhar: %attributes aitreabúid téacs shaibhir, %uses úsáid de chlibeanna saincheaptha.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Níorbh fhéidir an tuarascáil a choinneáil in %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Úsáid reatha</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Roghnaigh aitreabúid aicme.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Tá %tag ceadaithe in %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Ní thairgtear %tag in %attribute a thuilleadh.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Baineadh an réamhshocrú %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Sábháladh an réamhshocrú %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Réamhshocruithe sábháilte</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Níor scríobhadh aon rud: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Dúirt na socruithe é sin cheana; níor scríobhadh aon rud.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Scríofa in %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Clibeanna saincheaptha</translation>
+    </message>
+</context>
 </TS>

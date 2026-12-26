@@ -88625,4 +88625,630 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
         <translation>Đơn hàng %number của bạn đã được nhận. Chi tiết được lưu ở dạng mã hóa; hãy đọc sau khi đăng nhập: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Đã tắt</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Trong bộ mặc định</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Được dùng trong nội dung</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Không được dùng</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Mọi trạng thái</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Thẻ tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Cấu hình sẵn</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Cấu hình sẵn là một bộ giá trị thuộc tính có tên của một thẻ, ví dụ khung cảnh báo. Biên tập viên tìm thấy nó bên cạnh thẻ; văn bản đã lưu giữ thẻ và các giá trị của nó, nên việc gỡ bỏ cấu hình sẵn không thay đổi văn bản nào.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Cài đặt của</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Mọi siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Hiển thị</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Cấu hình sẵn (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Chỉ thẻ %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tất cả</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Mẫu cấu hình sẵn</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Thẻ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Giá trị</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Gỡ bỏ</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Chưa có cấu hình sẵn nào.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Thêm hoặc thay thế cấu hình sẵn</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Mã số</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Chữ thường, chữ số và dấu gạch dưới; mã đã có sẽ bị thay thế.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Nhãn</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Mô tả</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Giá trị thuộc tính</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Mỗi dòng một name=value, ví dụ variant=warning. Mỗi giá trị được kiểm tra theo thuộc tính của nó.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Được lưu trong content.ini của cài đặt đã chọn. Bạn sẽ được yêu cầu xác minh đó là bạn trước khi ghi bất cứ thứ gì.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Lưu cấu hình sẵn</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Những gì đã được ghi</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Bật</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Xem trước trực tiếp</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Được hiển thị bằng các mẫu và bảng kiểu của siteaccess. Không có gì được lưu.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Thiết kế của</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Có</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Không</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Văn bản bên trong thẻ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Hiện bản xem trước</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Xem trước ở chế độ sáng</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Sáng</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Xem trước ở chế độ tối</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tối</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Định nghĩa</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Họ thẻ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Từ phiên bản</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Vị trí đặt</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>trong dòng</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>khối</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>chứa: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Bộ mặc định</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Đầu ra</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Cũng được lưu dưới tên</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Khung chờ đồng ý</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Đáng tin cậy</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ghi HTML thô; việc lưu nó cần customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Thuộc tính</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Loại</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Mặc định</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>bắt buộc</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Bật và tắt</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Tắt cho các cài đặt này</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Bật cho các cài đặt này</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Thuộc tính lớp</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>được phép</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>không được cung cấp</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Cho phép tại đây</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Không cung cấp tại đây</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Thuộc tính lớp không có danh sách sẽ được cung cấp mọi thẻ của trang. Không cung cấp một thẻ trong đó sẽ bắt đầu danh sách của nó với các thẻ khác mà trang cung cấp.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Được ghi vào content.ini của cài đặt đã chọn thông qua trình soạn thảo INI, sau khi bạn đã xác minh đó là bạn.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Vai trò</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Biên tập viên chỉ được cung cấp thẻ này khi một trong các vai trò của họ cho phép.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Vai trò không quyết định thẻ nào được cung cấp cho biên tập viên (lựa chọn cho trang đang tắt).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Vai trò</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Chính sách</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Cấp thẻ này</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Thẻ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Không vai trò nào có chính sách customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Vai trò và chính sách</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Không có cấu hình sẵn cho thẻ này.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Quản lý cấu hình sẵn</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Lượt dùng</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count lượt dùng trong %objects đối tượng.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Không được dùng trong nội dung của lần quét gần nhất.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Chưa quét mức sử dụng.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Báo cáo sử dụng</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Bố cục và văn bản</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Phương tiện</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Dữ liệu và nội dung</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Thương mại và tiếp thị</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Khác</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Thư viện thẻ tùy chỉnh mà biên tập viên chèn vào văn bản định dạng. Bật hoặc tắt một thẻ cho một siteaccess, một thuộc tính lớp hoặc một vai trò; nội dung đã lưu luôn hiển thị và vẫn sửa được.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Mức sử dụng</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tìm kiếm</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Trạng thái</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Lọc</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Các họ thẻ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Tất cả (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count thẻ, %on đang bật</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Lượt dùng theo lần quét ngày %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Kiểu</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Chuyển đổi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Cũng được lưu là %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>bộ mặc định</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>tin cậy</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>đồng ý</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>tập lệnh</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Tắt đi</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Bật lên</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Không có thẻ nào khớp bộ lọc.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Siteaccess này không có thẻ thư viện nào.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Lựa chọn cho trang</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Thẻ thư viện cung cấp cho biên tập viên</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Bộ mặc định được tuyển chọn, cùng các thẻ bật và tắt tại đây</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Mọi thẻ thư viện, trừ các thẻ bị tắt tại đây</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Không có thẻ thư viện</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Chỉ cung cấp cho biên tập viên những thẻ mà vai trò của họ cho phép (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Lưu</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Nội dung đã xuất bản dùng những thẻ tùy chỉnh nào. Lần quét đọc phiên bản hiện tại của mọi văn bản định dạng và không thay đổi gì.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Quét ngay</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>lượt dùng</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>thẻ được dùng</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>trong %count văn bản định dạng</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>không rõ</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>đang dùng nhưng đã tắt</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Các thẻ content.ini không định nghĩa</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Chúng hiển thị dưới dạng văn bản thuần: tiện ích mở rộng đã bị gỡ, hoặc tên đã đổi. Hãy thêm bí danh hoặc định nghĩa. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Đang dùng nhưng đã tắt</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Nội dung đã lưu vẫn hiển thị và sửa được; biên tập viên chỉ không còn được cung cấp các thẻ này cho nội dung mới. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Các thẻ</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Đã quét ngày %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Đối tượng</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>bí danh của %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>thư viện</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>đã tắt</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Nội dung không dùng thẻ tùy chỉnh nào.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Chưa có lần quét nào. Hãy quét ngay, hoặc chạy ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Đã lưu các lựa chọn cho trang.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Thẻ thư viện không xác định.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Khi chọn "Không có thẻ thư viện" cho trang thì không thể bật riêng thẻ nào. Trước tiên hãy chọn bộ mặc định hoặc mọi thẻ.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Đã bật %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Đã tắt %tag.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Đã quét nội dung: %attributes thuộc tính văn bản định dạng, %uses lượt dùng thẻ tùy chỉnh.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Không thể giữ báo cáo trong %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Tình hình sử dụng</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Chọn một thuộc tính lớp.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag được phép trong %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag không còn được cung cấp trong %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Đã gỡ bỏ cấu hình sẵn %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Đã lưu cấu hình sẵn %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Cấu hình sẵn</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Không ghi gì cả: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Cài đặt vốn đã như vậy; không ghi gì cả.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Đã ghi vào %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Thẻ tùy chỉnh</translation>
+    </message>
+</context>
 </TS>

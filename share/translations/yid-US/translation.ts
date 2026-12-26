@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>אייַער באַשטעלונג %number איז באַקומען געוואָרן. אירע פּרטים ווערן אויפֿגעהיט פֿאַרשליסלט; לייענט זיי נאָכן אייַנלאָגירן: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>אָנגעצונדן</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>אויסגעלאָשן</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>אין דעם סטאַנדאַרט־סעט</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>געניצט אין אינהאַלט</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>נישט געניצט</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>יעדער צושטאַנד</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>אייגענע עטיקעטן</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>פֿאָרויסבאַשטימונגען</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>אַ פֿאָרויסבאַשטימונג איז אַ סעט אַטריבוט־ווערטן מיט אַ נאָמען פֿון איין עטיקעט, למשל אַ וואָרענונג־קעסטל. רעדאַקטאָרן געפֿינען זי לעבן דעם עטיקעט; דער אָפּגעהיטער טעקסט האַלט דעם עטיקעט און זײַנע ווערטן, במילא אַוועקנעמען אַ פֿאָרויסבאַשטימונג ענדערט נישט קיין טעקסט.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>באַשטימונגען פֿון</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>יעדער siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ווײַזן</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>פֿאָרויסבאַשטימונגען (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>נאָר דער עטיקעט %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>אַלע</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>פֿאָרויסבאַשטימונג</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>עטיקעט</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ווערטן</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>אַוועקנעמען</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>נאָך נישטאָ קיין פֿאָרויסבאַשטימונג.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>צוגעבן אָדער פֿאַרבײַטן אַ פֿאָרויסבאַשטימונג</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>נומער</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>קליינע אותיות, ציפֿערן און אונטערשטריכן; אַן עקזיסטירנדיקער אידענטיפֿיקאַטאָר ווערט פֿאַרביטן.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>צעטל</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>באַשרײַבונג</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>אַטריבוט־ווערטן</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>איין name=value אין אַ שורה, למשל variant=warning. יעדער ווערט ווערט געקאָנטראָלירט לויט זײַן אַטריבוט.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ווערט אָפּגעהיט אין content.ini פֿון די אויסגעקליבענע באַשטימונגען. מען בעט אײַך באַשטעטיקן אַז דאָס זענט איר איידער עפּעס ווערט געשריבן.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>אָפּהיטן די פֿאָרויסבאַשטימונג</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>וואָס איז געשריבן געוואָרן</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>אָן</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>אויס</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>לעבעדיקער פֿאָרויסבליק</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>געוויזן מיט די מוסטערן און סטיל־בלעטער פֿון דעם siteaccess. גאָרנישט ווערט נישט אָפּגעהיט.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>דיזיין פֿון</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>יאָ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ניין</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>טעקסט אינעווייניק אין דעם עטיקעט</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>ווײַזן דעם פֿאָרויסבליק</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>פֿאָרויסבליק אין ליכטיקן מאָדוס</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ליכטיק</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>פֿאָרויסבליק אין טונקעלן מאָדוס</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>טונקל</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>דעפֿיניציע</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>משפּחה</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>זינט</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>פּלאַצירונג</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>אין שורה</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>בלאָק</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>אַנטהאַלט: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>סטאַנדאַרט־סעט</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>רעזולטאַטן</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>אויך אָפּגעהיט ווי</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>הסכּמה־פֿאַסאַד</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>צוגעטרויט</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>שרײַבט רויען HTML; אָפּהיטן עס פֿאָדערט customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>אַטריבוט</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>טיפּ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>סטאַנדאַרט</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>נייטיק</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>אָנצינדן און אויסלעשן</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>אויסלעשן פֿאַר די באַשטימונגען</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>אָנצינדן פֿאַר די באַשטימונגען</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>קלאַס־אַטריבוט</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>דערלויבט</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>נישט פֿאָרגעלייגט</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>דערלויבן דאָ</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>נישט פֿאָרלייגן דאָ</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>אַ קלאַס־אַטריבוט אָן אַ ליסטע באַקומט יעדן עטיקעט פֿון דעם וועבזייַטל. נישט פֿאָרלייגן אַן עטיקעט אין אים הייבט אָן זײַן ליסטע מיט די אַנדערע עטיקעטן וואָס דאָס וועבזייַטל לייגט פֿאָר.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ווערט געשריבן אין content.ini פֿון די אויסגעקליבענע באַשטימונגען דורך דעם INI־רעדאַקטאָר, נאָך דעם ווי איר האָט באַשטעטיקט אַז דאָס זענט איר.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ראָלעס</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>רעדאַקטאָרן באַקומען דעם עטיקעט נאָר ווען איינע פֿון זייערע ראָלעס דערלויבט אים.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>די ראָלעס באַשטימען נישט וועלכע עטיקעטן רעדאַקטאָרן באַקומען (די ברירה פֿאַרן וועבזייַטל איז אויסגעלאָשן).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ראָלע</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>פּאָליטיק</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>גיט דעם עטיקעט</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>עטיקעט: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>קיין ראָלע האָט נישט קיין customtag פּאָליטיק.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ראָלעס און פּאָליטיקן</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>נישטאָ קיין פֿאָרויסבאַשטימונג פֿאַר דעם עטיקעט.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>פֿירן די פֿאָרויסבאַשטימונגען</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ניצונגען</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count ניצונגען אין %objects אָביעקטן.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>נישט געניצט אין דעם אינהאַלט פֿון דעם לעצטן סקאַן.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>נאָך נישטאָ קיין ניצונג־סקאַן.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>ניצונג־באַריכט</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>אויסלייג און טעקסט</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>מעדיע</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>דאַטן און אינהאַלט</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>האַנדל און מאַרקעטינג</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>אַנדערע</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>די ביבליאָטעק פֿון אייגענע עטיקעטן וואָס רעדאַקטאָרן שטעלן אַרײַן אין רײַכן טעקסט. צינדט אָן אָדער לעשט אויס אַן עטיקעט פֿאַר אַ siteaccess, אַ קלאַס־אַטריבוט אָדער אַ ראָלע; אָפּגעהיטער אינהאַלט ווערט שטענדיק געוויזן און בלײַבט רעדאַקטירלעך.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>באַנוץ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>זוך</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>צושטאַנד</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>פֿילטרירן</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>משפּחות</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>אַלע (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count עטיקעטן, %on אָנגעצונדן</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>ניצונגען פֿון דעם סקאַן פֿון %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>מין</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>בײַטן</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>אויך אָפּגעהיט ווי %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>סטאַנדאַרט־סעט</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>צוגעטרויט</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>הסכּמה</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>סקריפּט</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>אויסלעשן</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>אָנצינדן</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>קיין עטיקעט פּאַסט נישט צום פֿילטער.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>דער siteaccess האָט נישט קיין ביבליאָטעק־עטיקעט.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>ברירות פֿאַרן וועבזייַטל</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>ביבליאָטעק־עטיקעטן פֿאָרגעלייגט די רעדאַקטאָרן</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>דער אָפּגעקליבענער סטאַנדאַרט־סעט, מיט די עטיקעטן אָנגעצונדן און אויסגעלאָשן דאָ</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>יעדער ביבליאָטעק־עטיקעט, אַחוץ די אויסגעלאָשענע דאָ</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>קיין ביבליאָטעק־עטיקעט</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>פֿאָרלייגן רעדאַקטאָרן נאָר די עטיקעטן וואָס זייערע ראָלעס דערלויבן (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>אָפּהיטן</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>וועלכע אייגענע עטיקעטן ניצט דער פּובליקירטער אינהאַלט. דער סקאַן לייענט די איצטיקע ווערסיע פֿון יעדן רײַכן טעקסט און ענדערט גאָרנישט.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>סקאַנען איצט</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ניצונגען</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>געניצטע עטיקעטן</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>פֿון %count רײַכע טעקסטן</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>נישט באַקאַנט</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>געניצט אָבער אויסגעלאָשן</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>עטיקעטן וואָס content.ini דעפֿינירט נישט</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>זיי ווערן געוויזן ווי פּשוטער טעקסט: אַ פֿאַרברייטערונג איז אַוועקגענומען, אָדער אַ נאָמען האָט זיך געביטן. גיט צו אַ צונאָמען אָדער די דעפֿיניציע. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>געניצט אָבער אויסגעלאָשן</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>וואָס איז אָפּגעהיט ווערט נאָך געוויזן און בלײַבט רעדאַקטירלעך; רעדאַקטאָרן באַקומען בלויז נישט מער די עטיקעטן פֿאַר נײַעם אינהאַלט. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>עטיקעטן</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>געסקאַנט %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>אָביעקטן</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>צונאָמען פֿון %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ביבליאָטעק</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>אויסגעלאָשן</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>דער אינהאַלט ניצט נישט קיין אייגענעם עטיקעט.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>נאָך נישטאָ קיין סקאַן. סקאַנט איצט, אָדער פֿירט אויס ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>די ברירות פֿאַרן וועבזייַטל זענען אָפּגעהיט.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>נישט־באַקאַנטער ביבליאָטעק־עטיקעט.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>מיט "קיין ביבליאָטעק־עטיקעט" פֿאַרן וועבזייַטל קען מען נישט אָנצינדן קיין איינציקן עטיקעט. קלײַבט קודם אויס דעם סטאַנדאַרט־סעט אָדער אַלע עטיקעטן.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag איז אָנגעצונדן.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag איז אויסגעלאָשן.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>דער אינהאַלט איז געסקאַנט: %attributes אַטריבוטן פֿון רײַכן טעקסט, %uses ניצונגען פֿון אייגענע עטיקעטן.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>מען האָט נישט געקענט האַלטן דעם באַריכט אין %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ניצונג</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>קלײַבט אויס אַ קלאַס־אַטריבוט.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag איז דערלויבט אין %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ווערט מער נישט פֿאָרגעלייגט אין %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>די פֿאָרויסבאַשטימונג %id איז אַוועקגענומען.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>די פֿאָרויסבאַשטימונג %id איז אָפּגעהיט.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>פֿאָרויסבאַשטימונגען</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>גאָרנישט איז נישט געשריבן: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>די באַשטימונגען זענען שוין געווען אַזוי; גאָרנישט איז נישט געשריבן.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done געשריבן אין %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>אייגענע עטיקעטן</translation>
+    </message>
+</context>
 </TS>

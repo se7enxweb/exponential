@@ -88655,4 +88655,630 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
         <translation>Porosia jote %number u mor. Detajet e saj ruhen të enkriptuara; lexoji pasi të hysh: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>E aktivizuar</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>E çaktivizuar</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Në grupin e parazgjedhur</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>E përdorur në përmbajtje</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>E papërdorur</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Çdo gjendje</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiketa të personalizuara</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Paracaktime</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Një paracaktim është një grup i emërtuar vlerash atributesh të një etikete, për shembull një kuti paralajmërimi. Redaktorët e gjejnë pranë etiketës; teksti i ruajtur e mban etiketën dhe vlerat e saj, prandaj heqja e një paracaktimi nuk ndryshon asnjë tekst.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Cilësimet e</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Çdo qasje në sajt (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Shfaq</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Paracaktime (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Vetëm etiketa %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Të gjitha</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Paracaktimi</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etiketa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Vlerat</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Hiq</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ende nuk ka paracaktim.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Shto ose zëvendëso një paracaktim</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Shkronja të vogla, shifra dhe nënvija; një identifikues ekzistues zëvendësohet.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Emërtimi</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Përshkrimi</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Vlerat e atributeve</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Një name=value për rresht, për shembull variant=warning. Çdo vlerë kontrollohet kundrejt atributit të saj.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Ruhet në content.ini të cilësimeve të zgjedhura. Para se të shkruhet ndonjë gjë, do t'ju kërkohet të verifikoni që jeni ju.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Ruaj paracaktimin</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Çfarë u shkrua</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ndezur</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Fikur</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Pamje paraprake e drejtpërdrejtë</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>E paraqitur me shabllonet dhe fletët e stilit të qasjes në sajt. Asgjë nuk ruhet.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dizajni i</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Po</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Jo</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Teksti brenda etiketës</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Shfaq pamjen paraprake</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Pamje paraprake në modalitetin e çelët</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>E çelët</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Pamje paraprake në modalitetin e errët</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>E errët</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Përkufizimi</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familja</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Që prej</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Vendosja</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>brenda rreshtit</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bllok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>përmban: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Grupi i parazgjedhur</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Daljet</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ruhet edhe si</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Pamja e pëlqimit</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>E besueshme</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Shkruan HTML të papërpunuar; ruajtja e saj kërkon customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributi</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Lloji</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Parazgjedhja</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>i detyrueshëm</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Aktivizimi dhe çaktivizimi</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Çaktivizo për këto cilësime</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Aktivizo për këto cilësime</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atributi i klasës</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>e lejuar</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>nuk ofrohet</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Lejo këtu</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Mos e ofro këtu</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Një atributi klase pa listë i ofrohet çdo etiketë e sajtit. Mosofrimi i një etikete në të e nis listën e tij me etiketat e tjera që ofron sajti.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>U shkrua në content.ini të cilësimeve të zgjedhura përmes redaktuesit INI, pasi verifikuat që jeni ju.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rolet</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Redaktorëve u ofrohet kjo etiketë vetëm kur një nga rolet e tyre e jep.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Rolet nuk vendosin cilat etiketa u ofrohen redaktorëve (zgjedhja për sajtin është e fikur).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Roli</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politika</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Jep këtë etiketë</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Etiketa: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Asnjë rol nuk ka politikë customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rolet dhe politikat</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Nuk ka paracaktim për këtë etiketë.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Menaxho paracaktimet</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Përdorimet</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count përdorime në %objects objekte.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Nuk përdoret në përmbajtjen e skanimit të fundit.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Ende nuk ka skanim përdorimi.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Raporti i përdorimit</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Faqosja dhe teksti</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media dhe multimedia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Të dhëna dhe përmbajtje</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Tregti dhe marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Të tjera</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Biblioteka e etiketave të personalizuara që redaktorët fusin në tekstin e pasur. Aktivizoni ose çaktivizoni një etiketë për një qasje në sajt, një atribut klase ose një rol; përmbajtja e ruajtur gjithmonë paraqitet dhe mbetet e redaktueshme.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Përdorimi</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Kërko</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Gjendja</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtro</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familjet</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Të gjitha (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count etiketa, %on të aktivizuara</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Përdorimet nga skanimi i datës %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Kategoria</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Çelësi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ruhet edhe si %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>grupi i parazgjedhur</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>e besueshme</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>pëlqim</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Çaktivizo</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aktivizo</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Asnjë etiketë nuk përputhet me filtrin.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Kjo qasje në sajt nuk ka asnjë etiketë biblioteke.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Zgjedhjet për sajtin</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Etiketat e bibliotekës që u ofrohen redaktorëve</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Grupi i parazgjedhur i përzgjedhur, me etiketat e aktivizuara dhe të çaktivizuara këtu</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Çdo etiketë biblioteke, përveç atyre të çaktivizuara këtu</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Asnjë etiketë biblioteke</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ofroju redaktorëve vetëm etiketat që japin rolet e tyre (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ruaj</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Cilat etiketa të personalizuara përdor përmbajtja e publikuar. Skanimi lexon versionin aktual të çdo teksti të pasur dhe nuk ndryshon asgjë.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skano tani</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>përdorime</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>etiketa të përdorura</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>nga %count tekste të pasura</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>e panjohur</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>përdoret por e çaktivizuar</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Etiketa që content.ini nuk i përkufizon</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ato paraqiten si tekst i thjeshtë: një zgjerim i hequr ose një emër i ndryshuar. Shtoni një emër tjetër ose përkufizimin. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Përdoren por janë të çaktivizuara</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ajo që është ruajtur vazhdon të paraqitet dhe mbetet e redaktueshme; redaktorëve vetëm nuk u ofrohen më këto etiketa për përmbajtje të re. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Etiketat</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skanuar më %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objektet</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>emër tjetër i %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliotekë</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>e çaktivizuar</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Përmbajtja nuk përdor asnjë etiketë të personalizuar.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Ende nuk ka skanim. Skanoni tani ose ekzekutoni ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Zgjedhjet për sajtin u ruajtën.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Etiketë biblioteke e panjohur.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Me "Asnjë etiketë biblioteke" për sajtin nuk mund të aktivizohet asnjë etiketë veçmas. Zgjidhni më parë grupin e parazgjedhur ose çdo etiketë.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag është aktivizuar.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag është çaktivizuar.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Përmbajtja u skanua: %attributes atribute teksti të pasur, %uses përdorime etiketash të personalizuara.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Raporti nuk mund të ruhej në %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Shfrytëzimi</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Zgjidhni një atribut klase.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag lejohet në %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag nuk ofrohet më në %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Paracaktimi %id u hoq.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Paracaktimi %id u ruajt.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Paracaktime</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Asgjë nuk u shkrua: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Cilësimet e thoshin tashmë këtë; asgjë nuk u shkrua.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done U shkrua në %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiketa të personalizuara</translation>
+    </message>
+</context>
 </TS>

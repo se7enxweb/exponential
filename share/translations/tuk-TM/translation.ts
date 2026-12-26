@@ -88625,4 +88625,630 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
         <translation>%number sargydyňyz kabul edildi. Onuň jikme-jiklikleri şifrlenen görnüşde saklanýar; gireniňizden soň okaň: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Açyldy</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Öçürildi</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Deslapky toplumda</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Mazmunda ulanylýar</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ulanylmaýar</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ähli ýagdaýlar</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ýörite tegler</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Taýýar toplumlar</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Taýýar toplum bir tegiň atlandyrylan atribut bahalarynyň toplumydyr, meselem duýduryş gutusy. Redaktorlar ony tegiň ýanynda tapýarlar; saklanan tekst tegi we onuň bahalaryny saklaýar, şonuň üçin toplumy aýyrmak hiç bir teksti üýtgetmeýär.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Sazlamalary:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Ähli siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Görkez</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Taýýar toplumlar (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Diňe %tag tegi.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ählisi</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Taýýar toplum</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Teg</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Bahalar</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Aýyr</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Heniz taýýar toplum ýok.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Taýýar toplum goş ýa-da çalyş</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Belgi</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Kiçi harplar, sanlar we aşaky çyzyklar; bar bolan belgi çalşyrylýar.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ýazgy</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Düşündiriş</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Atribut bahalary</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Her setirde bir name=value, meselem variant=warning. Her baha öz atributy boýunça barlanýar.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Saýlanan sazlamalaryň content.ini faýlynda saklanýar. Islendik zat ýazylmazdan öň şahsyýetiňizi tassyklamak soralýar.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Taýýar toplumy sakla</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ýazylan zat</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Açyk</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ýapyk</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Göni öňünden görmek</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>siteaccess şablonlary we stil sahypalary bilen görkezilýär. Hiç zat saklanmaýar.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dizaýny:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Hawa</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ýok</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Tegiň içindäki tekst</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Öňünden görmegi görkez</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Açyk reňkde öňünden görmek</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ýagty</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Garaňky reňkde öňünden görmek</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Garaňky</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Kesgitleme</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Maşgala</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Haçandan bäri</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Ýerleşdiriliş</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>setir içinde</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>içinde: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Deslapky toplum</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Çykyşlar</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Şeýle hem saklanýar</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Razylyk örtügi</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Ynamly</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Çig HTML ýazýar; ony saklamak üçin customtag/trusted gerek.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Görnüş</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Deslapky</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>hökmany</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Açmak we öçürmek</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Bu sazlamalar üçin öçür</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Bu sazlamalar üçin aç</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klas atributy</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>rugsat berlen</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>hödürlenmeýär</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Bu ýerde rugsat ber</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Bu ýerde hödürleme</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Sanawy ýok klas atributyna saýtyň ähli tegleri hödürlenýär. Onda bir tegi hödürlemezlik onuň sanawyny saýtyň hödürleýän beýleki tegleri bilen başlaýar.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Şahsyýetiňizi tassyklanyňyzdan soň INI redaktory arkaly saýlanan sazlamalaryň content.ini faýlyna ýazylýar.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rollar</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Bu teg redaktorlara diňe olaryň rollarynyň biri rugsat berende hödürlenýär.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Haýsy tegleriň redaktorlara hödürlenýändigini rollar kesgitlemeýär (saýtyň saýlawy öçük).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rol</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Syýasat</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Bu tege rugsat berýär</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Teg: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Hiç bir rolda customtag syýasaty ýok.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rollar we syýasatlar</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Bu teg üçin taýýar toplum ýok.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Taýýar toplumlary dolandyr</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ulanylyş</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects obýektde %count gezek ulanylýar.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Soňky skanerlemäniň mazmunynda ulanylmaýar.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Heniz ulanylyş skanerlemesi ýok.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Ulanylyş hasabaty</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Maket we tekst</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media faýllary</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Maglumat we mazmun</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Söwda we marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Beýlekiler</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Redaktorlaryň baýlaşdyrylan tekste goýýan ýörite tegleriniň kitaphanasy. siteaccess, klas atributy ýa-da rol üçin tegi açyň ýa-da öçüriň; saklanan mazmun hemişe görkezilýär we redaktirlenip bilinýär.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ulanyş</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Gözleg</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ýagdaý</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Süzgüç</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Maşgalalar</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Ählisi (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count teg, %on açyk</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date senesindäki skanerlemeden ulanylyşlar.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Jynsy</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Çalyş</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases hökmünde hem saklanýar</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>deslapky toplum</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ynamly</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>razylyk</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Öçür</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Süzgüje laýyk teg ýok.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Bu siteaccess kitaphana tegi ýok.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Saýt üçin saýlawlar</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Redaktorlara hödürlenýän kitaphana tegleri</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Saýlanyp alnan deslapky toplum, bu ýerde açylan we öçürilen tegler bilen</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Bu ýerde öçürilenlerden başga ähli kitaphana tegleri</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Kitaphana tegi ýok</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Redaktorlara diňe öz rollarynyň rugsat berýän teglerini hödürle (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ýatda sakla</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Çap edilen mazmun haýsy ýörite tegleri ulanýar. Skanerleme her baýlaşdyrylan tekstiň häzirki wersiýasyny okaýar we hiç zady üýtgetmeýär.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Häzir skanerle</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ulanylyş</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ulanylan tegler</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count baýlaşdyrylan tekstden</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>näbelli</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ulanylýar, ýöne öçürilen</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini kesgitlemeýän tegler</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Olar ýönekeý tekst hökmünde görkezilýär: aýrylan giňeltme ýa-da üýtgän at. Lakam ýa-da kesgitleme goşuň. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Ulanylýar, ýöne öçürilen</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Saklanan zat henizem görkezilýär we redaktirlenip bilinýär; redaktorlara bu tegler diňe täze mazmun üçin indi hödürlenmeýär. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tegler</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date senesinde skanerlendi.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Obýektler</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag tegiň lakamy</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>kitaphana</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>öçürilen</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Mazmun hiç bir ýörite tegi ulanmaýar.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Heniz skanerleme ýok. Häzir skanerläň ýa-da ./console exp:customtag:scan --save işlediň.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Saýt üçin saýlawlar ýatda saklandy.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Näbelli kitaphana tegi.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Saýt üçin "Kitaphana tegi ýok" saýlananda hiç bir tegi ýeke açyp bolmaýar. Ilki deslapky toplumy ýa-da ähli tegleri saýlaň.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag açyldy.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag öçürildi.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Mazmun skanerlendi: %attributes baýlaşdyrylan tekst atributy, ýörite tegleriň %uses ulanylyşy.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Hasabaty %file faýlynda saklap bolmady.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ulanylyşy</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Klas atributyny saýlaň.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag %attribute atributynda rugsat berildi.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag %attribute atributynda indi hödürlenmeýär.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id taýýar toplumy aýryldy.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id taýýar toplumy ýatda saklandy.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Taýýar toplumlar</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Hiç zat ýazylmady: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Sazlamalar eýýäm şeýledi; hiç zat ýazylmady.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file faýlyna ýazyldy.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ýörite tegler</translation>
+    </message>
+</context>
 </TS>

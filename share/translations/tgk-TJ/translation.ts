@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Фармоиши шумо %number қабул шуд. Тафсилоти он рамзгузоришуда нигоҳ дошта мешавад; пас аз ворид шудан хонед: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Фаъол карда шуд</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Хомӯш карда шуд</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Дар маҷмӯи пешфарз</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Дар мундариҷа истифода мешавад</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Истифода намешавад</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ҳар ҳолат</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Барчаспҳои фармоишӣ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Танзимоти омода</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Танзими омода маҷмӯи номдори қиматҳои хосиятҳои як барчасп аст, масалан қуттии огоҳӣ. Муҳаррирон онро дар паҳлӯи барчасп меёбанд; матни захирашуда барчасп ва қиматҳои онро нигоҳ медорад, бинобар ин хориҷ кардани танзими омода ягон матнро тағйир намедиҳад.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Танзимоти</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Ҳамаи дастрасиҳои сомона (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Нишон додан</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Танзимоти омода (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Танҳо барчаспи %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ҳама</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Танзими омода</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Барчасп</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Қиматҳо</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Хориҷ кардан</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ҳанӯз танзими омода нест.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Илова ё иваз кардани танзими омода</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Шиноса</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Ҳарфҳои хурд, рақамҳо ва зерхатҳо; шиносаи мавҷуда иваз карда мешавад.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Нишона</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Тавсиф</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Қиматҳои хосиятҳо</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Дар ҳар сатр як name=value, масалан variant=warning. Ҳар қимат аз рӯи хосияти худ санҷида мешавад.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Дар content.ini-и танзимоти интихобшуда захира мешавад. Пеш аз навиштани чизе аз шумо тасдиқи шахсият талаб карда мешавад.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Захира кардани танзими омода</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Чӣ навишта шуд</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Фаъол</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Хомӯш</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Пешнамоиши зинда</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Бо қолибҳо ва ҷадвалҳои услуби дастрасии сомона тасвир шудааст. Ҳеҷ чиз захира намешавад.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Тарҳи</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ҳа</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Не</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Матни дохили барчасп</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Нишон додани пешнамоиш</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Пешнамоиш дар ҳолати равшан</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Равшан</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Пешнамоиш дар ҳолати торик</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Торик</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Таъриф</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Оила</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Аз</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Ҷойгиршавӣ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>дар сатр</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>блок</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>дорои: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Маҷмӯи пешфарз</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Баромадҳо</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Инчунин захира мешавад ҳамчун</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Пардаи розигӣ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Боэътимод</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML-и хомро менависад; захираи он customtag/trusted-ро талаб мекунад.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Хосият</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Намуд</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Пешфарз</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ҳатмӣ</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Фаъол ва хомӯш кардан</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Барои ин танзимот хомӯш кардан</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Барои ин танзимот фаъол кардан</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Хосияти синф</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>иҷозат аст</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>пешниҳод намешавад</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Дар ин ҷо иҷозат додан</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Дар ин ҷо пешниҳод накардан</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ба хосияти синфи бе рӯйхат ҳар барчаспи сомона пешниҳод мешавад. Пешниҳод накардани барчаспе дар он рӯйхати онро бо барчаспҳои дигари пешниҳодкардаи сомона оғоз мекунад.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Пас аз тасдиқи шахсияти шумо тавассути муҳаррири INI ба content.ini-и танзимоти интихобшуда навишта шуд.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Нақшҳо</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Ин барчасп ба муҳаррирон танҳо вақте пешниҳод мешавад, ки яке аз нақшҳояшон онро диҳад.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Нақшҳо муайян намекунанд, ки кадом барчаспҳо ба муҳаррирон пешниҳод мешаванд (интихоби сомона хомӯш аст).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Нақш</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Сиёсат</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Ин барчаспро медиҳад</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Барчасп: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ягон нақш сиёсати customtag надорад.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Нақшҳо ва сиёсатҳо</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Барои ин барчасп танзими омода нест.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Идоракунии танзимоти омода</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Истифодаҳо</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count истифода дар %objects объект.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Дар мундариҷаи сканкунии охирин истифода нашудааст.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Ҳанӯз сканкунии истифода нест.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Ҳисоботи истифода</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Тарҳбандӣ ва матн</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Расона</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Маълумот ва мундариҷа</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Савдо ва бозорёбӣ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Дигар</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Китобхонаи барчаспҳои фармоишӣ, ки муҳаррирон ба матни ороишёфта мегузоранд. Барчаспро барои дастрасии сомона, хосияти синф ё нақш фаъол ё хомӯш кунед; мундариҷаи захирашуда ҳамеша тасвир мешавад ва таҳриршаванда мемонад.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Корбурд</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Ҷустуҷӯ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ҳолат</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Филтр кардан</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Оилаҳо</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Ҳама (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count барчасп, %on фаъол</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Истифодаҳо аз сканкунии %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Навъ</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Калид</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Инчунин ҳамчун %aliases захира мешавад</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>маҷмӯи пешфарз</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>боэътимод</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>розигӣ</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>скрипт</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Хомӯш кардан</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Фаъол кардан</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ягон барчасп ба филтр мувофиқ нест.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Ин дастрасии сомона барчаспи китобхонавӣ надорад.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Интихобҳо барои сомона</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Барчаспҳои китобхона, ки ба муҳаррирон пешниҳод мешаванд</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Маҷмӯи пешфарзи баргузида бо барчаспҳои дар ин ҷо фаъол ва хомӯшшуда</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Ҳар барчаспи китобхона, ғайр аз хомӯшшудаҳои ин ҷо</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Бе барчаспи китобхона</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ба муҳаррирон танҳо барчаспҳои додаи нақшҳояшонро пешниҳод кардан (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Захира кардан</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Мундариҷаи нашршуда кадом барчаспҳои фармоиширо истифода мебарад. Сканкунӣ версияи ҷории ҳар матни ороишёфтаро мехонад ва чизеро тағйир намедиҳад.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Ҳозир скан кардан</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>истифода</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>барчаспҳои истифодашуда</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>аз %count матни ороишёфта</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>номаълум</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>истифода мешавад, вале хомӯш аст</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Барчаспҳое, ки content.ini муайян намекунад</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Онҳо ҳамчун матни оддӣ тасвир мешаванд: васеъкунии хориҷшуда ё номи ивазшуда. Тахаллус ё таъриф илова кунед. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Истифода мешавад, вале хомӯш аст</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Мундариҷаи захирашуда ҳанӯз тасвир мешавад ва таҳриршаванда аст; танҳо ин барчаспҳо дигар барои мундариҷаи нав ба муҳаррирон пешниҳод намешаванд. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Барчаспҳо</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Скан шуд %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Объектҳо</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>тахаллуси %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>китобхона</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>хомӯшшуда</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Мундариҷа ягон барчаспи фармоиширо истифода намебарад.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Ҳанӯз сканкунӣ нест. Ҳозир скан кунед ё ./console exp:customtag:scan --save-ро иҷро кунед.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Интихобҳо барои сомона захира шуданд.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Барчаспи номаълуми китобхона.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Ҳангоми "Бе барчаспи китобхона" барои сомона ягон барчаспро алоҳида фаъол кардан мумкин нест. Аввал маҷмӯи пешфарз ё ҳамаи барчаспҳоро интихоб кунед.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag фаъол карда шуд.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag хомӯш карда шуд.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Мундариҷа скан шуд: %attributes хосияти матни ороишёфта, %uses истифодаи барчаспҳои фармоишӣ.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ҳисоботро дар %file нигоҳ доштан муяссар нашуд.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Истеъмол</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Хосияти синфро интихоб кунед.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag дар %attribute иҷозат аст.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag дигар дар %attribute пешниҳод намешавад.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Танзими омодаи %id хориҷ карда шуд.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Танзими омодаи %id захира шуд.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Танзимоти омода</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ҳеҷ чиз навишта нашуд: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Танзимот аллакай ҳамин тавр буд; ҳеҷ чиз навишта нашуд.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Ба %file навишта шуд.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Барчаспҳои фармоишӣ</translation>
+    </message>
+</context>
 </TS>

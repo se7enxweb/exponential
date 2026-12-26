@@ -702,7 +702,10 @@
         "Original: %width x %height, %type": "Setup > Image aliases: code word or name kept as in English",
         "Chat": "Danish word for chat is chat",
         "Push": "push notifications are push in Danish",
-        "Version %number (%language)": "Danish for version is version"
+        "Version %number (%language)": "Danish for version is version",
+        "Definition": "the Danish word is spelled the same",
+        "Tag: %tags": "the loanword tag before the placeholder",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "dut-NL": {
         "Handler": "Dutch IT usage keeps handler for the PHP session save handler",
@@ -1092,7 +1095,10 @@
         "In settings/override": "Setup > Image aliases: code word or name kept as in English",
         "Chat": "Dutch word for chat is chat",
         "Push": "push notifications are push in Dutch",
-        "Context": "Context is the Dutch word for context, spelled the same"
+        "Context": "Context is the Dutch word for context, spelled the same",
+        "Tag: %tags": "the loanword tag before the placeholder",
+        "Families": "the plural is spelled the same in the language",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "esl-ES": {
         "Cookie": "Spanish uses the loanword cookie for HTTP cookies",
@@ -1279,7 +1285,8 @@
         "Webhook": "Spanish uses the English term Webhook",
         "render": "Setup > Image aliases: code, setting value, unit or product name kept",
         "Original: %width x %height, %type": "Setup > Image aliases: code, setting value, unit or product name kept",
-        "Chat": "standard loanword in this language (RAE-accepted)"
+        "Chat": "standard loanword in this language (RAE-accepted)",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "esl-MX": {
         "Cookie": "Spanish uses the English loanword \"cookie\" as the standard web term",
@@ -1464,7 +1471,8 @@
         "Id": "Spanish uses the abbreviation Id",
         "render": "Setup > Image aliases: code, setting value, unit or product name kept",
         "Original: %width x %height, %type": "Setup > Image aliases: code, setting value, unit or product name kept",
-        "Chat": "Standard loanword in Mexican Spanish"
+        "Chat": "Standard loanword in Mexican Spanish",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "fas-IR": {
         "#level1 - #level2": "format placeholders only",
@@ -1855,7 +1863,9 @@
         "Formats": "Setup > Image aliases: code, setting value, unit or product name kept",
         "%count notifications": "notifications is the French plural, spelled the same",
         "SMS": "international acronym kept as written in this language",
-        "Version %number (%language)": "Version is spelled the same in this language"
+        "Version %number (%language)": "Version is spelled the same in this language",
+        "script": "a program run by the browser; the language uses the English word",
+        "Usage": "the French word is spelled the same"
     },
     "ger-DE": {
         "Session": "German IT usage writes Session (the guide and the tab say Session)",
@@ -2396,7 +2406,9 @@
         "Job": "Setup > Image aliases: code word, setting value, unit or product name kept",
         "In settings/override": "Setup > Image aliases: code word, setting value, unit or product name kept",
         "Chat": "Italian standard term for chat is chat",
-        "Push": "push notifications are notifiche push in Italian; the channel is push"
+        "Push": "push notifications are notifiche push in Italian; the channel is push",
+        "Tag: %tags": "the loanword tag before the placeholder",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "kur-TR": {
         "#level1 - #level2": "format placeholders only",
@@ -4455,7 +4467,8 @@
         "xmlUrl": "OPML attribute name (code identifier)",
         "%count in %seconds s": "placeholders, the unit symbol and the word in, spelled the same",
         "render": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
-        "resync": "Setup > Image aliases: code word, setting value, unit or product name kept as is"
+        "resync": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "isl-IS": {
         "GitHub Actions workflow": "the name of the GitHub product, kept in English",
@@ -4536,7 +4549,9 @@
         "%seconds s": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
         "resync": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
         "sent": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "Tag": "the language uses the loanword tag for a custom tag",
+        "Tag: %tags": "the loanword tag before the placeholder"
     },
     "kal-GL": {
         "Cookie": "Greenlandic uses the loanword cookie for HTTP cookies",
@@ -5012,7 +5027,9 @@
         "resync": "Setup > Image aliases: code word, unit or product name, same in this language",
         "Formats": "Setup > Image aliases: code word, unit or product name, same in this language",
         "Chat": "Standard loanword in Maltese",
-        "SMS": "Acronym kept unchanged in Maltese"
+        "SMS": "Acronym kept unchanged in Maltese",
+        "Tag: %tags": "the loanword tag before the placeholder",
+        "Tags": "the plural of the loanword tag"
     },
     "ron-RO": {
         "Cookie": "Romanian uses the loanword cookie (Numele cookie-ului)",
@@ -6116,7 +6133,8 @@
         "Original: %width x %height, %type": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
         "Formats": "Setup > Image aliases: code word, setting value, unit or product name kept as is",
         "SMS": "Acronym kept unchanged in Catalan",
-        "Context": "Context is the Catalan word for context, spelled the same"
+        "Context": "Context is the Catalan word for context, spelled the same",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "srp-RS": {
         "GitHub Actions workflow": "product name kept",
@@ -6958,7 +6976,8 @@
         "Webhook": "Afrikaans software uses the English term Webhook",
         "render": "Setup > Image aliases: code, setting value, unit or product name kept",
         "In settings/override": "Setup > Image aliases: code, setting value, unit or product name kept",
-        "SMS": "Acronym kept unchanged in Afrikaans"
+        "SMS": "Acronym kept unchanged in Afrikaans",
+        "Families": "the plural is spelled the same in the language"
     },
     "ben-BD": {
         "#level1 - #level2": "template code",
@@ -9854,7 +9873,8 @@
         "Webhook": "Indonesian uses the English term webhook",
         "render": "Setup > Image aliases: setting value kept as code word",
         "SMS": "internationally used acronym kept by the language",
-        "Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)": "Indonesian for internal is internal; the rest is code"
+        "Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)": "Indonesian for internal is internal; the rest is code",
+        "Tag: %tags": "the loanword tag before the placeholder"
     },
     "tha-TH": {
         "Minify": "technical term kept in English",
@@ -10574,7 +10594,8 @@
         "Domain": "Domain is the standard Malay word",
         "Import %id": "Malay noun 'import' spelled the same",
         "render": "Setup > Image aliases: setting value kept as code word",
-        "SMS": "internationally used acronym kept by the language"
+        "SMS": "internationally used acronym kept by the language",
+        "Tag: %tags": "the loanword tag before the placeholder"
     },
     "jav-ID": {
         "OK": "kept as in the guide (allowlisted)",
@@ -10720,7 +10741,8 @@
         "Mode": "Setup > Image aliases: same word in Javanese",
         "render": "Setup > Image aliases: setting value kept as code word",
         "SMS": "Acronym kept unchanged in Javanese",
-        "Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)": "Javanese interfaces use internal; the rest is code"
+        "Internal (EXP_TELEMETRY_CHANNEL_INTERNAL=1)": "Javanese interfaces use internal; the rest is code",
+        "Tag: %tags": "the loanword tag before the placeholder"
     },
     "sun-ID": {
         "Minify": "technical term kept in English",
@@ -18161,7 +18183,8 @@
         "Converter": "Setup > Image aliases: code, setting value, unit or product name kept",
         "resync": "Setup > Image aliases: code, setting value, unit or product name kept",
         "Alias": "Setup > Image aliases: code, setting value, unit or product name kept",
-        "SMS": "internationally used acronym kept by the language"
+        "SMS": "internationally used acronym kept by the language",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "orm-ET": {
         "ID %id": "acronym with placeholder",
@@ -18688,7 +18711,8 @@
         "Credential": "Setup > Image aliases: technical term kept",
         "resync": "Setup > Image aliases: setting value",
         "Alias": "Setup > Image aliases: technical term kept",
-        "SMS": "internationally used acronym kept by the language"
+        "SMS": "internationally used acronym kept by the language",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "asm-IN": {
         "GitHub Actions workflow": "the name of the GitHub product, kept in English",
@@ -19496,7 +19520,12 @@
         "%ms ms": "Setup > Image aliases: unit format",
         "Default: %value": "Setup > Image aliases: default is the loanword",
         "SMS": "internationally used acronym kept by the language",
-        "Field": "Field is the established word in this language"
+        "Field": "Field is the established word in this language",
+        "Preset": "the language uses the English word for a saved set of values",
+        "Label": "the language uses the English word for a form label",
+        "Tag: %tags": "the loanword tag before the placeholder",
+        "Switch": "the language uses the English word for the control",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "ckb-IQ": {
         "ID %id": "acronym ID with placeholder",
@@ -19811,7 +19840,10 @@
         "Webhook": "Malagasy has no own word for webhook and uses the English technical term",
         "render": "Setup > Image aliases: code word, product name or unit format, same as English",
         "resync": "Setup > Image aliases: code word, product name or unit format, same as English",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "Tag": "the language uses the loanword tag for a custom tag",
+        "Tag: %tags": "the loanword tag before the placeholder",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "mon-MN": {
         "OK": "OK button label is the same in Mongolian software",
@@ -20686,7 +20718,8 @@
         "Webhook": "Galician uses the English term webhook",
         "render": "Setup > Image aliases: code word, product name or unit format, same as English",
         "resync": "Setup > Image aliases: code word, product name or unit format, same as English",
-        "SMS": "internationally used acronym kept by the language"
+        "SMS": "internationally used acronym kept by the language",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "eus-ES": {
         "iPhone": "product name",
@@ -20895,7 +20928,8 @@
         "+%added ~%changed -%removed": "Fixed counter notation, kept exactly as the brief requires",
         "render": "Setup > Image aliases: code word, product name or unit format, same as English",
         "%seconds s": "Setup > Image aliases: code word, product name or unit format, same as English",
-        "resync": "Setup > Image aliases: code word, product name or unit format, same as English"
+        "resync": "Setup > Image aliases: code word, product name or unit format, same as English",
+        "Tag: %tags": "the loanword tag before the placeholder"
     },
     "mkd-MK": {
         "ID %id": "acronym ID with placeholder",
@@ -21204,7 +21238,8 @@
         "Original: %width x %height, %type": "Setup > Image aliases: international term or code word, the same in the language",
         "Chat": "loanword in standard use",
         "SMS": "internationally used acronym kept by the language",
-        "Detail": "Detail is the Luxembourgish word for detail, spelled the same"
+        "Detail": "Detail is the Luxembourgish word for detail, spelled the same",
+        "Tag: %tags": "the loanword tag before the placeholder"
     },
     "run-BI": {
         "GitHub Actions workflow": "product name kept",
@@ -22631,7 +22666,9 @@
         "Id": "Asturian uses the abbreviation Id for identifier",
         "Webhook": "Asturian uses the English technical term webhook",
         "render": "Setup > Image aliases: setting value / code word kept as is",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "Families": "the plural is spelled the same in the language",
+        "script": "a program run by the browser; the language uses the English word"
     },
     "bre-FR": {
         "ID %id": "acronym and placeholder",
@@ -23749,7 +23786,9 @@
         "Webhook": "Upper Sorbian uses the English term Webhook",
         "render": "Setup > Image aliases: setting value, kept as code word",
         "Original: %width x %height, %type": "Setup > Image aliases: Original is the same word in Upper Sorbian",
-        "SMS": "Acronym kept unchanged in Upper Sorbian"
+        "SMS": "Acronym kept unchanged in Upper Sorbian",
+        "Tag: %tags": "the loanword tag before the placeholder",
+        "Filter": "the word is spelled the same in the language"
     },
     "fry-NL": {
         "Cookie": "Frisian, like Dutch, uses the loanword cookie for a browser cookie",

@@ -88623,4 +88623,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ستاسو امر %number ترلاسه شو. تفصیلات یې کوډ شوي ساتل کېږي؛ له ننوتلو وروسته یې ولولئ: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>چالان شوی</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>بند شوی</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>په تلواله ټولګه کې</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>په منځپانګه کې کارول شوی</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>نه دی کارول شوی</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>هر حالت</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ځانګړي ټګونه</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>مخکې ټاکلي سیټونه</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>مخکې ټاکلی سیټ د یو ټګ د ځانګړنو د ارزښتونو نومول شوې ټولګه ده، لکه د خبرداري بکس. لیکوالان یې د ټګ تر څنګ مومي؛ ساتل شوی متن ټګ او ارزښتونه یې ساتي، نو د سیټ لرې کول هېڅ متن نه بدلوي.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>تنظیمات د</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>د سایټ هر لاسرسی (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ښودل</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>مخکې ټاکلي سیټونه (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>یوازې %tag ټګ.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ټول</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>مخکې ټاکلی سیټ</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ټګ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ارزښتونه</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>لرې کړئ</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>تر اوسه هېڅ سیټ نشته.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>سیټ زیات کړئ یا یې بدل کړئ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>پېژند</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>واړه توري، شمېرې او لاندې کرښه؛ موجود پېژند بدلېږي.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>نښه لیک</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>تشریح</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>د ځانګړنو ارزښتونه</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>په هره کرښه کې یو name=value، د بېلګې په توګه variant=warning. هر ارزښت د خپلې ځانګړنې په وړاندې کتل کېږي.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>د ټاکلو تنظیماتو په content.ini کې ساتل کېږي. د هر څه لیکلو دمخه به له تاسو د خپل هویت تایید وغوښتل شي.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>سیټ خوندي کړئ</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>څه ولیکل شول</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روښانه</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>مړ</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ژوندۍ مخکتنه</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>د سایټ د لاسرسي د کېنډۍو او سټایل پاڼو سره ښودل شوی. هېڅ شی نه ساتل کېږي.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ډیزاین د</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>هو</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>نه</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>د ټګ دننه متن</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>مخکتنه ښکاره کړئ</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>په روښانه حالت کې مخکتنه</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>روښانه</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>په تیاره حالت کې مخکتنه</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>تیاره</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>تعریف</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>کورنۍ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>له</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>ځای</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>په کرښه کې</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>بلاک</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>لري: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>تلواله ټولګه</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>پایلې</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>دا هم په دې توګه ساتل کېږي</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>د رضایت پرده</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>باوري</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>خام HTML لیکي؛ د ساتلو لپاره یې customtag/trusted ته اړتیا ده.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ځانګړنه</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ډول</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>تلواله</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>اړین</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>چالان او بند کول</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>د دې تنظیماتو لپاره بند کړئ</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>د دې تنظیماتو لپاره چالان کړئ</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>د کلاس ځانګړنه</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>اجازه لري</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>نه وړاندې کېږي</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>دلته اجازه ورکړئ</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>دلته مه وړاندې کوئ</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>د کلاس هغه ځانګړنه چې لېست نه لري د سایټ هر ټګ ورته وړاندې کېږي. په هغه کې د یو ټګ نه وړاندې کول د هغې لېست د سایټ له نورو ټګونو سره پیلوي.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ستاسو د هویت له تایید وروسته، د INI اډیټر له لارې د ټاکلو تنظیماتو په content.ini کې لیکل کېږي.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>رولونه</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>لیکوالانو ته دا ټګ یوازې هغه وخت وړاندې کېږي چې د دوی له رولونو یو یې اجازه ورکړي.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>رولونه نه ټاکي چې لیکوالانو ته کوم ټګونه وړاندې شي (د سایټ لپاره دا انتخاب بند دی).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>رول</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>تګلاره</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>د دې ټګ اجازه ورکوي</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ټګ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>هېڅ رول د customtag تګلاره نه لري.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>رولونه او تګلارې</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>د دې ټګ لپاره هېڅ سیټ نشته.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>سیټونه اداره کړئ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>کارونې</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>په %objects توکو کې %count کارونې.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>د وروستۍ سکین په منځپانګه کې نه دی کارول شوی.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>تر اوسه د کارونې سکین نشته.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>د کارونې راپور</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>جوړښت او متن</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>رسنۍ</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ډاټا او منځپانګه</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>سوداګري او بازارموندنه</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>نور</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>د ځانګړو ټګونو کتابتون چې لیکوالان یې په بډای متن کې داخلوي. د سایټ لاسرسي، د کلاس ځانګړنې یا رول لپاره ټګ چالان یا بند کړئ؛ ساتل شوې منځپانګه تل ښودل کېږي او د سمون وړ پاتې کېږي.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>کارونه</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>لټون</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالت</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>فلټر</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>کورنۍ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ټول (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ټګونه، %on چالان</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>کارونې د %date له سکین څخه.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>بڼه</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>سویچ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>د %aliases په توګه هم ساتل کېږي</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>تلواله ټولګه</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>باوري</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>رضایت</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>سکرېپټ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>بند کړئ</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>چالان کړئ</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>هېڅ ټګ له فلټر سره سمون نه خوري.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>د سایټ دا لاسرسی د کتابتون هېڅ ټګ نه لري.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>د سایټ لپاره انتخابونه</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>لیکوالانو ته وړاندې شوي د کتابتون ټګونه</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>غوره شوې تلواله ټولګه، دلته د چالان او بند شوو ټګونو سره</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>د کتابتون هر ټګ، خو دلته بند شوي ټګونه نه</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>د کتابتون هېڅ ټګ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>لیکوالانو ته یوازې هغه ټګونه وړاندې کړئ چې رولونه یې اجازه ورکوي (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>خوندي کړئ</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>خپره شوې منځپانګه کوم ځانګړي ټګونه کاروي. سکین د هر بډای متن اوسنۍ نسخه لولي او هېڅ نه بدلوي.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>اوس سکین کړئ</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>کارونې</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>کارول شوي ټګونه</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>له %count بډایو متنونو څخه</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>نامعلوم</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>کارول شوی خو بند شوی</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>هغه ټګونه چې content.ini یې نه تعریفوي</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>دوی د ساده متن په توګه ښودل کېږي: لرې شوې غځونه، یا بدل شوی نوم. بل نوم یا تعریف زیات کړئ. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>کارول شوي خو بند شوي</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ساتل شوی شی لا هم ښودل کېږي او د سمون وړ پاتې دی؛ یوازې لیکوالانو ته د نوې منځپانګې لپاره دا ټګونه نور نه وړاندې کېږي. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ټګونه</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>په %date سکین شو.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>توکي</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>د %tag بل نوم</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>کتابتون</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>بند شوی</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>منځپانګه هېڅ ځانګړی ټګ نه کاروي.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>تر اوسه سکین نشته. اوس سکین کړئ، یا ./console exp:customtag:scan --save وچلوئ.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>د سایټ لپاره انتخابونه خوندي شول.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>د کتابتون نامعلوم ټګ.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>چې د سایټ لپاره "د کتابتون هېڅ ټګ" وي، نو یو ټګ یوازې نه شي چالان کېدای. لومړی تلواله ټولګه یا ټول ټګونه وټاکئ.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag چالان شو.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag بند شو.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>منځپانګه سکین شوه: %attributes د بډای متن ځانګړنې، د ځانګړو ټګونو %uses کارونې.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>راپور په %file کې ونه ساتل شو.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>استعمال</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>د کلاس یوه ځانګړنه وټاکئ.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag په %attribute کې اجازه لري.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag په %attribute کې نور نه وړاندې کېږي.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>سیټ %id لرې شو.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>سیټ %id خوندي شو.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>مخکې ټاکلي سیټونه</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>هېڅ ونه لیکل شول: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>تنظیماتو دمخه همدا ویلي وو؛ هېڅ ونه لیکل شول.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done په %file کې ولیکل شو.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ځانګړي ټګونه</translation>
+    </message>
+</context>
 </TS>

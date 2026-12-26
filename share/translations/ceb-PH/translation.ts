@@ -88625,4 +88625,630 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
         <translation>Nadawat ang imong order %number. Ang mga detalye niini gitipigan nga naka-encrypt; basaha kini human mag-sign in: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Gipasiga</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Gipalong</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Anaa sa default nga hugpong</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Gigamit sa sulod</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Wala gamita</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Tanang kahimtang</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pinasibo nga mga tag</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Mga preset</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ang preset maoy ginganlan nga hugpong sa mga bili sa kinaiya sa usa ka tag, sama sa kahon sa pahimangno. Makit-an kini sa mga editor tupad sa tag; ang gitipigan nga teksto nagbantay sa tag ug sa mga bili niini, busa ang pagkuha sa preset walay teksto nga mausab.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Mga setting sa</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Matag access sa site (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Ipakita</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Mga preset (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Ang tag %tag lamang.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tanan</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Mga bili</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kuhaa</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Wala pay preset.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Pagdugang o pag-ilis og preset</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Gagmayng letra, numero ug underscore; ilisdan ang id nga anaa na.</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Paghulagway</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Mga bili sa kinaiya</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Usa ka name=value matag linya, pananglitan variant=warning. Susihon ang matag bili batok sa iyang kinaiya.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Itipig sa content.ini sa gipili nga mga setting. Pangayoon nga imong pamatud-an nga ikaw kana sa dili pa adunay isulat.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Itipig ang preset</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Unsay gisulat</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Siga</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Palong</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Buhi nga preview</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Gihimo gamit ang mga template ug style sheet sa access sa site. Walay gitipigan.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Disenyo sa</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Oo</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Dili</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Teksto sa sulod sa tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Ipakita ang preview</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Preview sa hayag nga mode</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Hayag</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Preview sa ngitngit nga mode</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Ngitngit</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Kahulogan</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Pamilya</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Sukad</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Pagkabutang</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>sulod sa linya</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloke</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>naglangkob og: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Default nga hugpong</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Mga output</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Gitipigan usab isip</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Puli sa pagtugot</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Kasaligan</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Nagsulat og hilaw nga HTML; ang pagtipig niini nanginahanglan og customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Kinaiya</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Matang</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>gikinahanglan</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Pagsiga ug pagpalong</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Palonga alang niining mga setting</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Pasiga alang niining mga setting</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Kinaiya sa klase</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>gitugotan</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>wala itanyag</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Tugoti dinhi</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ayaw itanyag dinhi</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ang kinaiya sa klase nga walay lista gitanyagan sa matag tag sa site. Ang dili pagtanyag og tag niini magsugod sa iyang lista sa ubang mga tag nga gitanyag sa site.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Isulat sa content.ini sa gipili nga mga setting pinaagi sa INI editor, human nimo mapamatud-an nga ikaw kana.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Mga papel</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Itanyag kini nga tag sa mga editor kon ang usa sa ilang mga papel naghatag niini.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Ang mga papel wala magbuot kon unsang mga tag ang itanyag sa mga editor (ang pagpili alang sa site gipalong).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Papel</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Palisiya</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Naghatag niini nga tag</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Walay papel nga adunay palisiya nga customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Mga papel ug palisiya</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Walay preset alang niini nga tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Dumalaha ang mga preset</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Mga paggamit</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count ka paggamit sa %objects ka butang.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Wala gamita sa sulod sa katapusang pag-scan.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Wala pay pag-scan sa paggamit.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Taho sa paggamit</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Layout ug teksto</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Datos ug sulod</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Komersyo ug pamaligya</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Uban pa</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Ang librarya sa pinasibo nga mga tag nga isulod sa mga editor sa rich text. Pasiga o palonga ang tag alang sa access sa site, kinaiya sa klase o papel; ang gitipigan nga sulod kanunay mapakita ug maedit gihapon.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Paggamit</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Pangitaa</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Kahimtang</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Salaa</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Mga pamilya</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Tanan (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ka tag, %on ang gipasiga</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Mga paggamit gikan sa pag-scan niadtong %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Klase sa butang</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Gitipigan usab isip %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>default nga hugpong</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>kasaligan</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>pagtugot</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Palonga</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Pasiga</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Walay tag nga motakdo sa salaan.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Kini nga access sa site walay tag sa librarya.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Mga pagpili alang sa site</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Mga tag sa librarya nga gitanyag sa mga editor</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Ang pinili nga default nga hugpong, uban sa mga tag nga gipasiga ug gipalong dinhi</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Matag tag sa librarya, gawas sa mga tag nga gipalong dinhi</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Walay tag sa librarya</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Itanyag sa mga editor ang mga tag lamang nga gihatag sa ilang mga papel (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Itipig</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Unsang pinasibo nga mga tag ang gigamit sa gimantala nga sulod. Basahon sa pag-scan ang kasamtangang bersyon sa matag rich text ug walay usbon.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>I-scan karon</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>paggamit</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>mga tag nga gigamit</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>sa %count ka rich text</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>wala mailhi</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>gigamit apan gipalong</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Mga tag nga wala gipasabot sa content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Mapakita sila isip yano nga teksto: usa ka extension nga gikuha, o ngalan nga nausab. Pagdugang og alias o sa kahulogan. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Gigamit apan gipalong</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ang gitipigan mapakita gihapon ug maedit; wala na lang itanyag kining mga tag sa mga editor alang sa bag-ong sulod. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Mga tag</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Na-scan niadtong %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Mga butang</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias sa %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>librarya</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>gipalong</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Ang sulod walay gigamit nga pinasibo nga tag.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Wala pay pag-scan. Pag-scan karon, o padagana ang ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Preset</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Switch</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Natipig ang mga pagpili alang sa site.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Wala mailhi nga tag sa librarya.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Uban sa "Walay tag sa librarya" alang sa site walay tag nga mapasiga nga inusara. Pilia una ang default nga hugpong o tanang tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Ang %tag gipasiga.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Ang %tag gipalong.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Na-scan ang sulod: %attributes ka kinaiya sa rich text, %uses ka paggamit sa pinasibo nga mga tag.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Dili matipigan ang taho sa %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Paggamit</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Pagpili og kinaiya sa klase.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Ang %tag gitugotan sa %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Ang %tag dili na itanyag sa %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Gikuha ang preset %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Natipig ang preset %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Mga preset</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Walay gisulat: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Mao na daan ang giingon sa mga setting; walay gisulat.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Gisulat sa %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pinasibo nga mga tag</translation>
+    </message>
+</context>
 </TS>

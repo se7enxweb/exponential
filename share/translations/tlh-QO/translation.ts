@@ -88658,4 +88658,630 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
         <translation>je'meH ghItlhlIj %number Hevlu'pu'. De' naQDaj peghmoHlu'DI' pollu'; Da'elDI' yIlaD: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>chu'lu'pu'</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>chu'Ha'lu'pu'</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>motlh ghomDaq 'oH</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>De'Daq lo'lu'</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>lo'lu'be'</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Hoch Dotlh</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>per le'</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>wIvlu'pu'bogh DuHmey</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>wIvlu'pu'bogh DuH 'oH wa' per buv tlheghmey lI' pong ghajbogh ghom'e', ghuHmoHghach 'echlet rur. per retlhDaq Sam choHwI'pu'; per lI' je choqlu'bogh ghItlh polnIS, vaj DuH teqlu'chugh ghItlh choHbe'lu'.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>DuHmey ghajwI'</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Hoch yoS lojmIt (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>yI'ang</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>wIvlu'pu'bogh DuHmey (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>per %tag neH.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hoch</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>wIvlu'pu'bogh DuH</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>per</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>lI'mey</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>yIteq</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>DuH wIvlu'pu'bogh tu'lu'be'.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>DuH yIchel pagh yIchoH</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ngu'wI'</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>mu'tay' machwI'mey, mI'mey, bIng tlheghmey je; choHlu' ngu'wI' tu'lu'bogh.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>per pong</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Del</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>buv tlhegh lI'mey</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>wa' tlheghDaq wa' name=value, rur variant=warning. buv tlheghDaq nuDlu' Hoch lI'.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>DuH wIvlu'bogh content.ini Daq pollu'. ghItlhlu'pa' vay', SoH 'Iv 'oH DatoblaHmeH qatlhob.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>DuH yIpol</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>nuq ghItlhlu'pu'</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>chu'</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>chu'Ha'</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>DaHjaj nungbogh mIllogh</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>yoS lojmIt mIw 'echletmey mIwmey je lo'taHvIS cha'lu'. pagh pollu'.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>mIch ghajwI'</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>HIja'</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ghobe'</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>per qoD ghItlh</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>nungbogh mIllogh yI'ang</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>wovbogh mIwDaq nungbogh mIllogh</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>wov</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Hurghbogh mIwDaq nungbogh mIllogh</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Hurgh</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>QIjmeH mu'</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>tuq</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>vo'</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Daq</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>tlheghDaq</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ngogh</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ghaj: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>motlh ghom</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>lIng</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>pong latlh je lo'lu'</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>lajmeH Qatlhbe'wI'</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>voqlu'</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML tIn ghItlh; pollu'meH customtag/trusted poQlu'.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>buv tlhegh</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Segh</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>motlh</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>poQlu'</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>yIchu' 'ej yIchu'Ha'</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>DuHmeyvam yIchu'Ha'</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>DuHmeyvam yIchu'</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>buv buv tlhegh</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>chaw'lu'</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>nobbe'lu'</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>naDev yIchaw'</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>naDev yInobQo'</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>buv tlhegh tetlh Hutlhbogh Hoch yoS per noblu'. wa' per noblu'be'chugh, tetlh taghlu' latlh perraj yoS noblu'bogh lo'taHvIS.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>INI choHwI' lo'taHvIS DuH wIvlu'bogh content.ini Daq ghItlhlu', SoH 'Iv 'oH DatoblaHpu' pIq.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>patlhmey</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>patlhDaj chaw'chugh neH perrvam noblu' choHwI'pu'.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>choHwI'pu'vaD nuq per noblu' wuqbe' patlhmey (yoS wIv chu'Ha'lu'pu').</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>patlh</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>chaw' chut</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>perrvam chaw'</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>per: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>customtag chaw' chut ghajbogh patlh tu'lu'be'.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>patlhmey chaw' chutmey je</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>perrvamvaD DuH wIvlu'pu'bogh tu'lu'be'.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>wIvlu'pu'bogh DuHmey yIvu'</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>lo'meH</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count logh lo'lu' %objects DochmeyDaq.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Qav nejghachDaq De'Daq lo'lu'be'.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>lo'meH nejghach tu'lu'be' wej.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>lo'meH De' ja'ghach</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>mIch mIw ghItlh je</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ghoghmey mIllogh je</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>De' De'wI' je</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>malja' SuvwI' je</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>latlh</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>ghItlh QaQ Daq per le' lIllu'bogh choHwI'pu' tetlh. yoS lojmIt, buv buv tlhegh pagh patlhvaD perr yIchu' pagh yIchu'Ha'; reH cha'lu' 'ej choHlaHlu' De' pollu'bogh.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>lo'ghach</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>yInej</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Dotlh</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>yISay'moH</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>tuqmey</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Hoch (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count per, chu'lu'pu' %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date nejghachvo' lo'meH mI'.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Segh</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>yIchoH</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>pollu' je %aliases pong lo'taHvIS</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>motlh ghom</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>voqlu'</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>lajghach</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>ngoq ghItlh</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>yIchu'Ha'</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>yIchu'</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>yISay'moHwI'vaD rapbogh per tu'lu'be'.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>yoS lojmItvam tetlh per ghajbe'.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>yoSvaD wIvmey</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>choHwI'pu'vaD noblu'bogh tetlh permey</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>motlh ghom wIvlu'pu'bogh, naDev chu'lu'bogh chu'Ha'lu'bogh je permey</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Hoch tetlh per, naDev chu'Ha'lu'bogh neH nobbe'lu'</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>tetlh per tu'lu'be'</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>choHwI'pu'vaD patlhDaj chaw'bogh permey neH yInob (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>yIpol</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>De' maqlu'bogh lo'bogh per le'mey. Hoch ghItlh QaQ DaH chovnatlh laD nejghach 'ej pagh choH.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>DaH yInej</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>lo'meH</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>permey lo'lu'bogh</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count ghItlh QaQ</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>Sovbe'lu'</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>lo'lu' 'ach chu'Ha'lu'</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini QIjbe'bogh permey</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ghItlh motlh rur cha'lu': chelwI' teqlu'pu' pagh pong choHlu'pu'. pong latlh pagh QIjmeH mu' yIchel. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>lo'lu' 'ach chu'Ha'lu'</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>cha'lu'taH 'ej choHlaHlu'taH De' pollu'bogh; De' chu'vaD choHwI'pu' perrmeyvam noblu'be'. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>permey</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>nejlu'pu' %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Dochmey</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag pong latlh</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>tetlh</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>chu'Ha'lu'pu'</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>per le' lo'be' De'.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>wej nejghach tu'lu'. DaH yInej, pagh ./console exp:customtag:scan --save yIQapmoH.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>yoS wIvmey pollu'pu'.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Sovbe'lu'bogh tetlh per.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>yoSvaD "tetlh per tu'lu'be'" wIvlu'chugh wa' per neH chu'laHbe'lu'. motlh ghom pagh Hoch per yIwIv wa'DIch.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag chu'lu'pu'.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag chu'Ha'lu'pu'.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>De' nejlu'pu': %attributes ghItlh QaQ buv tlheghmey, %uses logh per le' lo'lu'.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>ja'ghach %file Daq pollaHbe'lu'.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>lo'meH</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>buv buv tlhegh yIwIv.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag chaw'lu' %attribute Daq.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag nobbe'lu' %attribute Daq.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>DuH %id teqlu'pu'.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>DuH %id pollu'pu'.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>wIvlu'pu'bogh DuHmey</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>pagh ghItlhlu': %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ja'pu' DuHmey; vaj pagh ghItlhlu'.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file Daq ghItlhlu'pu'.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>permey le'</translation>
+    </message>
+</context>
 </TS>

@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ඔබේ ඇණවුම %number ලැබුණි. එහි විස්තර සංකේතනය කර තබා ඇත; පුරනය වූ පසු ඒවා කියවන්න: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ක්‍රියාත්මක කර ඇත</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>අක්‍රිය කර ඇත</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>පෙරනිමි කට්ටලයේ ඇත</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>අන්තර්ගතයේ භාවිත වේ</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>භාවිත නොවේ</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>සියලු තත්ත්ව</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>අභිරුචි ටැග</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>පෙරසැකසුම්</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>පෙරසැකසුමක් යනු අනතුරු ඇඟවීමේ කොටුවක් වැනි, එක් ටැගයක නම් කළ ගුණාංග අගයන් කට්ටලයකි. සංස්කාරකවරුන්ට එය ටැගය අසල හමු වේ; ගබඩා කළ පෙළ ටැගය සහ එහි අගයන් තබා ගන්නා බැවින්, පෙරසැකසුමක් ඉවත් කිරීමෙන් කිසිදු පෙළක් වෙනස් නොවේ.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>මෙහි සැකසුම්</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>සියලු අඩවි ප්‍රවේශ (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>පෙරසැකසුම් (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag ටැගය පමණි.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>සියල්ල</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>පෙරසැකසුම</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ටැගය</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>අගයන්</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ඉවත් කරන්න</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>තවම පෙරසැකසුමක් නැත.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>පෙරසැකසුමක් එක් කරන්න හෝ ප්‍රතිස්ථාපනය කරන්න</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>හැඳුනුම</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>කුඩා අකුරු, ඉලක්කම් සහ යටි ඉරි; පවතින හැඳුනුමක් ප්‍රතිස්ථාපනය වේ.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ලේබලය</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>විස්තරය</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ගුණාංග අගයන්</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>පේළියකට එක් name=value බැගින්, උදාහරණයක් ලෙස variant=warning. සෑම අගයක්ම එහි ගුණාංගයට එරෙහිව පරීක්ෂා කෙරේ.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>තෝරාගත් සැකසුම්වල content.ini හි සුරැකේ. කිසිවක් ලිවීමට පෙර ඔබ බව තහවුරු කරන ලෙස ඔබෙන් ඉල්ලනු ලැබේ.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>පෙරසැකසුම සුරකින්න</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>ලියන ලද දේ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>සක්‍රිය</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>අක්‍රිය</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>සජීවී පෙරදසුන</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>අඩවි ප්‍රවේශයේ අච්චු සහ විලාස පත්‍ර සමඟ විදැහුම් කර ඇත. කිසිවක් ගබඩා නොවේ.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>මෙහි සැලසුම</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ඔව්</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>නැත</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ටැගය තුළ ඇති පෙළ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>පෙරදසුන පෙන්වන්න</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>ආලෝක ප්‍රකාරයෙන් පෙරදසුන</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ආලෝක</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>අඳුරු ප්‍රකාරයෙන් පෙරදසුන</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>අඳුරු</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>අර්ථ දැක්වීම</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>පවුල</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>සිට</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>ස්ථානගත කිරීම</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>පේළිය තුළ</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>කොටස</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>අඩංගු වන්නේ: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>පෙරනිමි කට්ටලය</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>ප්‍රතිදාන</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>මෙලෙසද ගබඩා වේ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>කැමැත්ත ඉල්ලන ආවරණය</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>විශ්වාසදායක</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>අමු HTML ලියයි; එය ගබඩා කිරීමට customtag/trusted අවශ්‍යයි.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ගුණාංගය</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>වර්ගය</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>පෙරනිමිය</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>අවශ්‍යයි</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ක්‍රියාත්මක සහ අක්‍රිය කිරීම</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>මෙම සැකසුම් සඳහා අක්‍රිය කරන්න</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>මෙම සැකසුම් සඳහා ක්‍රියාත්මක කරන්න</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>පන්ති ගුණාංගය</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>අවසර ඇත</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>පිරිනොනැමේ</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>මෙහි අවසර දෙන්න</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>මෙහි පිරිනොනමන්න</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>ලැයිස්තුවක් නැති පන්ති ගුණාංගයකට අඩවියේ සියලු ටැග පිරිනැමේ. එහි ටැගයක් පිරිනොනැමීම, අඩවිය පිරිනමන අනෙක් ටැග සමඟ එහි ලැයිස්තුව ආරම්භ කරයි.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ඔබ බව තහවුරු කිරීමෙන් පසු, INI සංස්කාරකය හරහා තෝරාගත් සැකසුම්වල content.ini වෙත ලියන ලදී.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>භූමිකා</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>සංස්කාරකවරුන්ගේ භූමිකාවක් මෙම ටැගය ලබා දෙන විට පමණක් එය ඔවුන්ට පිරිනැමේ.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>සංස්කාරකවරුන්ට පිරිනැමෙන ටැග භූමිකා තීරණය නොකරයි (අඩවිය සඳහා වූ තේරීම අක්‍රියයි).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>භූමිකාව</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>ප්‍රතිපත්තිය</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>මෙම ටැගය ලබා දෙයි</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ටැගය: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>කිසිදු භූමිකාවකට customtag ප්‍රතිපත්තියක් නැත.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>භූමිකා සහ ප්‍රතිපත්ති</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>මෙම ටැගයට පෙරසැකසුමක් නැත.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>පෙරසැකසුම් කළමනාකරණය කරන්න</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>භාවිතයන්</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects වස්තු තුළ භාවිතයන් %count කි.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>අවසන් පරිලෝකනයේ අන්තර්ගතයේ භාවිත නොවේ.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>තවම භාවිත පරිලෝකනයක් නැත.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>භාවිත වාර්තාව</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>පිරිසැලසුම සහ පෙළ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>මාධ්‍ය</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>දත්ත සහ අන්තර්ගතය</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>වාණිජ්‍යය සහ අලෙවිකරණය</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>වෙනත්</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>සංස්කාරකවරු පොහොසත් පෙළට ඇතුළත් කරන අභිරුචි ටැග පුස්තකාලය. අඩවි ප්‍රවේශයක්, පන්ති ගුණාංගයක් හෝ භූමිකාවක් සඳහා ටැගයක් ක්‍රියාත්මක හෝ අක්‍රිය කරන්න; ගබඩා කළ අන්තර්ගතය සැමවිටම විදැහුම් වන අතර සංස්කරණය කළ හැක.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>භාවිතය</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>සොයන්න</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>තත්ත්වය</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>පෙරන්න</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>පවුල්</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>සියල්ල (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>ටැග %count, ක්‍රියාත්මක %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date දිනැති පරිලෝකනයෙන් ලත් භාවිතයන්.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ප්‍රභේදය</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>ස්විචය</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases ලෙසද ගබඩා වේ</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>පෙරනිමි කට්ටලය</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>විශ්වාසදායක</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>කැමැත්ත</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>ස්ක්‍රිප්ටය</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>අක්‍රිය කරන්න</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ක්‍රියාත්මක කරන්න</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>පෙරහනට ගැළපෙන ටැගයක් නැත.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>මෙම අඩවි ප්‍රවේශයට පුස්තකාල ටැගයක් නැත.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>අඩවිය සඳහා තේරීම්</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>සංස්කාරකවරුන්ට පිරිනැමෙන පුස්තකාල ටැග</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>මෙහි ක්‍රියාත්මක හා අක්‍රිය කළ ටැග සහිත, තෝරාගත් පෙරනිමි කට්ටලය</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>මෙහි අක්‍රිය කළ ටැග හැර සියලු පුස්තකාල ටැග</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>පුස්තකාල ටැග කිසිවක් නැත</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>සංස්කාරකවරුන්ට ඔවුන්ගේ භූමිකා ලබා දෙන ටැග පමණක් පිරිනමන්න (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>සුරකින්න</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ප්‍රකාශිත අන්තර්ගතය භාවිත කරන අභිරුචි ටැග. පරිලෝකනය සෑම පොහොසත් පෙළකම වත්මන් අනුවාදය කියවන අතර කිසිවක් වෙනස් නොකරයි.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>දැන් පරිලෝකනය කරන්න</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>භාවිතයන්</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>භාවිත කළ ටැග</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>පොහොසත් පෙළ %count කින්</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>නොදනී</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>භාවිත වේ, නමුත් අක්‍රිය කර ඇත</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini අර්ථ නොදක්වන ටැග</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ඒවා සරල පෙළ ලෙස විදැහුම් වේ: ඉවත් කළ දිගුවක් හෝ වෙනස් වූ නමක්. අන්වර්ථ නාමයක් හෝ අර්ථ දැක්වීම එක් කරන්න. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>භාවිත වේ, නමුත් අක්‍රිය කර ඇත</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ගබඩා කර ඇති දේ තවමත් විදැහුම් වන අතර සංස්කරණය කළ හැක; නව අන්තර්ගතය සඳහා මෙම ටැග සංස්කාරකවරුන්ට තවදුරටත් පිරිනොනැමේ. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ටැග</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date දින පරිලෝකනය කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>වස්තු</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag හි අන්වර්ථ නාමය</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>පුස්තකාලය</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>අක්‍රිය කර ඇත</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>අන්තර්ගතය කිසිදු අභිරුචි ටැගයක් භාවිත නොකරයි.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>තවම පරිලෝකනයක් නැත. දැන් පරිලෝකනය කරන්න, නැතහොත් ./console exp:customtag:scan --save ධාවනය කරන්න.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>අඩවිය සඳහා තේරීම් සුරකින ලදී.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>නොදන්නා පුස්තකාල ටැගයකි.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>අඩවිය සඳහා "පුස්තකාල ටැග කිසිවක් නැත" තෝරා ඇති විට කිසිදු ටැගයක් තනිව ක්‍රියාත්මක කළ නොහැක. පළමුව පෙරනිමි කට්ටලය හෝ සියලු ටැග තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ක්‍රියාත්මක කර ඇත.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag අක්‍රිය කර ඇත.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>අන්තර්ගතය පරිලෝකනය කරන ලදී: පොහොසත් පෙළ ගුණාංග %attributes ක්, අභිරුචි ටැග භාවිතයන් %uses ක්.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>වාර්තාව %file හි තබා ගත නොහැකි විය.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>භාවිතය</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>පන්ති ගුණාංගයක් තෝරන්න.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag සඳහා %attribute තුළ අවසර ඇත.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag තවදුරටත් %attribute තුළ පිරිනොනැමේ.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id පෙරසැකසුම ඉවත් කරන ලදී.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id පෙරසැකසුම සුරකින ලදී.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>පෙරසැකසුම්</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>කිසිවක් ලියා නැත: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>සැකසුම්වල දැනටමත් එසේ තිබිණි; කිසිවක් ලියා නැත.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file වෙත ලියන ලදී.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>අභිරුචි ටැග</translation>
+    </message>
+</context>
 </TS>

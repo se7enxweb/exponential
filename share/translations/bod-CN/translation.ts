@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ཁྱེད་ཀྱི་ཉོ་འཆར་ %number འབྱོར་སོང་། དེའི་ཞིབ་ཕྲ་གསང་སྡུད་བྱས་ནས་ཉར་ཡོད། ནང་འཛུལ་བྱས་རྗེས་ཀློག་རོགས། %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ཁ་ཕྱེ་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ཁ་བརྒྱབ་ཡོད།</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>སོར་བཞག་ཚོགས་ནང་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>ནང་དོན་ནང་བེད་སྤྱད།</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>བེད་མ་སྤྱད།</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>རྣམ་པ་ཚང་མ།</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>རང་སྒྲིག་རྟགས་བྱང་།</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>སྔོན་སྒྲིག</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>སྔོན་སྒྲིག་ནི་རྟགས་བྱང་གཅིག་གི་ཁྱད་ཆོས་རིན་ཐང་མིང་བཏགས་པའི་ཚོགས་ཤིག་ཡིན། དཔེར་ན་ཉེན་བརྡའི་སྒྲོམ། རྩོམ་སྒྲིག་པས་དེ་རྟགས་བྱང་གི་འགྲམ་དུ་རྙེད། ཉར་ཚགས་བྱས་པའི་ཡི་གེས་རྟགས་བྱང་དང་དེའི་རིན་ཐང་ཉར་བས། སྔོན་སྒྲིག་ཕྱིར་འདོན་བྱས་ཀྱང་ཡི་གེ་མི་འགྱུར།</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>སྒྲིག་འགོད།</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>དྲ་ཚིགས་འཛུལ་སྒོ་ཚང་མ། (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>སྟོན།</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>སྔོན་སྒྲིག (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>རྟགས་བྱང་ %tag ཁོ་ན།</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ཚང་མ།</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>སྔོན་སྒྲིག</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>རྟགས་བྱང་།</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>རིན་ཐང་།</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ཕྱིར་འདོན།</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>ད་དུང་སྔོན་སྒྲིག་མེད།</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>སྔོན་སྒྲིག་སྣོན་པའམ་བརྗེ་བ།</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ཨང་རྟགས།</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>ཡི་གེ་ཆུང་བ། ཨང་གྲངས། འོག་ཐིག ཡོད་པའི་ཨང་རྟགས་བརྗེ་རྒྱུ།</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ཁ་བྱང་།</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>འགྲེལ་བཤད།</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ཁྱད་ཆོས་རིན་ཐང་།</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ཐིག་རེར་ name=value རེ་རེ། དཔེར་ན་ variant=warning ། རིན་ཐང་རེ་རེ་དེའི་ཁྱད་ཆོས་ལྟར་ཞིབ་བཤེར་བྱེད།</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>འདེམས་པའི་སྒྲིག་འགོད་ཀྱི content.ini ནང་ཉར། གང་ཡང་མ་བྲིས་གོང་ཁྱེད་རང་ཡིན་པ་ར་སྤྲོད་དགོས་ཞེས་འདྲི།</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>སྔོན་སྒྲིག་ཉར་ཚགས།</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>བྲིས་པ།</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ཁ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ཁ་བརྒྱབ།</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ཐད་ཀར་སྔོན་ལྟ།</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>དྲ་ཚིགས་འཛུལ་སྒོའི་མ་དཔེ་དང་བཟོ་ལྟའི་ཤོག་བུས་བསྟན། གང་ཡང་ཉར་མི་བྱེད།</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ཇུས་འགོད།</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>རེད།</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>མ་རེད།</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>རྟགས་བྱང་ནང་གི་ཡི་གེ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>སྔོན་ལྟ་སྟོན།</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>དཀར་པོའི་རྣམ་པར་སྔོན་ལྟ།</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>དཀར་པོ།</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>ནག་པོའི་རྣམ་པར་སྔོན་ལྟ།</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ནག་པོ།</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>མཚན་ཉིད།</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ཁྱིམ་རྒྱུད།</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>ནས་བཟུང་།</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>གནས་ས།</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ཐིག་ནང་།</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>སྡེབ་ཚན།</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ཚུད་པ: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>སོར་བཞག་ཚོགས།</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>ཕྱིར་འདོན་འབྲས་བུ།</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>འདི་ལྟར་ཡང་ཉར།</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>མོས་མཐུན་གདོང་ངོས།</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>ཡིད་ཆེས་ཅན།</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML རྗེན་པ་འབྲི། ཉར་བར customtag/trusted དགོས།</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ཁྱད་ཆོས།</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>རིགས།</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>སོར་བཞག</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>དགོས་ངེས།</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ཁ་ཕྱེ་བ་དང་རྒྱག་པ།</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>སྒྲིག་འགོད་འདི་དག་ལ་ཁ་རྒྱོབ།</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>སྒྲིག་འགོད་འདི་དག་ལ་ཁ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>རིགས་ཀྱི་ཁྱད་ཆོས།</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ཆོག་པ།</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>མི་སྟོན།</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>འདིར་ཆོག</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>འདིར་མ་སྟོན།</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>ཐོ་མེད་པའི་རིགས་ཀྱི་ཁྱད་ཆོས་ལ་དྲ་ཚིགས་ཀྱི་རྟགས་བྱང་ཚང་མ་སྟོན། དེའི་ནང་རྟགས་བྱང་ཞིག་མི་སྟོན་ན། དྲ་ཚིགས་ཀྱིས་སྟོན་པའི་རྟགས་བྱང་གཞན་རྣམས་ཀྱིས་དེའི་ཐོ་འགོ་འཛུགས།</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ཁྱེད་རང་ཡིན་པ་ར་སྤྲོད་རྗེས། INI རྩོམ་སྒྲིག་ཆས་བརྒྱུད་འདེམས་པའི་སྒྲིག་འགོད་ཀྱི content.ini ནང་འབྲི།</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>འགན་ཁུར་ཁག</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>རྩོམ་སྒྲིག་པའི་འགན་ཁུར་གཅིག་གིས་ཆོག་མཆན་སྤྲད་ན་ཁོ་ན་རྟགས་བྱང་འདི་སྟོན།</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>རྩོམ་སྒྲིག་པར་རྟགས་བྱང་གང་སྟོན་པ་འགན་ཁུར་གྱིས་ཐག་མི་གཅོད། (དྲ་ཚིགས་ཀྱི་འདེམས་ཀ་ཁ་བརྒྱབ་ཡོད།)</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>འགན་ཁུར།</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>སྲིད་ཇུས།</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>རྟགས་བྱང་འདི་གནང་།</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>རྟགས་བྱང་: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>འགན་ཁུར་གང་ལའང customtag སྲིད་ཇུས་མེད།</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>འགན་ཁུར་དང་སྲིད་ཇུས།</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>རྟགས་བྱང་འདིར་སྔོན་སྒྲིག་མེད།</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>སྔོན་སྒྲིག་དོ་དམ།</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>བེད་སྤྱོད།</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>དངོས་པོ %objects ནང་ཐེངས %count བེད་སྤྱད།</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>ཞིབ་བཤེར་མཐའ་མའི་ནང་དོན་ནང་བེད་མ་སྤྱད།</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>ད་དུང་བེད་སྤྱོད་ཞིབ་བཤེར་མེད།</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>བེད་སྤྱོད་སྙན་ཞུ།</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>བཀོད་སྒྲིག་དང་ཡི་གེ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>བརྒྱུད་ལམ།</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>གཞི་གྲངས་དང་ནང་དོན།</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>ཚོང་དོན་དང་ཚོང་འགྲེམས།</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>གཞན།</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>རྩོམ་སྒྲིག་པས་ཡི་གེ་ཕུན་སུམ་ཚོགས་པའི་ནང་བཅུག་པའི་རང་སྒྲིག་རྟགས་བྱང་མཛོད། དྲ་ཚིགས་འཛུལ་སྒོ་དང་། རིགས་ཀྱི་ཁྱད་ཆོས། འགན་ཁུར་ལ་རྟགས་བྱང་ཁ་ཕྱེ་བའམ་རྒྱག ཉར་བའི་ནང་དོན་རྟག་ཏུ་མངོན་ཞིང་རྩོམ་སྒྲིག་བྱེད་ཆོག</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>བེད་སྤྱོད།</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>འཚོལ་བཤེར།</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>རྣམ་པ།</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>འཚག་འདེམས།</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ཁྱིམ་རྒྱུད་ཁག</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ཚང་མ། (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>རྟགས་བྱང %count ། ཁ་ཕྱེ་བ %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date ཞིབ་བཤེར་གྱི་བེད་སྤྱོད།</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>རིགས་གྲས།</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>ཁ་རྒྱག་བྱེད།</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases ལྟར་ཡང་ཉར།</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>སོར་བཞག་ཚོགས།</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ཡིད་ཆེས་ཅན།</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>མོས་མཐུན།</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>བཀོད་ཚན།</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ཁ་རྒྱོབ།</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ཁ་ཕྱེ།</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>འཚག་འདེམས་དང་མཐུན་པའི་རྟགས་བྱང་མེད།</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>དྲ་ཚིགས་འཛུལ་སྒོ་འདིར་མཛོད་ཀྱི་རྟགས་བྱང་མེད།</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>དྲ་ཚིགས་ཀྱི་འདེམས་ཀ</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>རྩོམ་སྒྲིག་པར་སྟོན་པའི་མཛོད་ཀྱི་རྟགས་བྱང་།</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>བདམས་པའི་སོར་བཞག་ཚོགས། འདིར་ཁ་ཕྱེ་དང་རྒྱག་པའི་རྟགས་བྱང་དང་བཅས།</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>འདིར་ཁ་བརྒྱབ་པའི་རྟགས་བྱང་མ་གཏོགས་མཛོད་ཀྱི་རྟགས་བྱང་ཚང་མ།</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>མཛོད་ཀྱི་རྟགས་བྱང་མེད།</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>རྩོམ་སྒྲིག་པར་ཁོང་གི་འགན་ཁུར་གྱིས་གནང་བའི་རྟགས་བྱང་ཁོ་ན་སྟོན། (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ཉར་ཚགས།</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>འགྲེམས་སྤེལ་བྱས་པའི་ནང་དོན་གྱིས་རང་སྒྲིག་རྟགས་བྱང་གང་བེད་སྤྱོད་བྱེད་པ། ཞིབ་བཤེར་གྱིས་ཡི་གེ་ཕུན་སུམ་ཚོགས་པ་རེ་རེའི་ད་ལྟའི་པར་གཞི་ཀློག་པ་ལས་གང་ཡང་མི་བསྒྱུར།</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ད་ལྟ་ཞིབ་བཤེར།</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>བེད་སྤྱོད།</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>བེད་སྤྱད་པའི་རྟགས་བྱང་།</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ཡི་གེ་ཕུན་སུམ %count ལས།</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>མི་ཤེས་པ།</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>བེད་སྤྱད་ཀྱང་ཁ་བརྒྱབ།</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini གིས་མཚན་ཉིད་མ་བཞག་པའི་རྟགས་བྱང་།</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>དེ་དག་ཡི་གེ་དཀྱུས་མར་མངོན། ཕྱིར་དོར་བའི་རྒྱ་བསྐྱེད་དམ་མིང་འགྱུར་བ། མིང་གཞན་ནམ་མཚན་ཉིད་སྣོན། %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>བེད་སྤྱད་ཀྱང་ཁ་བརྒྱབ།</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ཉར་བ་རྣམས་ད་དུང་མངོན་ཞིང་རྩོམ་སྒྲིག་བྱེད་ཆོག རྩོམ་སྒྲིག་པར་ནང་དོན་གསར་པའི་ཆེད་རྟགས་བྱང་འདི་དག་མི་སྟོན་པ་ཙམ་ཡིན། %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>རྟགས་བྱང་ཁག</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date ཞིབ་བཤེར་བྱས།</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>དངོས་པོ།</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag ཡི་མིང་གཞན།</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>མཛོད།</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ཁ་བརྒྱབ་པ།</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>ནང་དོན་གྱིས་རང་སྒྲིག་རྟགས་བྱང་བེད་མི་སྤྱོད།</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>ད་དུང་ཞིབ་བཤེར་མེད། ད་ལྟ་ཞིབ་བཤེར་བྱོས། ཡང་ན ./console exp:customtag:scan --save འཁོར་སྐྱོད་བྱོས།</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>དྲ་ཚིགས་ཀྱི་འདེམས་ཀ་ཉར་ཟིན།</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>མི་ཤེས་པའི་མཛོད་རྟགས་བྱང་།</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>དྲ་ཚིགས་ལ “མཛོད་ཀྱི་རྟགས་བྱང་མེད” བདམས་ན། རྟགས་བྱང་གཅིག་པུ་ཁ་ཕྱེ་མི་ཐུབ། ཐོག་མར་སོར་བཞག་ཚོགས་སམ་རྟགས་བྱང་ཚང་མ་འདེམས།</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ཁ་ཕྱེ་ཟིན།</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ཁ་བརྒྱབ་ཟིན།</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>ནང་དོན་ཞིབ་བཤེར་བྱས: ཡི་གེ་ཕུན་སུམ་ཁྱད་ཆོས %attributes ། རང་སྒྲིག་རྟགས་བྱང་བེད་སྤྱོད %uses །</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>སྙན་ཞུ %file ནང་ཉར་མ་ཐུབ།</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>བེད་སྤྱོད་ཚད།</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>རིགས་ཀྱི་ཁྱད་ཆོས་ཤིག་འདེམས།</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%attribute ནང %tag ཆོག</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%attribute ནང %tag ད་ནས་མི་སྟོན།</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>སྔོན་སྒྲིག %id ཕྱིར་བཏོན་ཟིན།</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>སྔོན་སྒྲིག %id ཉར་ཟིན།</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>སྔོན་བཀོད་སྒྲིག་འགོད།</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>གང་ཡང་མ་བྲིས: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>སྒྲིག་འགོད་ནང་སྔོན་ནས་དེ་ལྟར་འདུག གང་ཡང་མ་བྲིས།</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file ནང་བྲིས།</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>རང་བཟོའི་རྟགས་བྱང་།</translation>
+    </message>
+</context>
 </TS>

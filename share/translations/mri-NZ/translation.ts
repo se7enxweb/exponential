@@ -88625,4 +88625,630 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
         <translation>Kua tae mai tō ota %number. Kei te puritia whakamunatia ōna taipitopito; pānuitia i muri i te takiuru: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Kua whakakāngia</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Kua whakawetongia</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Kei te huinga taunoa</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>E whakamahia ana i te ihirangi</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Kāore i te whakamahia</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Ngā tūāhua katoa</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tūtohu ritenga</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ngā tautuhinga kua rite</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ko te tautuhinga kua rite he huinga uara āhuatanga whai ingoa o tētahi tūtohu, pērā i te pouaka whakatūpato. Ka kitea e ngā ētita i te taha o te tūtohu; ka pupuri te kuputuhi kua rongoātia i te tūtohu me ōna uara, nō reira kāore te tango i tētahi tautuhinga kua rite e huri i tētahi kuputuhi.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Ngā tautuhinga o</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Ngā urunga pae katoa (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Whakaatu</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ngā tautuhinga kua rite (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Ko te tūtohu %tag anake.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Katoa</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Tautuhinga kua rite</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tūtohu</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Ngā uara</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Tango</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Kāore anō he tautuhinga kua rite.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Tāpiri, whakakapi rānei i tētahi tautuhinga kua rite</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Ngā reta iti, ngā mati me ngā raro-kahupapa; ka whakakapia te tau tautuhi o nāianei.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Tapanga</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Whakaahuatanga</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Ngā uara āhuatanga</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Kotahi name=value ia rārangi, hei tauira variant=warning. Ka arowhaia ia uara ki tōna āhuatanga.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Ka rongoātia ki content.ini o ngā tautuhinga kua tīpakohia. Ka tonoa koe kia whakaū ko koe tonu i mua i te tuhinga o tētahi mea.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Rongoā i te tautuhinga kua rite</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ngā mea kua tuhia</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Kā</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Weto</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Arokite ora</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Ka whakaaturia mā ngā tātauira me ngā pepa kāhua o te urunga pae. Kāore he mea e rongoātia.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Hoahoa o</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Āe</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Kāo</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Kuputuhi i roto i te tūtohu</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Whakaatu i te arokite</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Arokite i te aratau mārama</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Mārama</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Arokite i te aratau pōuri</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Pōuri</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Tautuhinga kupu</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Whānau</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Mai i</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Tūnga</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>i roto i te rārangi</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>paraka</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>kei roto: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Huinga taunoa</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ngā putanga hua</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ka rongoātia anō hei</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Ārai whakaaetanga</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Kua whakawhirinakitia</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ka tuhi i te HTML taketake; me whai customtag/trusted kia rongoātia.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Āhuatanga</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Momo</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Taunoa</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>e hiahiatia ana</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Whakakā, whakaweto</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Whakaweto mō ēnei tautuhinga</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Whakakā mō ēnei tautuhinga</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Āhuatanga karaehe</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>e whakaaetia ana</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>kāore e tukuna</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Whakaae ki konei</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Kaua e tuku ki konei</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ka tukuna ngā tūtohu katoa o te pae ki te āhuatanga karaehe kāore ōna rārangi. Mēnā kāore e tukuna tētahi tūtohu ki reira, ka tīmata tana rārangi ki ērā atu tūtohu e tukuna ana e te pae.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Kua tuhia ki content.ini o ngā tautuhinga kua tīpakohia mā te ētita INI, i muri i tō whakaū ko koe tonu.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Ngā tūranga</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Ka tukuna tēnei tūtohu ki ngā ētita ina whakaaetia rawatia e tētahi o ō rātou tūranga.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Kāore ngā tūranga e whakatau ko ēhea tūtohu ka tukuna ki ngā ētita (kua wetongia te kōwhiringa mō te pae).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Tūranga</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Kaupapahere</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Ka tuku i tēnei tūtohu</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tūtohu: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Kāore he tūranga whai kaupapahere customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Ngā tūranga me ngā kaupapahere</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Kāore he tautuhinga kua rite mō tēnei tūtohu.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Whakahaere i ngā tautuhinga kua rite</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ngā whakamahinga</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>E %count ngā whakamahinga i ngā ahanoa %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Kāore i te whakamahia i te ihirangi o te matawai whakamutunga.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Kāore anō kia matawaia te whakamahinga.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Pūrongo whakamahinga</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Tahora me te kuputuhi</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Pāpāho</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Raraunga me te ihirangi</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Tauhokohoko me te hokohoko</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Ētahi atu</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Te whare pukapuka o ngā tūtohu ritenga e kōkuhu ana ngā ētita ki te kuputuhi whai hōputu. Whakakā, whakaweto rānei i tētahi tūtohu mō tētahi urunga pae, āhuatanga karaehe, tūranga rānei; ka whakaaturia tonutia te ihirangi kua rongoātia, ā, ka taea tonu te whakatika.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Whakamahinga</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Rapu</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tūāhua</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Tātari</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ngā whānau</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Katoa (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ngā tūtohu, %on kua whakakāngia</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Ngā whakamahinga mai i te matawai o %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Kāwai</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Pana</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ka rongoātia anō hei %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>huinga taunoa</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>kua whakawhirinakitia</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>whakaaetanga</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>hōtuhi</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Whakawetongia</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Whakakāngia</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Kāore he tūtohu e ōrite ana ki te tātari.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Kāore he tūtohu whare pukapuka o tēnei urunga pae.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Ngā kōwhiringa mō te pae</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Ngā tūtohu whare pukapuka e tukuna ana ki ngā ētita</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Te huinga taunoa kua kōwhiria, me ngā tūtohu kua whakakāngia, kua whakawetongia ki konei</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Ngā tūtohu whare pukapuka katoa, hāunga ērā kua whakawetongia ki konei</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Kāore he tūtohu whare pukapuka</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Tukuna ki ngā ētita ngā tūtohu e whakaaetia ana e ō rātou tūranga anake (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Rongoā</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Ko ēhea tūtohu ritenga e whakamahia ana e te ihirangi kua whakaputaina. Ka pānui te matawai i te putanga o nāianei o ia kuputuhi whai hōputu, ā, kāore e huri i tētahi mea.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Matawai ināianei</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ngā whakamahinga</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ngā tūtohu kua whakamahia</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>o ngā kuputuhi whai hōputu %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>kāore i te mōhiotia</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>e whakamahia ana engari kua wetongia</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Ngā tūtohu kāore i tautuhia e content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ka whakaaturia hei kuputuhi noa: he toronga kua tangohia, he ingoa rānei kua huri. Tāpirihia he ingoa kē, te tautuhinga rānei. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>E whakamahia ana engari kua wetongia</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ka whakaaturia tonutia ngā mea kua rongoātia, ā, ka taea tonu te whakatika; kāore noa e tukuna anō ēnei tūtohu ki ngā ētita mō te ihirangi hou. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Ngā tūtohu</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>I matawaia i %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Ngā ahanoa</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>ingoa kē o %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>whare pukapuka</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>kua wetongia</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Kāore te ihirangi e whakamahi i tētahi tūtohu ritenga.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Kāore anō he matawai. Matawai ināianei, whakahaere rānei i ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Kua rongoātia ngā kōwhiringa mō te pae.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tūtohu whare pukapuka kāore i te mōhiotia.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Mēnā ko "Kāore he tūtohu whare pukapuka" mō te pae, kāore e taea te whakakā i tētahi tūtohu anake. Kōwhiria tuatahi te huinga taunoa, ngā tūtohu katoa rānei.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Kua whakakāngia a %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Kua whakawetongia a %tag.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Kua matawaia te ihirangi: %attributes ngā āhuatanga kuputuhi whai hōputu, %uses ngā whakamahinga tūtohu ritenga.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Kāore i taea te pupuri te pūrongo ki %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Te tikanga whakamahi</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Kōwhiria tētahi āhuatanga karaehe.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>E whakaaetia ana a %tag i %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Kāore e tukuna anō a %tag i %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Kua tangohia te tautuhinga kua rite %id.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Kua rongoātia te tautuhinga kua rite %id.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Huinga tautuhinga rite</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Kāore he mea i tuhia: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Kua pērā kē ngā tautuhinga; kāore he mea i tuhia.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Kua tuhia ki %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tūtohu ritenga</translation>
+    </message>
+</context>
 </TS>

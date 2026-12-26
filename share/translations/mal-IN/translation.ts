@@ -88623,4 +88623,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>നിങ്ങളുടെ ഓർഡർ %number ലഭിച്ചു. അതിന്റെ വിശദാംശങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്ത് സൂക്ഷിച്ചിരിക്കുന്നു; സൈൻ ഇൻ ചെയ്ത ശേഷം അവ വായിക്കുക: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ഓൺ ചെയ്തു</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ഓഫ് ചെയ്തു</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>സ്ഥിരസ്ഥിതി സെറ്റിൽ</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>ഉള്ളടക്കത്തിൽ ഉപയോഗിക്കുന്നു</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>ഉപയോഗിച്ചിട്ടില്ല</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>എല്ലാ അവസ്ഥകളും</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ഇഷ്ടാനുസൃത ടാഗുകൾ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>പ്രീസെറ്റുകൾ</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ഒരു ടാഗിന്റെ ആട്രിബ്യൂട്ട് മൂല്യങ്ങളുടെ പേരുള്ള ഒരു കൂട്ടമാണ് പ്രീസെറ്റ്, ഉദാഹരണത്തിന് ഒരു മുന്നറിയിപ്പ് ബോക്സ്. എഡിറ്റർമാർക്ക് അത് ടാഗിനടുത്ത് കാണാം; സംഭരിച്ച എഴുത്ത് ടാഗും അതിന്റെ മൂല്യങ്ങളും സൂക്ഷിക്കുന്നതിനാൽ ഒരു പ്രീസെറ്റ് നീക്കം ചെയ്താൽ എഴുത്തൊന്നും മാറില്ല.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>ക്രമീകരണങ്ങൾ:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>എല്ലാ സൈറ്റ്ആക്സസും (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>കാണിക്കുക</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>പ്രീസെറ്റുകൾ (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag എന്ന ടാഗ് മാത്രം.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>എല്ലാം</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>പ്രീസെറ്റ്</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ടാഗ്</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>മൂല്യങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>നീക്കം ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>ഇതുവരെ പ്രീസെറ്റ് ഇല്ല.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>പ്രീസെറ്റ് ചേർക്കുക അല്ലെങ്കിൽ മാറ്റിസ്ഥാപിക്കുക</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ഐഡി</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>ചെറിയക്ഷരങ്ങൾ, അക്കങ്ങൾ, അടിവരകൾ; നിലവിലുള്ള ഐഡി മാറ്റിസ്ഥാപിക്കും.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ലേബൽ</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>വിവരണം</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ആട്രിബ്യൂട്ട് മൂല്യങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ഓരോ വരിയിലും ഒരു name=value, ഉദാഹരണത്തിന് variant=warning. ഓരോ മൂല്യവും അതിന്റെ ആട്രിബ്യൂട്ടുമായി പരിശോധിക്കും.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>തിരഞ്ഞെടുത്ത ക്രമീകരണങ്ങളുടെ content.ini യിൽ സംരക്ഷിക്കും. എന്തെങ്കിലും എഴുതുന്നതിനു മുമ്പ് നിങ്ങൾ തന്നെയാണെന്ന് സ്ഥിരീകരിക്കാൻ ആവശ്യപ്പെടും.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>പ്രീസെറ്റ് സംരക്ഷിക്കുക</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>എഴുതിയത്</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ഓൺ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ഓഫ്</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>തത്സമയ പ്രിവ്യൂ</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>സൈറ്റ്ആക്സസിന്റെ ടെംപ്ലേറ്റുകളും സ്റ്റൈൽ ഷീറ്റുകളും ഉപയോഗിച്ച് കാണിക്കുന്നു. ഒന്നും സംഭരിക്കുന്നില്ല.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ഡിസൈൻ:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>അതെ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>അല്ല</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ടാഗിനുള്ളിലെ എഴുത്ത്</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>പ്രിവ്യൂ കാണിക്കുക</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>ലൈറ്റ് മോഡിൽ പ്രിവ്യൂ</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ലൈറ്റ്</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>ഡാർക്ക് മോഡിൽ പ്രിവ്യൂ</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ഡാർക്ക്</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>നിർവചനം</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>കുടുംബം</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>മുതൽ</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>സ്ഥാനം</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>വരിക്കുള്ളിൽ</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ബ്ലോക്ക്</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>അടങ്ങിയിരിക്കുന്നത്: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>സ്ഥിരസ്ഥിതി സെറ്റ്</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>ഔട്ട്പുട്ടുകൾ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>ഇങ്ങനെയും സംഭരിക്കുന്നു:</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>സമ്മത മറ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>വിശ്വസനീയം</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>അസംസ്കൃത HTML എഴുതുന്നു; ഇത് സംഭരിക്കാൻ customtag/trusted ആവശ്യമാണ്.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ആട്രിബ്യൂട്ട്</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>തരം</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>സ്ഥിരസ്ഥിതി</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ആവശ്യമാണ്</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ഓണും ഓഫും ആക്കുക</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ഈ ക്രമീകരണങ്ങൾക്ക് ഓഫ് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ഈ ക്രമീകരണങ്ങൾക്ക് ഓൺ ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>ക്ലാസ് ആട്രിബ്യൂട്ട്</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>അനുവദിച്ചു</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ലഭ്യമാക്കുന്നില്ല</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>ഇവിടെ അനുവദിക്കുക</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ഇവിടെ ലഭ്യമാക്കരുത്</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>പട്ടികയില്ലാത്ത ക്ലാസ് ആട്രിബ്യൂട്ടിന് സൈറ്റിലെ എല്ലാ ടാഗും ലഭ്യമാണ്. അതിൽ ഒരു ടാഗ് ലഭ്യമാക്കാതിരുന്നാൽ, സൈറ്റ് നൽകുന്ന മറ്റു ടാഗുകളോടെ അതിന്റെ പട്ടിക ആരംഭിക്കും.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>നിങ്ങൾ തന്നെയാണെന്ന് സ്ഥിരീകരിച്ച ശേഷം INI എഡിറ്റർ വഴി തിരഞ്ഞെടുത്ത ക്രമീകരണങ്ങളുടെ content.ini യിൽ എഴുതി.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>റോളുകൾ</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>എഡിറ്റർമാരുടെ റോളുകളിലൊന്ന് അനുവദിച്ചാൽ മാത്രമേ അവർക്ക് ഈ ടാഗ് ലഭിക്കൂ.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>എഡിറ്റർമാർക്ക് ഏതു ടാഗുകൾ ലഭിക്കണമെന്ന് റോളുകൾ തീരുമാനിക്കുന്നില്ല (സൈറ്റിനുള്ള ഈ തിരഞ്ഞെടുപ്പ് ഓഫാണ്).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>റോൾ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>നയം</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ഈ ടാഗ് അനുവദിക്കുന്നു</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ടാഗ്: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ഒരു റോളിലും customtag നയം ഇല്ല.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>റോളുകളും നയങ്ങളും</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ഈ ടാഗിന് പ്രീസെറ്റ് ഇല്ല.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>പ്രീസെറ്റുകൾ കൈകാര്യം ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ഉപയോഗങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects ഒബ്ജക്റ്റുകളിൽ %count ഉപയോഗങ്ങൾ.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>അവസാന സ്കാനിലെ ഉള്ളടക്കത്തിൽ ഉപയോഗിച്ചിട്ടില്ല.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>ഇതുവരെ ഉപയോഗ സ്കാൻ നടത്തിയിട്ടില്ല.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>ഉപയോഗ റിപ്പോർട്ട്</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>ലേഔട്ടും എഴുത്തും</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>മീഡിയ</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ഡാറ്റയും ഉള്ളടക്കവും</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>വാണിജ്യവും വിപണനവും</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>മറ്റുള്ളവ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>എഡിറ്റർമാർ സമ്പന്ന എഴുത്തിൽ ചേർക്കുന്ന ഇഷ്ടാനുസൃത ടാഗുകളുടെ ലൈബ്രറി. ഒരു സൈറ്റ്ആക്സസ്, ക്ലാസ് ആട്രിബ്യൂട്ട് അല്ലെങ്കിൽ റോൾ എന്നിവയ്ക്കായി ടാഗ് ഓൺ അല്ലെങ്കിൽ ഓഫ് ചെയ്യാം; സംഭരിച്ച ഉള്ളടക്കം എപ്പോഴും കാണിക്കുകയും തിരുത്താവുന്നതായി തുടരുകയും ചെയ്യും.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ഉപയോഗം</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>തിരയുക</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>അവസ്ഥ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>ഫിൽട്ടർ</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>കുടുംബങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>എല്ലാം (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ടാഗുകൾ, %on ഓൺ ചെയ്തവ</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date ലെ സ്കാനിൽ നിന്നുള്ള ഉപയോഗങ്ങൾ.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ഇനം</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>സ്വിച്ച്</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases എന്നും സംഭരിക്കുന്നു</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>സ്ഥിരസ്ഥിതി സെറ്റ്</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>വിശ്വസനീയം</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>സമ്മതം</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>സ്ക്രിപ്റ്റ്</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ഓഫ് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ഓൺ ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ഫിൽട്ടറുമായി പൊരുത്തപ്പെടുന്ന ടാഗ് ഇല്ല.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ഈ സൈറ്റ്ആക്സസിൽ ലൈബ്രറി ടാഗ് ഒന്നുമില്ല.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>സൈറ്റിനുള്ള തിരഞ്ഞെടുപ്പുകൾ</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>എഡിറ്റർമാർക്ക് ലഭ്യമാക്കുന്ന ലൈബ്രറി ടാഗുകൾ</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>തിരഞ്ഞെടുത്ത സ്ഥിരസ്ഥിതി സെറ്റ്, ഇവിടെ ഓണും ഓഫും ആക്കിയ ടാഗുകൾ സഹിതം</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ഇവിടെ ഓഫ് ചെയ്തവ ഒഴികെ എല്ലാ ലൈബ്രറി ടാഗും</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ലൈബ്രറി ടാഗ് ഒന്നുമില്ല</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>എഡിറ്റർമാരുടെ റോളുകൾ അനുവദിക്കുന്ന ടാഗുകൾ മാത്രം അവർക്ക് നൽകുക (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>സംരക്ഷിക്കുക</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>പ്രസിദ്ധീകരിച്ച ഉള്ളടക്കം ഏതൊക്കെ ഇഷ്ടാനുസൃത ടാഗുകൾ ഉപയോഗിക്കുന്നു. സ്കാൻ ഓരോ സമ്പന്ന എഴുത്തിന്റെയും നിലവിലെ പതിപ്പ് വായിക്കുന്നു, ഒന്നും മാറ്റുന്നില്ല.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ഇപ്പോൾ സ്കാൻ ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ഉപയോഗങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ഉപയോഗിച്ച ടാഗുകൾ</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count സമ്പന്ന എഴുത്തുകളിൽ</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>അജ്ഞാതം</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ഉപയോഗത്തിലുണ്ട്, പക്ഷേ ഓഫ് ചെയ്തു</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini നിർവചിക്കാത്ത ടാഗുകൾ</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ഇവ സാധാരണ എഴുത്തായി കാണിക്കും: നീക്കം ചെയ്ത എക്സ്റ്റൻഷൻ, അല്ലെങ്കിൽ മാറിയ പേര്. ഒരു അപരനാമമോ നിർവചനമോ ചേർക്കുക. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>ഉപയോഗത്തിലുണ്ട്, പക്ഷേ ഓഫ് ചെയ്തു</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>സംഭരിച്ചവ ഇപ്പോഴും കാണിക്കുകയും തിരുത്താവുന്നതായി തുടരുകയും ചെയ്യുന്നു; പുതിയ ഉള്ളടക്കത്തിന് എഡിറ്റർമാർക്ക് ഈ ടാഗുകൾ ഇനി ലഭിക്കില്ല എന്നു മാത്രം. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ടാഗുകൾ</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date ന് സ്കാൻ ചെയ്തു.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ഒബ്ജക്റ്റുകൾ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag ന്റെ അപരനാമം</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ലൈബ്രറി</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ഓഫ് ചെയ്തത്</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>ഉള്ളടക്കം ഇഷ്ടാനുസൃത ടാഗ് ഒന്നും ഉപയോഗിക്കുന്നില്ല.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>ഇതുവരെ സ്കാൻ ഇല്ല. ഇപ്പോൾ സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ ./console exp:customtag:scan --save പ്രവർത്തിപ്പിക്കുക.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>സൈറ്റിനുള്ള തിരഞ്ഞെടുപ്പുകൾ സംരക്ഷിച്ചു.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>അജ്ഞാത ലൈബ്രറി ടാഗ്.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>സൈറ്റിന് "ലൈബ്രറി ടാഗ് ഒന്നുമില്ല" എന്നാണെങ്കിൽ ഒരു ടാഗ് മാത്രമായി ഓൺ ചെയ്യാനാവില്ല. ആദ്യം സ്ഥിരസ്ഥിതി സെറ്റോ എല്ലാ ടാഗുമോ തിരഞ്ഞെടുക്കുക.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ഓൺ ചെയ്തു.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ഓഫ് ചെയ്തു.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>ഉള്ളടക്കം സ്കാൻ ചെയ്തു: %attributes സമ്പന്ന എഴുത്ത് ആട്രിബ്യൂട്ടുകൾ, ഇഷ്ടാനുസൃത ടാഗുകളുടെ %uses ഉപയോഗങ്ങൾ.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>റിപ്പോർട്ട് %file എന്നതിൽ സൂക്ഷിക്കാനായില്ല.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ഉപയോഗക്രമം</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>ഒരു ക്ലാസ് ആട്രിബ്യൂട്ട് തിരഞ്ഞെടുക്കുക.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%attribute എന്നതിൽ %tag അനുവദിച്ചു.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%attribute എന്നതിൽ %tag ഇനി ലഭ്യമാക്കുന്നില്ല.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id എന്ന പ്രീസെറ്റ് നീക്കം ചെയ്തു.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id എന്ന പ്രീസെറ്റ് സംരക്ഷിച്ചു.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>പ്രീസെറ്റുകൾ</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ഒന്നും എഴുതിയില്ല: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ക്രമീകരണങ്ങളിൽ ഇത് നേരത്തേ ഉണ്ടായിരുന്നു; ഒന്നും എഴുതിയില്ല.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file എന്നതിൽ എഴുതി.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ഇഷ്ടാനുസൃത ടാഗുകൾ</translation>
+    </message>
+</context>
 </TS>

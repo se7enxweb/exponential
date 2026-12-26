@@ -88623,4 +88623,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>உங்கள் ஆர்டர் %number பெறப்பட்டது. அதன் விவரங்கள் குறியாக்கம் செய்து வைக்கப்பட்டுள்ளன; உள்நுழைந்த பின் அவற்றைப் படிக்கவும்: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>இயக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>அணைக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>இயல்புநிலைத் தொகுப்பில் உள்ளது</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>உள்ளடக்கத்தில் பயன்படுகிறது</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>பயன்படுத்தப்படவில்லை</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>எல்லா நிலைகளும்</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>தனிப்பயன் குறிமுறைச்சொற்கள்</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>முன்னமைவுகள்</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>முன்னமைவு என்பது ஒரு குறிமுறைச்சொல்லின் பண்பு மதிப்புகளின் பெயரிடப்பட்ட தொகுப்பு, எடுத்துக்காட்டாக ஓர் எச்சரிக்கைப் பெட்டி. திருத்துபவர்கள் அதைக் குறிமுறைச்சொல்லுக்கு அருகில் காண்பார்கள்; சேமித்த உரை குறிமுறைச்சொல்லையும் அதன் மதிப்புகளையும் வைத்திருப்பதால், முன்னமைவை அகற்றுவது எந்த உரையையும் மாற்றாது.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>அமைப்புகள்:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>எல்லாத் தள அணுகல்களும் (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>காட்டு</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>முன்னமைவுகள் (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag குறிமுறைச்சொல் மட்டும்.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>அனைத்தும்</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>முன்னமைவு</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>குறிச்சொல்</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>மதிப்புகள்</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>அகற்று</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>இன்னும் முன்னமைவு இல்லை.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>முன்னமைவைச் சேர் அல்லது மாற்று</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>அடையாளம்</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>சிறிய எழுத்துகள், எண்கள், அடிக்கோடுகள்; ஏற்கெனவே உள்ள அடையாளம் மாற்றப்படும்.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>சிட்டை</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>விவரிப்பு</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>பண்பு மதிப்புகள்</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ஒரு வரிக்கு ஒரு name=value, எடுத்துக்காட்டாக variant=warning. ஒவ்வொரு மதிப்பும் அதன் பண்புடன் சரிபார்க்கப்படும்.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>தேர்ந்த அமைப்புகளின் content.ini கோப்பில் சேமிக்கப்படும். எதுவும் எழுதப்படுவதற்கு முன் அது நீங்கள்தான் என்று உறுதிப்படுத்தக் கேட்கப்படும்.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>முன்னமைவைச் சேமி</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>எழுதப்பட்டவை</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>இயக்கம்</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>அணைப்பு</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>நேரடி முன்னோட்டம்</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>தள அணுகலின் வார்ப்புருக்களாலும் பாணித் தாள்களாலும் வரையப்பட்டது. எதுவும் சேமிக்கப்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>வடிவமைப்பு:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ஆம்</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>இல்லை</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>குறிமுறைச்சொல்லுக்குள் உள்ள உரை</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>முன்னோட்டத்தைக் காட்டு</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>ஒளிப் பயன்முறையில் முன்னோட்டம்</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ஒளி</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>இருள் பயன்முறையில் முன்னோட்டம்</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>இருள்</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>வரையறை</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>குடும்பம்</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>முதல்</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>இடவமைவு</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>வரிக்குள்</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>தொகுதி</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>கொண்டுள்ளவை: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>இயல்புநிலைத் தொகுப்பு</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>வெளியீடுகள்</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>இவ்வாறும் சேமிக்கப்படும்</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>ஒப்புதல் முகப்பு</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>நம்பகமானது</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>மூல HTML எழுதுகிறது; அதைச் சேமிக்க customtag/trusted தேவை.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>பண்பு</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>வகை</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>இயல்புநிலை</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>தேவை</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>இயக்குதலும் அணைத்தலும்</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>இந்த அமைப்புகளுக்கு அணை</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>இந்த அமைப்புகளுக்கு இயக்கு</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>வகுப்புப் பண்பு</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>அனுமதிக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>வழங்கப்படவில்லை</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>இங்கு அனுமதி</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>இங்கு வழங்காதே</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>பட்டியல் இல்லாத வகுப்புப் பண்புக்குத் தளத்தின் எல்லாக் குறிமுறைச்சொற்களும் வழங்கப்படும். அதில் ஒன்றை வழங்காவிட்டால், தளம் வழங்கும் மற்ற குறிமுறைச்சொற்களுடன் அதன் பட்டியல் தொடங்கும்.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>அது நீங்கள்தான் என்று உறுதிப்படுத்திய பின், INI திருத்தி வழியாகத் தேர்ந்த அமைப்புகளின் content.ini கோப்பில் எழுதப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>பங்குகள்</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>திருத்துபவர்களின் பங்குகளில் ஒன்று வழங்கினால் மட்டுமே இந்தக் குறிமுறைச்சொல் அவர்களுக்குக் கிடைக்கும்.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>திருத்துபவர்களுக்கு எவை வழங்கப்படும் என்பதைப் பங்குகள் தீர்மானிப்பதில்லை (தளத்துக்கான தேர்வு அணைக்கப்பட்டுள்ளது).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>பங்கு</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>கொள்கை</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>இந்தக் குறிமுறைச்சொல்லை வழங்குகிறது</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>குறிமுறைச்சொல்: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>எந்தப் பங்குக்கும் customtag கொள்கை இல்லை.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>பங்குகளும் கொள்கைகளும்</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>இந்தக் குறிமுறைச்சொல்லுக்கு முன்னமைவு இல்லை.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>முன்னமைவுகளை நிர்வகி</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>பயன்பாடுகள்</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects பொருள்களில் %count பயன்பாடுகள்.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>கடைசி ஆய்வின் உள்ளடக்கத்தில் பயன்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>இன்னும் பயன்பாட்டு ஆய்வு இல்லை.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>பயன்பாட்டு அறிக்கை</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>தளவமைப்பும் உரையும்</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ஊடகம்</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>தரவும் உள்ளடக்கமும்</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>வணிகமும் சந்தைப்படுத்தலும்</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>மற்றவை</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>திருத்துபவர்கள் செறிவுரையில் செருகும் தனிப்பயன் குறிமுறைச்சொற்களின் நூலகம். தள அணுகல், வகுப்புப் பண்பு அல்லது பங்குக்கு ஒன்றை இயக்கலாம் அல்லது அணைக்கலாம்; சேமித்த உள்ளடக்கம் எப்போதும் காட்டப்படும், திருத்தவும் முடியும்.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>பயன்பாடு</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>தேடு</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>நிலை</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>வடிகட்டு</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>குடும்பங்கள்</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>அனைத்தும் (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count குறிமுறைச்சொற்கள், %on இயக்கத்தில்</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date ஆய்வின்படி பயன்பாடுகள்.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>இனம்</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>நிலைமாற்றி</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases என்றும் சேமிக்கப்படும்</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>இயல்புநிலைத் தொகுப்பு</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>நம்பகமானது</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ஒப்புதல்</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>ஸ்கிரிப்ட்</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>அணை</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>இயக்கு</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>வடிகட்டிக்குப் பொருந்தும் குறிமுறைச்சொல் இல்லை.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>இந்தத் தள அணுகலில் நூலகக் குறிமுறைச்சொல் இல்லை.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>தளத்துக்கான தேர்வுகள்</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>திருத்துபவர்களுக்கு வழங்கும் நூலகக் குறிமுறைச்சொற்கள்</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>இங்கு இயக்கியவை, அணைத்தவையுடன் கூடிய தேர்ந்த இயல்புநிலைத் தொகுப்பு</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>இங்கு அணைத்தவை தவிர எல்லா நூலகக் குறிமுறைச்சொற்களும்</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>நூலகக் குறிமுறைச்சொல் எதுவும் இல்லை</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>பங்குகள் வழங்கும் குறிமுறைச்சொற்களை மட்டும் திருத்துபவர்களுக்கு வழங்கு (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>சேமி</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>வெளியிட்ட உள்ளடக்கம் எந்தத் தனிப்பயன் குறிமுறைச்சொற்களைப் பயன்படுத்துகிறது. ஆய்வு ஒவ்வொரு செறிவுரையின் தற்போதைய பதிப்பைப் படிக்கிறது, எதையும் மாற்றுவதில்லை.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>இப்போது ஆய்வு செய்</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>பயன்பாடுகள்</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>பயன்பட்ட குறிமுறைச்சொற்கள்</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count செறிவுரைகளில்</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>தெரியாதது</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>பயன்படுகிறது, ஆனால் அணைக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini வரையறுக்காத குறிமுறைச்சொற்கள்</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>அவை சாதாரண உரையாகக் காட்டப்படும்: நீட்சி அகற்றப்பட்டது அல்லது பெயர் மாறியது. மாற்றுப்பெயர் அல்லது வரையறையைச் சேர்க்கவும். %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>பயன்படுகிறது, ஆனால் அணைக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>சேமித்தவை இன்னும் காட்டப்படும், திருத்தவும் முடியும்; புதிய உள்ளடக்கத்துக்கு மட்டும் இவை திருத்துபவர்களுக்கு இனி வழங்கப்படா. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>குறிச்சொற்கள்</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date அன்று ஆய்வு செய்யப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>பொருள்கள்</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag இன் மாற்றுப்பெயர்</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>நூலகம்</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>அணைக்கப்பட்டுள்ளது</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>உள்ளடக்கம் எந்தத் தனிப்பயன் குறிமுறைச்சொல்லையும் பயன்படுத்தவில்லை.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>இன்னும் ஆய்வு இல்லை. இப்போது ஆய்வு செய்யவும், அல்லது ./console exp:customtag:scan --save இயக்கவும்.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>தளத்துக்கான தேர்வுகள் சேமிக்கப்பட்டன.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>தெரியாத நூலகக் குறிமுறைச்சொல்.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>தளத்துக்கு "நூலகக் குறிமுறைச்சொல் எதுவும் இல்லை" என்றால் எதையும் தனியாக இயக்க முடியாது. முதலில் இயல்புநிலைத் தொகுப்பையோ எல்லாவற்றையுமோ தேர்ந்தெடுக்கவும்.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag இயக்கப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag அணைக்கப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>உள்ளடக்கம் ஆய்வு செய்யப்பட்டது: %attributes செறிவுரைப் பண்புகள், தனிப்பயன் குறிமுறைச்சொற்களின் %uses பயன்பாடுகள்.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>அறிக்கையை %file இல் வைக்க முடியவில்லை.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>பயனளவு</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>ஒரு வகுப்புப் பண்பைத் தேர்ந்தெடுக்கவும்.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ஆனது %attribute இல் அனுமதிக்கப்படுகிறது.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag இனி %attribute இல் வழங்கப்படாது.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id முன்னமைவு அகற்றப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id முன்னமைவு சேமிக்கப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>முன்னமைவுகள்</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>எதுவும் எழுதப்படவில்லை: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>அமைப்புகள் ஏற்கெனவே அவ்வாறே இருந்தன; எதுவும் எழுதப்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file இல் எழுதப்பட்டது.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>தனிப்பயன் குறிமுறைச்சொற்கள்</translation>
+    </message>
+</context>
 </TS>

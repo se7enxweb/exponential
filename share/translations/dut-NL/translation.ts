@@ -89850,4 +89850,630 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
         <translation>Uw bestelling %number is ontvangen. De details worden versleuteld bewaard; lees ze na het aanmelden: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Ingeschakeld</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Uitgeschakeld</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>In de standaardset</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Gebruikt in inhoud</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Niet gebruikt</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Elke status</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Aangepaste tags</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Voorinstellingen</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Een voorinstelling is een benoemde set attribuutwaarden van één tag, zoals een waarschuwingskader. Redacteuren vinden deze naast de tag; de opgeslagen tekst behoudt de tag en zijn waarden, dus het verwijderen van een voorinstelling verandert geen tekst.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Instellingen van</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Elke siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Tonen</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Voorinstellingen (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Alleen de tag %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alle</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Voorinstelling</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Waarden</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Nog geen voorinstelling.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Een voorinstelling toevoegen of vervangen</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Kleine letters, cijfers en onderstrepingstekens; een bestaande id wordt vervangen.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Label</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beschrijving</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Attribuutwaarden</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Eén name=value per regel, bijvoorbeeld variant=warning. Elke waarde wordt aan haar attribuut getoetst.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Opgeslagen in content.ini van de gekozen instellingen. U wordt gevraagd te bevestigen dat u het bent voordat er iets wordt geschreven.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>De voorinstelling opslaan</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Wat er is geschreven</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Aan</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Uit</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Live voorbeeld</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Weergegeven met de templates en stijlbladen van de siteaccess. Er wordt niets opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design van</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nee</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Tekst binnen de tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Het voorbeeld tonen</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Voorbeeld in lichte modus</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Licht</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Voorbeeld in donkere modus</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Donker</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definitie</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familie</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Sinds</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Plaatsing</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>in de regel</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>bevat: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Standaardset</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Uitvoer</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ook opgeslagen als</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Toestemmingsplaatshouder</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Vertrouwd</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Schrijft ruwe HTML; voor het opslaan is customtag/trusted nodig.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribuut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>verplicht</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>In- en uitschakelen</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Uitschakelen voor deze instellingen</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Inschakelen voor deze instellingen</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klasse-attribuut</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>toegestaan</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>niet aangeboden</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Hier toestaan</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Hier niet aanbieden</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Een klasse-attribuut zonder lijst krijgt elke tag van de site aangeboden. Als een tag er niet in wordt aangeboden, begint de lijst met de andere tags die de site aanbiedt.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Geschreven naar content.ini van de gekozen instellingen via de INI-editor, nadat u hebt bevestigd dat u het bent.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rollen</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Redacteuren krijgen deze tag alleen aangeboden wanneer een van hun rollen die toekent.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>De rollen bepalen niet welke tags redacteuren krijgen aangeboden (de keuze voor de site staat uit).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rol</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Beleidsregel</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Kent deze tag toe</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Geen enkele rol heeft een customtag-beleidsregel.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rollen en beleidsregels</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Geen voorinstelling voor deze tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>De voorinstellingen beheren</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Gebruik</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count keer gebruikt in %objects objecten.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Niet gebruikt in de inhoud van de laatste scan.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Nog geen gebruiksscan.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Gebruiksrapport</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Layout en tekst</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Gegevens en inhoud</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Handel en marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Overige</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>De bibliotheek met aangepaste tags die redacteuren in opgemaakte tekst invoegen. Schakel een tag in of uit voor een siteaccess, een klasse-attribuut of een rol; opgeslagen inhoud wordt altijd weergegeven en blijft bewerkbaar.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Gebruiksoverzicht</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Zoeken</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filteren</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Alle (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tags, %on ingeschakeld</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Gebruik volgens de scan van %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Soort</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Schakelaar</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ook opgeslagen als %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>standaardset</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>vertrouwd</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>toestemming</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Uitschakelen</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Inschakelen</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Geen enkele tag komt overeen met het filter.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Deze siteaccess heeft geen bibliotheektag.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Keuzes voor de site</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Bibliotheektags die redacteuren krijgen aangeboden</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>De samengestelde standaardset, met de tags die hier zijn in- en uitgeschakeld</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Elke bibliotheektag, behalve de hier uitgeschakelde tags</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Geen bibliotheektag</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Redacteuren alleen de tags aanbieden die hun rollen toekennen (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Opslaan</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Welke aangepaste tags de gepubliceerde inhoud gebruikt. De scan leest de huidige versie van elke opgemaakte tekst en verandert niets.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Nu scannen</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>keer gebruikt</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tags gebruikt</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>van %count opgemaakte teksten</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>onbekend</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>gebruikt maar uitgeschakeld</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tags die content.ini niet definieert</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ze worden als platte tekst weergegeven: een verwijderde extensie of een gewijzigde naam. Voeg een alias of de definitie toe. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Gebruikt maar uitgeschakeld</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Wat is opgeslagen wordt nog steeds weergegeven en blijft bewerkbaar; redacteuren krijgen deze tags alleen niet meer aangeboden voor nieuwe inhoud. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tags</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Gescand op %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objecten</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias van %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliotheek</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>uitgeschakeld</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>De inhoud gebruikt geen aangepaste tags.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Nog geen scan. Scan nu of voer ./console exp:customtag:scan --save uit.</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Families</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>De keuzes voor de site zijn opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Onbekende bibliotheektag.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Met "Geen bibliotheektag" voor de site kan geen enkele tag afzonderlijk worden ingeschakeld. Kies eerst de standaardset of alle tags.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag is uitgeschakeld.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>De inhoud is gescand: %attributes attributen met opgemaakte tekst, %uses keer gebruik van aangepaste tags.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Het rapport kon niet worden bewaard in %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Gebruiksoverzicht</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Kies een klasse-attribuut.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag is toegestaan in %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag wordt niet meer aangeboden in %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>De voorinstelling %id is verwijderd.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>De voorinstelling %id is opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Voorinstellingen</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Er is niets geschreven: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>De instellingen gaven dit al aan; er is niets geschreven.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Geschreven naar %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Aangepaste tags</translation>
+    </message>
+</context>
 </TS>

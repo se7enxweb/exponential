@@ -88633,4 +88633,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>ܛܠܒܬܐ ܕܝܠܟ %number ܐܬܩܒܠܬ. ܦܪܝܫܘܬܗ ܢܛܝܪܐ ܣܛܝܡܬܐ; ܩܪܝ ܠܗ ܒܬܪ ܕܥܠܠܬ: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ܡܦܬܚܐ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ܛܦܝܐ</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>ܒܟܢܫܐ ܥܝܕܝܐ</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>ܦܠܝܚܐ ܒܡܠܝܘܬܐ</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>ܠܐ ܦܠܝܚܐ</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>ܟܠ ܐܣܟܡܐ</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ܐܬܘ̈ܬܐ ܕܝܠܢܝ̈ܬܐ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ܬܘܩܢ̈ܐ ܩܕܡ̈ܝܐ</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ܬܘܩܢܐ ܩܕܡܝܐ ܐܝܬܘܗܝ ܟܢܫܐ ܫܡܝܗܐ ܕܛܝܡ̈ܐ ܕܕܝ̈ܠܝܬܐ ܕܚܕܐ ܐܬܐ، ܐܝܟ ܩܘܦܣܐ ܕܙܘܗܪܐ. ܡܬܩܢ̈ܢܐ ܡܫܟܚܝܢ ܠܗ ܠܘܬ ܐܬܐ؛ ܟܬܝܒܬܐ ܢܛܝܪܬܐ ܢܛܪܐ ܐܬܐ ܘܛܝܡ̈ܝܗ̇، ܡܛܠ ܗܢܐ ܫܩܠܐ ܕܬܘܩܢܐ ܠܐ ܡܫܚܠܦ ܟܬܝܒܬܐ.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>ܛܘܝܒ̈ܐ ܕ</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>ܟܠ ܡܥܠܢܐ ܕܐܬܪܐ (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ܚܘܝ</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ܬܘܩܢ̈ܐ ܩܕܡ̈ܝܐ (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>ܒܠܚܘܕ ܐܬܐ %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ܟܠ</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ܬܘܩܢܐ ܩܕܡܝܐ</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ܐܬܐ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ܛܝܡ̈ܐ</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ܫܩܘܠ</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>ܥܕܟܝܠ ܠܝܬ ܬܘܩܢܐ ܩܕܡܝܐ.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>ܐܘܣܦ ܐܘ ܚܠܦ ܬܘܩܢܐ ܩܕܡܝܐ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ܗܝܝܘܬܐ</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>ܐܬܘ̈ܬܐ ܙܥܘܪ̈ܝܬܐ، ܡܢܝܢ̈ܐ ܘܣܪ̈ܛܐ ܬܚܬܝ̈ܐ؛ ܗܝܝܘܬܐ ܕܐܝܬ ܡܬܚܠܦܐ.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ܟܘܢܝܐ</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>ܬܚܘܝܬܐ</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ܛܝܡ̈ܐ ܕܕܝ̈ܠܝܬܐ</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ܚܕ name=value ܒܟܠ ܣܪܛܐ، ܐܝܟ variant=warning. ܟܠ ܛܝܡܐ ܡܬܒܚܪ ܠܘܬ ܕܝܠܝܘܬܗ.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ܡܬܢܛܪ ܒ content.ini ܕܛܘܝܒ̈ܐ ܓܒܝ̈ܐ. ܩܕܡ ܕܢܬܟܬܒ ܡܕܡ ܡܬܒܥܐ ܡܢܟ ܕܬܫܪܪ ܕܐܢܬ ܗܘ.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ܢܛܘܪ ܬܘܩܢܐ ܩܕܡܝܐ</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>ܡܢܐ ܐܬܟܬܒ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ܦܬܝܚ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ܛܦܐ</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ܚܙܝܐ ܩܕܡܝܐ ܚܝܐ</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>ܐܬܨܝܪ ܒܛܘ̈ܦܣܐ ܘܕܦ̈ܐ ܕܐܣܟܡܐ ܕܡܥܠܢܐ ܕܐܬܪܐ. ܠܐ ܡܬܢܛܪ ܡܕܡ.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ܬܨܒܝܬܐ ܕ</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ܐܝܢ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ܠܐ</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ܟܬܝܒܬܐ ܓܘ ܐܬܐ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>ܚܘܝ ܚܙܝܐ ܩܕܡܝܐ</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>ܚܙܝܐ ܩܕܡܝܐ ܒܐܘܪܚܐ ܢܗܝܪܬܐ</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ܢܗܝܪܐ</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>ܚܙܝܐ ܩܕܡܝܐ ܒܐܘܪܚܐ ܚܫܘܟܬܐ</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ܚܫܘܟܐ</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>ܬܘܚܡܐ</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ܓܢܣܐ ܕܒܝܬܐ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>ܡܢ</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>ܣܝܡܐ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ܓܘ ܣܪܛܐ</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ܒܠܘܟ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ܐܝܬ ܒܗ: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ܟܢܫܐ ܥܝܕܝܐ</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>ܡܦ̈ܩܢܐ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>ܐܦ ܡܬܢܛܪ ܐܝܟ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>ܚܦܝܬܐ ܕܫܘܠܡܐ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>ܡܗܝܡܢܐ</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>ܟܬܒ HTML ܚܝܐ؛ ܢܛܘܪܘܬܗ ܣܢܝܩܐ ܥܠ customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ܕܝܠܝܘܬܐ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ܓܢܣܐ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ܥܝܕܝܐ</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ܐܠܨܝܐ</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ܦܬܚܐ ܘܛܦܝܐ</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ܛܦܝ ܠܗܠܝܢ ܛܘܝܒ̈ܐ</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ܦܬܘܚ ܠܗܠܝܢ ܛܘܝܒ̈ܐ</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>ܕܝܠܝܘܬܐ ܕܙܢܐ</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ܡܦܣܐ</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ܠܐ ܡܬܩܪܒܐ</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>ܐܦܣ ܗܪܟܐ</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ܠܐ ܬܩܪܒ ܗܪܟܐ</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>ܠܕܝܠܝܘܬܐ ܕܙܢܐ ܕܠܐ ܪܫܝܡܬܐ ܡܬܩܪܒܐ ܟܠ ܐܬܐ ܕܐܬܪܐ. ܐܢ ܠܐ ܬܩܪܒ ܐܬܐ ܒܗ̇، ܪܫܝܡܬܗ̇ ܡܫܪܝܐ ܒܐܬܘ̈ܬܐ ܐܚܪ̈ܢܝܬܐ ܕܡܩܪܒ ܐܬܪܐ.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ܐܬܟܬܒ ܒ content.ini ܕܛܘܝܒ̈ܐ ܓܒܝ̈ܐ ܒܝܕ ܡܬܩܢܢܐ INI، ܒܬܪ ܕܫܪܪܬ ܕܐܢܬ ܗܘ.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ܕܘܪ̈ܐ</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>ܠܡܬܩܢ̈ܢܐ ܡܬܩܪܒܐ ܗܕܐ ܐܬܐ ܒܠܚܘܕ ܐܡܬܝ ܕܚܕ ܡܢ ܕܘܪ̈ܝܗܘܢ ܝܗܒ ܠܗ̇.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>ܕܘܪ̈ܐ ܠܐ ܦܣܩܝܢ ܐܝܠܝܢ ܐܬܘ̈ܬܐ ܡܬܩܪ̈ܒܢ ܠܡܬܩܢ̈ܢܐ (ܓܘܒܝܐ ܕܐܬܪܐ ܛܦܐ ܗܘ).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ܕܘܪܐ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>ܦܘܩܕܢܐ</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ܝܗܒ ܗܕܐ ܐܬܐ</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ܐܬܐ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ܠܝܬ ܕܘܪܐ ܕܐܝܬ ܠܗ ܦܘܩܕܢܐ customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ܕܘܪ̈ܐ ܘܦܘܩ̈ܕܢܐ</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ܠܝܬ ܬܘܩܢܐ ܩܕܡܝܐ ܠܗܕܐ ܐܬܐ.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ܕܒܪ ܬܘܩܢ̈ܐ ܩܕܡ̈ܝܐ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ܦܘܠ̈ܚܢܐ</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count ܦܘܠ̈ܚܢܐ ܒ %objects ܨܒ̈ܘܬܐ.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>ܠܐ ܦܠܝܚܐ ܒܡܠܝܘܬܐ ܕܒܘܨܝܐ ܐܚܪܝܐ.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>ܥܕܟܝܠ ܠܝܬ ܒܘܨܝܐ ܕܦܘܠܚܢܐ.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>ܡܘܕܥܢܘܬܐ ܕܦܘܠܚܢܐ</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>ܣܕܝܪܘܬܐ ܘܟܬܝܒܬܐ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ܡܨܥܝ̈ܬܐ</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ܝܕ̈ܥܬܐ ܘܡܠܝܘܬܐ</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>ܬܐܓܘܪܬܐ ܘܙܘܒܢܐ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>ܐܚܪܢܐ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>ܒܝܬ ܐܪ̈ܟܐ ܕܐܬܘ̈ܬܐ ܕܝܠܢܝ̈ܬܐ ܕܡܬܩܢ̈ܢܐ ܡܥܠܝܢ ܒܟܬܝܒܬܐ ܥܬܝܪܬܐ. ܦܬܘܚ ܐܘ ܛܦܝ ܐܬܐ ܠܡܥܠܢܐ ܕܐܬܪܐ، ܠܕܝܠܝܘܬܐ ܕܙܢܐ ܐܘ ܠܕܘܪܐ؛ ܡܠܝܘܬܐ ܢܛܝܪܬܐ ܐܡܝܢܐܝܬ ܡܬܨܝܪܐ ܘܡܬܬܩܢܐ.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ܦܘܠܚܢܐ</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ܒܨܝ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ܐܣܟܡܐ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>ܨܠܠ</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ܓܢܣ̈ܐ ܕܒܝܬܐ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ܟܠ (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ܐܬܘ̈ܬܐ، %on ܦܬܝܚ̈ܬܐ</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>ܦܘܠ̈ܚܢܐ ܡܢ ܒܘܨܝܐ ܕ %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ܐܕܫܐ</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>ܡܚܠܦܢܐ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>ܐܦ ܡܬܢܛܪ ܐܝܟ %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ܟܢܫܐ ܥܝܕܝܐ</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ܡܗܝܡܢܬܐ</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ܫܘܠܡܐ</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>ܣܟܪܝܦܬ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ܛܦܝ</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ܦܬܘܚ</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ܠܝܬ ܐܬܐ ܕܫܠܡܐ ܠܡܨܠܠܢܐ.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ܠܗܢܐ ܡܥܠܢܐ ܕܐܬܪܐ ܠܝܬ ܐܬܐ ܕܒܝܬ ܐܪ̈ܟܐ.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>ܓܘܒܝ̈ܐ ܠܐܬܪܐ</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>ܐܬܘ̈ܬܐ ܕܒܝܬ ܐܪ̈ܟܐ ܕܡܬܩܪ̈ܒܢ ܠܡܬܩܢ̈ܢܐ</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>ܟܢܫܐ ܥܝܕܝܐ ܓܒܝܐ، ܥܡ ܐܬܘ̈ܬܐ ܦܬܝܚ̈ܬܐ ܘܛܦܝ̈ܬܐ ܗܪܟܐ</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ܟܠ ܐܬܐ ܕܒܝܬ ܐܪ̈ܟܐ، ܣܛܪ ܡܢ ܛܦܝ̈ܬܐ ܗܪܟܐ</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ܠܝܬ ܐܬܐ ܕܒܝܬ ܐܪ̈ܟܐ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>ܩܪܒ ܠܡܬܩܢ̈ܢܐ ܒܠܚܘܕ ܐܬܘ̈ܬܐ ܕܕܘܪ̈ܝܗܘܢ ܝܗܒܝܢ (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ܢܛܘܪ</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ܐܝܠܝܢ ܐܬܘ̈ܬܐ ܕܝܠܢܝ̈ܬܐ ܡܦܠܚܐ ܡܠܝܘܬܐ ܦܪܝܣܬܐ. ܒܘܨܝܐ ܩܪܐ ܡܦܩܬܐ ܗܫܝܬܐ ܕܟܠ ܟܬܝܒܬܐ ܥܬܝܪܬܐ ܘܠܐ ܡܫܚܠܦ ܡܕܡ.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ܒܨܝ ܗܫܐ</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ܦܘܠ̈ܚܢܐ</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ܐܬܘ̈ܬܐ ܦܠܝܚ̈ܬܐ</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ܡܢ %count ܟܬܝܒ̈ܬܐ ܥܬܝܪ̈ܬܐ</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ܠܐ ܝܕܝܥܐ</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ܦܠܝܚܐ ܐܠܐ ܛܦܝܐ</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>ܐܬܘ̈ܬܐ ܕ content.ini ܠܐ ܡܬܚܡ</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ܗܢܝܢ ܡܬܨܝܪ̈ܢ ܐܝܟ ܟܬܝܒܬܐ ܦܫܝܛܬܐ: ܬܘܣܦܬܐ ܕܐܫܬܩܠܬ، ܐܘ ܫܡܐ ܕܐܫܬܚܠܦ. ܐܘܣܦ ܫܡܐ ܐܚܪܢܐ ܐܘ ܬܘܚܡܐ. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>ܦܠܝܚܐ ܐܠܐ ܛܦܝܐ</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ܡܕܡ ܕܢܛܝܪ ܥܕܟܝܠ ܡܬܨܝܪ ܘܡܬܬܩܢ؛ ܠܡܬܩܢ̈ܢܐ ܒܠܚܘܕ ܠܐ ܬܘܒ ܡܬܩܪ̈ܒܢ ܗܠܝܢ ܐܬܘ̈ܬܐ ܠܡܠܝܘܬܐ ܚܕܬܐ. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ܐܬܘ̈ܬܐ</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>ܐܬܒܨܝ %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ܨܒ̈ܘܬܐ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>ܫܡܐ ܐܚܪܢܐ ܕ %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ܒܝܬ ܐܪ̈ܟܐ</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ܛܦܝܬܐ</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>ܡܠܝܘܬܐ ܠܐ ܡܦܠܚܐ ܐܬܐ ܕܝܠܢܝܬܐ.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>ܥܕܟܝܠ ܠܝܬ ܒܘܨܝܐ. ܒܨܝ ܗܫܐ، ܐܘ ܐܪܗܛ ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>ܓܘܒܝ̈ܐ ܠܐܬܪܐ ܐܬܢܛܪܘ.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>ܐܬܐ ܕܒܝܬ ܐܪ̈ܟܐ ܠܐ ܝܕܝܥܬܐ.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>ܟܕ ܠܐܬܪܐ ܐܝܬ "ܠܝܬ ܐܬܐ ܕܒܝܬ ܐܪ̈ܟܐ" ܠܐ ܡܨܐ ܕܬܬܦܬܚ ܐܬܐ ܒܠܚܘܕܝܗ̇. ܓܒܝ ܩܕܡܐܝܬ ܟܢܫܐ ܥܝܕܝܐ ܐܘ ܟܠ ܐܬܐ.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ܦܬܝܚܐ ܗܝ.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ܛܦܝܐ ܗܝ.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>ܡܠܝܘܬܐ ܐܬܒܨܝܬ: %attributes ܕܝ̈ܠܝܬܐ ܕܟܬܝܒܬܐ ܥܬܝܪܬܐ، %uses ܦܘܠ̈ܚܢܐ ܕܐܬܘ̈ܬܐ ܕܝܠܢܝ̈ܬܐ.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>ܡܘܕܥܢܘܬܐ ܠܐ ܐܫܬܟܚܬ ܕܬܬܢܛܪ ܒ %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ܚܘܫܚܐ</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>ܓܒܝ ܕܝܠܝܘܬܐ ܕܙܢܐ.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ܡܦܣܐ ܒ %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ܠܐ ܬܘܒ ܡܬܩܪܒܐ ܒ %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>ܬܘܩܢܐ ܩܕܡܝܐ %id ܐܫܬܩܠ.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>ܬܘܩܢܐ ܩܕܡܝܐ %id ܐܬܢܛܪ.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ܬܘܩܢ̈ܐ ܩܕܡ̈ܝܐ</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ܠܐ ܐܬܟܬܒ ܡܕܡ: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ܛܘܝܒ̈ܐ ܡܢ ܩܕܝܡ ܐܡܪܝܢ ܗܘܘ ܗܟܢܐ؛ ܠܐ ܐܬܟܬܒ ܡܕܡ.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done ܐܬܟܬܒ ܒ %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ܐܬܘ̈ܬܐ ܕܝܠܢܝ̈ܬܐ</translation>
+    </message>
+</context>
 </TS>

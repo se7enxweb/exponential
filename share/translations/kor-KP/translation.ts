@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>주문 %number 를 받았습니다. 그 세부는 암호화되여 보관됩니다. 로그인한 후에 읽으십시오: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>켜놓았습니다</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>꺼놓았습니다</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>기정묶음에 있음</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>내용에서 리용중</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>리용안됨</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>모든 상태</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>사용자정의태그</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>미리설정</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>미리설정은 경고칸과 같이 한 태그의 속성값들에 이름을 붙인 묶음입니다. 편집원은 태그옆에서 그것을 찾습니다. 보관된 본문에는 태그와 그 값이 남으므로 미리설정을 없애도 어떤 본문도 달라지지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>설정대상</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>모든 싸이트접근 (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>보여주기</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>미리설정 (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>태그 %tag 만.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>전부</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>미리설정항목</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>태그</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>값들</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>없애기</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>아직 미리설정이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>미리설정 추가 또는 바꾸기</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>식별자</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>영어소문자, 수자, 밑선만 쓸수 있으며 이미 있는 식별자는 바뀝니다.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>표식</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>설명문</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>속성값</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>한 줄에 name=value 하나씩, 실례로 variant=warning. 매 값은 해당 속성에 맞는가 검사됩니다.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>선택한 설정의 content.ini 에 보관됩니다. 무엇이든 써넣기전에 본인확인을 요구합니다.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>미리설정 보관</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>써넣은 내용</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>켬</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>끔</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>실시간미리보기</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>싸이트접근의 형타와 양식표로 현시한것입니다. 아무것도 보관되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>설계대상</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>예</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>아니</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>태그안의 본문</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>미리보기 보여주기</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>밝은 방식으로 미리보기</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>밝음</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>어두운 방식으로 미리보기</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>어두움</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>정의</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>계렬</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>시작판</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>배치위치</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>행안</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>블로크</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>포함: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>기정묶음</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>출력</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>다음으로도 보관됨</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>동의전 대신화면</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>신뢰됨</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>원천 HTML 을 써넣습니다. 보관하려면 customtag/trusted 가 있어야 합니다.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>속성</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>형</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>기정</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>필수</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>켜고 끄기</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>이 설정에서 끄기</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>이 설정에서 켜기</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>클라스속성</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>허용됨</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>제공안함</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>여기서 허용</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>여기서 제공하지 않기</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>목록이 없는 클라스속성에는 싸이트의 모든 태그가 제공됩니다. 거기서 한 태그를 제공하지 않으면 싸이트가 제공하는 다른 태그들로 목록이 시작됩니다.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>본인확인을 한 뒤 INI 편집기를 통하여 선택한 설정의 content.ini 에 써넣었습니다.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>역할들</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>편집원의 역할가운데 하나가 허락할 때에만 이 태그가 제공됩니다.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>편집원에게 어느 태그를 제공하겠는가는 역할이 정하지 않습니다(싸이트의 이 선택은 꺼져있습니다).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>역할</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>방침</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>이 태그를 허락함</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>태그: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>customtag 방침을 가진 역할이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>역할과 방침</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>이 태그의 미리설정이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>미리설정 관리</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>리용회수</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects 개 개체에서 %count 번 리용.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>마지막검사때의 내용에서는 리용되지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>아직 리용검사를 하지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>리용보고</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>배치와 본문</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>매체</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>자료와 내용</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>상업과 선전</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>기타</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>편집원이 서식본문에 넣는 사용자정의태그의 서고입니다. 싸이트접근, 클라스속성 또는 역할에 대하여 태그를 켜거나 끄십시오. 보관된 내용은 언제나 현시되고 편집할수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>리용방법</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>찾기</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>상태</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>려과</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>계렬들</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>전부 (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>태그 %count 개, 켜진것 %on 개</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date 검사에 의한 리용회수.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>종류</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>절환</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases 로도 보관됨</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>기정묶음</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>신뢰됨</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>동의</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>스크립트</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>끄기</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>켜기</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>려과조건에 맞는 태그가 없습니다.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>이 싸이트접근에는 서고태그가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>싸이트의 선택</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>편집원에게 제공하는 서고태그</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>골라놓은 기정묶음에 여기서 켜고 끈 태그를 반영</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>여기서 끈 태그를 제외한 모든 서고태그</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>서고태그 없음</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>편집원에게 역할이 허락하는 태그만 제공 (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>보관</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>공개된 내용이 어느 사용자정의태그를 리용하는가를 봅니다. 검사는 모든 서식본문의 현재판을 읽으며 아무것도 바꾸지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>지금 검사</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>번 리용</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>개 태그 리용</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>서식본문 %count 개중</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>알수 없음</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>리용중이나 꺼져있음</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini 에 정의되지 않은 태그</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>이것들은 보통본문으로 현시됩니다. 확장이 없어졌거나 이름이 바뀌였습니다. 별명이나 정의를 추가하십시오. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>리용중이지만 꺼짐</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>보관된것은 계속 현시되고 편집할수 있습니다. 다만 새 내용에는 이 태그들이 더는 제공되지 않습니다. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>태그들</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date 에 검사함.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>개체들</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag 의 별명</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>서고</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>꺼짐</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>내용에서 사용자정의태그를 리용하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>아직 검사하지 않았습니다. 지금 검사하거나 ./console exp:customtag:scan --save 를 실행하십시오.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>싸이트의 선택을 보관하였습니다.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>알수 없는 서고태그입니다.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>싸이트가 "서고태그 없음" 이면 태그 하나만 켤수 없습니다. 먼저 기정묶음이나 모든 태그를 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag 을(를) 켰습니다.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag 을(를) 껐습니다.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>내용검사를 끝냈습니다: 서식본문속성 %attributes 개, 사용자정의태그 리용 %uses 번.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>보고를 %file 에 보관할수 없었습니다.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>리용정형</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>클라스속성을 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%attribute 에서 %tag 이(가) 허용됩니다.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%attribute 에서 %tag 을(를) 더는 제공하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>미리설정 %id 을(를) 없앴습니다.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>미리설정 %id 을(를) 보관하였습니다.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>미리설정</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>아무것도 써넣지 않았습니다: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>설정이 이미 그렇게 되여있어 아무것도 써넣지 않았습니다.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file 에 써넣었습니다.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>사용자정의태그</translation>
+    </message>
+</context>
 </TS>

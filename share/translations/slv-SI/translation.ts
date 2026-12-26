@@ -88655,4 +88655,630 @@ Razred vozlišča boste morali spremeniti s funkcijo zamenjave.</translation>
         <translation>Vaše naročilo %number je bilo prejeto. Njegove podrobnosti so shranjene šifrirano; preberete jih po prijavi: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Vklopljeno</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Izklopljeno</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>V privzetem naboru</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Uporabljeno v vsebini</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ni uporabljeno</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Vsa stanja</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Značke po meri</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Prednastavitve</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Prednastavitev je poimenovan nabor vrednosti atributov ene značke, na primer okvir z opozorilom. Uredniki jo najdejo ob znački; shranjeno besedilo ohrani značko in njene vrednosti, zato odstranitev prednastavitve ne spremeni nobenega besedila.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Nastavitve za</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Vsi dostopi do spletnega mesta (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Prikaži</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Prednastavitve (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Samo značka %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Vse</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Prednastavitev</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Značka</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Vrednosti</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrani</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ni še nobene prednastavitve.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Dodaj ali zamenjaj prednastavitev</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Male črke, števke in podčrtaji; obstoječi identifikator se zamenja.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Napis</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Opis</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Vrednosti atributov</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>En par name=value na vrstico, na primer variant=warning. Vsaka vrednost se preveri glede na svoj atribut.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Shranjeno v content.ini izbranih nastavitev. Preden se karkoli zapiše, boste morali potrditi, da ste to vi.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Shrani prednastavitev</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Kaj je bilo zapisano</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Vklop</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Izklop</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Predogled v živo</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Izrisano s predlogami in slogovnimi listi dostopa do spletnega mesta. Nič se ne shrani.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Videz za</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Besedilo znotraj značke</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Prikaži predogled</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Predogled v svetlem načinu</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Svetel</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Predogled v temnem načinu</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Temen</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definicija</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Družina</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Od</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Postavitev v besedilu</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>v vrstici</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blok</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>vsebuje: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Privzeti nabor</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Izhodi</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Shranjeno tudi kot</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Nadomestni prikaz za privolitev</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Zaupanja vredna</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Zapisuje neobdelan HTML; za njegovo shranjevanje je potrebno customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Vrsta</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Privzeto</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obvezno</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Vklop in izklop</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Izklopi za te nastavitve</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Vklopi za te nastavitve</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atribut razreda</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>dovoljena</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ni ponujena</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Dovoli tukaj</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Tukaj ne ponudi</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Atributu razreda brez seznama so ponujene vse značke spletnega mesta. Če v njem katere značke ne ponudite, se njegov seznam začne z drugimi značkami, ki jih ponuja spletno mesto.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Zapisano v content.ini izbranih nastavitev prek urejevalnika INI, potem ko ste potrdili, da ste to vi.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Vloge</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Urednikom je ta značka ponujena le, če jo dodeli ena od njihovih vlog.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Vloge ne določajo, katere značke so ponujene urednikom (izbira za spletno mesto je izklopljena).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Vloga</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Pravilnik</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Dodeli to značko</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Značka: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Nobena vloga nima pravilnika customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Vloge in pravilniki</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Za to značko ni prednastavitve.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Upravljaj prednastavitve</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Uporabe</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count uporab v %objects objektih.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>V vsebini zadnjega pregleda ni uporabljena.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Pregled uporabe še ni bil opravljen.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Poročilo o uporabi</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Postavitev in besedilo</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Mediji</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Podatki in vsebina</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Trgovina in trženje</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Drugo</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Knjižnica značk po meri, ki jih uredniki vstavljajo v obogateno besedilo. Značko vklopite ali izklopite za dostop do spletnega mesta, atribut razreda ali vlogo; shranjena vsebina se vedno izriše in jo je mogoče urejati.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Uporaba</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Išči</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stanje</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtriraj</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Družine</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Vse (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count značk, %on vklopljenih</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Uporabe iz pregleda z dne %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Zvrst</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Stikalo</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Shranjeno tudi kot %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>privzeti nabor</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>zaupanja vredna</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>privolitev</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Izklopi</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Vklopi</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Nobena značka ne ustreza filtru.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Ta dostop do spletnega mesta nima nobene značke iz knjižnice.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Izbire za spletno mesto</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Značke iz knjižnice, ponujene urednikom</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Izbrani privzeti nabor s tukaj vklopljenimi in izklopljenimi značkami</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Vse značke iz knjižnice razen tukaj izklopljenih</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Nobene značke iz knjižnice</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Urednikom ponudi samo značke, ki jih dodelijo njihove vloge (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Shrani</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Katere značke po meri uporablja objavljena vsebina. Pregled prebere trenutno različico vsakega obogatenega besedila in ničesar ne spremeni.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Preglej zdaj</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>uporabe</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>uporabljene značke</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>od %count obogatenih besedil</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>neznano</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>uporabljene, a izklopljene</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Značke, ki jih content.ini ne določa</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Izrišejo se kot navadno besedilo: razširitev je bila odstranjena ali pa se je ime spremenilo. Dodajte vzdevek ali definicijo. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Uporabljene, a izklopljene</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Shranjeno se še vedno izriše in ga je mogoče urejati; uredniki teh značk le ne dobijo več ponujenih za novo vsebino. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Značke</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Pregledano %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objekti</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>vzdevek za %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>knjižnica</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>izklopljena</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Vsebina ne uporablja nobene značke po meri.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Pregled še ni bil opravljen. Preglejte zdaj ali zaženite ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Izbire za spletno mesto so bile shranjene.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Neznana značka iz knjižnice.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Pri izbiri »Nobene značke iz knjižnice« za spletno mesto ni mogoče vklopiti posamezne značke. Najprej izberite privzeti nabor ali vse značke.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Značka %tag je vklopljena.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Značka %tag je izklopljena.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Vsebina je bila pregledana: %attributes atributov obogatenega besedila, %uses uporab značk po meri.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Poročila ni bilo mogoče shraniti v %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Raba</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Izberite atribut razreda.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Značka %tag je dovoljena v %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Značka %tag ni več ponujena v %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Prednastavitev %id je bila odstranjena.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Prednastavitev %id je bila shranjena.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Prednastavitve</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nič ni bilo zapisano: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Nastavitve so to že določale; nič ni bilo zapisano.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Zapisano v %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Značke po meri</translation>
+    </message>
+</context>
 </TS>

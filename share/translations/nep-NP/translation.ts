@@ -88633,4 +88633,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>तपाईंको अर्डर %number प्राप्त भयो। यसको विवरण इन्क्रिप्ट गरेर राखिएको छ; साइन इन गरेपछि पढ्नुहोस्: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>खोलिएको</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>बन्द गरिएको</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>पूर्वनिर्धारित समूहमा</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>सामग्रीमा प्रयोग गरिएको</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>प्रयोग नगरिएको</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>हरेक अवस्था</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>अनुकूलन ट्यागहरू</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>प्रिसेटहरू</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>प्रिसेट भनेको एउटा ट्यागका विशेषता मानहरूको नाम दिइएको समूह हो, जस्तै चेतावनी बाकस। सम्पादकहरूले यसलाई ट्यागको छेउमा पाउँछन्; भण्डारण गरिएको पाठले ट्याग र यसका मान राख्छ, त्यसैले प्रिसेट हटाउँदा कुनै पाठ बदलिँदैन।</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>सेटिङहरू:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>हरेक साइट पहुँच (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>देखाउनुहोस्</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>प्रिसेटहरू (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag ट्याग मात्र।</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>सबै</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>प्रिसेट</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ट्याग</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>मानहरू</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>हटाउनुहोस्</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>अहिलेसम्म कुनै प्रिसेट छैन।</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>प्रिसेट थप्नुहोस् वा बदल्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>आईडी</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>साना अक्षर, अङ्क र अन्डरस्कोर; भइरहेको आईडी बदलिन्छ।</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>लेबल</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>विवरण</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>विशेषता मानहरू</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>प्रति लाइन एउटा name=value, उदाहरणका लागि variant=warning। हरेक मान यसको विशेषतासँग जाँचिन्छ।</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>छानिएका सेटिङको content.ini मा सुरक्षित हुन्छ। केही लेख्नुअघि तपाईं नै हो भनी पुष्टि गर्न भनिन्छ।</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>प्रिसेट सुरक्षित गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>के लेखियो</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>खुला</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>बन्द</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>प्रत्यक्ष पूर्वावलोकन</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>साइट पहुँचका टेम्प्लेट र स्टाइल शिटले देखाइएको। केही पनि भण्डारण हुँदैन।</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>डिजाइन:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>हो</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>होइन</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ट्यागभित्रको पाठ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>पूर्वावलोकन देखाउनुहोस्</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>उज्यालो मोडमा पूर्वावलोकन</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>उज्यालो</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>अँध्यारो मोडमा पूर्वावलोकन</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>अँध्यारो</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>परिभाषा</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>परिवार</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>देखि</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>स्थान</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>लाइनभित्र</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ब्लक</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>समावेश: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>पूर्वनिर्धारित समूह</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>आउटपुटहरू</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>यस रूपमा पनि भण्डारण हुन्छ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>सहमति आवरण</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>विश्वसनीय</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>कच्चा HTML लेख्छ; भण्डारण गर्न customtag/trusted चाहिन्छ।</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>विशेषता</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>प्रकार</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>पूर्वनिर्धारित</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>आवश्यक</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>खोल्ने र बन्द गर्ने</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>यी सेटिङका लागि बन्द गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>यी सेटिङका लागि खोल्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>क्लास विशेषता</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>अनुमति छ</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>प्रस्ताव गरिँदैन</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>यहाँ अनुमति दिनुहोस्</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>यहाँ प्रस्ताव नगर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>सूची नभएको क्लास विशेषतालाई साइटका सबै ट्याग प्रस्ताव गरिन्छ। त्यसमा कुनै ट्याग प्रस्ताव नगर्दा साइटले दिने अन्य ट्यागबाट यसको सूची सुरु हुन्छ।</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>तपाईंले पुष्टि गरेपछि INI सम्पादकमार्फत छानिएका सेटिङको content.ini मा लेखियो।</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>भूमिकाहरू</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>सम्पादकका कुनै भूमिकाले अनुमति दिएमा मात्र उनीहरूलाई यो ट्याग प्रस्ताव गरिन्छ।</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>सम्पादकलाई कुन ट्याग दिने भन्ने भूमिकाले तय गर्दैन (साइटका लागि यो विकल्प बन्द छ)।</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>भूमिका</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>नीति</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>यो ट्यागको अनुमति दिन्छ</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ट्याग: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>कुनै भूमिकामा customtag नीति छैन।</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>भूमिका र नीतिहरू</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>यो ट्यागका लागि कुनै प्रिसेट छैन।</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>प्रिसेटहरू व्यवस्थापन गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>प्रयोगहरू</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%objects वस्तुमा %count पटक प्रयोग।</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>पछिल्लो स्क्यानको सामग्रीमा प्रयोग भएको छैन।</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>अहिलेसम्म प्रयोग स्क्यान गरिएको छैन।</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>प्रयोग प्रतिवेदन</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>लेआउट र पाठ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>मिडिया</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>डेटा र सामग्री</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>वाणिज्य र बजारीकरण</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>अन्य</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>सम्पादकहरूले समृद्ध पाठमा राख्ने अनुकूलन ट्यागहरूको पुस्तकालय। साइट पहुँच, क्लास विशेषता वा भूमिकाका लागि ट्याग खोल्नुहोस् वा बन्द गर्नुहोस्; भण्डारण गरिएको सामग्री सधैँ देखिन्छ र सम्पादन गर्न सकिन्छ।</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>उपयोग</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>खोज्नुहोस्</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>अवस्था</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>फिल्टर</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>परिवारहरू</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>सबै (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ट्याग, %on खुला</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date को स्क्यानबाट प्रयोगहरू।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>किसिम</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>स्विच</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases का रूपमा पनि भण्डारण हुन्छ</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>पूर्वनिर्धारित समूह</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>विश्वसनीय</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>सहमति</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>स्क्रिप्ट</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>बन्द गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>खोल्नुहोस्</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>फिल्टरसँग मिल्ने कुनै ट्याग छैन।</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>यो साइट पहुँचमा कुनै पुस्तकालय ट्याग छैन।</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>साइटका विकल्पहरू</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>सम्पादकलाई प्रस्ताव गरिने पुस्तकालय ट्यागहरू</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>छानिएको पूर्वनिर्धारित समूह, यहाँ खोलिएका र बन्द गरिएका ट्यागसहित</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>यहाँ बन्द गरिएका बाहेक पुस्तकालयका सबै ट्याग</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>कुनै पुस्तकालय ट्याग नदिने</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>सम्पादकलाई उनीहरूका भूमिकाले दिने ट्याग मात्र प्रस्ताव गर्नुहोस् (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>सुरक्षित</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>प्रकाशित सामग्रीले कुन अनुकूलन ट्याग प्रयोग गर्छ। स्क्यानले हरेक समृद्ध पाठको हालको संस्करण पढ्छ र केही बदल्दैन।</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>अहिले स्क्यान गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>प्रयोग</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>प्रयोग भएका ट्याग</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count समृद्ध पाठमध्ये</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>अज्ञात</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>प्रयोगमा तर बन्द</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini ले परिभाषित नगरेका ट्यागहरू</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ती सादा पाठका रूपमा देखिन्छन्: हटाइएको एक्सटेन्सन, वा बदलिएको नाम। उपनाम वा परिभाषा थप्नुहोस्। %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>प्रयोगमा तर बन्द</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>भण्डारण गरिएको अझै देखिन्छ र सम्पादन गर्न सकिन्छ; नयाँ सामग्रीका लागि मात्र सम्पादकलाई यी ट्याग अब प्रस्ताव गरिँदैन। %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ट्यागहरू</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date मा स्क्यान गरियो।</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>वस्तुहरू</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag को उपनाम</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>पुस्तकालय</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>बन्द गरियो</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>सामग्रीले कुनै अनुकूलन ट्याग प्रयोग गर्दैन।</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>अहिलेसम्म स्क्यान छैन। अहिले स्क्यान गर्नुहोस्, वा ./console exp:customtag:scan --save चलाउनुहोस्।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>साइटका विकल्पहरू सुरक्षित भए।</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>अज्ञात पुस्तकालय ट्याग।</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>साइटका लागि "कुनै पुस्तकालय ट्याग नदिने" हुँदा एउटा मात्र ट्याग खोल्न सकिँदैन। पहिले पूर्वनिर्धारित समूह वा सबै ट्याग छान्नुहोस्।</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag खोलियो।</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag बन्द गरियो।</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>सामग्री स्क्यान गरियो: %attributes समृद्ध पाठ विशेषता, अनुकूलन ट्यागका %uses प्रयोग।</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>प्रतिवेदन %file मा राख्न सकिएन।</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>प्रयोग विधि</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>एउटा क्लास विशेषता छान्नुहोस्।</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%attribute मा %tag लाई अनुमति छ।</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%attribute मा %tag अब प्रस्ताव गरिँदैन।</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id प्रिसेट हटाइयो।</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id प्रिसेट सुरक्षित गरियो।</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>प्रिसेट समूहहरू</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>केही लेखिएन: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>सेटिङमा पहिले नै त्यस्तै थियो; केही लेखिएन।</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file मा लेखियो।</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>अनुकूलन ट्यागहरू</translation>
+    </message>
+</context>
 </TS>

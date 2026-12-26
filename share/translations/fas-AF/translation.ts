@@ -88625,4 +88625,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>فرمایش شما %number دریافت شد. جزئیات آن رمزنگاری‌شده نگه‌داری می‌شود؛ پس از ورود آن‌ها را بخوانید: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>روشن شده</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>خاموش شده</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>در مجموعهٔ پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>در محتوا استفاده شده</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>استفاده نشده</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>همهٔ حالت‌ها</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>تگ‌های سفارشی</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>تنظیمات آماده</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>تنظیم آماده مجموعه‌ای نام‌دار از مقدارهای خصوصیات یک تگ است، مانند یک کادر هشدار. ویرایشگران آن را در کنار تگ می‌یابند؛ متن ذخیره‌شده تگ و مقدارهایش را نگه می‌دارد، پس حذف یک تنظیم آماده هیچ متنی را تغییر نمی‌دهد.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>تنظیمات</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>همهٔ دسترسی‌های سایت (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>نشان دادن</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>تنظیمات آماده (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>تنها تگ %tag .</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>همه</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>تنظیم آماده</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>تگ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>مقدارها</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>حذف کردن</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>هنوز هیچ تنظیم آماده‌ای نیست.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>افزودن یا عوض کردن یک تنظیم آماده</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>شناسه</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>حروف کوچک، ارقام و خط زیرین؛ شناسهٔ موجود عوض می‌شود.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>برچسب</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>تشریح</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>مقدارهای خصوصیات</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>در هر سطر یک name=value ، مثلاً variant=warning . هر مقدار مطابق خصوصیت آن بررسی می‌شود.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>در content.ini تنظیمات انتخاب‌شده ذخیره می‌شود. پیش از نوشتن هر چیز از شما خواسته می‌شود هویت خود را تأیید کنید.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ذخیره کردن تنظیم آماده</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>آنچه نوشته شد</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>پیش‌نمایش زنده</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>با قالب‌ها و صفحه‌های سبک دسترسی سایت نمایش داده می‌شود. هیچ چیزی ذخیره نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>طرح</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>بلی</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>نخیر</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>متن داخل تگ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>نشان دادن پیش‌نمایش</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>پیش‌نمایش در حالت روشن</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>روشنایی</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>پیش‌نمایش در حالت تاریک</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>تاریک</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>تعریف</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>خانواده</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>از زمان</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>جایگاه</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>درون سطر</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>بلوک</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>شامل: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>مجموعهٔ پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>خروجی‌ها</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>همچنان ذخیره می‌شود به نام</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>نمای رضایت</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>مورد اعتماد</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML خام می‌نویسد؛ برای ذخیرهٔ آن customtag/trusted لازم است.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>خصوصیت</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>نوع</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ضروری</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>روشن و خاموش کردن</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>خاموش کردن برای این تنظیمات</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>روشن کردن برای این تنظیمات</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>خصوصیت صنف</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>مجاز</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>عرضه نمی‌شود</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>اینجا اجازه دهید</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>اینجا عرضه نکنید</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>به خصوصیت صنفی که فهرست ندارد همهٔ تگ‌های سایت عرضه می‌شود. اگر یک تگ در آن عرضه نشود، فهرست آن با تگ‌های دیگری که سایت عرضه می‌کند آغاز می‌شود.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>پس از اینکه هویت خود را تأیید کردید، از طریق ویرایشگر INI در content.ini تنظیمات انتخاب‌شده نوشته می‌شود.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>نقش‌ها</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>این تگ تنها زمانی به ویرایشگران عرضه می‌شود که یکی از نقش‌های‌شان آن را اجازه دهد.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>نقش‌ها تعیین نمی‌کنند کدام تگ‌ها به ویرایشگران عرضه شود (انتخاب سایت خاموش است).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>نقش</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>پالیسی</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>این تگ را اجازه می‌دهد</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>تگ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>هیچ نقشی پالیسی customtag ندارد.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>نقش‌ها و پالیسی‌ها</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>برای این تگ تنظیم آماده‌ای نیست.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>مدیریت تنظیمات آماده</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>موارد استفاده</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count مورد استفاده در %objects شیء.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>در محتوای آخرین بررسی استفاده نشده است.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>هنوز استفاده بررسی نشده است.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>گزارش استفاده</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>چیدمان و متن</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>رسانه</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>داده و محتوا</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>تجارت و بازاریابی</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>دیگر</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>کتابخانهٔ تگ‌های سفارشی که ویرایشگران در متن غنی وارد می‌کنند. یک تگ را برای یک دسترسی سایت، یک خصوصیت صنف یا یک نقش روشن یا خاموش کنید؛ محتوای ذخیره‌شده همیشه نمایش داده می‌شود و قابل ویرایش می‌ماند.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>استفاده</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>جستجو</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>حالت</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>فلتر</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>خانواده‌ها</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>همه (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count تگ، %on روشن</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>موارد استفاده از بررسی تاریخ %date .</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>گونه</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>کلید</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>همچنان ذخیره می‌شود به نام %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>مجموعهٔ پیش‌فرض</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>مورد اعتماد</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>رضایت</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>سکریپت</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>خاموش کردن</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>روشن کردن</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>هیچ تگی با فلتر مطابقت ندارد.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>این دسترسی سایت هیچ تگ کتابخانه ندارد.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>انتخاب‌ها برای سایت</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>تگ‌های کتابخانه که به ویرایشگران عرضه می‌شود</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>مجموعهٔ پیش‌فرض گزیده، همراه با تگ‌هایی که اینجا روشن و خاموش شده‌اند</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>همهٔ تگ‌های کتابخانه، به جز تگ‌هایی که اینجا خاموش شده‌اند</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>هیچ تگ کتابخانه</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>تنها تگ‌هایی را به ویرایشگران عرضه کنید که نقش‌های‌شان اجازه می‌دهد (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ذخیره</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>محتوای نشرشده از کدام تگ‌های سفارشی استفاده می‌کند. بررسی نسخهٔ فعلی هر متن غنی را می‌خواند و چیزی را تغییر نمی‌دهد.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>حالا بررسی کنید</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>مورد استفاده</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>تگ استفاده شده</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>از %count متن غنی</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ناشناخته</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>استفاده شده اما خاموش</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>تگ‌هایی که content.ini تعریف نمی‌کند</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>این‌ها به شکل متن ساده نمایش داده می‌شوند: افزونه‌ای که برداشته شده، یا نامی که تغییر کرده است. یک نام مستعار یا تعریف را بیفزایید. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>استفاده شده اما خاموش</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>آنچه ذخیره شده هنوز نمایش داده می‌شود و قابل ویرایش است؛ تنها این تگ‌ها دیگر برای محتوای تازه به ویرایشگران عرضه نمی‌شوند. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>تگ‌ها</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>بررسی‌شده در %date .</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>اشیا</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>نام مستعار %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>کتابخانه</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>خاموش‌شده</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>محتوا از هیچ تگ سفارشی استفاده نمی‌کند.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>هنوز بررسی نشده است. حالا بررسی کنید، یا ./console exp:customtag:scan --save را اجرا کنید.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>انتخاب‌ها برای سایت ذخیره شد.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>تگ کتابخانهٔ ناشناخته.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>با «هیچ تگ کتابخانه» برای سایت، هیچ تگی به تنهایی روشن شده نمی‌تواند. اول مجموعهٔ پیش‌فرض یا همهٔ تگ‌ها را انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag روشن است.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag خاموش است.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>محتوا بررسی شد: %attributes خصوصیت متن غنی، %uses مورد استفاده از تگ‌های سفارشی.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>گزارش در %file نگهداری شده نتوانست.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>کاربرد</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>یک خصوصیت صنف را انتخاب کنید.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag در %attribute مجاز است.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag دیگر در %attribute عرضه نمی‌شود.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>تنظیم آمادهٔ %id حذف شد.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>تنظیم آمادهٔ %id ذخیره شد.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>تنظیمات آمادهٔ ذخیره‌شده</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>چیزی نوشته نشد: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>تنظیمات از قبل همین بود؛ چیزی نوشته نشد.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done در %file نوشته شد.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>تگ‌های سفارشی</translation>
+    </message>
+</context>
 </TS>

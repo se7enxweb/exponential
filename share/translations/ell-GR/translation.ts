@@ -88655,4 +88655,630 @@ You will need to change the class of the node by using the swap functionality.</
         <translation>Η παραγγελία σας %number παραλήφθηκε. Τα στοιχεία της διατηρούνται κρυπτογραφημένα· διαβάστε τα αφού συνδεθείτε: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Ενεργοποιημένη</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Απενεργοποιημένη</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Στο προεπιλεγμένο σύνολο</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Χρησιμοποιείται στο περιεχόμενο</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Δεν χρησιμοποιείται</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Κάθε κατάσταση</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Προσαρμοσμένες ετικέτες</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Προκαθορισμένες ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Η προκαθορισμένη ρύθμιση είναι ένα ονομασμένο σύνολο τιμών χαρακτηριστικών μιας ετικέτας, όπως ένα πλαίσιο προειδοποίησης. Οι συντάκτες τη βρίσκουν δίπλα στην ετικέτα· το αποθηκευμένο κείμενο διατηρεί την ετικέτα και τις τιμές της, επομένως η αφαίρεσή της δεν αλλάζει κανένα κείμενο.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Ρυθμίσεις για</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Κάθε πρόσβαση ιστότοπου (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Εμφάνιση</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Προκαθορισμένες ρυθμίσεις (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Μόνο η ετικέτα %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Όλες</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Προκαθορισμένη ρύθμιση</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Ετικέτα</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Τιμές</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Αφαίρεση</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Δεν υπάρχει ακόμη προκαθορισμένη ρύθμιση.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Προσθήκη ή αντικατάσταση προκαθορισμένης ρύθμισης</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Αναγν.</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Πεζά γράμματα, ψηφία και κάτω παύλες· ένα υπάρχον αναγνωριστικό αντικαθίσταται.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Λεζάντα</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Περιγραφή</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Τιμές χαρακτηριστικών</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Ένα name=value ανά γραμμή, για παράδειγμα variant=warning. Κάθε τιμή ελέγχεται με βάση το χαρακτηριστικό της.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Αποθηκεύεται στο content.ini των επιλεγμένων ρυθμίσεων. Πριν γραφτεί οτιδήποτε, θα σας ζητηθεί να επαληθεύσετε ότι είστε εσείς.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Αποθήκευση της ρύθμισης</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Τι γράφτηκε</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Ενεργό</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ανενεργό</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Ζωντανή προεπισκόπηση</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Αποδίδεται με τα πρότυπα και τα φύλλα στυλ της πρόσβασης ιστότοπου. Δεν αποθηκεύεται τίποτα.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Σχεδίαση του</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ναι</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Όχι</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Κείμενο μέσα στην ετικέτα</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Εμφάνιση της προεπισκόπησης</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Προεπισκόπηση σε φωτεινή λειτουργία</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Φωτεινή</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Προεπισκόπηση σε σκοτεινή λειτουργία</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Σκοτεινή</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Ορισμός</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Οικογένεια</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Από την έκδοση</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Τοποθέτηση</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>εντός γραμμής</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>μπλοκ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>περιέχει: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Προεπιλεγμένο σύνολο</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Έξοδοι</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Αποθηκεύεται επίσης ως</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Υποκατάστατο συναίνεσης</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Αξιόπιστη</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Γράφει ακατέργαστο HTML· η αποθήκευσή του απαιτεί customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Χαρακτηριστικό</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Τύπος</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Προεπιλογή</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>υποχρεωτικό</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Ενεργοποίηση και απενεργοποίηση</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Απενεργοποίηση για αυτές τις ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Ενεργοποίηση για αυτές τις ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Χαρακτηριστικό κλάσης</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>επιτρέπεται</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>δεν προσφέρεται</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Να επιτρέπεται εδώ</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Να μην προσφέρεται εδώ</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Σε χαρακτηριστικό κλάσης χωρίς λίστα προσφέρονται όλες οι ετικέτες του ιστότοπου. Αν μια ετικέτα δεν προσφέρεται σε αυτό, η λίστα του ξεκινά με τις υπόλοιπες ετικέτες που προσφέρει ο ιστότοπος.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Γράφεται στο content.ini των επιλεγμένων ρυθμίσεων μέσω του επεξεργαστή INI, αφού επαληθεύσετε ότι είστε εσείς.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Ρόλοι</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Η ετικέτα προσφέρεται στους συντάκτες μόνο όταν την παραχωρεί κάποιος από τους ρόλους τους.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Οι ρόλοι δεν καθορίζουν ποιες ετικέτες προσφέρονται στους συντάκτες (η επιλογή για τον ιστότοπο είναι ανενεργή).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Ρόλος</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Πολιτική</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Παραχωρεί αυτή την ετικέτα</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Ετικέτα: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Κανένας ρόλος δεν έχει πολιτική customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Ρόλοι και πολιτικές</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Δεν υπάρχει προκαθορισμένη ρύθμιση για αυτή την ετικέτα.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Διαχείριση των ρυθμίσεων</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Χρήσεις</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count χρήσεις σε %objects αντικείμενα.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Δεν χρησιμοποιείται στο περιεχόμενο της τελευταίας σάρωσης.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Δεν έχει γίνει ακόμη σάρωση χρήσης.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Αναφορά χρήσης</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Διάταξη και κείμενο</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Πολυμέσα</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Δεδομένα και περιεχόμενο</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Εμπόριο και μάρκετινγκ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Άλλα</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Η βιβλιοθήκη προσαρμοσμένων ετικετών που εισάγουν οι συντάκτες σε εμπλουτισμένο κείμενο. Ενεργοποιήστε ή απενεργοποιήστε μια ετικέτα για πρόσβαση ιστότοπου, χαρακτηριστικό κλάσης ή ρόλο· το αποθηκευμένο περιεχόμενο αποδίδεται πάντα και παραμένει επεξεργάσιμο.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Χρήση</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Αναζήτηση</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Κατάσταση</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Φίλτρο</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Οικογένειες</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Όλες (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ετικέτες, %on ενεργοποιημένες</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Χρήσεις από τη σάρωση της %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Είδος</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Διακόπτης</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Αποθηκεύεται επίσης ως %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>προεπιλεγμένο σύνολο</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>αξιόπιστη</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>συναίνεση</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>δέσμη ενεργειών</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Απενεργοποίηση</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ενεργοποίηση</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Καμία ετικέτα δεν ταιριάζει με το φίλτρο.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Αυτή η πρόσβαση ιστότοπου δεν έχει καμία ετικέτα βιβλιοθήκης.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Επιλογές για τον ιστότοπο</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Ετικέτες βιβλιοθήκης που προσφέρονται στους συντάκτες</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Το επιμελημένο προεπιλεγμένο σύνολο, με τις ετικέτες που ενεργοποιήθηκαν και απενεργοποιήθηκαν εδώ</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Όλες οι ετικέτες βιβλιοθήκης, εκτός από όσες απενεργοποιήθηκαν εδώ</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Καμία ετικέτα βιβλιοθήκης</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Προσφορά στους συντάκτες μόνο των ετικετών που παραχωρούν οι ρόλοι τους (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Αποθήκευση</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Ποιες προσαρμοσμένες ετικέτες χρησιμοποιεί το δημοσιευμένο περιεχόμενο. Η σάρωση διαβάζει την τρέχουσα έκδοση κάθε εμπλουτισμένου κειμένου και δεν αλλάζει τίποτα.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Σάρωση τώρα</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>χρήσεις</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ετικέτες σε χρήση</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>από %count εμπλουτισμένα κείμενα</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>άγνωστο</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>σε χρήση αλλά απενεργοποιημένη</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Ετικέτες που δεν ορίζει το content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Αποδίδονται ως απλό κείμενο: μια επέκταση που αφαιρέθηκε ή ένα όνομα που άλλαξε. Προσθέστε ένα ψευδώνυμο ή τον ορισμό. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Σε χρήση αλλά απενεργοποιημένες</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ό,τι έχει αποθηκευτεί εξακολουθεί να αποδίδεται και να είναι επεξεργάσιμο· απλώς οι ετικέτες αυτές δεν προσφέρονται πλέον στους συντάκτες για νέο περιεχόμενο. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Ετικέτες</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Σαρώθηκε στις %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Αντικείμενα</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>ψευδώνυμο του %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>βιβλιοθήκη</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>απενεργοποιημένη</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Το περιεχόμενο δεν χρησιμοποιεί καμία προσαρμοσμένη ετικέτα.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Δεν έχει γίνει ακόμη σάρωση. Κάντε σάρωση τώρα ή εκτελέστε ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Οι επιλογές για τον ιστότοπο αποθηκεύτηκαν.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Άγνωστη ετικέτα βιβλιοθήκης.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Με «Καμία ετικέτα βιβλιοθήκης» για τον ιστότοπο δεν μπορεί να ενεργοποιηθεί μεμονωμένη ετικέτα. Επιλέξτε πρώτα το προεπιλεγμένο σύνολο ή όλες τις ετικέτες.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Η ετικέτα %tag ενεργοποιήθηκε.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Η ετικέτα %tag απενεργοποιήθηκε.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Το περιεχόμενο σαρώθηκε: %attributes χαρακτηριστικά εμπλουτισμένου κειμένου, %uses χρήσεις προσαρμοσμένων ετικετών.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Η αναφορά δεν ήταν δυνατό να αποθηκευτεί στο %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Χρήση</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Επιλέξτε ένα χαρακτηριστικό κλάσης.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Η ετικέτα %tag επιτρέπεται στο %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Η ετικέτα %tag δεν προσφέρεται πλέον στο %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Η προκαθορισμένη ρύθμιση %id αφαιρέθηκε.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Η προκαθορισμένη ρύθμιση %id αποθηκεύτηκε.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Προκαθορισμένες ρυθμίσεις</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Δεν γράφτηκε τίποτα: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Οι ρυθμίσεις το ανέφεραν ήδη· δεν γράφτηκε τίποτα.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Γράφτηκε στο %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Προσαρμοσμένες ετικέτες</translation>
+    </message>
+</context>
 </TS>

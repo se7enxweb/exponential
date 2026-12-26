@@ -88655,4 +88655,630 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
         <translation>L-ordni tiegħek %number waslet. Id-dettalji tagħha jinżammu kriptati; aqrahom wara li tidħol: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Mixgħul</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Mitfi</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Fis-sett predefinit</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Użat fil-kontenut</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Mhux użat</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Kull stat</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tags personalizzati</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Issettjar predefiniti</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Issettjar predefinit huwa sett imsemmi ta' valuri tal-attributi ta' tag waħda, bħal kaxxa ta' twissija. L-edituri jsibuh ħdejn it-tag; it-test maħżun iżomm it-tag u l-valuri tagħha, għalhekk meta tneħħi issettjar predefinit ma jinbidel l-ebda test.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Settings ta'</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Kull aċċess għas-sit (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Uri</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Issettjar predefiniti (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>It-tag %tag biss.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kollha</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Issettjar predefinit</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valuri</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Neħħi</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Għad m'hemmx issettjar predefinit.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Żid jew ibdel issettjar predefinit</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Ittri żgħar, ċifri u underscores; ID eżistenti jiġi sostitwit.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Isem</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Deskrizzjoni</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Valuri tal-attributi</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value wieħed f'kull linja, pereżempju variant=warning. Kull valur jiġi ċċekkjat mal-attribut tiegħu.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Jiġi ssejvjat f'content.ini tas-settings magħżula. Tintalab tivverifika li int qabel jinkiteb xi ħaġa.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Issejvja l-issettjar predefinit</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>X'inkiteb</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Mixgħul</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Mitfi</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Dehra minn qabel diretta</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Muri bil-mudelli u l-istyle sheets tal-aċċess għas-sit. Ma jinħażen xejn.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Disinn ta'</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Iva</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Le</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Test ġewwa t-tag</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Uri d-dehra minn qabel</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Dehra minn qabel fil-modalità ċara</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ċar</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Dehra minn qabel fil-modalità skura</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Skur</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definizzjoni</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familja</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Minn</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Tqegħid</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>fil-linja</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blokka</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>fih: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Sett predefinit</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Riżultati</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Maħżun ukoll bħala</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Faċċata tal-kunsens</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Fdat</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Jikteb HTML mhux ipproċessat; biex jinħażen hemm bżonn customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Predefinit</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>meħtieġ</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Ixgħel u itfi</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Itfi għal dawn is-settings</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Ixgħel għal dawn is-settings</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Attribut tal-klassi</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>permess</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>mhux offrut</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Ippermetti hawn</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Toffrix hawn</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Attribut tal-klassi mingħajr lista jiġi offrut kull tag tas-sit. Jekk tag ma tiġix offruta fih, il-lista tiegħu tibda bit-tags l-oħra li joffri s-sit.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Miktub f'content.ini tas-settings magħżula permezz tal-editur tal-INI, wara li vverifikajt li int.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rwoli</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>L-edituri jiġu offruti din it-tag biss meta wieħed mir-rwoli tagħhom jagħtiha.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Ir-rwoli ma jiddeċidux liema tags jiġu offruti lill-edituri (l-għażla għas-sit hija mitfija).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rwol</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politika</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Tagħti din it-tag</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>L-ebda rwol m'għandu politika customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rwoli u politiki</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>M'hemmx issettjar predefinit għal din it-tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Immaniġġja l-issettjar predefiniti</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Użi</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count użi f' %objects oġġetti.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Mhux użat fil-kontenut tal-aħħar skan.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Għad m'hemmx skan tal-użu.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Rapport tal-użu</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Tqassim u test</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Midja</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data u kontenut</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Kummerċ u marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Oħrajn</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Il-librerija ta' tags personalizzati li l-edituri jdaħħlu fit-test formattjat. Ixgħel jew itfi tag għal aċċess għas-sit, attribut tal-klassi jew rwol; il-kontenut maħżun dejjem jidher u jibqa' jista' jiġi editjat.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Użu</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Fittex</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stat</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Iffiltra</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familji</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Kollha (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tags, %on mixgħulin</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Użi mill-iskan ta' %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Kategorija</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Swiċċ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Maħżun ukoll bħala %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>sett predefinit</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>fdat</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>kunsens</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Itfi</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ixgħel</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>L-ebda tag ma taqbel mal-filtru.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Dan l-aċċess għas-sit m'għandux tags mil-librerija.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Għażliet għas-sit</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tags tal-librerija offruti lill-edituri</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Is-sett predefinit magħżul, bit-tags mixgħulin u mitfijin hawn</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Kull tag tal-librerija, ħlief dawk mitfija hawn</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>L-ebda tag tal-librerija</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Offri lill-edituri biss it-tags li jagħtu r-rwoli tagħhom (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Issejvja</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Liema tags personalizzati juża l-kontenut ippubblikat. L-iskan jaqra l-verżjoni attwali ta' kull test formattjat u ma jibdel xejn.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skennja issa</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>użi</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tags użati</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>minn %count testi formattjati</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>mhux magħruf</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>użata iżda mitfija</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tags li content.ini ma jiddefinixxix</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Jidhru bħala test sempliċi: estensjoni li tneħħiet, jew isem li nbidel. Żid alias jew id-definizzjoni. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Użata iżda mitfija</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Dak li hu maħżun xorta jidher u jibqa' jista' jiġi editjat; l-edituri sempliċiment ma jiġux offruti aktar dawn it-tags għal kontenut ġdid. %names</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skennjat f' %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Oġġetti</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias ta' %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>librerija</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>mitfija</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Il-kontenut ma juża l-ebda tag personalizzata.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Għad m'hemmx skan. Skennja issa, jew ħaddem ./console exp:customtag:scan --save.</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tag: %tags</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tags</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>L-għażliet għas-sit ġew issejvjati.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tag tal-librerija mhux magħrufa.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>B'"L-ebda tag tal-librerija" għas-sit l-ebda tag ma tista' tinxtegħel waħedha. L-ewwel agħżel is-sett predefinit jew kull tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag hija mixgħula.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag hija mitfija.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Il-kontenut ġie skennjat: %attributes attributi ta' test formattjat, %uses użi ta' tags personalizzati.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ir-rapport ma setax jinżamm f' %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Kif tużah</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Agħżel attribut tal-klassi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag hija permessa f' %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag m'għadhiex offruta f' %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>L-issettjar predefinit %id tneħħa.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>L-issettjar predefinit %id ġie ssejvjat.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Settijiet issettjati</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ma nkiteb xejn: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Is-settings diġà kienu jgħidu hekk; ma nkiteb xejn.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Miktub f' %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tags personalizzati</translation>
+    </message>
+</context>
 </TS>

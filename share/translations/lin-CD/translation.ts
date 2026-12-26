@@ -88625,4 +88625,630 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
         <translation>Commande na yo %number ezwami. Makambo na yango ebombami na chiffrement; tangá yango sima ya kokɔta: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Epelisami</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ebomami</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Ezali na lisanga ya libela</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Esalelami na makambo</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Esalelami te</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Bizalela nyonso</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Batiki ya yo moko</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Bibongiseli ya liboso</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ebongiseli ebongisama liboso ezali lisanga ya motuya ya bizaleli ya etiki moko oyo ezali na nkombo, neti sanduku ya likebisi. Babongisi bamonaka yango pene ya etiki; makomi ebombami ebatelaka etiki mpe motuya na yango, yango wana kolongola yango ebongolaka makomi moko te.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Bibongiseli ya</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Siteaccess nyonso (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Lakisá</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Bibongiseli ebongisama liboso (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Kaka etiki %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Nyonso</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Ebongiseli ya liboso</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etiki</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Bamotuya</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Longolá</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ebongiseli ya liboso ezali naino te.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Bakisá to zwá esika ya ebongiseli ya liboso</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Bomoto</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Balettre ya mike, bamituya mpe milɔ́ngɔ́ ya nse; bomoto oyo ezali ekozwama esika.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Elembo</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Ndimbola</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Bamotuya ya bizaleli</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value moko na molɔ́ngɔ́ moko, ndakisa variant=warning. Motuya nyonso etalelami na ezaleli na yango.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Ebombami na content.ini ya bibongiseli oponi. Bakosenga yo endimisa ete ezali yo liboso ya kokoma eloko nyonso.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Bombá ebongiseli ya liboso</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Oyo ekomamaki</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Epeli</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ekufi</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Kotala liboso ya mbala moko</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Emonisami na bamodèle mpe nkasa ya style ya siteaccess. Eloko moko te ebombami.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design ya</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ee</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Te</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Makomi na kati ya etiki</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Lakisá kotala liboso</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Kotala liboso na mode ya pole</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Pole</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Kotala liboso na mode ya molili</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Molili</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Ndimbola ya nkombo</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Libota</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Banda</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Esika</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>na kati ya molɔ́ngɔ́</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>eteni</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ezali na: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Lisanga ya libela</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Makambo ebimaka</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ebombamaka mpe lokola</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Rido ya kondima</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Ya kotyela motema</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ekomaka HTML mobimba; mpo na kobomba yango esengeli customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Ezaleli</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Lolenge</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Ya libela</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>esengeli</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Pelisá mpe bomá</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Bomá mpo na bibongiseli oyo</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Pelisá mpo na bibongiseli oyo</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Ezaleli ya kalasi</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>endimami</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>epesami te</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Ndimá awa</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Kopesa te awa</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ezaleli ya kalasi oyo ezangi liste epesamaka bitiki nyonso ya site. Kopesa te etiki na kati na yango ebandaka liste na yango na bitiki mosusu oyo site epesaka.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Ekomami na content.ini ya bibongiseli oponi na nzela ya mobongisi ya INI, nsima ya kondimisa ete ezali yo.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Mikumba</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Babongisi bapesamaka etiki oyo kaka soki mokumba moko na bango endimi yango.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Mikumba eponaka te bitiki nini epesamaka na babongisi (liponi oyo mpo na site ebomami).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Mokumba</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Mobeko</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Epesaka etiki oyo</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Etiki: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Mokumba moko te ezali na mobeko ya customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Mikumba mpe mibeko</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Ebongiseli ya liboso ezali te mpo na etiki oyo.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Tambwisá bibongiseli ya liboso</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Misala</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Misala %count na biloko %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Esalelami te na makambo ya boluki ya nsuka.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Boluki ya misala esalemi naino te.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Lapolo ya misala</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Ndenge ya kotya mpe makomi</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Banzela ya nsango</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Bansango mpe makambo</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Mombongo mpe publicité</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Mosusu</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Ebombelo ya bitiki ya yo moko oyo babongisi batyaka na kati ya makomi ya kitoko. Pelisá to bomá etiki mpo na siteaccess, ezaleli ya kalasi to mokumba; makambo ebombami emonanaka ntango nyonso mpe ekoki kobongisama.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ndenge ya kosalela</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Lukà</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Ezalela</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtre ya koluka</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Mabota</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Nyonso (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Bitiki %count, %on epelisami</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Misala uta na boluki ya %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Motindo</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Bouton ya kopelisa</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ebombamaka mpe lokola %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>lisanga ya libela</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ya kotyela motema</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>kondima</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>mokanda ya script</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Bomá</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Pelisá</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Etiki moko te ekokani na filtre.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Siteaccess oyo ezali na etiki ya ebombelo te.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Maponi mpo na site</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Bitiki ya ebombelo oyo epesamaka na babongisi</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Lisanga ya libela eponami, na bitiki oyo epelisami mpe ebomami awa</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Etiki nyonso ya ebombelo, longola oyo ebomami awa</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Etiki ya ebombelo te</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Pesá babongisi kaka bitiki oyo mikumba na bango endimi (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Bombá</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Bitiki nini ya yo moko makambo ebimisami esalelaka. Boluki etangaka version ya sikoyo ya makomi nyonso ya kitoko mpe ebongolaka eloko te.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Lukà sikoyo</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>misala</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>bitiki esalelami</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ya makomi ya kitoko %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>eyebani te</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>esalelami kasi ebomami</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Bitiki oyo content.ini elimboli te</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Emonanaka lokola makomi ya pamba: extension elongolami, to nkombo ebongwani. Bakisá nkombo mosusu to ndimbola. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Esalelami kasi ebomami</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Oyo ebombami emonanaka kaka mpe ekoki kobongisama; kaka babongisi bapesami lisusu te bitiki oyo mpo na makambo ya sika. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Bitiki</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Elukami na %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Biloko</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>nkombo mosusu ya %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ebombelo</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ebomami</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Makambo esalelaka etiki moko te ya yo moko.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Boluki ezali naino te. Lukà sikoyo, to salisá ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Maponi mpo na site ebombami.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Etiki ya ebombelo eyebani te.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Soki "Etiki ya ebombelo te" eponami mpo na site, etiki moko ekoki kopela yango moko te. Poná liboso lisanga ya libela to bitiki nyonso.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag epelisami.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ebomami.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Makambo elukami: bizaleli %attributes ya makomi ya kitoko, misala %uses ya bitiki ya yo moko.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Lapolo ekokaki kobombama te na %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Esalelami boni</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Poná ezaleli ya kalasi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag endimami na %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag epesami lisusu te na %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Ebongiseli ya liboso %id elongolami.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Ebongiseli ya liboso %id ebombami.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Bibongiseli ya liboso</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Eloko moko te ekomami: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Bibongiseli ezalaki kaka bongo; eloko moko te ekomami.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Ekomami na %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Batiki ya yo moko</translation>
+    </message>
+</context>
 </TS>

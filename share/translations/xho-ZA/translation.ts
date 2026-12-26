@@ -88623,4 +88623,630 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
         <translation>I-odolo yakho %number ifunyenwe. Iinkcukacha zayo zigcinwa zibethelwe; zifunde emva kokungena: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Ivuliwe</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Icinyiwe</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Kwiqela elimiselweyo</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Isetyenziswa kumxholo</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ayisetyenziswa</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Yonke imeko</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Iithegi zesiqhelo</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Iisethingi ezimiselweyo</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Isethingi emiselwe kwangaphambili liqela lamaxabiso eempawu elinegama lethegi enye, njengebhokisi yesilumkiso. Abahleli bayifumana ecaleni kwethegi; umbhalo ogciniweyo ugcina ithegi namaxabiso ayo, ngoko ukususa isethingi akutshintshi mbhalo.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Iisethingi ze</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Yonke i-siteaccess (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Bonisa</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Iisethingi ezimiselweyo (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Yithegi %tag kuphela.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zonke</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Isethingi emiselweyo</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Ithegi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Amaxabiso</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Susa</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Akukabikho sethingi imiselweyo.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Yongeza okanye utshintshe isethingi emiselweyo</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Isazisi</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Oonobumba abancinci, amanani nemigca engaphantsi; isazisi esikhoyo siyatshintshwa.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ileyibheli</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Inkcazelo</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Amaxabiso eempawu</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value enye kumgca ngamnye, umzekelo variant=warning. Ixabiso ngalinye lijongwa ngokophawu lwalo.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Igcinwa kwi content.ini yeesethingi ezikhethiweyo. Uyacelwa ukuba uqinisekise ukuba nguwe phambi kokuba kubhalwe nantoni.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Gcina isethingi emiselweyo</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Oko kubhaliweyo</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Vuliwe</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Ivaliwe</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Imboniselo ephilayo</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Iboniswa ngeetemplethi namaphepha esimbo e siteaccess. Akukho nto igcinwayo.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Uyilo lwe</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ewe</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Hayi</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Umbhalo ongaphakathi kwethegi</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Bonisa imboniselo</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Imboniselo kwimo ekhanyayo</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ukukhanya</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Imboniselo kwimo emnyama</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Ubumnyama</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Inkcazo</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Usapho</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Ukususela</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Ukubekwa</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>phakathi komgca</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ibhloko</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>iqulathe: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Iqela elimiselweyo</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Iziphumo</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Igcinwa kwakhona njenge</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Isigqubuthelo semvume</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Ithembekile</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Ibhala i HTML ekrwada; ukuyigcina kufuna customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Uphawu</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Uhlobo</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Okuzenzekelayo</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>iyafuneka</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Ukuvula nokucima</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Cima kwezi sethingi</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Vula kwezi sethingi</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Uphawu lweklasi</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ivumelekile</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ayinikezelwa</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Vumela apha</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Musa ukunikezela apha</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Uphawu lweklasi olungenaluhlu lunikezelwa zonke iithegi zesayithi. Ukunganikezeli ithegi kulo kuqala uluhlu lwalo ngezinye iithegi ezinikezelwa yisayithi.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Ibhalwa kwi content.ini yeesethingi ezikhethiweyo nge-INI editor, emva kokuba uqinisekise ukuba nguwe.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Iindima</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Abahleli banikezelwa le thegi kuphela xa enye yeendima zabo iyivumela.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Iindima azinqumi ukuba zeziphi iithegi ezinikezelwa abahleli (ukhetho lwesayithi luvaliwe).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Indima</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Umgaqo-nkqubo</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Inikezela le thegi</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Ithegi: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Akukho ndima inomgaqo-nkqubo we customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Iindima nemigaqo-nkqubo</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Akukho sethingi imiselweyo yale thegi.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Lawula iisethingi ezimiselweyo</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ukusetyenziswa</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Ukusetyenziswa okungu %count kwizinto ezingu %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ayisetyenziswanga kumxholo wokuskena kokugqibela.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Akukabikho kuskena kokusetyenziswa.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Ingxelo yokusetyenziswa</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Ulwakhiwo nombhalo</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Imidiya</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Idatha nomxholo</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Urhwebo nentengiso</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Okunye</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Ithala leethegi zesiqhelo abahleli abazifaka kumbhalo otyebileyo. Vula okanye cima ithegi kwi siteaccess, uphawu lweklasi okanye indima; umxholo ogciniweyo usoloko uboniswa kwaye uhlelwa.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Usetyenziso</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Khangela</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Imeko</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Hluza</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Iintsapho</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Zonke (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Iithegi ezingu %count, %on zivuliwe</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Ukusetyenziswa okusuka kuskeno lwange %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Udidi</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Tshintsha</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ikwagcinwa njenge %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>iqela elimiselweyo</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ithembekile</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>imvume</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>iskripthi</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Cima</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Vula</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Akukho thegi ihambelana nesihluzo.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Le siteaccess ayinayo ithegi yethala.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Ukhetho lwesayithi</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Iithegi zethala ezinikezelwa abahleli</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Iqela elimiselweyo elikhethiweyo, kunye neethegi ezivulwe nezicinywe apha</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Zonke iithegi zethala, ngaphandle kwezicinywe apha</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Akukho thegi yethala</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Nikezela abahleli kuphela iithegi ezivunyelwa ziindima zabo (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gcina</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Zeziphi iithegi zesiqhelo ezisetyenziswa ngumxholo opapashiweyo. Ukuskena kufunda uguqulelo lwangoku lombhalo otyebileyo ngamnye kwaye akutshintshi nto.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skena ngoku</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ukusetyenziswa</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>iithegi ezisetyenzisiweyo</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>kwimibhalo etyebileyo engu %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ayaziwa</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>iyasetyenziswa kodwa icinyiwe</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Iithegi ezingachazwanga yi content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Ziboniswa njengombhalo nje: isandiso esisusiweyo, okanye igama elitshintshiweyo. Yongeza igama elilolunye okanye inkcazo. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Iyasetyenziswa kodwa icinyiwe</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Okugciniweyo kusaboniswa kwaye kuyahlelwa; kuphela abahleli abasanikezelwa ezi thegi kumxholo omtsha. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Iithegi</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Iskenwe ngomhla %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Izinto</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>igama elilolunye le %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ithala</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>icinyiwe</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Umxholo awusebenzisi thegi yesiqhelo.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Akukabikho kuskena. Skena ngoku, okanye qhuba ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Ukhetho lwesayithi lugciniwe.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Ithegi yethala engaziwayo.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Xa kukhethwe "Akukho thegi yethala" kwisayithi, akukho thegi inokuvulwa yodwa. Khetha kuqala iqela elimiselweyo okanye zonke iithegi.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag ivuliwe.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag icinyiwe.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Umxholo uskenwe: iimpawu zombhalo otyebileyo %attributes, ukusetyenziswa kweethegi zesiqhelo %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ingxelo ayikwazanga ukugcinwa kwi %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ukusebenza kwayo</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Khetha uphawu lweklasi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ivumelekile kwi %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ayisanikezelwa kwi %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Isethingi emiselweyo %id isusiwe.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Isethingi emiselweyo %id igciniwe.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Iisethingi ezimiselweyo</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Akukho nto ibhaliweyo: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Iisethingi bezisele zinjalo; akukho nto ibhaliweyo.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Kubhalwe kwi %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Iithegi zesiqhelo</translation>
+    </message>
+</context>
 </TS>

@@ -88625,4 +88625,630 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
         <translation>Zure %number eskaera jaso da. Haren xehetasunak zifratuta gordetzen dira; irakurri saioa hasi ondoren: %url</translation>
     </message>
 </context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Aktibatuta</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Desaktibatuta</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Multzo lehenetsian</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Edukian erabilia</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Erabili gabe</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Egoera guztiak</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiketa pertsonalizatuak</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Aurrezarpenak</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Aurrezarpena etiketa baten atributu-balioen multzo izendun bat da, abisu-koadro bat adibidez. Editoreek etiketaren ondoan aurkitzen dute; gordetako testuak etiketa eta haren balioak mantentzen ditu, beraz aurrezarpen bat kentzeak ez du testurik aldatzen.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Honen ezarpenak:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Gune-sarbide guztiak (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Erakutsi</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Aurrezarpenak (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag etiketa bakarrik.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Guztiak</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Aurrezarpena</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etiketa</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Balioak</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Kendu</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Aurrezarpenik ez oraindik.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Gehitu edo ordeztu aurrezarpen bat</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Kodea</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Letra xeheak, zifrak eta azpimarrak; dagoen identifikatzaile bat ordeztu egiten da.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Errotulua</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Deskribapena</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Atributuen balioak</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value bat lerro bakoitzeko, adibidez variant=warning. Balio bakoitza bere atributuaren arabera egiaztatzen da.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Aukeratutako ezarpenen content.ini fitxategian gordetzen da. Ezer idatzi aurretik zure identitatea egiaztatzeko eskatuko zaizu.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Gorde aurrezarpena</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Idatzitakoa</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Piztuta</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Itzalita</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Zuzeneko aurrebista</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Gune-sarbidearen txantiloiekin eta estilo-orriekin errendatua. Ez da ezer gordetzen.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Honen diseinua:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Bai</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ez</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Etiketaren barruko testua</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Erakutsi aurrebista</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Aurrebista modu argian</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Argia</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Aurrebista modu ilunean</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Iluna</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definizioa</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familia</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Noiztik</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Kokapena</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>lerroan</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blokea</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>hau dauka: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Multzo lehenetsia</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Irteerak</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Honela ere gordetzen da</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Baimenaren ordezko fatxada</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Fidagarria</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML gordina idazten du; gordetzeko customtag/trusted behar da.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atributua</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Mota</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Lehenetsia</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>nahitaezkoa</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Aktibatu eta desaktibatu</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Desaktibatu ezarpen hauetarako</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Aktibatu ezarpen hauetarako</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klaseko atributua</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>onartua</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ez da eskaintzen</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Onartu hemen</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ez eskaini hemen</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Zerrendarik gabeko klaseko atributu bati guneko etiketa guztiak eskaintzen zaizkio. Bertan etiketa bat ez eskaintzean, haren zerrenda guneak eskaintzen dituen gainerako etiketekin hasten da.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Aukeratutako ezarpenen content.ini fitxategian idazten da INI editorearen bidez, zure identitatea egiaztatu ondoren.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rolak</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Editoreei etiketa hau beren rol batek ematen duenean soilik eskaintzen zaie.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Rolek ez dute erabakitzen editoreei zer etiketa eskaintzen zaizkien (guneko aukera itzalita dago).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rola</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Gidalerroa</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Etiketa hau ematen du</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Etiketa: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ez dago customtag gidalerroa duen rolik.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rolak eta gidalerroak</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Etiketa honetarako aurrezarpenik ez.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Kudeatu aurrezarpenak</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Erabilerak</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count erabilera %objects objektutan.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Azken eskaneatzeko edukian ez da erabiltzen.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Oraindik ez da erabilera eskaneatu.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Erabilera-txostena</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Orri-diseinua eta testua</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Datuak eta edukia</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Merkataritza eta marketina</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Bestelakoak</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Editoreek testu aberatsean txertatzen dituzten etiketa pertsonalizatuen liburutegia. Aktibatu edo desaktibatu etiketa bat gune-sarbide, klaseko atributu edo rol baterako; gordetako edukia beti errendatzen da eta editagarri jarraitzen du.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Erabilera</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Bilatu</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Egoera</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Iragazi</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familiak</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Guztiak (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count etiketa, %on aktibatuta</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date eguneko eskaneatzearen erabilerak.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Elementu mota</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Etengailua</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Honela ere gordetzen da: %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>multzo lehenetsia</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>fidagarria</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>baimena</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>scripta</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Desaktibatu</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aktibatu</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ez dago iragazkiarekin bat datorren etiketarik.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Gune-sarbide honek ez du liburutegiko etiketarik.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Guneko aukerak</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Editoreei eskainitako liburutegiko etiketak</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Hautatutako multzo lehenetsia, hemen aktibatu eta desaktibatutako etiketekin</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Liburutegiko etiketa guztiak, hemen desaktibatutakoak izan ezik</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Liburutegiko etiketarik ez</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Eskaini editoreei beren rolek ematen dituzten etiketak soilik (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gorde</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Argitaratutako edukiak zer etiketa pertsonalizatu erabiltzen dituen. Eskaneatzeak testu aberats bakoitzaren uneko bertsioa irakurtzen du eta ez du ezer aldatzen.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Eskaneatu orain</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>erabilera</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>etiketa erabilita</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count testu aberatsetatik</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ezezaguna</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>erabilia baina desaktibatua</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini fitxategiak definitzen ez dituen etiketak</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Testu arrunt gisa errendatzen dira: kendutako hedapen bat edo aldatutako izen bat. Gehitu goitizen bat edo definizioa. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Erabiliak baina desaktibatuak</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Gordetakoa errendatzen eta editagarri jarraitzen du; editoreei etiketa hauek eduki berrirako jada ez zaizkie eskaintzen. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Etiketak</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Eskaneatua: %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objektuak</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag etiketaren goitizena</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>liburutegia</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>desaktibatuta</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Edukiak ez du etiketa pertsonalizaturik erabiltzen.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Eskaneatzerik ez oraindik. Eskaneatu orain edo exekutatu ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Guneko aukerak gorde dira.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Liburutegiko etiketa ezezaguna.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Gunean «Liburutegiko etiketarik ez» aukeratuta dagoenean ezin da etiketarik banaka aktibatu. Aukeratu lehenik multzo lehenetsia edo etiketa guztiak.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag aktibatuta dago.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag desaktibatuta dago.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Edukia eskaneatu da: %attributes testu aberatseko atributu, etiketa pertsonalizatuen %uses erabilera.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ezin izan da txostena %file fitxategian gorde.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Erabilpena</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Aukeratu klaseko atributu bat.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag onartuta dago %attribute atributuan.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ez da gehiago eskaintzen %attribute atributuan.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>%id aurrezarpena kendu da.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>%id aurrezarpena gorde da.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Gordetako aurrezarpenak</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ez da ezer idatzi: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Ezarpenek lehendik hori zioten; ez da ezer idatzi.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Hemen idatzia: %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiketa pertsonalizatuak</translation>
+    </message>
+</context>
 </TS>
