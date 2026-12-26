@@ -46,7 +46,7 @@ class expCustomTagRegistry
      * @param string|null $directory
      * @param array $shards shards already in memory
      */
-    protected function __construct( array $index, $directory, array $shards = array() )
+    final protected function __construct( array $index, $directory, array $shards = array() )
     {
         $this->index = $index;
         $this->directory = $directory;
