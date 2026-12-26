@@ -97,6 +97,7 @@ php bin/php/console exp:velocity deploy --dry-run --allow-root-user  # what it w
 | 5 | engine archive, when Velocity runs from one | `php bin/php/phar.php build`: rebuilt only when a file in `kernel/`, `lib/` or `autoload/` changed, every file parsed first |
 | 6 | PHP-FPM: wait until its OPcache has revalidated the changed files (no reload), or reload it when that cannot be relied on | `sleep <revalidate_freq + 1>`, or `systemctl reload <[DeploySettings] PhpFpmService>` |
 | 7 | restart Velocity, when it is running | `exp:velocity restart` |
+| 7a | restart the vcc instances that serve this installation (Velocity behind Plesk), once each; SKIP where `vcc` is not installed | `vcc restart <site>` |
 | 8 | content, exphttpcache, ezjscore-packer (only with `--packer`) and template-block caches, when templates, design files, settings or translations changed | `--clear-id=content`, `--clear-id=exphttpcache`, `--clear-id=ezjscore-packer`, `--clear-id=template-block` |
 | 9 | Velocity's response cache, with step 8 | `exp:velocity cache clear` |
 | 10 | warm-up: `[DeploySettings] WarmUpURL[]` requested once each by a background process | `curl URL...` |
@@ -168,6 +169,30 @@ long plus one second instead, and the rendered-output caches are still
 cleared only after it. `--fpm-reload` (or `PhpFpmReload=always`) reloads
 anyway: after a php.ini or pool change, a new PHP extension, or PHP files
 removed or renamed in place.
+
+**Behind Plesk, the vcc instances are restarted too (step 7a).** On a node
+where Velocity serves the sites in Apache's place, the sites are answered by
+vcc's own instances (systemd units `vcc@<instance>`, `vcc status`), not by the
+Velocity of `exp:velocity restart`. Each instance loads the installation's
+classes when it starts and keeps them: after a change that adds a kernel
+class, an instance that was not restarted answers 500 ("Class ... not found")
+on every page that uses it. Step 7a reads the Velocity site files vcc writes
+and enables for its instances (`<vc_conf_dir>/sites-enabled/vcc-<instance>.conf`,
+`vc_conf_dir` of `/etc/vcc/vcc.ini`, default `/etc/vc`): each names the
+instance's Plesk sites and the document root of every host. It keeps the
+instances with a site whose document root is this installation: the
+directory itself, or a directory of links whose `index.php` is the
+installation's (a second host of the same installation). The instance names
+are never guessed from, and `vcc status` is not asked (it probes every site,
+which takes minutes on a node with many). Each instance is restarted once with `vcc restart
+<site>`, which waits until it answers (and refuses while it is the last
+answering backend of a load balancer: the step then fails and the caches of
+steps 8 and 9 are kept); an idle-stopped instance is left stopped, its next
+request starts it with the new code. The step is skipped with `--no-velocity`,
+on Windows, where no `vcc` program is found (`[DeploySettings]
+VccBinary=auto`, or a path, or `disabled`), and, with the command to run, when
+the deploy does not run as root. `--dry-run` lists the instances it would
+restart.
 
 **The first visitor after a deploy does not rebuild the caches.** Step 10
 requests each `[DeploySettings] WarmUpURL[]` once (one after the other, by a

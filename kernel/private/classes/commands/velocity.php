@@ -455,7 +455,7 @@ class Velocity extends \Exponential\Runnable\Command
                               . 'steps and what each would do, and do nothing',
                    'no-fpm' => 'deploy: leave PHP-FPM alone (no reload, no wait)',
                    'fpm-reload' => 'deploy: reload PHP-FPM even when its OPcache revalidates the files (php.ini or pool changed, files renamed)',
-                   'no-velocity' => 'deploy: do not restart Velocity',
+                   'no-velocity' => 'deploy: do not restart Velocity, nor the vcc instances serving this installation',
                    'no-autoload' => 'deploy: do not regenerate autoload arrays',
                    'packer' => 'deploy: clear the packed scripts and styles too (ezjscore-packer, first, before the caches that name them)',
                    'assets-only' => 'deploy: style sheets, scripts, images or fonts only: the packed files (older than the grace period) and template-block caches, and an edge purge of the changed design files; no restart and no clear of the content, exphttpcache or response caches',
