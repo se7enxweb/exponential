@@ -8,10 +8,20 @@
 (function () {
     var form = document.getElementById( 'exp-customtag-preview-form' );
     if ( !form || !window.HTMLFormElement ) return;
-    var base = form.getAttribute( 'data-base' );
-    var light = form.getAttribute( 'data-light-action' );
-    var dark = form.getAttribute( 'data-dark-action' );
+    var base = sameSite( form.getAttribute( 'data-base' ) );
+    var light = sameSite( form.getAttribute( 'data-light-action' ) );
+    var dark = sameSite( form.getAttribute( 'data-dark-action' ) );
     var timer = null;
+
+    // The form only ever posts to this site: an address of another origin or scheme (javascript:, data:) gives ''
+    function sameSite( address )
+    {
+        var origin = window.location.protocol + '//' + window.location.host, url;
+        if ( !address ) return '';
+        try { url = new URL( address, origin ); } catch ( e ) { return ''; }
+        if ( url.protocol + '//' + url.host !== origin ) return '';
+        return origin + '/' + url.pathname.replace( /^\/+/, '' ) + url.search;
+    }
 
     function addresses()
     {
@@ -24,6 +34,7 @@
     function send()
     {
         var to = addresses();
+        if ( !to[0] || !to[1] ) return;
         var keep = { action: form.getAttribute( 'action' ), target: form.getAttribute( 'target' ) };
         form.setAttribute( 'action', to[0] );
         form.setAttribute( 'target', 'exp-customtag-preview-light' );
