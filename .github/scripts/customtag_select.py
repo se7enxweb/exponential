@@ -52,7 +52,7 @@ TEMPLATE = re.compile(r'^design/[^/]+/(?:override/)?templates/content/datatype/[
 FAMILY_CSS = re.compile(r'^design/[^/]+/stylesheets/customtags/([a-z0-9_]+)\.css$')
 SHARED_CSS = re.compile(r'^design/[^/]+/stylesheets/customtags\.css$')
 FAMILY_TEST = re.compile(r'^tests/tests/kernel/classes/customtags/expCustomTag([A-Z][a-z]+)[A-Za-z]*Test\.php$')
-TRANSLATION = re.compile(r'^share/translations/[^/]+/translation\.ts$')
+TRANSLATION = re.compile(r'^share/translations(?:-customtags)?/[^/]+/translation\.ts$')
 SCRIPT = re.compile(r'^design/[^/]+/javascript/customtags/([A-Za-z0-9_.-]+\.js)$')
 
 

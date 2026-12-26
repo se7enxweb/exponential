@@ -92,12 +92,14 @@ sind keine Abhängigkeit des Kernels.
 
 ## Übersetzungen
 
-`Label`, `Description` und `AttributeLabel[]` jedes Bibliothek-Tags sind englische Quelltexte, übersetzt im Kontext
-`content/customtags` von `share/translations/<locale>/translation.ts`
+`Label`, `Description`, `AttributeLabel[]` und `AttributeOptionLabel[]` jedes Bibliothek-Tags sind englische
+Quelltexte, übersetzt im Kontext `content/customtags` des eigenen Katalogs der Bibliothek,
+`share/translations-customtags/<locale>/translation.ts`
 (siehe [die Definitionsreferenz](../../referenz/custom-tag-definition.md)).
 `.github/scripts/customtag_translations.py` zählt für jede Admin-Sprache (jedes Verzeichnis von
 `share/translations` außer `untranslated` und der Quellsprache `eng-US`) die Texte mit einer Übersetzung, die nicht
-leer ist, nicht als unfertig oder veraltet markiert ist und die Platzhalter der Quelle behält (`%1`, `%name`).
+leer ist, nicht als unfertig oder veraltet markiert ist und die Platzhalter der Quelle behält (`%1`, `%name`);
+eine Sprache ohne Katalog zählt jeden Text als fehlend.
 
 Die Sprachen der Repository-Variable `CUSTOMTAG_TRANSLATIONS_REQUIRED` lassen den Job bei einem fehlenden Text
 scheitern; Vorgabe ist `ger-DE`. Die übrigen Sprachen werden in der Job-Zusammenfassung gezählt und als eine Warnung

@@ -91,12 +91,14 @@ dependency of the kernel.
 
 ## Translations
 
-Every library tag's `Label`, `Description` and `AttributeLabel[]` are English source strings, translated in the
-context `content/customtags` of `share/translations/<locale>/translation.ts`
+Every library tag's `Label`, `Description`, `AttributeLabel[]` and `AttributeOptionLabel[]` are English source
+strings, translated in the context `content/customtags` of the library's own catalogue,
+`share/translations-customtags/<locale>/translation.ts`
 (see [the definition reference](../../reference/custom-tag-definition.md#9-translations)).
 `.github/scripts/customtag_translations.py` counts, for every admin locale (each directory of
 `share/translations` except `untranslated` and the source language `eng-US`), the strings that have a translation
-which is neither empty nor marked unfinished or obsolete and which keeps the source's placeholders (`%1`, `%name`).
+which is neither empty nor marked unfinished or obsolete and which keeps the source's placeholders (`%1`, `%name`);
+a locale without a catalogue counts every string as missing.
 
 The locales in the repository variable `CUSTOMTAG_TRANSLATIONS_REQUIRED` fail the job when a string is missing; the
 default is `ger-DE`. The other locales are counted in the job summary and as one warning. Once the machine-drafted

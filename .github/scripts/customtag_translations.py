@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Checks that every label and help text of the custom tag library is translated.
 
-The English source strings are each library tag's Label=, Description= and AttributeLabel[...]= in
-settings/content.ini. Their translations live in share/translations/<locale>/translation.ts, context
+The English source strings are each library tag's Label=, Description=, AttributeLabel[...]= and
+AttributeOptionLabel[...]= in settings/content.ini (the strings expCustomTagTranslations::strings() lists). Their
+translations live in the catalogue of the library, share/translations-customtags/<locale>/translation.ts, context
 content/customtags (doc/eng-us/reference/custom-tag-definition.md, section 9). A string counts as translated when
 the catalogue has it with a non-empty translation that is not marked unfinished or obsolete and keeps the source's
 placeholders (%1, %2 ... and %name).
@@ -14,7 +15,8 @@ A pull request checks the tags whose sections it adds or changes (--tags, from c
 run checks the whole library.
 
 Every admin locale (each directory of share/translations except untranslated and the source language eng-US) is
-reported. The locales of --require (default: the environment variable CUSTOMTAG_TRANSLATIONS_REQUIRED, else ger-DE)
+reported; a locale without a catalogue counts every string as missing. The locales of --require (default: the
+environment variable CUSTOMTAG_TRANSLATIONS_REQUIRED, else ger-DE)
 fail the check when a string is missing; "all" requires every locale, the setting for once the machine-drafted
 translation pipeline covers every admin language (decisions 32 and 33). The others are counted as warnings.
 Exit code 1 on a missing string in a required locale.
@@ -28,6 +30,7 @@ import xml.etree.ElementTree as ET
 
 CONTENT_INI = 'settings/content.ini'
 TRANSLATIONS = 'share/translations'
+CATALOGUES = 'share/translations-customtags'
 CONTEXT = 'content/customtags'
 NOT_LOCALES = {'untranslated', 'eng-US'}
 PLACEHOLDER = re.compile(r'%(?:\d+|[A-Za-z_][A-Za-z0-9_]*)')
@@ -59,7 +62,8 @@ def sources(families, tags=None):
         if tags is not None and name not in tags:
             continue
         texts = [values['Label'].strip(), values.get('Description', '').strip()]
-        texts += [line.split('=', 1)[1].strip() for line in lines if line.startswith('AttributeLabel[') and '=' in line]
+        texts += [line.split('=', 1)[1].strip() for line in lines
+                  if (line.startswith('AttributeLabel[') or line.startswith('AttributeOptionLabel[')) and '=' in line]
         for text in texts:
             if text:
                 out.setdefault(text, []).append(name)
@@ -68,7 +72,7 @@ def sources(families, tags=None):
 
 def catalogue(locale):
     """The translations of the context in one locale: source => translation ('' when not usable)."""
-    path = os.path.join(TRANSLATIONS, locale, 'translation.ts')
+    path = os.path.join(CATALOGUES, locale, 'translation.ts')
     out = {}
     if not os.path.isfile(path):
         return out
