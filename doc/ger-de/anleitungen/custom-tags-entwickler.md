@@ -311,6 +311,7 @@ Site nicht definiert, und endet mit 1, wenn es welche gibt, für CI; `--json` gi
 - [Upgrade-Hinweise: die Custom-Tag-Bibliothek](../bc/6.0/custom-tag-bibliothek.md)
 - [Templates für Custom Tags](../hilfe/designer/vorlagen/templates-fuer-custom-tags.md)
 - [Tutorial: ein Custom Tag von Hand](../hilfe/erweiterungsentwicklung/teil-3-erweiterungsentwickler/tutorials/von-hand-custom-tag.md)
+- [Galerie und Roadmap der Custom Tags](../funktionen/6.0/custom-tag-galerie.md): jedes Tag live dargestellt, und die geplanten Tags
 
 ## Was als Nächstes kommt
 

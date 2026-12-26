@@ -163,3 +163,4 @@ Skripte), und die Übersicht (Setup, RAD-Übersicht) zählt sie.
 - [Upgrade-Hinweise: die Custom-Tag-Bibliothek](../../bc/6.0/custom-tag-bibliothek.md)
 - [Templates für Custom Tags](../../hilfe/designer/vorlagen/templates-fuer-custom-tags.md)
 - [Rich Text für CMS-Entwickler](../../hilfe/cms-entwickler/rich-text.md)
+- [Galerie und Roadmap der Custom Tags](custom-tag-galerie.md): jedes Tag live dargestellt, und die geplanten Tags
