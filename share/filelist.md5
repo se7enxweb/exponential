@@ -31,7 +31,7 @@ b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
 b7540fdcef018ec86a7185ccc734ac2f  Makefile
-24bf5bcc9c6c80eff17b15dce9e700af  README.md
+46d7c5927b660b8e28c605d18208b235  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
 076189bafe6c902ad834e35625339196  autoload/ezp_kernel.php
@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-735a811bccecc5223d5f7ecaf54466f7  doc/changelogs/6.0/6.0.15.md
+d1a8cf4a83e359b7ea4899f4ea8d5b57  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -3926,7 +3926,7 @@ dfbe5b08839ffcb2e80c97a9356c1f21  doc/eng-us/bc/6.0/trash.md
 69d804d80e2da3a6139cf129f4fba8de  doc/eng-us/bc/6.0/user-account-approval.md
 7928239ba6369a6bb899ee998ce94b05  doc/eng-us/bc/6.0/user-password-change.md
 e37c2dcbaa794657ef0b6ade79057808  doc/eng-us/bc/6.0/velocity-engine-upgrade-notes.md
-5ef51b2fe12bc9e1d5c5aa599d78f388  doc/eng-us/bc/6.0/velocity-engines.md
+b1b79ab748ef9b2629a215f8ec161a3b  doc/eng-us/bc/6.0/velocity-engines.md
 308dc577e917e96bd27c826e958d21b4  doc/eng-us/bc/6.0/velocity-ondisk-layout.md
 65a2f3ec93ee202f7c34571c0a139f3b  doc/eng-us/bc/6.0/velocity-protocols.md
 4a126e058dbc83024b374941e06092ab  doc/eng-us/bc/6.0/view-count-multi-site.md
@@ -7343,7 +7343,7 @@ d5595ab6ae6776be882417841beb8fb8  doc/eng-us/features/6.0/exp-debug-bar.md
 d9177e42ef957029c160b94a0b7e6363  doc/eng-us/features/6.0/exp-ini-command.md
 748b51f766ba6c574586ce6824785442  doc/eng-us/features/6.0/expcomponents.md
 e685ff9b62ac8c4cb68357d45d07af71  doc/eng-us/features/6.0/expcomponents-php86.md
-5b7817866f97106e026ae2f9b003300d  doc/eng-us/features/6.0/exponential-tron-mcp-server.md
+adbac19bad5f39811ed92f2f6b368545  doc/eng-us/features/6.0/exponential-tron-mcp-server.md
 ac55ec9c4caa5425b7c20230440f9026  doc/eng-us/features/6.0/extension-list-and-downloads.md
 b35cf8140a2f26d5e3488661f148506d  doc/eng-us/features/6.0/extension-loading-order.md
 9ba1fccc9070cac52fac658d50975120  doc/eng-us/features/6.0/extension-module-override.md
@@ -14221,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-13c1545c56f41584bb0c97d2e26f20c6  doc/eng-us/translation-waves.md
+f68827bd95e7ce03367891cf94269669  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14296,7 +14296,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-2221cbf9be2c78d889071c87d0d11b87  doc/ger-de/.paths.json
+153f45953cbd9b599cb0274ada4591f8  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -18128,7 +18128,7 @@ cb8293dc8cd3120854a1ecc27684f05c  doc/ger-de/funktionen/6.0/exp-debug-leiste.md
 562485087228bd9e87a72a2bad882695  doc/ger-de/funktionen/6.0/exp-ini-befehl.md
 aec83d38a163c5a2257ab7070bc8b41c  doc/ger-de/funktionen/6.0/expcomponents-php86.md
 00331da58e5cad58803a7accc880ec54  doc/ger-de/funktionen/6.0/expcomponents.md
-a18902cebc61728d764e1d6a3975d5ac  doc/ger-de/funktionen/6.0/exponential-tron-mcp-server.md
+04984384a1f537d1ca9c56d9691e1e14  doc/ger-de/funktionen/6.0/exponential-tron-mcp-server.md
 0de4b3d8a279a43c0f19fcb08c3b54ec  doc/ger-de/funktionen/6.0/extension-liste-und-downloads.md
 2e31533efcf8f0f4f1dce7fa4d593a7b  doc/ger-de/funktionen/6.0/ezpm-paketmanager-cli.md
 9d9894268f854965be088eb0dcfdd36c  doc/ger-de/funktionen/6.0/filter-fuer-cronjob-teile.md
@@ -24665,7 +24665,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-5638a7a838a4b58e33a4b23053875510  doc/ger-de/uebersetzungswellen.md
+b340e1cb4785da90fe9de81dc62cf3c1  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26717,7 +26717,7 @@ ac4bcb3f6921bc10b18acf877f90f495  kernel/classes/expsystemreport.php
 081263f3f5b5287aa06b317887315747  kernel/classes/expsystemreportmask.php
 934aaeadfec3042824997c2ba2340c61  kernel/classes/exptestlanguage.php
 a6b32c02eac02ad5e5f60eeebec0f065  kernel/classes/expuserloginintegrity.php
-6fb8f6b64b7e60deac1a6bebb78502f4  kernel/classes/expvelocity.php
+994a41f36df41651c09a64dc422f6a57  kernel/classes/expvelocity.php
 19e11caccded54f40d509fb860ec029e  kernel/classes/expvelocityconfig.php
 c6d0dd156c86b1fa03d195490e8603ba  kernel/classes/expvelocityconfiglayout.php
 f012d755f6e2b5f80441460a4cb32bc5  kernel/classes/expvelocitydeploy.php
@@ -29699,7 +29699,7 @@ c80250dec48448bcda0865588dfc740c  settings/twig.ini
 f23fe66b3019c3e623ade3854c3af1c5  settings/units.ini
 d18066c0d4642ba0efa94a79b8765a5d  settings/upgrade.ini
 a053b7b38c86a24626be0de5c4370c9c  settings/upload.ini
-afcfaf8a2c01707a9cd2d9376fbd85d0  settings/velocity.ini
+3b6e229b1e292c44e3745250aef9b949  settings/velocity.ini
 99ba14e3ae84b81321aa9670447764e8  settings/viewcache.ini
 6b0d7027cd5f03b0b476e7b52023db28  settings/webdav.ini
 38b904d75d6c87157a8e9d252efccab2  settings/wordmatch.ini
@@ -31044,7 +31044,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-6b4c005372d6cd95aa99235f54ef039b  tests/test-map.json
+0e8e73b57de9b27b99fa7ac0ef26900e  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -34277,11 +34277,11 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 308f8497df5108cc05061ace8a9ff23e  tests/tests/extension/ezjscore/ezjscServerGroupsAreUniqueTest.php
 151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
 12ac744b52d1ce23dc78f2cf967742f0  bin/php/autoloadoverrides.php
-dbe1cfc8ebe2e9a1579fcefa791bae74  doc/eng-us/bc/6.0/autoload-overrides.md
+70481a743fed184a934da9e32d008866  doc/eng-us/bc/6.0/autoload-overrides.md
 91498a90ffeeaad5a60bd8b531f10bc3  doc/eng-us/features/6.0/autoload-overrides.md
 8d48e2aaf65eeb55d2b47a15dd3d72ef  kernel/private/classes/commands/autoloadoverrides.php
 19222392f1486c08856c6e6e4368ebc8  kernel/private/classes/expautoloadoverridesdoctor.php
 6563690383c12b187eaa50b9db03a192  tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php
-2d95eee69b6e570a0d4ab3048b63f56c  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
+e8bef6f03a2aaa045ca11d235985f015  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
 0df1753a9b882a716c55b72e231226dc  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
-947a85865bddb075a25c05ff1852be71  doc/ger-de/bc/6.0/klassen-overrides-aus-erweiterungen.md
+0a4a8d59d6604642e38982e4c92491ad  tests/tests/kernel/classes/expVelocityStartTimeoutTest.php
