@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-735a811bccecc5223d5f7ecaf54466f7  doc/changelogs/6.0/6.0.15.md
+d1a8cf4a83e359b7ea4899f4ea8d5b57  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7343,7 +7343,7 @@ d5595ab6ae6776be882417841beb8fb8  doc/eng-us/features/6.0/exp-debug-bar.md
 d9177e42ef957029c160b94a0b7e6363  doc/eng-us/features/6.0/exp-ini-command.md
 748b51f766ba6c574586ce6824785442  doc/eng-us/features/6.0/expcomponents.md
 e685ff9b62ac8c4cb68357d45d07af71  doc/eng-us/features/6.0/expcomponents-php86.md
-5b7817866f97106e026ae2f9b003300d  doc/eng-us/features/6.0/exponential-tron-mcp-server.md
+adbac19bad5f39811ed92f2f6b368545  doc/eng-us/features/6.0/exponential-tron-mcp-server.md
 ac55ec9c4caa5425b7c20230440f9026  doc/eng-us/features/6.0/extension-list-and-downloads.md
 b35cf8140a2f26d5e3488661f148506d  doc/eng-us/features/6.0/extension-loading-order.md
 9ba1fccc9070cac52fac658d50975120  doc/eng-us/features/6.0/extension-module-override.md
@@ -14221,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-13c1545c56f41584bb0c97d2e26f20c6  doc/eng-us/translation-waves.md
+1fc5fee19ae54c028bddcceaa5134b59  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -18128,7 +18128,7 @@ cb8293dc8cd3120854a1ecc27684f05c  doc/ger-de/funktionen/6.0/exp-debug-leiste.md
 562485087228bd9e87a72a2bad882695  doc/ger-de/funktionen/6.0/exp-ini-befehl.md
 aec83d38a163c5a2257ab7070bc8b41c  doc/ger-de/funktionen/6.0/expcomponents-php86.md
 00331da58e5cad58803a7accc880ec54  doc/ger-de/funktionen/6.0/expcomponents.md
-a18902cebc61728d764e1d6a3975d5ac  doc/ger-de/funktionen/6.0/exponential-tron-mcp-server.md
+04984384a1f537d1ca9c56d9691e1e14  doc/ger-de/funktionen/6.0/exponential-tron-mcp-server.md
 0de4b3d8a279a43c0f19fcb08c3b54ec  doc/ger-de/funktionen/6.0/extension-liste-und-downloads.md
 2e31533efcf8f0f4f1dce7fa4d593a7b  doc/ger-de/funktionen/6.0/ezpm-paketmanager-cli.md
 9d9894268f854965be088eb0dcfdd36c  doc/ger-de/funktionen/6.0/filter-fuer-cronjob-teile.md
@@ -24665,7 +24665,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-5638a7a838a4b58e33a4b23053875510  doc/ger-de/uebersetzungswellen.md
+9821d553abb915784bcf72c553d3d2a1  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
