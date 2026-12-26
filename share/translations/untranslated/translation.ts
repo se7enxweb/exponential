@@ -15051,6 +15051,14 @@ Note: The packages will not be uninstalled.</source>
 <context>
     <name>design/admin/parts/setup/menu</name>
     <message>
+        <source>Custom tags</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Cache management</source>
         <translation type="unfinished"></translation>
     </message>
@@ -88447,79 +88455,50 @@ You will need to change the class of the node by using the swap functionality.</
         <translation type="unfinished"></translation>
     </message>
 </context>
-<!-- Custom tag family: layout -->
 <context>
-    <name>design/standard/content/datatype/customtag</name>
+    <name>design/admin/customtag</name>
     <message>
-        <source>Section break</source>
+        <source>Switched on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Read more</source>
+        <source>Switched off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Close</source>
+        <source>In the default set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Step %current of %total</source>
+        <source>Used in content</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Back to top</source>
+        <source>Not used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>On this page</source>
+        <source>Every state</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Contents</source>
+        <source>Custom tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Print this page</source>
+        <source>Presets</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Key takeaway</source>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Summary</source>
+        <source>Settings of</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Abstract</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Back to the text</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Notes</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Editor’s note</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Correction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Update</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Disclaimer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Content warning</source>
+        <source>Every siteaccess (settings/override)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -88527,271 +88506,51 @@ You will need to change the class of the node by using the swap functionality.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Changed in %version</source>
+        <source>Presets (%count)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Deprecated since %version</source>
+        <source>Only the tag %tag.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Removed in %version</source>
+        <source>All</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Added in %version</source>
+        <source>Preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Before you begin</source>
+        <source>Tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>What you will learn</source>
+        <source>Values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Example</source>
+        <source>Remove</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Exercise</source>
+        <source>No preset yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Show solution</source>
+        <source>Add or replace a preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Solution</source>
+        <source>Id</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Don’t</source>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Caution</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Do</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cons</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pros</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Background</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>In plain language</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Claim</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Verdict</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>True</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mostly true</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mixed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mostly false</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>False</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Unproven</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Accepted</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rejected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Superseded</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Proposed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Done</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>should</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>may</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>must</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>As %role, I want %goal</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>, so that %benefit</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Cause</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Updated</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Removed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Renamed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Fixed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Security</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Added</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Lemma</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Corollary</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Proposition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Definition</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Conjecture</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Theorem</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Proof</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>End of proof</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>To</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>From</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Date</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Subject</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>P.S.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Chapter</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Think about it</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>%minutes min</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Intermediate</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Advanced</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Expert</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Beginner</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>For %audience</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Only on %platform</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>See also</source>
+        <source>Label</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -88799,27 +88558,135 @@ You will need to change the class of the node by using the swap functionality.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Glossary</source>
+        <source>Attribute values</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>References</source>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Copy</source>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Copied</source>
+        <source>Save the preset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Output</source>
+        <source>What was written</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>required</source>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -88827,91 +88694,147 @@ You will need to change the class of the node by using the swap functionality.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Result</source>
+        <source>required</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Next steps</source>
+        <source>Switch on and off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>DANGER</source>
+        <source>Switch off for these settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>CAUTION</source>
+        <source>Switch on for these settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>NOTICE</source>
+        <source>Class attribute</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>WARNING</source>
+        <source>allowed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Double-click</source>
+        <source>not offered</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Right-click</source>
+        <source>Allow here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Tap</source>
+        <source>Do not offer here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Press and hold</source>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Swipe</source>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Drag</source>
+        <source>Roles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Scroll</source>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Click</source>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Margin number</source>
+        <source>Role</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Page</source>
+        <source>Policy</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Keywords</source>
+        <source>Grants this tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>redacted</source>
+        <source>Tag: %tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>words omitted</source>
+        <source>No role has a customtag policy.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Show spoiler</source>
+        <source>Roles and policies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Show the word</source>
+        <source>No preset for this tag.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Text size</source>
+        <source>Manage the presets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>State</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -88919,169 +88842,243 @@ You will need to change the class of the node by using the swap functionality.</
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>No matches</source>
+        <source>Families</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>%minutes min read</source>
+        <source>All (%count)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Read aloud</source>
+        <source>%count tags, %on switched on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Stop reading</source>
+        <source>Uses from the scan of %date.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Print this section</source>
+        <source>Kind</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Full screen</source>
+        <source>Switch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Previous</source>
+        <source>Also stored as %aliases</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Next</source>
+        <source>default set</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Alphabet</source>
+        <source>trusted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Skip this part</source>
+        <source>consent</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Old version</source>
+        <source>script</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>New version</source>
+        <source>Switch off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Sample</source>
+        <source>Switch on</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Confidential</source>
+        <source>No tag matches the filter.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Void</source>
+        <source>This siteaccess has no library tag.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Draft</source>
+        <source>Choices for the site</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Credits</source>
+        <source>Library tags offered to editors</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Continued from</source>
+        <source>The curated default set, with the tags switched on and off here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Continued on</source>
+        <source>Every library tag, but the tags switched off here</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Part %part of %total in the series</source>
+        <source>No library tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Part %part of the series</source>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This text is only available in this language.</source>
+        <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This translation may be older than the original.</source>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This text was translated by machine.</source>
+        <source>Scan now</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Read the original</source>
+        <source>uses</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This content was generated with artificial intelligence.</source>
+        <source>tags used</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This content was generated with artificial intelligence and reviewed by people.</source>
+        <source>of %count rich texts</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This content was created with the help of artificial intelligence.</source>
+        <source>unknown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>This text is from %date and may be out of date.</source>
+        <source>used but switched off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>In review</source>
+        <source>Tags content.ini does not define</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Approved</source>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Obsolete</source>
+        <source>Used but switched off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Public</source>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Strictly confidential</source>
+        <source>Tags</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Internal</source>
+        <source>Scanned %date.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Changed</source>
+        <source>Objects</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>At risk</source>
+        <source>alias of %tag</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Off track</source>
+        <source>library</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>On track</source>
+        <source>switched off</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Attendees</source>
+        <source>The content uses no custom tag.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Place, date, signature</source>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
-<!-- End of custom tag family: layout -->
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>With &quot;No library tag&quot; for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
 </TS>

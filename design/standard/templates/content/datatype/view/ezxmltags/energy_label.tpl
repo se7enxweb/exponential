@@ -1,0 +1,7 @@
+{* Library tag energy_label (content.ini [energy_label]). The EU energy efficiency class of a product with a link to the product data sheet.
+   Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
+   Override this template per design. *}
+<div class="exp-tag exp-tag-energy-label exp-cm exp-cm--block" data-exp-tag="energy_label">
+<p class="exp-cm__badges"><span class="exp-cm__status exp-cm__status--{$customtag.attr.energy_class}">{if eq( $customtag.attr.energy_class, 'a' )}{'A'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.energy_class, 'b' )}{'B'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.energy_class, 'c' )}{'C'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.energy_class, 'd' )}{'D'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.energy_class, 'e' )}{'E'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.energy_class, 'f' )}{'F'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.attr.energy_class, 'g' )}{'G'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</span></p>
+{if $customtag.attr.info_url|ne( '' )}<p class="exp-cm__links">{if $customtag.attr.info_url|ne( '' )}<a class="exp-cm__link" href="{$customtag.attr.info_url}">{'More information'|i18n( 'design/standard/content/datatype/customtag' )}</a> {/if}</p>{/if}
+</div>{$customtag.assets}

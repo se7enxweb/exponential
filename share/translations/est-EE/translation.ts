@@ -15512,6 +15512,14 @@ Märkus: pakette ei desinstallita.</translation>
         <source>Encryption</source>
         <translation>Krüpteerimine</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Kohandatud märgendid</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sirvige ja vaadake eelvaates vormindatud teksti kohandatud märgendeid ning lülitage neid sisse või välja.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88653,6 +88661,632 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Sinu tellimus %number on kätte saadud. Selle üksikasju hoitakse krüpteeritult; loe neid pärast sisselogimist: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Sisse lülitatud</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Välja lülitatud</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Vaikekomplektis</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Sisus kasutusel</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ei kasutata</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Kõik olekud</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Kohandatud märgendid</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Eelseadistused</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Eelseadistus on ühe märgendi atribuutide väärtuste nimega komplekt, näiteks hoiatuskast. Toimetajad leiavad selle märgendi juurest; salvestatud tekst säilitab märgendi ja selle väärtused, seega eelseadistuse eemaldamine ei muuda ühtegi teksti.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Sätted:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Kõik saidi juurdepääsud (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Näita</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Eelseadistused (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Ainult märgend %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Kõik</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Eelseadistus</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Märgend</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Väärtused</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eemalda</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Eelseadistusi veel pole.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Lisa või asenda eelseadistus</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Tunnus</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Väiketähed, numbrid ja alakriipsud; olemasolev tunnus asendatakse.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Pealdis</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Kirjeldus</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Atribuutide väärtused</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Üks name=value rea kohta, näiteks variant=warning. Iga väärtust kontrollitakse selle atribuudi järgi.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Salvestatakse valitud sätete faili content.ini. Enne kirjutamist palutakse teil kinnitada oma isik.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Salvesta eelseadistus</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Mis kirjutati</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Sees</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Väljas</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Reaalajas eelvaade</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Kuvatakse saidi juurdepääsu mallide ja laaditabelitega. Midagi ei salvestata.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Kujundus:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Jah</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ei</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Tekst märgendi sees</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Näita eelvaadet</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Eelvaade heledas režiimis</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Hele</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Eelvaade tumedas režiimis</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tume</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Määratlus</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Perekond</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Alates</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Paigutamine</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>reasisene</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>plokk</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>sisaldab: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Vaikekomplekt</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Väljundid</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Salvestatakse ka kujul</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Nõusoleku kohatäide</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Usaldatud</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Kirjutab töötlemata HTML-i; selle salvestamiseks on vaja õigust customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribuut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tüüp</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Vaikimisi</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>kohustuslik</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Sisse- ja väljalülitamine</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Lülita nende sätete jaoks välja</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Lülita nende sätete jaoks sisse</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klassi atribuut</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>lubatud</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ei pakuta</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Luba siin</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ära paku siin</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Loendita klassi atribuudile pakutakse kõiki saidi märgendeid. Kui mõnda märgendit selles ei pakuta, algab selle loend teiste saidil pakutavate märgenditega.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Kirjutatakse INI redaktori kaudu valitud sätete faili content.ini pärast seda, kui olete oma isiku kinnitanud.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rollid</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Toimetajatele pakutakse seda märgendit ainult siis, kui mõni nende roll selle annab.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Rollid ei määra, milliseid märgendeid toimetajatele pakutakse (saidi valik on väljas).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Roll</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Poliitika</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Annab selle märgendi</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Märgend: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ühelgi rollil pole customtag poliitikat.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rollid ja poliitikad</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Sellele märgendile eelseadistust pole.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Halda eelseadistusi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Kasutused</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count kasutust %objects objektis.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Viimase skannimise sisus ei kasutata.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Kasutust pole veel skannitud.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Kasutusaruanne</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Paigutus ja tekst</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Meedia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Andmed ja sisu</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Kaubandus ja turundus</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Muu</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Kohandatud märgendite teek, mida toimetajad vormindatud teksti lisavad. Lülitage märgend sisse või välja saidi juurdepääsu, klassi atribuudi või rolli jaoks; salvestatud sisu kuvatakse alati ja seda saab muuta.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Kasutamine</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Otsi</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Olek</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtreeri</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Perekonnad</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Kõik (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count märgendit, %on sisse lülitatud</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Kasutused %date skannimise põhjal.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Liik</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Lüliti</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Salvestatakse ka kujul %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>vaikekomplekt</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>usaldatud</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>nõusolek</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Lülita välja</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Lülita sisse</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ükski märgend ei vasta filtrile.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Sellel saidi juurdepääsul pole ühtegi teegi märgendit.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Saidi valikud</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Toimetajatele pakutavad teegi märgendid</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Koostatud vaikekomplekt koos siin sisse ja välja lülitatud märgenditega</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Kõik teegi märgendid peale siin välja lülitatute</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ühtegi teegi märgendit</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Paku toimetajatele ainult nende rollide antud märgendeid (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvesta</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Milliseid kohandatud märgendeid avaldatud sisu kasutab. Skannimine loeb iga vormindatud teksti praegust versiooni ega muuda midagi.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skanni nüüd</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>kasutust</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>märgendit kasutusel</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count vormindatud tekstist</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>tundmatud</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>kasutusel, kuid välja lülitatud</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Märgendid, mida content.ini ei määratle</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Need kuvatakse lihttekstina: eemaldatud laiendus või muutunud nimi. Lisage teine nimi või määratlus. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Kasutusel, kuid välja lülitatud</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Salvestatu kuvatakse edasi ja seda saab muuta; toimetajatele lihtsalt ei pakuta neid märgendeid enam uue sisu jaoks. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Märgendid</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skannitud %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objektid</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>märgendi %tag teine nimi</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>teek</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>välja lülitatud</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Sisus ei kasutata ühtegi kohandatud märgendit.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Skannimist pole veel tehtud. Skannige nüüd või käivitage ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Saidi valikud salvestati.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tundmatu teegi märgend.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Kui saidil on valitud „Ühtegi teegi märgendit“, ei saa ühtegi märgendit eraldi sisse lülitada. Valige esmalt vaikekomplekt või kõik märgendid.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag on sisse lülitatud.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag on välja lülitatud.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Sisu skanniti: %attributes vormindatud teksti atribuuti, %uses kohandatud märgendite kasutust.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Aruannet ei õnnestunud säilitada failis %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Kasutus</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Valige klassi atribuut.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag on lubatud atribuudis %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ei pakuta enam atribuudis %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Eelseadistus %id eemaldati.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Eelseadistus %id salvestati.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Salvestatud eelseadistused</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Midagi ei kirjutatud: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Sätetes oli see juba nii; midagi ei kirjutatud.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Kirjutatud faili %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Kohandatud märgendid</translation>
     </message>
 </context>
 </TS>

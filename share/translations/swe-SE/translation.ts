@@ -16019,6 +16019,14 @@ Obs: Paketen avinstalleras inte.</translation>
         <source>Encryption</source>
         <translation>Kryptering</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Anpassade taggar</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Bläddra bland, förhandsgranska och slå på eller av de anpassade taggarna för formaterad text.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -89926,6 +89934,632 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Din beställning %number har tagits emot. Dess uppgifter förvaras krypterade; läs dem efter inloggning: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Påslagen</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Avstängd</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>I standarduppsättningen</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Används i innehåll</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Används inte</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Alla tillstånd</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Anpassade taggar</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Förinställningar</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>En förinställning är en namngiven uppsättning attributvärden för en tagg, till exempel en varningsruta. Redaktörer hittar den bredvid taggen; den lagrade texten behåller taggen och dess värden, så att ta bort en förinställning ändrar ingen text.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Inställningar för</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Alla webbplatsingångar (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Visa</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Förinställningar (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Endast taggen %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Alla</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Förinställning</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tagg</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Värden</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ingen förinställning ännu.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Lägg till eller ersätt en förinställning</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Små bokstäver, siffror och understreck; en befintlig identifierare ersätts.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Etikett</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beskrivning</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Attributvärden</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Ett name=value per rad, till exempel variant=warning. Varje värde kontrolleras mot sitt attribut.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Sparas i content.ini för de valda inställningarna. Du ombeds verifiera att det är du innan något skrivs.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Spara förinställningen</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Vad som skrevs</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>På</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Av</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Direkt förhandsvisning</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Renderad med webbplatsingångens mallar och stilmallar. Ingenting lagras.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design för</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nej</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Text inuti taggen</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Visa förhandsvisningen</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Förhandsvisa i ljust läge</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ljust</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Förhandsvisa i mörkt läge</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Mörkt</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definition av taggen</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familj</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Sedan</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Placering</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>i raden</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blockelement</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>innehåller: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Standarduppsättning</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Utdataformat</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Lagras även som</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Samtyckesfasad</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Betrodd</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Skriver rå HTML; att lagra den kräver customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obligatoriskt</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Slå på och av</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Stäng av för dessa inställningar</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Slå på för dessa inställningar</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Klassattribut</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>tillåten</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>erbjuds inte</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Tillåt här</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Erbjud inte här</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Ett klassattribut utan lista erbjuds alla webbplatsens taggar. Att inte erbjuda en tagg i det börjar dess lista med de andra taggar webbplatsen erbjuder.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Skrivet till content.ini för de valda inställningarna via INI-redigeraren, efter att du verifierat att det är du.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roller</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Redaktörer erbjuds den här taggen endast när någon av deras roller beviljar den.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Rollerna avgör inte vilka taggar redaktörer erbjuds (valet för webbplatsen är avstängt).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Roll</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Policy för rollen</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Beviljar den här taggen</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tagg: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ingen roll har en customtag-policy.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roller och policyer</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Ingen förinställning för den här taggen.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Hantera förinställningarna</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Användningar</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count användningar i %objects objekt.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Används inte i innehållet vid senaste genomsökningen.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Ingen genomsökning av användningen ännu.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Användningsrapport</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Layout och text</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Media och filmer</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data och innehåll</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Handel och marknadsföring</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Övrigt</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Biblioteket med anpassade taggar som redaktörer infogar i formaterad text. Slå på eller av en tagg för en webbplatsingång, ett klassattribut eller en roll; lagrat innehåll renderas alltid och kan fortfarande redigeras.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Användning</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Sök</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tillstånd</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrera</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familjer</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Alla (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count taggar, %on påslagna</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Användningar från genomsökningen %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Sort</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Omkopplare</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Lagras även som %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>standarduppsättning</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>betrodd</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>samtycke</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Stäng av</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Slå på</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ingen tagg matchar filtret.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Den här webbplatsingången har ingen bibliotekstagg.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Val för webbplatsen</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Bibliotekstaggar som erbjuds redaktörer</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Den utvalda standarduppsättningen, med taggarna som slagits på och av här</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Alla bibliotekstaggar utom de som stängts av här</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ingen bibliotekstagg</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Erbjud redaktörer endast de taggar deras roller beviljar (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Vilka anpassade taggar det publicerade innehållet använder. Genomsökningen läser den aktuella versionen av varje formaterad text och ändrar ingenting.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Sök igenom nu</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>användningar</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>använda taggar</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>av %count formaterade texter</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>okänd</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>används men är avstängd</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Taggar som content.ini inte definierar</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>De renderas som vanlig text: ett tillägg som tagits bort eller ett namn som ändrats. Lägg till ett alias eller definitionen. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Används men är avstängda</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Det lagrade renderas fortfarande och kan redigeras; redaktörer erbjuds bara inte längre de här taggarna för nytt innehåll. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Taggar</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Genomsökt %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objekt</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias för %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliotek</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>avstängd</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Innehållet använder ingen anpassad tagg.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Ingen genomsökning ännu. Sök igenom nu eller kör ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Valen för webbplatsen sparades.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Okänd bibliotekstagg.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Med "Ingen bibliotekstagg" för webbplatsen kan ingen enskild tagg slås på. Välj först standarduppsättningen eller alla taggar.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag är påslagen.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag är avstängd.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Innehållet har genomsökts: %attributes attribut med formaterad text, %uses användningar av anpassade taggar.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Rapporten kunde inte sparas i %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Förbrukning</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Välj ett klassattribut.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag är tillåten i %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag erbjuds inte längre i %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Förinställningen %id togs bort.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Förinställningen %id sparades.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Förinställningar</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ingenting skrevs: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Inställningarna sa redan detta; ingenting skrevs.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Skrivet till %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Anpassade taggar</translation>
     </message>
 </context>
 </TS>

@@ -15573,6 +15573,14 @@ Nyabiala: Womaɖe agbawo ɖa le ɖoɖoɖi me o.</translation>
         <source>Encryption</source>
         <translation>Ɣaɣlaɖoɖo</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Dzesi tɔxɛwo</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Lé ŋku ɖe nuŋɔŋlɔ deŋgɔ ƒe dzesi tɔxɛwo ŋu, kpɔ wo do ŋgɔ eye nàsi alo atsi wo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Woxɔ wò nudidi %number. Wodzra eŋuti nyatakakawo ɖo kple ɣaɣla; xlẽ wo le geɖeeme megbe: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Wosii</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wotsii</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Le ƒuƒoƒo gɔmeɖoanyi me</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Wozãe le emenuwo me</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Womezãe o</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Nɔnɔme ɖesiaɖe</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Dzesi tɔxɛwo</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ɖoɖo siwo wowɔ ɖi</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ɖoɖo si wowɔ ɖi nye dzesi ɖeka ƒe atribiutwo ƒe asixɔxɔ ƒuƒoƒo si ŋkɔ le, abe nuxlɔ̃ame aɖaka ene. Asitrɔlawo kpɔnɛ le dzesi la gbɔ; nuŋɔŋlɔ si wodzra ɖo léa dzesi la kple eƒe asixɔxɔwo ɖe te, eyata ɖoɖo sia ɖeɖeɖa metrɔa nuŋɔŋlɔ aɖeke o.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Ɖoɖowo na</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Nyatakakaɖoƒe ƒe mɔnu ɖesiaɖe (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Ɖee fia</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ɖoɖo siwo wowɔ ɖi (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Dzesi %tag ko.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Katã</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Ɖoɖo si wowɔ ɖi</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Dzesi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Asixɔxɔwo</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ɖee ɖa</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ɖoɖo aɖeke meli haɖe o.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Tsɔ ɖoɖo kpee alo ɖɔli ɖeka</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID la</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Ŋɔŋlɔdzesi suewo, xexlẽdzesiwo kple te fli; wotsɔ yeye ɖɔlia dzesideŋkɔ si li xoxo.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Ŋkɔdzesi</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Numeɖeɖe</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Atribiut ƒe asixɔxɔwo</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value ɖeka le fli ɖeka dzi, abe variant=warning ene. Wodoa asixɔxɔ ɖesiaɖe kpɔ ɖe eƒe atribiut nu.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Wodzranɛ ɖo ɖe ɖoɖo siwo nètia ƒe content.ini me. Woabia tso asiwò be nàɖo kpe edzi be wòe hafi woaŋlɔ naneke.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Dzra ɖoɖo la ɖo</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Nu si woŋlɔ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Le edzi</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Tsi</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Kpɔe do ŋgɔ fifia</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Woɖee fia kple nyatakakaɖoƒe ƒe mɔnu ƒe kpɔɖeŋuwo kple atsyã gbalẽwo. Womedzraa naneke ɖo o.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dizain na</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ɛ̃</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ao</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Nuŋɔŋlɔ le dzesi la me</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Ɖe kpɔɖeŋu fia</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Kpɔe do ŋgɔ le kekeli mɔ nu</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Kekeli</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Kpɔe do ŋgɔ le viviti mɔ nu</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Viviti</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Gɔmeɖeɖe</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Ƒome</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Tso esime</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Teƒenɔnɔ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>le fli me</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blɔk</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>nu si le eme: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Ƒuƒoƒo gɔmeɖoanyi</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Nu siwo dona</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Wodzranɛ ɖo hã abe</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Lɔlɔ̃ɖeɖe ƒe ŋkume</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Wokana ɖe edzi</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Eŋlɔa HTML ƒuƒlu; dzadzraɖoe hiã customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribiut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Ƒomevi</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Gɔmeɖoanyi</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ehiã kokoko</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Sii eye nàtsii</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Tsii le ɖoɖo siawo ta</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Sii le ɖoɖo siawo ta</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Hatsotso ƒe atribiut</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>woɖe mɔ</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>wometsɔe na o</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Ɖe mɔ le afisia</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Mègatsɔe na le afisia o</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Wotsɔa nyatakakaɖoƒea ƒe dzesiwo katã naa hatsotso ƒe atribiut si si lisiti mele o. Ne womegatsɔ dzesi aɖe nae o la, eƒe lisiti dzea egɔme kple dzesi bubu siwo nyatakakaɖoƒea tsɔ na.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Woŋlɔnɛ ɖe ɖoɖo siwo nètia ƒe content.ini me to INI asitrɔɖoƒea dzi, ne èɖo kpe edzi vɔ be wòe.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Dɔdeasiwo</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Wotsɔa dzesi sia naa asitrɔlawo ne woƒe dɔdeasiwo dometɔ ɖeka ɖe mɔ ɖe eŋu ko.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Dɔdeasiwo mawoa nya me tso dzesi siwo woatsɔ ana asitrɔlawo ŋu o (nyatakakaɖoƒea ƒe tiatia tsi).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Dɔdeasi</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Sedede</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Ɖe mɔ ɖe dzesi sia ŋu</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Dzesi: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>customtag sedede mele dɔdeasi aɖeke si o.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Dɔdeasiwo kple sededewo</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Ɖoɖo aɖeke meli na dzesi sia o.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Kpɔ ɖoɖoawo dzi</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Ezazãwo</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Ezazã %count le nu %objects me.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Womezãe le emenu siwo wodzro me mamleawo me o.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Womedzro ezazã me haɖe o.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Ezazã ŋuti nyatakaka</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Ɖoɖonɔnɔme kple nuŋɔŋlɔ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Nyadzɔdzɔmɔnuwo</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Nyatakakawo kple emenuwo</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Asitsatsa kple nudzadzradzedze</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Bubu</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Dzesi tɔxɛ siwo asitrɔlawo tsɔna dea nuŋɔŋlɔ deŋgɔ me ƒe agbalẽdzraɖoƒe. Si alo tsi dzesi aɖe na nyatakakaɖoƒe ƒe mɔnu, hatsotso ƒe atribiut alo dɔdeasi; emenu siwo wodzra ɖo dzena ɣesiaɣi eye woateŋu atrɔ asi le wo ŋu.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ezazã</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Di</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Nɔnɔme</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Tsɔe to tsotsonu me</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Ƒomewo</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Katã (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Dzesi %count, %on si</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Ezazã siwo dzodzro me le %date fia.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Vovototo</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Sitsi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Wodzranɛ ɖo hã abe %aliases ene</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ƒuƒoƒo gɔmeɖoanyi</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>wokana ɖe edzi</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>lɔlɔ̃ɖeɖe</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skript</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Tsii</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Sii</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Dzesi aɖeke mesɔ kple tsotsonu la o.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Agbalẽdzraɖoƒe ƒe dzesi aɖeke mele nyatakakaɖoƒe ƒe mɔnu sia si o.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Tiatia siwo li na nyatakakaɖoƒea</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Agbalẽdzraɖoƒe ƒe dzesi siwo wotsɔ na asitrɔlawo</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Ƒuƒoƒo gɔmeɖoanyi si wotia, kple dzesi siwo wosi alo tsi le afisia</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Agbalẽdzraɖoƒe ƒe dzesiwo katã, negbe esiwo wotsi le afisia</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Agbalẽdzraɖoƒe ƒe dzesi aɖeke o</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Tsɔ dzesi siwo woƒe dɔdeasiwo ɖe mɔ ɖe wo ŋu ko na asitrɔlawo (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Dzra ɖo</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Dzesi tɔxɛ siwo zam emenu siwo woɖe ɖe gbedoxɔme le. Dzodzromea xlẽa nuŋɔŋlɔ deŋgɔ ɖesiaɖe ƒe ʋɛsiɔn si li fifia eye metrɔa naneke o.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Dzro eme fifia</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ezazãwo</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>dzesi siwo wozã</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>le nuŋɔŋlɔ deŋgɔ %count dome</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>womenya o</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>wozãe gake wotsii</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Dzesi siwo content.ini meɖe gɔme o</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Wodzena abe nuŋɔŋlɔ ƒuƒlu ene: tsɔtsɔkpe si woɖe ɖa, alo ŋkɔ si trɔ. Tsɔ ŋkɔ bubu alo gɔmeɖeɖea kpee. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Wozãe gake wotsii</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Esi wodzra ɖo gadzena eye woateŋu atrɔ asi le eŋu; womegatsɔa dzesi siawo naa asitrɔlawo na emenu yeyewo ko o. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Dzesiwo</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Wodzro eme le %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Nuwo</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag ƒe ŋkɔ bubu</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>agbalẽdzraɖoƒe</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>wotsii</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Emenuawo mezãa dzesi tɔxɛ aɖeke o.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Womedzro eme haɖe o. Dzro eme fifia, alo na ./console exp:customtag:scan --save naƒu du.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Wodzra tiatia siwo li na nyatakakaɖoƒea ɖo.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Agbalẽdzraɖoƒe ƒe dzesi si womenya o.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Ne "Agbalẽdzraɖoƒe ƒe dzesi aɖeke o" le nyatakakaɖoƒea la, womateŋu asi dzesi ɖeka ɖeɖe o. Tia ƒuƒoƒo gɔmeɖoanyi alo dzesiwo katã gbã.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Wosi %tag.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Wotsi %tag.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Wodzro emenuawo me: nuŋɔŋlɔ deŋgɔ atribiut %attributes, dzesi tɔxɛwo ƒe ezazã %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Womete ŋu dzra nyatakakaa ɖo ɖe %file me o.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Zazãnɔnɔme</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Tia hatsotso ƒe atribiut aɖe.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Woɖe mɔ ɖe %tag ŋu le %attribute me.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Womegatsɔa %tag na le %attribute me o.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Woɖe ɖoɖo %id ɖa.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Wodzra ɖoɖo %id ɖo.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ɖoɖo siwo wodzra ɖo</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Womeŋlɔ naneke o: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Ɖoɖowo gblɔe nenema xoxo; womeŋlɔ naneke o.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Woŋlɔe ɖe %file me.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Dzesi tɔxɛwo</translation>
     </message>
 </context>
 </TS>

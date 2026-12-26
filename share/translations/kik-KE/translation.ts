@@ -15573,6 +15573,14 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
         <source>Encryption</source>
         <translation>Gũthĩnjĩra</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi cia mwene</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Tuĩria, wĩrorere mbere na ũhingũre kana ũhinge tagi cia mwene cia maandĩko magemie.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Oda yaku %number nĩ yamũkĩrĩtwo. Ũhoro wayo ũigĩtwo ũthĩnjĩrĩtwo; ũthome thutha wa gũtoonya: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Nĩĩhĩtĩtwo</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Nĩĩhingĩtwo</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Ĩrĩ thĩinĩ wa gĩkundi kĩrĩa kĩigĩtwo</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Nĩĩhũthĩrĩtwo thĩinĩ wa ũhoro</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ndĩhũthĩrĩtwo</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Hali ciothe</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi cia mwene</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Mĩbango ya mbere</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Mũbango wa mbere nĩ gĩkundi kĩrĩ na rĩĩtwa kĩa mĩhianĩre ya tagi ĩmwe, ta gĩthandũkũ gĩa gũkaania. Acenjia mamĩonaga hakuhĩ na tagi; maandĩko marĩa maigĩtwo nĩ maigaga tagi na mĩhianĩre yayo, kwoguo kweheria mũbango gũtigarũraga maandĩko o na mamwe.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Mĩtaratara ya</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Njĩra yothe ya saiti (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Onia</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Mĩbango ya mbere (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>No tagi %tag tu.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ciothe</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Mũbango wa mbere</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tagi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Mĩthemba ya goro</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ehereria</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Gũtirĩ mũbango wa mbere rĩu.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Ongerera kana ũcenjie mũbango wa mbere</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Ndemwa nini, namba na mĩrarĩ ya thĩ; kĩmenyithia kĩrĩa kĩrĩ ho nĩgĩgũcenjio.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Rĩĩtwa rĩa kuonia</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Ũtaaria</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Goro cia mĩhianĩre</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value ĩmwe o mũrari, ta variant=warning. O goro nĩĩthuthuragio na mũhianĩre wayo.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Ĩigagwo thĩinĩ wa content.ini ya mĩtaratara ĩrĩa ĩthuurĩtwo. Nĩũkũũrio wĩtĩkĩrithie atĩ nĩwe mbere ya kĩndũ o na kĩrĩkũ kwandĩkwo.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Iga mũbango wa mbere</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Kĩrĩa kĩandĩkĩtwo</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Nĩhĩtie</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Nĩhinge</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Kurora mbere o hĩndĩ ĩyo</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Ĩonanĩtio na mĩhiano na mashiti ma mũthondeko ma njĩra ya saiti. Gũtirĩ kĩndũ kĩraigwo.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Mũthondeko wa</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ĩĩ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Aca</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Maandĩko thĩinĩ wa tagi</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Onia kurora mbere</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Rora mbere na mũtindo mũtheri</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ũtheri</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Rora mbere na mũtindo wa nduma</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Nduma</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Ũtaũri</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Famĩlĩ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Kuuma</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Handũ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>thĩinĩ wa mũrari</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bũroka</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ĩrĩ na: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Gĩkundi kĩrĩa kĩigĩtwo</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Maumĩrĩra</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ningĩ ĩigagwo ta</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Gĩtambaya gĩa gwĩtĩkĩra</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Nĩĩĩhokekete</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Nĩyandĩkaga HTML ĩtarĩ ĩthondeke; kũmĩiga kwabataraga customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Mũhianĩre</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Mũthemba</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Kĩrĩa kĩigĩtwo</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>nĩĩbataranagia</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Hingũra na ũhinge</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Hingĩra mĩtaratara ĩno</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Hingũrĩra mĩtaratara ĩno</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Mũhianĩre wa kĩrathi</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>nĩĩtĩkĩrĩtio</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ndĩheanagwo</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Ĩtĩkĩria haha</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ndũkaheane haha</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Mũhianĩre wa kĩrathi ũtarĩ na rĩandĩkwo nĩ ũheagwo o tagi yothe ya saiti. Kwaga kũheana tagi thĩinĩ waguo kwambagia rĩandĩkwo rĩaguo na tagi iria ingĩ saiti ĩheanaga.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Ĩandĩkĩtwo content.ini ya mĩtaratara ĩrĩa ĩthuurĩtwo na porogiramu ya gũcenjia ya INI, thutha wa gwĩtĩkĩrithia atĩ nĩwe.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Irolo</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Acenjia maheagwo tagi ĩno o rĩrĩa rolo ĩmwe yao yamĩheana.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Irolo itituaga tagi iria acenjia maheagwo (gĩcũnjĩ gĩkĩ nĩkĩhingĩtwo kũrĩ saiti).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rolo</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Watho</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Ĩheanaga tagi ĩno</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tagi: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Gũtirĩ rolo ĩrĩ na watho wa customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Irolo na mawatho</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Gũtirĩ mũbango wa mbere wa tagi ĩno.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Rora mĩbango ya mbere</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Mahũthĩro</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Mahũthĩro %count thĩinĩ wa indo %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ndĩhũthĩrĩtwo thĩinĩ wa ũhoro wa ũthuthuria wa mũico.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Gũtirĩ ũthuthuria wa mahũthĩro rĩu.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Ripoti ya mahũthĩro</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Mũbangĩre na maandĩko</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Njĩra cia ũhoro</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data na ũhoro</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Wonjoria na ndũnyũ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Ingĩ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Kĩĩndũ kĩa tagi cia mwene iria acenjia maingĩragia thĩinĩ wa maandĩko magemie. Hingũra kana ũhinge tagi kũrĩ njĩra ya saiti, mũhianĩre wa kĩrathi kana rolo; ũhoro ũrĩa mũige ũrĩonanagia hĩndĩ ciothe na no ũcenjio.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Mũhũthĩrĩre</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Caria</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Hali</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Thuurania</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Famĩlĩ ciothe</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Ciothe (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Tagi %count, %on nĩhingũrĩtwo</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Mahũthĩro kuuma ũthuthuria wa %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Mũthemba mũnene</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Kĩĩhũrĩro</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ningĩ ĩigagwo ta %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>gĩkundi kĩrĩa kĩigĩtwo</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>nĩĩhokekete</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>gwĩtĩkĩra</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>sikiripiti</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Hinga</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Hingũra</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Gũtirĩ tagi ĩraiganana na gĩthuurania.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Njĩra ĩno ya saiti ndĩrĩ na tagi ya kĩĩndũ.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Macũnjĩ ma saiti</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tagi cia kĩĩndũ iria ciheagwo acenjia</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Gĩkundi kĩrĩa kĩigĩtwo kĩthuurĩtwo, hamwe na tagi iria ihingũrĩtwo na ikahingwo haha</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>O tagi ya kĩĩndũ, tiga iria ihingĩtwo haha</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Gũtirĩ tagi ya kĩĩndũ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>He acenjia o tagi iria irolo ciao ciĩtĩkĩrĩtie (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Iga</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Nĩ tagi irĩkũ cia mwene ũhoro ũrĩa mũrutĩtwo ũhũthagĩra. Ũthuthuria ũthomaga ũrutwo wa rĩu wa o maandĩko magemie na ndũcenjagia kĩndũ.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Thuthuria rĩu</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>mahũthĩro</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tagi iria ihũthĩrĩtwo</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>cia maandĩko magemie %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ĩtaĩkaine</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>nĩĩhũthĩrĩtwo no nĩĩhingĩtwo</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tagi iria content.ini ĩtataarĩtie</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Cionanagio ta maandĩko matheri: kĩongerereo nĩkĩeheretio, kana rĩĩtwa nĩrĩcenjetie. Ongerera rĩĩtwa rĩngĩ kana ũtaũri. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Nĩĩhũthĩrĩtwo no nĩĩhingĩtwo</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Kĩrĩa kĩigĩtwo no kĩonanagio na no gĩcenjio; acenjia no matiheagwo tagi ici rĩngĩ nĩ ũndũ wa ũhoro mwerũ. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tagi ciothe</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Yathuthurĩtio %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Indo</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>rĩĩtwa rĩngĩ rĩa %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>kĩĩndũ</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>nĩĩhingĩtwo</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Ũhoro ndũhũthagĩra tagi ya mwene o na ĩmwe.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Gũtirĩ ũthuthuria rĩu. Thuthuria rĩu, kana ũtengerie ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Macũnjĩ ma saiti nĩmaigĩtwo.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tagi ya kĩĩndũ ĩtaĩkaine.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Hamwe na "Gũtirĩ tagi ya kĩĩndũ" kũrĩ saiti, gũtirĩ tagi ĩngĩhingũrwo yoiki. Thuura mbere gĩkundi kĩrĩa kĩigĩtwo kana tagi ciothe.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag nĩhingũrĩtwo.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag nĩhingĩtwo.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Ũhoro nĩũthuthurĩtio: mĩhianĩre %attributes ya maandĩko magemie, mahũthĩro %uses ma tagi cia mwene.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Ripoti ndĩngĩahotire kũigwo thĩinĩ wa %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ũhũthĩri</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Thuura mũhianĩre wa kĩrathi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag nĩĩtĩkĩrĩtio thĩinĩ wa %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ndĩheanagwo rĩngĩ thĩinĩ wa %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Mũbango wa mbere %id nĩweheretio.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Mũbango wa mbere %id nĩũigĩtwo.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Mĩbango ya mbere</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Gũtirĩ kĩndũ kĩandĩkirwo: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Mĩtaratara nĩyoigĩte o ũguo; gũtirĩ kĩndũ kĩandĩkirwo.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Nĩĩandĩkĩtwo thĩinĩ wa %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi cia mwene</translation>
     </message>
 </context>
 </TS>

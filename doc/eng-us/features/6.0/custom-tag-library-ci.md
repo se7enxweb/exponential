@@ -94,7 +94,8 @@ dependency of the kernel.
 Every library tag's `Label`, `Description`, `AttributeLabel[]` and `AttributeOptionLabel[]` are English source
 strings, translated in the context `content/customtags` of the library's own catalogue,
 `share/translations-customtags/<locale>/translation.ts`
-(see [the definition reference](../../reference/custom-tag-definition.md#9-translations)).
+(see [the definition reference](../../reference/custom-tag-definition.md#9-translations)). The texts a tag's templates
+write themselves are in the same file, in the context `design/standard/content/datatype/customtag`, and count too.
 `.github/scripts/customtag_translations.py` counts, for every admin locale (each directory of
 `share/translations` except `untranslated` and the source language `eng-US`), the strings that have a translation
 which is neither empty nor marked unfinished or obsolete and which keeps the source's placeholders (`%1`, `%name`);

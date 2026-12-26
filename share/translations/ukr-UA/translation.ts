@@ -15512,6 +15512,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифрування</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Власні теги</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Переглядайте власні теги форматованого тексту, користуйтеся їхнім попереднім переглядом, вмикайте та вимикайте їх.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88653,6 +88661,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Ваше замовлення %number отримано. Його дані зберігаються зашифрованими; прочитайте їх після входу: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Увімкнено</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Вимкнено</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>У типовому наборі</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Використовується у вмісті</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Не використовується</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Будь-який стан</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Власні теги</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Заготовки</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Заготовка — це іменований набір значень атрибутів одного тега, наприклад блок із попередженням. Редактори знаходять її поруч із тегом; збережений текст містить тег і його значення, тому вилучення заготовки не змінює жодного тексту.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Налаштування для</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Кожен доступ до сайту (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Показати</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Заготовки (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Лише тег %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Усі</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Заготовка</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Тег</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Значення</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Вилучити</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Заготовок ще немає.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Додати або замінити заготовку</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Код</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Малі літери, цифри та підкреслення; наявний ідентифікатор замінюється.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Мітка</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Опис</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Значення атрибутів</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>По одному name=value на рядок, наприклад variant=warning. Кожне значення перевіряється за своїм атрибутом.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Зберігається у content.ini вибраних налаштувань. Перед записом вас попросять підтвердити, що це ви.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Зберегти заготовку</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Що було записано</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Увімк.</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Вимк.</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Живий попередній перегляд</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Відображається з шаблонами та таблицями стилів siteaccess. Нічого не зберігається.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Дизайн для</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Так</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ні</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Текст усередині тега</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Показати попередній перегляд</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Попередній перегляд у світлому режимі</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Світлий</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Попередній перегляд у темному режимі</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Темний</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Визначення</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Родина</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Починаючи з</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Розміщення</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>у рядку</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>блок</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>містить: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Типовий набір</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Результати</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Також зберігається як</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Заглушка згоди</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Довірений</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Записує необроблений HTML; для його збереження потрібен customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Тип</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Типово</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>обов'язковий</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Увімкнення та вимкнення</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Вимкнути для цих налаштувань</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Увімкнути для цих налаштувань</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Атрибут класу</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>дозволено</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>не пропонується</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Дозволити тут</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Не пропонувати тут</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Атрибуту класу без списку пропонуються всі теги сайту. Якщо не пропонувати в ньому певний тег, його список починається з інших тегів, які пропонує сайт.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Записується у content.ini вибраних налаштувань через редактор INI після того, як ви підтвердите, що це ви.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Ролі</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Редакторам пропонується цей тег лише тоді, коли одна з їхніх ролей його надає.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Ролі не визначають, які теги пропонуються редакторам (цей параметр для сайту вимкнено).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Роль</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Політика</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Надає цей тег</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Тег: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Жодна роль не має політики customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Ролі та політики</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Для цього тега немає заготовок.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Керувати заготовками</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Використання</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Використань: %count, об'єктів: %objects.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Не використовується у вмісті за останнім скануванням.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Використання ще не сканувалося.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Звіт про використання</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Макет і текст</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Медіа</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Дані та вміст</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Торгівля та маркетинг</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Інше</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Бібліотека власних тегів, які редактори вставляють у форматований текст. Увімкніть або вимкніть тег для доступу до сайту, атрибута класу чи ролі; збережений вміст завжди відображається та залишається доступним для редагування.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Уживання</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Пошук</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Стан</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Фільтрувати</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Родини</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Усі (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Тегів: %count, увімкнено: %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Використання за скануванням від %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Різновид</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Перемкнути</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Також зберігається як %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>типовий набір</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>довірений</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>згода</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>скрипт</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Вимкнути</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Увімкнути</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Жоден тег не відповідає фільтру.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>У цьому доступі до сайту немає тегів бібліотеки.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Вибір для сайту</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Теги бібліотеки, які пропонуються редакторам</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Добірний типовий набір із тегами, увімкненими та вимкненими тут</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Усі теги бібліотеки, крім вимкнених тут</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Жодного тега бібліотеки</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Пропонувати редакторам лише теги, які надають їхні ролі (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Зберегти</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Які власні теги використовує опублікований вміст. Сканування читає поточну версію кожного форматованого тексту й нічого не змінює.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Сканувати зараз</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>використань</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>використаних тегів</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>із форматованих текстів: %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>невідомо</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>використовується, але вимкнено</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Теги, не визначені в content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Вони відображаються як звичайний текст: розширення вилучено або назву змінено. Додайте псевдонім або визначення. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Використовується, але вимкнено</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Збережене й далі відображається та редагується; редакторам лише більше не пропонують ці теги для нового вмісту. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Теги</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Проскановано %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Об'єкти</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>псевдонім тега %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>бібліотека</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>вимкнено</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>У вмісті не використовуються власні теги.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Сканування ще не було. Проскануйте зараз або виконайте ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Вибір для сайту збережено.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Невідомий тег бібліотеки.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Коли для сайту вибрано "Жодного тега бібліотеки", жоден тег не можна увімкнути окремо. Спочатку виберіть типовий набір або всі теги.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Тег %tag увімкнено.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Тег %tag вимкнено.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Вміст проскановано: атрибутів форматованого тексту: %attributes, використань власних тегів: %uses.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Не вдалося зберегти звіт у файлі %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Використання тегів</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Виберіть атрибут класу.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Тег %tag дозволено в атрибуті %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Тег %tag більше не пропонується в атрибуті %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Заготовку %id вилучено.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Заготовку %id збережено.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Заготовки</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Нічого не записано: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Налаштування вже такі; нічого не записано.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Записано у %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Власні теги</translation>
     </message>
 </context>
 </TS>

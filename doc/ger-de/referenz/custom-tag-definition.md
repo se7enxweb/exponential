@@ -3,7 +3,8 @@
 Das genaue Format eines Bibliothekstags in Exponential 6.0.15: die Schlüssel in `content.ini`, die Werte, die jeder
 annimmt, die Templates und ihre Variablen. Schreiben Sie Kernel-Tags und Site-Tags nach dieser Seite. Die Einführung
 ist die [Entwickleranleitung](../anleitungen/custom-tags-entwickler.md); was die Bibliothek ist, beschreibt die
-[Funktionsseite](../funktionen/6.0/custom-tag-bibliothek.md).
+[Funktionsseite](../funktionen/6.0/custom-tag-bibliothek.md). Die Tags der Kernel-Bibliothek, Familie für Familie:
+[Handel und Marketing](custom-tags/handel/README.md).
 
 Wie ein Tag im gespeicherten Rich Text aussieht, wie er von Hand geschrieben und wie er mit dem Online-Editor
 eingefügt wird: [§12](#12-die-gespeicherte-form-ezxml), [§13](#13-einen-tag-von-hand-schreiben) und
@@ -153,6 +154,17 @@ ID. Gespeicherte Texte behalten ihre Form; jede ältere Form (`yes`, `on`, `1`, 
 | `SchemaProperty[<property>]` | die Quelle: ein Attributname, `@content` (der Text des Tags), `@link` oder `@frame` (die Adressen der Einwilligungsfassade) |
 | `SearchText[]` | Attribute, deren Werte der Suchindex zusätzlich zum Text erhält |
 
+### 4.6 Formulare der Editoren
+
+Nur vom [Custom-Tag-Katalog der Editoren](../funktionen/6.0/custom-tag-editoren.md) gelesen:
+
+| Schlüssel | Wert |
+| --- | --- |
+| `AttributeHelp[<a>]` | ein englischer Satz unter dem Feld des Attributs (übersetzt, Kontext `content/customtags`) |
+
+Der Katalog zeigt eine Option ohne `AttributeOptionLabel[]` als ihren Wert in Worten (`left_side`: „Left side“). Sein
+Bedienelement für jeden Typ steht auf der [Seite des Katalogs](../funktionen/6.0/custom-tag-editoren.md#ein-bedienelement-je-attributtyp).
+
 ## 5. Die Wahl des Templates
 
 Für einen Bibliothekstag im Ausgabekontext `c`:
@@ -225,8 +237,29 @@ mit (gelesen, wenn die Erweiterung in `site.ini [RegionalSettings] TranslationEx
 übersetzt ihn in ein PHP-Array unter `var/cache/customtags/translations/` (neu, wenn sich eine Katalogdatei ändert) und
 greift sonst auf die normalen Kataloge zurück, sodass eine Übersetzung, die eine Site dort führt, weiter gilt.
 
+**Die Texte der Templates stehen im selben Katalog.** Ein Text, den das Template eines Tags selbst schreibt, verwendet
+den Kontext `design/standard/content/datatype/customtag`:
+
+```smarty
+{'Choose a plan'|i18n( 'design/standard/content/datatype/customtag' )}
+{'%1 left in stock'|i18n( 'design/standard/content/datatype/customtag', , array( $customtag.attr.count ) )}
+```
+
+Der Operator `i18n` und `ezpI18n::tr()` suchen einen solchen Text in dieser Reihenfolge, in jeder Ausgabe (Web, E-Mail,
+Druck, API):
+
+1. im Tag-Katalog der aktuellen Sprache: dem des Kernels, dann denen der Erweiterungen, deren Text gewinnt. Eine Locale
+   ohne Tag-Katalog folgt den Ausweichsprachen (`i18n.ini [TranslationSettings]`), wie in der Administration;
+2. in den normalen Katalogen (`share/translations/`, `translations/` einer Erweiterung);
+3. sonst gilt der englische Text des Templates.
+
+Gesammelt werden nur wörtliche Texte: Schreiben Sie Text und Kontext in einfachen Anführungszeichen, nicht in Variablen.
+Die Texte gehören nie nach `share/translations/`: Ein Test schlägt fehl, wenn dort einer steht, denn jeder würde alle
+Sprachen der Administration unvollständig machen. Vor dem Merge braucht ein Text Englisch (`eng-US`, `untranslated`) und
+Deutsch (`ger-DE`) im Tag-Katalog; die anderen Sprachen dürfen folgen und zeigen bis dahin den englischen Text.
+
 **Übersetzungen neuer Tags hinzufügen.** `exp:customtag:strings` sammelt alle Texte der Bibliothekstags aus
-`content.ini`; `exp:i18n:draft` übersetzt sie in jeden Katalog und prüft jede Übersetzung mit den Regeln der
+`content.ini` und alle Texte ihrer Templates, jeden mit seinem Kontext; `exp:i18n:draft` übersetzt sie in jeden Katalog und prüft jede Übersetzung mit den Regeln der
 ausgelieferten Kataloge:
 
 ```bash
@@ -235,16 +268,15 @@ ausgelieferten Kataloge:
 ./console exp:i18n:draft status --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags --check
 ```
 
-- Die Eingabedatei (`var/tmp/customtags/<family>.json`) wird bei jedem Lauf aus `content.ini` erzeugt und nie
-  committet; `content.ini` ist die Quelle.
+- Die Eingabedatei (`var/tmp/customtags/<family>.json`) wird bei jedem Lauf aus `content.ini` und den Templates
+  erzeugt und nie committet; diese sind die Quelle.
 - Die Kataloge (`share/translations-customtags/*/translation.ts`) werden mit den Tags im selben Pull Request
-  committet. `status --check` muss vor dem Push mit 0 enden.
+  committet, mindestens Englisch und Deutsch: `status --check --locale=eng-US,ger-DE` muss vor dem Push mit 0 enden.
 - Ohne maschinelle Engine schreibt `export --out=var/tmp/customtags/drafts` Arbeitslisten für Übersetzer, und `import`
   liest sie nach denselben Prüfungen wieder ein.
 
-Ein Text, den ein Template selbst schreibt (`{'Choose a plan'|i18n( ... )}`), muss in jedem vollständigen Katalog der Administration
-stehen, weil die Katalogtests Template-Texte zählen; ein Kernel-Tag bekommt solche Texte stattdessen aus PHP (wie die
-Einwilligungsfassade mit `$customtag.consent.notice`) oder führt sie in seiner Definition.
+Kompilierte Templates enthalten ihre übersetzten Texte: Leeren Sie nach einer Änderung an einem Katalog auch den
+Template-Cache (`php bin/php/ezcache.php --clear-tag=template --allow-root-user`).
 
 ## 10. Ein vollständiges Beispiel
 
@@ -386,36 +418,44 @@ Tags, die keine Bibliothekstags sind (ohne `Label`), werden genau wie vor 6.0.15
 
 ## 14. Einen Tag mit dem Online-Editor einfügen
 
-Im Online-Editor (ezoe):
+Im Online-Editor (ezoe auf TinyMCE 3 oder TinyMCE 8, und exp_oe_tiptap), mit dem
+[Custom-Tag-Katalog](../funktionen/6.0/custom-tag-editoren.md) (`ezoe.ini [EditorSettings] CustomTagCatalog=enabled`,
+der Standard):
 
 1. Setzen Sie den Cursor an die Stelle des Tags; für einen Inline-Tag markieren Sie den Text, den er umschließt.
-2. Wählen Sie in der Werkzeugleiste die Schaltfläche **Custom Tag**. Der Dialog listet die hier angebotenen Tags
-   (Siteaccess, Klassenattribut, Rolle, Section und Subtree); wählen Sie einen.
-3. Der Dialog zeigt ein Feld pro Attribut, nach seinem Typ:
+2. Wählen Sie in der Werkzeugleiste die Schaltfläche **Custom Tag** (oder tippen Sie `/` am Anfang eines leeren
+   Absatzes). Der Katalog listet die hier angebotenen Tags (Siteaccess, Klassenattribut, Rolle, Section und Subtree),
+   nach Familien, mit Favoriten, den zuletzt verwendeten Tags und einer Live-Vorschau; suchen Sie und wählen Sie einen.
+3. Das Formular zeigt ein Bedienelement pro Attribut, nach seinem Typ:
 
-   | Attributtyp | Feld im Dialog |
+   | Attributtyp | Bedienelement |
    | --- | --- |
-   | `text`, `textarea`, `date`, `html` | Textfeld |
+   | `text` | Textfeld mit der Höchstlänge |
+   | `textarea`, `html` | Textbereich |
    | `number` | Zahlenfeld mit Minimum und Maximum |
-   | `url` | Linkfeld |
-   | `select` | Auswahlliste der Optionen, beschriftet nach `AttributeOptionLabel[]` |
-   | `color` | Auswahlliste aus `ColorTokens[]` |
+   | `url` | Adressfeld, geprüft gegen die erlaubten Schemata |
+   | `select` | Auswahlliste der Optionen, beschriftet nach `AttributeOptionLabel[]` (sonst der Wert in Worten) |
+   | `color` | Farbfelder aus `ColorTokens[]` |
    | `boolean` | Kontrollkästchen |
-   | `node`, `image` | Feld für die Objekt-ID |
+   | `date` | Datumsfeld mit Minimum und Maximum |
+   | `node`, `image` | Suche nach Name oder Knoten-ID, Treffer mit Vorschaubild, Klasse und Pfad, und eine Karte des gewählten Knotens |
 
-   Ein Pflichtattribut ist markiert und muss vor **OK** ausgefüllt sein; der Standardwert ist vorausgefüllt.
-4. Wählen Sie **OK**. Der Editor sendet den Tag als `<div type="custom" class="ezoeItemCustomTag callout"
+   Ein Pflichtattribut ist markiert und muss vor **Einfügen** ausgefüllt sein; der Standardwert ist vorausgefüllt,
+   `AttributeHelp[]` steht unter dem Feld, und die Vorschau folgt jeder Änderung.
+4. Wählen Sie **Einfügen**. Der Editor sendet den Tag als `<div type="custom" class="ezoeItemCustomTag callout"
    customattributes="variant|warningattribute_separationtitle|Before you start">`; beim Speichern wird er in der Form
    aus §12 gespeichert, nach den Prüfungen aus §13.
 
-Um einen Tag zu ändern, doppelklicken Sie ihn (oder setzen den Cursor hinein und wählen die Schaltfläche erneut): Der
-Dialog öffnet sich mit seinen Werten. Ein gespeicherter Alias öffnet sich als sein Bibliothekstag, die alten
-Attributnamen den neuen Feldern zugeordnet. Ein Tag, der für neue Inhalte nicht mehr angeboten wird, lässt sich dort,
-wo er schon steht, weiter öffnen.
+Um einen Tag zu ändern, doppelklicken Sie ihn (oder setzen den Cursor hinein und wählen die Schaltfläche erneut): Das
+Formular öffnet sich mit seinen Werten; wählen Sie **Übernehmen**. Ein gespeicherter Alias öffnet sich als sein
+Bibliothekstag, die alten Attributnamen den neuen Feldern zugeordnet; Attribute, die der Tag nicht deklariert, bleiben
+erhalten. Ein Tag, der für neue Inhalte nicht mehr angeboten wird, lässt sich dort, wo er schon steht, weiter öffnen.
+Innerhalb eines Custom Tags bietet das Einfügen mit Schrägstrich nur die Tags an, die `Contains=` und
+`AllowedChildren[]` erlauben.
 
-Der admin4-Editor und das TinyMCE-8-Plugin verwenden dieselben Definitionen und Dialogfelder. Die Editor-Arbeiten von
-6.0.15 bringen eine Knotenauswahl mit Vorschau für `node`- und `image`-Attribute und Custom-Tag-Unterstützung im
-dritten Editor (`exp_oe_tiptap`); bis dahin nehmen diese Attribute eine Knoten-ID.
+Mit `CustomTagCatalog=disabled`, und wann immer sich der Katalog nicht laden lässt, öffnet sich der klassische Dialog:
+eine Liste der Tags, ein Feld pro Attribut (Text, Zahl, Link, Auswahlliste, Kontrollkästchen, ein ID-Feld für `node`
+und `image`) und **OK**.
 
 ## 15. Einen Tag dokumentieren
 

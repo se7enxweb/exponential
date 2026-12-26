@@ -14,8 +14,8 @@ Platform-Rich-Text konvertierte Inhalte auf beiden Seiten gleich aussehen. Drei 
 
 ```bash
 ./console exp:customtag:export --output=manifest.json
-./console exp:customtag:export --labels --output=share/customtags/manifest.json
-./console exp:customtag:export --labels --check=share/customtags/manifest.json
+./console exp:customtag:export --output=share/customtags/manifest.json
+./console exp:customtag:export --check=share/customtags/manifest.json
 ```
 
 schreibt jeden Bibliothekstag des Siteaccess als ein JSON-Dokument (Schema `exponential-custom-tags-manifest/1`):
@@ -34,7 +34,7 @@ schreibt jeden Bibliothekstag des Siteaccess als ein JSON-Dokument (Schema `expo
 `share/translations-customtags/<locale>/translation.ts`, ersatzweise aus `share/translations/<locale>/translation.ts`
 (Kontext `content/customtags`; nur fertige Übersetzungen; Optionsbeschriftungen aus `AttributeOptionLabel[]`). Das Dokument hat keinen Zeitstempel: Dieselbe
 Bibliothek ergibt immer dieselben Bytes. `share/customtags/manifest.json` ist das Manifest der mitgelieferten
-Bibliothek; die Tests des Kernels schlagen fehl, wenn es veraltet ist (`--check` meldet dasselbe auf der Konsole).
+Bibliothek, ohne Beschriftungen (sie stehen in den Katalogen, und die aller Sprachen ergäben viele Megabyte); die Tests des Kernels schlagen fehl, wenn es veraltet ist (`--check` meldet dasselbe auf der Konsole).
 
 ## Entwürfe auf der Plattform-Seite
 

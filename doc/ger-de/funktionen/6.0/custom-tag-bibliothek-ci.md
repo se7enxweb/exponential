@@ -95,7 +95,8 @@ sind keine Abhängigkeit des Kernels.
 `Label`, `Description`, `AttributeLabel[]` und `AttributeOptionLabel[]` jedes Bibliothek-Tags sind englische
 Quelltexte, übersetzt im Kontext `content/customtags` des eigenen Katalogs der Bibliothek,
 `share/translations-customtags/<locale>/translation.ts`
-(siehe [die Definitionsreferenz](../../referenz/custom-tag-definition.md)).
+(siehe [die Definitionsreferenz](../../referenz/custom-tag-definition.md)). Die Texte, die die Templates eines Tags
+selbst schreiben, stehen in derselben Datei im Kontext `design/standard/content/datatype/customtag` und zählen mit.
 `.github/scripts/customtag_translations.py` zählt für jede Admin-Sprache (jedes Verzeichnis von
 `share/translations` außer `untranslated` und der Quellsprache `eng-US`) die Texte mit einer Übersetzung, die nicht
 leer ist, nicht als unfertig oder veraltet markiert ist und die Platzhalter der Quelle behält (`%1`, `%name`);

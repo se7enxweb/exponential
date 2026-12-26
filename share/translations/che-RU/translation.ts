@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифрон</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Долахь тегаш</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Хьажа, хьалххе хьажа, лата йе дӀаяйа форматйина йозанан долахь тегаш.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Хьан %number заказ схьаэцна. Цуьнан хаамаш шифр йина Ӏалашбо; чугӀоьртина тӀаьхьа уьш еша: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Латийна</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ДӀаяйина</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Стандартан гуламехь</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Чулацамехь лелош</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Лелош яц</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Муьлхха а хьал</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Долахь тегаш</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Кийчча гӀирс</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Кийчча гӀирс иза цхьана теган атрибутийн маьӀнийн цӀе йолу гулам бу, масала дӀахьедаран блок. Редакторашна иза тегана уллехь карайо; Ӏалашдинчу йозано тег а, цуьнан маьӀнаш а Ӏалашдо, цундела и гӀирс дӀабаккхаро цхьа а йоза ца хуьйцу.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Параметраш:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Массо а сайте тӀекхачар (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Гайта</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Кийчча гӀирсаш (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>%tag тег бен.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Дерриге</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Кийчча гӀирс</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Тег</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>МаьӀнаш</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ДӀаяккха</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Кийчча гӀирс хӀинца а бац.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Кийчча гӀирс тӀетоха я хийца</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Жима элпаш, цифраш, лахара сиз; долуш долу ID хуьйцу.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Билгало</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Дийцар</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Атрибутийн маьӀнаш</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ХӀор могӀанехь цхьа name=value, масала variant=warning. ХӀор маьӀна шен атрибутаца толлу.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Хаьржинчу параметрийн content.ini чохь Ӏалашдо. Цхьа хӀума яздале хьалха хьо хьо вуйла тӀечӀагъде бохуш доьху.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Кийчча гӀирс Ӏалашбе</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Стенаш яздина</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Латийна</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ДӀаяйина</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Дийна хьалххе хьажар</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Сайте тӀекхачаран кепашца а, стилийн таблицашца а гойту. Цхьа а хӀума Ӏалаш ца до.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Дизайн:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ХӀаъ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ХӀан-хӀа</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Теган чуьра йоза</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Хьалххе хьажар гайта</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Серлачу рожехь хьалххе хьажар</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Серла</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Ӏаьржачу рожехь хьалххе хьажар</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Ӏаьржа</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Билгалдаккхар</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Доьзал</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Юха</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Меттиг</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>могӀанехь</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>блок</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>чулаца: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Стандартан гулам</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Арахецарш</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Кхин а иштта Ӏалашдо:</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Бакъо ялаза йолчу меттигехь гойту хӀума</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Тешаме</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Цкъа а цӀан ца йина HTML яздо; иза Ӏалашдан customtag/trusted оьшу.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Атрибут</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Тайпа</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Стандартан</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>оьшуш ду</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Латор а, дӀаяйар а</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ХӀокху параметрашна дӀаяйа</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ХӀокху параметрашна лата</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Классан атрибут</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>пурба делла</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ца луш</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Кхузахь пурба ло</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Кхузахь ма ло</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>МогӀам боцчу классан атрибутана сайтан массо а тег луш ду. Цуьнах цхьа тег ца лахь, цуьнан могӀам сайто луш долчу кхечу тегашца долало.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Хаьржинчу параметрийн content.ini чу INI редактор гӀоьнца яздо, хьо хьо вуйла тӀечӀагъдинчул тӀаьхьа.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Ролаш</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Редакторашна хӀара тег церан цхьана роло бакъо лахь бен ца ло.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Редакторашна муьлха тегаш ло бохург ролаша ца сацадо (сайтан харжам дӀаяйина бу).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Роль</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Политика</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ХӀара тег ло</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Тег: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Цхьана а роллехь customtag политика яц.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Ролаш а, политикаш а</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ХӀокху тегана кийчча гӀирс бац.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Кийчча гӀирсаш урхалле эца</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Лелораш</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count лелор %objects объектехь.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>ТӀаьххьарчу сканехь чулацамехь лелош яц.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Лелоран скан хӀинца а йина яц.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Лелоран отчет</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Макет а, йоза а</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Медиа</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Даьннаш а, чулацам а</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Йохк-эцар а, маркетинг а</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Кхин</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Редактораша йозанан майдане тӀетоха долахь тегийн библиотека. Сайте тӀекхачарна, классан атрибутана я роллана тег лата я дӀаяйа; Ӏалашдина чулацам даима гойту, хийца а мега.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Лелор</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Лаха</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Хьал</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Фильтр</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Доьзалш</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Дерриге (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count тег, %on латийна</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date сканера лелораш.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Тайпа</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Хийцург</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Кхин а %aliases аьлла Ӏалашдо</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>стандартан гулам</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>тешаме</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>бакъо</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>скрипт</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ДӀаяйа</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Лата</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Фильтрца цхьа а тег нийса ца йогӀу.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ХӀокху сайте тӀекхачарна библиотекан тег яц.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Сайтан харжамаш</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Редакторашна луш долу библиотекан тегаш</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Стандартан гулам, кхузахь латийна а, дӀаяйина а тегашца</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Библиотекан массо а тег, кхузахь дӀаяйинарш йоцурш</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Библиотекан цхьа а тег яц</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Редакторашна церан ролаша луш долу тегаш бен ма ло (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Ӏалашде</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Арахецначу чулацамо муьлха долахь тегаш лелайо. Сканна хӀор йозанан хӀинцалера верси доьшу, хӀумма а ца хуьйцу.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ХӀинца скан йе</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>лелор</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>лелийна тегаш</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count йозанах</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ца хаьа</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>лелош ю, амма дӀаяйина</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini чохь билгал ца дина тегаш</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Уьш атта йоза санна гойту: шордар дӀадаьккхина, я цӀе хийцаелла. Алиас я билгалдаккхар тӀетоха. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Лелош ю, амма дӀаяйина</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ӏалашдинарг хӀинца а гойту, хийца а мега; редакторашна керлачу чулацамна и тегаш ца ло бен. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Тегаш</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date скан йина.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Объекташ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag алиас</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>библиотека</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>дӀаяйина</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Чулацамехь долахь тег лелош яц.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Скан хӀинца а яц. ХӀинца скан йе, я ./console exp:customtag:scan --save дӀадоло.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Сайтан харжамаш Ӏалашдина.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Библиотекан хаа йоцу тег.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Сайтана «Библиотекан цхьа а тег яц» хилча, цхьа а тег шеггара лата ца ло. Хьалха стандартан гулам я массо а тег харжа.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag латийна ю.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag дӀаяйина ю.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Чулацам скан бина: %attributes йозанан атрибут, долахь тегийн %uses лелор.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Отчет %file чохь Ӏалаш ца делира.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Лелор</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Классан атрибут харжа.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag тегана %attribute чохь пурба делла.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag тег %attribute чохь кхин ца ло.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Кийчча гӀирс %id дӀабаьккхина.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Кийчча гӀирс %id Ӏалашбина.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Кийчча гӀирсаш</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Цхьа а хӀума ца яздина: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Параметраш хӀетахь иштта яра; цхьа а хӀума ца яздина.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file чу яздина.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Долахь тегаш</translation>
     </message>
 </context>
 </TS>

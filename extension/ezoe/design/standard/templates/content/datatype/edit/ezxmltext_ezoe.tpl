@@ -76,6 +76,12 @@
         {ezcss_require( 'ezoe_customtags.css' )}
     {/if}
 
+    {* ezoe.ini [EditorSettings] CustomTagCatalog: the shared custom tag catalog (exp_customtag_catalog plugin) *}
+    {def $custom_tag_catalog = ezini( 'EditorSettings', 'CustomTagCatalog', 'ezoe.ini',,true() )|ne( 'disabled' )}
+    {if and( $custom_tag_catalog, $plugin_list|contains( 'exp_customtag_catalog' )|not )}
+        {set $plugin_list = $plugin_list|append( 'exp_customtag_catalog' )}
+    {/if}
+
     {foreach $plugin_list as $plugin}
         {set $dependency_js_list = $dependency_js_list|append( concat( 'plugins/', $plugin|trim, '/editor_plugin.js' ))}
     {/foreach}
@@ -139,6 +145,14 @@
         ez_contentobject_id : {$attribute.contentobject_id},
         ez_contentobject_version : {$attribute.version},
         ez_form_token: "@$ezxFormToken@",
+        ez_customtag_catalog : {ldelim}
+            "enabled": {cond( $custom_tag_catalog, 'true', 'false' )},
+            "script": {json_encode( 'javascript/customtags/exp-customtag-catalog.js'|ezdesign( 'no' ) )},
+            "stylesheet": {json_encode( 'stylesheets/customtags/exp-customtag-catalog.css'|ezdesign( 'no' ) )},
+            "preview_stylesheet": {json_encode( 'stylesheets/customtags/exp-customtag-preview.css'|ezdesign( 'no' ) )},
+            "ezjscore_url": {json_encode( '/ezjscore/'|ezurl( 'no' ) )},
+            "slash_insert": {cond( ezini( 'EditorSettings', 'CustomTagSlashInsert', 'ezoe.ini',,true() )|ne( 'disabled' ), 'true', 'false' )}
+        {rdelim},
         spellchecker_rpc_url : {'/ezoe/spellcheck_rpc'|ezurl},
         spellchecker_languages : '{$spell_languages}',
         paste_text_linebreaktype : "br",
@@ -231,7 +245,7 @@
     {* lang and dir="rtl" of a text in a right-to-left content language, nothing for a left-to-right one *}
     {set-block variable=exp_text_attrs}{include uri='design:parts/exp_content_direction.tpl' exp_locale_code=$attribute.language_code}{/set-block}
     <div class="oe-window">
-        <textarea class="box" id="{$attribute_base}_data_text_{$attribute.id}" name="{$attribute_base}_data_text_{$attribute.id}" cols="88" rows="{$editorRow}" aria-label="{$attribute.contentclass_attribute.name|wash}"{$exp_text_attrs}>{$input_handler.input_xml}</textarea>
+        <textarea class="box" id="{$attribute_base}_data_text_{$attribute.id}" name="{$attribute_base}_data_text_{$attribute.id}" cols="88" rows="{$editorRow}" aria-label="{$attribute.contentclass_attribute.name|wash}" data-exp-customtag-field="{concat( $attribute.object.class_identifier, '/', $attribute.contentclass_attribute.identifier )|wash}"{$exp_text_attrs}>{$input_handler.input_xml}</textarea>
     </div>
 
     <div class="block">

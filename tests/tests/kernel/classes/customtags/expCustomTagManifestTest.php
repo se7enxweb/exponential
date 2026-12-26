@@ -154,7 +154,7 @@ class expCustomTagManifestTest extends PHPUnit\Framework\TestCase
         $this->assertIsArray( $committed );
         $current = expCustomTagManifest::fromRegistry( expCustomTagRegistry::instance( eZINI::instance( 'content.ini' ) ), ExponentialSDK::version( true, false, false ) )->toArray();
         $this->assertSame( $current['tags'], $committed['tags'],
-                           "$file is out of date: run ./console exp:customtag:export --labels --output=$file" );
+                           "$file is out of date: run ./console exp:customtag:export --output=$file" );
         $this->assertSame( $current['kernel_version'], $committed['kernel_version'] );
     }
 

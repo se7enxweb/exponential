@@ -70,6 +70,16 @@ class expCustomTagRegistry
         if ( count( self::$instances ) > 16 )
             self::$instances = array();
 
+        // Settings changed in memory (eZINI::setVariable()) are not in the files the signature names: compiled for this
+        // process only, never read from or written to the cache other processes share
+        if ( !empty( $ini->ModifiedBlockValues ) )
+        {
+            $compiled = expCustomTagCompiler::compile( self::blocksOf( $ini ) );
+            $registry = new static( $compiled['index'], null, $compiled['shards'] );
+            $registry->counters['compiled'] = true;
+            return self::$instances[$key] = $registry;
+        }
+
         $signature = self::signature( $ini );
         $directory = self::cacheDirectory() . $signature;
         $index = self::readFile( $directory . '/index.php' );
@@ -647,7 +657,10 @@ class expCustomTagRegistry
 
     /**
      * What decides whether the compiled cache is current: the settings files content.ini is read from (names and
-     * times), the override directories and the compiled structure's revision.
+     * times), the override directories, the compiled structure's revision and the [CustomTagSettings] values as they
+     * are in memory. The last one keeps a list changed at run time (setVariable(), injected settings, a test that
+     * offers three tags) from being compiled under the files' signature, where every later request would read the
+     * short list instead of the one in the files.
      *
      * @param eZINI $ini
      * @return string
@@ -660,17 +673,9 @@ class expCustomTagRegistry
             $path = is_array( $file ) ? reset( $file ) : $file;
             $files[] = $path . '@' . ( is_string( $path ) && file_exists( $path ) ? filemtime( $path ) : 0 );
         }
-        // settings changed in memory (setVariable(): tests, previews) are not in the files: their values are part of
-        // the signature, so such a registry never takes, nor leaves behind, the compiled cache of the files alone
-        $modified = array();
-        foreach ( (array)$ini->ModifiedBlockValues as $block => $variables )
-        {
-            if ( $variables && $ini->hasGroup( $block ) )
-                $modified[$block] = $ini->group( $block );
-        }
-        ksort( $modified );
         return md5( serialize( array( expCustomTagCompiler::REVISION, $ini->FileName, $ini->RootDir, $ini->CacheFile, $files,
-                                      $ini->CacheFile && file_exists( $ini->CacheFile ) ? filemtime( $ini->CacheFile ) : 0, $modified ) ) );
+                                      $ini->CacheFile && file_exists( $ini->CacheFile ) ? filemtime( $ini->CacheFile ) : 0,
+                                      $ini->hasGroup( 'CustomTagSettings' ) ? $ini->group( 'CustomTagSettings' ) : array() ) ) );
     }
 
     /**

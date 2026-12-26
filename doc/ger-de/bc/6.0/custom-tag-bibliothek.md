@@ -54,7 +54,7 @@ beschrieben; diese Seite führt auf, was ein Upgrade ändert.
 | Rollen | erweitert | Neues Modul `customtag`; nichts braucht es, es sei denn, eine Site setzt `LibraryRolePolicy=enabled` oder verwendet einen Tag mit `Trusted=true`. |
 | Caches | erweitert | Neuer Cache unter `var/cache/customtags/`, geleert mit dem INI-Cache. |
 | Konsole | erweitert | Neue Befehle `exp:customtag:create`, `exp:customtag:scan` und `exp:customtag:strings`. |
-| Übersetzungen | erweitert | Die Texte der Bibliothekstags haben einen eigenen Katalog, `share/translations-customtags/<locale>/translation.ts`; die Kataloge der Administration bleiben unverändert. Eine Übersetzung im Kontext `content/customtags` eines normalen Katalogs wird weiter verwendet, wenn der Tag-Katalog sie nicht hat. |
+| Übersetzungen | erweitert | Die Texte der Bibliothekstags und die Texte, die ihre Templates schreiben (Kontext `design/standard/content/datatype/customtag`), haben einen eigenen Katalog, `share/translations-customtags/<locale>/translation.ts`; die Kataloge der Administration bleiben unverändert. Eine Übersetzung im Kontext `content/customtags` eines normalen Katalogs wird weiter verwendet, wenn der Tag-Katalog sie nicht hat. |
 
 Eines wird dargestellt, wo zuvor nichts dargestellt wurde: Die deutschen Tags der Jumper-Erweiterung werden auf einer
 Site, die sie nicht definiert, jetzt über `collapsible_section` dargestellt. Eine Site, die sie definiert, behält ihre
@@ -80,6 +80,15 @@ Neue Schlüssel in `settings/content.ini`, Abschnitt `[CustomTagSettings]`:
 | `AttributeTypeHandlers[]` | leer | Attributtypen aus Erweiterungen. |
 
 Die Schlüssel eines Tag-Abschnitts stehen in der [Entwickleranleitung](../../anleitungen/custom-tags-entwickler.md).
+
+## Der Custom-Tag-Katalog der Editoren
+
+**Custom tag** im Online-Editor (TinyMCE 3, TinyMCE 8, exp_oe_tiptap) öffnet statt des klassischen Dialogs den
+[Custom-Tag-Katalog](../../funktionen/6.0/custom-tag-editoren.md), und `/` am Anfang eines leeren Absatzes öffnet ihn
+ebenfalls. Das Markup, das er schreibt, und damit das gespeicherte XML bleibt gleich. Eine Site, die den klassischen
+Dialog zurückhaben will, setzt `ezoe.ini [EditorSettings] CustomTagCatalog=disabled`; `CustomTagSlashInsert=disabled`
+behält den Katalog ohne Einfügen mit Schrägstrich. Redakteure brauchen keine neue Richtlinie: Die ezjscore-Aufrufe des
+Katalogs (`expcustomtag::*`) prüfen, dass der Benutzer angemeldet ist und Inhalte bearbeiten darf.
 
 ## Einen vorhandenen Tag zum Bibliothekstag machen
 

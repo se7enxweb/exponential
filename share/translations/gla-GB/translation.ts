@@ -15573,6 +15573,14 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
         <source>Encryption</source>
         <translation>Crioptachadh</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagaichean gnàthaichte</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Brabhsaich, ro-sheall agus cuir air no dheth tagaichean gnàthaichte an teacsa bheartaich.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Fhuair sinn an t-òrdugh %number agad. Tha a mhion-fhiosrachadh air a ghleidheadh crioptaichte; leugh e às dèidh clàradh a-steach: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Air a chur air</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Air a chur dheth</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>San t-seata bhunaiteach</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Ga chleachdadh san t-susbaint</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Gun chleachdadh</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Gach staid</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagaichean gnàthaichte</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ro-shuidheachaidhean</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>’S e seata ainmichte de luachan buadha aon taga a th’ ann an ro-shuidheachadh, mar bhogsa rabhaidh. Lorgaidh deasaichean e ri taobh an taga; cumaidh an teacsa glèidhte an taga ’s a luachan, mar sin cha atharraich toirt air falbh ro-shuidheachaidh teacsa sam bith.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Roghainnean aig</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Gach inntrigeadh làraich (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Seall</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ro-shuidheachaidhean (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>An taga %tag a-mhàin.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Na h-uile</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Ro-shuidheachadh</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Taga</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Luachan</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Thoir air falbh</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Chan eil ro-shuidheachadh ann fhathast.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Cuir ris no cuir an àite ro-shuidheachadh</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Aithne</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Litrichean beaga, àireamhan agus fo-loidhnichean; thèid rud ùr an àite aithnichear a tha ann.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Leubail</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Tuairisgeul</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Luachan nam buadhan</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Aon name=value air gach loidhne, mar eisimpleir variant=warning. Thèid gach luach a dhearbhadh a rèir a bhuaidh.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Thèid a shàbhaladh ann an content.ini nan roghainnean a thagh thu. Iarrar ort dearbhadh gur tu a th’ ann mus tèid càil a sgrìobhadh.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Sàbhail an ro-shuidheachadh</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Na chaidh a sgrìobhadh</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Air</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dheth</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Ro-shealladh beò</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Ga shealltainn le teamplaidean is duilleagan stoidhle an inntrigidh làraich. Cha tèid dad a stòradh.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dealbhadh aig</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Tha</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Chan eil</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Teacsa am broinn an taga</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Seall an ro-shealladh</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Ro-shealladh sa mhodh shoilleir</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Soilleir</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Ro-shealladh sa mhodh dhorcha</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dorcha</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Mìneachadh</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Teaghlach</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Bho</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Suidheachadh san teacsa</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>san loidhne</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloca</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>anns a bheil: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Seata bunaiteach</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Às-chuir</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Ga stòradh cuideachd mar</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Aghaidh cead</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Earbsach</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Sgrìobhaidh e HTML amh; feumar customtag/trusted gus a stòradh.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Buadh</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Seòrsa</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Bunaiteach</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>riatanach</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Cuir air is dheth</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Cuir dheth airson nan roghainnean seo</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Cuir air airson nan roghainnean seo</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Buadh clas</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ceadaichte</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>cha tèid a thairgsinn</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Ceadaich an seo</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Na tairg an seo</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Thèid gach taga na làraich a thairgsinn do bhuadh clas gun liosta. Ma nì thu gun taga a thairgsinn ann, tòisichidh a liosta leis na tagaichean eile a tha an làrach a’ tairgsinn.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Thèid a sgrìobhadh ann an content.ini nan roghainnean a thagh thu tro dheasaiche INI, às dèidh dhut dearbhadh gur tu a th’ ann.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Dreuchdan</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Cha tèid an taga seo a thairgsinn do dheasaichean ach nuair a bheir tè de na dreuchdan aca cead air.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Cha cho-dhùin na dreuchdan dè na tagaichean a thèid a thairgsinn do dheasaichean (tha an roghainn airson na làraich dheth).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Dreuchd</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Poileasaidh</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>A’ toirt an taga seo</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Taga: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Chan eil poileasaidh customtag aig dreuchd sam bith.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Dreuchdan is poileasaidhean</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Chan eil ro-shuidheachadh airson an taga seo.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Stiùirich na ro-shuidheachaidhean</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Cleachdaidhean</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count cleachdaidhean ann an %objects oibseactan.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Chan eil e ga chleachdadh ann an susbaint an sganaidh mu dheireadh.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Cha deach sgrùdadh a dhèanamh air cleachdadh fhathast.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Aithisg cleachdaidh</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Co-dhealbhachd is teacsa</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Meadhanan</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Dàta is susbaint</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Malairt is margaidheachd</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Eile</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>An leabharlann de thagaichean gnàthaichte a chuireas deasaichean ann an teacsa beartach. Cuir taga air no dheth airson inntrigeadh làraich, buadh clas no dreuchd; thèid susbaint glèidhte a shealltainn an-còmhnaidh agus gabhaidh a deasachadh fhathast.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Cleachdadh</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Lorg</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Criathraich</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Teaghlaichean</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Na h-uile (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count tagaichean, %on air</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Cleachdaidhean bhon sganadh air %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Gnè</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Suidse</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Ga stòradh cuideachd mar %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>seata bunaiteach</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>earbsach</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>cead</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>sgriobt</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Cuir dheth</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Cuir air</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Chan eil taga sam bith a’ freagairt ris a’ chriathrag.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Chan eil taga leabharlainne aig an inntrigeadh làraich seo.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Roghainnean airson na làraich</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Tagaichean leabharlainne a thèid a thairgsinn do dheasaichean</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>An seata bunaiteach taghte, leis na tagaichean a chaidh a chur air is dheth an seo</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Gach taga leabharlainne, ach na tagaichean a chaidh a chur dheth an seo</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Gun taga leabharlainne</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Na tairg do dheasaichean ach na tagaichean a cheadaicheas na dreuchdan aca (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sàbhail</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Dè na tagaichean gnàthaichte a chleachdas an t-susbaint fhoillsichte. Leughaidh an sganadh an tionndadh làithreach de gach teacsa beartach is chan atharraich e dad.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Sgan a-nis</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>cleachdaidhean</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>tagaichean gan cleachdadh</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>à %count teacsaichean beartach</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>neo-aithnichte</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>gan cleachdadh ach dheth</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Tagaichean nach eil content.ini a’ mìneachadh</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Thèid an sealltainn mar theacsa lom: leudachan a chaidh a thoirt air falbh, no ainm a dh’atharraich. Cuir alias no am mìneachadh ris. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Gan cleachdadh ach dheth</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Thèid na tha glèidhte a shealltainn fhathast agus gabhaidh a dheasachadh; dìreach cha tèid na tagaichean seo a thairgsinn do dheasaichean airson susbaint ùr tuilleadh. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Tagaichean</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Air a sganadh %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Oibseactan</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias de %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>leabharlann</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>dheth</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Chan eil an t-susbaint a’ cleachdadh taga gnàthaichte sam bith.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Gun sganadh fhathast. Sgan a-nis, no ruith ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Chaidh na roghainnean airson na làraich a shàbhaladh.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Taga leabharlainne neo-aithnichte.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Le “Gun taga leabharlainne” airson na làraich cha ghabh taga sam bith a chur air leis fhèin. Tagh an seata bunaiteach no gach taga an toiseach.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>Tha %tag air.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>Tha %tag dheth.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Chaidh an t-susbaint a sganadh: %attributes buadhan teacsa bheartaich, %uses cleachdaidhean de thagaichean gnàthaichte.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Cha do ghabh an aithisg a chumail ann am %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Ìre cleachdaidh</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Tagh buadh clas.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>Tha %tag ceadaichte ann an %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>Chan eil %tag ga thairgsinn ann an %attribute tuilleadh.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Chaidh an ro-shuidheachadh %id a thoirt air falbh.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Chaidh an ro-shuidheachadh %id a shàbhaladh.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ro-shuidheachaidhean</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Cha deach dad a sgrìobhadh: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Bha na roghainnean ag ràdh sin mu thràth; cha deach dad a sgrìobhadh.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Sgrìobhte ann am %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagaichean gnàthaichte</translation>
     </message>
 </context>
 </TS>

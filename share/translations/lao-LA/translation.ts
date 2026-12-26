@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ການເຂົ້າລະຫັດ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ແທັກກຳນົດເອງ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ເອີ້ນເບິ່ງ, ເບິ່ງຕົວຢ່າງ ແລະ ເປີດ ຫຼື ປິດແທັກກຳນົດເອງຂອງຂໍ້ຄວາມຈັດຮູບແບບ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>ໄດ້ຮັບຄຳສັ່ງຊື້ %number ຂອງທ່ານແລ້ວ. ລາຍລະອຽດຖືກເກັບແບບເຂົ້າລະຫັດ; ອ່ານໄດ້ຫຼັງຈາກເຂົ້າສູ່ລະບົບ: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>ໄດ້ເປີດແລ້ວ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ໄດ້ປິດແລ້ວ</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>ຢູ່ໃນຊຸດເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>ໃຊ້ໃນເນື້ອຫາ</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>ບໍ່ໄດ້ໃຊ້</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>ທຸກສະພາວະ</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ແທັກກຳນົດເອງ</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ຄ່າຕັ້ງລ່ວງໜ້າ</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ຄ່າຕັ້ງລ່ວງໜ້າແມ່ນຊຸດຄ່າຄຸນລັກສະນະຂອງແທັກໜຶ່ງທີ່ມີຊື່ ເຊັ່ນ ກ່ອງຄຳເຕືອນ. ຜູ້ແກ້ໄຂຈະພົບມັນຢູ່ຂ້າງແທັກ; ຂໍ້ຄວາມທີ່ບັນທຶກໄວ້ຍັງຮັກສາແທັກ ແລະ ຄ່າຂອງມັນ ດັ່ງນັ້ນການເອົາຄ່າຕັ້ງລ່ວງໜ້າອອກຈຶ່ງບໍ່ປ່ຽນຂໍ້ຄວາມໃດ.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>ການຕັ້ງຄ່າຂອງ</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>ທຸກການເຂົ້າເຖິງໄຊ (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>ສະແດງ</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ຄ່າຕັ້ງລ່ວງໜ້າ (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>ສະເພາະແທັກ %tag ເທົ່ານັ້ນ.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ຄ່າຕັ້ງລ່ວງໜ້າໜຶ່ງ</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ແທັກ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ຄ່າຕ່າງໆ</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>ເອົາອອກ</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>ຍັງບໍ່ມີຄ່າຕັ້ງລ່ວງໜ້າ.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>ເພີ່ມ ຫຼື ແທນທີ່ຄ່າຕັ້ງລ່ວງໜ້າ</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ລະຫັດ</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>ຕົວອັກສອນນ້ອຍ, ຕົວເລກ ແລະ ຂີດກ້ອງ; ລະຫັດທີ່ມີຢູ່ແລ້ວຈະຖືກແທນທີ່.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ປ້າຍຊື່</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>ຄຳອະທິບາຍ</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>ຄ່າຄຸນລັກສະນະ</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>ໜຶ່ງ name=value ຕໍ່ແຖວ, ຕົວຢ່າງ variant=warning. ແຕ່ລະຄ່າຈະຖືກກວດກັບຄຸນລັກສະນະຂອງມັນ.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>ບັນທຶກໃນ content.ini ຂອງການຕັ້ງຄ່າທີ່ເລືອກ. ທ່ານຈະຖືກຖາມໃຫ້ຢືນຢັນວ່າແມ່ນທ່ານ ກ່ອນຂຽນສິ່ງໃດ.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>ບັນທຶກຄ່າຕັ້ງລ່ວງໜ້າ</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>ສິ່ງທີ່ໄດ້ຂຽນ</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>ເປີດ</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ປິດ</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>ຕົວຢ່າງສົດ</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>ສະແດງຜົນດ້ວຍແມ່ແບບ ແລະ ແຜ່ນຮູບແບບຂອງການເຂົ້າເຖິງໄຊ. ບໍ່ມີຫຍັງຖືກເກັບໄວ້.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ດີໄຊຂອງ</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ແມ່ນແລ້ວ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>ບໍ່</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ຂໍ້ຄວາມພາຍໃນແທັກ</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>ສະແດງຕົວຢ່າງໃຫ້ເບິ່ງ</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>ຕົວຢ່າງໃນໂໝດແຈ້ງ</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ແຈ້ງ</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>ຕົວຢ່າງໃນໂໝດມືດ</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>ມືດ</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>ນິຍາມ</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ຕະກູນ</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>ຕັ້ງແຕ່</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>ການຈັດວາງ</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ໃນແຖວ</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ບລັອກ</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ບັນຈຸ: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ຊຸດເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>ຜົນອອກ</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>ເກັບເປັນຊື່ນີ້ນຳ</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>ໜ້າບັງຂໍຄວາມຍິນຍອມ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>ເຊື່ອຖືໄດ້</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>ຂຽນ HTML ດິບ; ການເກັບມັນຕ້ອງມີ customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>ຄຸນລັກສະນະ</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>ປະເພດ</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ຄ່າເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>ຈຳເປັນ</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>ເປີດ ແລະ ປິດ</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>ປິດສຳລັບການຕັ້ງຄ່ານີ້</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>ເປີດສຳລັບການຕັ້ງຄ່ານີ້</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>ຄຸນລັກສະນະຂອງຄລາສ</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ອະນຸຍາດແລ້ວ</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ບໍ່ໄດ້ສະເໜີ</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>ອະນຸຍາດຢູ່ນີ້</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>ຢ່າສະເໜີຢູ່ນີ້</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>ຄຸນລັກສະນະຂອງຄລາສທີ່ບໍ່ມີລາຍການ ຈະໄດ້ຮັບທຸກແທັກຂອງໄຊ. ການບໍ່ສະເໜີແທັກໃນນັ້ນ ຈະເລີ່ມລາຍການຂອງມັນດ້ວຍແທັກອື່ນທີ່ໄຊສະເໜີ.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>ໄດ້ຂຽນໃສ່ content.ini ຂອງການຕັ້ງຄ່າທີ່ເລືອກ ຜ່ານຕົວແກ້ໄຂ INI ຫຼັງຈາກທ່ານຢືນຢັນວ່າແມ່ນທ່ານ.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ບົດບາດຕ່າງໆ</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>ຜູ້ແກ້ໄຂຈະໄດ້ຮັບແທັກນີ້ ກໍຕໍ່ເມື່ອບົດບາດໜຶ່ງຂອງເຂົາອະນຸຍາດ.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>ບົດບາດບໍ່ໄດ້ກຳນົດວ່າແທັກໃດຈະສະເໜີໃຫ້ຜູ້ແກ້ໄຂ (ຕົວເລືອກນີ້ຂອງໄຊຖືກປິດ).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ບົດບາດ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>ນະໂຍບາຍ</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ອະນຸຍາດແທັກນີ້</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ແທັກ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ບໍ່ມີບົດບາດໃດມີນະໂຍບາຍ customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ບົດບາດ ແລະ ນະໂຍບາຍ</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ບໍ່ມີຄ່າຕັ້ງລ່ວງໜ້າສຳລັບແທັກນີ້.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>ຈັດການຄ່າຕັ້ງລ່ວງໜ້າ</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>ການນຳໃຊ້</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>ໃຊ້ %count ຄັ້ງ ໃນ %objects ອອບເຈັກ.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>ບໍ່ໄດ້ໃຊ້ໃນເນື້ອຫາຂອງການສະແກນຄັ້ງລ່າສຸດ.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>ຍັງບໍ່ໄດ້ສະແກນການນຳໃຊ້.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>ລາຍງານການນຳໃຊ້</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>ໂຄງຮ່າງ ແລະ ຂໍ້ຄວາມ</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>ສື່</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>ຂໍ້ມູນ ແລະ ເນື້ອຫາ</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>ການຄ້າ ແລະ ການຕະຫຼາດ</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>ອື່ນໆ</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>ຄັງແທັກກຳນົດເອງທີ່ຜູ້ແກ້ໄຂແຊກໃສ່ຂໍ້ຄວາມຈັດຮູບແບບ. ເປີດ ຫຼື ປິດແທັກສຳລັບການເຂົ້າເຖິງໄຊ, ຄຸນລັກສະນະຂອງຄລາສ ຫຼື ບົດບາດ; ເນື້ອຫາທີ່ເກັບໄວ້ຍັງສະແດງຜົນ ແລະ ແກ້ໄຂໄດ້ສະເໝີ.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ວິທີໃຊ້</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>ຄົ້ນຫາ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>ສະພາວະ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>ຕົວກັ່ນຕອງ</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ຕະກູນທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>ທັງໝົດ (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count ແທັກ, ເປີດຢູ່ %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>ການນຳໃຊ້ຈາກການສະແກນວັນທີ %date .</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>ຊະນິດ</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>ສະວິດ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>ເກັບເປັນ %aliases ນຳ</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ຊຸດເລີ່ມຕົ້ນ</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>ເຊື່ອຖືໄດ້</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ຄວາມຍິນຍອມ</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>ສະຄຣິບ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ປິດໄວ້</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ເປີດໃຊ້</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ບໍ່ມີແທັກກົງກັບຕົວກັ່ນຕອງ.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ການເຂົ້າເຖິງໄຊນີ້ບໍ່ມີແທັກຈາກຄັງ.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>ຕົວເລືອກສຳລັບໄຊ</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>ແທັກຈາກຄັງທີ່ສະເໜີໃຫ້ຜູ້ແກ້ໄຂ</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>ຊຸດເລີ່ມຕົ້ນທີ່ຄັດເລືອກ ພ້ອມແທັກທີ່ເປີດ ແລະ ປິດຢູ່ນີ້</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>ທຸກແທັກຈາກຄັງ ຍົກເວັ້ນແທັກທີ່ປິດຢູ່ນີ້</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>ບໍ່ມີແທັກຈາກຄັງ</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>ສະເໜີໃຫ້ຜູ້ແກ້ໄຂສະເພາະແທັກທີ່ບົດບາດຂອງເຂົາອະນຸຍາດ (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>ບັນທຶກ</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ເນື້ອຫາທີ່ເຜີຍແຜ່ໃຊ້ແທັກກຳນົດເອງໃດ. ການສະແກນອ່ານເວີຊັນປັດຈຸບັນຂອງທຸກຂໍ້ຄວາມຈັດຮູບແບບ ແລະ ບໍ່ປ່ຽນຫຍັງ.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ສະແກນດຽວນີ້</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>ຄັ້ງທີ່ໃຊ້</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>ແທັກທີ່ໃຊ້</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>ຈາກ %count ຂໍ້ຄວາມຈັດຮູບແບບ</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>ບໍ່ຮູ້ຈັກ</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>ໃຊ້ຢູ່ແຕ່ຖືກປິດ</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>ແທັກທີ່ content.ini ບໍ່ໄດ້ນິຍາມ</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>ພວກມັນສະແດງເປັນຂໍ້ຄວາມທຳມະດາ: ສ່ວນຂະຫຍາຍຖືກເອົາອອກ ຫຼື ຊື່ຖືກປ່ຽນ. ເພີ່ມຊື່ແທນ ຫຼື ນິຍາມ. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>ໃຊ້ຢູ່ ແຕ່ຖືກປິດ</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ສິ່ງທີ່ເກັບໄວ້ຍັງສະແດງຜົນ ແລະ ແກ້ໄຂໄດ້; ພຽງແຕ່ບໍ່ສະເໜີແທັກເຫຼົ່ານີ້ໃຫ້ຜູ້ແກ້ໄຂສຳລັບເນື້ອຫາໃໝ່ອີກ. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ແທັກທັງໝົດ</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>ສະແກນວັນທີ %date .</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ອອບເຈັກ</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>ຊື່ແທນຂອງ %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>ຄັງ</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ຖືກປິດ</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>ເນື້ອຫາບໍ່ໄດ້ໃຊ້ແທັກກຳນົດເອງໃດ.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>ຍັງບໍ່ໄດ້ສະແກນ. ສະແກນດຽວນີ້ ຫຼື ດຳເນີນການ ./console exp:customtag:scan --save .</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>ໄດ້ບັນທຶກຕົວເລືອກສຳລັບໄຊແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>ແທັກຈາກຄັງທີ່ບໍ່ຮູ້ຈັກ.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>ເມື່ອໄຊເລືອກ "ບໍ່ມີແທັກຈາກຄັງ" ຈະເປີດແທັກດຽວບໍ່ໄດ້. ເລືອກຊຸດເລີ່ມຕົ້ນ ຫຼື ທຸກແທັກກ່ອນ.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>ເປີດ %tag ແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>ປິດ %tag ແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>ໄດ້ສະແກນເນື້ອຫາ: %attributes ຄຸນລັກສະນະຂໍ້ຄວາມຈັດຮູບແບບ, ໃຊ້ແທັກກຳນົດເອງ %uses ຄັ້ງ.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>ບໍ່ສາມາດເກັບລາຍງານໄວ້ໃນ %file ໄດ້.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>ການໃຊ້ງານ</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>ເລືອກຄຸນລັກສະນະຂອງຄລາສ.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag ໄດ້ຮັບອະນຸຍາດໃນ %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ບໍ່ສະເໜີໃນ %attribute ອີກແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>ໄດ້ເອົາຄ່າຕັ້ງລ່ວງໜ້າ %id ອອກແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>ໄດ້ບັນທຶກຄ່າຕັ້ງລ່ວງໜ້າ %id ແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ຄ່າຕັ້ງລ່ວງໜ້າ</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>ບໍ່ໄດ້ຂຽນຫຍັງ: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ການຕັ້ງຄ່າເປັນແບບນັ້ນຢູ່ແລ້ວ; ບໍ່ໄດ້ຂຽນຫຍັງ.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done ຂຽນໃສ່ %file ແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ແທັກກຳນົດເອງ</translation>
     </message>
 </context>
 </TS>

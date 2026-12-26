@@ -51,7 +51,7 @@ what an upgrade changes.
 | Roles | extended | New module `customtag`; nothing needs it unless a site switches `LibraryRolePolicy=enabled` or uses a `Trusted=true` tag. |
 | Caches | extended | New cache below `var/cache/customtags/`, cleared with the INI cache. |
 | Console | extended | New commands `exp:customtag:create`, `exp:customtag:scan` and `exp:customtag:strings`. |
-| Translations | extended | The strings of library tags have their own catalogue, `share/translations-customtags/<locale>/translation.ts`; the administration's catalogues are unchanged. A translation in context `content/customtags` of a regular catalogue is still used when the tag catalogue lacks it. |
+| Translations | extended | The strings of library tags, and the texts their templates write (context `design/standard/content/datatype/customtag`), have their own catalogue, `share/translations-customtags/<locale>/translation.ts`; the administration's catalogues are unchanged. A translation in context `content/customtags` of a regular catalogue is still used when the tag catalogue lacks it. |
 
 One thing renders where it rendered nothing before: the Jumper extension's German tags on a site that does not
 define them now render through `collapsible_section`. A site that defines them keeps its own output.
@@ -76,6 +76,15 @@ New keys in `settings/content.ini`, section `[CustomTagSettings]`:
 | `AttributeTypeHandlers[]` | empty | Attribute types added by extensions. |
 
 The keys of a tag section are listed in the [developer guide](../../guides/custom-tags-developer.md).
+
+## The editors' custom tag catalog
+
+**Custom tag** in the Online Editor (TinyMCE 3, TinyMCE 8, exp_oe_tiptap) opens the
+[custom tag catalog](../../features/6.0/custom-tag-editors.md) instead of the classic dialog, and `/` at the start of
+an empty paragraph opens it too. The markup it writes, and so the stored XML, is the same. A site that wants the classic
+dialog back sets `ezoe.ini [EditorSettings] CustomTagCatalog=disabled`; `CustomTagSlashInsert=disabled` keeps the
+catalog without slash insert. Editors need no new policy: the catalog's ezjscore calls (`expcustomtag::*`) check that
+the user is signed in and may edit content.
 
 ## Making an existing tag a library tag
 

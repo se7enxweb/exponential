@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>کۆدکردن</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>تاگە تایبەتەکان</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>تاگە تایبەتەکانی دەقی دەوڵەمەند بگەڕێ، پێشبینینیان بکە و چالاک یان ناچالاکیان بکە.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>داواکارییەکەتان %number وەرگیرا. وردەکارییەکانی بە کۆدکراوی هەڵدەگیرێن؛ دوای چوونەژوورەوە بیانخوێننەوە: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>چالاک کراوە</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ناچالاک کراوە</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>لە کۆمەڵەی بنەڕەتدا</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>لە ناوەڕۆکدا بەکارهاتووە</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>بەکارنەهاتووە</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>هەموو دۆخەکان</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>تاگە تایبەتەکان</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ڕێکخستنە ئامادەکان</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>ڕێکخستنی ئامادە کۆمەڵەیەکی ناودارە لە بەهای تایبەتمەندییەکانی یەک تاگ، وەک سندوقی ئاگادارکردنەوە. دەستکاریکەران لە تەنیشت تاگەکە دەیدۆزنەوە؛ دەقە پاشەکەوتکراوەکە تاگ و بەهاکانی دەپارێزێت، بۆیە لابردنی ڕێکخستنی ئامادە هیچ دەقێک ناگۆڕێت.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>ڕێکخستنەکانی</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>هەموو دەستگەیشتنێکی ماڵپەڕ (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>پیشاندان</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>ڕێکخستنە ئامادەکان (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>تەنها تاگی %tag .</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>هەموو</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>ڕێکخستنی ئامادە</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>تاگ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>بەهاکان</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>لابردن</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>هێشتا هیچ ڕێکخستنێکی ئامادە نییە.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>زیادکردن یان جێگرتنەوەی ڕێکخستنی ئامادە</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ناسنامە</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>پیتی بچووک، ژمارە و هێڵی ژێرەوە؛ ناسنامەی هەبوو دەگۆڕدرێت.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>ناونیشان</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>وەسف</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>بەهای تایبەتمەندییەکان</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>یەک name=value لە هەر دێڕێکدا، بۆ نموونە variant=warning . هەر بەهایەک لەگەڵ تایبەتمەندییەکەی دەپشکنرێت.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>لە content.ini ی ڕێکخستنە هەڵبژێردراوەکان پاشەکەوت دەکرێت. پێش نووسینی هەر شتێک داوات لێ دەکرێت بسەلمێنیت کە خۆتی.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>پاشەکەوتکردنی ڕێکخستنی ئامادە</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>چی نووسرا</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>چالاک</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>ناچالاک</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>پێشبینینی زیندوو</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>بە قاڵب و پەڕەی شێوازی دەستگەیشتنی ماڵپەڕەکە دروست دەکرێت. هیچ شتێک پاشەکەوت ناکرێت.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>دیزاینی</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>بەڵێ</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>نەخێر</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>دەقی ناو تاگەکە</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>پێشبینینەکە پیشان بدە</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>پێشبینین لە دۆخی ڕووناک</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>ڕووناک</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>پێشبینین لە دۆخی تاریک</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>تاریک</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>پێناسە</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>خێزان</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>لە کاتی</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>شوێنی دانان</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>ناو دێڕ</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>بلۆک</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>لەخۆ دەگرێت: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>کۆمەڵەی بنەڕەت</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>دەرچووەکان</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>هەروەها پاشەکەوت دەکرێت وەک</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>ڕووکاری ڕەزامەندی</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>متمانەپێکراو</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>HTML ی خاو دەنووسێت؛ پاشەکەوتکردنی پێویستی بە customtag/trusted هەیە.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>تایبەتمەندی</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>جۆر</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>بنەڕەت</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>پێویستە</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>چالاک و ناچالاککردن</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>بۆ ئەم ڕێکخستنانە ناچالاکی بکە</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>بۆ ئەم ڕێکخستنانە چالاکی بکە</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>تایبەتمەندیی پۆل</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>ڕێگەپێدراو</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>پێشکەش ناکرێت</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>لێرە ڕێگە بدە</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>لێرە پێشکەشی مەکە</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>تایبەتمەندییەکی پۆل بەبێ لیست هەموو تاگەکانی ماڵپەڕی پێشکەش دەکرێت. پێشکەشنەکردنی تاگێک تێیدا لیستەکەی بە تاگەکانی تری ماڵپەڕ دەست پێ دەکات.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>دوای ئەوەی سەلماندت کە خۆتی، لە ڕێگەی دەستکاریکەری INI لە content.ini ی ڕێکخستنە هەڵبژێردراوەکان دەنووسرێت.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ڕۆڵەکان</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>دەستکاریکەران تەنها کاتێک ئەم تاگەیان پێشکەش دەکرێت کە یەکێک لە ڕۆڵەکانیان ڕێگەی پێ بدات.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>ڕۆڵەکان بڕیار نادەن کام تاگ پێشکەشی دەستکاریکەران بکرێت (هەڵبژاردەی ماڵپەڕەکە ناچالاکە).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ڕۆڵ</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>سیاسەت</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ڕێگە بەم تاگە دەدات</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>تاگ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>هیچ ڕۆڵێک سیاسەتی customtag ی نییە.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ڕۆڵ و سیاسەتەکان</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>هیچ ڕێکخستنێکی ئامادە بۆ ئەم تاگە نییە.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>بەڕێوەبردنی ڕێکخستنە ئامادەکان</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>بەکارهێنانەکان</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count بەکارهێنان لە %objects ئۆبجێکتدا.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>لە ناوەڕۆکی دوایین پشکنیندا بەکارنەهاتووە.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>هێشتا پشکنینی بەکارهێنان نەکراوە.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>ڕاپۆرتی بەکارهێنان</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>داڕشتن و دەق</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>میدیا</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>داتا و ناوەڕۆک</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>بازرگانی و بازاڕکردن</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>هی تر</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>کتێبخانەی تاگە تایبەتەکان کە دەستکاریکەران دەیخەنە ناو دەقی دەوڵەمەندەوە. تاگێک بۆ دەستگەیشتنی ماڵپەڕ، تایبەتمەندیی پۆل یان ڕۆڵ چالاک یان ناچالاک بکە؛ ناوەڕۆکی پاشەکەوتکراو هەمیشە پیشان دەدرێت و دەستکاریکراو دەمێنێتەوە.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>بەکارهێنان</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>گەڕان</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>دۆخ</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>پاڵاوتن</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>خێزانەکان</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>هەموو (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count تاگ، %on چالاککراو</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>بەکارهێنانەکان لە پشکنینی %date .</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>چەشن</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>سویچ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>هەروەها وەک %aliases پاشەکەوت دەکرێت</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>کۆمەڵەی بنەڕەت</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>متمانەپێکراو</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>ڕەزامەندی</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>سکریپت</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ناچالاککردن</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>چالاککردن</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>هیچ تاگێک لەگەڵ پاڵاوتنەکە ناگونجێت.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>ئەم دەستگەیشتنەی ماڵپەڕ هیچ تاگێکی کتێبخانەی نییە.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>هەڵبژاردەکان بۆ ماڵپەڕ</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>تاگەکانی کتێبخانە کە پێشکەشی دەستکاریکەران دەکرێن</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>کۆمەڵەی بنەڕەتی هەڵبژێردراو، لەگەڵ ئەو تاگانەی لێرە چالاک و ناچالاک کراون</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>هەموو تاگەکانی کتێبخانە، بێجگە لەوانەی لێرە ناچالاک کراون</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>هیچ تاگێکی کتێبخانە نا</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>تەنها ئەو تاگانە پێشکەشی دەستکاریکەران بکە کە ڕۆڵەکانیان ڕێگەی پێ دەدەن (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>پاشەکەوتکردن</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ناوەڕۆکی بڵاوکراوە کام تاگە تایبەتانە بەکاردەهێنێت. پشکنینەکە وەشانی ئێستای هەر دەقێکی دەوڵەمەند دەخوێنێتەوە و هیچ ناگۆڕێت.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>ئێستا بپشکنە</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>بەکارهێنان</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>تاگی بەکارهاتوو</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>لە %count دەقی دەوڵەمەند</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>نەناسراو</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>بەکارهاتووە بەڵام ناچالاکە</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>تاگانێک کە content.ini پێناسەی نەکردوون</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>وەک دەقی سادە پیشان دەدرێن: پێوەکراوێک لابراوە، یان ناوێک گۆڕاوە. ناوی نازناو یان پێناسەکە زیاد بکە. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>بەکارهاتووە بەڵام ناچالاکە</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>ئەوەی پاشەکەوتکراوە هێشتا پیشان دەدرێت و دەستکاری دەکرێت؛ تەنها ئەم تاگانە بۆ ناوەڕۆکی نوێ چیتر پێشکەشی دەستکاریکەران ناکرێن. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>تاگەکان</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>پشکنرا لە %date .</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>ئۆبجێکتەکان</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>نازناوی %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>کتێبخانە</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>ناچالاک کراو</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>ناوەڕۆکەکە هیچ تاگێکی تایبەت بەکارناهێنێت.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>هێشتا پشکنین نەکراوە. ئێستا بپشکنە، یان ./console exp:customtag:scan --save جێبەجێ بکە.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>هەڵبژاردەکانی ماڵپەڕ پاشەکەوت کران.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>تاگی کتێبخانەی نەناسراو.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>کاتێک «هیچ تاگێکی کتێبخانە نا» بۆ ماڵپەڕ دیاریکراوە، ناتوانرێت تاگێک بە تەنیا چالاک بکرێت. سەرەتا کۆمەڵەی بنەڕەت یان هەموو تاگەکان هەڵبژێرە.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag چالاک کرا.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag ناچالاک کرا.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>ناوەڕۆک پشکنرا: %attributes تایبەتمەندیی دەقی دەوڵەمەند، %uses بەکارهێنانی تاگە تایبەتەکان.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>نەتوانرا ڕاپۆرتەکە لە %file هەڵبگیرێت.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>بەکارهێنان</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>تایبەتمەندیی پۆلێک هەڵبژێرە.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag لە %attribute ڕێگەپێدراوە.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag چیتر لە %attribute پێشکەش ناکرێت.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>ڕێکخستنی ئامادەی %id لابرا.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>ڕێکخستنی ئامادەی %id پاشەکەوت کرا.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>ڕێکخستنە ئامادەکان</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>هیچ شتێک نەنووسرا: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>ڕێکخستنەکان پێشتر هەر وایان دەوت؛ هیچ شتێک نەنووسرا.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done نووسرا لە %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>تاگە تایبەتەکان</translation>
     </message>
 </context>
 </TS>

@@ -15573,6 +15573,14 @@ Chenjerai: Mapakeji acho haazobviswi pakuiswa.</translation>
         <source>Encryption</source>
         <translation>Kuvanza</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ma tegi ako</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Tarisa, ona pachine nguva uye batidza kana kudzima ma tegi ako ezvinyorwa zvakapfuma.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Odha yako %number yagamuchirwa. Ruzivo rwayo rwakachengetwa rwakavanzwa; ruverenge mushure mekupinda: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Yakabatidzwa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Yakadzimwa</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Iri muboka rakazvajairwa</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Inoshandiswa muzvirimo</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Haishandiswi</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Mamiriro ese</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ma tegi ako</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Zvakagadziriswa</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Chakagadziriswa pachine nguva iboka rakapiwa zita rekukosha kwehunhu hwetegi imwe, sebhokisi reyambiro. Vagadziri vanozviwana padivi petegi; zvinyorwa zvakachengetwa zvinoramba zvine tegi nekukosha kwayo, saka kubvisa chakagadziriswa hakushanduri zvinyorwa.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Zvigadziriso zva</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Nzira dzese dzekupinda pasaiti (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Ratidza</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Zvakagadziriswa (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Tegi %tag chete.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zvese</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Chakagadziriswa</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Tegi</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Kukosha</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Bvisa</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Hapasati pane chakagadziriswa.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Wedzera kana kutsiva chakagadziriswa</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>Zitaropa</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Mabhii madiki, manhamba nemitsetse yepasi; zitaropa riripo rinotsiviwa.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Chiratidzo</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Tsananguro</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Kukosha kwehunhu</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>name=value imwe pamutsetse, somuenzaniso variant=warning. Kukosha kwega kwega kunotariswa nehunhu hwako.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Zvinochengetwa mu content.ini yezvigadziriso zvasarudzwa. Unokumbirwa kusimbisa kuti ndiwe chinhu chisati chanyorwa.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Chengeta chakagadziriswa</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Zvakanyorwa</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Batidza</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Dzima</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Ongororo mhenyu</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Zvaratidzwa nematembureti nemashiti estaira enzira yekupinda pasaiti. Hapana chinochengetwa.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Dhizaini ya</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Hongu</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Kwete</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Zvinyorwa zviri mukati metegi</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Ratidza ongororo</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Ongororo mumamiriro akajeka</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Chiedza</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Ongororo mumamiriro erima</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Rima</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Tsanangudzo</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Mhuri</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Kubvira</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Paanoiswa</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>mumutsetse</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bhuroka</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>ine: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Boka rakazvajairwa</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Zvinobuda</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Inochengetwawo se</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Chivharo chemvumo</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Inovimbwa nayo</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Inonyora HTML isina kugadziriswa; kuichengeta kunoda customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Hunhu</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Rudzi</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Zvakajairwa</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>inodiwa</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Batidza nekudzima</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Dzima pazvigadziriso izvi</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Batidza pazvigadziriso izvi</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Hunhu hwekirasi</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>inobvumidzwa</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>haipiwi</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Bvumidza pano</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Usapa pano</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Hunhu hwekirasi husina rondedzero hunopiwa mategi ese esaiti. Kusapa tegi imwe pahuri kunotanga rondedzero yaho nemamwe mategi anopiwa nesaiti.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Zvakanyorwa mu content.ini yezvigadziriso zvasarudzwa nechishandiso cheINI, mushure mekunge wasimbisa kuti ndiwe.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Zvinzvimbo</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Vagadziri vanopiwa tegi iyi chete kana chimwe chezvinzvimbo zvavo chichivapa.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Zvinzvimbo hazvisarudzi mategi anopiwa vagadziri (sarudzo yesaiti yakadzimwa).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Chinzvimbo</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Mutemo</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Inopa tegi iyi</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Tegi: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Hapana chinzvimbo chine mutemo we customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Zvinzvimbo nemitemo</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Hapana chakagadziriswa chetegi iyi.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Tarisira zvakagadziriswa</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Kushandiswa</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>Kushandiswa %count muzvinhu %objects .</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Haina kushandiswa muzvirimo pakuongorora kwekupedzisira.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Hapasati paongororwa kushandiswa.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Mushumo wekushandiswa</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Marongerwo nezvinyorwa</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Midhiya</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Data nezvirimo</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Zvekutengeserana nekushambadza</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Zvimwe</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Raibhurari yemategi ako anoiswa nevagadziri muzvinyorwa zvakapfuma. Batidza kana kudzima tegi panzira yekupinda pasaiti, hunhu hwekirasi kana chinzvimbo; zvirimo zvakachengetwa zvinogara zvichiratidzwa uye zvichigadziriswa.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Mashandisirwo</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Tsvaga</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Mamiriro</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sefa</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Mhuri dzacho</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Zvese (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>Mategi %count, %on akabatidzwa</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Kushandiswa kubva pakuongorora kwa %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Mhando</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Suwichi</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Inochengetwawo se %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>boka rakazvajairwa</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>inovimbwa</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>mvumo</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>sikiripiti</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Dzima izvozvi</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Batidza izvozvi</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Hapana tegi inoenderana nesefa.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Nzira iyi yekupinda pasaiti haina tegi yeraibhurari.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Sarudzo dzesaiti</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Mategi eraibhurari anopiwa vagadziri</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Boka rakazvajairwa rakasarudzwa, nemategi akabatidzwa nekudzimwa pano</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Mategi ese eraibhurari, kunze kweakadzimwa pano</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Hapana tegi yeraibhurari</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Ipa vagadziri mategi avanopiwa nezvinzvimbo zvavo chete (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Chengeta</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Ma tegi ako api anoshandiswa nezvirimo zvakaburitswa. Kuongorora kunoverenga vhezheni yazvino yezvinyorwa zvese zvakapfuma uye hakushanduri chinhu.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Ongorora izvozvi</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>kushandiswa</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>mategi ashandiswa</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>pazvinyorwa zvakapfuma %count</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>hazvizivikanwi</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>inoshandiswa asi yakadzimwa</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Mategi asingatsanangurwi ne content.ini</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Anoratidzwa sezvinyorwa zvisina kugadzirwa: chiwedzero chakabviswa, kana zita rakashanduka. Wedzera rimwe zita kana tsanangudzo. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Inoshandiswa asi yakadzimwa</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Zvakachengetwa zvinoramba zvichiratidzwa uye zvichigadziriswa; vagadziri havachapiwi mategi aya pazvirimo zvitsva chete. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Mategi</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Yakaongororwa %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Zvinhu</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>rimwe zita ra %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>raibhurari</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>yakadzimwa</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Zvirimo hazvishandisi tegi yako.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Hapasati paongororwa. Ongorora izvozvi, kana kumhanyisa ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Sarudzo dzesaiti dzachengetwa.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tegi yeraibhurari isingazivikanwi.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Kana saiti iine "Hapana tegi yeraibhurari" hapana tegi ingabatidzwa iri yega. Tanga wasarudza boka rakazvajairwa kana mategi ese.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag yabatidzwa.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag yadzimwa.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Zvirimo zvaongororwa: hunhu hwezvinyorwa zvakapfuma %attributes , kushandiswa kwemategi ako %uses .</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Mushumo hauna kukwanisa kuchengetwa mu %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Kushandiswa kwacho</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Sarudza hunhu hwekirasi.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag inobvumidzwa mu %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag haichapiwi mu %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Chakagadziriswa %id chabviswa.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Chakagadziriswa %id chachengetwa.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Zvakagadziriswa</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Hapana chanyorwa: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Zvigadziriso zvainge zvatotaura izvozvo; hapana chanyorwa.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Zvanyorwa mu %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ma tegi ako</translation>
     </message>
 </context>
 </TS>

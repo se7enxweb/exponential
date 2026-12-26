@@ -3,7 +3,8 @@
 The exact format of a library custom tag in Exponential 6.0.15: the `content.ini` keys, the values each accepts,
 the templates and their variables. Write kernel tags and site tags against this page. The introduction is the
 [developer guide](../guides/custom-tags-developer.md); what the library is, the
-[feature page](../features/6.0/custom-tag-library.md).
+[feature page](../features/6.0/custom-tag-library.md). The tags of the kernel library, family by family:
+[commerce](custom-tags/commerce/README.md).
 
 How a tag looks in stored rich text, how it is typed by hand and how it is inserted with the online editor:
 [§12](#12-the-stored-form-ezxml), [§13](#13-typing-a-tag-by-hand) and [§14](#14-inserting-a-tag-with-the-online-editor).
@@ -148,6 +149,17 @@ keep the form they have; every older form (`yes`, `on`, `1`, `030`) is still rea
 | `SchemaProperty[<property>]` | the source: an attribute name, `@content` (the tag's text), `@link` or `@frame` (the consent facade's addresses) |
 | `SearchText[]` | attributes whose values the search index gets besides the text |
 
+### 4.6 Editor forms
+
+Read by the [custom tag catalog of the editors](../features/6.0/custom-tag-editors.md) only:
+
+| Key | Value |
+| --- | --- |
+| `AttributeHelp[<a>]` | one English sentence shown below the attribute's field (translated, context `content/customtags`) |
+
+The catalog shows a select option without `AttributeOptionLabel[]` as its value in words (`left_side`: "Left side"). Its
+widget for each type is listed on the [catalog page](../features/6.0/custom-tag-editors.md#a-widget-for-each-attribute-type).
+
 ## 5. Choosing the template
 
 For a library tag in output context `c`:
@@ -218,8 +230,28 @@ current locale only where a tag is offered or rendered, compiles it into a PHP a
 `var/cache/customtags/translations/` (rebuilt when a catalogue file changes), and falls back to the regular catalogues,
 so a translation a site keeps there still works.
 
+**The texts of the templates are in the same catalogue.** A text a tag's template writes itself uses the context
+`design/standard/content/datatype/customtag`:
+
+```smarty
+{'Choose a plan'|i18n( 'design/standard/content/datatype/customtag' )}
+{'%1 left in stock'|i18n( 'design/standard/content/datatype/customtag', , array( $customtag.attr.count ) )}
+```
+
+The `i18n` operator and `ezpI18n::tr()` look such a text up in this order, in every output (web, e-mail, print, API):
+
+1. the tag catalogue of the current locale: the kernel's, then the extensions', whose text wins. A locale without a
+   tag catalogue follows the translation fallbacks (`i18n.ini [TranslationSettings]`), as the administration does;
+2. the regular catalogues (`share/translations/`, an extension's `translations/`);
+3. the English text of the template.
+
+Only literal texts are collected: write the text and the context in single quotes, not in variables. The texts never
+belong in `share/translations/`: a test fails when one is there, because each would make every language of the
+administration incomplete. A text needs English (`eng-US`, `untranslated`) and German (`ger-DE`) in the tag catalogue
+before it is merged; the other languages may follow, and show the English text until then.
+
 **Adding the translations of new tags.** `exp:customtag:strings` collects every string of the library tags from
-`content.ini`; `exp:i18n:draft` translates them into every catalogue and checks each translation with the rules of
+`content.ini` and every text of their templates, each with its context; `exp:i18n:draft` translates them into every catalogue and checks each translation with the rules of
 the shipped catalogues:
 
 ```bash
@@ -228,16 +260,15 @@ the shipped catalogues:
 ./console exp:i18n:draft status --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags --check
 ```
 
-- The input file (`var/tmp/customtags/<family>.json`) is generated from `content.ini` for each run and never
-  committed; `content.ini` is the source of truth.
+- The input file (`var/tmp/customtags/<family>.json`) is generated from `content.ini` and the templates for each
+  run and never committed; they are the source of truth.
 - The catalogues (`share/translations-customtags/*/translation.ts`) are committed with the tags in the same pull
-  request. `status --check` must exit 0 before it is pushed.
+  request, English and German at least: `status --check --locale=eng-US,ger-DE` must exit 0 before it is pushed.
 - Without a machine engine, `export --out=var/tmp/customtags/drafts` writes worklists for translators, and `import`
   reads them back after the same checks.
 
-A text a template writes itself (`{'Choose a plan'|i18n( ... )}`) must be in every complete administration catalogue,
-because the catalogue tests count template texts; a kernel tag gets such texts from PHP instead (as the consent facade
-does with `$customtag.consent.notice`) or keeps them in its definition.
+Compiled templates hold their translated texts: after a change of a catalogue, clear the template cache too
+(`php bin/php/ezcache.php --clear-tag=template --allow-root-user`).
 
 ## 10. A complete example
 
@@ -371,35 +402,42 @@ Tags that are not library tags (no `Label`) are taken exactly as before 6.0.15, 
 
 ## 14. Inserting a tag with the online editor
 
-In the online editor (ezoe):
+In the online editor (ezoe on TinyMCE 3 or TinyMCE 8, and exp_oe_tiptap), with the
+[custom tag catalog](../features/6.0/custom-tag-editors.md) (`ezoe.ini [EditorSettings] CustomTagCatalog=enabled`, the
+default):
 
 1. Place the cursor where the tag goes; for an inline tag, select the text it wraps.
-2. Choose the **custom tag** button of the toolbar. The dialog lists the tags offered here (siteaccess, class
-   attribute, role, section and subtree); choose one.
-3. The dialog shows one field per attribute, from its type:
+2. Choose the **custom tag** button of the toolbar (or type `/` at the start of an empty paragraph). The catalog lists
+   the tags offered here (siteaccess, class attribute, role, section and subtree), by family, with favorites, the tags
+   used last and a live preview; search, then choose one.
+3. The form shows one widget per attribute, from its type:
 
-   | Attribute type | Field in the dialog |
+   | Attribute type | Widget |
    | --- | --- |
-   | `text`, `textarea`, `date`, `html` | text field |
+   | `text` | text field with the maximum length |
+   | `textarea`, `html` | text area |
    | `number` | number field with the minimum and maximum |
-   | `url` | link field |
-   | `select` | drop-down list of the options, labeled by `AttributeOptionLabel[]` |
-   | `color` | drop-down list of `ColorTokens[]` |
+   | `url` | address field, checked against the allowed schemes |
+   | `select` | drop-down list of the options, labeled by `AttributeOptionLabel[]` (else the value in words) |
+   | `color` | swatches of `ColorTokens[]` |
    | `boolean` | checkbox |
-   | `node`, `image` | object id field |
+   | `date` | date field with the minimum and maximum |
+   | `node`, `image` | search by name or node id, results with thumbnail, class and path, and a card of the chosen node |
 
-   A required attribute is marked and must be filled before **OK**; the default is filled in.
-4. Choose **OK**. The editor sends the tag as `<div type="custom" class="ezoeItemCustomTag callout"
+   A required attribute is marked and must be filled before **Insert**; the default is filled in, `AttributeHelp[]`
+   shows below the field, and the preview follows every change.
+4. Choose **Insert**. The editor sends the tag as `<div type="custom" class="ezoeItemCustomTag callout"
    customattributes="variant|warningattribute_separationtitle|Before you start">`; saving stores it in the form of
    §12, after the checks of §13.
 
-To change a tag, double-click it (or place the cursor in it and choose the button again): the dialog opens with
-its values. A stored alias opens as its library tag, with the old attribute names mapped to the new fields. A tag
-that is no longer offered for new content still opens where it already is.
+To change a tag, double-click it (or place the cursor in it and choose the button again): the form opens with its
+values; choose **Update**. A stored alias opens as its library tag, with the old attribute names mapped to the new
+fields; attributes the tag does not declare are kept. A tag that is no longer offered for new content still opens where
+it already is. Inside a custom tag, slash insert offers only the tags its `Contains=` and `AllowedChildren[]` allow.
 
-The admin4 editor and the TinyMCE 8 plugin use the same definitions and dialog fields. The editor work of 6.0.15
-adds a node picker with a preview for `node` and `image` attributes and custom tag support in the third editor
-(`exp_oe_tiptap`); until then those attributes take a node id.
+With `CustomTagCatalog=disabled`, and whenever the catalog cannot be loaded, the classic dialog opens: a list of the
+tags, one field per attribute (text, number, link, drop-down list, checkbox, an id field for `node` and `image`) and
+**OK**.
 
 ## 15. Documenting a tag
 

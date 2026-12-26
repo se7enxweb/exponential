@@ -15512,6 +15512,14 @@ Notă: pachetele nu vor fi dezinstalate.</translation>
         <source>Encryption</source>
         <translation>Criptare</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taguri personalizate</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Răsfoiți, previzualizați și activați sau dezactivați tagurile personalizate din textul formatat.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88653,6 +88661,632 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Comanda dumneavoastră %number a fost primită. Detaliile ei sunt păstrate criptat; citiți-le după autentificare: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Dezactivat</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>În setul implicit</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Folosit în conținut</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Nefolosit</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Toate stările</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taguri personalizate</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Presetări</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>O presetare este un set denumit de valori ale atributelor unui tag, de exemplu o casetă de avertizare. Redactorii o găsesc lângă tag; textul stocat păstrează tagul și valorile lui, deci eliminarea unei presetări nu modifică niciun text.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Setări pentru</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Toate accesurile la site (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Afișare</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Presetări (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Numai tagul %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Toate</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Presetare</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Etichetă tag</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Valori</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eliminare</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Nu există încă nicio presetare.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Adăugare sau înlocuire presetare</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Litere mici, cifre și caractere de subliniere; un id existent este înlocuit.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Text afișat</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Descriere</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Valorile atributelor</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Un name=value pe linie, de exemplu variant=warning. Fiecare valoare este verificată față de atributul ei.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Salvat în content.ini din setările alese. Vi se cere să confirmați identitatea înainte de a se scrie ceva.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Salvare presetare</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Ce s-a scris</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Pornit</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Oprit</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Previzualizare în timp real</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Randat cu șabloanele și foile de stil ale accesului la site. Nimic nu este stocat.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Design pentru</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Da</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nu</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Text în interiorul tagului</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Afișare previzualizare</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Previzualizare în modul luminos</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Luminos</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Previzualizare în modul întunecat</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Întunecat</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definiție</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Familie</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Din versiunea</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Poziționare</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>în linie</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>bloc</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>conține: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Setul implicit</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Ieșiri</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Stocat și ca</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Fațadă de consimțământ</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>De încredere</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Scrie HTML brut; stocarea lui necesită customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Atribut</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Tip</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Implicit</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>obligatoriu</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Activare și dezactivare</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Dezactivare pentru aceste setări</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Activare pentru aceste setări</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Atribut de clasă</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>permis</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>neoferit</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Permite aici</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Nu oferi aici</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Un atribut de clasă fără listă primește toate tagurile site-ului. Neoferirea unui tag în el îi începe lista cu celelalte taguri oferite de site.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Scris în content.ini din setările alese prin editorul INI, după ce ați confirmat identitatea.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Roluri</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Redactorilor li se oferă acest tag numai când unul dintre rolurile lor îl acordă.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Rolurile nu decid ce taguri se oferă redactorilor (opțiunea pentru site este dezactivată).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rol</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Politică</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Acordă acest tag</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Taguri: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Niciun rol nu are o politică customtag.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Roluri și politici</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Nicio presetare pentru acest tag.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Gestionare presetări</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Utilizări</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count utilizări în %objects obiecte.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Nefolosit în conținutul ultimei scanări.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Încă nu s-a făcut nicio scanare de utilizare.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Raport de utilizare</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Aspect și text</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Multimedia</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Date și conținut</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Comerț și marketing</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Altele</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Biblioteca de taguri personalizate pe care redactorii le inserează în textul formatat. Activați sau dezactivați un tag pentru un acces la site, un atribut de clasă sau un rol; conținutul stocat se afișează întotdeauna și rămâne editabil.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Utilizare</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Căutare</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stare</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Filtrare</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Familii</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Toate (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count taguri, %on activate</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Utilizări din scanarea din %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Fel</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Comutare</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Stocat și ca %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>setul implicit</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>de încredere</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>consimțământ</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>script (cod)</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Dezactivare</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activare</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Niciun tag nu corespunde filtrului.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Acest acces la site nu are niciun tag din bibliotecă.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Opțiuni pentru site</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Taguri din bibliotecă oferite redactorilor</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Setul implicit selectat, cu tagurile activate și dezactivate aici</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Toate tagurile din bibliotecă, cu excepția celor dezactivate aici</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Niciun tag din bibliotecă</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Oferă redactorilor numai tagurile acordate de rolurile lor (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvare</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Ce taguri personalizate folosește conținutul publicat. Scanarea citește versiunea curentă a fiecărui text formatat și nu modifică nimic.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Scanează acum</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>utilizări</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>taguri folosite</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>din %count texte formatate</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>necunoscut</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>folosit, dar dezactivat</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Taguri pe care content.ini nu le definește</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Se afișează ca text simplu: o extensie eliminată sau un nume schimbat. Adăugați un alias sau definiția. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Folosite, dar dezactivate</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Ce este stocat se afișează în continuare și rămâne editabil; redactorilor doar nu li se mai oferă aceste taguri pentru conținut nou. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Toate tagurile</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Scanat la %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Obiecte</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>alias pentru %tag</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>bibliotecă</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>dezactivat</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Conținutul nu folosește niciun tag personalizat.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Nicio scanare încă. Scanați acum sau rulați ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Opțiunile pentru site au fost salvate.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Tag de bibliotecă necunoscut.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Cu "Niciun tag din bibliotecă" pentru site, niciun tag nu poate fi activat singur. Alegeți mai întâi setul implicit sau toate tagurile.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag este activat.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag este dezactivat.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Conținutul a fost scanat: %attributes atribute de text formatat, %uses utilizări de taguri personalizate.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Raportul nu a putut fi păstrat în %file.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Folosire</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Alegeți un atribut de clasă.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag este permis în %attribute.</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag nu mai este oferit în %attribute.</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Presetarea %id a fost eliminată.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Presetarea %id a fost salvată.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Lista presetărilor</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Nu s-a scris nimic: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Setările spuneau deja asta; nu s-a scris nimic.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Scris în %file.</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taguri personalizate</translation>
     </message>
 </context>
 </TS>

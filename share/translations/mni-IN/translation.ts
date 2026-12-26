@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>এনক্রিপ্সন</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>কস্টম ট্যাগশিং</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>রিচ তেক্সতকী কস্টম ট্যাগশিং ব্রাউজ তৌবিয়ু, প্রিভিউ য়েংবিয়ু অমসুং হাংবা নত্ত্রগা থিংবিয়ু।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>নহাক্কী অর্দর %number ফংলে। মসিগী বিবরণশিং এনক্রিপ্ট তৌরগা থম্লি; সাইন ইন তৌরবা মতুংদা পাবিয়ু: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>হাংদোক্লে</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>থিংলে</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>ডিফল্ট সেটতা য়াওরি</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>কন্টেন্টতা শিজিন্নরি</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>শিজিন্নদ্রি</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>স্টেট খুদিংমক</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>কস্টম ট্যাগশিং</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>প্রিসেটশিং</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>প্রিসেট অসি ট্যাগ অমগী এট্রিবিউট ভেল্যুশিংগী মমিং থোনবা কাংলুপ অমনি, খুদম ওইনা চেকশিন ৱাফম বোক্স। এডিটরশিংনা মদু ট্যাগ অদুগী মনাক্তা ফংগনি; থমখিবা তেক্সতনা ট্যাগ অমসুং মসিগী ভেল্যুশিং থমই, মরম অদুনা প্রিসেট অমা লৌথোকপনা তেক্সত অমত্তা হোংদোকতে।</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>সেটিংশিং:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>সাইট একসেস খুদিংমক (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>উৎলু</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>প্রিসেটশিং (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>ট্যাগ %tag খক্তমক।</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>পুম্নমক</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>প্রিসেট</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>ট্যাগ</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>ভেল্যুশিং</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>থোক্কনবা</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>হৌজিক ফাওবা প্রিসেট অমত্তা লৈত্রি।</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>প্রিসেট হাপ্পা নত্ত্রগা শিন্দোকপা</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>আই ডি</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>অপিকপা ময়েক, মশিং অমসুং অন্দরস্কোর; লৈরিবা আই ডি অদু শিন্দোক্কনি।</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>লেবেল</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>অকুপ্পা ৱারোল</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>এট্রিবিউট ভেল্যুশিং</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>পরিং অমদা name=value অমা, খুদম ওইনা variant=warning। ভেল্যু খুদিংমক মসিগী এট্রিবিউটতা য়েংশিল্লি।</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>খনখিবা সেটিংশিংগী content.ini দা সেভ তৌই। করিগুম্বা অমা ইদ্রিঙৈ মমাংদা নহাক মশক অদুনি হায়বা চুমথোকপা তৌগদবনি।</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>প্রিসেট সেভ তৌবা</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>করি ইখ্রে</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>হাংবা</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>থিংবা</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>লাইভ প্রিভিউ</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>সাইট একসেসকী টেম্প্লেট অমসুং স্টাইল শিটশিংনা উৎপা। করিমত্তা থমদে।</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>ডিজাইন:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>হোয়</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>নত্তে</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>ট্যাগ মনুংগী তেক্সত</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>প্রিভিউ উৎলু</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>অঙানবা মোডতা প্রিভিউ</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>অঙানবা</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>অমম্বা মোডতা প্রিভিউ</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>অমম্বা</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>ৱাহন্থোক</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>ইমুং</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>অদুদগী হৌনা</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>মফম থম্বা</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>পরিং মনুংদা</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>ব্লোক</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>য়াওরি: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>ডিফল্ট সেট</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>আউটপুটশিং</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>মসি ওইনসু থমই</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>অয়াবগী মাইখুম</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>থাজবা য়াবা</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>রো HTML ই; মসি থমনবা customtag/trusted মথৌ তাই।</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>এট্রিবিউট</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>মখল</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ডিফল্ট</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>মথৌ তাবা</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>হাংবা অমসুং থিংবা</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>সেটিং অসিগীদমক থিংবা</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>সেটিং অসিগীদমক হাংবা</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>ক্লাস এট্রিবিউট</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>অয়াবা পী</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>পীদে</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>মফম অসিদা অয়াবা পীবা</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>মফম অসিদা পীরোইদবা</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>লিষ্ট লৈতবা ক্লাস এট্রিবিউট অমদা সাইটকী ট্যাগ খুদিংমক পী। মদুদা ট্যাগ অমা পীদ্রবদি মসিগী লিষ্ট অদু সাইটনা পীরিবা অতোপ্পা ট্যাগশিংনা হৌই।</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>নহাক্না চুমথোকলবা মতুংদা INI এডিটরগী খুত্থাংদা খনখিবা সেটিংশিংগী content.ini দা ইখ্রে।</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>ভূমিকাশিং</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>এডিটরশিংগী ভূমিকা অমনা অয়াবা পীরবদা খক্তমক মখোয়দা ট্যাগ অসি পী।</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>এডিটরশিংদা করম্বা ট্যাগ পীগনি হায়বা ভূমিকাশিংনা লেপতে (সাইটকী খনবা অসি থিংলি)।</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>ভূমিকা</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>পলিসি</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>ট্যাগ অসি পী</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>ট্যাগ: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>ভূমিকা অমত্তদা customtag পলিসি লৈতে।</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>ভূমিকা অমসুং পলিসিশিং</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>ট্যাগ অসিগীদমক প্রিসেট লৈতে।</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>প্রিসেটশিং শেমজিনবা</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>শিজিন্নবশিং</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>অবজেক্ট %objects দা শিজিন্নবা %count।</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>অরোইবা স্ক্যানগী কন্টেন্টতা শিজিন্নদে।</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>শিজিন্নবগী স্ক্যান হৌজিক ফাওবা তৌদ্রি।</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>শিজিন্নবগী রিপোর্ট</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>লেয়ৈট অমসুং তেক্সত</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>মিদিয়া</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>দেতা অমসুং কন্টেন্ট</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>লল্লোন-ইতিক অমসুং মার্কেটিং</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>অতোপ্পা</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>এডিটরশিংনা রিচ তেক্সততা হাপ্পা কস্টম ট্যাগশিংগী লাইব্রেরি। সাইট একসেস, ক্লাস এট্রিবিউট নত্ত্রগা ভূমিকা অমগীদমক ট্যাগ হাংবা নত্ত্রগা থিংবিয়ু; থমখিবা কন্টেন্ট মতম পুম্নমক্তা উই অমসুং শেমদোকপা য়ারি।</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>শিজিন্নফম</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>থিবা</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>স্টেট</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>ফিল্টর</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>ইমুংশিং</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>পুম্নমক (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>ট্যাগ %count, হাংলিবা %on</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>%date গী স্ক্যানদগী শিজিন্নবশিং।</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>কাংলুপ</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>স্বিচ</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>%aliases ওইনসু থমই</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>ডিফল্ট সেট</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>থাজবা য়াবা</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>অয়াবা</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>স্ক্রিপ্ট</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>থিংবিয়ু</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>হাংবিয়ু</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>ফিল্টরগা চান্নবা ট্যাগ লৈতে।</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>সাইট একসেস অসিদা লাইব্রেরি ট্যাগ লৈতে।</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>সাইটকী খনবশিং</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>এডিটরশিংদা পীরিবা লাইব্রেরি ট্যাগশিং</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>খনগৎলবা ডিফল্ট সেট, মফম অসিদা হাংবা অমসুং থিংবা ট্যাগশিংগা লোয়ননা</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>মফম অসিদা থিংবা ট্যাগ নত্তনা লাইব্রেরিগী ট্যাগ খুদিংমক</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>লাইব্রেরি ট্যাগ অমত্তা নত্তে</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>এডিটরশিংদা মখোয়গী ভূমিকানা পীবা ট্যাগ খক্তমক পীবিয়ু (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>সেভ তৌবা</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>ফোংখিবা কন্টেন্টনা করম্বা কস্টম ট্যাগ শিজিন্নবগে। স্ক্যান অসিনা রিচ তেক্সত খুদিংমক্কী হৌজিক্কী ভর্সন পাই অমসুং করিমত্তা হোংদোকতে।</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>হৌজিক স্ক্যান তৌ</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>শিজিন্নবা</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>শিজিন্নবা ট্যাগশিং</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>রিচ তেক্সত %count গী মনুংদা</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>খঙদবা</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>শিজিন্নরি অদুবু থিংলি</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>content.ini না ৱাহন্থোক পীদবা ট্যাগশিং</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>মখোয় অসি অচুম্বা তেক্সত ওইনা উই: লৌথোকখিবা এক্সটেন্সন, নত্ত্রগা হোংখিবা মমিং। অতোপ্পা মমিং নত্ত্রগা ৱাহন্থোক হাপবিয়ু। %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>শিজিন্নরি অদুবু থিংলি</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>থমখিবা অদু হৌজিকসু উই অমসুং শেমদোকপা য়ারি; অনৌবা কন্টেন্টকীদমক এডিটরশিংদা ট্যাগ অসি হন্না পীদে। %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>ট্যাগশিং</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>%date দা স্ক্যান তৌখি।</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>অবজেক্টশিং</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>%tag গী অতোপ্পা মমিং</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>লাইব্রেরি</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>থিংখ্রে</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>কন্টেন্টনা কস্টম ট্যাগ অমত্তা শিজিন্নদে।</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>স্ক্যান হৌজিক ফাওবা তৌদ্রি। হৌজিক স্ক্যান তৌ, নত্ত্রগা ./console exp:customtag:scan --save চলাউ।</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>সাইটকী খনবশিং সেভ তৌখ্রে।</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>খঙদবা লাইব্রেরি ট্যাগ।</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>সাইটকী "লাইব্রেরি ট্যাগ অমত্তা নত্তে" ওইরবদি ট্যাগ অমখক্তবু হাংবা য়াদে। অহানবদা ডিফল্ট সেট নত্ত্রগা ট্যাগ খুদিংমক খনবিয়ু।</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag হাংলে।</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag থিংলে।</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>কন্টেন্ট স্ক্যান তৌখ্রে: রিচ তেক্সত এট্রিবিউট %attributes, কস্টম ট্যাগ শিজিন্নবা %uses।</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>রিপোর্ট অদু %file দা থমবা ঙমদে।</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>শিজিন্নবগী মওং</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>ক্লাস এট্রিবিউট অমা খনবিয়ু।</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%attribute দা %tag অয়াবা পী।</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%attribute দা %tag হন্না পীদ্রে।</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>প্রিসেট %id লৌথোকখ্রে।</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>প্রিসেট %id সেভ তৌখ্রে।</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>প্রিসেট কাংলুপশিং</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>করিমত্তা ইদ্রে: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>সেটিংশিংদা মসি হান্ননা লৈরমই; করিমত্তা ইদ্রে।</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done %file দা ইখ্রে।</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>কস্টম ট্যাগশিং</translation>
     </message>
 </context>
 </TS>

@@ -15573,6 +15573,14 @@ Muitte: Páhkaid sajáiduhttin ii sihkkojuvvo.</translation>
         <source>Encryption</source>
         <translation>Krypteren</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Iehčanas gilkorat</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Geahča, ovdačájet ja jorgal hábmejuvvon teavstta iehčanas gilkoriid alde dahje eret.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -88623,6 +88631,632 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
     <message>
         <source>Your order %number was received. Its details are kept encrypted; read them after signing in: %url</source>
         <translation>Du diŋgojupmi %number lea vuostáiváldon. Dan dieđut vurkejuvvojit krypterejuvvon; loga daid go leat čálihan sisa: %url</translation>
+    </message>
+</context>
+<context>
+    <name>design/admin/customtag</name>
+    <message>
+        <source>Switched on</source>
+        <translation>Alde jorgaluvvon</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Eret jorgaluvvon</translation>
+    </message>
+    <message>
+        <source>In the default set</source>
+        <translation>Standárdačoahkis</translation>
+    </message>
+    <message>
+        <source>Used in content</source>
+        <translation>Geavahuvvo sisdoalus</translation>
+    </message>
+    <message>
+        <source>Not used</source>
+        <translation>Ii geavahuvvo</translation>
+    </message>
+    <message>
+        <source>Every state</source>
+        <translation>Buot dilit</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Iehčanas gilkorat</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ovdaheivehusat</translation>
+    </message>
+    <message>
+        <source>A preset is a named set of attribute values of one tag, such as a warning callout. Editors find it next to the tag; the stored text keeps the tag and its values, so removing a preset changes no text.</source>
+        <translation>Ovdaheivehus lea ovtta gilkora attribuhtaárvvuid nammaduvvon čoahkki, omd. váruhuskássa. Doaimmaheaddjit gávnnahit dan gilkora buohta; vurkejuvvon teakstta doalaha gilkora ja dan árvvuid, nu ahte ovdaheivehusa sihkkun ii rievdat maidege teavsttaid.</translation>
+    </message>
+    <message>
+        <source>Settings of</source>
+        <translation>Heivehusat:</translation>
+    </message>
+    <message>
+        <source>Every siteaccess (settings/override)</source>
+        <translation>Buot neahttabáikebeassamat (settings/override)</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Čájet</translation>
+    </message>
+    <message>
+        <source>Presets (%count)</source>
+        <translation>Ovdaheivehusat (%count)</translation>
+    </message>
+    <message>
+        <source>Only the tag %tag.</source>
+        <translation>Dušše gilkor %tag.</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Buot</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <translation>Ovdaheivehus</translation>
+    </message>
+    <message>
+        <source>Tag</source>
+        <translation>Gilkor</translation>
+    </message>
+    <message>
+        <source>Values</source>
+        <translation>Árvvut</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Váldde eret</translation>
+    </message>
+    <message>
+        <source>No preset yet.</source>
+        <translation>Ii leat vel ovdaheivehus.</translation>
+    </message>
+    <message>
+        <source>Add or replace a preset</source>
+        <translation>Lasit dahje lonut ovdaheivehusa</translation>
+    </message>
+    <message>
+        <source>Id</source>
+        <translation>ID</translation>
+    </message>
+    <message>
+        <source>Lowercase letters, digits and underscores; an existing id is replaced.</source>
+        <translation>Smávva bustávat, logut ja vuolléstrihkut; juo gávdnoo dovddaldat lonuhuvvo.</translation>
+    </message>
+    <message>
+        <source>Label</source>
+        <translation>Namahus</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Válddahus</translation>
+    </message>
+    <message>
+        <source>Attribute values</source>
+        <translation>Attribuhtaárvvut</translation>
+    </message>
+    <message>
+        <source>One name=value per line, for example variant=warning. Each value is checked against its attribute.</source>
+        <translation>Okta name=value juohke linnjái, omd. variant=warning. Juohke árvu dárkkistuvvo iežas attribuhta vuostá.</translation>
+    </message>
+    <message>
+        <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
+        <translation>Vurkejuvvo válljejuvvon heivehusaid content.ini fiilii. Ovdal go mihkkege čállo, jerrojuvvo ahte duođaštat ahte don leat don.</translation>
+    </message>
+    <message>
+        <source>Save the preset</source>
+        <translation>Vurke ovdaheivehusa</translation>
+    </message>
+    <message>
+        <source>What was written</source>
+        <translation>Mii čállojuvvui</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>Alde</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Eret</translation>
+    </message>
+    <message>
+        <source>Live preview</source>
+        <translation>Njuolggo ovdačájeheapmi</translation>
+    </message>
+    <message>
+        <source>Rendered with the templates and style sheets of the siteaccess. Nothing is stored.</source>
+        <translation>Ráhkaduvvon neahttabáikebeassama málliiguin ja stiilalastuin. Ii mihkkege vurkejuvvo.</translation>
+    </message>
+    <message>
+        <source>Design of</source>
+        <translation>Hábmen:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Juo</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ii</translation>
+    </message>
+    <message>
+        <source>Text inside the tag</source>
+        <translation>Teaksta gilkora siste</translation>
+    </message>
+    <message>
+        <source>Show the preview</source>
+        <translation>Čájet ovdačájeheami</translation>
+    </message>
+    <message>
+        <source>Preview in light mode</source>
+        <translation>Ovdačájeheapmi čuovgga málles</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Čuovgat</translation>
+    </message>
+    <message>
+        <source>Preview in dark mode</source>
+        <translation>Ovdačájeheapmi seavdnjada málles</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Sevdnjes</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definišuvdna</translation>
+    </message>
+    <message>
+        <source>Family</source>
+        <translation>Bearaš</translation>
+    </message>
+    <message>
+        <source>Since</source>
+        <translation>Rájes</translation>
+    </message>
+    <message>
+        <source>Placement</source>
+        <translation>Sajádat</translation>
+    </message>
+    <message>
+        <source>inline</source>
+        <translation>linnjá siste</translation>
+    </message>
+    <message>
+        <source>block</source>
+        <translation>blohkka</translation>
+    </message>
+    <message>
+        <source>contains: %contains</source>
+        <translation>sisttisdoallá: %contains</translation>
+    </message>
+    <message>
+        <source>Default set</source>
+        <translation>Standárdačoahkki</translation>
+    </message>
+    <message>
+        <source>Outputs</source>
+        <translation>Olggosaddimat</translation>
+    </message>
+    <message>
+        <source>Also stored as</source>
+        <translation>Vurkejuvvo maid</translation>
+    </message>
+    <message>
+        <source>Consent facade</source>
+        <translation>Miehtama sajádatgovva</translation>
+    </message>
+    <message>
+        <source>Trusted</source>
+        <translation>Luohtehahtti</translation>
+    </message>
+    <message>
+        <source>Writes raw HTML; storing it needs customtag/trusted.</source>
+        <translation>Čállá njuolga HTML; dan vurkemii dárbbaha customtag/trusted.</translation>
+    </message>
+    <message>
+        <source>Attribute</source>
+        <translation>Attribuhtta</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Šládja</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standárda</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>geatnegahtton</translation>
+    </message>
+    <message>
+        <source>Switch on and off</source>
+        <translation>Jorgal alde ja eret</translation>
+    </message>
+    <message>
+        <source>Switch off for these settings</source>
+        <translation>Jorgal eret dáid heivehusaide</translation>
+    </message>
+    <message>
+        <source>Switch on for these settings</source>
+        <translation>Jorgal alde dáid heivehusaide</translation>
+    </message>
+    <message>
+        <source>Class attribute</source>
+        <translation>Luohkkáattribuhtta</translation>
+    </message>
+    <message>
+        <source>allowed</source>
+        <translation>lobálaš</translation>
+    </message>
+    <message>
+        <source>not offered</source>
+        <translation>ii fállojuvvo</translation>
+    </message>
+    <message>
+        <source>Allow here</source>
+        <translation>Divtte dáppe</translation>
+    </message>
+    <message>
+        <source>Do not offer here</source>
+        <translation>Ale fála dáppe</translation>
+    </message>
+    <message>
+        <source>A class attribute without a list is offered every tag of the site. Not offering a tag in it starts its list with the other tags the site offers.</source>
+        <translation>Luohkkáattribuhtii mas ii leat listu fállojuvvojit buot neahttabáikki gilkorat. Jus ii fála gilkora das, de dan listu álgá eará gilkoriiguin maid neahttabáiki fállá.</translation>
+    </message>
+    <message>
+        <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
+        <translation>Čállojuvvon válljejuvvon heivehusaid content.ini fiilii INI-doaimmaheaddji bokte, maŋŋel go duođaštit ahte don leat don.</translation>
+    </message>
+    <message>
+        <source>Roles</source>
+        <translation>Rollat</translation>
+    </message>
+    <message>
+        <source>Editors are offered this tag only when one of their roles grants it.</source>
+        <translation>Doaimmaheddjiide fállojuvvo dát gilkor dušše go muhtun sin rollain addá dan.</translation>
+    </message>
+    <message>
+        <source>The roles do not decide which tags editors are offered (the choice for the site is off).</source>
+        <translation>Rollat eai mearrit makkár gilkorat fállojuvvojit doaimmaheddjiide (neahttabáikki válljen lea eret).</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rolla</translation>
+    </message>
+    <message>
+        <source>Policy</source>
+        <translation>Njuolggadus</translation>
+    </message>
+    <message>
+        <source>Grants this tag</source>
+        <translation>Addá dán gilkora</translation>
+    </message>
+    <message>
+        <source>Tag: %tags</source>
+        <translation>Gilkor: %tags</translation>
+    </message>
+    <message>
+        <source>No role has a customtag policy.</source>
+        <translation>Ii ovttasge rollas leat customtag-njuolggadus.</translation>
+    </message>
+    <message>
+        <source>Roles and policies</source>
+        <translation>Rollat ja njuolggadusat</translation>
+    </message>
+    <message>
+        <source>No preset for this tag.</source>
+        <translation>Ii leat ovdaheivehus dán gilkorii.</translation>
+    </message>
+    <message>
+        <source>Manage the presets</source>
+        <translation>Hálddaš ovdaheivehusaid</translation>
+    </message>
+    <message>
+        <source>Uses</source>
+        <translation>Geavaheamit</translation>
+    </message>
+    <message>
+        <source>%count uses in %objects objects.</source>
+        <translation>%count geavaheami %objects objeavttas.</translation>
+    </message>
+    <message>
+        <source>Not used in the content of the last scan.</source>
+        <translation>Ii geavahuvvo maŋimuš skánnema sisdoalus.</translation>
+    </message>
+    <message>
+        <source>No usage scan yet.</source>
+        <translation>Ii leat vel geavahanskánnen.</translation>
+    </message>
+    <message>
+        <source>Usage report</source>
+        <translation>Geavahanraporta</translation>
+    </message>
+    <message>
+        <source>Layout and text</source>
+        <translation>Hápmi ja teaksta</translation>
+    </message>
+    <message>
+        <source>Media</source>
+        <translation>Mediat</translation>
+    </message>
+    <message>
+        <source>Data and content</source>
+        <translation>Dáhtat ja sisdoallu</translation>
+    </message>
+    <message>
+        <source>Commerce and marketing</source>
+        <translation>Gávpi ja márkanfievrrideapmi</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Eará</translation>
+    </message>
+    <message>
+        <source>The library of custom tags editors insert into rich text. Switch a tag on or off for a siteaccess, a class attribute or a role; stored content always renders and stays editable.</source>
+        <translation>Iehčanas gilkoriid girjerádju maid doaimmaheaddjit bidjet hábmejuvvon tekstii. Jorgal gilkora alde dahje eret neahttabáikebeassamii, luohkkáattribuhtii dahje rollii; vurkejuvvon sisdoallu čájehuvvo álo ja sáhttá ain doaimmahuvvot.</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Geavaheapmi</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Oza</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Dilli</translation>
+    </message>
+    <message>
+        <source>Filter</source>
+        <translation>Sille</translation>
+    </message>
+    <message>
+        <source>Families</source>
+        <translation>Bearrašat</translation>
+    </message>
+    <message>
+        <source>All (%count)</source>
+        <translation>Buot (%count)</translation>
+    </message>
+    <message>
+        <source>%count tags, %on switched on</source>
+        <translation>%count gilkora, %on alde</translation>
+    </message>
+    <message>
+        <source>Uses from the scan of %date.</source>
+        <translation>Geavaheamit skánnemis %date.</translation>
+    </message>
+    <message>
+        <source>Kind</source>
+        <translation>Sládja</translation>
+    </message>
+    <message>
+        <source>Switch</source>
+        <translation>Molssuheaddji</translation>
+    </message>
+    <message>
+        <source>Also stored as %aliases</source>
+        <translation>Vurkejuvvo maid %aliases</translation>
+    </message>
+    <message>
+        <source>default set</source>
+        <translation>standárdačoahkki</translation>
+    </message>
+    <message>
+        <source>trusted</source>
+        <translation>luohtehahtti</translation>
+    </message>
+    <message>
+        <source>consent</source>
+        <translation>miehtan</translation>
+    </message>
+    <message>
+        <source>script</source>
+        <translation>skripta</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Jorgal eret</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Jorgal alde</translation>
+    </message>
+    <message>
+        <source>No tag matches the filter.</source>
+        <translation>Ii oktage gilkor heive sillui.</translation>
+    </message>
+    <message>
+        <source>This siteaccess has no library tag.</source>
+        <translation>Dán neahttabáikebeassamis ii leat girjerájugilkor.</translation>
+    </message>
+    <message>
+        <source>Choices for the site</source>
+        <translation>Neahttabáikki válljemat</translation>
+    </message>
+    <message>
+        <source>Library tags offered to editors</source>
+        <translation>Girjerájugilkorat mat fállojuvvojit doaimmaheddjiide</translation>
+    </message>
+    <message>
+        <source>The curated default set, with the tags switched on and off here</source>
+        <translation>Válljejuvvon standárdačoahkki, gilkorat dáppe alde ja eret jorgaluvvon</translation>
+    </message>
+    <message>
+        <source>Every library tag, but the tags switched off here</source>
+        <translation>Buot girjerájugilkorat, earret daid mat dáppe leat eret</translation>
+    </message>
+    <message>
+        <source>No library tag</source>
+        <translation>Ii oktage girjerájugilkor</translation>
+    </message>
+    <message>
+        <source>Offer editors only the tags their roles grant (customtag/use)</source>
+        <translation>Fála doaimmaheddjiide dušše daid gilkoriid maid sin rollat addet (customtag/use)</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Vurke</translation>
+    </message>
+    <message>
+        <source>Which custom tags the published content uses. The scan reads the current version of every rich text and changes nothing.</source>
+        <translation>Makkár iehčanas gilkoriid almmuhuvvon sisdoallu geavaha. Skánnen lohká juohke hábmejuvvon teavstta dálá veršuvnna ii ge rievdat maidege.</translation>
+    </message>
+    <message>
+        <source>Scan now</source>
+        <translation>Skánne dál</translation>
+    </message>
+    <message>
+        <source>uses</source>
+        <translation>geavaheami</translation>
+    </message>
+    <message>
+        <source>tags used</source>
+        <translation>geavahuvvon gilkora</translation>
+    </message>
+    <message>
+        <source>of %count rich texts</source>
+        <translation>%count hábmejuvvon teavsttas</translation>
+    </message>
+    <message>
+        <source>unknown</source>
+        <translation>amas</translation>
+    </message>
+    <message>
+        <source>used but switched off</source>
+        <translation>geavahuvvo muhto eret</translation>
+    </message>
+    <message>
+        <source>Tags content.ini does not define</source>
+        <translation>Gilkorat maid content.ini ii definere</translation>
+    </message>
+    <message>
+        <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
+        <translation>Dat čájehuvvojit dábálaš teakstan: lasáhus lea váldon eret, dahje namma lea rievdan. Lasit aliasa dahje definišuvnna. %names</translation>
+    </message>
+    <message>
+        <source>Used but switched off</source>
+        <translation>Geavahuvvo muhto eret</translation>
+    </message>
+    <message>
+        <source>What is stored still renders and stays editable; editors are only no longer offered these tags for new content. %names</source>
+        <translation>Vurkejuvvon sisdoallu čájehuvvo ain ja sáhttá doaimmahuvvot; doaimmaheddjiide dušše eai šat fállojuvvo dát gilkorat ođđa sisdollui. %names</translation>
+    </message>
+    <message>
+        <source>Tags</source>
+        <translation>Gilkorat</translation>
+    </message>
+    <message>
+        <source>Scanned %date.</source>
+        <translation>Skánnejuvvon %date.</translation>
+    </message>
+    <message>
+        <source>Objects</source>
+        <translation>Objeavttat</translation>
+    </message>
+    <message>
+        <source>alias of %tag</source>
+        <translation>gilkora %tag alias</translation>
+    </message>
+    <message>
+        <source>library</source>
+        <translation>girjerádju</translation>
+    </message>
+    <message>
+        <source>switched off</source>
+        <translation>eret jorgaluvvon</translation>
+    </message>
+    <message>
+        <source>The content uses no custom tag.</source>
+        <translation>Sisdoallu ii geavat iehčanas gilkora.</translation>
+    </message>
+    <message>
+        <source>No scan yet. Scan now, or run ./console exp:customtag:scan --save.</source>
+        <translation>Ii leat vel skánnen. Skánne dál, dahje vuoje ./console exp:customtag:scan --save.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/customtag</name>
+    <message>
+        <source>The choices for the site were saved.</source>
+        <translation>Neahttabáikki válljemat vurkejuvvojedje.</translation>
+    </message>
+    <message>
+        <source>Unknown library tag.</source>
+        <translation>Amas girjerájugilkor.</translation>
+    </message>
+    <message>
+        <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
+        <translation>Go neahttabáikái lea válljejuvvon "Ii oktage girjerájugilkor", de ii sáhte ovttaskas gilkora jorgalit alde. Vállje vuos standárdačoahki dahje buot gilkoriid.</translation>
+    </message>
+    <message>
+        <source>%tag is switched on.</source>
+        <translation>%tag lea alde.</translation>
+    </message>
+    <message>
+        <source>%tag is switched off.</source>
+        <translation>%tag lea eret.</translation>
+    </message>
+    <message>
+        <source>The content was scanned: %attributes rich text attributes, %uses uses of custom tags.</source>
+        <translation>Sisdoallu lea skánnejuvvon: %attributes hábmejuvvon teakstaattribuhta, %uses iehčanas gilkoriid geavaheami.</translation>
+    </message>
+    <message>
+        <source>The report could not be kept in %file.</source>
+        <translation>Raportta ii sáhttán vurket fiilii %file .</translation>
+    </message>
+    <message>
+        <source>Usage</source>
+        <translation>Geavahus</translation>
+    </message>
+    <message>
+        <source>Choose a class attribute.</source>
+        <translation>Vállje luohkkáattribuhta.</translation>
+    </message>
+    <message>
+        <source>%tag is allowed in %attribute.</source>
+        <translation>%tag lea lobálaš attribuhtas %attribute .</translation>
+    </message>
+    <message>
+        <source>%tag is no longer offered in %attribute.</source>
+        <translation>%tag ii šat fállojuvvo attribuhtas %attribute .</translation>
+    </message>
+    <message>
+        <source>The preset %id was removed.</source>
+        <translation>Ovdaheivehus %id váldui eret.</translation>
+    </message>
+    <message>
+        <source>The preset %id was saved.</source>
+        <translation>Ovdaheivehus %id vurkejuvvui.</translation>
+    </message>
+    <message>
+        <source>Presets</source>
+        <translation>Ovdaheivehusat</translation>
+    </message>
+    <message>
+        <source>Nothing was written: %reason</source>
+        <translation>Ii mihkkege čállojuvvon: %reason</translation>
+    </message>
+    <message>
+        <source>The settings already said so; nothing was written.</source>
+        <translation>Heivehusain lei juo nu; ii mihkkege čállojuvvon.</translation>
+    </message>
+    <message>
+        <source>%done Written to %file.</source>
+        <translation>%done Čállojuvvon fiilii %file .</translation>
+    </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Iehčanas gilkorat</translation>
     </message>
 </context>
 </TS>

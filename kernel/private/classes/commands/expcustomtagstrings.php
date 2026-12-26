@@ -1,6 +1,6 @@
 <?php
 /**
- * @description Write the strings of the library custom tags (labels, descriptions, attribute and option labels) as the input of exp:i18n:draft, for the tag catalogue share/translations-customtags
+ * @description Write the strings of the library custom tags (labels, descriptions, attribute and option labels, the texts of their templates) as the input of exp:i18n:draft, for the tag catalogue share/translations-customtags
  * @alias exp:customtag:strings
  *
  * File containing the exp:customtag:strings command (bin/php/expcustomtagstrings.php); guide: doc/eng-us/reference/custom-tag-definition.md
@@ -19,7 +19,9 @@ class Expcustomtagstrings extends \Exponential\Runnable\Command
     {
         $this->script( array( 'description' => "Write the strings of the library custom tags as the input of exp:i18n:draft\n" .
                                                "Every Label, Description, AttributeLabel[] and AttributeOptionLabel[] of content.ini, once each, in\n" .
-                                               "context content/customtags. They are translated into the tag catalogue, never the administration's:\n" .
+                                               "context content/customtags, and every text the tags' templates write themselves, in context\n" .
+                                               "design/standard/content/datatype/customtag. They are translated into the tag catalogue, never the\n" .
+                                               "administration's:\n" .
                                                "\n" .
                                                "./console exp:customtag:strings --family=media --output=var/tmp/customtags/media.json\n" .
                                                "./console exp:i18n:draft translate -s admin --input=var/tmp/customtags/media.json --catalogue=share/translations-customtags\n" .
@@ -30,7 +32,12 @@ class Expcustomtagstrings extends \Exponential\Runnable\Command
                               'use-modules' => false,
                               'use-extensions' => true ) );
         $options = $this->startup( '[family:][output:]', '', array( 'family' => 'only the tags of this family', 'output' => 'write the JSON to this file' ) );
-        $strings = \expCustomTagTranslations::strings( \expCustomTagRegistry::instance(), isset( $options['family'] ) ? (string)$options['family'] : null );
+        $family = isset( $options['family'] ) ? (string)$options['family'] : null;
+        $strings = array();
+        foreach ( array_merge( \expCustomTagTranslations::strings( \expCustomTagRegistry::instance(), $family ),
+                               \expCustomTagTranslations::templateStrings( \expCustomTagRegistry::instance(), $family ) ) as $row )
+            $strings[$row['context'] . "\0" . $row['source'] . "\0" . ( isset( $row['comment'] ) ? $row['comment'] : '' )] = $row;
+        $strings = array_values( $strings );
         $json = json_encode( $strings, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "\n";
         $output = isset( $options['output'] ) ? (string)$options['output'] : '';
         if ( $output === '' )
