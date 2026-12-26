@@ -1,0 +1,2 @@
+{* Library tag mood_board (content.ini [mood_board], family media): a loose collage of what is placed inside it (images, color swatches, notes) in columns. *}
+<section class="exp-tag exp-tag-mood-board exp-tag-mood-board--cols-{$customtag.attr.columns}" data-exp-tag="mood_board"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>{if $customtag.attr.title|ne( '' )}<h3 class="exp-tag-mood-board__title" id="{$customtag.id}">{$customtag.attr.title}</h3>{/if}<div class="exp-tag-mood-board__items">{$content}</div></section>{$customtag.assets}

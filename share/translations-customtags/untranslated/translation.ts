@@ -76,4 +76,877 @@
         <translation type="unfinished"></translation>
     </message>
 </context>
+<!-- Custom tag family: media -->
+<context>
+    <name>content/customtags</name>
+    <message>
+        <source>%count images</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%n of %count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>360 panorama</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>360 product spin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A PDF file from the media library shown in the page, with a download link that always works.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A collage of images from a folder in a fixed pattern of large and small tiles.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A color sample with its name and value, inside the text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A file from the media library with its type, size and a download link.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A grid of images from a folder or from the images placed inside it, opened large in a lightbox.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A grid of the videos in a folder, each shown with its poster and opened in a dialog.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A grid or scrolling row of client or partner logos from a folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A horizontal strip of short vertical videos from a folder that play when chosen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A large image the reader zooms into and pans around, for maps, plans and artworks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of the files in a folder with their types, sizes and download links.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A loose collage of images, color swatches and notes for a design idea.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A map picture from the media library with a link to the place on OpenStreetMap, with no third-party requests.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A muted, looping video behind a section of text, with a pause button and a still image for reduced motion.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A player for the video files in a folder with a list to choose the next one.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A playlist of the audio files in a folder, played one after the other.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A podcast episode with its player, number, date and show notes.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A poster image with a play button that opens a video file in a dialog.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A round portrait of a person or a placeholder with their initials, inside the text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A row of color swatches that shows a color palette.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A row of images from a folder that the reader moves through with buttons, swiping or the arrow keys.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A sample of a font family in several sizes with its name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A screenshot shown inside a browser, phone, tablet or laptop frame.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A sequence of large images from a folder, each with its caption, told as a story.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short sound inside a line of text, played with a small button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A small image from the media library inside a line of text, decorative or with a text alternative.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A small image that opens large in a lightbox, with its caption.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video file from the media library with a poster image and captions, played in the browser.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video file with a list of chapters that jump to their place in the video.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video file with a switch to a version that has an audio description for blind and partially sighted readers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A video file with an interactive transcript that follows the video and jumps to a line when chosen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A wide or 360-degree panorama the reader pans by dragging, scrolling or with buttons.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A word with its phonetic spelling and a recording of how it is said.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A work of art with the artist, title, year, medium and dimensions, like a museum label.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Across (%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>After image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>After label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alignment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All rights reserved</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Alternative text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An SVG drawing from the media library, shown as an image with a text alternative.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An animated GIF or WebP that starts still and plays only when the reader chooses to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An audio file from the media library with a player, a title and a link to its transcript.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An icon from the icon set of the site, decorative or with a label for screen readers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An image from the media library with a caption, credit and license.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An image that changes to a second one when the reader points at it, focuses it or presses a button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An image with a magnifier that shows details when the reader points at it or presses a button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An image with numbered markers and a matching list of notes below it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An image with numbered points that open a short note when chosen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An object turned around by dragging or with a slider, from a folder of photos taken in a circle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An organization logo from the media library with a link to its website.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Animated image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Animated image player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Annotated image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Annotations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Artist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Artwork</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audio file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audio player</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audio playlist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Avatar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Background video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Before image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Before label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Captions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Chapters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color palette</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color swatch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Columns</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cover image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Credit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crop to the same shape</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Deep zoom image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dimensions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Down (%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download the PDF (%size)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download the audio file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download the slides</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Download the video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Episode %n</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Episode file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Episode number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Figure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File attachment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Font family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Font specimen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frame</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Framed screenshot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frames folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Full-height images from a folder that the reader taps through one by one, like social media stories.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Height</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hotspot</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Icon</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Icon name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image carousel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image gallery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image mosaic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image on hover</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image swap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Image with hotspots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inline image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label for screen readers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lightbox image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Listen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Listen to the pronunciation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Logo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Logo wall</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Look left</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Look right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Media credits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Medium</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mood board</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Muted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One point on an image with hotspots, with a title and a note.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open in a lightbox</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the full image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the large image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PDF viewer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Panorama, scroll to look around</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pattern</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Phonetic spelling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Photo essay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Play automatically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Play the animation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Play the video: %title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Play: %label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Podcast episode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Position</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Poster image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Presentation slides, exported as images into a folder, shown one at a time with slide numbers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pronunciation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Read aloud</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sample text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scrolling row</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Season</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Season %n</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Second video</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Seconds per slide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Short video strip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show in grayscale</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show position dots</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the other image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slide %n of %count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slide deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound clip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start position (%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Static map</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Still image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stories viewer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The current local time of a place in another time zone.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This content cannot be shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time zone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Transcript</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turn</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Two images of the same view, before and after, compared with a slider.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Two video files side by side that play, pause and seek together, for before and after.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vector image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Version with audio description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video comparison</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video playlist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video pop-up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video with audio description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video with chapters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Video with transcript</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Watch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>World clock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Your browser cannot show the PDF here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zoom factor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zoom in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zoom level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zoom out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Zoomable image</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>carousel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>map on OpenStreetMap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>slide</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>slide deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<!-- End of custom tag family: media -->
 </TS>

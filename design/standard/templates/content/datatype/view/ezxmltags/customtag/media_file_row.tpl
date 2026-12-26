@@ -1,0 +1,2 @@
+{* Shared: one file as a download link with its type and size. $file is a hash from fetch( 'customtag', 'media_file' ). *}
+<a class="exp-tag-file__link" href="{$file.url|wash}" download="{$file.filename|wash}">{if $label|ne( '' )}{$label}{else}{$file.name|wash}{/if}</a> <span class="exp-tag-file__meta">({$file.filename|explode( '.' )|reverse|extract( 0, 1 )|implode( '' )|upcase|wash}{if $show_size}, {$file.size|si( 'byte', 'auto' )}{/if})</span>
