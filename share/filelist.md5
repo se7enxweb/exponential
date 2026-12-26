@@ -9454,7 +9454,7 @@ b2a39a02ab74adc16ef0d4cbd602c3fc  doc/eng-us/help/designers/theme-design/what-a-
 6a5130b2255a05ab9f966a3997082fd8  doc/eng-us/help/dxp-developers/7x-synergy.md
 7d0735ca1168bb24f36f9b162e59d291  doc/eng-us/help/dxp-developers/application-cache-and-redis.md
 3c4da8b43248e99c08e44477f5c67e02  doc/eng-us/help/dxp-developers/building-assets-with-yarn-and-encore.md
-31f685523454f6ed2077a5c87bf58067  doc/eng-us/help/dxp-developers/choosing-dxp-legacy-nexus-or-exponential-6.md
+20f04ddfad3627561a00bdc5a1667007  doc/eng-us/help/dxp-developers/choosing-dxp-legacy-nexus-or-exponential-6.md
 55f7674c6b24ca59fe30b827f1e64d58  doc/eng-us/help/dxp-developers/claims-to-avoid.md
 4acef91511eec315c2cb9ebf68e9456d  doc/eng-us/help/dxp-developers/coming-from-exponential-6.md
 8ef3dc8d0cac19935f5645477eedf42f  doc/eng-us/help/dxp-developers/coming-from-ibexa-oss-or-ez-platform.md
@@ -19915,7 +19915,7 @@ c91d49ef4f11d7f2180299e85c97397b  doc/ger-de/hilfe/dxp-entwickler/die-se7enxweb-
 f821d9da0a1d752917306ffdc09458e5  doc/ger-de/hilfe/dxp-entwickler/dxp-aktualisieren.md
 93e2ad5b29a8d03332b6ae319de7f2cb  doc/ger-de/hilfe/dxp-entwickler/dxp-bereitstellen.md
 7f0f8cc6c0d01e76a4cd0a498d421dfa  doc/ger-de/hilfe/dxp-entwickler/dxp-entwickler-hier-beginnen.md
-7013a74c35893f276f96c0a927b44592  doc/ger-de/hilfe/dxp-entwickler/dxp-legacy-nexus-oder-exponential-6-waehlen.md
+e67b97b7c7d633b9b259d51d6833eb4c  doc/ger-de/hilfe/dxp-entwickler/dxp-legacy-nexus-oder-exponential-6-waehlen.md
 f0939aa9373a10a51741c3313492ec47  doc/ger-de/hilfe/dxp-entwickler/dxp-linien-auf-7x-paketen.md
 c49b3e2f6a76478140c363485c9e88f4  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/README.md
 bf622292b14e5cd24b741eb2a47045b7  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/der-rezept-slot-6-0.md
