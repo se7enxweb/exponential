@@ -31674,6 +31674,126 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba und sql/</translation>
     </message>
+    <message>
+        <source>XML custom tag (library tag)</source>
+        <translation>Benutzerdefinierter XML-Tag (Bibliothekstag)</translation>
+    </message>
+    <message>
+        <source>A tag authors can use in rich text. A section with a Label makes it a library tag: typed and validated attributes, nesting rules, an English id with aliases for old ids, a template for every output on the shared base templates, schema.org and search index declarations, and switched on per site, class attribute or role. The wizard writes it with expCustomTagScaffold, the generator the console scaffold shares.</source>
+        <translation>Ein Tag, den Autoren in Rich Text verwenden können. Ein Abschnitt mit einem Label macht ihn zu einem Bibliothekstag: typisierte und geprüfte Attribute, Verschachtelungsregeln, eine englische Kennung mit Aliasen für alte Kennungen, ein Template für jede Ausgabe auf den gemeinsamen Basis-Templates, Angaben für schema.org und den Suchindex, freigeschaltet pro Site, Klassenattribut oder Rolle. Der Assistent schreibt ihn mit expCustomTagScaffold, dem Generator, den auch das Konsolengerüst verwendet.</translation>
+    </message>
+    <message>
+        <source>Custom tag output template</source>
+        <translation>Ausgabe-Template eines Custom Tags</translation>
+    </message>
+    <message>
+        <source>The form of a library tag in one output other than the web page: e-mail (static, for newsletters), print, feed or api. Listed in the tag&apos;s Outputs[]; without one, an interactive tag falls back to the shared static template.</source>
+        <translation>Die Form eines Bibliothekstags in einer anderen Ausgabe als der Webseite: E-Mail (statisch, für Newsletter), Druck, Feed oder API. Steht in Outputs[] des Tags; ohne eigenes Template verwendet ein interaktiver Tag das gemeinsame statische Template.</translation>
+    </message>
+    <message>
+        <source>Custom tag shared base template</source>
+        <translation>Gemeinsames Basis-Template für Custom Tags</translation>
+    </message>
+    <message>
+        <source>The templates library tags are built on: the consent facade of third-party tags and the static fallback of interactive tags in e-mail and print. A design replaces one to change every tag that uses it.</source>
+        <translation>Die Templates, auf denen Bibliothekstags aufbauen: die Einwilligungsfassade für Inhalte von Drittanbietern und die statische Ersatzform interaktiver Tags in E-Mail und Druck. Ein Design ersetzt eines davon, um jeden Tag zu ändern, der es verwendet.</translation>
+    </message>
+    <message>
+        <source>Custom tag alias</source>
+        <translation>Alias eines Custom Tags</translation>
+    </message>
+    <message>
+        <source>An old or translated tag id that keeps rendering through a library tag, with its old attribute names mapped to the new ones. Stored content is never rewritten; a site that still defines the old id keeps its own tag.</source>
+        <translation>Eine alte oder übersetzte Tag-Kennung, die weiter über einen Bibliothekstag dargestellt wird; ihre alten Attributnamen werden den neuen zugeordnet. Gespeicherte Inhalte werden nie umgeschrieben; eine Site, die die alte Kennung noch selbst definiert, behält ihren eigenen Tag.</translation>
+    </message>
+    <message>
+        <source>Custom tag enabling and policies</source>
+        <translation>Freischaltung und Richtlinien für Custom Tags</translation>
+    </message>
+    <message>
+        <source>Which library tags editors are offered for new content: the curated default set, all or none, more or fewer per siteaccess, a list per class attribute, and the role policies customtag/use and customtag/trusted (raw HTML). Stored tags always render.</source>
+        <translation>Welche Bibliothekstags Redakteuren für neue Inhalte angeboten werden: die kuratierte Standardauswahl, alle oder keine, mehr oder weniger pro Siteaccess, eine Liste pro Klassenattribut und die Rollenrichtlinien customtag/use und customtag/trusted (rohes HTML). Gespeicherte Tags werden immer dargestellt.</translation>
+    </message>
+    <message>
+        <source>Custom tag consent facade kind</source>
+        <translation>Art der Einwilligungsfassade eines Custom Tags</translation>
+    </message>
+    <message>
+        <source>A kind of third-party content (video, maps, posts) a library tag shows behind the consent facade: the page loads nothing from the provider until the reader chooses to, and only from allowed hosts.</source>
+        <translation>Eine Art von Drittanbieter-Inhalt (Video, Karten, Beiträge), die ein Bibliothekstag hinter der Einwilligungsfassade zeigt: Die Seite lädt nichts vom Anbieter, bevor der Leser es wählt, und nur von erlaubten Hosts.</translation>
+    </message>
+    <message>
+        <source>Custom tag schema.org and search mapping</source>
+        <translation>schema.org- und Suchzuordnung eines Custom Tags</translation>
+    </message>
+    <message>
+        <source>What a library tag tells search engines and the search index: a schema.org JSON-LD type with properties taken from its attributes, its text or its consent facade, and the attributes the search index gets.</source>
+        <translation>Was ein Bibliothekstag Suchmaschinen und dem Suchindex mitteilt: einen schema.org-JSON-LD-Typ mit Eigenschaften aus seinen Attributen, seinem Text oder seiner Einwilligungsfassade, und die Attribute, die der Suchindex erhält.</translation>
+    </message>
+    <message>
+        <source>Custom tag script module</source>
+        <translation>Skriptmodul eines Custom Tags</translation>
+    </message>
+    <message>
+        <source>The vanilla JavaScript of an interactive library tag (no jQuery), linked as a module through the ezjscore packer only on pages that render the tag. The tag should work without it where it can.</source>
+        <translation>Das Vanilla-JavaScript eines interaktiven Bibliothekstags (ohne jQuery), als Modul über den ezjscore-Packer nur auf Seiten eingebunden, die den Tag darstellen. Wo möglich, sollte der Tag auch ohne es funktionieren.</translation>
+    </message>
+    <message>
+        <source>A script that runs once per page and finds its tags by data-exp-tag</source>
+        <translation>Ein Skript, das einmal pro Seite läuft und seine Tags über data-exp-tag findet</translation>
+    </message>
+    <message>
+        <source>A template reading $customtag (escaped by default), plus ini describing the tag</source>
+        <translation>Ein Template, das $customtag liest (standardmäßig maskiert), dazu INI-Einstellungen, die den Tag beschreiben</translation>
+    </message>
+    <message>
+        <source>A template reading $customtag and $content</source>
+        <translation>Ein Template, das $customtag und $content liest</translation>
+    </message>
+    <message>
+        <source>A template reading $customtag and $content; static outputs use no script and no style sheet</source>
+        <translation>Ein Template, das $customtag und $content liest; statische Ausgaben verwenden kein Skript und kein Stylesheet</translation>
+    </message>
+    <message>
+        <source>Nothing: a design that has the template replaces the standard one</source>
+        <translation>Nichts: Ein Design, das das Template enthält, ersetzt das Standard-Template</translation>
+    </message>
+    <message>
+        <source>Settings and role policies</source>
+        <translation>Einstellungen und Rollenrichtlinien</translation>
+    </message>
+    <message>
+        <source>content.ini [&lt;tag&gt;] Aliases[]=&lt;old id&gt; and AttributeAliases[&lt;old attribute&gt;]=&lt;attribute&gt;</source>
+        <translation>content.ini [&lt;tag&gt;] Aliases[]=&lt;alte Kennung&gt; und AttributeAliases[&lt;altes Attribut&gt;]=&lt;Attribut&gt;</translation>
+    </message>
+    <message>
+        <source>content.ini [&lt;tag&gt;] Interactive=true and JavaScript[]=customtags/&lt;tag&gt;.js</source>
+        <translation>content.ini [&lt;tag&gt;] Interactive=true und JavaScript[]=customtags/&lt;tag&gt;.js</translation>
+    </message>
+    <message>
+        <source>content.ini [&lt;tag&gt;] Outputs[]=email|print|feed|api</source>
+        <translation>content.ini [&lt;tag&gt;] Outputs[]=email|print|feed|api</translation>
+    </message>
+    <message>
+        <source>content.ini [&lt;tag&gt;] SchemaType, SchemaProperty[&lt;property&gt;]=&lt;attribute&gt;|@content|@link|@frame, SearchText[]</source>
+        <translation>content.ini [&lt;tag&gt;] SchemaType, SchemaProperty[&lt;Eigenschaft&gt;]=&lt;Attribut&gt;|@content|@link|@frame, SearchText[]</translation>
+    </message>
+    <message>
+        <source>content.ini [CustomTagSettings] AvailableCustomTags[] and a [&lt;tag&gt;] section with Label, AttributeType[], Contains and the rest of the library keys</source>
+        <translation>content.ini [CustomTagSettings] AvailableCustomTags[] und ein Abschnitt [&lt;tag&gt;] mit Label, AttributeType[], Contains und den übrigen Bibliotheksschlüsseln</translation>
+    </message>
+    <message>
+        <source>content.ini [CustomTagSettings] ConsentHandlers[&lt;kind&gt;]=&lt;class&gt; and ConsentFrameHosts[]; a tag uses it with Consent=&lt;kind&gt;</source>
+        <translation>content.ini [CustomTagSettings] ConsentHandlers[&lt;Art&gt;]=&lt;Klasse&gt; und ConsentFrameHosts[]; ein Tag verwendet sie mit Consent=&lt;Art&gt;</translation>
+    </message>
+    <message>
+        <source>content.ini [CustomTagSettings] LibraryTagSet, EnabledLibraryTags[], DisabledLibraryTags[], ClassAttributeLibraryTags[], LibraryRolePolicy; [&lt;tag&gt;] InDefaultSet, Trusted</source>
+        <translation>content.ini [CustomTagSettings] LibraryTagSet, EnabledLibraryTags[], DisabledLibraryTags[], ClassAttributeLibraryTags[], LibraryRolePolicy; [&lt;tag&gt;] InDefaultSet, Trusted</translation>
+    </message>
+    <message>
+        <source>implements expCustomTagConsentHandler</source>
+        <translation>implementiert expCustomTagConsentHandler</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -31972,6 +32092,18 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
     <message>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
+    </message>
+    <message>
+        <source>Library tags: type an attribute with name:type (text, number, url, color, node, image, select, boolean, date), ! for required, =a|b for options or =0..10 for a range; add label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Bibliothekstags: Geben Sie ein Attribut als name:typ an (text, number, url, color, node, image, select, boolean, date), ! für Pflicht, =a|b für Optionen oder =0..10 für einen Bereich; ergänzen Sie label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= oder interactive. Jede Ausgabe erhält ihr Template.</translation>
+    </message>
+    <message>
+        <source>Rich text allows a &lt;custom&gt; tag with a name on it. Each name is a tag of its own with its own attributes and its own template, which is how a warning box, a pull quote or an embedded thing gets into content without a datatype or a module. The wizard writes library tags: typed and validated attributes, nesting rules, aliases for old ids, a template for every output and, where asked, schema.org data and a script module.</source>
+        <translation>Rich Text erlaubt einen &lt;custom&gt;-Tag mit einem Namen. Jeder Name ist ein eigener Tag mit eigenen Attributen und eigenem Template; so gelangen ein Warnkasten, ein hervorgehobenes Zitat oder ein eingebettetes Element ohne Datentyp oder Modul in den Inhalt. Der Assistent schreibt Bibliothekstags: typisierte und geprüfte Attribute, Verschachtelungsregeln, Aliase für alte Kennungen, ein Template für jede Ausgabe und auf Wunsch schema.org-Daten und ein Skriptmodul.</translation>
+    </message>
+    <message>
+        <source>Inline tags sit inside a paragraph and block tags replace one. Getting that wrong produces markup that validates and lays out wrongly, which is harder to spot than markup that does not validate at all. The tag templates read $customtag, whose values are already escaped.</source>
+        <translation>Inline-Tags stehen innerhalb eines Absatzes, Block-Tags ersetzen einen. Wer das verwechselt, erhält Markup, das gültig ist, aber falsch angeordnet wird, was schwerer zu bemerken ist als ungültiges Markup. Die Tag-Templates lesen $customtag, dessen Werte bereits maskiert sind.</translation>
     </message>
 </context>
 <context>
@@ -63215,6 +63347,10 @@ Bitte folgen Sie den Hinweisen in der Email, um Ihr Konto zu aktivieren.</transl
         <source>GraphQL cache (answers and schema classes)</source>
         <translation>GraphQL-Cache (Antworten und Klassen des Schemas)</translation>
     </message>
+    <message>
+        <source>Custom tag cache</source>
+        <translation>Cache der Custom Tags</translation>
+    </message>
 </context>
 <context>
     <name>kernel/class</name>
@@ -64525,6 +64661,18 @@ diesen Fehler. Bitte versuchen Sie nicht, die Zahlung erneut zu senden.</transla
     <message>
         <source>Tags are nested too deeply.</source>
         <translation>Die Tags sind zu tief verschachtelt.</translation>
+    </message>
+    <message>
+        <source>Custom tag &apos;%1&apos; may not contain &apos;%2&apos;.</source>
+        <translation>Der Custom Tag „%1“ darf „%2“ nicht enthalten.</translation>
+    </message>
+    <message>
+        <source>Custom tag &apos;%1&apos; may only be used with the permission for trusted custom tags.</source>
+        <translation>Der Custom Tag „%1“ darf nur mit der Berechtigung für vertrauenswürdige Custom Tags verwendet werden.</translation>
+    </message>
+    <message>
+        <source>Custom tag &apos;%1&apos;: %2</source>
+        <translation>Custom Tag „%1“: %2</translation>
     </message>
 </context>
 <context>
@@ -96056,6 +96204,88 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Option texts of basket and order items (e.g. an engraving)</source>
         <translation>Optionstexte von Warenkorb- und Bestellpositionen (z. B. eine Gravur)</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/content/datatype/customtag</name>
+    <message>
+        <source>Load from %provider</source>
+        <translation>Von %provider laden</translation>
+    </message>
+    <message>
+        <source>This content cannot be shown.</source>
+        <translation>Dieser Inhalt kann nicht angezeigt werden.</translation>
+    </message>
+    <message>
+        <source>This content is hosted by %provider. When you load it, %provider receives data about your visit.</source>
+        <translation>Dieser Inhalt wird von %provider bereitgestellt. Wenn Sie ihn laden, erhält %provider Daten über Ihren Besuch.</translation>
+    </message>
+</context>
+<context>
+    <name>kernel/classes/customtags</name>
+    <message>
+        <source>The attribute &apos;%name&apos; is required.</source>
+        <translation>Das Attribut „%name“ ist erforderlich.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be a number.</source>
+        <translation>Das Attribut „%name“ muss eine Zahl sein.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be at least %value.</source>
+        <translation>Das Attribut „%name“ muss mindestens %value sein.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be at most %value.</source>
+        <translation>Das Attribut „%name“ darf höchstens %value sein.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be true or false.</source>
+        <translation>Das Attribut „%name“ muss true oder false sein.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be one of: %value.</source>
+        <translation>Das Attribut „%name“ muss einer dieser Werte sein: %value.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be a color token: %value.</source>
+        <translation>Das Attribut „%name“ muss ein Farb-Token sein: %value.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be a node id.</source>
+        <translation>Das Attribut „%name“ muss eine Knoten-ID sein.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be a date (YYYY-MM-DD).</source>
+        <translation>Das Attribut „%name“ muss ein Datum sein (JJJJ-MM-TT).</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; is earlier than allowed.</source>
+        <translation>Das Attribut „%name“ liegt früher als erlaubt.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; is later than allowed.</source>
+        <translation>Das Attribut „%name“ liegt später als erlaubt.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; is not an allowed address.</source>
+        <translation>Das Attribut „%name“ ist keine erlaubte Adresse.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be at least %value characters long.</source>
+        <translation>Das Attribut „%name“ muss mindestens %value Zeichen lang sein.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; must be at most %value characters long.</source>
+        <translation>Das Attribut „%name“ darf höchstens %value Zeichen lang sein.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; has a validation pattern that is not valid.</source>
+        <translation>Das Attribut „%name“ hat ein ungültiges Prüfmuster.</translation>
+    </message>
+    <message>
+        <source>The attribute &apos;%name&apos; has the wrong format.</source>
+        <translation>Das Attribut „%name“ hat das falsche Format.</translation>
     </message>
 </context>
 </TS>
