@@ -3288,6 +3288,21 @@ class expVelocity
     }
 
     /**
+     * How long a restart waits for the new server to answer an HTTP request,
+     * in seconds: [ControlSettings] StartTimeout, 120 when it is not set or not
+     * a whole number, at least 5 (one answers() attempt) and at most 3600.
+     *
+     * @return int
+     */
+    public function startTimeout()
+    {
+        $value = trim( (string)$this->setting( 'ControlSettings', 'StartTimeout', '' ) );
+        if ( !preg_match( '/^\+?\d+$/', $value ) )
+            return 120;
+        return max( 5, min( 3600, (int)$value ) );
+    }
+
+    /**
      * Whether the server takes a connection and answers an HTTP request on
      * its port -- a status line, whatever the status. Listening is not
      * enough: a server blocked in the kernel keeps its port bound, and the
@@ -3559,13 +3574,22 @@ class expVelocity
         if ( count( $parents ) < $this->instances() )
             return $this->result( false, 'restarted, but only ' . count( $parents ) . ' of ' . $this->instances()
                 . ' instances are up; see ' . $this->logFile(), $this->status() );
-        $deadline = microtime( true ) + 30;
-        while ( !( $answers = $this->answers() ) && microtime( true ) < $deadline )
+        // A new parent binds its ports before its warm-up and takes the first
+        // request after it, so the wait covers the warm-up: StartTimeout. It was
+        // 30 seconds, fixed, and a warm-up that needs longer (four instances of
+        // 148 workers each, warming up at once against a database across the
+        // network: about 100 seconds, 2026-12-25) failed every restart and every
+        // deploy, although the server came up a minute later. The wait ends
+        // early when no new parent is left to wait for.
+        $timeout = $this->startTimeout();
+        $deadline = microtime( true ) + $timeout;
+        while ( !( $answers = $this->answers() ) && microtime( true ) < $deadline && $this->parentIDs() )
             usleep( (int)( self::POLL_INTERVAL * 2 * 1000000 ) );
         if ( !$answers )
             return $this->result( false, 'restarted (parent ' . implode( ', ', $parents ) . '), but port '
-                . (int)$this->setting( 'ServerSettings', 'Port', 8088 ) . ' does not answer an HTTP request; see '
-                . $this->logFile(), $this->status() );
+                . (int)$this->setting( 'ServerSettings', 'Port', 8088 ) . ' does not answer an HTTP request'
+                . ( $this->parentIDs() ? ' within ' . $timeout . ' seconds ([ControlSettings] StartTimeout)' : ' (no parent is left)' )
+                . '; see ' . $this->logFile(), $this->status() );
 
         return $this->result( true, ( $before ? '' : 'was not running; ' ) . $started['message']
             . ( strpos( $stopped['message'], 'killed' ) !== false ? ' (' . $stopped['message'] . ')' : '' )
