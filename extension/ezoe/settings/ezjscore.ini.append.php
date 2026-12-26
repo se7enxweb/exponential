@@ -5,6 +5,8 @@
 [ezjscServer]
 # ezoe::browse and ezoe::bookmarks (the link and embed dialogs of the Online Editor)
 FunctionList[]=ezoe
+# The custom tag catalog of the editors (expCustomTagServerFunctions; signed-in users who may edit content)
+FunctionList[]=expcustomtag
 
 [ezjscServer_ezoe]
 Class=ezoeServerFunctions
@@ -15,5 +17,10 @@ Class=ezoeServerFunctions
 Functions[]=ezoe
 RequirePolicy=enabled
 PublicFunctions[]=i18n
+
+[ezjscServer_expcustomtag]
+Class=expCustomTagServerFunctions
+# the functions check the user themselves (signed in, content/edit), so no ezjscore/call policy is needed
+RequirePolicy=disabled
 
 */ ?>
