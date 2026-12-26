@@ -185,7 +185,8 @@ class expCustomTagManifest
                     }
                     foreach ( isset( $spec['options'] ) ? (array)$spec['options'] : array() as $option )
                     {
-                        $text = ucfirst( str_replace( '_', ' ', $option ) );
+                        $text = isset( $spec['option_labels'][$option] ) && $spec['option_labels'][$option] !== ''
+                            ? (string)$spec['option_labels'][$option] : ucfirst( str_replace( '_', ' ', $option ) );
                         if ( isset( $messages[$text] ) )
                         {
                             $entry['choices'][$attributeName][$option] = $messages[$text];

@@ -30,8 +30,9 @@ writes every library tag of the siteaccess as one JSON document (schema `exponen
 | `contains`, `allowed_children` | `Contains`, `AllowedChildren[]` |
 | `trusted`, `interactive`, `consent`, `schema_type`, `javascript`, `outputs` | `Trusted`, `Interactive`, `Consent`, `SchemaType`, `JavaScript[]`, `Outputs[]` |
 
-`--labels` adds the translated labels of every language whose `share/translations/<locale>/translation.ts` has them
-(context `content/customtags`; only finished translations). The document has no timestamp: the same library always
+`--labels` adds the translated labels of every language that has them: the custom tag catalogue
+`share/translations-customtags/<locale>/translation.ts` first, `share/translations/<locale>/translation.ts` as its
+fallback (context `content/customtags`; only finished translations; option labels from `AttributeOptionLabel[]`). The document has no timestamp: the same library always
 gives the same bytes. `share/customtags/manifest.json` is the manifest of the library the kernel ships; the kernel's
 tests fail when it is out of date (`--check` says the same on the console).
 

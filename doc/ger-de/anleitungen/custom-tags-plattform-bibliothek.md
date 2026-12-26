@@ -30,8 +30,9 @@ schreibt jeden Bibliothekstag des Siteaccess als ein JSON-Dokument (Schema `expo
 | `contains`, `allowed_children` | `Contains`, `AllowedChildren[]` |
 | `trusted`, `interactive`, `consent`, `schema_type`, `javascript`, `outputs` | `Trusted`, `Interactive`, `Consent`, `SchemaType`, `JavaScript[]`, `Outputs[]` |
 
-`--labels` ergänzt die übersetzten Beschriftungen jeder Sprache, deren `share/translations/<locale>/translation.ts`
-sie enthält (Kontext `content/customtags`; nur fertige Übersetzungen). Das Dokument hat keinen Zeitstempel: Dieselbe
+`--labels` ergänzt die übersetzten Beschriftungen jeder Sprache, die sie hat: zuerst aus dem Custom-Tag-Katalog
+`share/translations-customtags/<locale>/translation.ts`, ersatzweise aus `share/translations/<locale>/translation.ts`
+(Kontext `content/customtags`; nur fertige Übersetzungen; Optionsbeschriftungen aus `AttributeOptionLabel[]`). Das Dokument hat keinen Zeitstempel: Dieselbe
 Bibliothek ergibt immer dieselben Bytes. `share/customtags/manifest.json` ist das Manifest der mitgelieferten
 Bibliothek; die Tests des Kernels schlagen fehl, wenn es veraltet ist (`--check` meldet dasselbe auf der Konsole).
 

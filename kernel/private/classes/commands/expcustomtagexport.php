@@ -24,7 +24,7 @@ class Expcustomtagexport extends \Exponential\Runnable\Command
         $this->script( array( 'description' => "Write the manifest of the custom tag library\n" .
                                                "One JSON document with every library tag of the siteaccess: id, family, since, inline,\n" .
                                                "typed attributes, nesting, aliases, outputs and, with --labels, the translated labels from\n" .
-                                               "the .ts files (context " . \expCustomTagManifest::LABEL_CONTEXT . "). The Exponential Platform custom tag\n" .
+                                               "the .ts files (share/translations-customtags, then share/translations; context " . \expCustomTagManifest::LABEL_CONTEXT . "). The Exponential Platform custom tag\n" .
                                                "library reads it in exponential:custom-tags:draft and exponential:custom-tags:parity. The\n" .
                                                "output has no timestamp: the same library always gives the same bytes.\n" .
                                                "\n" .
@@ -43,12 +43,20 @@ class Expcustomtagexport extends \Exponential\Runnable\Command
         $labels = array();
         if ( !empty( $options['labels'] ) )
         {
-            $tsFiles = array();
-            foreach ( glob( 'share/translations/*/translation.ts' ) as $file )
+            // the custom tag catalogue (share/translations-customtags) first, the regular catalogue as its fallback
+            foreach ( array( 'share/translations/*/translation.ts', 'share/translations-customtags/*/translation.ts' ) as $pattern )
             {
-                $tsFiles[basename( dirname( $file ) )] = $file;
+                $tsFiles = array();
+                foreach ( glob( $pattern ) as $file )
+                {
+                    $tsFiles[basename( dirname( $file ) )] = $file;
+                }
+                foreach ( \expCustomTagManifest::labelsFromTsFiles( $registry->libraryDefinitions(), $tsFiles ) as $locale => $strings )
+                {
+                    $labels[$locale] = isset( $labels[$locale] ) ? array_replace_recursive( $labels[$locale], $strings ) : $strings;
+                }
             }
-            $labels = \expCustomTagManifest::labelsFromTsFiles( $registry->libraryDefinitions(), $tsFiles );
+            ksort( $labels );
         }
         $manifest = \expCustomTagManifest::fromRegistry( $registry, \ExponentialSDK::version( true, false, false ), $labels );
         $text = $manifest->json();

@@ -25,7 +25,7 @@ php bin/php/expcustomtagexport.php --help
 Write the manifest of the custom tag library
 One JSON document with every library tag of the siteaccess: id, family, since, inline,
 typed attributes, nesting, aliases, outputs and, with --labels, the translated labels from
-the .ts files (context
+the .ts files (share/translations-customtags, then share/translations; context
 ```
 
 ## Options

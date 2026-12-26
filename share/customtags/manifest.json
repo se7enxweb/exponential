@@ -45,7 +45,13 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "Kind",
-                    "option_labels": []
+                    "option_labels": {
+                        "info": "Information",
+                        "tip": "Tip",
+                        "warning": "Warning",
+                        "danger": "Danger",
+                        "success": "Success"
+                    }
                 },
                 "title": {
                     "type": "text",
@@ -189,6 +195,116 @@
                     "schemes": [],
                     "label": "Start at (seconds)",
                     "option_labels": []
+                }
+            }
+        }
+    },
+    "labels": {
+        "eng-AU": {
+            "callout": {
+                "label": "Callout",
+                "description": "A highlighted note that draws attention to a tip, a warning or other information.",
+                "attributes": {
+                    "variant": "Kind",
+                    "title": "Heading"
+                },
+                "choices": {
+                    "variant": {
+                        "info": "Information",
+                        "tip": "Tip",
+                        "warning": "Warning",
+                        "danger": "Danger",
+                        "success": "Success"
+                    }
+                }
+            },
+            "collapsible_section": {
+                "label": "Collapsible section",
+                "description": "A section with a visible summary that the reader opens and closes.",
+                "attributes": {
+                    "title": "Summary",
+                    "open": "Open at first"
+                }
+            },
+            "video_player": {
+                "label": "Video player",
+                "description": "A YouTube or Vimeo video that loads only after the reader chose to, with a link that works without JavaScript.",
+                "attributes": {
+                    "url": "Video address",
+                    "title": "Title",
+                    "start": "Start at (seconds)"
+                }
+            }
+        },
+        "eng-US": {
+            "callout": {
+                "label": "Callout",
+                "description": "A highlighted note that draws attention to a tip, a warning or other information.",
+                "attributes": {
+                    "variant": "Kind",
+                    "title": "Heading"
+                },
+                "choices": {
+                    "variant": {
+                        "info": "Information",
+                        "tip": "Tip",
+                        "warning": "Warning",
+                        "danger": "Danger",
+                        "success": "Success"
+                    }
+                }
+            },
+            "collapsible_section": {
+                "label": "Collapsible section",
+                "description": "A section with a visible summary that the reader opens and closes.",
+                "attributes": {
+                    "title": "Summary",
+                    "open": "Open at first"
+                }
+            },
+            "video_player": {
+                "label": "Video player",
+                "description": "A YouTube or Vimeo video that loads only after the reader chose to, with a link that works without JavaScript.",
+                "attributes": {
+                    "url": "Video address",
+                    "title": "Title",
+                    "start": "Start at (seconds)"
+                }
+            }
+        },
+        "ger-DE": {
+            "callout": {
+                "label": "Hinweiskasten",
+                "description": "Ein hervorgehobener Hinweis, der auf einen Tipp, eine Warnung oder eine andere Information aufmerksam macht.",
+                "attributes": {
+                    "variant": "Art",
+                    "title": "Überschrift"
+                },
+                "choices": {
+                    "variant": {
+                        "info": "Information",
+                        "tip": "Tipp",
+                        "warning": "Warnung",
+                        "danger": "Gefahr",
+                        "success": "Erfolg"
+                    }
+                }
+            },
+            "collapsible_section": {
+                "label": "Ausklappbarer Abschnitt",
+                "description": "Ein Abschnitt mit sichtbarer Zusammenfassung, den der Leser auf- und zuklappt.",
+                "attributes": {
+                    "title": "Zusammenfassung",
+                    "open": "Anfangs geöffnet"
+                }
+            },
+            "video_player": {
+                "label": "Videoplayer",
+                "description": "Ein YouTube- oder Vimeo-Video, das erst geladen wird, wenn der Leser es möchte, mit einem Link, der ohne JavaScript funktioniert.",
+                "attributes": {
+                    "url": "Videoadresse",
+                    "title": "Titel",
+                    "start": "Start bei (Sekunden)"
                 }
             }
         }
