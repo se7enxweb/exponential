@@ -286,6 +286,7 @@ when there are any, for CI; `--json` prints the report as JSON. In PHP: `expCust
 - [Templates for custom tags](../help/designers/templates/custom-tags-templates.md)
 - [Tutorial: a custom tag by hand](../help/extension-development/part-3-extension-developer/tutorials/by-hand-custom-tag.md)
 - [Custom tags on Exponential Platform: the Platform library and the kernel library](custom-tags-platform-library.md)
+- [The custom tag gallery and roadmap](../features/6.0/custom-tag-gallery.md): every tag rendered live, and the planned tags
 
 ## Coming next
 
