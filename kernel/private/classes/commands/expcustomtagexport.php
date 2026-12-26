@@ -78,7 +78,7 @@ class Expcustomtagexport extends \Exponential\Runnable\Command
             fwrite( STDOUT, $text );
             $this->shutdown( self::EXIT_OK );
         }
-        if ( !is_dir( dirname( $output ) ) && !@mkdir( dirname( $output ), 0775, true ) )
+        if ( !is_dir( dirname( $output ) ) && !\eZDir::mkdir( dirname( $output ), false, true ) )
         {
             $this->cli()->error( 'FAIL ' . dirname( $output ) . ' could not be created' );
             $this->shutdown( self::EXIT_ERRORS );
