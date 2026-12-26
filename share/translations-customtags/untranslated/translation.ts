@@ -1539,5 +1539,561 @@
         <source>A poem or song lyrics with their line breaks and indents kept.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Abbreviation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An abbreviation or acronym with its full form.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Full form</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Annotation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A marked passage with a short comment attached to it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Badge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A small label such as "New", "Beta" or a count.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Title of a work</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The title of a book, film, song or other work.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gap word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A word of a gap text that the learner reveals by clicking, to test themselves.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Copyable text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short text, such as a command or a code, with a button that copies it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cross-reference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A link to a numbered item elsewhere in the text, such as "see Figure 3".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Target anchor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A date in the text, machine-readable for calendars and search engines.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Editor comment</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A comment for the editors that is stored with the text but never published.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Editorial insertion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Words added by the editor inside a quotation, shown in square brackets.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End mark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A small symbol that marks the end of an article, as in magazines.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Excerpt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks the passage that lists and teasers show as the excerpt of the page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The path of a file or folder.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Foreign phrase</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A word or phrase in another language, so screen readers pronounce it correctly.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In italics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fraction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A fraction set with a small numerator over a denominator, such as ¾.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Numerator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Denominator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gloss</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A word followed by its meaning in quotation marks, as in language teaching.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Meaning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Defined term</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The place where a term is defined, with a short definition for readers and search engines.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Interface label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The exact name of a button, field or other element on screen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Highlight</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks a passage as relevant, like a highlighter pen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inline quotation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short quotation inside a sentence, with the quotation marks of the language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inline separator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A small separator between items on one line, such as a middle dot.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Input action</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A mouse or touch action, such as right-click or swipe, written the same way everywhere.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep words together</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keeps words on one line, such as a name, a number with its unit or a date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Label and value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short pair of a label and its value inside the text, such as "Status: open".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keyboard key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A key or key combination the reader presses, such as Ctrl+C.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The keywords of a paper or article, shown as a short labelled line.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Law reference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A reference to a statute or regulation, such as § 5 (2) TMG, optionally linked to its text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lead-in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The first words of a paragraph set in bold small capitals to lead the eye in.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Margin number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A paragraph number in the margin, as in commentaries and legal texts, that others can cite.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Menu path</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A path through menus or tabs of a program, such as Setup &gt; Custom tags.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep out of search snippets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A passage that search engines may index but must not quote in their result snippets.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Do not translate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keeps names and terms unchanged when the page is machine-translated.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number marker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A circled number that points to a matching place in a picture, a code example or a legend.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Omission</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks where words were left out of a quotation: […].</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Placeholder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A placeholder the reader replaces with their own value, such as your-domain.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Print page marker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks where a page of the printed edition begins, so readers can cite page numbers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pronunciation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How a word is pronounced, in IPA or a simple respelling, after the word.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Redacted text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A blacked-out gap that shows where text was withheld.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Length in characters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Requirement keyword</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A keyword of a specification such as MUST, SHOULD or MAY, in the sense of RFC 2119.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ruby annotation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A small reading aid above characters, such as furigana for Japanese kanji.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sample output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short piece of program output inside a sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extra words under which the search finds the page; they are not shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks an error that is in the original source and was kept on purpose.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Small print</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Side comments and fine print, such as conditions or copyright lines.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spoiler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hides a plot twist or answer until the reader chooses to reveal it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Status indicator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A colored dot with a word for a state, such as online, busy or offline.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expandable detail</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short phrase that expands into a longer explanation in place when the reader asks for it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Short form</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Teaser break</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks where the teaser of the text ends in lists and overviews.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text change</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks text as inserted or deleted, with the date and reason of the change.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Colored text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text in one of the design colors, for emphasis that matches the site.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Isolates text written right to left, such as Arabic or Hebrew, inside left-to-right text, or the reverse.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text style</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A typographic style for a phrase: small capitals, upper case, lower case, fixed width, serif or tabular figures.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tooltip</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A word or phrase with a short explanation that opens when the reader activates it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Explanation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Trademark</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A product or company name with its trademark sign.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Transliteration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A word in Latin letters that comes from another script, with that script's language.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>User input</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text the reader types in exactly as written.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Variable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The name of a variable in a formula or in code.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Verse number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The number of a verse or line in scripture, poetry or a numbered text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Screen reader text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text that screen readers read out but that is not shown on the screen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Word as a word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks a word that is talked about rather than used, such as the word in "the word and is short".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Word break opportunity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A place where a long word or address may break onto the next line, with or without a hyphen.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show a hyphen</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

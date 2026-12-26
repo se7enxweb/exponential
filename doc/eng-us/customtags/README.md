@@ -10,67 +10,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Collapsible section](collapsible_section.md) (`collapsible_section`) | layout | A section the reader opens and closes; also renders the Jumper extension's `Ausklappbarer_Textabschnitt`. |
 | [Callout](callout.md) (`callout`) | layout | A highlighted tip, warning or other note. |
 | [Video player](video_player.md) (`video_player`) | media | A YouTube or Vimeo video behind the consent facade. |
-| [Keyboard key](keyboard_key.md) (`keyboard_key`) | layout | A key or key combination the reader presses, such as Ctrl+C. |
-| [Sample output](sample_output.md) (`sample_output`) | layout | A short piece of program output inside a sentence. |
-| [User input](user_input.md) (`user_input`) | layout | Text the reader types in exactly as written. |
-| [Variable](variable_name.md) (`variable_name`) | layout | The name of a variable in a formula or in code. |
-| [Placeholder](placeholder_text.md) (`placeholder_text`) | layout | A placeholder the reader replaces with their own value, such as your-domain. |
-| [Menu path](menu_path.md) (`menu_path`) | layout | A path through menus or tabs of a program, such as Setup > Custom tags. |
-| [Interface label](gui_label.md) (`gui_label`) | layout | The exact name of a button, field or other element on screen. |
-| [Input action](input_action.md) (`input_action`) | layout | A mouse or touch action, such as right-click or swipe, written the same way everywhere. |
-| [File path](file_path.md) (`file_path`) | layout | The path of a file or folder. |
-| [Copyable text](copy_snippet.md) (`copy_snippet`) | layout | A short text, such as a command or a code, with a button that copies it. |
-| [Number marker](number_marker.md) (`number_marker`) | layout | A circled number that points to a matching place in a picture, a code example or a legend. |
-| [Requirement keyword](requirement_keyword.md) (`requirement_keyword`) | layout | A keyword of a specification such as MUST, SHOULD or MAY, in the sense of RFC 2119. |
-| [Word as a word](word_as_word.md) (`word_as_word`) | layout | Marks a word that is talked about rather than used, such as the word in "the word and is short". |
-| [Trademark](trademark.md) (`trademark`) | layout | A product or company name with its trademark sign. |
-| [Title of a work](cite_title.md) (`cite_title`) | layout | The title of a book, film, song or other work. |
-| [Law reference](law_reference.md) (`law_reference`) | layout | A reference to a statute or regulation, such as § 5 (2) TMG, optionally linked to its text. |
-| [Cross-reference](cross_reference.md) (`cross_reference`) | layout | A link to a numbered item elsewhere in the text, such as "see Figure 3". |
-| [Margin number](margin_number.md) (`margin_number`) | layout | A paragraph number in the margin, as in commentaries and legal texts, that others can cite. |
-| [Verse number](verse_number.md) (`verse_number`) | layout | The number of a verse or line in scripture, poetry or a numbered text. |
-| [Print page marker](print_page_marker.md) (`print_page_marker`) | layout | Marks where a page of the printed edition begins, so readers can cite page numbers. |
-| [Keywords](keyword_list.md) (`keyword_list`) | layout | The keywords of a paper or article, shown as a short labelled line. |
-| [Search keywords](search_keywords.md) (`search_keywords`) | layout | Extra words under which the search finds the page; they are not shown. |
-| [Keep out of search snippets](no_snippet.md) (`no_snippet`) | layout | A passage that search engines may index but must not quote in their result snippets. |
-| [Excerpt](excerpt_marker.md) (`excerpt_marker`) | layout | Marks the passage that lists and teasers show as the excerpt of the page. |
-| [Teaser break](teaser_break.md) (`teaser_break`) | layout | Marks where the teaser of the text ends in lists and overviews. |
-| [Do not translate](no_translate.md) (`no_translate`) | layout | Keeps names and terms unchanged when the page is machine-translated. |
-| [Screen reader text](visually_hidden.md) (`visually_hidden`) | layout | Text that screen readers read out but that is not shown on the screen. |
-| [Foreign phrase](foreign_phrase.md) (`foreign_phrase`) | layout | A word or phrase in another language, so screen readers pronounce it correctly. |
-| [Text direction](text_direction.md) (`text_direction`) | layout | Isolates text written right to left, such as Arabic or Hebrew, inside left-to-right text, or the reverse. |
-| [Ruby annotation](ruby_annotation.md) (`ruby_annotation`) | layout | A small reading aid above characters, such as furigana for Japanese kanji. |
-| [Pronunciation](pronunciation.md) (`pronunciation`) | layout | How a word is pronounced, in IPA or a simple respelling, after the word. |
-| [Transliteration](transliteration.md) (`transliteration`) | layout | A word in Latin letters that comes from another script, with that script's language. |
-| [Gloss](gloss.md) (`gloss`) | layout | A word followed by its meaning in quotation marks, as in language teaching. |
-| [Abbreviation](abbreviation.md) (`abbreviation`) | layout | An abbreviation or acronym with its full form. |
-| [Defined term](glossary_term.md) (`glossary_term`) | layout | The place where a term is defined, with a short definition for readers and search engines. |
-| [Highlight](highlight.md) (`highlight`) | layout | Marks a passage as relevant, like a highlighter pen. |
-| [Small print](small_print.md) (`small_print`) | layout | Side comments and fine print, such as conditions or copyright lines. |
-| [Text change](text_change.md) (`text_change`) | layout | Marks text as inserted or deleted, with the date and reason of the change. |
-| [Colored text](text_color.md) (`text_color`) | layout | Text in one of the design colors, for emphasis that matches the site. |
-| [Text style](text_style.md) (`text_style`) | layout | A typographic style for a phrase: small capitals, upper case, lower case, fixed width, serif or tabular figures. |
-| [Inline quotation](inline_quote.md) (`inline_quote`) | layout | A short quotation inside a sentence, with the quotation marks of the language. |
-| [Date](date_time.md) (`date_time`) | layout | A date in the text, machine-readable for calendars and search engines. |
-| [Badge](badge.md) (`badge`) | layout | A small label such as "New", "Beta" or a count. |
-| [Status indicator](status_indicator.md) (`status_indicator`) | layout | A colored dot with a word for a state, such as online, busy or offline. |
-| [Redacted text](redacted.md) (`redacted`) | layout | A blacked-out gap that shows where text was withheld. |
-| [Sic](sic.md) (`sic`) | layout | Marks an error that is in the original source and was kept on purpose. |
-| [Omission](omission.md) (`omission`) | layout | Marks where words were left out of a quotation: […]. |
-| [Editorial insertion](editorial_insertion.md) (`editorial_insertion`) | layout | Words added by the editor inside a quotation, shown in square brackets. |
-| [Annotation](annotation.md) (`annotation`) | layout | A marked passage with a short comment attached to it. |
-| [Tooltip](tooltip.md) (`tooltip`) | layout | A word or phrase with a short explanation that opens when the reader activates it. |
-| [Spoiler](spoiler.md) (`spoiler`) | layout | Hides a plot twist or answer until the reader chooses to reveal it. |
-| [Expandable detail](stretch_text.md) (`stretch_text`) | layout | A short phrase that expands into a longer explanation in place when the reader asks for it. |
-| [Gap word](cloze_gap.md) (`cloze_gap`) | layout | A word of a gap text that the learner reveals by clicking, to test themselves. |
-| [Keep words together](keep_words_together.md) (`keep_words_together`) | layout | Keeps words on one line, such as a name, a number with its unit or a date. |
-| [Word break opportunity](word_break.md) (`word_break`) | layout | A place where a long word or address may break onto the next line, with or without a hyphen. |
-| [Fraction](fraction.md) (`fraction`) | layout | A fraction set with a small numerator over a denominator, such as ¾. |
-| [Lead-in](lead_in.md) (`lead_in`) | layout | The first words of a paragraph set in bold small capitals to lead the eye in. |
-| [Inline separator](inline_separator.md) (`inline_separator`) | layout | A small separator between items on one line, such as a middle dot. |
-| [Label and value](key_value.md) (`key_value`) | layout | A short pair of a label and its value inside the text, such as "Status: open". |
-| [Editor comment](editor_comment.md) (`editor_comment`) | layout | A comment for the editors that is stored with the text but never published. |
-| [End mark](end_mark.md) (`end_mark`) | layout | A small symbol that marks the end of an article, as in magazines. |
 | [Drop cap](drop_cap.md) (`drop_cap`) | layout | Sets the first letter of a passage as a large initial over several lines. |
 | [Subtitle](subheading.md) (`subheading`) | layout | The subtitle that belongs to the title of a text or section. |
 | [Eyebrow](eyebrow.md) (`eyebrow`) | layout | A short label above a heading that names the topic or section, also called a kicker. |
@@ -260,6 +199,67 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Speaker line](speaker_line.md) (`speaker_line`) | layout | What one speaker says in a dialogue. |
 | [Stage direction](stage_direction.md) (`stage_direction`) | layout | A stage direction or action note in a script, set apart from the spoken words. |
 | [Scene heading](scene_heading.md) (`scene_heading`) | layout | The heading of a scene in a script, such as "INT. KITCHEN – DAY". |
+| [Keyboard key](keyboard_key.md) (`keyboard_key`) | layout | A key or key combination the reader presses, such as Ctrl+C. |
+| [Sample output](sample_output.md) (`sample_output`) | layout | A short piece of program output inside a sentence. |
+| [User input](user_input.md) (`user_input`) | layout | Text the reader types in exactly as written. |
+| [Variable](variable_name.md) (`variable_name`) | layout | The name of a variable in a formula or in code. |
+| [Placeholder](placeholder_text.md) (`placeholder_text`) | layout | A placeholder the reader replaces with their own value, such as your-domain. |
+| [Menu path](menu_path.md) (`menu_path`) | layout | A path through menus or tabs of a program, such as Setup > Custom tags. |
+| [Interface label](gui_label.md) (`gui_label`) | layout | The exact name of a button, field or other element on screen. |
+| [Input action](input_action.md) (`input_action`) | layout | A mouse or touch action, such as right-click or swipe, written the same way everywhere. |
+| [File path](file_path.md) (`file_path`) | layout | The path of a file or folder. |
+| [Copyable text](copy_snippet.md) (`copy_snippet`) | layout | A short text, such as a command or a code, with a button that copies it. |
+| [Number marker](number_marker.md) (`number_marker`) | layout | A circled number that points to a matching place in a picture, a code example or a legend. |
+| [Requirement keyword](requirement_keyword.md) (`requirement_keyword`) | layout | A keyword of a specification such as MUST, SHOULD or MAY, in the sense of RFC 2119. |
+| [Word as a word](word_as_word.md) (`word_as_word`) | layout | Marks a word that is talked about rather than used, such as the word in "the word and is short". |
+| [Trademark](trademark.md) (`trademark`) | layout | A product or company name with its trademark sign. |
+| [Title of a work](cite_title.md) (`cite_title`) | layout | The title of a book, film, song or other work. |
+| [Law reference](law_reference.md) (`law_reference`) | layout | A reference to a statute or regulation, such as § 5 (2) TMG, optionally linked to its text. |
+| [Cross-reference](cross_reference.md) (`cross_reference`) | layout | A link to a numbered item elsewhere in the text, such as "see Figure 3". |
+| [Margin number](margin_number.md) (`margin_number`) | layout | A paragraph number in the margin, as in commentaries and legal texts, that others can cite. |
+| [Verse number](verse_number.md) (`verse_number`) | layout | The number of a verse or line in scripture, poetry or a numbered text. |
+| [Print page marker](print_page_marker.md) (`print_page_marker`) | layout | Marks where a page of the printed edition begins, so readers can cite page numbers. |
+| [Keywords](keyword_list.md) (`keyword_list`) | layout | The keywords of a paper or article, shown as a short labelled line. |
+| [Search keywords](search_keywords.md) (`search_keywords`) | layout | Extra words under which the search finds the page; they are not shown. |
+| [Keep out of search snippets](no_snippet.md) (`no_snippet`) | layout | A passage that search engines may index but must not quote in their result snippets. |
+| [Excerpt](excerpt_marker.md) (`excerpt_marker`) | layout | Marks the passage that lists and teasers show as the excerpt of the page. |
+| [Teaser break](teaser_break.md) (`teaser_break`) | layout | Marks where the teaser of the text ends in lists and overviews. |
+| [Do not translate](no_translate.md) (`no_translate`) | layout | Keeps names and terms unchanged when the page is machine-translated. |
+| [Screen reader text](visually_hidden.md) (`visually_hidden`) | layout | Text that screen readers read out but that is not shown on the screen. |
+| [Foreign phrase](foreign_phrase.md) (`foreign_phrase`) | layout | A word or phrase in another language, so screen readers pronounce it correctly. |
+| [Text direction](text_direction.md) (`text_direction`) | layout | Isolates text written right to left, such as Arabic or Hebrew, inside left-to-right text, or the reverse. |
+| [Ruby annotation](ruby_annotation.md) (`ruby_annotation`) | layout | A small reading aid above characters, such as furigana for Japanese kanji. |
+| [Pronunciation](pronunciation.md) (`pronunciation`) | layout | How a word is pronounced, in IPA or a simple respelling, after the word. |
+| [Transliteration](transliteration.md) (`transliteration`) | layout | A word in Latin letters that comes from another script, with that script's language. |
+| [Gloss](gloss.md) (`gloss`) | layout | A word followed by its meaning in quotation marks, as in language teaching. |
+| [Abbreviation](abbreviation.md) (`abbreviation`) | layout | An abbreviation or acronym with its full form. |
+| [Defined term](glossary_term.md) (`glossary_term`) | layout | The place where a term is defined, with a short definition for readers and search engines. |
+| [Highlight](highlight.md) (`highlight`) | layout | Marks a passage as relevant, like a highlighter pen. |
+| [Small print](small_print.md) (`small_print`) | layout | Side comments and fine print, such as conditions or copyright lines. |
+| [Text change](text_change.md) (`text_change`) | layout | Marks text as inserted or deleted, with the date and reason of the change. |
+| [Colored text](text_color.md) (`text_color`) | layout | Text in one of the design colors, for emphasis that matches the site. |
+| [Text style](text_style.md) (`text_style`) | layout | A typographic style for a phrase: small capitals, upper case, lower case, fixed width, serif or tabular figures. |
+| [Inline quotation](inline_quote.md) (`inline_quote`) | layout | A short quotation inside a sentence, with the quotation marks of the language. |
+| [Date](date_time.md) (`date_time`) | layout | A date in the text, machine-readable for calendars and search engines. |
+| [Badge](badge.md) (`badge`) | layout | A small label such as "New", "Beta" or a count. |
+| [Status indicator](status_indicator.md) (`status_indicator`) | layout | A colored dot with a word for a state, such as online, busy or offline. |
+| [Redacted text](redacted.md) (`redacted`) | layout | A blacked-out gap that shows where text was withheld. |
+| [Sic](sic.md) (`sic`) | layout | Marks an error that is in the original source and was kept on purpose. |
+| [Omission](omission.md) (`omission`) | layout | Marks where words were left out of a quotation: […]. |
+| [Editorial insertion](editorial_insertion.md) (`editorial_insertion`) | layout | Words added by the editor inside a quotation, shown in square brackets. |
+| [Annotation](annotation.md) (`annotation`) | layout | A marked passage with a short comment attached to it. |
+| [Tooltip](tooltip.md) (`tooltip`) | layout | A word or phrase with a short explanation that opens when the reader activates it. |
+| [Spoiler](spoiler.md) (`spoiler`) | layout | Hides a plot twist or answer until the reader chooses to reveal it. |
+| [Expandable detail](stretch_text.md) (`stretch_text`) | layout | A short phrase that expands into a longer explanation in place when the reader asks for it. |
+| [Gap word](cloze_gap.md) (`cloze_gap`) | layout | A word of a gap text that the learner reveals by clicking, to test themselves. |
+| [Keep words together](keep_words_together.md) (`keep_words_together`) | layout | Keeps words on one line, such as a name, a number with its unit or a date. |
+| [Word break opportunity](word_break.md) (`word_break`) | layout | A place where a long word or address may break onto the next line, with or without a hyphen. |
+| [Fraction](fraction.md) (`fraction`) | layout | A fraction set with a small numerator over a denominator, such as ¾. |
+| [Lead-in](lead_in.md) (`lead_in`) | layout | The first words of a paragraph set in bold small capitals to lead the eye in. |
+| [Inline separator](inline_separator.md) (`inline_separator`) | layout | A small separator between items on one line, such as a middle dot. |
+| [Label and value](key_value.md) (`key_value`) | layout | A short pair of a label and its value inside the text, such as "Status: open". |
+| [Editor comment](editor_comment.md) (`editor_comment`) | layout | A comment for the editors that is stored with the text but never published. |
+| [End mark](end_mark.md) (`end_mark`) | layout | A small symbol that marks the end of an article, as in magazines. |
 
 The existing tags `factbox`, `quote`, `strike`, `sub`, `sup` and those of extensions keep their pages and behave as
 before: [Templates for custom tags](../help/designers/templates/custom-tags-templates.md).

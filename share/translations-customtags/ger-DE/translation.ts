@@ -1539,5 +1539,561 @@
         <source>A poem or song lyrics with their line breaks and indents kept.</source>
         <translation>Ein Gedicht oder Liedtext mit erhaltenen Zeilenumbrüchen und Einzügen.</translation>
     </message>
+    <message>
+        <source>Abbreviation</source>
+        <translation>Abkürzung</translation>
+    </message>
+    <message>
+        <source>An abbreviation or acronym with its full form.</source>
+        <translation>Eine Abkürzung oder ein Akronym mit der vollen Form.</translation>
+    </message>
+    <message>
+        <source>Full form</source>
+        <translation>Volle Form</translation>
+    </message>
+    <message>
+        <source>Annotation</source>
+        <translation>Anmerkung</translation>
+    </message>
+    <message>
+        <source>A marked passage with a short comment attached to it.</source>
+        <translation>Eine markierte Textstelle mit einem kurzen Kommentar dazu.</translation>
+    </message>
+    <message>
+        <source>Comment</source>
+        <translation>Kommentar</translation>
+    </message>
+    <message>
+        <source>Badge</source>
+        <translation>Plakette</translation>
+    </message>
+    <message>
+        <source>A small label such as "New", "Beta" or a count.</source>
+        <translation>Eine kleine Marke wie „Neu“, „Beta“ oder eine Anzahl.</translation>
+    </message>
+    <message>
+        <source>Title of a work</source>
+        <translation>Werktitel</translation>
+    </message>
+    <message>
+        <source>The title of a book, film, song or other work.</source>
+        <translation>Der Titel eines Buchs, Films, Lieds oder anderen Werks.</translation>
+    </message>
+    <message>
+        <source>Gap word</source>
+        <translation>Lückenwort</translation>
+    </message>
+    <message>
+        <source>A word of a gap text that the learner reveals by clicking, to test themselves.</source>
+        <translation>Ein Wort eines Lückentextes, das der Lernende per Klick aufdeckt, um sich selbst zu prüfen.</translation>
+    </message>
+    <message>
+        <source>Copyable text</source>
+        <translation>Kopierbarer Text</translation>
+    </message>
+    <message>
+        <source>A short text, such as a command or a code, with a button that copies it.</source>
+        <translation>Ein kurzer Text, etwa ein Befehl oder ein Code, mit einer Schaltfläche zum Kopieren.</translation>
+    </message>
+    <message>
+        <source>Cross-reference</source>
+        <translation>Querverweis</translation>
+    </message>
+    <message>
+        <source>A link to a numbered item elsewhere in the text, such as "see Figure 3".</source>
+        <translation>Ein Link zu einem nummerierten Element an anderer Stelle im Text, etwa „siehe Abbildung 3“.</translation>
+    </message>
+    <message>
+        <source>Target anchor</source>
+        <translation>Ziel-Sprungmarke</translation>
+    </message>
+    <message>
+        <source>A date in the text, machine-readable for calendars and search engines.</source>
+        <translation>Ein Datum im Text, maschinenlesbar für Kalender und Suchmaschinen.</translation>
+    </message>
+    <message>
+        <source>Editor comment</source>
+        <translation>Redaktionskommentar</translation>
+    </message>
+    <message>
+        <source>A comment for the editors that is stored with the text but never published.</source>
+        <translation>Ein Kommentar für die Redaktion, der mit dem Text gespeichert, aber nie veröffentlicht wird.</translation>
+    </message>
+    <message>
+        <source>Editorial insertion</source>
+        <translation>Redaktionelle Einfügung</translation>
+    </message>
+    <message>
+        <source>Words added by the editor inside a quotation, shown in square brackets.</source>
+        <translation>Von der Redaktion in ein Zitat eingefügte Wörter, in eckigen Klammern.</translation>
+    </message>
+    <message>
+        <source>End mark</source>
+        <translation>Schlusszeichen</translation>
+    </message>
+    <message>
+        <source>A small symbol that marks the end of an article, as in magazines.</source>
+        <translation>Ein kleines Symbol, das das Ende eines Artikels markiert, wie in Zeitschriften.</translation>
+    </message>
+    <message>
+        <source>Excerpt</source>
+        <translation>Auszug</translation>
+    </message>
+    <message>
+        <source>Marks the passage that lists and teasers show as the excerpt of the page.</source>
+        <translation>Markiert den Abschnitt, den Listen und Anrisse als Auszug der Seite zeigen.</translation>
+    </message>
+    <message>
+        <source>File path</source>
+        <translation>Dateipfad</translation>
+    </message>
+    <message>
+        <source>The path of a file or folder.</source>
+        <translation>Der Pfad einer Datei oder eines Ordners.</translation>
+    </message>
+    <message>
+        <source>Foreign phrase</source>
+        <translation>Fremdsprachige Wendung</translation>
+    </message>
+    <message>
+        <source>A word or phrase in another language, so screen readers pronounce it correctly.</source>
+        <translation>Ein Wort oder eine Wendung in einer anderen Sprache, damit Screenreader sie richtig aussprechen.</translation>
+    </message>
+    <message>
+        <source>In italics</source>
+        <translation>Kursiv</translation>
+    </message>
+    <message>
+        <source>Fraction</source>
+        <translation>Bruch</translation>
+    </message>
+    <message>
+        <source>A fraction set with a small numerator over a denominator, such as ¾.</source>
+        <translation>Ein Bruch mit kleinem Zähler über dem Nenner, etwa ¾.</translation>
+    </message>
+    <message>
+        <source>Numerator</source>
+        <translation>Zähler</translation>
+    </message>
+    <message>
+        <source>Denominator</source>
+        <translation>Nenner</translation>
+    </message>
+    <message>
+        <source>Gloss</source>
+        <translation>Glosse</translation>
+    </message>
+    <message>
+        <source>A word followed by its meaning in quotation marks, as in language teaching.</source>
+        <translation>Ein Wort, gefolgt von seiner Bedeutung in Anführungszeichen, wie im Sprachunterricht.</translation>
+    </message>
+    <message>
+        <source>Meaning</source>
+        <translation>Bedeutung</translation>
+    </message>
+    <message>
+        <source>Defined term</source>
+        <translation>Definierter Begriff</translation>
+    </message>
+    <message>
+        <source>The place where a term is defined, with a short definition for readers and search engines.</source>
+        <translation>Die Stelle, an der ein Begriff definiert wird, mit kurzer Definition für Leser und Suchmaschinen.</translation>
+    </message>
+    <message>
+        <source>Interface label</source>
+        <translation>Oberflächenbeschriftung</translation>
+    </message>
+    <message>
+        <source>The exact name of a button, field or other element on screen.</source>
+        <translation>Der genaue Name einer Schaltfläche, eines Felds oder eines anderen Elements am Bildschirm.</translation>
+    </message>
+    <message>
+        <source>Highlight</source>
+        <translation>Hervorhebung</translation>
+    </message>
+    <message>
+        <source>Marks a passage as relevant, like a highlighter pen.</source>
+        <translation>Markiert eine Textstelle als wichtig, wie mit einem Textmarker.</translation>
+    </message>
+    <message>
+        <source>Inline quotation</source>
+        <translation>Zitat im Text</translation>
+    </message>
+    <message>
+        <source>A short quotation inside a sentence, with the quotation marks of the language.</source>
+        <translation>Ein kurzes Zitat im Satz, mit den Anführungszeichen der Sprache.</translation>
+    </message>
+    <message>
+        <source>Source address</source>
+        <translation>Adresse der Quelle</translation>
+    </message>
+    <message>
+        <source>Inline separator</source>
+        <translation>Trennzeichen</translation>
+    </message>
+    <message>
+        <source>A small separator between items on one line, such as a middle dot.</source>
+        <translation>Ein kleines Trennzeichen zwischen Elementen in einer Zeile, etwa ein Mittelpunkt.</translation>
+    </message>
+    <message>
+        <source>Input action</source>
+        <translation>Eingabeaktion</translation>
+    </message>
+    <message>
+        <source>A mouse or touch action, such as right-click or swipe, written the same way everywhere.</source>
+        <translation>Eine Maus- oder Touch-Aktion, etwa Rechtsklick oder Wischen, überall gleich geschrieben.</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Aktion</translation>
+    </message>
+    <message>
+        <source>Keep words together</source>
+        <translation>Wörter zusammenhalten</translation>
+    </message>
+    <message>
+        <source>Keeps words on one line, such as a name, a number with its unit or a date.</source>
+        <translation>Hält Wörter in einer Zeile zusammen, etwa einen Namen, eine Zahl mit Einheit oder ein Datum.</translation>
+    </message>
+    <message>
+        <source>Label and value</source>
+        <translation>Bezeichnung und Wert</translation>
+    </message>
+    <message>
+        <source>A short pair of a label and its value inside the text, such as "Status: open".</source>
+        <translation>Ein kurzes Paar aus Bezeichnung und Wert im Text, etwa „Status: offen“.</translation>
+    </message>
+    <message>
+        <source>Keyboard key</source>
+        <translation>Taste</translation>
+    </message>
+    <message>
+        <source>A key or key combination the reader presses, such as Ctrl+C.</source>
+        <translation>Eine Taste oder Tastenkombination, die der Leser drückt, etwa Strg+C.</translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation>Schlagwörter</translation>
+    </message>
+    <message>
+        <source>The keywords of a paper or article, shown as a short labelled line.</source>
+        <translation>Die Schlagwörter einer Arbeit oder eines Artikels als kurze beschriftete Zeile.</translation>
+    </message>
+    <message>
+        <source>Law reference</source>
+        <translation>Gesetzesverweis</translation>
+    </message>
+    <message>
+        <source>A reference to a statute or regulation, such as § 5 (2) TMG, optionally linked to its text.</source>
+        <translation>Ein Verweis auf ein Gesetz oder eine Verordnung, etwa § 5 Abs. 2 TMG, wahlweise mit Link zum Text.</translation>
+    </message>
+    <message>
+        <source>Lead-in</source>
+        <translation>Einstieg</translation>
+    </message>
+    <message>
+        <source>The first words of a paragraph set in bold small capitals to lead the eye in.</source>
+        <translation>Die ersten Wörter eines Absatzes in fetten Kapitälchen, um den Blick hineinzuführen.</translation>
+    </message>
+    <message>
+        <source>Margin number</source>
+        <translation>Randnummer</translation>
+    </message>
+    <message>
+        <source>A paragraph number in the margin, as in commentaries and legal texts, that others can cite.</source>
+        <translation>Eine Absatznummer am Rand, wie in Kommentaren und Rechtstexten, die andere zitieren können.</translation>
+    </message>
+    <message>
+        <source>Menu path</source>
+        <translation>Menüpfad</translation>
+    </message>
+    <message>
+        <source>A path through menus or tabs of a program, such as Setup &gt; Custom tags.</source>
+        <translation>Ein Weg durch Menüs oder Reiter eines Programms, etwa Einstellungen &gt; Custom Tags.</translation>
+    </message>
+    <message>
+        <source>Keep out of search snippets</source>
+        <translation>Nicht in Suchauszügen</translation>
+    </message>
+    <message>
+        <source>A passage that search engines may index but must not quote in their result snippets.</source>
+        <translation>Ein Abschnitt, den Suchmaschinen indexieren, aber nicht in ihren Ergebnisauszügen zitieren dürfen.</translation>
+    </message>
+    <message>
+        <source>Do not translate</source>
+        <translation>Nicht übersetzen</translation>
+    </message>
+    <message>
+        <source>Keeps names and terms unchanged when the page is machine-translated.</source>
+        <translation>Lässt Namen und Begriffe unverändert, wenn die Seite maschinell übersetzt wird.</translation>
+    </message>
+    <message>
+        <source>Number marker</source>
+        <translation>Nummernmarke</translation>
+    </message>
+    <message>
+        <source>A circled number that points to a matching place in a picture, a code example or a legend.</source>
+        <translation>Eine eingekreiste Zahl, die auf eine passende Stelle in einem Bild, Codebeispiel oder einer Legende zeigt.</translation>
+    </message>
+    <message>
+        <source>Omission</source>
+        <translation>Auslassung</translation>
+    </message>
+    <message>
+        <source>Marks where words were left out of a quotation: […].</source>
+        <translation>Markiert, wo in einem Zitat Wörter ausgelassen wurden: […].</translation>
+    </message>
+    <message>
+        <source>Placeholder</source>
+        <translation>Platzhalter</translation>
+    </message>
+    <message>
+        <source>A placeholder the reader replaces with their own value, such as your-domain.</source>
+        <translation>Ein Platzhalter, den der Leser durch einen eigenen Wert ersetzt, etwa ihre-domain.</translation>
+    </message>
+    <message>
+        <source>Print page marker</source>
+        <translation>Seitenmarke der Druckausgabe</translation>
+    </message>
+    <message>
+        <source>Marks where a page of the printed edition begins, so readers can cite page numbers.</source>
+        <translation>Markiert, wo eine Seite der gedruckten Ausgabe beginnt, damit Leser Seitenzahlen zitieren können.</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation>Seite</translation>
+    </message>
+    <message>
+        <source>Pronunciation</source>
+        <translation>Aussprache</translation>
+    </message>
+    <message>
+        <source>How a word is pronounced, in IPA or a simple respelling, after the word.</source>
+        <translation>Wie ein Wort ausgesprochen wird, in IPA oder vereinfachter Umschrift, hinter dem Wort.</translation>
+    </message>
+    <message>
+        <source>Redacted text</source>
+        <translation>Geschwärzter Text</translation>
+    </message>
+    <message>
+        <source>A blacked-out gap that shows where text was withheld.</source>
+        <translation>Eine geschwärzte Lücke, die zeigt, wo Text zurückgehalten wurde.</translation>
+    </message>
+    <message>
+        <source>Length in characters</source>
+        <translation>Länge in Zeichen</translation>
+    </message>
+    <message>
+        <source>Reason</source>
+        <translation>Grund</translation>
+    </message>
+    <message>
+        <source>Requirement keyword</source>
+        <translation>Verbindlichkeitswort</translation>
+    </message>
+    <message>
+        <source>A keyword of a specification such as MUST, SHOULD or MAY, in the sense of RFC 2119.</source>
+        <translation>Ein Schlüsselwort einer Spezifikation wie MUSS, SOLL oder KANN, im Sinn von RFC 2119.</translation>
+    </message>
+    <message>
+        <source>Ruby annotation</source>
+        <translation>Ruby-Annotation</translation>
+    </message>
+    <message>
+        <source>A small reading aid above characters, such as furigana for Japanese kanji.</source>
+        <translation>Eine kleine Lesehilfe über Schriftzeichen, etwa Furigana über japanischen Kanji.</translation>
+    </message>
+    <message>
+        <source>Reading</source>
+        <translation>Lesung</translation>
+    </message>
+    <message>
+        <source>Sample output</source>
+        <translation>Beispielausgabe</translation>
+    </message>
+    <message>
+        <source>A short piece of program output inside a sentence.</source>
+        <translation>Ein kurzes Stück Programmausgabe im Satz.</translation>
+    </message>
+    <message>
+        <source>Search keywords</source>
+        <translation>Suchbegriffe</translation>
+    </message>
+    <message>
+        <source>Extra words under which the search finds the page; they are not shown.</source>
+        <translation>Zusätzliche Wörter, unter denen die Suche die Seite findet; sie werden nicht angezeigt.</translation>
+    </message>
+    <message>
+        <source>Sic</source>
+        <translation>Sic-Vermerk</translation>
+    </message>
+    <message>
+        <source>Marks an error that is in the original source and was kept on purpose.</source>
+        <translation>Markiert einen Fehler, der in der Originalquelle steht und absichtlich übernommen wurde.</translation>
+    </message>
+    <message>
+        <source>Small print</source>
+        <translation>Kleingedrucktes</translation>
+    </message>
+    <message>
+        <source>Side comments and fine print, such as conditions or copyright lines.</source>
+        <translation>Nebenbemerkungen und Kleingedrucktes, etwa Bedingungen oder Urheberrechtszeilen.</translation>
+    </message>
+    <message>
+        <source>Spoiler</source>
+        <translation>Spoilerwarnung</translation>
+    </message>
+    <message>
+        <source>Hides a plot twist or answer until the reader chooses to reveal it.</source>
+        <translation>Verbirgt eine Wendung oder Lösung, bis der Leser sie aufdecken will.</translation>
+    </message>
+    <message>
+        <source>Status indicator</source>
+        <translation>Statusanzeige</translation>
+    </message>
+    <message>
+        <source>A colored dot with a word for a state, such as online, busy or offline.</source>
+        <translation>Ein farbiger Punkt mit einem Wort für einen Zustand, etwa online, beschäftigt oder offline.</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Zustand</translation>
+    </message>
+    <message>
+        <source>Expandable detail</source>
+        <translation>Aufklappbares Detail</translation>
+    </message>
+    <message>
+        <source>A short phrase that expands into a longer explanation in place when the reader asks for it.</source>
+        <translation>Eine kurze Wendung, die sich auf Wunsch des Lesers an Ort und Stelle zu einer längeren Erklärung erweitert.</translation>
+    </message>
+    <message>
+        <source>Short form</source>
+        <translation>Kurzform</translation>
+    </message>
+    <message>
+        <source>Teaser break</source>
+        <translation>Anrissende</translation>
+    </message>
+    <message>
+        <source>Marks where the teaser of the text ends in lists and overviews.</source>
+        <translation>Markiert, wo der Anriss des Textes in Listen und Übersichten endet.</translation>
+    </message>
+    <message>
+        <source>Text change</source>
+        <translation>Textänderung</translation>
+    </message>
+    <message>
+        <source>Marks text as inserted or deleted, with the date and reason of the change.</source>
+        <translation>Markiert Text als eingefügt oder gelöscht, mit Datum und Grund der Änderung.</translation>
+    </message>
+    <message>
+        <source>Colored text</source>
+        <translation>Farbiger Text</translation>
+    </message>
+    <message>
+        <source>Text in one of the design colors, for emphasis that matches the site.</source>
+        <translation>Text in einer der Designfarben, für eine zur Website passende Betonung.</translation>
+    </message>
+    <message>
+        <source>Text direction</source>
+        <translation>Textrichtung</translation>
+    </message>
+    <message>
+        <source>Isolates text written right to left, such as Arabic or Hebrew, inside left-to-right text, or the reverse.</source>
+        <translation>Isoliert rechts nach links geschriebenen Text, etwa Arabisch oder Hebräisch, in links-nach-rechts-Text, oder umgekehrt.</translation>
+    </message>
+    <message>
+        <source>Text style</source>
+        <translation>Schriftstil</translation>
+    </message>
+    <message>
+        <source>A typographic style for a phrase: small capitals, upper case, lower case, fixed width, serif or tabular figures.</source>
+        <translation>Ein typografischer Stil für eine Wendung: Kapitälchen, Großbuchstaben, Kleinbuchstaben, Festbreite, Serifen oder Tabellenziffern.</translation>
+    </message>
+    <message>
+        <source>Tooltip</source>
+        <translation>Kurzinfo</translation>
+    </message>
+    <message>
+        <source>A word or phrase with a short explanation that opens when the reader activates it.</source>
+        <translation>Ein Wort oder eine Wendung mit kurzer Erklärung, die sich öffnet, wenn der Leser sie aktiviert.</translation>
+    </message>
+    <message>
+        <source>Explanation</source>
+        <translation>Erklärung</translation>
+    </message>
+    <message>
+        <source>Trademark</source>
+        <translation>Marke</translation>
+    </message>
+    <message>
+        <source>A product or company name with its trademark sign.</source>
+        <translation>Ein Produkt- oder Firmenname mit seinem Markenzeichen.</translation>
+    </message>
+    <message>
+        <source>Sign</source>
+        <translation>Zeichen</translation>
+    </message>
+    <message>
+        <source>Transliteration</source>
+        <translation>Umschrift</translation>
+    </message>
+    <message>
+        <source>A word in Latin letters that comes from another script, with that script's language.</source>
+        <translation>Ein Wort in lateinischen Buchstaben, das aus einer anderen Schrift stammt, mit der Sprache dieser Schrift.</translation>
+    </message>
+    <message>
+        <source>User input</source>
+        <translation>Benutzereingabe</translation>
+    </message>
+    <message>
+        <source>Text the reader types in exactly as written.</source>
+        <translation>Text, den der Leser genau so eintippt.</translation>
+    </message>
+    <message>
+        <source>Variable</source>
+        <translation>Variable</translation>
+    </message>
+    <message>
+        <source>The name of a variable in a formula or in code.</source>
+        <translation>Der Name einer Variablen in einer Formel oder im Code.</translation>
+    </message>
+    <message>
+        <source>Verse number</source>
+        <translation>Versnummer</translation>
+    </message>
+    <message>
+        <source>The number of a verse or line in scripture, poetry or a numbered text.</source>
+        <translation>Die Nummer eines Verses oder einer Zeile in heiligen Schriften, Gedichten oder nummerierten Texten.</translation>
+    </message>
+    <message>
+        <source>Screen reader text</source>
+        <translation>Text für Screenreader</translation>
+    </message>
+    <message>
+        <source>Text that screen readers read out but that is not shown on the screen.</source>
+        <translation>Text, den Screenreader vorlesen, der aber nicht am Bildschirm erscheint.</translation>
+    </message>
+    <message>
+        <source>Word as a word</source>
+        <translation>Wort als Wort</translation>
+    </message>
+    <message>
+        <source>Marks a word that is talked about rather than used, such as the word in "the word and is short".</source>
+        <translation>Markiert ein Wort, über das gesprochen wird, statt es zu verwenden, etwa das Wort in „das Wort und ist kurz“.</translation>
+    </message>
+    <message>
+        <source>Word break opportunity</source>
+        <translation>Trennstelle</translation>
+    </message>
+    <message>
+        <source>A place where a long word or address may break onto the next line, with or without a hyphen.</source>
+        <translation>Eine Stelle, an der ein langes Wort oder eine Adresse umbrechen darf, mit oder ohne Bindestrich.</translation>
+    </message>
+    <message>
+        <source>Show a hyphen</source>
+        <translation>Bindestrich zeigen</translation>
+    </message>
 </context>
 </TS>

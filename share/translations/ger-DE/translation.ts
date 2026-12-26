@@ -96715,6 +96715,66 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>WARNING</source>
         <translation>WARNUNG</translation>
     </message>
+    <message>
+        <source>Double-click</source>
+        <translation>Doppelklick</translation>
+    </message>
+    <message>
+        <source>Right-click</source>
+        <translation>Rechtsklick</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Tippen</translation>
+    </message>
+    <message>
+        <source>Press and hold</source>
+        <translation>Gedrückt halten</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Wischen</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Ziehen</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Scrollen</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Klick</translation>
+    </message>
+    <message>
+        <source>Margin number</source>
+        <translation>Randnummer</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation>Seite</translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation>Schlagwörter</translation>
+    </message>
+    <message>
+        <source>redacted</source>
+        <translation>geschwärzt</translation>
+    </message>
+    <message>
+        <source>words omitted</source>
+        <translation>Wörter ausgelassen</translation>
+    </message>
+    <message>
+        <source>Show spoiler</source>
+        <translation>Spoiler anzeigen</translation>
+    </message>
+    <message>
+        <source>Show the word</source>
+        <translation>Wort anzeigen</translation>
+    </message>
 </context>
 <!-- End of custom tag family: layout -->
 </TS>

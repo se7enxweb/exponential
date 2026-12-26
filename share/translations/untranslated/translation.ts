@@ -88850,6 +88850,66 @@ You will need to change the class of the node by using the swap functionality.</
         <source>WARNING</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Double-click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Right-click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Press and hold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Margin number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>redacted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>words omitted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show spoiler</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the word</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <!-- End of custom tag family: layout -->
 </TS>

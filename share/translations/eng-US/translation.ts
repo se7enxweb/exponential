@@ -89150,6 +89150,66 @@ You will need to change the class of the node by using the swap functionality.</
         <source>WARNING</source>
         <translation>WARNING</translation>
     </message>
+    <message>
+        <source>Double-click</source>
+        <translation>Double-click</translation>
+    </message>
+    <message>
+        <source>Right-click</source>
+        <translation>Right-click</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Tap</translation>
+    </message>
+    <message>
+        <source>Press and hold</source>
+        <translation>Press and hold</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Swipe</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Drag</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Scroll</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Click</translation>
+    </message>
+    <message>
+        <source>Margin number</source>
+        <translation>Margin number</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation>Page</translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation>Keywords</translation>
+    </message>
+    <message>
+        <source>redacted</source>
+        <translation>redacted</translation>
+    </message>
+    <message>
+        <source>words omitted</source>
+        <translation>words omitted</translation>
+    </message>
+    <message>
+        <source>Show spoiler</source>
+        <translation>Show spoiler</translation>
+    </message>
+    <message>
+        <source>Show the word</source>
+        <translation>Show the word</translation>
+    </message>
 </context>
 <!-- End of custom tag family: layout -->
 </TS>
