@@ -2142,7 +2142,13 @@
         "Version %number (%language)": "Version is spelled the same in this language",
         "Marketing": "German writes Marketing, spelled the same",
         "Navigation": "German word spelled the same",
-        "Neutral": "German word spelled the same"
+        "Neutral": "German word spelled the same",
+        "Presets": "German uses the English term Presets",
+        "Presets (%count)": "German uses the English term Presets",
+        "Preset": "German uses the English term Preset",
+        "Definition": "German word spelled the same",
+        "inline": "the technical term of the tag definition (IsInline), the same in German",
+        "Tag: %tags": "Tag is the term for custom tags in German as well"
     },
     "heb-IL": {
         "#level1 - #level2": "only PDF placeholder tokens and a separator; no words to translate",
