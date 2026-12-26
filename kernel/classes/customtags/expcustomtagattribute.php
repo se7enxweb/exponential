@@ -3,7 +3,8 @@
  * A typed attribute of a library custom tag, as content.ini declares it in the tag's section
  * (doc/eng-us/guides/custom-tags-developer.md):
  *
- *   AttributeType[<name>]=text|textarea|number|url|color|node|image|select|boolean|date|html
+ *   AttributeType[<name>]=text|textarea|number|url|color|node|image|select|boolean|date|html, or a type of
+ *                        [CustomTagSettings] AttributeTypeHandlers[<type>]=<class> (expCustomTagAttributeType)
  *   AttributeRequired[<name>]=true
  *   AttributeDefault[<name>]=<value>
  *   AttributeMin[<name>]=<number>        number: smallest value; text, textarea: shortest length; date: earliest
@@ -12,6 +13,7 @@
  *   AttributeValidation[<name>]=<regex>  text, textarea, url: a PCRE the value must match (without delimiters)
  *   AttributeSchemes[<name>]=https;http  url: the allowed schemes (the site's SafeUrlSchemes[] otherwise)
  *   AttributeLabel[<name>]=<label>       the English label (translated in the editors)
+ *   AttributeOptionLabel[<name>/<value>]=<label>  select: the English label of an option (translated)
  *
  * validate() says what is wrong with a stored value, normalize() turns it into the typed value the templates get.
  * A stored value is never changed: an invalid value is shown as the attribute's default.
@@ -31,7 +33,7 @@ class expCustomTagAttribute
 
     /** @var string */
     public $name;
-    /** @var string one of TYPES */
+    /** @var string one of TYPES, or a type of AttributeTypeHandlers[] */
     public $type = 'text';
     /** @var bool */
     public $required = false;
@@ -58,7 +60,7 @@ class expCustomTagAttribute
     {
         $this->name = (string)$name;
         $type = isset( $spec['type'] ) ? strtolower( trim( (string)$spec['type'] ) ) : 'text';
-        $this->type = in_array( $type, self::TYPES, true ) ? $type : 'text';
+        $this->type = in_array( $type, self::TYPES, true ) || self::typeHandler( $type ) !== null ? $type : 'text';
         $this->required = !empty( $spec['required'] );
         $this->default = isset( $spec['default'] ) && $spec['default'] !== '' ? (string)$spec['default'] : null;
         $this->min = isset( $spec['min'] ) && is_numeric( $spec['min'] ) ? (float)$spec['min'] : null;
@@ -67,7 +69,54 @@ class expCustomTagAttribute
         $this->pattern = isset( $spec['pattern'] ) ? (string)$spec['pattern'] : '';
         $this->schemes = isset( $spec['schemes'] ) ? array_values( array_map( 'strtolower', (array)$spec['schemes'] ) ) : array();
         $this->label = isset( $spec['label'] ) && $spec['label'] !== '' ? (string)$spec['label'] : ucfirst( str_replace( '_', ' ', $this->name ) );
+        $this->optionLabels = isset( $spec['option_labels'] ) ? array_map( 'strval', (array)$spec['option_labels'] ) : array();
     }
+
+    /**
+     * The class of an attribute type that content.ini [CustomTagSettings] AttributeTypeHandlers[] adds, null for
+     * a built-in type or one that is not registered.
+     *
+     * @param string $type
+     * @return string|null
+     */
+    public static function typeHandler( $type )
+    {
+        if ( in_array( $type, self::TYPES, true ) || !preg_match( '/^[a-z][a-z0-9_]{0,31}$/', (string)$type ) || !class_exists( 'eZINI' ) )
+            return null;
+        $ini = eZINI::instance( 'content.ini' );
+        $key = spl_object_id( $ini ) . ':' . (int)$ini->LoadedAt;
+        if ( !isset( self::$handlers[$key] ) )
+        {
+            self::$handlers = array();
+            $handlers = array();
+            foreach ( $ini->hasVariable( 'CustomTagSettings', 'AttributeTypeHandlers' ) ? (array)$ini->variable( 'CustomTagSettings', 'AttributeTypeHandlers' ) : array() as $name => $class )
+            {
+                if ( is_string( $name ) && is_string( $class ) && class_exists( $class ) && is_subclass_of( $class, 'expCustomTagAttributeType' ) )
+                    $handlers[$name] = $class;
+            }
+            self::$handlers[$key] = $handlers;
+        }
+        return isset( self::$handlers[$key][$type] ) ? self::$handlers[$key][$type] : null;
+    }
+
+    /** @var array ini key => (type => class) */
+    protected static $handlers = array();
+
+    /**
+     * The label of a select option: AttributeOptionLabel[<name>/<value>], translated, else the value.
+     *
+     * @param string $option
+     * @return string
+     */
+    public function optionLabel( $option )
+    {
+        if ( !isset( $this->optionLabels[$option] ) )
+            return (string)$option;
+        return class_exists( 'ezpI18n' ) ? ezpI18n::tr( 'content/customtags', $this->optionLabels[$option] ) : $this->optionLabels[$option];
+    }
+
+    /** @var array option => English label */
+    public $optionLabels = array();
 
     /**
      * The compiled form, as the compiled cache stores it.
@@ -78,7 +127,7 @@ class expCustomTagAttribute
     {
         return array( 'type' => $this->type, 'required' => $this->required, 'default' => $this->default,
                       'min' => $this->min, 'max' => $this->max, 'options' => $this->options, 'pattern' => $this->pattern,
-                      'schemes' => $this->schemes, 'label' => $this->label );
+                      'schemes' => $this->schemes, 'label' => $this->label, 'option_labels' => $this->optionLabels );
     }
 
     /**
@@ -106,6 +155,9 @@ class expCustomTagAttribute
         if ( trim( $value ) === '' )
             return $this->required && $this->default === null ? $this->message( "The attribute '%name' is required." ) : null;
 
+        $handler = self::typeHandler( $this->type );
+        if ( $handler !== null )
+            return call_user_func( array( $handler, 'validate' ), $this, $value );
         switch ( $this->type )
         {
             case 'number':
@@ -174,6 +226,9 @@ class expCustomTagAttribute
                 return $this->type === 'boolean' ? false : null;
             $value = $this->default;
         }
+        $handler = self::typeHandler( $this->type );
+        if ( $handler !== null )
+            return call_user_func( array( $handler, 'normalize' ), $this, $value );
         switch ( $this->type )
         {
             case 'number':
@@ -195,6 +250,38 @@ class expCustomTagAttribute
     }
 
     /**
+     * The canonical form a valid value is stored in: true/false, a plain number, YYYY-MM-DD; any other value, and
+     * an invalid one, as given. Stored texts keep their form; every older form is still read (normalize()).
+     *
+     * @param string $value
+     * @return string
+     */
+    public function canonical( $value )
+    {
+        $value = (string)$value;
+        if ( trim( $value ) === '' || $this->validate( $value ) !== null )
+            return $value;
+        $handler = self::typeHandler( $this->type );
+        if ( $handler !== null )
+            return (string)call_user_func( array( $handler, 'canonical' ), $this, $value );
+        switch ( $this->type )
+        {
+            case 'boolean':
+                return $this->normalize( $value ) ? 'true' : 'false';
+            case 'number':
+                $number = $this->normalize( $value );
+                return is_int( $number ) ? (string)$number : self::number( $number );
+            case 'node':
+            case 'image':
+                return (string)(int)trim( $value );
+            case 'date':
+                return gmdate( 'Y-m-d', self::dateTimestamp( $value ) );
+            default:
+                return $value;
+        }
+    }
+
+    /**
      * The value as the templates print it, escaped for HTML: '' for null, 1 or '' for a boolean, the ISO date.
      *
      * @param mixed $typed normalize()'s result
@@ -205,6 +292,9 @@ class expCustomTagAttribute
     {
         if ( $typed === null )
             return '';
+        $handler = self::typeHandler( $this->type );
+        if ( $handler !== null )
+            return (string)call_user_func( array( $handler, 'printable' ), $this, $typed );
         if ( $this->type === 'html' )
             return $trusted ? (string)$typed : expCustomTagEscaper::html( $typed );
         if ( $this->type === 'date' )
@@ -224,6 +314,9 @@ class expCustomTagAttribute
         $map = array( 'text' => 'text', 'textarea' => 'text', 'number' => 'number', 'url' => 'link', 'color' => 'select',
                       'node' => 'int', 'image' => 'int', 'select' => 'select', 'boolean' => 'checkbox', 'date' => 'text',
                       'html' => 'text' );
+        $handler = self::typeHandler( $this->type );
+        if ( $handler !== null )
+            return (string)call_user_func( array( $handler, 'editorType' ) );
         return $map[$this->type];
     }
 

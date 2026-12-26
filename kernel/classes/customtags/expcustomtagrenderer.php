@@ -117,6 +117,7 @@ class expCustomTagRenderer
             'consent' => $consent,
             'consent_unavailable' => $definition->get( 'consent' ) !== '' ? expCustomTagConsent::text( 'This content cannot be shown.' ) : '',
             'interactive' => $definition->isInteractive(),
+            'data' => self::providedData( $definition, $typedValues, $context ),
         );
 
         if ( $context !== 'web' && in_array( $context, $definition->get( 'outputs', array() ), true ) )
@@ -127,6 +128,29 @@ class expCustomTagRenderer
             $template = $tag;
 
         return array( 'template_name' => $template, 'tpl_vars' => array( 'customtag' => $customtag ) );
+    }
+
+    /**
+     * The data of the tag's DataProvider= class (expCustomTagDataProvider), an empty array without one.
+     *
+     * @param expCustomTagDefinition $definition
+     * @param array $values
+     * @param string $context
+     * @return array
+     */
+    public static function providedData( expCustomTagDefinition $definition, array $values, $context )
+    {
+        $class = (string)$definition->get( 'data_provider', '' );
+        if ( $class === '' )
+            return array();
+        if ( !class_exists( $class ) || !is_subclass_of( $class, 'expCustomTagDataProvider' ) )
+        {
+            if ( class_exists( 'eZDebug' ) )
+                eZDebug::writeWarning( "Custom tag '" . $definition->name() . "': DataProvider $class is not an expCustomTagDataProvider", __METHOD__ );
+            return array();
+        }
+        $data = call_user_func( array( $class, 'provide' ), $definition, $values, $context );
+        return is_array( $data ) ? $data : array();
     }
 
     /**
