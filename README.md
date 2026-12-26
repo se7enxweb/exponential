@@ -86,6 +86,10 @@ kickstarter, `exp:install`, containers), the web server and the steps after inst
   providers in the US or the EU or a model on your own server ([expai](doc/eng-us/features/6.0/extensions/expai.md)).
 - **Exponential Layouts**, a visual page builder: layouts, zones and blocks, and rules that decide which pages get them
   ([guide](doc/eng-us/bc/6.0/LAYOUTS.md)).
+- **Class overrides from extensions**: an active extension replaces a kernel class, a Composer library class or
+  another extension's class by carrying a class of the same name, with no `composer.json` change and no settings file;
+  `./console exp:autoload:overrides check` reports every override
+  ([guide](doc/eng-us/features/6.0/autoload-overrides.md)).
 - **A tamper-evident audit trail**, the **content finder**, background **content jobs** and the **job queue**,
   **packages** end to end in a classic or JSON format, more than 360 locales with right-to-left support, Microsoft SQL
   Server and Azure SQL, and the LoveStack improvements rebuilt with credit to Mugo Web.
