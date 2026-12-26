@@ -207,7 +207,7 @@ class expCustomTagRegistry
      * @param eZUser|false|null $user the current user when null, false to skip the role policy
      * @return bool
      */
-    public function isOffered( $name, $classAttribute = null, $user = null )
+    public function isOffered( $name, $classAttribute = null, $user = null, $context = null )
     {
         $definition = $this->definition( $name );
         if ( !$definition )
@@ -220,7 +220,7 @@ class expCustomTagRegistry
         if ( $classAttribute !== null && isset( $classAttributes[$classAttribute] ) && !in_array( $name, $classAttributes[$classAttribute], true ) )
             return false;
         if ( $user !== false && $this->index['settings']['role_policy'] )
-            return $this->userMay( 'use', $name, $user );
+            return $this->userMay( 'use', $name, $user, $context );
         return true;
     }
 
@@ -232,7 +232,7 @@ class expCustomTagRegistry
      * @param eZUser|false|null $user
      * @return string[]
      */
-    public function hiddenTags( array $available, $classAttribute = null, $user = null )
+    public function hiddenTags( array $available, $classAttribute = null, $user = null, $context = null )
     {
         if ( $this->index['library_count'] === 0 )
             return array();
@@ -240,7 +240,7 @@ class expCustomTagRegistry
         foreach ( $available as $name )
         {
             $definition = $this->definition( $name );
-            if ( $definition && $definition->isLibrary() && !$this->isOffered( $name, $classAttribute, $user ) )
+            if ( $definition && $definition->isLibrary() && !$this->isOffered( $name, $classAttribute, $user, $context ) )
                 $hidden[] = (string)$name;
         }
         return $hidden;
@@ -254,12 +254,12 @@ class expCustomTagRegistry
      * @param eZUser|null $user
      * @return bool
      */
-    public function mayStore( $name, $user = null )
+    public function mayStore( $name, $user = null, $context = null )
     {
         $definition = $this->resolve( $name );
         if ( !$definition || !$definition->isTrusted() )
             return true;
-        return $this->userMay( 'trusted', $definition->name(), $user );
+        return $this->userMay( 'trusted', $definition->name(), $user, $context );
     }
 
     /**
@@ -270,14 +270,15 @@ class expCustomTagRegistry
      * @param eZUser|null $user
      * @return bool
      */
-    public function userMay( $function, $name, $user = null )
+    public function userMay( $function, $name, $user = null, $context = null )
     {
         if ( !class_exists( 'eZUser' ) )
             return false;
         $user = $user instanceof eZUser ? $user : eZUser::currentUser();
         if ( !$user instanceof eZUser )
             return false;
-        $key = $function . ':' . $user->attribute( 'contentobject_id' ) . ':' . $name;
+        $context = is_array( $context ) ? $context : null;
+        $key = $function . ':' . $user->attribute( 'contentobject_id' ) . ':' . $name . ':' . ( $context ? md5( serialize( $context ) ) : '' );
         if ( isset( $this->policyCache[$key] ) )
             return $this->policyCache[$key];
         $access = $user->hasAccessTo( 'customtag', $function );
@@ -288,7 +289,7 @@ class expCustomTagRegistry
         {
             foreach ( $access['policies'] as $limitations )
             {
-                if ( !isset( $limitations['Tag'] ) || in_array( $name, (array)$limitations['Tag'], true ) )
+                if ( self::limitationsGrant( (array)$limitations, $name, $context ) )
                 {
                     $allowed = true;
                     break;
@@ -296,6 +297,66 @@ class expCustomTagRegistry
             }
         }
         return $this->policyCache[$key] = $allowed;
+    }
+
+    /**
+     * Whether the limitations of one policy grant a tag in a context: Tag (the tag's name), Section (the section of
+     * the content) and Subtree (a path the content is at or below). A Section or Subtree limitation grants nothing
+     * when the context is not known.
+     *
+     * @param array $limitations name => values
+     * @param string $name
+     * @param array|null $context array( 'section' => <section id>, 'paths' => <path strings of the content's locations> )
+     * @return bool
+     */
+    public static function limitationsGrant( array $limitations, $name, $context = null )
+    {
+        if ( isset( $limitations['Tag'] ) && !in_array( $name, (array)$limitations['Tag'], true ) )
+            return false;
+        if ( isset( $limitations['Section'] ) )
+        {
+            if ( !isset( $context['section'] ) || !in_array( (string)$context['section'], array_map( 'strval', (array)$limitations['Section'] ), true ) )
+                return false;
+        }
+        if ( isset( $limitations['User_Subtree'] ) )
+            $limitations['Subtree'] = array_merge( (array)( $limitations['Subtree'] ?? array() ), (array)$limitations['User_Subtree'] );
+        if ( isset( $limitations['Subtree'] ) )
+        {
+            $inside = false;
+            foreach ( isset( $context['paths'] ) ? (array)$context['paths'] : array() as $path )
+            {
+                foreach ( (array)$limitations['Subtree'] as $subtree )
+                {
+                    if ( $subtree !== '' && strpos( (string)$path, (string)$subtree ) === 0 )
+                    {
+                        $inside = true;
+                        break 2;
+                    }
+                }
+            }
+            if ( !$inside )
+                return false;
+        }
+        return true;
+    }
+
+    /**
+     * The context of the custom tag policies for a content object: its section and the paths of its locations.
+     *
+     * @param eZContentObject|mixed $object
+     * @return array|null
+     */
+    public static function contextOf( $object )
+    {
+        if ( !class_exists( 'eZContentObject' ) || !$object instanceof eZContentObject )
+            return null;
+        $paths = array();
+        foreach ( (array)$object->assignedNodes( false ) as $node )
+        {
+            if ( isset( $node['path_string'] ) )
+                $paths[] = $node['path_string'];
+        }
+        return array( 'section' => (int)$object->attribute( 'section_id' ), 'paths' => $paths );
     }
 
     /**
@@ -457,6 +518,32 @@ class expCustomTagRegistry
     public static function cacheDirectory()
     {
         return dirname( rtrim( eZINI::configCacheDirectory(), '/' ) ) . '/customtags/';
+    }
+
+    /**
+     * eZXMLSchema's Schema['custom']['customAttributes'] for a tag list: for every listed tag its CustomAttributes[]
+     * (an empty array when it has none), exactly as eZXMLSchema builds it from content.ini, kept in the compiled
+     * cache so a library of thousands of tags gives it with one include.
+     *
+     * @param eZINI $ini content.ini
+     * @param array $tagList [CustomTagSettings] AvailableCustomTags[]
+     * @return array tag name => attribute names
+     */
+    public static function schemaCustomAttributes( eZINI $ini, array $tagList )
+    {
+        $file = self::cacheDirectory() . self::signature( $ini ) . '/schema-' . md5( count( $tagList ) . "\n" . implode( "\n", $tagList ) ) . '.php';
+        $cached = self::readFile( $file );
+        if ( is_array( $cached ) )
+            return $cached;
+        $attributes = array();
+        foreach ( $tagList as $tag )
+        {
+            $avail = $ini->hasVariable( $tag, 'CustomAttributes' ) ? $ini->variable( $tag, 'CustomAttributes' ) : array();
+            $attributes[$tag] = is_array( $avail ) && count( $avail ) ? $avail : array();
+        }
+        if ( is_dir( dirname( $file ) ) || eZDir::mkdir( dirname( $file ), false, true ) )
+            self::writeFile( $file, $attributes );
+        return $attributes;
     }
 
     /**

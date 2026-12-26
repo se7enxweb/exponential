@@ -238,9 +238,103 @@ class expCustomTagScaffold
                 $files[$base . $output . '/' . $tag['name'] . '.tpl'] = self::outputTemplate( $tag, $output );
             if ( $tag['interactive'] && $tag['consent'] === '' )
                 $files['design/' . $design . '/javascript/customtags/' . $tag['name'] . '.js'] = self::script( $tag );
+            $files['doc/customtags/' . $tag['name'] . '.md'] = self::docPage( $tag );
         }
         ksort( $files );
         return $files;
+    }
+
+    /**
+     * The tag's documentation page: what it is, its definition, the stored rich text (ezxml) form, typing it by hand
+     * with the validation messages, inserting it with the online editor (dialog fields and the place of the dialog
+     * screenshot) and its outputs. Every tag page of the library has these sections
+     * (doc/eng-us/reference/custom-tag-definition.md, "Documenting a tag").
+     *
+     * @param array $tag
+     * @return string Markdown
+     */
+    public static function docPage( array $tag )
+    {
+        $name = $tag['name'];
+        $stored = array();
+        $typed = array();
+        $fields = array();
+        $invalid = array();
+        foreach ( $tag['attributes'] as $attributeName )
+        {
+            $spec = $tag['types'][$attributeName];
+            $value = htmlspecialchars( self::sampleValue( $spec ), ENT_QUOTES | ENT_HTML401, 'UTF-8' );
+            $stored[] = 'custom:' . $attributeName . '="' . $value . '"';
+            $typed[] = $attributeName . '="' . $value . '"';
+            $attribute = new expCustomTagAttribute( $attributeName, array( 'type' => $spec['type'], 'required' => $spec['required'],
+                                                                         'options' => $spec['options'], 'min' => $spec['min'], 'max' => $spec['max'] ) );
+            $fields[] = '| `' . $attributeName . '` | ' . $spec['type'] . ' | ' . self::widgetName( $attribute->editorType() )
+                      . ( $spec['options'] ? ' (' . implode( ', ', $spec['options'] ) . ')' : '' ) . ' | ' . ( $spec['required'] ? 'yes' : 'no' ) . ' |';
+            if ( $spec['required'] && !$invalid )
+                $invalid = array( '<custom name="' . $name . '"' . ( $tag['inline'] ? '>text</custom>' : '><paragraph>Text</paragraph></custom>' ),
+                                  "Custom tag '" . $name . "': The attribute '" . $attributeName . "' is required." );
+        }
+        $attributesStored = $stored ? ' ' . implode( ' ', $stored ) : '';
+        $attributesTyped = $typed ? ' ' . implode( ' ', $typed ) : '';
+        $body = $tag['inline'] ? 'text' : '<paragraph>Text</paragraph>';
+        $md = '# ' . $tag['label'] . ' (`' . $name . "`)\n\n";
+        $md .= 'A ' . ( $tag['inline'] ? 'inline' : 'block' ) . ' custom tag of the family ' . $tag['family'] . ".\n\n";
+        $md .= "## Definition\n\n```ini\n" . self::section( $tag ) . "```\n\n";
+        $md .= "## Stored form (ezxml)\n\nRich text stores the tag as a `<custom>` element; its attributes are in the namespace\n"
+             . "`http://ez.no/namespaces/ezpublish3/custom/` (prefix `custom:`). "
+             . ( $tag['inline'] ? 'It is inline: it stands inside a paragraph, around text.' : 'It is a block: inside the stored paragraph it holds paragraphs of its own.' ) . "\n\n"
+             . "```xml\n" . ( $tag['inline'] ? '<paragraph>Before <custom name="' . $name . '"' . $attributesStored . '>text</custom> after.</paragraph>'
+                                              : '<paragraph><custom name="' . $name . '"' . $attributesStored . '><paragraph>Text</paragraph></custom></paragraph>' ) . "\n```\n\n";
+        $md .= "## Typing it by hand\n\nIn the simplified XML input (imports, the REST and GraphQL content APIs, `exp:content` scripts), write the\n"
+             . "attributes without the prefix; the input parser stores them as above:\n\n```xml\n<custom name=\"" . $name . '"' . $attributesTyped . '>' . $body . "</custom>\n```\n\n"
+             . "Write `&`, `<` and `\"` in a value as `&amp;`, `&lt;` and `&quot;`. Invalid input is refused with a message.\n\n";
+        if ( $invalid )
+            $md .= "```xml\n" . $invalid[0] . "\n```\n\n> " . $invalid[1] . "\n\n";
+        $md .= "An attribute the tag does not have is refused: `Attribute 'custom:<name>' is not allowed in <custom> element.`\n\n";
+        $md .= "## Inserting it with the online editor\n\n1. Place the cursor where the tag goes (select text first for an inline tag).\n"
+             . "2. Choose the custom tag button of the toolbar, then **" . $tag['label'] . "** in the list of tags.\n"
+             . "3. Fill in the fields of the dialog and choose **OK**. Double-click the tag in the text to open the dialog again.\n\n"
+             . "| Attribute | Type | Field in the dialog | Required |\n|---|---|---|---|\n" . ( $fields ? implode( "\n", $fields ) : '| (none) | | | |' ) . "\n\n"
+             . '![The dialog of ' . $tag['label'] . '](images/' . $name . "-dialog.png)\n\n";
+        $md .= "## Outputs\n\n| Output | Template |\n|---|---|\n| web | `content/datatype/view/ezxmltags/" . $name . ".tpl` |\n";
+        $outputs = $tag['outputs'];
+        if ( $tag['interactive'] )
+            $outputs = array_values( array_unique( array_merge( $outputs, array( 'email', 'print' ) ) ) );
+        foreach ( $outputs as $output )
+            $md .= '| ' . $output . ' | `content/datatype/view/ezxmltags/' . $output . '/' . $name . ".tpl` |\n";
+        $md .= "\nThe REST and GraphQL APIs give the tag as data in `customTags` (name, tag, attributes with name, type and value,\n"
+             . "text, children) next to the HTML.\n";
+        return $md;
+    }
+
+    /**
+     * @param array $spec an attribute of parseLine()
+     * @return string an example value of its type
+     */
+    protected static function sampleValue( array $spec )
+    {
+        switch ( $spec['type'] )
+        {
+            case 'number': return (string)( $spec['min'] !== null ? $spec['min'] : 1 );
+            case 'url': return 'https://example.org/';
+            case 'color': return 'accent';
+            case 'node': case 'image': return '2';
+            case 'select': return $spec['options'] ? $spec['options'][0] : '';
+            case 'boolean': return 'true';
+            case 'date': return '2026-01-31';
+            default: return $spec['default'] !== null ? (string)$spec['default'] : 'Example';
+        }
+    }
+
+    /**
+     * @param string $editorType expCustomTagAttribute::editorType()
+     * @return string the field the online editor's dialog shows
+     */
+    protected static function widgetName( $editorType )
+    {
+        $names = array( 'text' => 'text field', 'number' => 'number field', 'link' => 'link field', 'select' => 'drop-down list',
+                        'int' => 'object id field', 'checkbox' => 'checkbox' );
+        return isset( $names[$editorType] ) ? $names[$editorType] : 'text field';
     }
 
     /**

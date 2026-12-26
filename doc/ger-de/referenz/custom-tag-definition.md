@@ -5,6 +5,11 @@ annimmt, die Templates und ihre Variablen. Schreiben Sie Kernel-Tags und Site-Ta
 ist die [Entwickleranleitung](../anleitungen/custom-tags-entwickler.md); was die Bibliothek ist, beschreibt die
 [Funktionsseite](../funktionen/6.0/custom-tag-bibliothek.md).
 
+Wie ein Tag im gespeicherten Rich Text aussieht, wie er von Hand geschrieben und wie er mit dem Online-Editor
+eingefügt wird: [§12](#12-die-gespeicherte-form-ezxml), [§13](#13-einen-tag-von-hand-schreiben) und
+[§14](#14-einen-tag-mit-dem-online-editor-einfügen). Jede Tag-Seite folgt [§15](#15-einen-tag-dokumentieren); die
+drei Tags von 6.0.15 sind so in [den Custom Tags](../customtags/README.md) dokumentiert.
+
 ## 1. Wo ein Tag liegt
 
 | Teil | Kernel-Tag | Tag einer Site oder Erweiterung |
@@ -25,8 +30,12 @@ deklarierten Tag.
   ist (`price_table`, `video_player`, `collapsible_section`). Eindeutig im ganzen Kernel; eine Site stellt ihren
   eigenen ein Präfix voran (`acme_offer`).
 - **Attributname**: `^[a-z][a-z0-9_]{0,63}$`, englisch (`title`, `url`, `start`, `variant`). Verwenden Sie die
-  üblichen Namen, wo sie passen: `title`, `text`, `url`, `node`, `image`, `variant`, `size`, `align`, `start`, `date`,
-  `label`.
+  üblichen Namen, wo sie passen: `title`, `text`, `url`, `node`, `image`, `variant`, `size`, `start`, `date`, `label`.
+- **Reservierte Namen**: `align` und `class` sind Attribute des `<custom>`-Elements selbst (ohne das Präfix `custom:`
+  gespeichert) und nie typisierte Attribute eines Tags; der Compiler überspringt sie. Ein Tag, der eine Platzierung
+  braucht, verwendet `position` oder `variant`. Die Umwandlung von Rich Text in andere Formate (darunter der
+  DocBook-Rich-Text der Platform) behält oder ändert `align` nach eigenen Regeln, daher würde ein typisiertes Attribut
+  dieses Namens eine Umwandlung nicht überstehen.
 - **Alte Kennungen**: Ein Tag, der einen vorhandenen Tag ablöst, führt die alte Kennung in `Aliases[]` auf (in jeder
   Schreibweise, zum Beispiel das deutsche `Ausklappbarer_Textabschnitt`); gespeicherte Inhalte behalten sie und werden
   über den neuen Tag dargestellt.
@@ -41,7 +50,7 @@ deklarierten Tag.
 | `EnabledLibraryTags[]` | Tag-Kennungen, die der Auswahl hinzugefügt werden | |
 | `DisabledLibraryTags[]` | Tag-Kennungen, die aus der Auswahl entfernt werden | |
 | `ClassAttributeLibraryTags[<class>/<attribute>]` | `id;id`: nur diese Bibliothekstags in diesem Feld | |
-| `LibraryRolePolicy` | `enabled`: Redakteure brauchen `customtag/use` (Einschränkung Tag) | `disabled` |
+| `LibraryRolePolicy` | `enabled`: Redakteure brauchen `customtag/use` (Einschränkungen Tag, Section, Subtree) | `disabled` |
 | `OutputContext` | `web`, `email`, `print`, `feed`, `api` | `web` |
 | `SafeUrlSchemes[]` | URL-Schemata, die ein `url`-Attribut annimmt | `https`, `http`, `mailto`, `tel` |
 | `ColorTokens[]` | die Werte eines `color`-Attributs | `accent`, `neutral`, `info`, `success`, `warning`, `danger` |
@@ -49,6 +58,7 @@ deklarierten Tag.
 | `AssetPackLevel` | Stufe des ezjscore-Packers für die Assets der Tags | `2` |
 | `ConsentHandlers[<kind>]` | Klasse, die `expCustomTagConsentHandler` implementiert | `video=expCustomTagConsentVideo` |
 | `ConsentFrameHosts[]` | die einzigen Hosts, von denen eine Einwilligungsfassade einen Frame lädt | `www.youtube-nocookie.com`, `player.vimeo.com` |
+| `AttributeTypeHandlers[<type>]` | Klasse, die `expCustomTagAttributeType` implementiert: ein Attributtyp aus einer Erweiterung (§4.2) | |
 
 ## 4. Die Schlüssel eines Tag-Abschnitts `[<id>]`
 
@@ -75,7 +85,7 @@ das nur in `AttributeType[]` genannt ist, wird ebenfalls hinzugefügt.
 
 | Schlüssel | Wert |
 | --- | --- |
-| `AttributeType[<a>]` | `text` (Standard), `textarea`, `number`, `url`, `color`, `node`, `image`, `select`, `boolean`, `date`, `html` |
+| `AttributeType[<a>]` | `text` (Standard), `textarea`, `number`, `url`, `color`, `node`, `image`, `select`, `boolean`, `date`, `html` oder ein Typ aus `AttributeTypeHandlers[]` |
 | `AttributeRequired[<a>]` | `true` |
 | `AttributeDefault[<a>]` | ein für den Typ gültiger Wert (`CustomAttributesDefaults[<a>]` wird ebenfalls gelesen) |
 | `AttributeMin[<a>]`, `AttributeMax[<a>]` | number: der Bereich; text/textarea: die Länge in Zeichen; date: `YYYY-MM-DD` |
@@ -83,6 +93,13 @@ das nur in `AttributeType[]` genannt ist, wird ebenfalls hinzugefügt.
 | `AttributeValidation[<a>]` | text/url: ein PCRE-Muster ohne Begrenzer, gegen den ganzen Wert geprüft |
 | `AttributeSchemes[<a>]` | url: `https;mailto` (Standard `SafeUrlSchemes[]`) |
 | `AttributeLabel[<a>]` | englische Feldbeschriftung (§9) |
+| `AttributeOptionLabel[<a>/<value>]` | select: die englische Beschriftung einer Option, in der Auswahlliste des Editors gezeigt (§9); ohne sie der Wert |
+
+**Attributtypen aus Erweiterungen.** `[CustomTagSettings] AttributeTypeHandlers[<type>]=<class>` fügt einen Typ hinzu;
+die Klasse implementiert `expCustomTagAttributeType` (`validate()`, `normalize()`, `canonical()`, `printable()` und
+`editorType()`, jeweils mit dem Attribut samt Pflicht, Standardwert, Minimum, Maximum, Optionen, Muster und Schemata).
+Ein Typname besteht aus Kleinbuchstaben, Ziffern und `_`; die elf eingebauten Typen lassen sich nicht ersetzen, und ein
+unbekannter Typ ist `text`.
 
 Was jeder Typ annimmt und dem Template übergibt:
 
@@ -99,7 +116,13 @@ Was jeder Typ annimmt und dem Template übergibt:
 | `html` | beliebiges HTML (nur von Benutzern mit `customtag/trusted` gespeichert und nur in einem Tag mit `Trusted=true`) | Zeichenkette | roh in einem vertrauenswürdigen Tag, sonst maskiert |
 
 Ein ungültiger gespeicherter Wert wird als Standardwert (oder leer) dargestellt und in `$customtag.errors` aufgeführt;
-das Speichern von Inhalten mit einem ungültigen Wert wird mit einer Meldung abgelehnt, die Tag und Attribut nennt.
+das Speichern eines neuen oder geänderten Tags mit einem ungültigen Wert wird mit einer Meldung abgelehnt, die Tag,
+Position und Attribut nennt (§13). Ein Tag, den der gespeicherte Text bereits unverändert enthält, bleibt, wie er ist
+(§12).
+
+**Kanonische Werte.** Ein neuer oder geänderter Wert wird in seiner kanonischen Form gespeichert: `boolean` als `true`
+oder `false`, `number` als einfache Dezimalzahl (`30`, `2.5`), `date` als `YYYY-MM-DD`, `node` und `image` als reine
+ID. Gespeicherte Texte behalten ihre Form; jede ältere Form (`yes`, `on`, `1`, `030`) wird weiter gelesen.
 
 ### 4.3 Struktur
 
@@ -118,6 +141,7 @@ das Speichern von Inhalten mit einem ungültigen Wert wird mit einer Meldung abg
 | `JavaScript[]` | `customtags/<id>.js` (unter `javascript/` eines Designs) | Vanilla, ohne jQuery, `<script type="module">`, einmal pro Text, nur im Web. |
 | `StyleSheets[]` | `customtags/<name>.css` (unter `stylesheets/`) | Zusätzlich zu `SharedStyleSheets[]`, nur im Web. |
 | `Consent` | eine Art aus `ConsentHandlers[]`: `video` | Der Tag stellt die Einwilligungsfassade dar; ergänzen Sie `JavaScript[]=customtags/exp-consent-facade.js`. |
+| `DataProvider` | eine Klasse, die `expCustomTagDataProvider` implementiert | Ihr `provide( $definition, $values, $context )` liefert `$customtag.data`: Daten über die Attribute des Tags hinaus (der Name eines Knotens, ein Preis). Sie holt nur, was der aktuelle Benutzer lesen darf, und liefert reine Daten, nie Markup; das Ergebnis wird mit dem dargestellten Text gecacht. |
 
 ### 4.5 Ausgaben, schema.org und Suche
 
@@ -157,6 +181,8 @@ Template `pdf/ezxmltags/customtag/fallback.tpl`.
 | `$customtag.jsonld` | der Block `<script type="application/ld+json">`, nur im Web |
 | `$customtag.consent` | `provider`, `provider_name`, `frame`, `link` (maskiert) oder false |
 | `$customtag.interactive` | wahr für einen interaktiven Tag |
+| `$customtag.consent_unavailable` | der übersetzte Text, wenn der Inhalt eines Einwilligungs-Tags nicht gezeigt werden kann |
+| `$customtag.data` | die Daten des `DataProvider` des Tags (ohne einen ein leerer Hash); mit `|wash` ausgeben |
 | jedes gespeicherte Attribut unter seinem Namen, `$align` | wie vor 6.0.15, unmaskiert: in Bibliotheks-Templates nicht verwenden |
 
 ## 7. Die gemeinsamen Basis-Templates
@@ -184,9 +210,13 @@ Template `pdf/ezxmltags/customtag/fallback.tpl`.
 ## 9. Übersetzungen
 
 `Label`, `Description` und `AttributeLabel[]` sind englische Quelltexte. Ihre Übersetzungen kommen in die Kataloge
-(`share/translations/<locale>/translation.ts`) im Kontext `content/customtags`, mit dem englischen Text als Quelle.
-Schreiben Sie sie so, dass ein maschineller Entwurf und eine Glossarprüfung sie übersetzen können: kurz, wörtlich,
-ohne Redewendungen.
+(`share/translations/<locale>/translation.ts`) im Kontext `content/customtags`, mit dem englischen Text als Quelle;
+ebenso die Beschriftungen aus `AttributeOptionLabel[]`. Schreiben Sie sie so, dass ein maschineller Entwurf und eine
+Glossarprüfung sie übersetzen können: kurz, wörtlich, ohne Redewendungen.
+
+Ein Text, den ein Template selbst schreibt (`{'Choose a plan'|i18n( ... )}`), muss in jedem vollständigen Katalog
+stehen, weil die Katalogtests Template-Texte zählen; ein Kernel-Tag bekommt solche Texte stattdessen aus PHP (wie die
+Einwilligungsfassade mit `$customtag.consent.notice`) oder führt sie in seiner Definition.
 
 ## 10. Ein vollständiges Beispiel
 
@@ -244,3 +274,127 @@ Outputs[]=email
   unmaskierten Wert.
 - Der generierte Darstellungstest des Kernels deckt jeden Bibliothekstag aus `settings/content.ini` ab:
   `tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php`.
+- Die Eingabeprüfungen aus §13 gelten: Ein fehlender Pflichtwert, ein Wert des falschen Typs und ein unbekanntes
+  Attribut werden für einen neuen Tag abgelehnt, und ein gespeicherter Tag bleibt unverändert.
+
+## 12. Die gespeicherte Form (ezxml)
+
+Rich Text (der Datentyp `ezxmltext`) speichert einen Custom Tag als `<custom>`-Element. Sein Name steht in `name`;
+seine Attribute stehen im Namensraum `http://ez.no/namespaces/ezpublish3/custom/` mit dem Präfix `custom:`. `align` und
+`class` sind Attribute des Elements selbst, ohne Präfix. Das Wurzelelement deklariert den Namensraum:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/">
+  <paragraph><custom name="callout" custom:variant="warning" custom:title="Before you start"><paragraph>Back up the database first.</paragraph></custom></paragraph>
+</section>
+```
+
+- **Block-Tag** (ohne `IsInline`): Das Element steht in einem eigenen Absatz und enthält Absätze, Listen, Tabellen und
+  andere Block-Tags.
+- **Inline-Tag** (`IsInline[<id>]=true`): Das Element steht innerhalb eines Absatzes, um Text herum:
+  `<paragraph>H<custom name="sub">2</custom>O</paragraph>`.
+- **Verschachtelte Tags**: Ein Block-Tag enthält einen weiteren Custom Tag in seinem eigenen Absatz:
+
+  ```xml
+  <paragraph><custom name="collapsible_section" custom:title="Details"><paragraph><custom name="callout" custom:variant="tip"><paragraph>Use the search.</paragraph></custom></paragraph></custom></paragraph>
+  ```
+
+- **Aliase**: Eine gespeicherte alte Kennung bleibt, wie sie ist; sie wird über ihren Bibliothekstag dargestellt, mit
+  ihren alten Attributnamen (`AttributeAliases[]`). `<custom name="Ausklappbarer_Textabschnitt" custom:Name="Öffnungszeiten">`
+  wird als `collapsible_section` mit dem Titel „Öffnungszeiten“ dargestellt. Die API liefert `name` (gespeichert) und
+  `tag` (kanonisch). Ein Alias passt nur exakt, einschließlich Groß- und Kleinschreibung; eine Site, die die alte
+  Kennung selbst definiert, behält ihren eigenen Tag.
+- **Gespeicherte Inhalte werden nie umgeschrieben.** Das Lesen eines Textes ändert nichts. Wird er erneut gespeichert,
+  bleibt jeder Bibliothekstag, den er bereits enthielt, unverändert, mit jedem Attribut, auch einem, das die Definition
+  nicht mehr führt, auch ein vertrauenswürdiger Tag, den ein Redakteur ohne `customtag/trusted` speichert, auch ein Tag,
+  der nicht mehr angeboten wird. Nur neue oder geänderte Tags werden geprüft.
+
+## 13. Einen Tag von Hand schreiben
+
+Die vereinfachte XML-Eingabe nimmt Rich Text als geschriebenes XML an: in Importen und Paketen, in den REST- und
+GraphQL-Content-APIs, in `exp:content`-Skripten und in `eZContentObjectAttribute::fromString()`. Schreiben Sie die
+Attribute **ohne** das Präfix `custom:`; der Eingabeparser prüft sie gegen die Definition und speichert sie mit Präfix:
+
+```xml
+<custom name="callout" variant="warning" title="Before you start"><paragraph>Back up the database first.</paragraph></custom>
+```
+
+wird gespeichert als
+
+```xml
+<paragraph><custom name="callout" custom:title="Before you start" custom:variant="warning"><paragraph>Back up the database first.</paragraph></custom></paragraph>
+```
+
+Werte sind XML-Text: Schreiben Sie `&` als `&amp;`, `<` als `&lt;` und `"` als `&quot;`
+(`title="Fish &amp; &lt;chips&gt;"`). Die Templates maskieren jeden Wert bei der Ausgabe noch einmal. Ein DOCTYPE oder
+eine Entität in der Eingabe wird nie aufgelöst.
+
+Wofür ein neuer oder geänderter Tag abgelehnt wird, mit der Meldung (die Position ist der Pfad des Elements im Text).
+Die Meldungen erscheinen in der Sprache der Oberfläche; auf Deutsch zum Beispiel „Custom Tag 'callout' an
+/section/paragraph[1]/custom[1]: Das Attribut „variant“ muss einer dieser Werte sein: info, tip, warning, danger,
+success.“
+
+| Eingabe | Meldung |
+| --- | --- |
+| `<custom name="callout" variant="purple">` | `Custom tag 'callout' at /section/paragraph[1]/custom[1]: The attribute 'variant' must be one of: info, tip, warning, danger, success.` |
+| `<custom name="video_player" url="https://youtu.be/dQw4w9WgXcQ">` | `Custom tag 'video_player' at /section/paragraph[1]/custom[1]: The attribute 'title' is required.` |
+| `url="javascript:alert(1)"` | `... The attribute 'url' is not an allowed address.` |
+| `start="ten"` | `... The attribute 'start' must be a number.` |
+| `open="maybe"` | `... The attribute 'open' must be true or false.` |
+| ein Titel mit 130 Zeichen (`AttributeMax=120`) | `... The attribute 'title' must be at most 120 characters long.` |
+| `colour="red"` (kein Attribut des Tags) | `Attribute 'custom:colour' is not allowed in <custom> element.` |
+| ein Custom Tag in einem Tag, dessen `AllowedChildren[]` ihn nicht aufführt | `Custom tag 'callout' at /section/paragraph[1]/custom[1] may not contain 'custom:video_player'.` |
+| ein Tag mit `Trusted=true` ohne `customtag/trusted` | `Custom tag 'raw_box' at /section/paragraph[1]/custom[1] may only be used with the permission for trusted custom tags.` |
+| ein Bibliothekstag, der dem Redakteur nicht angeboten wird (Siteaccess, Klassenattribut, Rolle) | `Custom tag 'callout' at /section/paragraph[1]/custom[1] is not offered here.` |
+| ein Tag, den die Site nicht definiert | `Custom tag 'no_such_tag' is not allowed.` |
+
+Tags, die keine Bibliothekstags sind (ohne `Label`), werden genau wie vor 6.0.15 angenommen, mit denselben Meldungen.
+
+## 14. Einen Tag mit dem Online-Editor einfügen
+
+Im Online-Editor (ezoe):
+
+1. Setzen Sie den Cursor an die Stelle des Tags; für einen Inline-Tag markieren Sie den Text, den er umschließt.
+2. Wählen Sie in der Werkzeugleiste die Schaltfläche **Custom Tag**. Der Dialog listet die hier angebotenen Tags
+   (Siteaccess, Klassenattribut, Rolle, Section und Subtree); wählen Sie einen.
+3. Der Dialog zeigt ein Feld pro Attribut, nach seinem Typ:
+
+   | Attributtyp | Feld im Dialog |
+   | --- | --- |
+   | `text`, `textarea`, `date`, `html` | Textfeld |
+   | `number` | Zahlenfeld mit Minimum und Maximum |
+   | `url` | Linkfeld |
+   | `select` | Auswahlliste der Optionen, beschriftet nach `AttributeOptionLabel[]` |
+   | `color` | Auswahlliste aus `ColorTokens[]` |
+   | `boolean` | Kontrollkästchen |
+   | `node`, `image` | Feld für die Objekt-ID |
+
+   Ein Pflichtattribut ist markiert und muss vor **OK** ausgefüllt sein; der Standardwert ist vorausgefüllt.
+4. Wählen Sie **OK**. Der Editor sendet den Tag als `<div type="custom" class="ezoeItemCustomTag callout"
+   customattributes="variant|warningattribute_separationtitle|Before you start">`; beim Speichern wird er in der Form
+   aus §12 gespeichert, nach den Prüfungen aus §13.
+
+Um einen Tag zu ändern, doppelklicken Sie ihn (oder setzen den Cursor hinein und wählen die Schaltfläche erneut): Der
+Dialog öffnet sich mit seinen Werten. Ein gespeicherter Alias öffnet sich als sein Bibliothekstag, die alten
+Attributnamen den neuen Feldern zugeordnet. Ein Tag, der für neue Inhalte nicht mehr angeboten wird, lässt sich dort,
+wo er schon steht, weiter öffnen.
+
+Der admin4-Editor und das TinyMCE-8-Plugin verwenden dieselben Definitionen und Dialogfelder. Die Editor-Arbeiten von
+6.0.15 bringen eine Knotenauswahl mit Vorschau für `node`- und `image`-Attribute und Custom-Tag-Unterstützung im
+dritten Editor (`exp_oe_tiptap`); bis dahin nehmen diese Attribute eine Knoten-ID.
+
+## 15. Einen Tag dokumentieren
+
+Jede Tag-Seite hat diese Abschnitte in dieser Reihenfolge; `expCustomTagScaffold::docPage()` (vom Konsolengerüst und vom
+RAD-Assistenten verwendet) schreibt sie für einen neuen Tag als `doc/customtags/<id>.md`:
+
+1. **Was er ist**: das Label, die Familie, inline oder Block, und ein Absatz.
+2. **Definition**: der Abschnitt in `content.ini`.
+3. **Gespeicherte Form (ezxml)**: ein gespeichertes Beispiel mit jedem Attribut, und ein verschachteltes oder
+   Inline-Beispiel, wo es passt.
+4. **Von Hand schreiben**: die vereinfachte XML-Eingabe und die Meldung eines ungültigen Werts.
+5. **Mit dem Online-Editor einfügen**: die Schritte, die Dialogfelder seiner Attribute und ein Screenshot des Dialogs
+   (`images/<id>-dialog.png`, 1440 px breit, heller Modus; die Tags von 6.0.15 bekommen ihre, sobald eine Site 6.0.15
+   ausführt).
+6. **Ausgaben**: das HTML von Web, E-Mail und Druck und die API-Struktur (`customTags`).

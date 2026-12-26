@@ -64674,6 +64674,22 @@ diesen Fehler. Bitte versuchen Sie nicht, die Zahlung erneut zu senden.</transla
         <source>Custom tag &apos;%1&apos;: %2</source>
         <translation>Custom Tag „%1“: %2</translation>
     </message>
+    <message>
+        <source>Custom tag '%1' at %2 is not offered here.</source>
+        <translation>Der Custom Tag '%1' an %2 wird hier nicht angeboten.</translation>
+    </message>
+    <message>
+        <source>Custom tag '%1' at %2 may not contain '%3'.</source>
+        <translation>Der Custom Tag '%1' an %2 darf '%3' nicht enthalten.</translation>
+    </message>
+    <message>
+        <source>Custom tag '%1' at %2 may only be used with the permission for trusted custom tags.</source>
+        <translation>Der Custom Tag '%1' an %2 darf nur mit der Berechtigung für vertrauenswürdige Custom Tags verwendet werden.</translation>
+    </message>
+    <message>
+        <source>Custom tag '%1' at %2: %3</source>
+        <translation>Custom Tag '%1' an %2: %3</translation>
+    </message>
 </context>
 <context>
     <name>kernel/collaboration</name>

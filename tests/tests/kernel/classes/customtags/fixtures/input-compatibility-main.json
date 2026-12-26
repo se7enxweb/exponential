@@ -1,0 +1,186 @@
+{
+ "oe": {
+  "factbox": {
+   "messages": [
+    "Attribute 'custom:undeclared' is not allowed in <custom> element.",
+    "Attribute 'children_required' is not allowed in <custom> element.",
+    "Attribute 'customattributes' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "jumper": {
+   "messages": [
+    "Attribute 'children_required' is not allowed in <custom> element.",
+    "Attribute 'customattributes' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "pagebreak": {
+   "messages": [
+    "Custom tag 'pagebreak' is not allowed."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "strike": {
+   "messages": [],
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph>a <custom name=\"strike\">gone</custom></paragraph></section>\n"
+  },
+  "video_facade": {
+   "messages": [
+    "Attribute 'children_required' is not allowed in <custom> element.",
+    "Attribute 'customattributes' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  }
+ },
+ "simplified": {
+  "block_in_inline": {
+   "messages": [],
+   "render": "\n<div>\n<table bgcolor=\"#eeeeee\">\n<tr>\n    <td>\n    <p>x</p>\n    </td>\n</tr>\n</table>\n</div>",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph><custom name=\"strike\"><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"factbox\"><paragraph>x</paragraph></custom></paragraph></custom></paragraph></section>\n"
+  },
+  "children_menu": {
+   "messages": [],
+   "render": "",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"children_menu\" custom:limit=\"5\" custom:class_filter=\"article\"/></paragraph></section>\n"
+  },
+  "empty_name": {
+   "messages": [
+    "Custom tag '' is not allowed."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "factbox_declared": {
+   "messages": [],
+   "render": "\n<div class=\"object-left\">\n<table bgcolor=\"#eeeeee\">\n<tr>\n    <td>\n    <p>x</p>\n    </td>\n</tr>\n</table>\n</div>",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"factbox\" align=\"left\" custom:title=\"Facts\"><paragraph>x</paragraph></custom></paragraph></section>\n"
+  },
+  "factbox_undeclared_attribute": {
+   "messages": [
+    "Attribute 'custom:colour' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "jumper_break": {
+   "messages": [],
+   "render": "<p>ab</p>",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph>a<custom name=\"Zeilenumbruch_erzwingen\"/>b</paragraph></section>\n"
+  },
+  "jumper_collapsible": {
+   "messages": [],
+   "render": "",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"Ausklappbarer_Textabschnitt\" custom:Name=\"Mehr\"><paragraph>Text</paragraph></custom></paragraph></section>\n"
+  },
+  "jumper_collapsible_mobile": {
+   "messages": [
+    "Attribute 'custom:other' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "nested_existing": {
+   "messages": [],
+   "render": "\n<div>\n<table bgcolor=\"#eeeeee\">\n<tr>\n    <td>\n    <p>x<sup>1</sup></p><blockquote><span class=\"hide\">\"</span><p>q</p><span class=\"hide\">\"</span></blockquote>\n\n    </td>\n</tr>\n</table>\n</div>",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"factbox\"><paragraph>x<custom name=\"sup\">1</custom></paragraph><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"quote\"><paragraph>q</paragraph></custom></paragraph></custom></paragraph></section>\n"
+  },
+  "newsletter_condition": {
+   "messages": [],
+   "render": "",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"newsletter_condition\" custom:condition=\"subscriber\"><paragraph>x</paragraph></custom></paragraph></section>\n"
+  },
+  "pagebreak": {
+   "messages": [
+    "Custom tag 'pagebreak' is not allowed."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "quote_author": {
+   "messages": [
+    "Attribute 'custom:author' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "quote_undeclared": {
+   "messages": [
+    "Attribute 'custom:source' is not allowed in <custom> element.",
+    "Attribute 'custom:author' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "separator": {
+   "messages": [],
+   "render": "<div class=\"separator\">&nbsp;</div>",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"separator\"/></paragraph></section>\n"
+  },
+  "strike_inline": {
+   "messages": [],
+   "render": "<p>a <strike>gone</strike> b</p>",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph>a <custom name=\"strike\">gone</custom> b</paragraph></section>\n"
+  },
+  "sub_sup": {
+   "messages": [],
+   "render": "<p>H<sub>2</sub>O x<sup>2</sup></p>",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph>H<custom name=\"sub\">2</custom>O x<custom name=\"sup\">2</custom></paragraph></section>\n"
+  },
+  "syndication": {
+   "messages": [],
+   "render": "",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph xmlns:tmp=\"http://ez.no/namespaces/ezpublish3/temporary/\"><custom name=\"syndication\" custom:url=\"https://example.org/feed\"/></paragraph></section>\n"
+  },
+  "taglink": {
+   "messages": [],
+   "render": "<p>see </p>",
+   "valid": true,
+   "xml": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph>see <custom name=\"taglink\" custom:tag_id=\"12\">tag</custom></paragraph></section>\n"
+  },
+  "underline_attr": {
+   "messages": [
+    "Custom tag 'underline' is not allowed."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "unknown_tag": {
+   "messages": [
+    "Custom tag 'no_such_tag_k1' is not allowed."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "video": {
+   "messages": [
+    "Attribute 'custom:extra' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  },
+  "video_facade": {
+   "messages": [
+    "Attribute 'custom:undeclared' is not allowed in <custom> element."
+   ],
+   "valid": false,
+   "xml": false
+  }
+ }
+}

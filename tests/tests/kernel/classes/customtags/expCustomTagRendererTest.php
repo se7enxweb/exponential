@@ -13,7 +13,8 @@
  *  CT-07  a stored alias renders through its tag with its old attribute names; the schema accepts it on input
  *  CT-08  input: a nesting rule broken is reported; tags that are not library tags pass unchanged
  *  CT-09  the output context: siteaccess setting, push/pop, run()
- *  CT-10  a large library: the schema reads the attributes of a custom tag when it is used, with the same answers
+ *  CT-11  the values input validation sees in every input form (custom:, simplified, the online editor's)
+ *  CT-10  45,000 listed tags: Schema['custom']['customAttributes'] is the same full array as before, from the cache
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -227,19 +228,19 @@ class expCustomTagRendererTest extends eZXMLTextTestCase
 
         // typed values: reported in words, the content is not valid until fixed
         list( , $messages, $valid ) = $this->parse( '<custom name="callout" custom:variant="purple">x</custom>' );
-        $this->assertSame( array( "Custom tag 'callout': The attribute 'variant' must be one of: info, tip, warning, danger, success." ), $messages );
+        $this->assertSame( array( "Custom tag 'callout' at /section/paragraph[1]/custom[1]: The attribute 'variant' must be one of: info, tip, warning, danger, success." ), $messages );
         $this->assertFalse( $valid );
         list( , $messages ) = $this->parse( '<custom name="video_player" custom:url="javascript:alert(1)" custom:start="99999">x</custom>' );
-        $this->assertSame( array( "Custom tag 'video_player': The attribute 'url' is not an allowed address.",
-                                  "Custom tag 'video_player': The attribute 'title' is required.",
-                                  "Custom tag 'video_player': The attribute 'start' must be at most 86400." ), $messages );
+        $this->assertSame( array( "Custom tag 'video_player' at /section/paragraph[1]/custom[1]: The attribute 'url' is not an allowed address.",
+                                  "Custom tag 'video_player' at /section/paragraph[1]/custom[1]: The attribute 'title' is required.",
+                                  "Custom tag 'video_player' at /section/paragraph[1]/custom[1]: The attribute 'start' must be at most 86400." ), $messages );
         list( , $messages, $valid ) = $this->parse( '<custom name="Ausklappbarer_Textabschnitt" custom:Name="Old title">x</custom>' );
         $this->assertSame( array(), $messages, 'a stored alias with its old attribute name is valid' );
         $this->assertTrue( $valid );
 
         // a tag that may hold only text, and one with a list of the custom tags it may hold
         expCustomTagRegistry::replaceInstance( expCustomTagRegistry::fromBlocks( array(
-            'CustomTagSettings' => array( 'AvailableCustomTags' => array( 'factbox', 'quote', 'strike', 'sup' ) ),
+            'CustomTagSettings' => array( 'AvailableCustomTags' => array( 'factbox', 'quote', 'strike', 'sup' ), 'LibraryTagSet' => 'all' ),
             'factbox' => array( 'Label' => 'Box', 'CustomAttributes' => array( 'title' ), 'Contains' => 'block', 'AllowedChildren' => array( 'sup' ) ),
             'quote' => array( 'Label' => 'Quote', 'CustomAttributes' => array( 'author' ), 'Contains' => 'text' ),
         ) ) );
@@ -247,11 +248,11 @@ class expCustomTagRendererTest extends eZXMLTextTestCase
         try
         {
             list( , $messages ) = $this->parse( '<custom name="factbox"><custom name="strike">s</custom></custom>' );
-            $this->assertSame( array( "Custom tag 'factbox' may not contain 'custom:strike'." ), $messages );
+            $this->assertSame( array( "Custom tag 'factbox' at /section/paragraph[1]/custom[1] may not contain 'custom:strike'." ), $messages );
             list( , $messages ) = $this->parse( '<custom name="factbox"><custom name="sup">s</custom></custom>' );
             $this->assertSame( array(), $messages );
             list( , $messages ) = $this->parse( '<custom name="quote">only <strong>text</strong></custom>' );
-            $this->assertSame( array( "Custom tag 'quote' may not contain 'strong'." ), $messages );
+            $this->assertSame( array( "Custom tag 'quote' at /section/paragraph[1]/custom[1] may not contain 'strong'." ), $messages );
         }
         finally
         {
@@ -275,38 +276,66 @@ class expCustomTagRendererTest extends eZXMLTextTestCase
         $this->assertFalse( expCustomTagContext::linksAssets( 'feed' ) );
     }
 
-    /** CT-10 */
-    public function testLargeLibrarySchemaIsLazy()
+    /** CT-10: with 45,000 listed tags the public Schema['custom']['customAttributes'] is the same plain array as
+     *  the content.ini loop of earlier releases gives (read directly, isset, foreach, count), from the compiled cache */
+    public function testLargeLibrarySchemaPropertyIsUnchanged()
     {
         $ini = eZINI::instance( 'content.ini' );
         $saved = $ini->variable( 'CustomTagSettings', 'AvailableCustomTags' );
         $tags = $saved;
-        for ( $i = 0; $i <= eZXMLSchema::EAGER_CUSTOM_TAG_LIMIT; $i++ )
-            $tags[] = 'lazy_tag_' . $i;
+        for ( $i = 0; $i < 45000; $i++ )
+            $tags[] = 'bulk_tag_' . $i;
+        $ini->setVariable( 'bulk_tag_7', 'CustomAttributes', array( 'colour', 'size' ) );
         $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', $tags );
         try
         {
-            $eager = new eZXMLSchema();
-            $this->assertTrue( $eager->LazyCustomAttributes );
-            $this->assertSame( array(), $eager->Schema['custom']['customAttributes'], 'nothing read up front' );
+            $expected = array();
+            foreach ( $tags as $tag )
+            {
+                $avail = $ini->hasVariable( $tag, 'CustomAttributes' ) ? $ini->variable( $tag, 'CustomAttributes' ) : array();
+                $expected[$tag] = is_array( $avail ) && count( $avail ) ? $avail : array();
+            }
+            foreach ( array( 'first, compiles', 'second, from the cache' ) as $round )
+            {
+                $schema = new eZXMLSchema();
+                $property = $schema->Schema['custom']['customAttributes'];
+                $this->assertIsArray( $property, $round );
+                $this->assertSame( $expected, $property, $round );
+                $this->assertCount( count( $expected ), $property, $round );
+                $this->assertTrue( isset( $schema->Schema['custom']['customAttributes']['bulk_tag_44999'] ), $round );
+                $this->assertSame( array( 'colour', 'size' ), $schema->Schema['custom']['customAttributes']['bulk_tag_7'], $round );
+                $this->assertSame( $ini->variable( 'factbox', 'CustomAttributes' ), $schema->Schema['custom']['customAttributes']['factbox'], $round );
+                $seen = 0;
+                foreach ( $schema->Schema['custom']['customAttributes'] as $name => $attributes )
+                    $seen++;
+                $this->assertSame( count( $expected ), $seen, $round );
+            }
             $dom = new DOMDocument();
             $element = $dom->createElement( 'custom' );
             $element->setAttribute( 'name', 'factbox' );
-            $this->assertSame( $ini->variable( 'factbox', 'CustomAttributes' ), $eager->customAttributes( $element ) );
-            $element->setAttribute( 'name', 'lazy_tag_3' );
-            $this->assertSame( array(), $eager->customAttributes( $element ) );
-            $this->assertTrue( $eager->exists( $element ) );
-            $element->setAttribute( 'name', 'factbox' );
-            $eager = new eZXMLSchema();
-            $eager->addCustomAttribute( $element, 'extra' );
-            $this->assertSame( array_merge( (array)$ini->variable( 'factbox', 'CustomAttributes' ), array( 'extra' ) ), $eager->customAttributes( $element ) );
+            $schema->addCustomAttribute( $element, 'extra' );
+            $this->assertSame( array_merge( (array)$ini->variable( 'factbox', 'CustomAttributes' ), array( 'extra' ) ), $schema->customAttributes( $element ) );
             $element->setAttribute( 'name', 'not_listed' );
-            $this->assertSame( array(), $eager->customAttributes( $element ) );
+            $this->assertSame( array(), $schema->customAttributes( $element ) );
         }
         finally
         {
             $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', $saved );
         }
-        $this->assertFalse( ( new eZXMLSchema() )->LazyCustomAttributes, 'a site of today reads them up front, as always' );
+    }
+
+    /** CT-11: the values validation sees: custom:x, x of the simplified input, the online editor's customattributes */
+    public function testGivenValuesOfEveryInputForm()
+    {
+        $dom = new DOMDocument();
+        $element = $dom->createElement( 'custom' );
+        $element->setAttribute( 'name', 'video_player' );
+        $element->setAttribute( 'customattributes', 'url|https://youtu.be/xattribute_separationtitle|A|Battribute_separationstart|5' );
+        $element->setAttribute( 'title', 'plain' );
+        $element->setAttribute( 'children_required', '1' );
+        $parser = new eZSimplifiedXMLInputParser( 0 );
+        $this->assertSame( array( 'title' => 'plain', 'url' => 'https://youtu.be/x', 'start' => '5' ), $parser->customTagGivenValues( $element ) );
+        $element->setAttributeNS( 'http://ez.no/namespaces/ezpublish3/custom/', 'custom:title', 'namespaced' );
+        $this->assertSame( 'namespaced', $parser->customTagGivenValues( $element )['title'] );
     }
 }

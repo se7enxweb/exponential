@@ -5,6 +5,11 @@ the templates and their variables. Write kernel tags and site tags against this 
 [developer guide](../guides/custom-tags-developer.md); what the library is, the
 [feature page](../features/6.0/custom-tag-library.md).
 
+How a tag looks in stored rich text, how it is typed by hand and how it is inserted with the online editor:
+[§12](#12-the-stored-form-ezxml), [§13](#13-typing-a-tag-by-hand) and [§14](#14-inserting-a-tag-with-the-online-editor).
+Every tag page follows [§15](#15-documenting-a-tag); the three tags of 6.0.15 are documented that way in
+[the custom tags](../customtags/README.md).
+
 ## 1. Where a tag lives
 
 | Part | Kernel tag | Site or extension tag |
@@ -24,7 +29,11 @@ before it.
 - **Tag id**: `^[a-z][a-z0-9_]{1,63}$`, English, words joined by `_`, a noun for what the tag is (`price_table`,
   `video_player`, `collapsible_section`). Unique across the kernel; a site prefixes its own (`acme_offer`).
 - **Attribute name**: `^[a-z][a-z0-9_]{0,63}$`, English (`title`, `url`, `start`, `variant`). Use the common names
-  where they fit: `title`, `text`, `url`, `node`, `image`, `variant`, `size`, `align`, `start`, `date`, `label`.
+  where they fit: `title`, `text`, `url`, `node`, `image`, `variant`, `size`, `start`, `date`, `label`.
+- **Reserved names**: `align` and `class` are attributes of the `<custom>` element itself (stored without the
+  `custom:` prefix) and are never typed attributes of a tag; the compiler skips them. A tag that needs a placement
+  uses `position` or `variant`. Converting rich text to other formats (the Platform's DocBook rich text among them)
+  keeps or rewrites `align` by its own rules, so a typed attribute of that name would not survive a conversion.
 - **Old ids**: a tag that takes over an existing tag lists the old id in `Aliases[]` (any spelling, for example the
   German `Ausklappbarer_Textabschnitt`); stored content keeps it and renders through the new tag.
 
@@ -38,7 +47,7 @@ before it.
 | `EnabledLibraryTags[]` | tag ids added to the set | |
 | `DisabledLibraryTags[]` | tag ids removed from the set | |
 | `ClassAttributeLibraryTags[<class>/<attribute>]` | `id;id`: only these library tags in that field | |
-| `LibraryRolePolicy` | `enabled`: editors need `customtag/use` (limitation Tag) | `disabled` |
+| `LibraryRolePolicy` | `enabled`: editors need `customtag/use` (limitations Tag, Section, Subtree) | `disabled` |
 | `OutputContext` | `web`, `email`, `print`, `feed`, `api` | `web` |
 | `SafeUrlSchemes[]` | URL schemes a `url` attribute accepts | `https`, `http`, `mailto`, `tel` |
 | `ColorTokens[]` | the values of a `color` attribute | `accent`, `neutral`, `info`, `success`, `warning`, `danger` |
@@ -46,6 +55,7 @@ before it.
 | `AssetPackLevel` | ezjscore packer level of tag assets | `2` |
 | `ConsentHandlers[<kind>]` | class implementing `expCustomTagConsentHandler` | `video=expCustomTagConsentVideo` |
 | `ConsentFrameHosts[]` | the only hosts a consent facade loads a frame from | `www.youtube-nocookie.com`, `player.vimeo.com` |
+| `AttributeTypeHandlers[<type>]` | class implementing `expCustomTagAttributeType`: an attribute type added by an extension (§4.2) | |
 
 ## 4. The keys of a tag section `[<id>]`
 
@@ -72,7 +82,7 @@ of the keys below apply.
 
 | Key | Value |
 | --- | --- |
-| `AttributeType[<a>]` | `text` (default), `textarea`, `number`, `url`, `color`, `node`, `image`, `select`, `boolean`, `date`, `html` |
+| `AttributeType[<a>]` | `text` (default), `textarea`, `number`, `url`, `color`, `node`, `image`, `select`, `boolean`, `date`, `html`, or a type of `AttributeTypeHandlers[]` |
 | `AttributeRequired[<a>]` | `true` |
 | `AttributeDefault[<a>]` | a value valid for the type (`CustomAttributesDefaults[<a>]` is read too) |
 | `AttributeMin[<a>]`, `AttributeMax[<a>]` | number: the range; text/textarea: the length in characters; date: `YYYY-MM-DD` |
@@ -80,6 +90,12 @@ of the keys below apply.
 | `AttributeValidation[<a>]` | text/url: a PCRE pattern without delimiters, matched against the whole value |
 | `AttributeSchemes[<a>]` | url: `https;mailto` (default `SafeUrlSchemes[]`) |
 | `AttributeLabel[<a>]` | English field label (§9) |
+| `AttributeOptionLabel[<a>/<value>]` | select: the English label of one option, shown in the editor's drop-down list (§9); the value when missing |
+
+**Attribute types of extensions.** `[CustomTagSettings] AttributeTypeHandlers[<type>]=<class>` adds a type; the class
+implements `expCustomTagAttributeType` (`validate()`, `normalize()`, `canonical()`, `printable()` and `editorType()`,
+each given the attribute with its required, default, min, max, options, pattern and schemes). A type name is lower
+case letters, digits and `_`; the eleven built-in types cannot be replaced, and an unknown type is `text`.
 
 What each type accepts and gives the template:
 
@@ -95,8 +111,13 @@ What each type accepts and gives the template:
 | `date` | `YYYY-MM-DD` within min/max | `hash( iso, timestamp )` | the ISO date |
 | `html` | any HTML (only stored by `customtag/trusted` users, and only in a `Trusted=true` tag) | string | raw in a trusted tag, escaped otherwise |
 
-An invalid stored value renders as the default (or empty) and is listed in `$customtag.errors`; storing content
-with an invalid value is refused with a message naming the tag and the attribute.
+An invalid stored value renders as the default (or empty) and is listed in `$customtag.errors`; storing a new or
+changed tag with an invalid value is refused with a message naming the tag, its position and the attribute (§13).
+A tag that the stored text already holds, unchanged, is kept as it is (§12).
+
+**Canonical values.** A new or changed value is stored in its canonical form: `boolean` as `true` or `false`,
+`number` as a plain decimal (`30`, `2.5`), `date` as `YYYY-MM-DD`, `node` and `image` as the plain id. Stored texts
+keep the form they have; every older form (`yes`, `on`, `1`, `030`) is still read.
 
 ### 4.3 Structure
 
@@ -115,6 +136,7 @@ with an invalid value is refused with a message naming the tag and the attribute
 | `JavaScript[]` | `customtags/<id>.js` (below `javascript/` of a design) | Vanilla, no jQuery, `<script type="module">`, once per text, web only. |
 | `StyleSheets[]` | `customtags/<name>.css` (below `stylesheets/`) | In addition to `SharedStyleSheets[]`, web only. |
 | `Consent` | a kind of `ConsentHandlers[]`: `video` | The tag renders the consent facade; add `JavaScript[]=customtags/exp-consent-facade.js`. |
+| `DataProvider` | a class implementing `expCustomTagDataProvider` | Its `provide( $definition, $values, $context )` gives `$customtag.data`: data beyond the tag's attributes (the name of a node, a price). It fetches only what the current user may read and returns plain data, never markup; the result is cached with the rendered text. |
 
 ### 4.5 Outputs, schema.org and search
 
@@ -154,6 +176,8 @@ library tag without one.
 | `$customtag.jsonld` | the `<script type="application/ld+json">` block, web only |
 | `$customtag.consent` | `provider`, `provider_name`, `frame`, `link` (escaped), or false |
 | `$customtag.interactive` | true for an interactive tag |
+| `$customtag.consent_unavailable` | the translated text shown when a consent tag's content cannot be shown |
+| `$customtag.data` | the data of the tag's `DataProvider` (an empty hash without one); print with `|wash` |
 | each stored attribute by name, `$align` | as before 6.0.15, unescaped: do not use in library templates |
 
 ## 7. The shared base templates
@@ -181,8 +205,12 @@ library tag without one.
 
 `Label`, `Description` and `AttributeLabel[]` are English source strings. Their translations go into the
 catalogues (`share/translations/<locale>/translation.ts`) in the context `content/customtags`, with the English
-text as the source. Write them so a machine draft and a glossary check can translate them: short, literal, no
-idioms.
+text as the source; so do the labels of `AttributeOptionLabel[]`. Write them so a machine draft and a glossary check
+can translate them: short, literal, no idioms.
+
+A text a template writes itself (`{'Choose a plan'|i18n( ... )}`) must be in every complete catalogue, because the
+catalogue tests count template texts; a kernel tag gets such texts from PHP instead (as the consent facade does with
+`$customtag.consent.notice`) or keeps them in its definition.
 
 ## 10. A complete example
 
@@ -239,3 +267,118 @@ Outputs[]=email
   output of `Outputs[]` (and e-mail when it is interactive) through `eZXHTMLXMLOutput`, with no unescaped value.
 - The kernel's generated render test covers every library tag of `settings/content.ini`:
   `tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php`.
+- The input checks of §13 hold: a missing required value, a value of the wrong type and an unknown attribute are
+  refused for a new tag, and a stored tag is kept unchanged.
+
+## 12. The stored form (ezxml)
+
+Rich text (the `ezxmltext` datatype) stores a custom tag as a `<custom>` element. Its name is in `name`; its
+attributes are in the namespace `http://ez.no/namespaces/ezpublish3/custom/` with the prefix `custom:`. `align` and
+`class` are attributes of the element itself, without the prefix. The root element declares the namespace:
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<section xmlns:image="http://ez.no/namespaces/ezpublish3/image/" xmlns:xhtml="http://ez.no/namespaces/ezpublish3/xhtml/" xmlns:custom="http://ez.no/namespaces/ezpublish3/custom/">
+  <paragraph><custom name="callout" custom:variant="warning" custom:title="Before you start"><paragraph>Back up the database first.</paragraph></custom></paragraph>
+</section>
+```
+
+- **Block tag** (no `IsInline`): the element stands in a paragraph of its own and holds paragraphs, lists, tables
+  and other block tags.
+- **Inline tag** (`IsInline[<id>]=true`): the element stands inside a paragraph, around text:
+  `<paragraph>H<custom name="sub">2</custom>O</paragraph>`.
+- **Nested tags**: a block tag holds another custom tag inside its own paragraph:
+
+  ```xml
+  <paragraph><custom name="collapsible_section" custom:title="Details"><paragraph><custom name="callout" custom:variant="tip"><paragraph>Use the search.</paragraph></custom></paragraph></custom></paragraph>
+  ```
+
+- **Aliases**: a stored old id stays as it is; it renders through its library tag, with its old attribute names
+  (`AttributeAliases[]`). `<custom name="Ausklappbarer_Textabschnitt" custom:Name="Öffnungszeiten">` renders as
+  `collapsible_section` with the title "Öffnungszeiten". The API gives `name` (stored) and `tag` (canonical).
+  An alias matches exactly, case included; a site that defines the old id itself keeps its own tag.
+- **Stored content is never rewritten.** Reading a text changes nothing. Saving it again keeps every library tag it
+  already held unchanged, with every attribute, even one the definition no longer lists, even a trusted tag saved by
+  an editor without `customtag/trusted`, even a tag no longer offered. Only new or changed tags are checked.
+
+## 13. Typing a tag by hand
+
+The simplified XML input takes rich text as typed XML: in imports and packages, the REST and GraphQL content
+APIs, `exp:content` scripts and `eZContentObjectAttribute::fromString()`. Write the attributes **without** the
+`custom:` prefix; the input parser checks them against the definition and stores them with the prefix:
+
+```xml
+<custom name="callout" variant="warning" title="Before you start"><paragraph>Back up the database first.</paragraph></custom>
+```
+
+is stored as
+
+```xml
+<paragraph><custom name="callout" custom:title="Before you start" custom:variant="warning"><paragraph>Back up the database first.</paragraph></custom></paragraph>
+```
+
+Values are XML text: write `&` as `&amp;`, `<` as `&lt;` and `"` as `&quot;` (`title="Fish &amp; &lt;chips&gt;"`).
+The templates escape every value again when they print it. A DOCTYPE or an entity in the input is never expanded.
+
+What a new or changed tag is refused for, with the message (the position is the element's path in the text):
+
+| Input | Message |
+| --- | --- |
+| `<custom name="callout" variant="purple">` | `Custom tag 'callout' at /section/paragraph[1]/custom[1]: The attribute 'variant' must be one of: info, tip, warning, danger, success.` |
+| `<custom name="video_player" url="https://youtu.be/dQw4w9WgXcQ">` | `Custom tag 'video_player' at /section/paragraph[1]/custom[1]: The attribute 'title' is required.` |
+| `url="javascript:alert(1)"` | `... The attribute 'url' is not an allowed address.` |
+| `start="ten"` | `... The attribute 'start' must be a number.` |
+| `open="maybe"` | `... The attribute 'open' must be true or false.` |
+| a title of 130 characters (`AttributeMax=120`) | `... The attribute 'title' must be at most 120 characters long.` |
+| `colour="red"` (not an attribute of the tag) | `Attribute 'custom:colour' is not allowed in <custom> element.` |
+| a custom tag inside a tag whose `AllowedChildren[]` does not list it | `Custom tag 'callout' at /section/paragraph[1]/custom[1] may not contain 'custom:video_player'.` |
+| a `Trusted=true` tag without `customtag/trusted` | `Custom tag 'raw_box' at /section/paragraph[1]/custom[1] may only be used with the permission for trusted custom tags.` |
+| a library tag not offered to the editor (siteaccess, class attribute, role) | `Custom tag 'callout' at /section/paragraph[1]/custom[1] is not offered here.` |
+| a tag the site does not define | `Custom tag 'no_such_tag' is not allowed.` |
+
+Tags that are not library tags (no `Label`) are taken exactly as before 6.0.15, with the same messages.
+
+## 14. Inserting a tag with the online editor
+
+In the online editor (ezoe):
+
+1. Place the cursor where the tag goes; for an inline tag, select the text it wraps.
+2. Choose the **custom tag** button of the toolbar. The dialog lists the tags offered here (siteaccess, class
+   attribute, role, section and subtree); choose one.
+3. The dialog shows one field per attribute, from its type:
+
+   | Attribute type | Field in the dialog |
+   | --- | --- |
+   | `text`, `textarea`, `date`, `html` | text field |
+   | `number` | number field with the minimum and maximum |
+   | `url` | link field |
+   | `select` | drop-down list of the options, labeled by `AttributeOptionLabel[]` |
+   | `color` | drop-down list of `ColorTokens[]` |
+   | `boolean` | checkbox |
+   | `node`, `image` | object id field |
+
+   A required attribute is marked and must be filled before **OK**; the default is filled in.
+4. Choose **OK**. The editor sends the tag as `<div type="custom" class="ezoeItemCustomTag callout"
+   customattributes="variant|warningattribute_separationtitle|Before you start">`; saving stores it in the form of
+   §12, after the checks of §13.
+
+To change a tag, double-click it (or place the cursor in it and choose the button again): the dialog opens with
+its values. A stored alias opens as its library tag, with the old attribute names mapped to the new fields. A tag
+that is no longer offered for new content still opens where it already is.
+
+The admin4 editor and the TinyMCE 8 plugin use the same definitions and dialog fields. The editor work of 6.0.15
+adds a node picker with a preview for `node` and `image` attributes and custom tag support in the third editor
+(`exp_oe_tiptap`); until then those attributes take a node id.
+
+## 15. Documenting a tag
+
+Every tag page has these sections, in this order; `expCustomTagScaffold::docPage()` (used by the console scaffold and
+the RAD wizard) writes them for a new tag as `doc/customtags/<id>.md`:
+
+1. **What it is**: the label, the family, inline or block, and one paragraph.
+2. **Definition**: the `content.ini` section.
+3. **Stored form (ezxml)**: a stored example with every attribute, and a nested or inline example where it applies.
+4. **Typing it by hand**: the simplified XML input, and the message of an invalid value.
+5. **Inserting it with the online editor**: the steps, the dialog fields of its attributes, and a screenshot of the
+   dialog (`images/<id>-dialog.png`, 1440 px wide, light mode; the 6.0.15 tags get theirs once a site runs 6.0.15).
+6. **Outputs**: the HTML of web, e-mail and print, and the API structure (`customTags`).

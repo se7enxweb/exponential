@@ -18,7 +18,14 @@
   Measured with 45,000 tag sections: with OPcache 0.07 ms for the settings and 0.07 ms for a tag lookup per request.
 - Added: which library tags editors are offered: a curated default set, `all` or `none`, more or fewer per
   siteaccess, a list per class attribute, and the policies `customtag/use` and `customtag/trusted` (module
-  `customtag`, limitation Tag). Stored tags always render.
+  `customtag`, limitations Tag, Section and Subtree). Stored tags always render.
+- Added: attribute types of extensions (`AttributeTypeHandlers[]`, interface `expCustomTagAttributeType`), data
+  providers of tags (`DataProvider`, interface `expCustomTagDataProvider`, `$customtag.data`) and translated labels of
+  select options (`AttributeOptionLabel[]`).
+- Added: `exp:customtag:scan` lists the custom tags stored content uses, with their attributes, sample values and
+  whether the site defines them; `--unknown` for CI.
+- Added: a documentation page for each new tag (stored ezxml, hand-typed input, the online editor's dialog, the output
+  of every context); `exp:customtag:create` writes one for every new tag.
 - Added: `RichText.customTags` in GraphQL and in the REST content API: every custom tag of a field as data with
   typed attributes, next to the HTML; the OpenAPI documents carry the schemas `RichTextCustomTag` and
   `RichTextCustomTagAttribute`.
@@ -29,7 +36,12 @@
 
 - Updated: the existing custom tags (`factbox`, `quote`, `strike`, `sub`, `sup`, the online editor's `underline` and
   `pagebreak`) render byte for byte as before; the tests compare them with the output of 6.0.14.
-- Updated: the rich text schema reads the attributes of a custom tag when it is used once a site lists more than
-  1,000 custom tags, instead of all of them for every request.
+- Updated: the rich text schema takes the attribute list of more than 1,000 custom tags from a compiled cache file;
+  `Schema['custom']['customAttributes']` stays the full array it always was.
 - Updated: the XML input checks library tags when content is stored: values that do not fit their types, required
-  values, nesting rules and the permission for trusted tags are reported in words.
+  values, nesting rules, tags not offered and the permission for trusted tags are reported in words, with the
+  position of the tag. Only new or changed tags are checked: saving a text again keeps every library tag it already
+  held, with all its attributes, whoever saves it. New values are stored in a canonical form (`true`/`false`, plain
+  decimals, `YYYY-MM-DD`), old forms are still read; `node` and `image` attributes add object relations.
+- Updated: the online editor's custom tag plugin escapes tag names and lets only strictly formed values reach a
+  style; its dialog reads the typed attributes of library tags.

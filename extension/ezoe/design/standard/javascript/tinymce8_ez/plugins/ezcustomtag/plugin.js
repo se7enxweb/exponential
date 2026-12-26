@@ -87,7 +87,8 @@
         var buildStyle = function ( values ) {
             var map = editor.options.get( 'ez_custom_attribute_style_map' ), style = '';
             Object.keys( values ).forEach( function ( key ) {
-                if ( map[key] && /(margin|border|padding|width|height)/.test( map[key] ) )
+                // only a plain length or color goes into the style (never ; ( ) : or quotes from a value)
+                if ( map[key] && /(margin|border|padding|width|height)/.test( map[key] ) && /^[0-9A-Za-z.%# -]{1,40}$/.test( String( values[key] ) ) )
                     style += map[key] + ': ' + values[key] + '; ';
             } );
             return style.trim();
@@ -101,18 +102,18 @@
                 attrs += ' style="' + escapeHtml( style ) + '"';
 
             if ( definition.inline === 'image' )
-                return '<img src="' + escapeHtml( definition.icon ) + '" class="ezoeItemCustomTag ' + definition.name + '"' + attrs + ' width="22" height="22" />';
+                return '<img src="' + escapeHtml( definition.icon ) + '" class="ezoeItemCustomTag ' + escapeHtml( definition.name ) + '"' + attrs + ' width="22" height="22" />';
 
             if ( definition.inline )
             {
                 var tag = definition.name === 'underline' ? 'u' : 'span';
-                return '<' + tag + ' class="ezoeItemCustomTag ' + definition.name + '"' + attrs + '>' + ( content || definition.name ) + '</' + tag + '>';
+                return '<' + tag + ' class="ezoeItemCustomTag ' + escapeHtml( definition.name ) + '"' + attrs + '>' + ( content || escapeHtml( definition.name ) ) + '</' + tag + '>';
             }
 
             // An empty block tag gets a paragraph with the tag name, eZOEInputParser::structHandlerParagraph()
             // removes exactly that placeholder again when saving
-            return '<div class="ezoeItemCustomTag ' + definition.name + '"' + attrs + '>' +
-                   ( content && /^\s*<(p|h[1-6]|ul|ol|table|pre|div)\b/i.test( content ) ? content : '<p>' + ( content || definition.name ) + '</p>' ) +
+            return '<div class="ezoeItemCustomTag ' + escapeHtml( definition.name ) + '"' + attrs + '>' +
+                   ( content && /^\s*<(p|h[1-6]|ul|ol|table|pre|div)\b/i.test( content ) ? content : '<p>' + ( content || escapeHtml( definition.name ) ) + '</p>' ) +
                    '</div>';
         };
 

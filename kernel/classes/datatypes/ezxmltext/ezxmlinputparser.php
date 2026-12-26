@@ -1077,6 +1077,44 @@ class eZXMLInputParser
      * @param DOMElement $element a custom element
      * @return bool false when the element was removed
      */
+    /**
+     * The attribute values a custom tag element was given, before the attributes are processed: custom:title, or
+     * title as the simplified XML input writes it, and the online editor's customattributes
+     * ("title|Valueattribute_separationopen|true"), which eZOEInputParser turns into custom: attributes later.
+     *
+     * @param DOMElement $element
+     * @return array name => value
+     */
+    function customTagGivenValues( $element )
+    {
+        $values = array();
+        foreach ( $element->attributes as $attribute )
+        {
+            if ( $attribute->prefix === 'custom' )
+                $values[$attribute->localName] = $attribute->value;
+        }
+        foreach ( $element->attributes as $attribute )
+        {
+            if ( $attribute->prefix !== '' || array_key_exists( $attribute->nodeName, $values )
+                 || in_array( $attribute->nodeName, array( 'name', 'align', 'class', 'id', 'inline', 'children_required', 'customattributes' ), true ) )
+                continue;
+            $values[$attribute->nodeName] = $attribute->value;
+        }
+        $editor = $element->getAttribute( 'customattributes' );
+        if ( $editor !== '' )
+        {
+            foreach ( explode( 'attribute_separation', $editor ) as $pair )
+            {
+                if ( strpos( $pair, '|' ) === false )
+                    continue;
+                list( $attributeName, $value ) = explode( '|', $pair, 2 );
+                if ( $attributeName !== '' && !array_key_exists( $attributeName, $values ) )
+                    $values[$attributeName] = $value;
+            }
+        }
+        return $values;
+    }
+
     function processCustomTagLibraryRules( $element )
     {
         $name = $element->getAttribute( 'name' );
@@ -1086,44 +1124,253 @@ class eZXMLInputParser
         {
             return true;
         }
-        if ( !$registry->mayStore( $name ) )
+        $given = $this->customTagGivenValues( $element );
+        $values = $definition->storedValues( $given );
+        $this->collectCustomTagRelations( $definition, $values );
+
+        // An occurrence the stored text already holds, unchanged, is kept as it is: no permission, offer or value
+        // check can remove or refuse what an editor did not touch (setStoredCustomTagText())
+        $signature = self::customTagSignature( $name, $given );
+        if ( !empty( $this->StoredCustomTagSignatures[$signature] ) )
+        {
+            $this->StoredCustomTagSignatures[$signature]--;
+            if ( !empty( $this->StoredCustomTagNames[$name] ) )
+                $this->StoredCustomTagNames[$name]--;
+            if ( $this->KeptCustomTagElements === null )
+                $this->KeptCustomTagElements = new SplObjectStorage();
+            $this->KeptCustomTagElements[$element] = true;
+            return true;
+        }
+
+        $path = $this->customTagPath( $element );
+        if ( !$registry->mayStore( $name, null, $this->CustomTagContext ) )
         {
             $this->handleError( self::ERROR_SCHEMA,
-                                ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' may only be used with the permission for trusted custom tags.",
-                                false, array( $name ) ) );
+                                ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' at %2 may only be used with the permission for trusted custom tags.",
+                                false, array( $name, $path ) ) );
             $element->parentNode->removeChild( $element );
             return false;
         }
-        // the values as given (custom:title, or title before the attributes are processed), checked by their types
-        $values = array();
-        foreach ( $element->attributes as $attribute )
+        // a tag of a name the stored text already holds stays editable where it is, even when not offered for new content
+        $existingName = !empty( $this->StoredCustomTagNames[$name] );
+        if ( $existingName )
+            $this->StoredCustomTagNames[$name]--;
+        if ( !$existingName && !$registry->isOffered( $definition->name(), $this->CustomTagClassAttribute, null, $this->CustomTagContext ) )
         {
-            if ( $attribute->prefix === 'custom' )
-                $values[$attribute->localName] = $attribute->value;
-            else if ( $attribute->prefix === '' && !in_array( $attribute->nodeName, array( 'name', 'align', 'class', 'id', 'inline', 'children_required' ), true )
-                      && !array_key_exists( $attribute->nodeName, $values ) )
-                $values[$attribute->nodeName] = $attribute->value;
+            $this->handleError( self::ERROR_SCHEMA,
+                                ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' at %2 is not offered here.",
+                                false, array( $name, $path ) ) );
+            $element->parentNode->removeChild( $element );
+            return false;
         }
-        $values = $definition->storedValues( $values );
+        $valid = true;
         foreach ( $definition->attributes() as $attributeName => $attribute )
         {
             $message = $attribute->validate( isset( $values[$attributeName] ) ? $values[$attributeName] : null );
             if ( $message !== null )
             {
+                $valid = false;
                 $this->handleError( self::ERROR_DATA,
-                                    ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1': %2", false, array( $name, $message ) ) );
+                                    ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' at %2: %3", false, array( $name, $path, $message ) ) );
             }
         }
+        if ( $valid )
+            $this->canonicalCustomTagValues( $element, $definition );
 
         $problem = $this->customTagNestingProblem( $element, $definition, $registry );
         if ( $problem !== null )
         {
             $this->handleError( self::ERROR_SCHEMA,
-                                ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' may not contain '%2'.",
-                                false, array( $name, $problem ) ) );
+                                ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' at %2 may not contain '%3'.",
+                                false, array( $name, $path, $problem ) ) );
         }
         return true;
     }
+
+    /**
+     * Tells the parser the text as it is stored now (the version being edited), so the library custom tags it
+     * already holds are kept unchanged when the text is saved again. Loaded without a DTD, entities or network.
+     *
+     * @param string|null $xml
+     */
+    function setStoredCustomTagText( $xml )
+    {
+        $this->StoredCustomTagSignatures = array();
+        $this->StoredCustomTagNames = array();
+        if ( !is_string( $xml ) || strpos( $xml, '<custom' ) === false )
+            return;
+        $dom = new DOMDocument( '1.0', 'utf-8' );
+        $previous = libxml_use_internal_errors( true );
+        $ok = $dom->loadXML( $xml, LIBXML_NONET );
+        libxml_clear_errors();
+        libxml_use_internal_errors( $previous );
+        if ( !$ok || $dom->doctype )
+            return;
+        foreach ( $dom->getElementsByTagName( 'custom' ) as $custom )
+        {
+            $signature = self::customTagSignature( $custom->getAttribute( 'name' ), $this->customTagGivenValues( $custom ) );
+            $this->StoredCustomTagSignatures[$signature] = ( $this->StoredCustomTagSignatures[$signature] ?? 0 ) + 1;
+            $name = $custom->getAttribute( 'name' );
+            $this->StoredCustomTagNames[$name] = ( $this->StoredCustomTagNames[$name] ?? 0 ) + 1;
+        }
+    }
+
+    /**
+     * What identifies an occurrence: its name and its attribute values in every input form.
+     *
+     * @param string $name
+     * @param array $values customTagGivenValues()
+     * @return string
+     */
+    static function customTagSignature( $name, array $values )
+    {
+        ksort( $values );
+        return md5( serialize( array( (string)$name, $values ) ) );
+    }
+
+    /**
+     * Where an element is: its path below the root, e.g. /section/paragraph[2]/custom[1].
+     *
+     * @param DOMNode $element
+     * @return string
+     */
+    function customTagPath( $element )
+    {
+        $parts = array();
+        for ( $node = $element; $node instanceof DOMElement; $node = $node->parentNode )
+        {
+            $position = 1;
+            for ( $sibling = $node->previousSibling; $sibling; $sibling = $sibling->previousSibling )
+            {
+                if ( $sibling instanceof DOMElement && $sibling->nodeName === $node->nodeName )
+                    $position++;
+            }
+            $parts[] = $node->nodeName . ( $node->parentNode instanceof DOMElement ? '[' . $position . ']' : '' );
+        }
+        return '/' . implode( '/', array_reverse( $parts ) );
+    }
+
+    /**
+     * Writes the values of a new or changed occurrence in their canonical form (true/false, plain numbers,
+     * YYYY-MM-DD). Only what is being saved is written; stored texts are read in every older form.
+     *
+     * @param DOMElement $element
+     * @param expCustomTagDefinition $definition
+     */
+    function canonicalCustomTagValues( $element, $definition )
+    {
+        $aliases = (array)$definition->get( 'attribute_aliases', array() );
+        $canonical = function ( $storedName, $value ) use ( $definition, $aliases )
+        {
+            $attribute = $definition->attribute( isset( $aliases[$storedName] ) ? $aliases[$storedName] : $storedName );
+            return $attribute ? $attribute->canonical( $value ) : $value;
+        };
+        foreach ( iterator_to_array( $element->attributes ) as $attribute )
+        {
+            if ( $attribute->prefix === 'custom' || ( $attribute->prefix === ''
+                 && !in_array( $attribute->nodeName, array( 'name', 'align', 'class', 'id', 'inline', 'children_required', 'customattributes' ), true ) ) )
+            {
+                $value = $canonical( $attribute->localName, $attribute->value );
+                if ( $value === $attribute->value )
+                    continue;
+                if ( $attribute->prefix === 'custom' )
+                    $element->setAttributeNS( 'http://ez.no/namespaces/ezpublish3/custom/', 'custom:' . $attribute->localName, $value );
+                else
+                    $element->setAttribute( $attribute->nodeName, $value );
+            }
+        }
+        $editor = $element->getAttribute( 'customattributes' );
+        if ( $editor !== '' )
+        {
+            $pairs = array();
+            foreach ( explode( 'attribute_separation', $editor ) as $pair )
+            {
+                if ( strpos( $pair, '|' ) !== false )
+                {
+                    list( $attributeName, $value ) = explode( '|', $pair, 2 );
+                    $pair = $attributeName . '|' . $canonical( $attributeName, $value );
+                }
+                $pairs[] = $pair;
+            }
+            $element->setAttribute( 'customattributes', implode( 'attribute_separation', $pairs ) );
+        }
+    }
+
+    /**
+     * Relates the objects of the node and image attributes of a library tag to the content, as embeds are
+     * (getCustomTagRelatedObjectIDArray(); the relation list is made again on every save).
+     *
+     * @param expCustomTagDefinition $definition
+     * @param array $values
+     */
+    function collectCustomTagRelations( $definition, array $values )
+    {
+        foreach ( $definition->attributes() as $attributeName => $attribute )
+        {
+            if ( !in_array( $attribute->type, array( 'node', 'image' ), true ) || !isset( $values[$attributeName] )
+                 || $attribute->validate( $values[$attributeName] ) !== null )
+                continue;
+            $objectID = $this->customTagNodeObjectID( (int)$values[$attributeName] );
+            if ( $objectID && !in_array( $objectID, $this->CustomTagRelatedObjectIDArray, true ) )
+                $this->CustomTagRelatedObjectIDArray[] = $objectID;
+        }
+    }
+
+    /**
+     * @param int $nodeID
+     * @return int|null the object of a node, null when there is none
+     */
+    function customTagNodeObjectID( $nodeID )
+    {
+        if ( !class_exists( 'eZContentObjectTreeNode' ) )
+            return null;
+        $node = eZContentObjectTreeNode::fetch( $nodeID, false, false );
+        return is_array( $node ) && isset( $node['contentobject_id'] ) ? (int)$node['contentobject_id'] : null;
+    }
+
+    /**
+     * @return int[] the objects the node and image attributes of library custom tags name
+     */
+    function getCustomTagRelatedObjectIDArray()
+    {
+        return $this->CustomTagRelatedObjectIDArray;
+    }
+
+    /**
+     * <class identifier>/<attribute identifier> of a content object attribute, null when not known.
+     *
+     * @param eZContentObjectAttribute|mixed $contentObjectAttribute
+     * @return string|null
+     */
+    static function customTagClassAttributeOf( $contentObjectAttribute )
+    {
+        if ( !$contentObjectAttribute instanceof eZContentObjectAttribute )
+            return null;
+        $classAttribute = $contentObjectAttribute->contentClassAttribute();
+        $object = $contentObjectAttribute->object();
+        if ( !$classAttribute || !$object instanceof eZContentObject )
+            return null;
+        return $object->attribute( 'class_identifier' ) . '/' . $classAttribute->attribute( 'identifier' );
+    }
+
+    /** @var array signature => count of the library custom tags the stored text holds (setStoredCustomTagText()) */
+    public $StoredCustomTagSignatures = array();
+
+    /** @var SplObjectStorage|null the occurrences kept as stored, with every attribute they have */
+    public $KeptCustomTagElements = null;
+
+    /** @var array tag name => count of the library custom tags the stored text holds */
+    public $StoredCustomTagNames = array();
+
+    /** @var int[] the objects named by node and image attributes of library custom tags */
+    public $CustomTagRelatedObjectIDArray = array();
+
+    /** @var array|null the section and location paths of the content, for the Section and Subtree limitations
+     *  of the customtag policies (expCustomTagRegistry::contextOf()) */
+    public $CustomTagContext = null;
+
+    /** @var string|null <class identifier>/<attribute identifier> of the text, for the offered tag set */
+    public $CustomTagClassAttribute = null;
 
     /**
      * The first child a library tag may not hold, or null. Paragraphs and lines the parser wraps content in are
@@ -1297,6 +1544,12 @@ class eZXMLInputParser
 
             // check for allowed custom attributes (3.9)
             if ( $attr->prefix == 'custom' && in_array( $attr->localName, $schemaCustomAttributes ) )
+            {
+                $allowed = true;
+            }
+            // an occurrence of a library custom tag the stored text holds keeps every attribute it has, including
+            // one its definition no longer lists (processCustomTagLibraryRules())
+            else if ( $attr->prefix == 'custom' && $this->KeptCustomTagElements !== null && isset( $this->KeptCustomTagElements[$element] ) )
             {
                 $allowed = true;
             }

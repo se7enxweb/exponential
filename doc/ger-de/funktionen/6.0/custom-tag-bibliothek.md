@@ -74,11 +74,26 @@ Tags aus `AvailableCustomTags[]` werden immer wie bisher angeboten. Für Bibliot
 | `EnabledLibraryTags[]` | Fügt der Auswahl Tags hinzu. |
 | `DisabledLibraryTags[]` | Entfernt Tags daraus. |
 | `ClassAttributeLibraryTags[<class>/<attribute>]=a;b` | Nur diese Bibliothekstags in diesem Feld (zum Beispiel nur `callout` in `article/intro`). |
-| `LibraryRolePolicy=enabled` | Redakteure brauchen zusätzlich die Richtlinie `customtag/use`, die auf Tags begrenzt werden kann. |
+| `LibraryRolePolicy=enabled` | Redakteure brauchen zusätzlich die Richtlinie `customtag/use`, die auf Tags, Sections und Subtrees begrenzt werden kann. |
 
 Ein Tag, der nicht angeboten wird, wird überall dargestellt, wo Inhalte ihn bereits verwenden: Das Abschalten eines
-Tags ändert nie veröffentlichte Seiten. Vertrauenswürdige Tags (rohes HTML) brauchen zum Speichern zusätzlich die
-Richtlinie `customtag/trusted`.
+Tags ändert nie veröffentlichte Seiten, und erneutes Speichern solcher Inhalte behält den Tag. Vertrauenswürdige Tags
+(rohes HTML) brauchen zum Speichern zusätzlich die Richtlinie `customtag/trusted`; ein Redakteur ohne sie kann
+Inhalte, die bereits einen enthalten, trotzdem speichern.
+
+`./console exp:customtag:scan --siteaccess=<site>` listet die Custom Tags auf, die die Inhalte verwenden: Vorkommen,
+Objekte, Attribute mit Beispielwerten und Tags, die die Site nicht definiert.
+
+## Wie ein Tag für Redakteure und in gespeicherten Inhalten aussieht
+
+Ein Redakteur fügt einen Tag mit der Custom-Tag-Schaltfläche in der Werkzeugleiste des Online-Editors ein: Ein Dialog
+listet die hier angebotenen Tags und zeigt ein Feld pro Attribut (eine Auswahlliste für eine Auswahl, ein
+Kontrollkästchen für Ja oder Nein, ein Zahlenfeld für eine Zahl). Ein Doppelklick auf einen Tag öffnet den Dialog
+erneut. Importe, die Content-APIs und Skripte schreiben ihn als XML:
+`<custom name="callout" variant="warning" title="Before you start">…</custom>`. Gespeichert ist er
+`<custom name="callout" custom:variant="warning" custom:title="Before you start">`. Die Seite jedes Tags zeigt alle
+drei Formen und seine Ausgabe: [die Custom Tags](../../customtags/README.md); die Regeln stehen in der
+[Definitionsreferenz](../../referenz/custom-tag-definition.md#12-die-gespeicherte-form-ezxml).
 
 ## Ausgaben
 
@@ -143,6 +158,7 @@ Skripte), und die Übersicht (Setup, RAD-Übersicht) zählt sie.
 ## Siehe auch
 
 - [Referenz der Custom-Tag-Definition](../../referenz/custom-tag-definition.md)
+- [Die Custom Tags, eine Seite pro Tag](../../customtags/README.md)
 - [Custom Tags: die Entwickleranleitung](../../anleitungen/custom-tags-entwickler.md)
 - [Upgrade-Hinweise: die Custom-Tag-Bibliothek](../../bc/6.0/custom-tag-bibliothek.md)
 - [Templates für Custom Tags](../../hilfe/designer/vorlagen/templates-fuer-custom-tags.md)
