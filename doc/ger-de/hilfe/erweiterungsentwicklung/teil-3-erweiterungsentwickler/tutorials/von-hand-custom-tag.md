@@ -81,7 +81,8 @@ an. Veröffentlichen Sie den Artikel und sehen Sie ihn sich an.
 Seit Exponential 6.0.15 macht eine weitere Zeile, `Label=...` im Abschnitt des Tags, ihn zu einem Bibliothekstag:
 Geben Sie jedem Attribut einen Typ (`AttributeType[...]`), einen Standardwert und einen Bereich, und lesen Sie im
 Template die maskierten Werte aus `$customtag.attr`. Der Editor prüft dann die Werte, Newsletter erhalten eine
-statische Form, und die APIs liefern den Tag als Daten. Siehe
+statische Form, und die APIs liefern den Tag als Daten. Der Assistent für Inhaltserweiterungen (Setup, RAD) schreibt
+das alles aus einer Zeile pro Tag. Siehe
 [Custom Tags: die Entwickleranleitung](../../../../anleitungen/custom-tags-entwickler.md).
 
 ## Verwandte Seiten

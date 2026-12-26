@@ -47,6 +47,18 @@ and its template `design/<design>/templates/content/datatype/view/ezxmltags/prom
 Clear the INI cache (`php bin/php/ezcache.php --clear-tag=ini`; it clears the compiled tag cache too) and the tag is
 in the online editor, with a required text field and a list.
 
+The fastest way to write all of it is the content extension wizard (Setup, RAD, Content extension) with one line
+per tag:
+
+```
+promo_box: title:text!, tone:select=calm|loud, family=commerce, label=Promo box, search=title, default=true
+```
+
+The line syntax: `id: attribute[:type][!][=a|b, =min..max or =default], ...` and the words and keys `inline`,
+`interactive`, `trusted`, `label=`, `family=`, `contains=`, `alias=a|b`, `consent=`, `schema=`, `search=a|b`,
+`outputs=email|print|feed|api` and `default=true`. The wizard and the console scaffold use the same generator
+(`expCustomTagScaffold`), so both write the same settings and templates.
+
 ## The keys of a tag section
 
 | Key | Meaning |
