@@ -61,7 +61,7 @@ Titles[doc/changelogs/4.7/CHANGELOG-4.6.0-to-4.7.0.txt]=Changes from 4.6.0 to 4.
 
 > Summaries\[<path>\]=<ein Satz für die Karten und die Suchergebnisse>  
 
-Standard: ein Hash mit 3: `doc/eng-us/standards/header.txt=The copyright and license header that every PHP file of the inherited 4.x code base started with, kept as the historical template; new files use the docblock header described in the coding standards.`, `doc/eng-us/specifications/trunk/personal_trashcan/functional_requirements.txt=Why restoring folders from the shared trash is hard, and the requirements for a trash can per user.`, `doc/changelogs/3.3/unstable/CHANGELOG-desc-3.3.0-2=This release summary file is empty in the original distribution.`.
+Standard: ein Hash mit 3: `doc/eng-us/standards/header.txt=The copyright and license header that every PHP file of the inherited 4.x code base started with, kept as the historical template; new files use the docblock header described in the coding standards.`, `doc/eng-us/specifications/trunk/personal_trashcan/functional_requirements.rst=Why restoring folders from the shared trash is hard, and the requirements for a trash can per user.`, `doc/changelogs/3.3/unstable/CHANGELOG-desc-3.3.0-2=This release summary file is empty in the original distribution.`.
 
 ```ini
 <?php /* #?ini charset="utf-8"?
@@ -70,7 +70,7 @@ Standard: ein Hash mit 3: `doc/eng-us/standards/header.txt=The copyright and lic
 # ein leeres "Summaries[]" zuerst ersetzt die ausgelieferte Liste; ohne es werden die Einträge hinzugefügt
 Summaries[]
 Summaries[doc/eng-us/standards/header.txt]=The copyright and license header that every PHP file of the inherited 4.x code base started with, kept as the historical template; new files use the docblock header described in the coding standards.
-Summaries[doc/eng-us/specifications/trunk/personal_trashcan/functional_requirements.txt]=Why restoring folders from the shared trash is hard, and the requirements for a trash can per user.
+Summaries[doc/eng-us/specifications/trunk/personal_trashcan/functional_requirements.rst]=Why restoring folders from the shared trash is hard, and the requirements for a trash can per user.
 Summaries[doc/changelogs/3.3/unstable/CHANGELOG-desc-3.3.0-2]=This release summary file is empty in the original distribution.
 */ ?>
 ```
