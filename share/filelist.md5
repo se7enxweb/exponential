@@ -3669,7 +3669,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-dc17dee5813d3ebf15923d5af6e697f4  doc/changelogs/6.0/6.0.15.md
+cefd0385618df21b09e3cb162dff08ef  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7298,7 +7298,7 @@ f5132156a14ca2bfc828685864f93610  doc/eng-us/features/5.4/configurable_dfs_clust
 c1e6f7140df76368c9e37c8e9cd04636  doc/eng-us/features/5.4/event.txt
 f419d28c3a4373456e07228fe7a92255  doc/eng-us/features/5.90/README.md
 79726a141ab55b1f07b48c692d681dd3  doc/eng-us/features/5.90/event.md
-d24701535a113d9444cdb377596e27a0  doc/eng-us/features/6.0/README.md
+533637e2e5311bb88756d321bb866163  doc/eng-us/features/6.0/README.md
 f55de11d14ed02bbc6737bf957afba48  doc/eng-us/features/6.0/about-and-package-pages.md
 36a71395fa49ed9a5d57c795b275c841  doc/eng-us/features/6.0/access-and-cache-filters.md
 c8c82226e2ad84aaddb04a5964a53c40  doc/eng-us/features/6.0/access-array-prefetch.md
@@ -14226,7 +14226,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-77b9bc07ac978169fc34e09759d11476  doc/eng-us/translation-waves.md
+efd64d032d51ea0e998d26b6062e313e  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14301,7 +14301,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-aa751fea7303168fcf48789c00a69959  doc/ger-de/.paths.json
+c083797a97b0aba0d26c539017c37d17  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -18027,7 +18027,7 @@ acc487d9c36faff1bcb4a95e881e5d84  doc/ger-de/funktionen/5.3/shop_product_datatyp
 81a06529aa5a114c917bea48b5ff371a  doc/ger-de/funktionen/5.4/konfigurierbares-dfs-cluster-backend.md
 9b3af7c6cb2607f23f4c8b1838cc9833  doc/ger-de/funktionen/5.90/README.md
 7ca840569dd5972d84638922dc92a457  doc/ger-de/funktionen/5.90/ereignis.md
-8ca095a1565937f775e6e4eecf5b7fc0  doc/ger-de/funktionen/6.0/README.md
+8b847b79afa14efadbe20af702b7fa58  doc/ger-de/funktionen/6.0/README.md
 2d9cc7c3abc590659a8e6237312d408e  doc/ger-de/funktionen/6.0/admin-links-der-registrierung.md
 c42f6063193b16db2d02b1241393196b  doc/ger-de/funktionen/6.0/admin-links-folgen-den-berechtigungen.md
 bb1cb6cf268ab524e4a3ea1fd0eef9f6  doc/ger-de/funktionen/6.0/admin3-responsives-admin.md
@@ -24672,7 +24672,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-54a32a054e47a43621ab5532a3e6a6ed  doc/ger-de/uebersetzungswellen.md
+cdcfc183e32b5019606153fb2a309f8e  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -34322,22 +34322,21 @@ f9c6ee6c6294d55c1f1405be006e3855  design/standard/templates/content/datatype/vie
 61689a75e034af242e2aaeb9ee95e596  design/standard/templates/content/datatype/view/ezxmltags/customtag/fallback.tpl
 82b5545bd78d019e760a34140fbb42c1  design/standard/templates/content/datatype/view/ezxmltags/email/collapsible_section.tpl
 65af17977526aa9b2b2cf42762a9365e  design/standard/templates/content/datatype/view/ezxmltags/video_player.tpl
-0d9b50b52505f643ec5b9d99cda5ca08  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
 f3bd1d5b57382e1d3c957b394aa2f72b  doc/eng-us/bc/6.0/custom-tag-library.md
 c6a380fc03c89c72b5dd735afd7f70ab  doc/eng-us/customtags/README.md
 eb864a001bb3f2a54d0a936dc1617685  doc/eng-us/customtags/callout.md
 293004ffcbba8f7d211417be9027e269  doc/eng-us/customtags/collapsible_section.md
 dc79425bfc9cc7ab79b18059d7c1ae22  doc/eng-us/customtags/video_player.md
-3f0fe11cd279cbfe3814a4039674521b  doc/eng-us/features/6.0/custom-tag-library.md
-b2a0fde7960df01d71921c6a7bbc187c  doc/eng-us/guides/custom-tags-developer.md
+94f6b21cc1e1294760ddf8504f630fe8  doc/eng-us/features/6.0/custom-tag-library.md
+4db40d6f39923c28a14ffc89addfb6a7  doc/eng-us/guides/custom-tags-developer.md
 d4ff43d46ee268c3a7959e18b3b5f343  doc/eng-us/reference/custom-tag-definition.md
-ceb6f78fc43f2b57285b632c421d570f  doc/ger-de/anleitungen/custom-tags-entwickler.md
+967cd9084bb79b3e60d5c3916f9e4d5d  doc/ger-de/anleitungen/custom-tags-entwickler.md
 f788305501675e18434003424ddf1934  doc/ger-de/bc/6.0/custom-tag-bibliothek.md
 776b1ea70cb346cd31b66d264c9a7f85  doc/ger-de/customtags/README.md
 18e9c14b95f66f07ff7658eddec910a7  doc/ger-de/customtags/callout.md
 b72ccf693ecf483bbbce41d9bdb0c848  doc/ger-de/customtags/collapsible_section.md
 1164012d2fa509219ad78547773dc142  doc/ger-de/customtags/video_player.md
-d0dd745078d6c869ff2c5b5b8b38bba6  doc/ger-de/funktionen/6.0/custom-tag-bibliothek.md
+edbd355c0349a0834d25256c97138b35  doc/ger-de/funktionen/6.0/custom-tag-bibliothek.md
 5b2feb8d7b29a5a946217f8cef562f08  doc/ger-de/referenz/custom-tag-definition.md
 d071eed44355f7906cf646505a8a6874  kernel/classes/customtags/expcustomtagassets.php
 80cbbb4a6d388aa5a64d935fba2022d0  kernel/classes/customtags/expcustomtagattribute.php
@@ -34525,3 +34524,6 @@ adc8e06592e357c340e5e8fda9ace01c  share/translations-customtags/yid-US/translati
 f5bbbb1f5800f10475bbc67c5189cab8  share/translations-customtags/zgh-MA/translation.ts
 345cf11684ef831f59027c3ace3ffbbf  share/translations-customtags/zul-ZA/translation.ts
 1d32c8b1866cd96217942e0a1626585b  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
+47cede3eabdf40e9b5857a41bdf5817c  doc/changelogs/6.0/unreleased/custom-tag-gallery.md
+a84a2874773f47ca6b5a2ca560c970b4  doc/eng-us/features/6.0/custom-tag-gallery.md
+1f5f1d70ff444cda5342d759911d8c10  doc/ger-de/funktionen/6.0/custom-tag-galerie.md
