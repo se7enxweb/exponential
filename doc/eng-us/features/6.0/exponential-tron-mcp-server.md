@@ -75,7 +75,8 @@ From the installation root, as the user that owns the files (as root add `--allo
    ./console exp:velocity deploy
    ```
 
-4. Create the tables (seven `tron_*` tables; idempotent; `--dry-run` prints the SQL) and check:
+4. Create the tables (the `tron_*` tables from `share/db_schema.dba`, through the kernel's schema layer on any
+   database engine; idempotent; `--dry-run` prints the engine's statements) and check:
 
    ```bash
    <php> extension/tron/bin/php/tron.php install --siteaccess=<sa>
@@ -676,7 +677,7 @@ or per siteaccess, or with [`exp:ini`](exp-ini-command.md). Every key: `extensio
     --json='{"tool":"content_draft_create","arguments":{"parent_node_id":2,"class":"folder","fields":{"name":"Drafts"}}}'
 ```
 
-Exit codes: 0 PASS, 1 FAIL, 2 usage. `bin/php/tron-schema.php` prints the SQL per database engine;
+Exit codes: 0 PASS, 1 FAIL, 2 usage. `bin/php/tron-schema.php` writes and checks `share/db_schema.dba`;
 `bin/php/tron-skills.php` lints, tries, runs and approves skills.
 
 ## Clusters, several sites and hosting
@@ -696,12 +697,35 @@ Exit codes: 0 PASS, 1 FAIL, 2 usage. `bin/php/tron-schema.php` prints the SQL pe
 |---|---|
 | Exponential | the 6.x kernel; proven on 6.0.15 |
 | PHP | 7.4 to 8.6, each tested |
-| Databases | MariaDB / MySQL, PostgreSQL and SQLite for Tron's own tables; Oracle and MongoDB are planned |
+| Databases | MySQL, MariaDB, PostgreSQL, SQLite, Oracle, Microsoft SQL Server and MongoDB, each proven in CI with the whole test suite on the engine; every other engine with a kernel driver and schema handler too |
 | Runtimes | Apache with PHP-FPM and Velocity proven; nginx with PHP-FPM expected to work |
 | MCP | 2025-11-25, 2025-06-18, 2025-03-26, 2024-11-05 |
 
 On the roadmap, with no date: OAuth 2.1 sign-in, self-service tokens, rate limits, streaming with progress and
 cancellation, and change notifications.
+
+### Databases
+
+Tron keeps its tables in the installation's own database and works through the kernel: the kernel's driver runs
+every statement and the kernel's schema layer creates the tables from one engine-neutral file,
+`extension/tron/share/db_schema.dba`. So Tron runs wherever Exponential runs. The seven most used engines are proven
+on every change, each in its own CI leg that installs the schema and runs the whole test suite on the engine:
+
+| Engine | `DatabaseImplementation` | Proven |
+|---|---|---|
+| MySQL | `mysqli` | MySQL 8.4 in CI |
+| MariaDB | `mysqli` | MariaDB 11.4 in CI |
+| PostgreSQL | `postgresql` | PostgreSQL 17 in CI; real installations |
+| SQLite | `sqlite3` | SQLite 3 in CI |
+| Oracle | `oracle` (extension ezoracle) | Oracle Database Free 23 in CI |
+| Microsoft SQL Server | `sqlserver` | SQL Server 2022 in CI |
+| MongoDB | `mongodb` | MongoDB 7 in CI; the MongoDB demo database |
+
+`tron.php install` hands the missing tables to the schema handler of the installation's engine (InnoDB tables on
+MySQL, sequences on Oracle, IDENTITY columns on SQL Server, collections with unique indexes on MongoDB) and reports
+the engine, its handler and whether it has transactions. Upgrading keeps the tables that exist. MongoDB has no
+transactions; a dry run there writes the rows it changed back right after it. Details: Tron's
+`doc/compatibility.md`.
 
 ## Troubleshooting
 
