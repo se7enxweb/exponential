@@ -9,7 +9,7 @@
     'use strict';
 
     function start() {
-        var format = new Intl.DateTimeFormat(document.documentElement.lang || undefined, { dateStyle: 'medium', timeStyle: 'short', timeZoneName: 'short' });
+        var format = new Intl.DateTimeFormat(document.documentElement.lang || undefined, { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
         Array.prototype.forEach.call(document.querySelectorAll('[data-exp-tag="local_time"]:not([data-exp-ready])'), function (time) {
             time.setAttribute('data-exp-ready', '');
             var when = Date.parse(time.getAttribute('datetime'));

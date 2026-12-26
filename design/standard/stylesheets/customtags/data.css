@@ -328,11 +328,11 @@ figure.exp-tag-data {
     font-size: 0.9em;
 }
 .exp-tag-chart__heat-cell--0 { background: transparent; }
-.exp-tag-chart__heat-cell--1 { background: color-mix(in srgb, var(--exp-tag-data-1) 15%, transparent); }
-.exp-tag-chart__heat-cell--2 { background: color-mix(in srgb, var(--exp-tag-data-1) 30%, transparent); }
-.exp-tag-chart__heat-cell--3 { background: color-mix(in srgb, var(--exp-tag-data-1) 45%, transparent); }
-.exp-tag-chart__heat-cell--4 { background: color-mix(in srgb, var(--exp-tag-data-1) 60%, transparent); }
-.exp-tag-chart__heat-cell--5 { background: color-mix(in srgb, var(--exp-tag-data-1) 75%, transparent); font-weight: bold; }
+.exp-tag-chart__heat-cell--1 { background: color-mix(in srgb, var(--exp-tag-data-1) 8%, transparent); }
+.exp-tag-chart__heat-cell--2 { background: color-mix(in srgb, var(--exp-tag-data-1) 16%, transparent); }
+.exp-tag-chart__heat-cell--3 { background: color-mix(in srgb, var(--exp-tag-data-1) 24%, transparent); }
+.exp-tag-chart__heat-cell--4 { background: color-mix(in srgb, var(--exp-tag-data-1) 32%, transparent); }
+.exp-tag-chart__heat-cell--5 { background: color-mix(in srgb, var(--exp-tag-data-1) 40%, transparent); font-weight: bold; }
 
 /* ---- trees (org_chart, content_tree, file_tree) ---- */
 .exp-tag-data__tree ul {
@@ -495,6 +495,9 @@ a.exp-tag-data {
         grid-row: 2;
     }
 }
+
+/* ---- links inside data tags follow the accent token in both modes ---- */
+.exp-tag-data a { color: var(--exp-tag-accent); }
 
 /* ---- planning, checklists and labels ---- */
 .exp-tag-data__up { color: var(--exp-tag-data-up); }
