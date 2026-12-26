@@ -97,6 +97,7 @@ php bin/php/console exp:velocity deploy --dry-run --allow-root-user  # what it w
 | 5 | engine archive, when Velocity runs from one | `php bin/php/phar.php build`: rebuilt only when a file in `kernel/`, `lib/` or `autoload/` changed, every file parsed first |
 | 6 | PHP-FPM: wait until its OPcache has revalidated the changed files (no reload), or reload it when that cannot be relied on | `sleep <revalidate_freq + 1>`, or `systemctl reload <[DeploySettings] PhpFpmService>` |
 | 7 | restart Velocity, when it is running | `exp:velocity restart` |
+| 7a | restart the other Velocity servers that serve this installation (a server per site of the Debian-style layout, each run by its own systemd service), once per service; SKIP where there is none | `systemctl restart <service>` |
 | 8 | content, exphttpcache, ezjscore-packer (only with `--packer`) and template-block caches, when templates, design files, settings or translations changed | `--clear-id=content`, `--clear-id=exphttpcache`, `--clear-id=ezjscore-packer`, `--clear-id=template-block` |
 | 9 | Velocity's response cache, with step 8 | `exp:velocity cache clear` |
 | 10 | warm-up: `[DeploySettings] WarmUpURL[]` requested once each by a background process | `curl URL...` |
@@ -168,6 +169,32 @@ long plus one second instead, and the rendered-output caches are still
 cleared only after it. `--fpm-reload` (or `PhpFpmReload=always`) reloads
 anyway: after a php.ini or pool change, a new PHP extension, or PHP files
 removed or renamed in place.
+
+**The other Velocity servers of the installation are restarted too (step 7a).**
+A node can serve the installation from Velocity servers besides the one of
+`exp:velocity restart`: a server per site of the Debian-style layout
+(`sites-enabled/<site>.conf` under `/etc/vc`, or the engine's base tree
+`/etc/qbix`), each run by its own systemd service, as a hosting panel or a
+packaged install sets them up. Each one loads the installation's classes when
+it starts and keeps them: after a change that adds a kernel class, a server
+that was not restarted answers 500 ("Class ... not found") on every page that
+uses it. Step 7a looks at the running Velocity servers (their command lines
+name `--config`, `--root`, `--pid` and `--port`) and keeps those that serve
+this installation: whose enabled site file has a host with this installation
+as its document root, or whose `--root` is it. A document root is this
+installation when it is the directory itself, or a directory of links whose
+`index.php` is the installation's (a second host of the same installation).
+Server and service names are never guessed from. The installation's own
+server (step 7) is left out. Each systemd service running one is restarted
+once with `systemctl restart` (its stop drains the connections first), and
+the step waits until the server accepts connections again (at most 180
+seconds); a failure stops the deploy, so the caches of steps 8 and 9 are kept.
+A server that is not running is left alone: when it starts, it loads the new
+code. A server that serves the installation but is run by no systemd service
+is named in the output, to restart by hand. The step is skipped with
+`--no-velocity` and on systems without `/proc` (Windows), and, with the
+command to run, when the deploy does not run as root. `--dry-run` lists the
+services it would restart.
 
 **The first visitor after a deploy does not rebuild the caches.** Step 10
 requests each `[DeploySettings] WarmUpURL[]` once (one after the other, by a
