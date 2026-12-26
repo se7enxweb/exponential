@@ -28746,6 +28746,18 @@ Cathetan: Paket ora bakal dicopot pasangane.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Tag pustaka: ketik atribut minangka name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Tandhani atribut sing wajib nganggo !, wenehi pilihan nganggo =a|b utawa rentang nganggo =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Setelan tag: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= utawa interactive. Saben asil entuk cithakane dhewe.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

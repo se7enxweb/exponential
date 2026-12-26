@@ -28744,6 +28744,18 @@ Fiiro gaar ah: Xirmooyinka lama saari doono rakibaaddooda.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Tags-ga maktabadda: ku qor sifo si name:type ah (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Sifo loo baahan yahay calaamadee iyada oo ! la, xulashooyin bixi iyada oo =a|b ama galaas ah =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Dejimaha Tag-ga: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= ama interactive. Waxqabad kasta wuu helaa template-kiisa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

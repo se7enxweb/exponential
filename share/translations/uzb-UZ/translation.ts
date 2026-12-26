@@ -28746,6 +28746,18 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Kutubxona teglari: atributni name:type sifatida kiriting (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Majburiy atributni ! bilan belgilang, parametrlarni =a|b bilan yoki diapazonni =0..10 bilan ko‘rsating.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Teg sozlamalari: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= yoki interactive. Har bir chiqish o‘z shablonini oladi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

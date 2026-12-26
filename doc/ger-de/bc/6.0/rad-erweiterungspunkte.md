@@ -11,7 +11,7 @@ bisher nur durch Lesen des Kernels herausfinden.
 
 | | |
 |---|---|
-| Was sich geändert hat | `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) führt jeden Erweiterungspunkt auf, und **Setup > RAD** wird daraus erzeugt: 70 Erweiterungspunkte, 65 davon mit einem Werkzeug. |
+| Was sich geändert hat | `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) führt jeden Erweiterungspunkt auf, und **Setup > RAD** wird daraus erzeugt: 81 Erweiterungspunkte, 74 davon mit einem Werkzeug. |
 | Wer betroffen ist | Niemand muss etwas ändern. Erweiterungsentwickler erhalten eine Stelle zum Nachschlagen. |
 | Wie Sie es prüfen | Öffnen Sie **Setup > RAD** (`/setup/rad`) in der Administration. |
 | Wie Sie es beheben | Nichts zu beheben. Ziehen Sie einen registrierten Mechanismus einem Override einer Kernel-Klasse vor (siehe **override** unten). |
@@ -61,18 +61,109 @@ Ein Inhaltstyp: seine Attribute, deren Datentypen und wie eine Instanz davon ben
 | Mechanismus | file |
 | Kernel | `kernel/classes/ezcontentclass.php` |
 
-### XML-Custom-Tag  
+### Benutzerdefinierter XML-Tag (Bibliothekstag)  
 *Werkzeug:* `/setup/contentextension`
 
-Ein Tag, den Autoren in Rich Text verwenden können, mit eigenen Attributen und eigenem Template.
+Ein Tag, den Autoren in Rich Text verwenden können. Ein Abschnitt mit einem Label macht ihn zu einem Bibliothekstag: typisierte und geprüfte Attribute, Verschachtelungsregeln, eine englische Kennung mit Aliasen für alte Kennungen, ein Template für jede Ausgabe auf den gemeinsamen Basis-Templates, Angaben für schema.org und den Suchindex, freigeschaltet pro Site, Klassenattribut oder Rolle. Der Assistent schreibt ihn mit expCustomTagScaffold, dem Generator, den auch das Konsolengerüst verwendet.
 
 | | |
 |---|---|
-| Code | `extension/<name>/design/standard/templates/content/datatype/view/ezxmltags/<tag>.tpl` |
-| Registriert durch | content.ini [CustomTagSettings] AvailableCustomTags[] und ein Abschnitt [<tag>] |
-| Vertrag | Ein Template, dazu INI, die die Attribute beschreibt |
+| Code | `extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/<tag>.tpl` |
+| Registriert durch | content.ini [CustomTagSettings] AvailableCustomTags[] und ein Abschnitt [<tag>] mit Label, AttributeType[], Contains und den übrigen Bibliotheksschlüsseln |
+| Vertrag | Ein Template, das $customtag liest (standardmäßig maskiert), dazu INI-Einstellungen, die den Tag beschreiben |
 | Mechanismus | design |
-| Kernel | `settings/content.ini` |
+| Kernel | `kernel/classes/customtags/expcustomtagregistry.php` |
+
+### Ausgabe-Template eines Custom Tags  
+*Werkzeug:* `/setup/contentextension`
+
+Die Form eines Bibliothekstags in einer anderen Ausgabe als der Webseite: E-Mail (statisch, für Newsletter), Druck, Feed oder API. Steht in Outputs[] des Tags; ohne eigenes Template verwendet ein interaktiver Tag das gemeinsame statische Template.
+
+| | |
+|---|---|
+| Code | `extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/<output>/<tag>.tpl` |
+| Registriert durch | content.ini [<tag>] Outputs[]=email\|print\|feed\|api |
+| Vertrag | Ein Template, das $customtag und $content liest; statische Ausgaben verwenden kein Skript und kein Stylesheet |
+| Mechanismus | design |
+| Kernel | `kernel/classes/customtags/expcustomtagrenderer.php` |
+
+### Gemeinsames Basis-Template für Custom Tags  
+*Werkzeug:* `/setup/designextension`
+
+Die Templates, auf denen Bibliothekstags aufbauen: die Einwilligungsfassade für Inhalte von Drittanbietern und die statische Ersatzform interaktiver Tags in E-Mail und Druck. Ein Design ersetzt eines davon, um jeden Tag zu ändern, der es verwendet.
+
+| | |
+|---|---|
+| Code | `extension/<name>/design/<design>/templates/content/datatype/view/ezxmltags/customtag/consent.tpl and fallback.tpl` |
+| Registriert durch | Nichts: Ein Design, das das Template enthält, ersetzt das Standard-Template |
+| Vertrag | Ein Template, das $customtag und $content liest |
+| Mechanismus | design |
+| Kernel | `design/standard/templates/content/datatype/view/ezxmltags/customtag/consent.tpl` |
+
+### Alias eines Custom Tags  
+*Werkzeug:* `/setup/contentextension`
+
+Eine alte oder übersetzte Tag-Kennung, die weiter über einen Bibliothekstag dargestellt wird; ihre alten Attributnamen werden den neuen zugeordnet. Gespeicherte Inhalte werden nie umgeschrieben; eine Site, die die alte Kennung noch selbst definiert, behält ihren eigenen Tag.
+
+| | |
+|---|---|
+| Code | `extension/<name>/settings/content.ini.append.php` |
+| Registriert durch | content.ini [<tag>] Aliases[]=<alte Kennung> und AttributeAliases[<altes Attribut>]=<Attribut> |
+| Vertrag | Nur Einstellungen |
+| Mechanismus | ini |
+| Kernel | `kernel/classes/customtags/expcustomtagcompiler.php` |
+
+### Freischaltung und Richtlinien für Custom Tags  
+*Werkzeug:* `/setup/settingsextension`
+
+Welche Bibliothekstags Redakteuren für neue Inhalte angeboten werden: die kuratierte Standardauswahl, alle oder keine, mehr oder weniger pro Siteaccess, eine Liste pro Klassenattribut und die Rollenrichtlinien customtag/use und customtag/trusted (rohes HTML). Gespeicherte Tags werden immer dargestellt.
+
+| | |
+|---|---|
+| Code | `settings/siteaccess/<siteaccess>/content.ini.append.php or extension/<name>/settings/content.ini.append.php` |
+| Registriert durch | content.ini [CustomTagSettings] LibraryTagSet, EnabledLibraryTags[], DisabledLibraryTags[], ClassAttributeLibraryTags[], LibraryRolePolicy; [<tag>] InDefaultSet, Trusted |
+| Vertrag | Einstellungen und Rollenrichtlinien |
+| Mechanismus | ini |
+| Kernel | `kernel/customtag/module.php` |
+
+### Art der Einwilligungsfassade eines Custom Tags  
+*Werkzeug:* keines, von Hand geschrieben
+
+Eine Art von Drittanbieter-Inhalt (Video, Karten, Beiträge), die ein Bibliothekstag hinter der Einwilligungsfassade zeigt: Die Seite lädt nichts vom Anbieter, bevor der Leser es wählt, und nur von erlaubten Hosts.
+
+| | |
+|---|---|
+| Code | `extension/<name>/classes/<class>.php` |
+| Registriert durch | content.ini [CustomTagSettings] ConsentHandlers[<Art>]=<Klasse> und ConsentFrameHosts[]; ein Tag verwendet sie mit Consent=<Art> |
+| Vertrag | implementiert expCustomTagConsentHandler |
+| Mechanismus | autoload |
+| Kernel | `kernel/classes/customtags/expcustomtagconsenthandler.php` |
+
+### schema.org- und Suchzuordnung eines Custom Tags  
+*Werkzeug:* `/setup/contentextension`
+
+Was ein Bibliothekstag Suchmaschinen und dem Suchindex mitteilt: einen schema.org-JSON-LD-Typ mit Eigenschaften aus seinen Attributen, seinem Text oder seiner Einwilligungsfassade, und die Attribute, die der Suchindex erhält.
+
+| | |
+|---|---|
+| Code | `extension/<name>/settings/content.ini.append.php` |
+| Registriert durch | content.ini [<tag>] SchemaType, SchemaProperty[<Eigenschaft>]=<Attribut>\|@content\|@link\|@frame, SearchText[] |
+| Vertrag | Nur Einstellungen |
+| Mechanismus | ini |
+| Kernel | `kernel/classes/customtags/expcustomtagrenderer.php` |
+
+### Skriptmodul eines Custom Tags  
+*Werkzeug:* `/setup/contentextension`
+
+Das Vanilla-JavaScript eines interaktiven Bibliothekstags (ohne jQuery), als Modul über den ezjscore-Packer nur auf Seiten eingebunden, die den Tag darstellen. Wo möglich, sollte der Tag auch ohne es funktionieren.
+
+| | |
+|---|---|
+| Code | `extension/<name>/design/<design>/javascript/customtags/<tag>.js` |
+| Registriert durch | content.ini [<tag>] Interactive=true und JavaScript[]=customtags/<tag>.js |
+| Vertrag | Ein Skript, das einmal pro Seite läuft und seine Tags über data-exp-tag findet |
+| Mechanismus | design |
+| Kernel | `kernel/classes/customtags/expcustomtagassets.php` |
 
 ### Eingabe-Handler für XML-Text  
 *Werkzeug:* `/setup/handlerextension/xmlinput`

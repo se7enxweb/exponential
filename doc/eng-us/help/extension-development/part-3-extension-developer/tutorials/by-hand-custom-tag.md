@@ -78,7 +78,8 @@ article.
 
 Since Exponential 6.0.15 one more line, `Label=...` in the tag's section, makes it a library tag: give each attribute
 a type (`AttributeType[...]`), a default and a range, and read the escaped values from `$customtag.attr` in the
-template. The editor then checks the values, newsletters get a static form, and the APIs give the tag as data. See
+template. The editor then checks the values, newsletters get a static form, and the APIs give the tag as data. The
+content extension wizard (Setup, RAD) writes all of it from one line per tag. See
 [Custom tags: the developer guide](../../../../guides/custom-tags-developer.md).
 
 ## Related pages

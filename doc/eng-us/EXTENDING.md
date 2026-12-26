@@ -102,7 +102,7 @@ More than one directory of extensions is possible, for example for a vendor's ow
 version in both. The guide [Extensions](guides/extensions.md), section 6.1, writes a complete one with a module, a view
 and a template, and shows the expected result of each step.
 
-**With the RAD tools.** **Setup > RAD** (`/setup/rad`) knows 68 extension points, 64 of them with a tool that writes a
+**With the RAD tools.** **Setup > RAD** (`/setup/rad`) knows 81 extension points, 74 of them with a tool that writes a
 complete extension. The wizards and their addresses:
 
 | You want | Open |
@@ -111,7 +111,7 @@ complete extension. The wizards and their addresses:
 | Template operators, fetch functions, template functions | `/setup/templateoperator` |
 | A handler that replaces a part of the system (login, mail, session, search, shop VAT and shipping, REST filters ...) | `/setup/handlerextension/<kind>` |
 | An extension that only carries settings | `/setup/settingsextension` |
-| A content class written as a script | `/setup/contentextension` |
+| A content class written as a script, rich text custom tags (library tags with typed attributes and a template per output), translations | `/setup/contentextension` |
 | A datatype | `/setup/datatype` |
 | A workflow event | `/setup/workflowevent` |
 | A module with views, or a module over existing database tables | `/setup/moduleextension`, `/setup/modulewizard` |
@@ -261,6 +261,7 @@ API: [admin4 styling](bc/6.0/admin4-styling.md).
 | Something to happen at publish, before a sign-in, at checkout ... | A workflow event, attached to a trigger; RAD `/setup/workflowevent` | [Workflows](guides/workflows.md) |
 | Regular background work | A cronjob part: `cronjobs/<part>.php`, registered in `cronjob.ini.append.php` (`ExtensionDirectories[]=<name>` and `[CronjobPart-<part>]`) | [Cronjobs](guides/cronjobs.md) |
 | Content classes shipped with the extension | A content class written as a script; RAD `/setup/contentextension` | [Extension points](bc/6.0/rad-extension-points.md) |
+| A custom tag of rich text | A section of `content.ini.append.php` with a `Label` (typed attributes, nesting, aliases, outputs, schema.org) and a template in `ezxmltags/`; RAD `/setup/contentextension`, one line per tag | [Custom tags: the developer guide](guides/custom-tags-developer.md) |
 
 A cronjob part of an extension is listed by `./console list cron` as `cron:<part>` and runs with
 `php runcronjobs.php <part>`.

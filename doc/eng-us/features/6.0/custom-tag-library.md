@@ -142,6 +142,14 @@ only when it is used once a site lists more than 1,000 tags, so its cost no long
   the focus ring, respect `prefers-reduced-motion`, and the shared style sheet follows the design's tokens in light
   and dark mode.
 
+## The RAD tools
+
+The content extension wizard (Setup, RAD, Content extension) writes library tags: one line per tag such as
+`callout: title:text!, variant:select=info|warning, family=layout`. It uses the same generator as the coming
+`exp:customtag:create` console command, so both write the same settings and templates. The RAD catalogue lists every
+extension point of the library (the tag definition, per-output templates, the shared base templates, aliases,
+enabling, consent providers, schema.org mappings and scripts) and the survey (Setup, RAD survey) counts them.
+
 ## See also
 
 - [The custom tag library in CI](custom-tag-library-ci.md): the sharded tests, the WCAG 2.2 AA check, the

@@ -28746,6 +28746,18 @@ Yuyay: q'ipikunaqa manam churasqata hurqusqa kanqachu.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Wasi tagkuna: name:type hina kaqninta qillqay (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Mana chaninchasqa kaqninta ! nisqawan unanchay, akllanakunata =a|b nisqawan utaq valenata =0..10 nisqawan quy.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Unancha allichaykuna: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= utaqinteractive. Sapa lluqsichiyqa kikin plantillayuq.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>

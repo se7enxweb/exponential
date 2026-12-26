@@ -28746,6 +28746,18 @@ Pokazka: pakety so njewotinstaluja.</translation>
         <source>ezinfo.php</source>
         <translation>ezinfo.php</translation>
     </message>
+    <message>
+        <source>Library tags: type an attribute as name:type (text, number, url, color, node, image, select, boolean, date).</source>
+        <translation>Bibliotekowe tage: zapodaće atribut jako name:type (text, number, url, color, node, image, select, boolean, date).</translation>
+    </message>
+    <message>
+        <source>Mark a required attribute with !, give options with =a|b or a range with =0..10.</source>
+        <translation>Wobmarkujće trěbny atribut z !, podajće opcije z =a|b abo podběh z =0..10.</translation>
+    </message>
+    <message>
+        <source>Tag settings: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= or interactive. Every output gets its template.</source>
+        <translation>Nastajenja taga: label=, family=, alias=, contains=, outputs=email|print, consent=video, schema= abo interactive. Kóžde wudaće dóstanje swoju předłohu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
