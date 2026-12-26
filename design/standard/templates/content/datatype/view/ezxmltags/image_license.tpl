@@ -1,0 +1,2 @@
+{* Library tag image_license (content.ini [image_license], family media): a license badge for media, linked to the license text. *}
+<small class="exp-tag exp-tag-image-license" data-exp-tag="image_license">{if $customtag.attr.holder|ne( '' )}{$customtag.attr.holder}, {/if}{include uri='design:content/datatype/view/ezxmltags/customtag/media_license.tpl' license=$customtag.attr.license}</small>{$customtag.assets}

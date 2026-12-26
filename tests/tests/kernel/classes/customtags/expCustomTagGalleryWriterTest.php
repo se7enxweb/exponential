@@ -27,6 +27,9 @@ require_once __DIR__ . '/expCustomTagLibraryRenderTest.php';
 #[PHPUnit\Framework\Attributes\Group( 'customtag-gallery' )]
 class expCustomTagGalleryWriterTest extends eZXMLTextTestCase
 {
+    /** @var array|null the module path list before the test */
+    private $pathList = null;
+
     protected function setUp(): void
     {
         parent::setUp();
@@ -38,6 +41,29 @@ class expCustomTagGalleryWriterTest extends eZXMLTextTestCase
                 $schema->Schema['custom']['tagList'][] = $definition->name();
             $schema->Schema['custom']['customAttributes'][$definition->name()] = $definition->storableAttributeNames();
         }
+        // The module repositories, as index.php sets them, so that fetch( 'customtag', ... ) finds its definitions, and
+        // media from a fixture: the pages show the tags with their texts and pictures, as on a site
+        $this->pathList = eZModule::globalPathList();
+        eZModule::setGlobalPathList( eZModule::activeModuleRepositories() );
+        unset( $GLOBALS['eZGlobalModuleFunctionList']['customtag'] );
+        expCustomTagMediaFetch::$fixtures = array(
+            'image' => array( 'url' => '/design/standard/images/class_1.png', 'width' => 128, 'height' => 128,
+                              'full_url' => '/design/standard/images/class_1.png', 'alt' => 'Fixture photo', 'name' => 'Fixture photo',
+                              'node_url' => '/media/fixture-photo' ),
+            'file' => array( 'url' => '/content/download/9/99/file/fixture.mp4', 'name' => 'Fixture file', 'filename' => 'fixture.mp4',
+                             'mime' => 'video/mp4', 'size' => 1048576, 'node_url' => '/media/fixture-file', 'poster' => false ),
+        );
+    }
+
+    protected function tearDown(): void
+    {
+        expCustomTagMediaFetch::$fixtures = null;
+        if ( $this->pathList === null )
+            unset( $GLOBALS['eZModuleGlobalPathList'] );
+        else
+            eZModule::setGlobalPathList( $this->pathList );
+        unset( $GLOBALS['eZGlobalModuleFunctionList']['customtag'] );
+        parent::tearDown();
     }
 
     public function testWritePages()

@@ -1,0 +1,2 @@
+{* Library tag sensitive_media (content.ini [sensitive_media], family media): media behind a content warning: a <details> the reader opens to see it (works without JavaScript). *}
+{def $mt=fetch( 'customtag', 'media_texts' )}<details class="exp-tag exp-tag-sensitive-media" data-exp-tag="sensitive_media"><summary class="exp-tag-sensitive-media__warning">{$customtag.attr.warning} <span class="exp-tag-sensitive-media__action">{$mt['Show the content']}</span></summary><div class="exp-tag-sensitive-media__content">{$content}</div></details>{$customtag.assets}{undef $mt}

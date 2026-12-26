@@ -4,7 +4,8 @@ The exact format of a library custom tag in Exponential 6.0.15: the `content.ini
 the templates and their variables. Write kernel tags and site tags against this page. The introduction is the
 [developer guide](../guides/custom-tags-developer.md); what the library is, the
 [feature page](../features/6.0/custom-tag-library.md). The tags of the kernel library, family by family:
-[commerce](custom-tags/commerce/README.md).
+[commerce](custom-tags/commerce/README.md),
+[media](custom-tags/media/index.md).
 
 How a tag looks in stored rich text, how it is typed by hand and how it is inserted with the online editor:
 [§12](#12-the-stored-form-ezxml), [§13](#13-typing-a-tag-by-hand) and [§14](#14-inserting-a-tag-with-the-online-editor).
@@ -55,8 +56,8 @@ before it.
 | `ColorTokens[]` | the values of a `color` attribute | `accent`, `neutral`, `info`, `success`, `warning`, `danger` |
 | `SharedStyleSheets[]` | style sheets linked with any library tag on the web | `customtags.css` |
 | `AssetPackLevel` | ezjscore packer level of tag assets | `2` |
-| `ConsentHandlers[<kind>]` | class implementing `expCustomTagConsentHandler` | `video=expCustomTagConsentVideo` |
-| `ConsentFrameHosts[]` | the only hosts a consent facade loads a frame from | `www.youtube-nocookie.com`, `player.vimeo.com` |
+| `ConsentHandlers[<kind>]` | class implementing `expCustomTagConsentHandler` | `video=expCustomTagConsentVideo`, `embed=expCustomTagConsentEmbed`, `frame=expCustomTagConsentFrame`, `map=expCustomTagConsentMap`, `route=expCustomTagConsentRoute`, `street_view=expCustomTagConsentStreetView`, `weather=expCustomTagConsentWeather` |
+| `ConsentFrameHosts[]` | the only hosts a consent facade loads a frame from | `www.youtube-nocookie.com`, `player.vimeo.com`, and the hosts of the media family's providers (listed on each tag's page) |
 | `AttributeTypeHandlers[<type>]` | class implementing `expCustomTagAttributeType`: an attribute type added by an extension (§4.2) | |
 
 ## 4. The keys of a tag section `[<id>]`
@@ -137,7 +138,7 @@ keep the form they have; every older form (`yes`, `on`, `1`, `030`) is still rea
 | `Interactive` | `true` | Needs JavaScript. E-mail and print use the `email/`/`print/` template or the shared fallback. |
 | `JavaScript[]` | `customtags/<id>.js` (below `javascript/` of a design) | Vanilla, no jQuery, `<script type="module">`, once per text, web only. |
 | `StyleSheets[]` | `customtags/<name>.css` (below `stylesheets/`) | In addition to `SharedStyleSheets[]`, web only. |
-| `Consent` | a kind of `ConsentHandlers[]`: `video` | The tag renders the consent facade; add `JavaScript[]=customtags/exp-consent-facade.js`. |
+| `Consent` | a kind of `ConsentHandlers[]`: `video`, `embed` (attributes `provider` and `url`, a provider of `expCustomTagMediaProviders`), `frame` (`url`, any page on an allowed host), `map`, `route`, `street_view`, `weather` (`latitude`, `longitude` and the kind's own attributes) | The tag renders the consent facade; add `JavaScript[]=customtags/exp-consent-facade.js`. |
 | `DataProvider` | a class implementing `expCustomTagDataProvider` | Its `provide( $definition, $values, $context )` gives `$customtag.data`: data beyond the tag's attributes (the name of a node, a price). It fetches only what the current user may read and returns plain data, never markup; the result is cached with the rendered text. |
 
 ### 4.5 Outputs, schema.org and search
@@ -199,6 +200,20 @@ library tag without one.
 | --- | --- |
 | `ezxmltags/customtag/consent.tpl` | The consent facade. A consent tag's web template is `{include uri='design:content/datatype/view/ezxmltags/customtag/consent.tpl' content=$content customtag=$customtag}`. |
 | `ezxmltags/customtag/fallback.tpl` | The static form of an interactive tag (a link to the content or its title, then the text). |
+| `ezxmltags/customtag/media_email_link.tpl` | The e-mail form of a consent or player tag of the media family: its preview image (attribute `poster`) and title as links. |
+| `ezxmltags/customtag/media_email_images.tpl`, `media_email_files.tpl` | The e-mail form of image collections (the first image and the count) and of players (each file as a link). |
+| `ezxmltags/customtag/media_license.tpl`, `media_file_row.tpl`, `media_labels.tpl` | A license with its link; a file with type and size; the button labels the media scripts read. |
+
+Media from the media library are read with the fetch functions of the `customtag` module, never with
+`fetch( 'content', ... )`: they return only what the current reader may see, and false or an empty list without a
+database connection (the render test has none).
+
+| Fetch | Parameters | Result |
+| --- | --- | --- |
+| `fetch( 'customtag', 'media_image', hash( 'node_id', $id, 'alias', 'large' ) )` | an image node; alias `reference`, `small`, `tiny`, `medium`, `large` or `original` | `url`, `width`, `height`, `full_url`, `alt`, `name`, `node_url`, or false |
+| `fetch( 'customtag', 'media_images', hash( 'parent_node_id', $id, 'alias', 'medium', 'limit', 24 ) )` | the folder; at most 100 | a list of the above, in the folder's sort order |
+| `fetch( 'customtag', 'media_file', hash( 'node_id', $id ) )` | a file, video or audio node | `url` (the download), `name`, `filename`, `mime`, `size`, `node_url`, `poster`, or false |
+| `fetch( 'customtag', 'media_files', hash( 'parent_node_id', $id, 'kind', 'audio', 'limit', 50 ) )` | kind `audio`, `video`, `image`, `pdf` or empty for all | a list of the above |
 
 ## 8. Template rules for every tag
 

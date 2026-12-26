@@ -311,6 +311,12 @@ class expCustomTagTranslations
             foreach ( self::CODE_TEXTS as $source )
                 $strings[self::TEMPLATE_CONTEXT . "\0" . $source . "\0"] = array( 'context' => self::TEMPLATE_CONTEXT, 'source' => $source );
         }
+        // the media templates read their texts from one table, in the context of the labels
+        if ( $family === null || $family === '' || $family === 'media' )
+        {
+            foreach ( expCustomTagMediaTexts::SOURCES as $source )
+                $strings[self::CONTEXT . "\0" . $source . "\0"] = array( 'context' => self::CONTEXT, 'source' => $source );
+        }
         if ( $designs === null )
         {
             $designs = array( 'design' );

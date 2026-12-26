@@ -1,0 +1,2 @@
+{* panorama_360 in e-mail: the panorama as a still image. *}
+{def $img=fetch( 'customtag', 'media_image', hash( 'node_id', $customtag.value.image, 'alias', 'large' ) )}{def $alt=$customtag.attr.alt}{if and( $alt|eq( '' ), $img )}{set $alt=$img.alt|wash}{/if}<table role="presentation" class="exp-tag-email" data-exp-tag="panorama_360" width="100%"><tr><td>{if $img}<img src="{$img.url|wash}" width="{$img.width}" alt="{$alt}" />{/if}{$content}</td></tr></table>{undef $img $alt}
