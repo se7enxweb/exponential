@@ -213,6 +213,26 @@ class expCustomTagRegistryTest extends PHPUnit\Framework\TestCase
         $this->assertNotNull( $registry->definition( 'factbox' ) );
     }
 
+    /** A tag list changed in memory is compiled apart: the files' cache keeps the full list */
+    public function testListChangedInMemoryDoesNotReplaceTheFilesCache()
+    {
+        $ini = eZINI::instance( 'content.ini' );
+        $saved = $ini->variable( 'CustomTagSettings', 'AvailableCustomTags' );
+        try
+        {
+            $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', array( 'underline' ) );
+            expCustomTagRegistry::resetInstances();
+            $this->assertNull( expCustomTagRegistry::instance( $ini )->definition( 'factbox' ), 'not listed in memory' );
+        }
+        finally
+        {
+            $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', $saved );
+            expCustomTagRegistry::resetInstances();
+        }
+        $this->assertNotNull( expCustomTagRegistry::instance( $ini )->definition( 'factbox' ), 'the list of the files again' );
+        $this->assertNotNull( expCustomTagRegistry::instance( $ini )->definition( 'callout' ) );
+    }
+
     /** CR-08 */
     public function testKernelSettings()
     {
