@@ -190,6 +190,12 @@ findet und das Root-Paket `dev-<sha>` oder `1.0.0` nennt, deshalb setzen die dre
 `COMPOSER_ROOT_VERSION=dev-main` (seit 15.10.2026). Bis dahin scheiterten bei jedem Pull Request die Installationen und
 mit ihnen PHPStan, PHPUnit, der PHP-8.0-Job und die Sniff-Tests, und der Benchmark führte nichts aus.
 
+Die Custom-Tag-Bibliothek hat einen eigenen Workflow, `.github/workflows/customtags.yml`: die generierten Tests
+jedes Bibliothek-Tags in Shards, eine Prüfung auf WCAG 2.2 AA einer Galerieseite je Familie hell und dunkel, die
+Übersetzungsprüfung der Beschriftungen und der 45.000-Tag-Rauchtest. Ein Pull Request führt sie für die Familien aus,
+die er ändert, der nächtliche Lauf für die ganze Bibliothek; der PHPUnit-Workflow lässt diese Testgruppen aus. Siehe
+[Die Custom-Tag-Bibliothek in der CI](custom-tag-bibliothek-ci.md).
+
 ### Pull Requests
 
 Ein Pull Request erhält dieselben blockierenden Prüfungen wie ein Push auf `main`, auf dem Merge des Branches in

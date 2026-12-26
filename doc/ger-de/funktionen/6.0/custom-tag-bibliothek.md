@@ -148,6 +148,8 @@ nicht mehr mit der Bibliothek wachsen.
 
 ## Siehe auch
 
+- [Die Custom-Tag-Bibliothek in der CI](custom-tag-bibliothek-ci.md): die Tests in Shards, die Prüfung auf WCAG 2.2 AA,
+  die Übersetzungsprüfung und der 45.000-Tag-Rauchtest
 - [Referenz der Custom-Tag-Definition](../../referenz/custom-tag-definition.md)
 - [Die Custom Tags, eine Seite pro Tag](../../customtags/README.md)
 - [Custom Tags: die Entwickleranleitung](../../anleitungen/custom-tags-entwickler.md)
