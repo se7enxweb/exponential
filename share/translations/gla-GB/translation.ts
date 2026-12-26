@@ -15573,6 +15573,14 @@ An aire: Cha tèid na pacaidean a dhì-stàladh.</translation>
         <source>Encryption</source>
         <translation>Crioptachadh</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagaichean gnàthaichte</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Brabhsaich, ro-sheall agus cuir air no dheth tagaichean gnàthaichte an teacsa bheartaich.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

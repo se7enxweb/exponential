@@ -15512,6 +15512,14 @@ Megjegyzés: a csomagok telepítése nem lesz visszavonva.</translation>
         <source>Encryption</source>
         <translation>Titkosítás</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Egyéni címkék</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Böngéssze a formázott szöveg egyéni címkéit, tekintse meg az előnézetüket, és kapcsolja be vagy ki őket.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

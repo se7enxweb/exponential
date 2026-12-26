@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ምሕባእ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ፍሉያት ምልክታት</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ናይ ዝተቐረጸ ጽሑፍ ፍሉያት ምልክታት ዳህስሱ፣ ቅድመ ምርኢት ርኣዩን ወልዑ ወይ ኣጥፍኡን።</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

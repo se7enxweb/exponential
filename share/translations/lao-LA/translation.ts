@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ການເຂົ້າລະຫັດ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ແທັກກຳນົດເອງ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ເອີ້ນເບິ່ງ, ເບິ່ງຕົວຢ່າງ ແລະ ເປີດ ຫຼື ປິດແທັກກຳນົດເອງຂອງຂໍ້ຄວາມຈັດຮູບແບບ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Catetan: Pakét moal dicabut pamasanganana.</translation>
         <source>Encryption</source>
         <translation>Énkripsi</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag khusus</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sungsi, pratinjau, sarta hirupkeun atawa pareuman tag khusus téks beunghar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

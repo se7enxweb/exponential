@@ -15571,6 +15571,14 @@ Têbînî: Sazkirina pakêtan nayê rakirin.</translation>
         <source>Encryption</source>
         <translation>Şîfrekirin</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etîketên taybet</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Etîketên taybet ên nivîsa dewlemend bigerin, pêşdîtina wan bibînin û wan veke an bigire.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

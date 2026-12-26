@@ -15512,6 +15512,14 @@ Opomba: namestitev paketov ne bo odstranjena.</translation>
         <source>Encryption</source>
         <translation>Šifriranje</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Značke po meri</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Brskajte po značkah po meri za obogateno besedilo, si jih predoglejte ter jih vklopite ali izklopite.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

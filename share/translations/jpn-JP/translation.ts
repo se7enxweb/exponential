@@ -15512,6 +15512,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>暗号化</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>カスタムタグ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>リッチテキストのカスタムタグを一覧表示、プレビューし、有効または無効に切り替えます。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

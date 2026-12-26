@@ -15512,6 +15512,14 @@ Nóta: Ní dhíshuiteálfar na pacáistí.</translation>
         <source>Encryption</source>
         <translation>Criptiúchán</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Clibeanna saincheaptha</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Brabhsáil, réamhamharc agus cuir air nó múch clibeanna saincheaptha an téacs shaibhir.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

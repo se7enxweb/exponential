@@ -15573,6 +15573,14 @@ Icyitonderwa: Amapaki ntazakurwa muri sisitemu.</translation>
         <source>Encryption</source>
         <translation>Ibanga</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ibirango byihariye</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Shakisha, ubanze urebe kandi ucane cyangwa uzimye ibirango byihariye by'umwandiko utunganyijwe.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

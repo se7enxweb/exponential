@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>এনক্রিপ্সন</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>কস্টম ট্যাগশিং</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>রিচ তেক্সতকী কস্টম ট্যাগশিং ব্রাউজ তৌবিয়ু, প্রিভিউ য়েংবিয়ু অমসুং হাংবা নত্ত্রগা থিংবিয়ু।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

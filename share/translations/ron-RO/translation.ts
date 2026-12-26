@@ -15512,6 +15512,14 @@ Notă: pachetele nu vor fi dezinstalate.</translation>
         <source>Encryption</source>
         <translation>Criptare</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taguri personalizate</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Răsfoiți, previzualizați și activați sau dezactivați tagurile personalizate din textul formatat.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

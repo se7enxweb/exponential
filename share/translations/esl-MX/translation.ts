@@ -17011,6 +17011,14 @@ Nota: los paquetes no serán desinstalados.</translation>
         <source>Encryption</source>
         <translation>Cifrado</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetas personalizadas</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Explora, previsualiza y activa o desactiva las etiquetas personalizadas del texto enriquecido.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
@@ -92996,7 +93004,7 @@ Gracias por la retroalimentación</translation>
     </message>
     <message>
         <source>Saved in content.ini of the chosen settings. You are asked to verify it is you before anything is written.</source>
-        <translation>Se guarda en content.ini de la configuración elegida. Se le pedirá verificar que es usted antes de escribir cualquier cosa.</translation>
+        <translation>Se guarda en content.ini de la configuración elegida. Se te pedirá verificar que eres tú antes de escribir cualquier cosa.</translation>
     </message>
     <message>
         <source>Save the preset</source>
@@ -93164,7 +93172,7 @@ Gracias por la retroalimentación</translation>
     </message>
     <message>
         <source>Written to content.ini of the chosen settings through the INI editor, after you verified it is you.</source>
-        <translation>Se escribe en content.ini de la configuración elegida por medio del editor de INI, después de que usted verifique que es usted.</translation>
+        <translation>Se escribe en content.ini de la configuración elegida por medio del editor de INI, después de que verifiques que eres tú.</translation>
     </message>
     <message>
         <source>Roles</source>
@@ -93388,7 +93396,7 @@ Gracias por la retroalimentación</translation>
     </message>
     <message>
         <source>They render as plain text: an extension that was removed, or a name that changed. Add an alias or the definition. %names</source>
-        <translation>Se muestran como texto sin formato: una extensión que se eliminó o un nombre que cambió. Agregue un alias o la definición. %names</translation>
+        <translation>Se muestran como texto sin formato: una extensión que se eliminó o un nombre que cambió. Agrega un alias o la definición. %names</translation>
     </message>
     <message>
         <source>Used but switched off</source>
@@ -93447,7 +93455,7 @@ Gracias por la retroalimentación</translation>
     </message>
     <message>
         <source>With "No library tag" for the site no tag can be switched on alone. Choose the default set or every tag first.</source>
-        <translation>Con «Ninguna etiqueta de la biblioteca» para el sitio no se puede activar ninguna etiqueta sola. Elija primero el conjunto predeterminado o todas las etiquetas.</translation>
+        <translation>Con «Ninguna etiqueta de la biblioteca» para el sitio no se puede activar ninguna etiqueta sola. Elige primero el conjunto predeterminado o todas las etiquetas.</translation>
     </message>
     <message>
         <source>%tag is switched on.</source>
@@ -93471,7 +93479,7 @@ Gracias por la retroalimentación</translation>
     </message>
     <message>
         <source>Choose a class attribute.</source>
-        <translation>Elija un atributo de clase.</translation>
+        <translation>Elige un atributo de clase.</translation>
     </message>
     <message>
         <source>%tag is allowed in %attribute.</source>

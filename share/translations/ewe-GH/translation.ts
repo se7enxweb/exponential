@@ -15573,6 +15573,14 @@ Nyabiala: Womaɖe agbawo ɖa le ɖoɖoɖi me o.</translation>
         <source>Encryption</source>
         <translation>Ɣaɣlaɖoɖo</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Dzesi tɔxɛwo</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Lé ŋku ɖe nuŋɔŋlɔ deŋgɔ ƒe dzesi tɔxɛwo ŋu, kpɔ wo do ŋgɔ eye nàsi alo atsi wo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

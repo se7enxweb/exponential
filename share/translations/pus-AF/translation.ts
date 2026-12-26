@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>کوډ کول</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ځانګړي ټګونه</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>د بډای متن ځانګړي ټګونه وګورئ، مخکتنه یې وکړئ او چالان یا بند یې کړئ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

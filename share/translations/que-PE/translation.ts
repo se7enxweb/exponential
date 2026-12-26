@@ -15573,6 +15573,14 @@ Yuyay: q'ipikunaqa manam churasqata hurqusqa kanqachu.</translation>
         <source>Encryption</source>
         <translation>Pakay qillqay</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ruwasqa unanchakuna</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sumaq qillqapa ruwasqa unanchankunata qhaway, ñawpaqta rikuy, hinaspa rawrachiy utaq wañuchiy.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

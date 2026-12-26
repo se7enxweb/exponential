@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шыфраванне</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Карыстальніцкія тэгі</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Праглядайце, папярэдне праглядайце, уключайце і выключайце карыстальніцкія тэгі фарматаванага тэксту.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

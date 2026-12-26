@@ -16007,6 +16007,14 @@ Let op: de pakketten worden niet gedeïnstalleerd.</translation>
         <source>Encryption</source>
         <translation>Versleuteling</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Aangepaste tags</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Blader door de aangepaste tags van opgemaakte tekst, bekijk er een voorbeeld van en schakel ze in of uit.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -16019,6 +16019,14 @@ Remarque : les paquetages ne seront pas désinstallés.</translation>
         <source>Encryption</source>
         <translation>Chiffrement</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Balises personnalisées</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Parcourez, prévisualisez et activez ou désactivez les balises personnalisées du texte enrichi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15930,6 +15930,14 @@ Napomena: paketi neće biti deinstalirani.</translation>
         <source>Encryption</source>
         <translation>Šifriranje</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Prilagođene oznake</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Pregledajte prilagođene oznake obogaćenog teksta, prikažite ih unaprijed i uključite ili isključite ih.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Azen: ikemmusen ur ttwakksen ara asebded-nsen.</translation>
         <source>Encryption</source>
         <translation>Awgelhen</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tibzimin tudmawanin</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Snirem, sken s uzar, teremdeḍ neɣ tsensed tibzimin tudmawanin n uḍris anesbaɣur.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

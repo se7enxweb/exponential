@@ -15573,6 +15573,14 @@ Ko: pakew tɛna sigili bɔ.</translation>
         <source>Encryption</source>
         <translation>Gundoyali</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi kɛrɛnkɛrɛnnenw</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sɛbɛn nafama tagi kɛrɛnkɛrɛnnenw lajɛ, u ɲɛfɛlajɛ kɛ ani k'u mɛnɛ walima k'u faga.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

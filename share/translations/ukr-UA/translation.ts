@@ -15512,6 +15512,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифрування</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Власні теги</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Переглядайте власні теги форматованого тексту, користуйтеся їхнім попереднім переглядом, вмикайте та вимикайте їх.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

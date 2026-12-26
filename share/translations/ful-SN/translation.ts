@@ -15573,6 +15573,14 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
         <source>Encryption</source>
         <translation>Dammugal</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Maandeeji keeriiɗi</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Wanngo, yiylo yeeso te huɓɓaa walla ñifaa maandeeji keeriiɗi binndi mawɗi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15571,6 +15571,14 @@ Nzòpụta: Agaghị ewepụ nwụnye mpakị ndị a.</translation>
         <source>Encryption</source>
         <translation>Zoo ezo</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mkpado nhazi</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Chọgharịa, hụchalụ ma gbanye ma ọ bụ gbanyụọ mkpado nhazi nke ederede mara mma.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

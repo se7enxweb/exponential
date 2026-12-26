@@ -15998,6 +15998,14 @@ Poznámka: Balíčky nebudou odinstalovány.</translation>
         <source>Encryption</source>
         <translation>Šifrování</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Vlastní značky</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Procházejte, zobrazujte v náhledu a zapínejte nebo vypínejte vlastní značky formátovaného textu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

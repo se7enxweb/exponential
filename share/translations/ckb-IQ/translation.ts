@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>کۆدکردن</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>تاگە تایبەتەکان</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>تاگە تایبەتەکانی دەقی دەوڵەمەند بگەڕێ، پێشبینینیان بکە و چالاک یان ناچالاکیان بکە.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

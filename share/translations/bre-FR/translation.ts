@@ -15573,6 +15573,14 @@ Notenn: ne vo ket distaliet ar pakadoù.</translation>
         <source>Encryption</source>
         <translation>Sifrañ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Balizennoù personelaet</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Furchit, rakwelit ha enaouit pe lazhit balizennoù personelaet an destenn pinvidik.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

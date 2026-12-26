@@ -15573,6 +15573,14 @@ Note: Dem no go uninstall di packages.</translation>
         <source>Encryption</source>
         <translation>Di encryption</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Custom tag dem</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Look, preview and on or off di custom tag dem for rich text.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15512,6 +15512,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Κρυπτογράφηση</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Προσαρμοσμένες ετικέτες</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Περιηγηθείτε στις προσαρμοσμένες ετικέτες του εμπλουτισμένου κειμένου, δείτε τις σε προεπισκόπηση και ενεργοποιήστε ή απενεργοποιήστε τις.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

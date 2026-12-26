@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>암호화</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>사용자정의태그</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>서식본문의 사용자정의태그를 열람하고 미리보며 켜거나 끄십시오.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

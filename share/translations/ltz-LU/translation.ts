@@ -15573,6 +15573,14 @@ Hiweis: D'Packagen ginn net desinstalléiert.</translation>
         <source>Encryption</source>
         <translation>Verschlësselung</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Personaliséiert Tags</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Kuckt Iech déi personaliséiert Tags vum formatéierten Text duerch, kuckt d'Virschau a schalt se un oder aus.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

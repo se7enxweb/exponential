@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>დაშიფვრა</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>მორგებული ტეგები</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>დაათვალიერეთ, წინასწარ ნახეთ და ჩართეთ ან გამორთეთ ფორმატირებული ტექსტის მორგებული ტეგები.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

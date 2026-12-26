@@ -15573,6 +15573,14 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
         <source>Encryption</source>
         <translation>Icciitiin dhoksuu</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mallattoowwan addaa</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Mallattoowwan addaa barreeffama sooressaa sakatta'i, dursii ilaali, akkasumas bani yookiin cufi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

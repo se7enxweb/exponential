@@ -15514,6 +15514,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>הצפנה</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>תגיות מותאמות אישית</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>עיינו בתגיות המותאמות אישית של טקסט עשיר, צפו בתצוגה מקדימה שלהן והפעילו או כבו אותן.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

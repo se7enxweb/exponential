@@ -15573,6 +15573,14 @@ Hoʻomaopopo: ʻAʻole wehe ʻia ka hoʻokomo ʻana o nā pūʻolo.</translation
         <source>Encryption</source>
         <translation>Hoʻopaʻa ʻaha</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Nā lepili maʻamau</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>E mākaʻikaʻi, e nānā mua, a e hoʻā a hoʻopio i nā lepili maʻamau o ka kikokikona waiwai.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

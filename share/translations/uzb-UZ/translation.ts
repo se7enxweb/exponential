@@ -15573,6 +15573,14 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
         <source>Encryption</source>
         <translation>Shifrlash</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Maxsus teglar</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Boyitilgan matnning maxsus teglarini koʻrib chiqing, oldindan koʻring hamda yoqing yoki oʻchiring.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

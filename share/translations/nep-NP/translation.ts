@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>इन्क्रिप्सन</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>अनुकूलन ट्यागहरू</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>समृद्ध पाठका अनुकूलन ट्यागहरू ब्राउज गर्नुहोस्, पूर्वावलोकन गर्नुहोस् र खोल्नुहोस् वा बन्द गर्नुहोस्।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

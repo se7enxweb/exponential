@@ -15573,6 +15573,14 @@ Chenjerai: Mapakeji acho haazobviswi pakuiswa.</translation>
         <source>Encryption</source>
         <translation>Kuvanza</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ma tegi ako</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Tarisa, ona pachine nguva uye batidza kana kudzima ma tegi ako ezvinyorwa zvakapfuma.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

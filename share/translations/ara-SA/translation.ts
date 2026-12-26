@@ -15512,6 +15512,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>التشفير</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>الوسوم المخصصة</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>تصفح الوسوم المخصصة في النص المنسق وعاينها وفعّلها أو عطّلها.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

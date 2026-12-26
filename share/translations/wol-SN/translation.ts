@@ -15573,6 +15573,14 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
         <source>Encryption</source>
         <translation>Sutura</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taag yu beru</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Wër, wonendil te taal walla fey taag yu beru yi ci mbind mu rafet.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

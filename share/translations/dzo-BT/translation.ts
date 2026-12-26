@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>གསང་སྒྲིག</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>སྲོལ་སྒྲིག་རྟགས།</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ཕྱུག་པའི་ཚིག་ཡིག་གི་སྲོལ་སྒྲིག་རྟགས་ཚུ་ བརྡ་འཚོལ་འབད་ སྔོན་ལྟ་འབད་ དེ་ལས་སྤར་ཡང་ན་བསད།</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

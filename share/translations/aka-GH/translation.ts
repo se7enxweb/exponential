@@ -15573,6 +15573,14 @@ Makyerɛ: Wɔrenyi boa no afi mu a wɔde ahyɛ mu.</translation>
         <source>Encryption</source>
         <translation>Nkyerɛwdeɛ a ɛhintaw</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Custom nsɛnkyerɛnne</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Hwehwɛ, hwɛ na sɔ anaa dum ɛwɔ su nsɛm mu custom nsɛnkyerɛnne.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

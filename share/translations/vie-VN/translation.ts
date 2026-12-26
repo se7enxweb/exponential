@@ -15573,6 +15573,14 @@ Lưu ý: Các gói sẽ không bị gỡ cài đặt.</translation>
         <source>Encryption</source>
         <translation>Mã hóa</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Thẻ tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Duyệt, xem trước và bật hoặc tắt các thẻ tùy chỉnh của văn bản định dạng.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

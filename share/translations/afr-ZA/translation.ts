@@ -15512,6 +15512,14 @@ Let wel: Die pakkette sal nie gedeïnstalleer word nie.</translation>
         <source>Encryption</source>
         <translation>Enkripsie</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pasgemaakte etikette</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Blaai deur, voorskou en skakel die pasgemaakte etikette van ryk teks aan of af.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

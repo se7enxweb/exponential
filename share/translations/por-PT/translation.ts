@@ -15512,6 +15512,14 @@ Nota: os pacotes não serão desinstalados.</translation>
         <source>Encryption</source>
         <translation>Encriptação</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetas personalizadas</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Percorra, pré-visualize e ative ou desative as etiquetas personalizadas do texto formatado.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

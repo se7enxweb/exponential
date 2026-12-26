@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>פֿאַרשליסלונג</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>אייגענע עטיקעטן</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>בלעטערט דורך, זעט פֿאָרויס און צינדט אָן אָדער לעשט אויס די אייגענע עטיקעטן פֿון רײַכן טעקסט.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

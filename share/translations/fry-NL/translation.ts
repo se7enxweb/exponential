@@ -15573,6 +15573,14 @@ Let op: de pakketten wurde net de-ynstallearre.</translation>
         <source>Encryption</source>
         <translation>Fersifering</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Oanpaste labels</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Blêdzje troch de oanpaste labels fan rike tekst, besjoch in foarbyld en skeakelje se yn of út.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

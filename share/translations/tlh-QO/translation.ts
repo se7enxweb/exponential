@@ -15515,6 +15515,14 @@ yIqaw: &apos;aplo&apos;mey jomHa&apos;lu&apos;be&apos;.</translation>
         <source>Encryption</source>
         <translation>pegh ngoq</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>per le'</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ghItlh QaQ per le' tInej, tIlegh 'ej tIchu' pagh tIchu'Ha'.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

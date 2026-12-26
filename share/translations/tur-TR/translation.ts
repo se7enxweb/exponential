@@ -15571,6 +15571,14 @@ Not: Paketler sistemden kaldırılmayacak (yüklemeleri geri alınmayacak).</tra
         <source>Encryption</source>
         <translation>Şifreleme</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Özel etiketler</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Zengin metnin özel etiketlerine göz atın, onları önizleyin ve açın ya da kapatın.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

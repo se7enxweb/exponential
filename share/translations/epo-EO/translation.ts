@@ -15573,6 +15573,14 @@ Noto: La pakoj ne estos malinstalitaj.</translation>
         <source>Encryption</source>
         <translation>Ĉifrado</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Propraj etikedoj</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Foliumu, antaŭrigardu kaj ŝaltu aŭ malŝaltu la proprajn etikedojn de riĉa teksto.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

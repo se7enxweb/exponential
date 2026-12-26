@@ -15573,6 +15573,14 @@ Nota: Pakej tersebut tidak akan dinyahpasang.</translation>
         <source>Encryption</source>
         <translation>Penyulitan</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag tersuai</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Layari, pratonton dan hidupkan atau matikan tag tersuai bagi teks kaya.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

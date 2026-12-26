@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Ìfọ̀rọ̀pamọ́</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Àwọn táàgì àdáṣe</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Ṣàwárí, ṣe àwòtẹ́lẹ̀, kí o sì tan àwọn táàgì àdáṣe ti ọ̀rọ̀ ọlọ́ṣọ̀ọ́ tàbí pa wọ́n.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

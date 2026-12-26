@@ -15512,6 +15512,14 @@ Märkus: pakette ei desinstallita.</translation>
         <source>Encryption</source>
         <translation>Krüpteerimine</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Kohandatud märgendid</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sirvige ja vaadake eelvaates vormindatud teksti kohandatud märgendeid ning lülitage neid sisse või välja.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

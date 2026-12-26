@@ -15512,6 +15512,14 @@ Pokazka: pakety se njewótinstalěruju.</translation>
         <source>Encryption</source>
         <translation>Koděrowanje</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Swójske toflicki</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Pśeglědajśo swójske toflicki formatěrowanego teksta, woglědajśo se je do togo a zašaltujśo abo wušaltujśo je.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

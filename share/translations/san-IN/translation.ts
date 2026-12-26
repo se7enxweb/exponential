@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>कूटलेखनम्</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>स्वनिर्धारितसङ्केतपदानि</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>समृद्धपाठ्यस्य स्वनिर्धारितसङ्केतपदानि पश्यतु, तेषां पूर्वदृश्यं पश्यतु, तानि सक्रियाणि निष्क्रियाणि वा करोतु।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

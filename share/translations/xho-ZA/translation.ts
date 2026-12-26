@@ -15571,6 +15571,14 @@ Qaphela: Amapakethe akazi kukhutshwa.</translation>
         <source>Encryption</source>
         <translation>Ukubethela</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Iithegi zesiqhelo</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Khangela, jonga kuqala kwaye uvule okanye ucime iithegi zesiqhelo zombhalo otyebileyo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15571,6 +15571,14 @@ Fiiro gaar ah: Xirmooyinka lama saari doono rakibaaddooda.</translation>
         <source>Encryption</source>
         <translation>Sir-gelin</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag-yada gaarka ah</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Daalaco, sii eeg oo shid ama dami tag-yada gaarka ah ee qoraalka hodanka ah.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

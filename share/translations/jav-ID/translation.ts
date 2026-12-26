@@ -15573,6 +15573,14 @@ Cathetan: Paket ora bakal dicopot pasangane.</translation>
         <source>Encryption</source>
         <translation>Enkripsi</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag khusus</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Jelajahi, delengen pratayang, lan urupake utawa pateni tag khusus ing teks sing kaya format.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

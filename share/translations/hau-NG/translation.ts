@@ -15571,6 +15571,14 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
         <source>Encryption</source>
         <translation>Ɓoyayyen rubutu</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Alamomin musamman</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Bincika, yi samfoti kuma kunna ko kashe alamomin musamman na rubutu mai salo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

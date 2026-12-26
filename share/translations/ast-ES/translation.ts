@@ -15573,6 +15573,14 @@ Nota: los paquetes nun se desinstalarán.</translation>
         <source>Encryption</source>
         <translation>Cifráu</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetes personalizaes</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Restola, previsualiza y activa o desactiva les etiquetes personalizaes del testu enriquecíu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

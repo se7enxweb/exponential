@@ -15512,6 +15512,14 @@ Napomena: paketi neće biti deinstalirani.</translation>
         <source>Encryption</source>
         <translation>Šifrovanje</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Prilagođene oznake</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Pregledajte, unapred prikažite i uključujte ili isključujte prilagođene oznake obogaćenog teksta.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

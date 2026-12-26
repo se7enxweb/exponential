@@ -15573,6 +15573,14 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
         <source>Encryption</source>
         <translation>Fanafenana</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag manokana</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Tadiavo, topazo maso ary alefaso na vonoy ny tag manokana amin'ny lahatsoratra misy endrika.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

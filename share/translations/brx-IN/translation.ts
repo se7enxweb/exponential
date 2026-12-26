@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>इन्क्रिप्सन</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>कास्टम टेग</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>गोजौ लिरबिदानि कास्टम टेगफोरखौ नाय, सिगां नायहर आरो अन एबा अफ खालाम।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

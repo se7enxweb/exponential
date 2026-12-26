@@ -15573,6 +15573,14 @@ Oharra: paketeak ez dira desinstalatuko.</translation>
         <source>Encryption</source>
         <translation>Zifratzea</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiketa pertsonalizatuak</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Arakatu eta aurreikusi testu aberatseko etiketa pertsonalizatuak, eta aktibatu edo desaktibatu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

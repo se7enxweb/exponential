@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>加密</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>自訂標記</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>瀏覽、預覽並啟用或停用富文字的自訂標記。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

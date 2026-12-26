@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифрлау</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Теңшелетін тегтер</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Пішімделген мәтіннің теңшелетін тегтерін шолыңыз, алдын ала қараңыз және қосыңыз не өшіріңіз.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

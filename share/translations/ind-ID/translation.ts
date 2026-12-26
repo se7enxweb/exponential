@@ -15573,6 +15573,14 @@ Catatan: Paket tidak akan dicopot.</translation>
         <source>Encryption</source>
         <translation>Enkripsi</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag kustom</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Jelajahi, pratinjau, dan aktifkan atau nonaktifkan tag kustom pada teks kaya.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

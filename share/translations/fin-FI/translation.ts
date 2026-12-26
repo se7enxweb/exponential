@@ -15512,6 +15512,14 @@ Huomautus: pakettien asennusta ei poisteta.</translation>
         <source>Encryption</source>
         <translation>Salaus</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mukautetut tagit</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Selaa ja esikatsele muotoillun tekstin mukautettuja tageja sekä ota niitä käyttöön tai poista niitä käytöstä.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

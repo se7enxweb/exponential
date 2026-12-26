@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ఎన్‌క్రిప్షన్</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>అనుకూల ట్యాగ్‌లు</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>రిచ్ టెక్స్ట్ యొక్క అనుకూల ట్యాగ్‌లను బ్రౌజ్ చేయండి, ప్రివ్యూ చూడండి, ఆన్ లేదా ఆఫ్ చేయండి.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

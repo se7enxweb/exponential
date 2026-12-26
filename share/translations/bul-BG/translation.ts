@@ -15512,6 +15512,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифроване</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Потребителски тагове</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Преглеждайте, визуализирайте и включвайте или изключвайте потребителските тагове на форматирания текст.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

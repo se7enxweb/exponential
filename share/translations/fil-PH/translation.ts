@@ -15573,6 +15573,14 @@ Paalala: Hindi ia-uninstall ang mga package.</translation>
         <source>Encryption</source>
         <translation>Encryption</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Mga custom na tag</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>I-browse, i-preview at i-on o i-off ang mga custom na tag ng rich text.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

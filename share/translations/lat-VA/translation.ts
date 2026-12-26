@@ -15515,6 +15515,14 @@ Nota: institutio sarcinarum non revocabitur.</translation>
         <source>Encryption</source>
         <translation>Cryptographia</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Notae propriae</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Notas proprias textus ornati perlustra, praevide et accende vel exstingue.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

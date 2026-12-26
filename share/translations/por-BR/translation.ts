@@ -16866,6 +16866,14 @@ Nota: Os pacotes não serão desinstalados.</translation>
         <source>Encryption</source>
         <translation>Criptografia</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tags personalizadas</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Navegue, visualize e ative ou desative as tags personalizadas do rich text.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

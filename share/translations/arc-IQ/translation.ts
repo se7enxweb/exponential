@@ -15574,6 +15574,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>סטמא</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>אתותא דמפלחנא</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ܦܫܦܫ، ܚܙܝ ܘܦܥܠ ܐܘ ܒܛܠ ܐܬܘܬܐ ܕܡܦܠܚܢܐ ܕܟܬܝܒܬܐ ܥܬܝܪܬܐ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

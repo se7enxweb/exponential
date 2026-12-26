@@ -15512,6 +15512,14 @@ Nota: il-pakketti mhux se jiġu ddiżinstallati.</translation>
         <source>Encryption</source>
         <translation>Kriptaġġ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tags personalizzati</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Ibbrawżja, ara minn qabel u ixgħel jew itfi t-tags personalizzati tat-test formattjat.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

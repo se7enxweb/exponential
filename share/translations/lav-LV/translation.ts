@@ -15512,6 +15512,14 @@ Piezīme: pakotnes netiks atinstalētas.</translation>
         <source>Encryption</source>
         <translation>Šifrēšana</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pielāgotie tagi</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Pārlūkojiet, priekšskatiet un ieslēdziet vai izslēdziet formatēta teksta pielāgotos tagus.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15999,6 +15999,14 @@ Uwaga: pakiety nie zostaną odinstalowane.</translation>
         <source>Encryption</source>
         <translation>Szyfrowanie</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Niestandardowe znaczniki</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Przeglądaj, podglądaj oraz włączaj i wyłączaj niestandardowe znaczniki tekstu sformatowanego.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

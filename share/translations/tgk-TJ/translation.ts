@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Рамзгузорӣ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Барчаспҳои фармоишӣ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Барчаспҳои фармоишии матни ороишёфтаро аз назар гузаронед, пешнамоиш кунед ва фаъол ё хомӯш кунед.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

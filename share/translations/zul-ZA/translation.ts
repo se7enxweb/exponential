@@ -15571,6 +15571,14 @@ Isaziso: Amaphakheji ngeke akhishwe.</translation>
         <source>Encryption</source>
         <translation>Ukufihla ngekhodi</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Amathegi angokwezifiso</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Phequlula, buka kuqala futhi uvule noma ucishe amathegi angokwezifiso ombhalo ocebile.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

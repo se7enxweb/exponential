@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ଏନକ୍ରିପ୍ସନ୍</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>କଷ୍ଟମ୍ ଟ୍ୟାଗ୍</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ରିଚ୍ ଟେକ୍ସଟ୍‌ର କଷ୍ଟମ୍ ଟ୍ୟାଗ୍ ବ୍ରାଉଜ୍, ପ୍ରିଭ୍ୟୁ କରନ୍ତୁ ଏବଂ ଚାଲୁ କିମ୍ବା ବନ୍ଦ କରନ୍ତୁ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>การเข้ารหัส</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>แท็กที่กำหนดเอง</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>เรียกดู ดูตัวอย่าง และเปิดหรือปิดแท็กที่กำหนดเองของข้อความแบบมีรูปแบบ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

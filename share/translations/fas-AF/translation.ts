@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>رمزنگاری</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>تگ‌های سفارشی</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>تگ‌های سفارشی متن غنی را مرور و پیش‌نمایش کنید و آن‌ها را روشن یا خاموش کنید.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

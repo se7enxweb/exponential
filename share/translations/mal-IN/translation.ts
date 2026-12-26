@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>എൻക്രിപ്ഷൻ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ഇഷ്ടാനുസൃത ടാഗുകൾ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>സമ്പന്ന എഴുത്തിലെ ഇഷ്ടാനുസൃത ടാഗുകൾ ബ്രൗസ് ചെയ്യുകയും പ്രിവ്യൂ കാണുകയും ഓൺ അല്ലെങ്കിൽ ഓഫ് ചെയ്യുകയും ചെയ്യാം.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

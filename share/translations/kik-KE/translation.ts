@@ -15573,6 +15573,14 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
         <source>Encryption</source>
         <translation>Gũthĩnjĩra</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi cia mwene</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Tuĩria, wĩrorere mbere na ũhingũre kana ũhinge tagi cia mwene cia maandĩko magemie.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

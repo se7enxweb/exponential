@@ -15573,6 +15573,14 @@ Jjukira: Pakeeji tezijja kusimbulwa.</translation>
         <source>Encryption</source>
         <translation>Okusiba</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagi ez'enjawulo</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Lambula, sooka olabe era okoleeze oba oziyize tagi ez'enjawulo ez'ebiwandiiko ebiyooyooteddwa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ bellik: Paketler gurnamadan aýrylmaz.</translation>
         <source>Encryption</source>
         <translation>Şifrleme</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ýörite tegler</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Baýlaşdyrylan tekstiň ýörite teglerini gözden geçiriň, deslapky görnüşine serediň we olary açyň ýa-da öçüriň.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Hinumdomi: Dili i-uninstall ang mga pakete.</translation>
         <source>Encryption</source>
         <translation>Enkripsyon</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pinasibo nga mga tag</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Susiha, tan-awa daan ug pasiga o palonga ang pinasibo nga mga tag sa rich text.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

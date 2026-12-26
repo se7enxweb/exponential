@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>குறியாக்கம்</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>தனிப்பயன் குறிமுறைச்சொற்கள்</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>செறிவுரையின் தனிப்பயன் குறிமுறைச்சொற்களை உலாவலாம், முன்னோட்டம் பார்க்கலாம், இயக்கலாம் அல்லது அணைக்கலாம்.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

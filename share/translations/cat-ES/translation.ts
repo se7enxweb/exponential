@@ -15512,6 +15512,14 @@ Nota: els paquets no es desinstal·laran.</translation>
         <source>Encryption</source>
         <translation>Xifratge</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetes personalitzades</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Exploreu, previsualitzeu i activeu o desactiveu les etiquetes personalitzades del text enriquit.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

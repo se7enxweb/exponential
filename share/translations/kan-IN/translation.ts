@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ಎನ್‌ಕ್ರಿಪ್ಷನ್</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ಕಸ್ಟಮ್ ಟ್ಯಾಗ್‌ಗಳು</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>ರಿಚ್ ಟೆಕ್ಸ್ಟ್‌ನ ಕಸ್ಟಮ್ ಟ್ಯಾಗ್‌ಗಳನ್ನು ಬ್ರೌಸ್ ಮಾಡಿ, ಪೂರ್ವವೀಕ್ಷಿಸಿ ಮತ್ತು ಆನ್ ಅಥವಾ ಆಫ್ ಮಾಡಿ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

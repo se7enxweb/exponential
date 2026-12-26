@@ -15569,6 +15569,14 @@ Pakete okañýta opa árape g̃uarã.
         <source>Encryption</source>
         <translation>Ñembokañy</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Techaukaha ojejapóva ijehegui</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Eheka, ehecha mboyve ha emyandy térã embogue moñe'ẽrã porã techaukaha ojejapóva ijehegui.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

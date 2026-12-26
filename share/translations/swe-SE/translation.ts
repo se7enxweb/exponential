@@ -16019,6 +16019,14 @@ Obs: Paketen avinstalleras inte.</translation>
         <source>Encryption</source>
         <translation>Kryptering</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Anpassade taggar</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Bläddra bland, förhandsgranska och slå på eller av de anpassade taggarna för formaterad text.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

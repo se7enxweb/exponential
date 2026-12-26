@@ -16080,6 +16080,14 @@ Nota: I pacchetti non verranno disinstallati.</translation>
         <source>Encryption</source>
         <translation>Crittografia</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tag personalizzati</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sfoglia, visualizza in anteprima e attiva o disattiva i tag personalizzati del testo formattato.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

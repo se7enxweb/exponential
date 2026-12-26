@@ -15781,6 +15781,14 @@ Navigeringsdel</translation>
         <source>Encryption</source>
         <translation>Kryptering</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Brugerdefinerede tags</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Gennemse, forhåndsvis og slå de brugerdefinerede tags i rig tekst til eller fra.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Pokazka: pakety so njewotinstaluja.</translation>
         <source>Encryption</source>
         <translation>Koděrowanje</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Swójske tagi</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Přepytajće swójske tagi formatowaneho teksta, wobhladajće sej jich přehlad a zapińće abo wupińće je.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

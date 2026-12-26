@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>စာဝှက်ခြင်း</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>စိတ်ကြိုက်တဂ်များ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>စာသားကြွယ်၏ စိတ်ကြိုက်တဂ်များကို ကြည့်ရှုပါ၊ အစမ်းကြည့်ပါ၊ ဖွင့်ပါ သို့မဟုတ် ပိတ်ပါ။</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

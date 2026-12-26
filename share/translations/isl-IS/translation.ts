@@ -15512,6 +15512,14 @@ Athugaðu: uppsetning pakkanna verður ekki fjarlægð.</translation>
         <source>Encryption</source>
         <translation>Dulritun</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Sérsniðin tög</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Skoðaðu, forskoðaðu og kveiktu eða slökktu á sérsniðnum tögum sniðins texta.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Nkomba: Ba-paquet ekolongolama na système te.</translation>
         <source>Encryption</source>
         <translation>Chiffrement</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Batiki ya yo moko</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Tala, tala liboso mpe pelisá to bomá batiki ya yo moko ya makomi ya kitoko.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

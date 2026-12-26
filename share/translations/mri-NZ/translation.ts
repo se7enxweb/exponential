@@ -15573,6 +15573,14 @@ Kia mōhio: kāore e tangohia te tāutanga o ngā mōkihi.</translation>
         <source>Encryption</source>
         <translation>Whakamuna</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tūtohu ritenga</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Tirotirohia, arokitea, ā, whakakā, whakaweto rānei i ngā tūtohu ritenga o te kuputuhi whai hōputu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Muitte: Páhkaid sajáiduhttin ii sihkkojuvvo.</translation>
         <source>Encryption</source>
         <translation>Krypteren</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Iehčanas gilkorat</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Geahča, ovdačájet ja jorgal hábmejuvvon teavstta iehčanas gilkoriid alde dahje eret.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

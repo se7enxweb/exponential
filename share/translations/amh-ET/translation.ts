@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ምስጠራ</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ብጁ መለያዎች</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>የበለጸገ ጽሑፍ ብጁ መለያዎችን ያስሱ፣ ቅድመ-ዕይታ ይመልከቱ፣ ያብሩ ወይም ያጥፉ።</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

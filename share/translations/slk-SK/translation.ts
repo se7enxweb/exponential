@@ -15512,6 +15512,14 @@ Poznámka: Balíky sa neodinštalujú.</translation>
         <source>Encryption</source>
         <translation>Šifrovanie</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Vlastné značky</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Prehliadajte vlastné značky formátovaného textu, zobrazujte ich náhľad a zapínajte alebo vypínajte ich.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

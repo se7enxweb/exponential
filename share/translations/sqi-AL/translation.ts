@@ -15512,6 +15512,14 @@ Shënim: paketat nuk do të çinstalohen.</translation>
         <source>Encryption</source>
         <translation>Enkriptimi</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiketa të personalizuara</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Shfletoni, shikoni paraprakisht dhe aktivizoni ose çaktivizoni etiketat e personalizuara të tekstit të pasur.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

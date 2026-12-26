@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>සංකේතනය</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>අභිරුචි ටැග</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>පොහොසත් පෙළෙහි අභිරුචි ටැග පිරික්සන්න, පෙරදසුන් කරන්න, ක්‍රියාත්මක හෝ අක්‍රිය කරන්න.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

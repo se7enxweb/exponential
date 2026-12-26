@@ -15512,6 +15512,14 @@ Malugiuk: Poortukkat ikkussinerat piiarneqassanngilaq.</translation>
         <source>Encryption</source>
         <translation>Kodeliineq</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Taaguutit namminerisat</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Aaqqissuussamik allakkat ilusilikkat taaguutai namminerisat misissorneqarsinnaapput, takuteqqaarneqarsinnaallutik ikinneqarlutillu qaminneqarsinnaallutik.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

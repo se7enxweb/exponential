@@ -15573,6 +15573,14 @@ Qeyd: Paketlərin quraşdırılması silinməyəcək.</translation>
         <source>Encryption</source>
         <translation>Şifrələmə</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Xüsusi teqlər</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Zəngin mətnin xüsusi teqlərinə baxın, ilkin baxış keçirin və onları aktiv edin və ya söndürün.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

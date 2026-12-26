@@ -15573,6 +15573,14 @@ Avertiment: Ils pachets na vegnan betg deinstallads.</translation>
         <source>Encryption</source>
         <translation>Encrypziun</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tags persunalisads</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Sfegliar, guardar en la prevista ed activar u deactivar ils tags persunalisads dal text formatà.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>خفیہ کاری</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>کسٹم ٹیگ</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>رچ ٹیکسٹ دے کسٹم ٹیگ ویکھو، اوہناں دی جھلک ویکھو تے اوہناں نوں چالو یا بند کرو۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Ikitonderwa: Amapaki ntazokurwamwo.</translation>
         <source>Encryption</source>
         <translation>Ugukingira</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Utwarango tw'umukoresha</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Raba, ubanze urebe kandi watse canke uzimye utwarango tw'umukoresha tw'inyandiko ikungahaye.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

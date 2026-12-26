@@ -15573,6 +15573,14 @@ Ivasamt: Pakkarnir verða ikki avinnlagdir.</translation>
         <source>Encryption</source>
         <translation>Krypting</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Serfrámerki</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Blaða ígjøgnum, forsýn og tendra ella sløkk serfrámerkini í ríkum teksti.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

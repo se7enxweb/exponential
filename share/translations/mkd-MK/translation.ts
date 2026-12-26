@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифрирање</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Прилагодени ознаки</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Прелистувајте, прегледувајте и вклучувајте или исклучувајте ги прилагодените ознаки на форматираниот текст.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

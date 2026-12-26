@@ -15571,6 +15571,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>एन्क्रिप्शन</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>सानुकूल टॅग</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>समृद्ध मजकुरातील सानुकूल टॅग ब्राउझ करा, त्यांचे पूर्वावलोकन पाहा आणि ते चालू किंवा बंद करा.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

@@ -15573,6 +15573,14 @@ Sylwer: ni fydd y pecynnau'n cael eu dadosod.</translation>
         <source>Encryption</source>
         <translation>Amgryptio</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Tagiau personol</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Porwch drwy dagiau personol testun cyfoethog, rhagolygwch nhw a'u troi ymlaen neu eu diffodd.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

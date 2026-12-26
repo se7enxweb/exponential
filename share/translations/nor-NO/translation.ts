@@ -16292,6 +16292,14 @@ Merk: Pakkene blir ikke avinstallert.</translation>
         <source>Encryption</source>
         <translation>Kryptering</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Egendefinerte tagger</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Bla gjennom, forhåndsvis og slå egendefinerte tagger i rik tekst på eller av.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

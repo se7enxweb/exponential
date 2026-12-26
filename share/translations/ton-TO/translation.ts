@@ -15573,6 +15573,14 @@ Fakatokanga: ʻE ʻikai toʻo ʻa e fokotuʻu ʻo e ngaahi pēkeisi.</translatio
         <source>Encryption</source>
         <translation>Fakafufū</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Ngaahi tāki makehe</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Vakai, sio ki muʻa pea fakamoʻui pe tāmateʻi e ngaahi tāki makehe ʻo e fakatohi koloaʻia.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

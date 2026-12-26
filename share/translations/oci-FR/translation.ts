@@ -15573,6 +15573,14 @@ Nòta: los paquets seràn pas desinstallats.</translation>
         <source>Encryption</source>
         <translation>Chiframent</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Etiquetas personalizadas</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Percorrètz, previsualizatz e activatz o desactivatz las etiquetas personalizadas del tèxte enriquit.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

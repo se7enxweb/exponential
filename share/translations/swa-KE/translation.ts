@@ -15571,6 +15571,14 @@ Kumbuka: Usakinishaji wa vifurushi hautaondolewa.</translation>
         <source>Encryption</source>
         <translation>Usimbaji fiche</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Lebo maalum</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Vinjari, hakiki na uwashe au uzime lebo maalum za matini tajiri.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

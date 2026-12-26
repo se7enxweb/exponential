@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>ការអ៊ិនគ្រីប</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>ស្លាកផ្ទាល់ខ្លួន</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>រុករក មើលជាមុន និងបើក ឬបិទស្លាកផ្ទាល់ខ្លួននៃអត្ថបទសម្បូរបែប។</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

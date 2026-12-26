@@ -15512,6 +15512,14 @@ Pastaba: paketai nebus pašalinti iš įdiegtų (neįdiegiami).</translation>
         <source>Encryption</source>
         <translation>Šifravimas</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Pasirinktinės žymės</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Naršykite, peržiūrėkite ir įjunkite arba išjunkite pasirinktines raiškiojo teksto žymes.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>

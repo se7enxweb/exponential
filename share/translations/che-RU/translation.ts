@@ -15573,6 +15573,14 @@ Note: The packages will not be uninstalled.</source>
         <source>Encryption</source>
         <translation>Шифрон</translation>
     </message>
+    <message>
+        <source>Custom tags</source>
+        <translation>Долахь тегаш</translation>
+    </message>
+    <message>
+        <source>Browse, preview and switch the custom tags of rich text.</source>
+        <translation>Хьажа, хьалххе хьажа, лата йе дӀаяйа форматйина йозанан долахь тегаш.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/parts/shop/menu</name>
