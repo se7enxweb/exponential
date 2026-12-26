@@ -31,7 +31,7 @@ b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
 b7540fdcef018ec86a7185ccc734ac2f  Makefile
-46d7c5927b660b8e28c605d18208b235  README.md
+24bf5bcc9c6c80eff17b15dce9e700af  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
 076189bafe6c902ad834e35625339196  autoload/ezp_kernel.php
@@ -14221,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-f68827bd95e7ce03367891cf94269669  doc/eng-us/translation-waves.md
+9f152b9f0e86d1558e0d7720ed312413  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14296,7 +14296,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-153f45953cbd9b599cb0274ada4591f8  doc/ger-de/.paths.json
+2221cbf9be2c78d889071c87d0d11b87  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -14597,6 +14597,7 @@ cf889b0a0d4dd069a1e712446b41dc27  doc/ger-de/bc/6.0/hilfeinhalte-dita-ebooks-rev
 8107aa0cf2211154ed82e4dabc525a55  doc/ger-de/bc/6.0/inhaltsjobs.md
 8f0969a969c6db8b47b441c1ae4bd03b  doc/ger-de/bc/6.0/kernel-dienste.md
 197db39abf7f4ea2eeb9a260a803daee  doc/ger-de/bc/6.0/kickstartercli.md
+947a85865bddb075a25c05ff1852be71  doc/ger-de/bc/6.0/klassen-overrides-aus-erweiterungen.md
 4390f7ad1e2b180e62754a6ef1678e89  doc/ger-de/bc/6.0/kompilierte-templates-wie-interpretierte.md
 6eb74a075ecaeb09a213b3adc9e697e8  doc/ger-de/bc/6.0/konsole.md
 ff3ac9f50c3e4b1237a93c4431b08964  doc/ger-de/bc/6.0/korrekturen-aus-den-legacy-forks.md
@@ -24665,7 +24666,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-b340e1cb4785da90fe9de81dc62cf3c1  doc/ger-de/uebersetzungswellen.md
+6985641eebdce8f09a88aafeeccc5e1c  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -34277,11 +34278,11 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 308f8497df5108cc05061ace8a9ff23e  tests/tests/extension/ezjscore/ezjscServerGroupsAreUniqueTest.php
 151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
 12ac744b52d1ce23dc78f2cf967742f0  bin/php/autoloadoverrides.php
-70481a743fed184a934da9e32d008866  doc/eng-us/bc/6.0/autoload-overrides.md
+dbe1cfc8ebe2e9a1579fcefa791bae74  doc/eng-us/bc/6.0/autoload-overrides.md
 91498a90ffeeaad5a60bd8b531f10bc3  doc/eng-us/features/6.0/autoload-overrides.md
 8d48e2aaf65eeb55d2b47a15dd3d72ef  kernel/private/classes/commands/autoloadoverrides.php
 19222392f1486c08856c6e6e4368ebc8  kernel/private/classes/expautoloadoverridesdoctor.php
 6563690383c12b187eaa50b9db03a192  tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php
-e8bef6f03a2aaa045ca11d235985f015  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
+2d95eee69b6e570a0d4ab3048b63f56c  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
 0df1753a9b882a716c55b72e231226dc  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
 0a4a8d59d6604642e38982e4c92491ad  tests/tests/kernel/classes/expVelocityStartTimeoutTest.php
