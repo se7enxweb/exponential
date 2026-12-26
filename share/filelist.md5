@@ -31,7 +31,7 @@ b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
 b7540fdcef018ec86a7185ccc734ac2f  Makefile
-46d7c5927b660b8e28c605d18208b235  README.md
+24bf5bcc9c6c80eff17b15dce9e700af  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
 076189bafe6c902ad834e35625339196  autoload/ezp_kernel.php
@@ -3926,7 +3926,7 @@ dfbe5b08839ffcb2e80c97a9356c1f21  doc/eng-us/bc/6.0/trash.md
 69d804d80e2da3a6139cf129f4fba8de  doc/eng-us/bc/6.0/user-account-approval.md
 7928239ba6369a6bb899ee998ce94b05  doc/eng-us/bc/6.0/user-password-change.md
 e37c2dcbaa794657ef0b6ade79057808  doc/eng-us/bc/6.0/velocity-engine-upgrade-notes.md
-eb954dea07ef9775a845899a35977eee  doc/eng-us/bc/6.0/velocity-engines.md
+b1b79ab748ef9b2629a215f8ec161a3b  doc/eng-us/bc/6.0/velocity-engines.md
 308dc577e917e96bd27c826e958d21b4  doc/eng-us/bc/6.0/velocity-ondisk-layout.md
 65a2f3ec93ee202f7c34571c0a139f3b  doc/eng-us/bc/6.0/velocity-protocols.md
 4a126e058dbc83024b374941e06092ab  doc/eng-us/bc/6.0/view-count-multi-site.md
@@ -7317,7 +7317,7 @@ dabff75a311362f40ae3a24bf5b55b51  doc/eng-us/features/6.0/cache-until.md
 9190c04f882edc9cb782b949391fbd25  doc/eng-us/features/6.0/clean-install-defaults.md
 1bc8032cb457d723299ccf788cb7a19f  doc/eng-us/features/6.0/cloud-nosql-import.md
 86597994d5677dec2673d4953564c126  doc/eng-us/features/6.0/cluster-commands.md
-2be1d0b0e5da7c1878be0e2a130f8a93  doc/eng-us/features/6.0/columnar-databases.md
+acde3ac498adaf04365ba10472ded61b  doc/eng-us/features/6.0/columnar-databases.md
 3dbc9977f0761b8864aacf4497879bed  doc/eng-us/features/6.0/content-checks.md
 1556c10374f1697edaeff2d30c5b4474  doc/eng-us/features/6.0/content-finder.md
 e06cc3abd3b3ab1521656a5918d0204f  doc/eng-us/features/6.0/content-hide-event.md
@@ -9454,7 +9454,7 @@ b2a39a02ab74adc16ef0d4cbd602c3fc  doc/eng-us/help/designers/theme-design/what-a-
 6a5130b2255a05ab9f966a3997082fd8  doc/eng-us/help/dxp-developers/7x-synergy.md
 7d0735ca1168bb24f36f9b162e59d291  doc/eng-us/help/dxp-developers/application-cache-and-redis.md
 3c4da8b43248e99c08e44477f5c67e02  doc/eng-us/help/dxp-developers/building-assets-with-yarn-and-encore.md
-31f685523454f6ed2077a5c87bf58067  doc/eng-us/help/dxp-developers/choosing-dxp-legacy-nexus-or-exponential-6.md
+20f04ddfad3627561a00bdc5a1667007  doc/eng-us/help/dxp-developers/choosing-dxp-legacy-nexus-or-exponential-6.md
 55f7674c6b24ca59fe30b827f1e64d58  doc/eng-us/help/dxp-developers/claims-to-avoid.md
 4acef91511eec315c2cb9ebf68e9456d  doc/eng-us/help/dxp-developers/coming-from-exponential-6.md
 8ef3dc8d0cac19935f5645477eedf42f  doc/eng-us/help/dxp-developers/coming-from-ibexa-oss-or-ez-platform.md
@@ -14221,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-1fc5fee19ae54c028bddcceaa5134b59  doc/eng-us/translation-waves.md
+9f152b9f0e86d1558e0d7720ed312413  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -14296,7 +14296,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-153f45953cbd9b599cb0274ada4591f8  doc/ger-de/.paths.json
+2221cbf9be2c78d889071c87d0d11b87  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -14597,6 +14597,7 @@ cf889b0a0d4dd069a1e712446b41dc27  doc/ger-de/bc/6.0/hilfeinhalte-dita-ebooks-rev
 8107aa0cf2211154ed82e4dabc525a55  doc/ger-de/bc/6.0/inhaltsjobs.md
 8f0969a969c6db8b47b441c1ae4bd03b  doc/ger-de/bc/6.0/kernel-dienste.md
 197db39abf7f4ea2eeb9a260a803daee  doc/ger-de/bc/6.0/kickstartercli.md
+947a85865bddb075a25c05ff1852be71  doc/ger-de/bc/6.0/klassen-overrides-aus-erweiterungen.md
 4390f7ad1e2b180e62754a6ef1678e89  doc/ger-de/bc/6.0/kompilierte-templates-wie-interpretierte.md
 6eb74a075ecaeb09a213b3adc9e697e8  doc/ger-de/bc/6.0/konsole.md
 ff3ac9f50c3e4b1237a93c4431b08964  doc/ger-de/bc/6.0/korrekturen-aus-den-legacy-forks.md
@@ -18227,7 +18228,7 @@ f5fb128cb0497fa6c520ac09a69c23a3  doc/ger-de/funktionen/6.0/sichere-weiterleitun
 10dde52679c491e41c5216b23cacfa18  doc/ger-de/funktionen/6.0/smarty-templates.md
 048b85449fe4f1d1f763247b12b53ae7  doc/ger-de/funktionen/6.0/soap-client-tls.md
 c622d935f4e14bd1f509b16f2c08c311  doc/ger-de/funktionen/6.0/sortierung-der-bestellliste.md
-972999d28a2b982971828a6fad552e4e  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
+1ec24b5166bb6ee8cf92dd86acd2ad97  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
 b537aa8c6d256ebf7b81e16a1aca8bce  doc/ger-de/funktionen/6.0/speculation-rules.md
 917991a439b8296bd9f2ca49bde82efe  doc/ger-de/funktionen/6.0/sqlite-datenbank.md
 daa2b8034eb8a5eafbed24d7fd3360d7  doc/ger-de/funktionen/6.0/sqlite-dfs-cluster.md
@@ -19915,7 +19916,7 @@ c91d49ef4f11d7f2180299e85c97397b  doc/ger-de/hilfe/dxp-entwickler/die-se7enxweb-
 f821d9da0a1d752917306ffdc09458e5  doc/ger-de/hilfe/dxp-entwickler/dxp-aktualisieren.md
 93e2ad5b29a8d03332b6ae319de7f2cb  doc/ger-de/hilfe/dxp-entwickler/dxp-bereitstellen.md
 7f0f8cc6c0d01e76a4cd0a498d421dfa  doc/ger-de/hilfe/dxp-entwickler/dxp-entwickler-hier-beginnen.md
-7013a74c35893f276f96c0a927b44592  doc/ger-de/hilfe/dxp-entwickler/dxp-legacy-nexus-oder-exponential-6-waehlen.md
+e67b97b7c7d633b9b259d51d6833eb4c  doc/ger-de/hilfe/dxp-entwickler/dxp-legacy-nexus-oder-exponential-6-waehlen.md
 f0939aa9373a10a51741c3313492ec47  doc/ger-de/hilfe/dxp-entwickler/dxp-linien-auf-7x-paketen.md
 c49b3e2f6a76478140c363485c9e88f4  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/README.md
 bf622292b14e5cd24b741eb2a47045b7  doc/ger-de/hilfe/dxp-entwickler/dxp-v3/der-rezept-slot-6-0.md
@@ -24665,7 +24666,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-9821d553abb915784bcf72c553d3d2a1  doc/ger-de/uebersetzungswellen.md
+6985641eebdce8f09a88aafeeccc5e1c  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -26720,7 +26721,7 @@ a6b32c02eac02ad5e5f60eeebec0f065  kernel/classes/expuserloginintegrity.php
 994a41f36df41651c09a64dc422f6a57  kernel/classes/expvelocity.php
 19e11caccded54f40d509fb860ec029e  kernel/classes/expvelocityconfig.php
 c6d0dd156c86b1fa03d195490e8603ba  kernel/classes/expvelocityconfiglayout.php
-0bbcff5c0b8548410696dc28723136d0  kernel/classes/expvelocitydeploy.php
+f012d755f6e2b5f80441460a4cb32bc5  kernel/classes/expvelocitydeploy.php
 d4a33999bc67e09109fbc95799795fe4  kernel/classes/expvelocityfrankenphp.php
 5651f9df3e33e698bd1dd080c379ef12  kernel/classes/expvelocityfrankenphpinstaller.php
 e390716f8c889a9f43929c077f85fe9f  kernel/classes/expvelocitymarkers.php
@@ -28942,7 +28943,7 @@ b4feca53c1a1550f85b69bfaa8caeab6  lib/ezdb/classes/explibsqlconnection.php
 7da76532d1bbe4ab8b3e99e942c7a1bc  lib/ezdb/classes/explibsqlresult.php
 c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
 eb2b45bde670ca431269a9a1029316cf  lib/ezdb/classes/expmonetdbdb.php
-6971b2da2e0ceb61a2af132ea5573f6a  lib/ezdb/classes/expmonetdbdialect.php
+8c1a98614a9e5de21c067c91877e2053  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
 dc2e896da50f5efca007e7dccd956061  lib/ezdb/classes/expmongodb.php
 9953ea9c3e9064c4ad61bfb235d1560b  lib/ezdb/classes/expmongowireprofile.php
@@ -32959,11 +32960,11 @@ a34331cc3c8b53d9fb98ae744227955b  tests/tests/lib/ezdb/columnar/expClickHouseDia
 d1be0474d26d0296eb5ec6979a203130  tests/tests/lib/ezdb/columnar/expClickHouseSchemaTest.php
 53c2eeb65641eb89977516a75ec7f10a  tests/tests/lib/ezdb/columnar/expColumnarTestKit.php
 024ee0e17ca0f2850e57943067d2de6d  tests/tests/lib/ezdb/columnar/expMonetDBDBTest.php
-f41ef6a1b2cda0a7d205054b454a2fa3  tests/tests/lib/ezdb/columnar/expMonetDBDialectTest.php
+756f4950f6e84cbed00838a2e78a76e9  tests/tests/lib/ezdb/columnar/expMonetDBDialectTest.php
 d01ee9288e0d3308514766d9f4f54f56  tests/tests/lib/ezdb/columnar/expMonetDBMapiTest.php
 b1333796db73698657089d12eb47c660  tests/tests/lib/ezdb/columnar/expMonetDBSchemaTest.php
 eba3fbeee8617ac59bb4b32995fd2611  tests/tests/lib/ezdb/columnar/live/expClickHouseLiveTest.php
-4c46c274c80abb8c507ab9b09d687141  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
+25b1d52b8c862f2ccc6cf47d44801c51  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
 300be83b0130f7204036b2f1b54f6e22  tests/tests/lib/ezdb/eZDBExceptionCodeTest.php
 21c2bb2553193dcd8b830599d2e874a2  tests/tests/lib/ezdb/eZDBInterfaceHelpersTest.php
 c9f8655269a6d767e56cc39b7544f715  tests/tests/lib/ezdb/eZDBInterfaceTest.php
@@ -34277,11 +34278,12 @@ aedeb063cccdac8b289b3bb79708ba9b  tests/tests/extension/ezjscore/ezjscServerRout
 308f8497df5108cc05061ace8a9ff23e  tests/tests/extension/ezjscore/ezjscServerGroupsAreUniqueTest.php
 151202f6b6af0a804e058871ee75ab48  tests/tests/extension/ezoe/ezoeBrowseSortByTest.php
 12ac744b52d1ce23dc78f2cf967742f0  bin/php/autoloadoverrides.php
-70481a743fed184a934da9e32d008866  doc/eng-us/bc/6.0/autoload-overrides.md
+dbe1cfc8ebe2e9a1579fcefa791bae74  doc/eng-us/bc/6.0/autoload-overrides.md
 91498a90ffeeaad5a60bd8b531f10bc3  doc/eng-us/features/6.0/autoload-overrides.md
 8d48e2aaf65eeb55d2b47a15dd3d72ef  kernel/private/classes/commands/autoloadoverrides.php
 19222392f1486c08856c6e6e4368ebc8  kernel/private/classes/expautoloadoverridesdoctor.php
 6563690383c12b187eaa50b9db03a192  tests/tests/kernel/private/autoload/expAutoloadOverridesTest.php
-e8bef6f03a2aaa045ca11d235985f015  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
-d3ffb4cceae50e9685aab7e8e8eab734  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
+2d95eee69b6e570a0d4ab3048b63f56c  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
+0df1753a9b882a716c55b72e231226dc  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
 0a4a8d59d6604642e38982e4c92491ad  tests/tests/kernel/classes/expVelocityStartTimeoutTest.php
+fffa53739e5bbd7888315ccfa4c4055a  doc/changelogs/6.0/unreleased/fix-monetdb-reserved-remote-column.md

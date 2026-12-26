@@ -21,8 +21,8 @@
  *   count OFFSET offset).
  * - Some column names of the kernel and its extensions are reserved words in MonetDB: day
  *   (ezgeneral_digest_user_settings), records (expaudit_file), chain and snapshot (expai_chain_run), details
- *   (expai_probe_result) and next (sqliimport_scheduled). In statements on those tables they are quoted; NEXT of a
- *   sequence's NEXT VALUE FOR is left as it is.
+ *   (expai_probe_result), next (sqliimport_scheduled) and remote (tron_audit, tron_journal_session). In statements on
+ *   those tables they are quoted; NEXT of a sequence's NEXT VALUE FOR is left as it is.
  *
  * String literals and quoted names are never changed. MonetDB reads C escapes in string literals ('a\nb'), so escape()
  * doubles a backslash as well as a quote.
@@ -33,13 +33,14 @@
 class expMonetDBDialect
 {
     /**
-     * Columns of the kernel and its extensions that are reserved words in MonetDB, and the table whose statements quote
-     * them. MonetDB's sys.keywords does not list every reserved word (details and snapshot are missing from it): a
-     * name belongs here when CREATE TABLE t (<name> int) fails.
+     * Columns of the kernel and its extensions that are reserved words in MonetDB, and the table (or tables) whose
+     * statements quote them. MonetDB's sys.keywords does not list every reserved word (details and snapshot are missing
+     * from it): a name belongs here when CREATE TABLE t (a int, <name> int) fails.
      */
     const RESERVED_COLUMNS = array( 'day' => 'ezgeneral_digest_user_settings', 'records' => 'expaudit_file',
                                     'chain' => 'expai_chain_run', 'snapshot' => 'expai_chain_run',
-                                    'details' => 'expai_probe_result', 'next' => 'sqliimport_scheduled' );
+                                    'details' => 'expai_probe_result', 'next' => 'sqliimport_scheduled',
+                                    'remote' => array( 'tron_audit', 'tron_journal_session' ) );
 
     /** First words of statements that read only */
     const READ_WORDS = array( 'SELECT', 'SHOW', 'DESCRIBE', 'EXPLAIN', 'PLAN', 'TRACE', 'VALUES', 'WITH' );
@@ -122,9 +123,12 @@ class expMonetDBDialect
         }
 
         // the reserved column names, in statements on their table
-        foreach ( self::RESERVED_COLUMNS as $column => $table )
+        foreach ( self::RESERVED_COLUMNS as $column => $tables )
         {
-            if ( stripos( $blank, $table ) === false || !preg_match( '/(?<![\w"])' . $column . '(?![\w"])/i', $blank ) )
+            $onTable = false;
+            foreach ( (array)$tables as $table )
+                $onTable = $onTable || stripos( $blank, $table ) !== false;
+            if ( !$onTable || !preg_match( '/(?<![\w"])' . $column . '(?![\w"])/i', $blank ) )
                 continue;
             $sql = self::replaceOutsideLiterals( $sql, $blank, '/(?<![\w"])' . $column . '(?![\w"(])(?!\s+VALUE\s+FOR\b)/i', '"' . $column . '"' );
             $blank = self::blankLiterals( $sql );

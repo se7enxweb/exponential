@@ -453,7 +453,7 @@ unlink( __FILE__ );
 
         // columns that are reserved words in MonetDB
         $reserved = array( 'expai_chain_run' => array( 'chain', 'snapshot' ), 'expai_probe_result' => array( 'details' ),
-                           'sqliimport_scheduled' => array( 'next' ) );
+                           'sqliimport_scheduled' => array( 'next' ), 'tron_audit' => array( 'remote' ) );
         foreach ( $reserved as $table => $columns )
         {
             $fields = array( 'id' => array( 'type' => 'auto_increment', 'default' => false ) );
