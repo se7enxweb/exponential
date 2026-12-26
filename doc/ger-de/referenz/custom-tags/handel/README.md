@@ -106,5 +106,55 @@ Tags mit „Standard“ sind im kuratierten Standardsatz (`LibraryTagSet=default
 | [`promotion_terms`](promotion_terms.md) | Aktionsbedingungen | Die Bedingungen einer Aktion in einem Abschnitt, den der Leser aufklappt. |  |
 | [`installment_info`](installment_info.md) | Ratenpreis | Ein Preis in monatlichen Raten, im Satz. |  |
 | [`financing_offer`](financing_offer.md) | Finanzierungsangebot | Ein Finanzierungsangebot mit effektivem Jahreszins, Sollzins, Laufzeit und dem gesetzlichen Beispiel. |  |
+| [`subscription_plan`](subscription_plan.md) | Abo-Angebot | Ein wiederkehrendes Abonnement mit Preis, Abrechnungszeitraum und Testphase. |  |
+| [`trial_cta`](trial_cta.md) | Kostenlose Testphase | Eine kostenlose Testphase für eine Anzahl von Tagen, und ob Zahlungsdaten nötig sind. |  |
+| [`price_match_promise`](price_match_promise.md) | Tiefpreisgarantie | Ein Versprechen, einen anderswo gefundenen niedrigeren Preis anzugleichen, mit den Bedingungen. |  |
+| [`wholesale_price_table`](wholesale_price_table.md) | Staffelpreise | Preise, die mit der bestellten Menge sinken, als Tabelle. |  |
+| [`plan_comparison`](plan_comparison.md) | Tarifvergleich | Eine Tabelle, die die Leistungen von Tarifen Zeile für Zeile vergleicht. |  |
+| [`product_bundle`](product_bundle.md) | Produktpaket | Mehrere Produkte zusammen zu einem Preis, mit der Ersparnis. |  |
+| [`cross_sell`](cross_sell.md) | Passende Produkte | Produkte, die zum gezeigten passen, etwa Zubehör. |  |
+| [`upsell`](upsell.md) | Upgrade-Angebot | Eine bessere Version eines Produkts oder Tarifs als Upgrade. |  |
+| [`product_variants`](product_variants.md) | Produktvarianten | Die Farben, Größen oder Ausführungen, in denen ein Produkt erhältlich ist. |  |
+| [`feature_highlight`](feature_highlight.md) | Produkthighlight | Ein herausragendes Merkmal eines Produkts mit Bild und Text. |  |
+| [`product_identifier`](product_identifier.md) | Produktkennungen | Artikelnummer, GTIN und Herstellerteilenummer eines Produkts im Satz. |  |
+| [`energy_label`](energy_label.md) | Energielabel | Die EU-Energieeffizienzklasse eines Produkts mit Link zum Produktdatenblatt. |  |
+| [`size_guide`](size_guide.md) | Größentabelle | Eine Größentabelle, die bei der Wahl der richtigen Größe hilft. |  |
+| [`care_instructions`](care_instructions.md) | Pflegehinweise | Wie ein Produkt gewaschen, gereinigt und gepflegt wird. |  |
+| [`ingredients_list`](ingredients_list.md) | Zutaten | Die Zutatenliste eines Lebensmittels oder Kosmetikprodukts. |  |
+| [`nutrition_label_product`](nutrition_label_product.md) | Nährwerte | Die Nährwerte eines Lebensmittels je 100 g oder je Portion. |  |
+| [`allergen_notice`](allergen_notice.md) | Allergenhinweis | Die Allergene eines Lebensmittels, aus den 14 kennzeichnungspflichtigen. |  |
+| [`age_restriction_notice`](age_restriction_notice.md) | Hinweis auf Altersbeschränkung | Ein Hinweis, dass ein Produkt nur ab einem Mindestalter verkauft wird. |  |
+| [`product_safety_notice`](product_safety_notice.md) | Produktsicherheitsinformationen | Hersteller, Anschrift und Kontakt sowie die Sicherheitshinweise eines Produkts, wie es die EU-Produktsicherheitsregeln verlangen. |  |
+| [`country_of_origin`](country_of_origin.md) | Herkunftsland | Wo ein Produkt hergestellt wurde, im Satz. |  |
+| [`sustainability_badge`](sustainability_badge.md) | Nachhaltigkeitssiegel | Eine Umwelt- oder Sozialzertifizierung eines Produkts, mit Link zum Zertifizierer. |  |
+| [`digital_download`](digital_download.md) | Digitaler Download | Ein digitales Produkt wie ein E-Book oder eine Software, mit Format, Dateigröße, Preis und Download-Link. |  |
+| [`software_license`](software_license.md) | Softwarelizenz-Angebot | Eine Softwarelizenz mit Anzahl der Arbeitsplätze, Laufzeit und Preis. |  |
+| [`sample_request`](sample_request.md) | Gratisprobe anfordern | Eine Einladung, eine kostenlose Probe eines Produkts anzufordern. |  |
+| [`rental_offer`](rental_offer.md) | Mietangebot | Etwas zum Mieten mit Preis pro Tag, Woche oder Monat und Kaution. |  |
+| [`product_recall_notice`](product_recall_notice.md) | Produktrückruf | Ein Rückruf eines Produkts mit den betroffenen Artikeln, dem Vorgehen und einer Hotline. |  |
+| [`store_hours_cta`](store_hours_cta.md) | Öffnungszeiten des Geschäfts | Die Öffnungszeiten eines Geschäfts, mit einem Hinweis zu Feiertagen. |  |
+| [`store_location`](store_location.md) | Standort des Geschäfts | Ein Geschäft mit Adresse, Telefon, Öffnungszeiten und einem Link zur Wegbeschreibung. |  |
+| [`holiday_closure_notice`](holiday_closure_notice.md) | Hinweis auf Betriebsferien | Ein Hinweis, dass Shop oder Geschäft von einem Datum bis zu einem anderen geschlossen ist. |  |
+| [`price_change_notice`](price_change_notice.md) | Hinweis auf Preisänderung | Ein Hinweis, dass sich Preise zu einem Datum ändern, mit Link zu den Details. |  |
+| [`delivery_area`](delivery_area.md) | Liefergebiet | Wohin der Shop liefert, als Hinweis. |  |
+| [`shipping_delay_notice`](shipping_delay_notice.md) | Hinweis auf Lieferverzögerung | Ein Hinweis, dass Bestellungen später als üblich versandt werden, etwa vor Feiertagen. |  |
+| [`app_store_badges`](app_store_badges.md) | App-Werbung | Werbung für die mobile App mit Links zum App Store und zu Google Play, ohne fremd geladene Store-Logos. |  |
+| [`event_tickets`](event_tickets.md) | Ticketangebot | Tickets für eine Veranstaltung mit Datum, Ort, Preis, Verfügbarkeit und Kauflink. |  |
+| [`customer_story`](customer_story.md) | Fallstudien-Teaser | Ein kurzer Teaser einer Kundenerfolgsgeschichte mit dem wichtigsten Ergebnis und Link zur ganzen Geschichte. |  |
+| [`customer_logos`](customer_logos.md) | Kundenlogos | Eine Reihe von Logos von Kunden oder Auftraggebern. |  |
+| [`award_badge`](award_badge.md) | Auszeichnung | Eine Auszeichnung oder ein Preis des Unternehmens oder Produkts, mit Jahr und Verleiher. |  |
+| [`as_seen_in`](as_seen_in.md) | Pressestimmen | Eine Liste von Medien, die über das Unternehmen berichtet haben, oft „Bekannt aus“. |  |
+| [`press_quote`](press_quote.md) | Pressezitat | Ein Zitat aus einer Zeitung, Zeitschrift oder Testseite, mit Quelle und Link. |  |
+| [`social_proof_stat`](social_proof_stat.md) | Vertrauenszahl | Eine Zahl, die Vertrauen zeigt, etwa die Zahl der Kunden, mit Beschriftung. |  |
+| [`endorsement`](endorsement.md) | Empfehlung | Eine Empfehlung einer Expertin oder bekannten Person, mit Foto und Funktion. |  |
+| [`certification_list`](certification_list.md) | Zertifizierungen | Die Zertifizierungen und Normen, die ein Unternehmen oder Produkt erfüllt. |  |
+| [`partner_badge`](partner_badge.md) | Partnersiegel | Ein Siegel, das eine offizielle Partnerschaft und ihre Stufe zeigt. |  |
+| [`external_rating_badge`](external_rating_badge.md) | Bewertungsplattform-Siegel | Die Bewertung auf einer Bewertungsplattform, als Text mit Link, ohne Widget der Plattform. |  |
+| [`nps_score`](nps_score.md) | Net Promoter Score | Der Net Promoter Score eines Unternehmens mit Zahl der Antworten und Datum. |  |
+| [`benefit_list`](benefit_list.md) | Vorteilsliste | Eine Liste der Vorteile für den Kunden, jeder mit Häkchen. |  |
+| [`value_proposition`](value_proposition.md) | Nutzenversprechen | Das zentrale Versprechen eines Produkts oder Unternehmens in Überschrift, kurzem Text und Schaltfläche. |  |
+| [`catalog_download`](catalog_download.md) | Katalog-Download | Ein Download des Produktkatalogs als Datei, mit Format und Größe. |  |
+| [`brand_story`](brand_story.md) | Markengeschichte | Die Geschichte einer Marke: woher sie kommt und wofür sie steht. |  |
+| [`roi_calculator`](roi_calculator.md) | Renditerechner | Ein Rechner für die Rendite einer Investition in Prozent. |  |
 
-100 Tags.
+150 Tags.

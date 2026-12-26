@@ -106,5 +106,55 @@ Tags marked "default" are in the curated default set (`LibraryTagSet=default`); 
 | [`promotion_terms`](promotion_terms.md) | Promotion terms | The terms of a promotion in a section the reader opens. |  |
 | [`installment_info`](installment_info.md) | Installment price | A price paid in monthly installments, inside a sentence. |  |
 | [`financing_offer`](financing_offer.md) | Financing offer | A financing offer with annual percentage rate, interest rate, term and the legal example. |  |
+| [`subscription_plan`](subscription_plan.md) | Subscription offer | A recurring subscription with its price, billing period and trial. |  |
+| [`trial_cta`](trial_cta.md) | Free trial offer | A free trial for a number of days, and whether payment details are needed. |  |
+| [`price_match_promise`](price_match_promise.md) | Price match promise | A promise to match a lower price found elsewhere, with its conditions. |  |
+| [`wholesale_price_table`](wholesale_price_table.md) | Tiered pricing | Prices that fall with the quantity ordered, as a table. |  |
+| [`plan_comparison`](plan_comparison.md) | Plan comparison | A table that compares the features of plans, row by row. |  |
+| [`product_bundle`](product_bundle.md) | Product bundle | Several products sold together at one price, with the saving. |  |
+| [`cross_sell`](cross_sell.md) | Related products | Products that go with the one shown, such as accessories. |  |
+| [`upsell`](upsell.md) | Upgrade offer | A better version of a product or plan offered as an upgrade. |  |
+| [`product_variants`](product_variants.md) | Product variants | The colors, sizes or versions in which a product is available. |  |
+| [`feature_highlight`](feature_highlight.md) | Product highlight | One outstanding feature of a product with image and text. |  |
+| [`product_identifier`](product_identifier.md) | Product identifiers | The article number, GTIN and manufacturer part number of a product, inside a sentence. |  |
+| [`energy_label`](energy_label.md) | Energy label | The EU energy efficiency class of a product with a link to the product data sheet. |  |
+| [`size_guide`](size_guide.md) | Size guide | A size table that helps the reader choose the right size. |  |
+| [`care_instructions`](care_instructions.md) | Care instructions | How to wash, clean and look after a product. |  |
+| [`ingredients_list`](ingredients_list.md) | Ingredients | The list of ingredients of a food or cosmetic product. |  |
+| [`nutrition_label_product`](nutrition_label_product.md) | Nutrition facts | The nutrition values of a food per 100 g or per serving. |  |
+| [`allergen_notice`](allergen_notice.md) | Allergen notice | The allergens a food contains, from the 14 that must be declared. |  |
+| [`age_restriction_notice`](age_restriction_notice.md) | Age restriction notice | A notice that a product is sold only to people of a minimum age. |  |
+| [`product_safety_notice`](product_safety_notice.md) | Product safety information | The manufacturer, its address and contact, and the safety warnings of a product, as EU product safety rules require. |  |
+| [`country_of_origin`](country_of_origin.md) | Country of origin | Where a product was made, inside a sentence. |  |
+| [`sustainability_badge`](sustainability_badge.md) | Sustainability label | An environmental or social certification of a product, with a link to the certifier. |  |
+| [`digital_download`](digital_download.md) | Digital download | A digital product such as an e-book or software, with format, file size, price and download link. |  |
+| [`software_license`](software_license.md) | Software license offer | A software license with the number of seats, the period and the price. |  |
+| [`sample_request`](sample_request.md) | Free sample request | An invitation to request a free sample of a product. |  |
+| [`rental_offer`](rental_offer.md) | Rental offer | Something to rent with its price per day, week or month and the deposit. |  |
+| [`product_recall_notice`](product_recall_notice.md) | Product recall notice | A recall of a product with the affected items, what to do and a hotline. |  |
+| [`store_hours_cta`](store_hours_cta.md) | Store hours | The opening hours of a store, with a note on holidays. |  |
+| [`store_location`](store_location.md) | Store location | A store with its address, phone, opening hours and a link to directions. |  |
+| [`holiday_closure_notice`](holiday_closure_notice.md) | Holiday closure notice | A notice that the shop or store is closed from one date to another. |  |
+| [`price_change_notice`](price_change_notice.md) | Price change notice | A notice that prices change on a date, with a link to the details. |  |
+| [`delivery_area`](delivery_area.md) | Delivery area | Where the shop delivers, inside a notice. |  |
+| [`shipping_delay_notice`](shipping_delay_notice.md) | Shipping delay notice | A notice that orders ship later than usual, for example before holidays. |  |
+| [`app_store_badges`](app_store_badges.md) | App promotion | A promotion for the mobile app with links to the App Store and Google Play, without store badges loaded from elsewhere. |  |
+| [`event_tickets`](event_tickets.md) | Ticket offer | Tickets for an event with date, place, price, availability and a link to buy. |  |
+| [`customer_story`](customer_story.md) | Case study teaser | A short teaser of a customer success story with the key result and a link to the full story. |  |
+| [`customer_logos`](customer_logos.md) | Customer logos | A row of logos of customers or clients. |  |
+| [`award_badge`](award_badge.md) | Award badge | An award or prize won by the company or product, with year and issuer. |  |
+| [`as_seen_in`](as_seen_in.md) | Press mentions | A list of publications that wrote about the company, often titled "As seen in". |  |
+| [`press_quote`](press_quote.md) | Press quote | A quote from a newspaper, magazine or review site, with source and link. |  |
+| [`social_proof_stat`](social_proof_stat.md) | Social proof figure | One figure that shows trust, such as the number of customers, with a caption. |  |
+| [`endorsement`](endorsement.md) | Endorsement | A recommendation by an expert or known person, with photo and role. |  |
+| [`certification_list`](certification_list.md) | Certifications | The certifications and standards a company or product meets. |  |
+| [`partner_badge`](partner_badge.md) | Partner badge | A badge that shows an official partnership and its level. |  |
+| [`external_rating_badge`](external_rating_badge.md) | Rating platform badge | The rating on a review platform, as text with a link, without a widget of the platform. |  |
+| [`nps_score`](nps_score.md) | Net promoter score | The net promoter score of a company with the number of responses and the date. |  |
+| [`benefit_list`](benefit_list.md) | Benefit list | A list of the benefits a customer gets, each with a check mark. |  |
+| [`value_proposition`](value_proposition.md) | Value proposition | The main promise of a product or company in a headline, a short text and a button. |  |
+| [`catalog_download`](catalog_download.md) | Catalogue download | A download of the product catalogue as a file, with format and size. |  |
+| [`brand_story`](brand_story.md) | Brand story | The story of a brand: where it comes from and what it stands for. |  |
+| [`roi_calculator`](roi_calculator.md) | Return on investment calculator | A calculator for the return on an investment in percent. |  |
 
-100 tags.
+150 tags.

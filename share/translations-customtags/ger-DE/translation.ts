@@ -80,8 +80,16 @@
 <context>
     <name>content/customtags</name>
     <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
         <source>A badge for secure payment, encryption, a certificate or a guarantee, with a link to the details.</source>
         <translation>Ein Siegel für sichere Zahlung, Verschlüsselung, ein Zertifikat oder eine Garantie, mit Link zu den Details.</translation>
+    </message>
+    <message>
+        <source>A badge that shows an official partnership and its level.</source>
+        <translation>Ein Siegel, das eine offizielle Partnerschaft und ihre Stufe zeigt.</translation>
     </message>
     <message>
         <source>A banner for a sale with its discount, end date and a link to the offers.</source>
@@ -94,6 +102,10 @@
     <message>
         <source>A bar with a call to action that stays at the bottom or top of the screen while the reader scrolls, until closed.</source>
         <translation>Eine Leiste mit Handlungsaufforderung, die beim Scrollen unten oder oben am Bildschirm bleibt, bis sie geschlossen wird.</translation>
+    </message>
+    <message>
+        <source>A better version of a product or plan offered as an upgrade.</source>
+        <translation>Eine bessere Version eines Produkts oder Tarifs als Upgrade.</translation>
     </message>
     <message>
         <source>A button that leads to booking a room, table, ticket or service, with an optional price from.</source>
@@ -112,6 +124,10 @@
         <translation>Eine Schaltfläche, die ein Produkt des Shops auf den Wunschzettel setzt.</translation>
     </message>
     <message>
+        <source>A calculator for the return on an investment in percent.</source>
+        <translation>Ein Rechner für die Rendite einer Investition in Prozent.</translation>
+    </message>
+    <message>
         <source>A campaign for a season or occasion such as Black Friday, Easter or back to school.</source>
         <translation>Eine Aktion zu einer Saison oder einem Anlass wie Black Friday, Ostern oder Schulanfang.</translation>
     </message>
@@ -124,6 +140,10 @@
         <translation>Ein Gewinnspiel mit Preis, Einsendeschluss und Teilnahmebedingungen.</translation>
     </message>
     <message>
+        <source>A digital product such as an e-book or software, with format, file size, price and download link.</source>
+        <translation>Ein digitales Produkt wie ein E-Book oder eine Software, mit Format, Dateigröße, Preis und Download-Link.</translation>
+    </message>
+    <message>
         <source>A discount code the reader can copy, with what it gives and until when it is valid.</source>
         <translation>Ein Rabattcode zum Kopieren, mit dem Vorteil und der Gültigkeit.</translation>
     </message>
@@ -134,6 +154,10 @@
     <message>
         <source>A discount in percent, such as minus 20 percent, inside a sentence or on a product.</source>
         <translation>Ein Rabatt in Prozent, etwa minus 20 Prozent, im Satz oder auf einem Produkt.</translation>
+    </message>
+    <message>
+        <source>A download of the product catalogue as a file, with format and size.</source>
+        <translation>Ein Download des Produktkatalogs als Datei, mit Format und Größe.</translation>
     </message>
     <message>
         <source>A financing offer with annual percentage rate, interest rate, term and the legal example.</source>
@@ -150,6 +174,10 @@
     <message>
         <source>A free gift with an order, from a minimum order value.</source>
         <translation>Ein Gratisgeschenk zur Bestellung, ab einem Mindestbestellwert.</translation>
+    </message>
+    <message>
+        <source>A free trial for a number of days, and whether payment details are needed.</source>
+        <translation>Eine kostenlose Testphase für eine Anzahl von Tagen, und ob Zahlungsdaten nötig sind.</translation>
     </message>
     <message>
         <source>A gift card offer with its value range, image and a link to buy it.</source>
@@ -188,6 +216,14 @@
         <translation>Eine Liste von Kundenbewertungen eines Produkts, mit der Durchschnittsbewertung oben.</translation>
     </message>
     <message>
+        <source>A list of publications that wrote about the company, often titled "As seen in".</source>
+        <translation>Eine Liste von Medien, die über das Unternehmen berichtet haben, oft „Bekannt aus“.</translation>
+    </message>
+    <message>
+        <source>A list of the benefits a customer gets, each with a check mark.</source>
+        <translation>Eine Liste der Vorteile für den Kunden, jeder mit Häkchen.</translation>
+    </message>
+    <message>
         <source>A list of the key features of a product, each marked with a check.</source>
         <translation>Eine Liste der wichtigsten Merkmale eines Produkts, jedes mit einem Häkchen.</translation>
     </message>
@@ -204,8 +240,24 @@
         <translation>Eine Geld-zurück-Garantie für eine Anzahl von Tagen, mit Link zu den Bedingungen.</translation>
     </message>
     <message>
+        <source>A notice that a product is sold only to people of a minimum age.</source>
+        <translation>Ein Hinweis, dass ein Produkt nur ab einem Mindestalter verkauft wird.</translation>
+    </message>
+    <message>
         <source>A notice that a sold-out product returns, with a link to be notified.</source>
         <translation>Ein Hinweis, dass ein ausverkauftes Produkt wiederkommt, mit Link zur Benachrichtigung.</translation>
+    </message>
+    <message>
+        <source>A notice that orders ship later than usual, for example before holidays.</source>
+        <translation>Ein Hinweis, dass Bestellungen später als üblich versandt werden, etwa vor Feiertagen.</translation>
+    </message>
+    <message>
+        <source>A notice that prices change on a date, with a link to the details.</source>
+        <translation>Ein Hinweis, dass sich Preise zu einem Datum ändern, mit Link zu den Details.</translation>
+    </message>
+    <message>
+        <source>A notice that the shop or store is closed from one date to another.</source>
+        <translation>Ein Hinweis, dass Shop oder Geschäft von einem Datum bis zu einem anderen geschlossen ist.</translation>
     </message>
     <message>
         <source>A phone number inside a sentence that starts a call when tapped.</source>
@@ -240,12 +292,36 @@
         <translation>Ein Produkt mit Bild, Preis, Verfügbarkeit und einem Link zum Kauf.</translation>
     </message>
     <message>
+        <source>A promise to match a lower price found elsewhere, with its conditions.</source>
+        <translation>Ein Versprechen, einen anderswo gefundenen niedrigeren Preis anzugleichen, mit den Bedingungen.</translation>
+    </message>
+    <message>
         <source>A promotion code inside a sentence, with a button that copies it.</source>
         <translation>Ein Aktionscode im Satz, mit einer Schaltfläche zum Kopieren.</translation>
     </message>
     <message>
+        <source>A promotion for the mobile app with links to the App Store and Google Play, without store badges loaded from elsewhere.</source>
+        <translation>Werbung für die mobile App mit Links zum App Store und zu Google Play, ohne fremd geladene Store-Logos.</translation>
+    </message>
+    <message>
         <source>A quantity offer such as buy two, get one free.</source>
         <translation>Ein Mengenangebot wie „kaufe zwei, erhalte eins gratis“.</translation>
+    </message>
+    <message>
+        <source>A quote from a newspaper, magazine or review site, with source and link.</source>
+        <translation>Ein Zitat aus einer Zeitung, Zeitschrift oder Testseite, mit Quelle und Link.</translation>
+    </message>
+    <message>
+        <source>A recall of a product with the affected items, what to do and a hotline.</source>
+        <translation>Ein Rückruf eines Produkts mit den betroffenen Artikeln, dem Vorgehen und einer Hotline.</translation>
+    </message>
+    <message>
+        <source>A recommendation by an expert or known person, with photo and role.</source>
+        <translation>Eine Empfehlung einer Expertin oder bekannten Person, mit Foto und Funktion.</translation>
+    </message>
+    <message>
+        <source>A recurring subscription with its price, billing period and trial.</source>
+        <translation>Ein wiederkehrendes Abonnement mit Preis, Abrechnungszeitraum und Testphase.</translation>
     </message>
     <message>
         <source>A reduced price inside a sentence, with the previous price struck through.</source>
@@ -264,6 +340,10 @@
         <translation>Eine Bewertung eines Produkts oder einer Dienstleistung durch einen Kunden, mit Bewertung, Autor und Datum.</translation>
     </message>
     <message>
+        <source>A row of logos of customers or clients.</source>
+        <translation>Eine Reihe von Logos von Kunden oder Auftraggebern.</translation>
+    </message>
+    <message>
         <source>A row of short promises such as free shipping, easy returns and secure payment.</source>
         <translation>Eine Reihe kurzer Versprechen wie kostenloser Versand, einfache Rückgabe und sichere Zahlung.</translation>
     </message>
@@ -280,6 +360,10 @@
         <translation>Eine kurze Frage wie „War das hilfreich?“ mit einem Ja- und einem Nein-Link.</translation>
     </message>
     <message>
+        <source>A short teaser of a customer success story with the key result and a link to the full story.</source>
+        <translation>Ein kurzer Teaser einer Kundenerfolgsgeschichte mit dem wichtigsten Ergebnis und Link zur ganzen Geschichte.</translation>
+    </message>
+    <message>
         <source>A sign-up form for a newsletter of the site, with a link to the full form in e-mail.</source>
         <translation>Ein Anmeldeformular für einen Newsletter der Website, in der E-Mail ein Link zum vollständigen Formular.</translation>
     </message>
@@ -288,12 +372,24 @@
         <translation>Eine einzelne, hervorgehobene Schaltfläche, die zum nächsten Schritt führt.</translation>
     </message>
     <message>
+        <source>A size table that helps the reader choose the right size.</source>
+        <translation>Eine Größentabelle, die bei der Wahl der richtigen Größe hilft.</translation>
+    </message>
+    <message>
         <source>A slim bar at the top of the page with a short promotion that the reader can close.</source>
         <translation>Eine schmale Leiste oben auf der Seite mit einer kurzen Aktion, die der Leser schließen kann.</translation>
     </message>
     <message>
+        <source>A software license with the number of seats, the period and the price.</source>
+        <translation>Eine Softwarelizenz mit Anzahl der Arbeitsplätze, Laufzeit und Preis.</translation>
+    </message>
+    <message>
         <source>A special offer with its price, validity, terms and a link to it.</source>
         <translation>Ein Sonderangebot mit Preis, Gültigkeit, Bedingungen und einem Link dazu.</translation>
+    </message>
+    <message>
+        <source>A store with its address, phone, opening hours and a link to directions.</source>
+        <translation>Ein Geschäft mit Adresse, Telefon, Öffnungszeiten und einem Link zur Wegbeschreibung.</translation>
     </message>
     <message>
         <source>A table of plans with their prices and a call to action.</source>
@@ -302,6 +398,10 @@
     <message>
         <source>A table of shipping costs by country, weight or method.</source>
         <translation>Eine Tabelle der Versandkosten nach Land, Gewicht oder Versandart.</translation>
+    </message>
+    <message>
+        <source>A table that compares the features of plans, row by row.</source>
+        <translation>Eine Tabelle, die die Leistungen von Tarifen Zeile für Zeile vergleicht.</translation>
     </message>
     <message>
         <source>A table that compares the specifications of products side by side.</source>
@@ -352,12 +452,32 @@
         <translation>Affiliate-Produktbox</translation>
     </message>
     <message>
+        <source>Age restriction notice</source>
+        <translation>Hinweis auf Altersbeschränkung</translation>
+    </message>
+    <message>
         <source>Alignment</source>
         <translation>Ausrichtung</translation>
     </message>
     <message>
+        <source>Allergen notice</source>
+        <translation>Allergenhinweis</translation>
+    </message>
+    <message>
+        <source>Allergens (separated by ;)</source>
+        <translation>Allergene (durch ; getrennt)</translation>
+    </message>
+    <message>
         <source>Amount</source>
         <translation>Betrag</translation>
+    </message>
+    <message>
+        <source>An award or prize won by the company or product, with year and issuer.</source>
+        <translation>Eine Auszeichnung oder ein Preis des Unternehmens oder Produkts, mit Jahr und Verleiher.</translation>
+    </message>
+    <message>
+        <source>An environmental or social certification of a product, with a link to the certifier.</source>
+        <translation>Eine Umwelt- oder Sozialzertifizierung eines Produkts, mit Link zum Zertifizierer.</translation>
     </message>
     <message>
         <source>An invitation to ask for a call back, with the hotline and a link to the request form.</source>
@@ -374,6 +494,10 @@
     <message>
         <source>An invitation to give a monthly amount instead of once, with what it achieves.</source>
         <translation>Eine Einladung, monatlich statt einmal zu spenden, mit dem, was es bewirkt.</translation>
+    </message>
+    <message>
+        <source>An invitation to request a free sample of a product.</source>
+        <translation>Eine Einladung, eine kostenlose Probe eines Produkts anzufordern.</translation>
     </message>
     <message>
         <source>An invitation to request a product demonstration, with a link to the request form.</source>
@@ -394,6 +518,14 @@
     <message>
         <source>Annual percentage rate</source>
         <translation>Effektiver Jahreszins</translation>
+    </message>
+    <message>
+        <source>App Store address</source>
+        <translation>Adresse im App Store</translation>
+    </message>
+    <message>
+        <source>App promotion</source>
+        <translation>App-Werbung</translation>
     </message>
     <message>
         <source>Appointment booking</source>
@@ -420,6 +552,18 @@
         <translation>Nachbestellbar</translation>
     </message>
     <message>
+        <source>Award badge</source>
+        <translation>Auszeichnung</translation>
+    </message>
+    <message>
+        <source>Awarded by</source>
+        <translation>Verliehen von</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
         <source>BRL</source>
         <translation>BRL</translation>
     </message>
@@ -430,6 +574,10 @@
     <message>
         <source>Back to school</source>
         <translation>Schulanfang</translation>
+    </message>
+    <message>
+        <source>Benefit list</source>
+        <translation>Vorteilsliste</translation>
     </message>
     <message>
         <source>Bestseller</source>
@@ -460,6 +608,14 @@
         <translation>Marke</translation>
     </message>
     <message>
+        <source>Brand story</source>
+        <translation>Markengeschichte</translation>
+    </message>
+    <message>
+        <source>Bronze</source>
+        <translation>Bronze</translation>
+    </message>
+    <message>
         <source>Button text</source>
         <translation>Schaltflächentext</translation>
     </message>
@@ -470,6 +626,10 @@
     <message>
         <source>Buy now button</source>
         <translation>Sofort-kaufen-Schaltfläche</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
     </message>
     <message>
         <source>CAD</source>
@@ -504,12 +664,40 @@
         <translation>Rückrufbitte</translation>
     </message>
     <message>
+        <source>Caption</source>
+        <translation>Beschriftung</translation>
+    </message>
+    <message>
+        <source>Carbohydrates in g</source>
+        <translation>Kohlenhydrate in g</translation>
+    </message>
+    <message>
+        <source>Care instructions</source>
+        <translation>Pflegehinweise</translation>
+    </message>
+    <message>
+        <source>Case study teaser</source>
+        <translation>Fallstudien-Teaser</translation>
+    </message>
+    <message>
         <source>Cashback offer</source>
         <translation>Cashback-Angebot</translation>
     </message>
     <message>
+        <source>Catalogue download</source>
+        <translation>Katalog-Download</translation>
+    </message>
+    <message>
         <source>Center</source>
         <translation>Mitte</translation>
+    </message>
+    <message>
+        <source>Certification</source>
+        <translation>Zertifizierung</translation>
+    </message>
+    <message>
+        <source>Certifications</source>
+        <translation>Zertifizierungen</translation>
     </message>
     <message>
         <source>Certified</source>
@@ -540,12 +728,24 @@
         <translation>Nachteile (durch ; getrennt)</translation>
     </message>
     <message>
+        <source>Country</source>
+        <translation>Land</translation>
+    </message>
+    <message>
+        <source>Country of origin</source>
+        <translation>Herkunftsland</translation>
+    </message>
+    <message>
         <source>Coupon</source>
         <translation>Gutschein</translation>
     </message>
     <message>
         <source>Currency</source>
         <translation>Währung</translation>
+    </message>
+    <message>
+        <source>Customer logos</source>
+        <translation>Kundenlogos</translation>
     </message>
     <message>
         <source>Customer review</source>
@@ -558,6 +758,10 @@
     <message>
         <source>Cyber Monday</source>
         <translation>Cyber Monday</translation>
+    </message>
+    <message>
+        <source>D</source>
+        <translation>D</translation>
     </message>
     <message>
         <source>DKK</source>
@@ -576,6 +780,10 @@
         <translation>Angebotsbox</translation>
     </message>
     <message>
+        <source>Delivery area</source>
+        <translation>Liefergebiet</translation>
+    </message>
+    <message>
         <source>Delivery estimate</source>
         <translation>Lieferzeit</translation>
     </message>
@@ -586,6 +794,14 @@
     <message>
         <source>Demo request</source>
         <translation>Demo-Anfrage</translation>
+    </message>
+    <message>
+        <source>Deposit</source>
+        <translation>Anzahlung</translation>
+    </message>
+    <message>
+        <source>Digital download</source>
+        <translation>Digitaler Download</translation>
     </message>
     <message>
         <source>Discontinued</source>
@@ -602,6 +818,10 @@
     <message>
         <source>Duration</source>
         <translation>Dauer</translation>
+    </message>
+    <message>
+        <source>E</source>
+        <translation>E</translation>
     </message>
     <message>
         <source>E-mail address</source>
@@ -640,16 +860,40 @@
         <translation>Ende</translation>
     </message>
     <message>
+        <source>Endorsement</source>
+        <translation>Empfehlung</translation>
+    </message>
+    <message>
         <source>Ends on</source>
         <translation>Endet am</translation>
+    </message>
+    <message>
+        <source>Energy efficiency class</source>
+        <translation>Energieeffizienzklasse</translation>
+    </message>
+    <message>
+        <source>Energy in kcal</source>
+        <translation>Energie in kcal</translation>
+    </message>
+    <message>
+        <source>Energy label</source>
+        <translation>Energielabel</translation>
     </message>
     <message>
         <source>Exclusive</source>
         <translation>Exklusiv</translation>
     </message>
     <message>
+        <source>F</source>
+        <translation>F</translation>
+    </message>
+    <message>
         <source>Facebook page</source>
         <translation>Facebook-Seite</translation>
+    </message>
+    <message>
+        <source>Fat in g</source>
+        <translation>Fett in g</translation>
     </message>
     <message>
         <source>Feature comparison</source>
@@ -700,12 +944,28 @@
         <translation>Kostenlose Rücksendung</translation>
     </message>
     <message>
+        <source>Free sample request</source>
+        <translation>Gratisprobe anfordern</translation>
+    </message>
+    <message>
         <source>Free shipping bar</source>
         <translation>Leiste für kostenlosen Versand</translation>
     </message>
     <message>
+        <source>Free trial offer</source>
+        <translation>Kostenlose Testphase</translation>
+    </message>
+    <message>
+        <source>G</source>
+        <translation>G</translation>
+    </message>
+    <message>
         <source>GBP</source>
         <translation>GBP</translation>
+    </message>
+    <message>
+        <source>GTIN</source>
+        <translation>GTIN</translation>
     </message>
     <message>
         <source>Gift card</source>
@@ -720,12 +980,24 @@
         <translation>Gewinnspiel</translation>
     </message>
     <message>
+        <source>Gold</source>
+        <translation>Gold</translation>
+    </message>
+    <message>
+        <source>Google Play address</source>
+        <translation>Adresse bei Google Play</translation>
+    </message>
+    <message>
         <source>Guarantee</source>
         <translation>Garantie</translation>
     </message>
     <message>
         <source>Headline</source>
         <translation>Überschrift</translation>
+    </message>
+    <message>
+        <source>Holiday closure notice</source>
+        <translation>Hinweis auf Betriebsferien</translation>
     </message>
     <message>
         <source>Holiday season</source>
@@ -752,6 +1024,10 @@
         <translation>Wie der Kundenservice erreichbar ist: Telefon, E-Mail, Servicezeiten und eine Kontaktseite.</translation>
     </message>
     <message>
+        <source>How to wash, clean and look after a product.</source>
+        <translation>Wie ein Produkt gewaschen, gereinigt und gepflegt wird.</translation>
+    </message>
+    <message>
         <source>INR</source>
         <translation>INR</translation>
     </message>
@@ -772,6 +1048,10 @@
         <translation>Enthalten</translation>
     </message>
     <message>
+        <source>Ingredients</source>
+        <translation>Zutaten</translation>
+    </message>
+    <message>
         <source>Instagram profile</source>
         <translation>Instagram-Profil</translation>
     </message>
@@ -782,6 +1062,10 @@
     <message>
         <source>Interest rate in percent</source>
         <translation>Zinssatz in Prozent</translation>
+    </message>
+    <message>
+        <source>Investment</source>
+        <translation>Investition</translation>
     </message>
     <message>
         <source>Items free</source>
@@ -798,6 +1082,14 @@
     <message>
         <source>JPY</source>
         <translation>JPY</translation>
+    </message>
+    <message>
+        <source>Job title</source>
+        <translation>Funktion</translation>
+    </message>
+    <message>
+        <source>Key result</source>
+        <translation>Wichtigstes Ergebnis</translation>
     </message>
     <message>
         <source>Large</source>
@@ -840,6 +1132,10 @@
         <translation>Links zu den Profilen der Organisation in sozialen Netzwerken.</translation>
     </message>
     <message>
+        <source>Location</source>
+        <translation>Ort</translation>
+    </message>
+    <message>
         <source>Low stock notice</source>
         <translation>Hinweis auf geringen Bestand</translation>
     </message>
@@ -854,6 +1150,14 @@
     <message>
         <source>Loyalty program</source>
         <translation>Treueprogramm</translation>
+    </message>
+    <message>
+        <source>Manufacturer</source>
+        <translation>Hersteller</translation>
+    </message>
+    <message>
+        <source>Manufacturer part number</source>
+        <translation>Herstellerteilenummer</translation>
     </message>
     <message>
         <source>Marketing consent notice</source>
@@ -874,6 +1178,10 @@
     <message>
         <source>Messaging service</source>
         <translation>Nachrichtendienst</translation>
+    </message>
+    <message>
+        <source>Minimum age</source>
+        <translation>Mindestalter</translation>
     </message>
     <message>
         <source>Minimum order value</source>
@@ -908,6 +1216,10 @@
         <translation>Name</translation>
     </message>
     <message>
+        <source>Net promoter score</source>
+        <translation>Net Promoter Score</translation>
+    </message>
+    <message>
         <source>Networks (separated by ;)</source>
         <translation>Netzwerke (durch ; getrennt)</translation>
     </message>
@@ -932,6 +1244,10 @@
         <translation>Kein Ausweis der Umsatzsteuer nach der Kleinunternehmerregelung</translation>
     </message>
     <message>
+        <source>Number</source>
+        <translation>Zahl</translation>
+    </message>
+    <message>
         <source>Number of installments</source>
         <translation>Anzahl der Raten</translation>
     </message>
@@ -940,12 +1256,24 @@
         <translation>Anzahl der Bewertungen</translation>
     </message>
     <message>
+        <source>Nutrition facts</source>
+        <translation>Nährwerte</translation>
+    </message>
+    <message>
         <source>Offer with countdown</source>
         <translation>Angebot mit Countdown</translation>
     </message>
     <message>
         <source>One feature of a plan, marked as included or not included.</source>
         <translation>Eine Leistung eines Tarifs, als enthalten oder nicht enthalten gekennzeichnet.</translation>
+    </message>
+    <message>
+        <source>One figure that shows trust, such as the number of customers, with a caption.</source>
+        <translation>Eine Zahl, die Vertrauen zeigt, etwa die Zahl der Kunden, mit Beschriftung.</translation>
+    </message>
+    <message>
+        <source>One outstanding feature of a product with image and text.</source>
+        <translation>Ein herausragendes Merkmal eines Produkts mit Bild und Text.</translation>
     </message>
     <message>
         <source>One plan with its price, billing period, features and a button to choose it.</source>
@@ -976,6 +1304,18 @@
         <translation>Bezahlte Partnerschaft</translation>
     </message>
     <message>
+        <source>Partner</source>
+        <translation>Partner</translation>
+    </message>
+    <message>
+        <source>Partner badge</source>
+        <translation>Partnersiegel</translation>
+    </message>
+    <message>
+        <source>Payment details required</source>
+        <translation>Zahlungsdaten erforderlich</translation>
+    </message>
+    <message>
         <source>Payment methods</source>
         <translation>Zahlungsarten</translation>
     </message>
@@ -996,8 +1336,20 @@
         <translation>Pixelfed-Profil</translation>
     </message>
     <message>
+        <source>Plan comparison</source>
+        <translation>Tarifvergleich</translation>
+    </message>
+    <message>
         <source>Plan feature</source>
         <translation>Tarifleistung</translation>
+    </message>
+    <message>
+        <source>Platform</source>
+        <translation>Plattform</translation>
+    </message>
+    <message>
+        <source>Platinum</source>
+        <translation>Platin</translation>
     </message>
     <message>
         <source>Points</source>
@@ -1012,6 +1364,14 @@
         <translation>Vorbestellhinweis</translation>
     </message>
     <message>
+        <source>Press mentions</source>
+        <translation>Pressestimmen</translation>
+    </message>
+    <message>
+        <source>Press quote</source>
+        <translation>Pressezitat</translation>
+    </message>
+    <message>
         <source>Previous price</source>
         <translation>Vorheriger Preis</translation>
     </message>
@@ -1020,12 +1380,20 @@
         <translation>Preis</translation>
     </message>
     <message>
+        <source>Price change notice</source>
+        <translation>Hinweis auf Preisänderung</translation>
+    </message>
+    <message>
         <source>Price drop alert</source>
         <translation>Preisalarm</translation>
     </message>
     <message>
         <source>Price from</source>
         <translation>Preis ab</translation>
+    </message>
+    <message>
+        <source>Price match promise</source>
+        <translation>Tiefpreisgarantie</translation>
     </message>
     <message>
         <source>Price range</source>
@@ -1038,6 +1406,10 @@
     <message>
         <source>Price up to</source>
         <translation>Preis bis</translation>
+    </message>
+    <message>
+        <source>Prices that fall with the quantity ordered, as a table.</source>
+        <translation>Preise, die mit der bestellten Menge sinken, als Tabelle.</translation>
     </message>
     <message>
         <source>Pricing plan</source>
@@ -1060,12 +1432,24 @@
         <translation>Produktmerkmal</translation>
     </message>
     <message>
+        <source>Product bundle</source>
+        <translation>Produktpaket</translation>
+    </message>
+    <message>
         <source>Product card</source>
         <translation>Produktkarte</translation>
     </message>
     <message>
         <source>Product features</source>
         <translation>Produktmerkmale</translation>
+    </message>
+    <message>
+        <source>Product highlight</source>
+        <translation>Produkthighlight</translation>
+    </message>
+    <message>
+        <source>Product identifiers</source>
+        <translation>Produktkennungen</translation>
     </message>
     <message>
         <source>Product link</source>
@@ -1084,12 +1468,28 @@
         <translation>Produktbewertung</translation>
     </message>
     <message>
+        <source>Product recall notice</source>
+        <translation>Produktrückruf</translation>
+    </message>
+    <message>
         <source>Product reviews</source>
         <translation>Produktbewertungen</translation>
     </message>
     <message>
+        <source>Product safety information</source>
+        <translation>Produktsicherheitsinformationen</translation>
+    </message>
+    <message>
         <source>Product specifications</source>
         <translation>Technische Daten</translation>
+    </message>
+    <message>
+        <source>Product variants</source>
+        <translation>Produktvarianten</translation>
+    </message>
+    <message>
+        <source>Products that go with the one shown, such as accessories.</source>
+        <translation>Produkte, die zum gezeigten passen, etwa Zubehör.</translation>
     </message>
     <message>
         <source>Promo code</source>
@@ -1112,6 +1512,10 @@
         <translation>Vor- und Nachteile</translation>
     </message>
     <message>
+        <source>Protein in g</source>
+        <translation>Eiweiß in g</translation>
+    </message>
+    <message>
         <source>Quantity</source>
         <translation>Menge</translation>
     </message>
@@ -1120,12 +1524,20 @@
         <translation>Frage</translation>
     </message>
     <message>
+        <source>Quote</source>
+        <translation>Zitat</translation>
+    </message>
+    <message>
         <source>Quote request</source>
         <translation>Angebotsanfrage</translation>
     </message>
     <message>
         <source>Rating out of 5</source>
         <translation>Bewertung von 5</translation>
+    </message>
+    <message>
+        <source>Rating platform badge</source>
+        <translation>Bewertungsplattform-Siegel</translation>
     </message>
     <message>
         <source>Recommended</source>
@@ -1142,6 +1554,26 @@
     <message>
         <source>Region</source>
         <translation>Region</translation>
+    </message>
+    <message>
+        <source>Related products</source>
+        <translation>Passende Produkte</translation>
+    </message>
+    <message>
+        <source>Rental offer</source>
+        <translation>Mietangebot</translation>
+    </message>
+    <message>
+        <source>Responses</source>
+        <translation>Antworten</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>Ertrag</translation>
+    </message>
+    <message>
+        <source>Return on investment calculator</source>
+        <translation>Renditerechner</translation>
     </message>
     <message>
         <source>Return policy</source>
@@ -1184,12 +1616,24 @@
         <translation>Angebotspreis</translation>
     </message>
     <message>
+        <source>Salt in g</source>
+        <translation>Salz in g</translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <translation>Wert</translation>
+    </message>
+    <message>
         <source>Season or occasion</source>
         <translation>Saison oder Anlass</translation>
     </message>
     <message>
         <source>Seasonal promotion</source>
         <translation>Saisonaktion</translation>
+    </message>
+    <message>
+        <source>Seats available</source>
+        <translation>Freie Plätze</translation>
     </message>
     <message>
         <source>Second button text</source>
@@ -1220,8 +1664,20 @@
         <translation>Absenderadresse</translation>
     </message>
     <message>
+        <source>Serving size</source>
+        <translation>Portionsgröße</translation>
+    </message>
+    <message>
+        <source>Several products sold together at one price, with the saving.</source>
+        <translation>Mehrere Produkte zusammen zu einem Preis, mit der Ersparnis.</translation>
+    </message>
+    <message>
         <source>Several testimonials side by side that the reader scrolls through.</source>
         <translation>Mehrere Kundenstimmen nebeneinander, durch die der Leser blättert.</translation>
+    </message>
+    <message>
+        <source>Shipping delay notice</source>
+        <translation>Hinweis auf Lieferverzögerung</translation>
     </message>
     <message>
         <source>Shipping information</source>
@@ -1240,8 +1696,16 @@
         <translation>Signal</translation>
     </message>
     <message>
+        <source>Silver</source>
+        <translation>Silber</translation>
+    </message>
+    <message>
         <source>Size</source>
         <translation>Größe</translation>
+    </message>
+    <message>
+        <source>Size guide</source>
+        <translation>Größentabelle</translation>
     </message>
     <message>
         <source>Small</source>
@@ -1252,8 +1716,24 @@
         <translation>Folgen-Links</translation>
     </message>
     <message>
+        <source>Social proof figure</source>
+        <translation>Vertrauenszahl</translation>
+    </message>
+    <message>
         <source>Social share links</source>
         <translation>Teilen-Links</translation>
+    </message>
+    <message>
+        <source>Software license offer</source>
+        <translation>Softwarelizenz-Angebot</translation>
+    </message>
+    <message>
+        <source>Something to rent with its price per day, week or month and the deposit.</source>
+        <translation>Etwas zum Mieten mit Preis pro Tag, Woche oder Monat und Kaution.</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Quelle</translation>
     </message>
     <message>
         <source>Specification comparison</source>
@@ -1280,8 +1760,20 @@
         <translation>Lagerstatus</translation>
     </message>
     <message>
+        <source>Store hours</source>
+        <translation>Öffnungszeiten des Geschäfts</translation>
+    </message>
+    <message>
+        <source>Store location</source>
+        <translation>Standort des Geschäfts</translation>
+    </message>
+    <message>
         <source>Student discount</source>
         <translation>Studierendenrabatt</translation>
+    </message>
+    <message>
+        <source>Subscription offer</source>
+        <translation>Abo-Angebot</translation>
     </message>
     <message>
         <source>Subscription preferences link</source>
@@ -1292,12 +1784,24 @@
         <translation>Untertitel</translation>
     </message>
     <message>
+        <source>Suffix</source>
+        <translation>Zusatz</translation>
+    </message>
+    <message>
+        <source>Sugar in g</source>
+        <translation>Zucker in g</translation>
+    </message>
+    <message>
         <source>Summer</source>
         <translation>Sommer</translation>
     </message>
     <message>
         <source>Survey invitation</source>
         <translation>Umfrageeinladung</translation>
+    </message>
+    <message>
+        <source>Sustainability label</source>
+        <translation>Nachhaltigkeitssiegel</translation>
     </message>
     <message>
         <source>Telegram</source>
@@ -1336,8 +1840,20 @@
         <translation>Text zum Teilen</translation>
     </message>
     <message>
+        <source>The EU energy efficiency class of a product with a link to the product data sheet.</source>
+        <translation>Die EU-Energieeffizienzklasse eines Produkts mit Link zum Produktdatenblatt.</translation>
+    </message>
+    <message>
         <source>The advantages and disadvantages of a product or option in two lists.</source>
         <translation>Die Vor- und Nachteile eines Produkts oder einer Option in zwei Listen.</translation>
+    </message>
+    <message>
+        <source>The allergens a food contains, from the 14 that must be declared.</source>
+        <translation>Die Allergene eines Lebensmittels, aus den 14 kennzeichnungspflichtigen.</translation>
+    </message>
+    <message>
+        <source>The article number, GTIN and manufacturer part number of a product, inside a sentence.</source>
+        <translation>Artikelnummer, GTIN und Herstellerteilenummer eines Produkts im Satz.</translation>
     </message>
     <message>
         <source>The average rating and number of reviews, with room for a breakdown and a link to all reviews.</source>
@@ -1346,6 +1862,14 @@
     <message>
         <source>The average rating of a product with the number of reviews and a link to them.</source>
         <translation>Die durchschnittliche Bewertung eines Produkts mit der Zahl der Bewertungen und einem Link dazu.</translation>
+    </message>
+    <message>
+        <source>The certifications and standards a company or product meets.</source>
+        <translation>Die Zertifizierungen und Normen, die ein Unternehmen oder Produkt erfüllt.</translation>
+    </message>
+    <message>
+        <source>The colors, sizes or versions in which a product is available.</source>
+        <translation>Die Farben, Größen oder Ausführungen, in denen ein Produkt erhältlich ist.</translation>
     </message>
     <message>
         <source>The consent text next to a sign-up form: what the reader agrees to and how to withdraw consent.</source>
@@ -1372,12 +1896,36 @@
         <translation>Der Link oben in einem Newsletter zu seiner Webversion.</translation>
     </message>
     <message>
+        <source>The list of ingredients of a food or cosmetic product.</source>
+        <translation>Die Zutatenliste eines Lebensmittels oder Kosmetikprodukts.</translation>
+    </message>
+    <message>
         <source>The lowest price of the last 30 days before a price reduction, as EU price rules require.</source>
         <translation>Der niedrigste Preis der letzten 30 Tage vor einer Preissenkung, wie es die EU-Preisregeln verlangen.</translation>
     </message>
     <message>
+        <source>The main promise of a product or company in a headline, a short text and a button.</source>
+        <translation>Das zentrale Versprechen eines Produkts oder Unternehmens in Überschrift, kurzem Text und Schaltfläche.</translation>
+    </message>
+    <message>
+        <source>The manufacturer, its address and contact, and the safety warnings of a product, as EU product safety rules require.</source>
+        <translation>Hersteller, Anschrift und Kontakt sowie die Sicherheitshinweise eines Produkts, wie es die EU-Produktsicherheitsregeln verlangen.</translation>
+    </message>
+    <message>
         <source>The minimum order value of the shop inside a sentence.</source>
         <translation>Der Mindestbestellwert des Shops im Satz.</translation>
+    </message>
+    <message>
+        <source>The net promoter score of a company with the number of responses and the date.</source>
+        <translation>Der Net Promoter Score eines Unternehmens mit Zahl der Antworten und Datum.</translation>
+    </message>
+    <message>
+        <source>The nutrition values of a food per 100 g or per serving.</source>
+        <translation>Die Nährwerte eines Lebensmittels je 100 g oder je Portion.</translation>
+    </message>
+    <message>
+        <source>The opening hours of a store, with a note on holidays.</source>
+        <translation>Die Öffnungszeiten eines Geschäfts, mit einem Hinweis zu Feiertagen.</translation>
     </message>
     <message>
         <source>The payment methods the shop accepts, as a list of names.</source>
@@ -1390,6 +1938,14 @@
     <message>
         <source>The price per unit of measure, such as per kilogram or litre, as price rules require.</source>
         <translation>Der Preis je Mengeneinheit, etwa je Kilogramm oder Liter, wie es die Preisangabenregeln verlangen.</translation>
+    </message>
+    <message>
+        <source>The rating on a review platform, as text with a link, without a widget of the platform.</source>
+        <translation>Die Bewertung auf einer Bewertungsplattform, als Text mit Link, ohne Widget der Plattform.</translation>
+    </message>
+    <message>
+        <source>The story of a brand: where it comes from and what it stands for.</source>
+        <translation>Die Geschichte einer Marke: woher sie kommt und wofür sie steht.</translation>
     </message>
     <message>
         <source>The technical data of a product, as a table or a list.</source>
@@ -1424,6 +1980,22 @@
         <translation>Dieser Text enthält Affiliate-Links</translation>
     </message>
     <message>
+        <source>Ticket offer</source>
+        <translation>Ticketangebot</translation>
+    </message>
+    <message>
+        <source>Tickets for an event with date, place, price, availability and a link to buy.</source>
+        <translation>Tickets für eine Veranstaltung mit Datum, Ort, Preis, Verfügbarkeit und Kauflink.</translation>
+    </message>
+    <message>
+        <source>Tier</source>
+        <translation>Stufe</translation>
+    </message>
+    <message>
+        <source>Tiered pricing</source>
+        <translation>Staffelpreise</translation>
+    </message>
+    <message>
         <source>Time</source>
         <translation>Uhrzeit</translation>
     </message>
@@ -1434,6 +2006,10 @@
     <message>
         <source>Trade-in offer</source>
         <translation>Inzahlungnahme</translation>
+    </message>
+    <message>
+        <source>Trial days</source>
+        <translation>Testtage</translation>
     </message>
     <message>
         <source>Trust badge</source>
@@ -1464,6 +2040,10 @@
         <translation>Abmeldehinweis</translation>
     </message>
     <message>
+        <source>Upgrade offer</source>
+        <translation>Upgrade-Angebot</translation>
+    </message>
+    <message>
         <source>User name</source>
         <translation>Benutzername</translation>
     </message>
@@ -1480,8 +2060,16 @@
         <translation>Gültig bis</translation>
     </message>
     <message>
+        <source>Value proposition</source>
+        <translation>Nutzenversprechen</translation>
+    </message>
+    <message>
         <source>Verified shop</source>
         <translation>Geprüfter Shop</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
     </message>
     <message>
         <source>View in browser link</source>
@@ -1508,12 +2096,24 @@
         <translation>WhatsApp</translation>
     </message>
     <message>
+        <source>Where a product was made, inside a sentence.</source>
+        <translation>Wo ein Produkt hergestellt wurde, im Satz.</translation>
+    </message>
+    <message>
+        <source>Where the shop delivers, inside a notice.</source>
+        <translation>Wohin der Shop liefert, als Hinweis.</translation>
+    </message>
+    <message>
         <source>Whether a product is in stock, on pre-order or sold out, and from when it is available.</source>
         <translation>Ob ein Produkt auf Lager, vorbestellbar oder ausverkauft ist, und ab wann es verfügbar ist.</translation>
     </message>
     <message>
         <source>Winter</source>
         <translation>Winter</translation>
+    </message>
+    <message>
+        <source>Year</source>
+        <translation>Jahr</translation>
     </message>
     <message>
         <source>Years</source>
