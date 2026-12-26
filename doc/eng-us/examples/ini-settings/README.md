@@ -54,7 +54,7 @@ Every shipped INI file of the kernel and the bundled extensions, one page per bl
 | [file.ini](file/README.md) | kernel | 8 |
 | [graphql.ini](graphql/README.md) | kernel | 4 |
 | [httpcache.ini](httpcache/README.md) | kernel | 2 |
-| [i18n.ini](i18n/README.md) | kernel | 2 |
+| [i18n.ini](i18n/README.md) | kernel | 3 |
 | [icon.ini](icon/README.md) | kernel | 3 |
 | [image.ini](image/README.md) | kernel | 23 |
 | [ini.ini](ini/README.md) | kernel | 1 |

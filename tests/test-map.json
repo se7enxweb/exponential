@@ -1337,6 +1337,18 @@
       "tests/tests/lib/ezi18n/eZTranslationCacheLocaleTest.php",
       "tests/tests/lib/ezi18n/eZTranslationCacheHardeningTest.php"
     ],
+    "kernel/classes/i18n/expi18ndraft*": [
+      "tests/tests/kernel/classes/i18n/expI18nDraftTest.php"
+    ],
+    "kernel/private/classes/commands/expi18ndraft.php": [
+      "tests/tests/kernel/classes/i18n/expI18nDraftTest.php"
+    ],
+    "bin/php/expi18ndraft.php": [
+      "tests/tests/kernel/classes/i18n/expI18nDraftTest.php"
+    ],
+    "share/translations/glossary.json": [
+      "tests/tests/kernel/classes/i18n/expI18nDraftTest.php"
+    ],
     "kernel/classes/i18n/*": [
       "tests/tests/kernel/classes/i18n/expI18nFallbackReportTest.php",
       "tests/tests/kernel/classes/uiswitch/expUISwitchLanguageCatalogueScanTest.php"

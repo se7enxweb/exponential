@@ -1,0 +1,40 @@
+{
+    "_about": "The shared glossary of ./console exp:i18n:draft (doc/eng-us/translation-drafts.md). 'keep': terms no language translates, with the reason; a translation that drops one fails the check. 'terms': English terms with a note that says what they mean, for every language; the word a language uses for them belongs in its GUIDE.md (section Glossary), which binds the kernel, the extensions and the help, and takes precedence.",
+    "keep": {
+        "Exponential": "the product name",
+        "Exponential Layouts": "the product name of the page layouts",
+        "Exponential Intelligence": "the product name of the AI assistant",
+        "ezxml": "the stored XML format of rich text",
+        "schema.org": "the vocabulary of structured data",
+        "JSON-LD": "a format",
+        "JSON": "a format",
+        "CSV": "a format",
+        "HTML": "a format",
+        "URL": "an acronym every language keeps",
+        "API": "an acronym every language keeps",
+        "RSS": "a format",
+        "PDF": "a format",
+        "SVG": "a format",
+        "YouTube": "a product name",
+        "Vimeo": "a product name",
+        "OpenStreetMap": "a product name",
+        "WCAG": "the name of the accessibility standard"
+    },
+    "terms": {
+        "custom tag": "an element an editor inserts into rich text (a box, a video, a price table). Use the language's word of 'tag (HTML/XML)' from GUIDE.md with 'custom', but without the words HTML or XML; never the keyword tag of eztags",
+        "tag": "in a custom tag's label or help: the custom tag (an element of rich text), not a keyword tag",
+        "attribute": "a setting of a custom tag that the editor fills in (its title, its color); the same word as the attribute of a content class in GUIDE.md",
+        "family": "a group of related custom tags in the catalog (layout and text, media, data, commerce)",
+        "preset": "a saved set of attribute values a custom tag can be inserted with",
+        "consent": "the visitor's agreement before third-party content (a video, a map) is loaded",
+        "facade": "the placeholder shown instead of third-party content until the visitor agrees",
+        "catalog": "the searchable list of custom tags in the editor and in Setup",
+        "embed": "content shown from another site (a video, a post, a map)",
+        "fallback": "what is shown where the tag cannot be shown as such (in an e-mail, without JavaScript)",
+        "rich text": "the formatted text field an editor writes in",
+        "newsletter": "the e-mail newsletter",
+        "design token": "a named value of a design (a color, a spacing) that styles follow",
+        "dark mode": "the dark color scheme",
+        "alternative text": "the text that describes an image for people who cannot see it"
+    }
+}
