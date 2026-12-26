@@ -37,9 +37,7 @@ class Expcustomtagstrings extends \Exponential\Runnable\Command
             $this->cli()->output( rtrim( $json ) );
         else
         {
-            if ( !is_dir( dirname( $output ) ) )
-                mkdir( dirname( $output ), 0777, true );
-            if ( file_put_contents( $output, $json ) === false )
+            if ( ( !is_dir( dirname( $output ) ) && !\eZDir::mkdir( dirname( $output ), false, true ) ) || file_put_contents( $output, $json ) === false )
             {
                 $this->cli()->error( 'FAIL cannot write ' . $output );
                 $this->shutdown( 1 );

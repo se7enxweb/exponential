@@ -3780,6 +3780,7 @@
     "funktionen/6.0/cronjobs-pausieren.md": "features/6.0/cronjob-pause.md",
     "funktionen/6.0/custom-tag-bibliothek.md": "features/6.0/custom-tag-library.md",
     "funktionen/6.0/custom-tag-editoren.md": "features/6.0/custom-tag-editors.md",
+    "funktionen/6.0/custom-tag-galerie.md": "features/6.0/custom-tag-gallery.md",
     "funktionen/6.0/dateikonsistenzpruefung.md": "features/6.0/file-consistency-check.md",
     "funktionen/6.0/datentabellen.md": "features/6.0/data-tables.md",
     "funktionen/6.0/db2-datenbanktreiber.md": "features/6.0/db2-database-driver.md",

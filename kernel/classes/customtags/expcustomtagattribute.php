@@ -59,7 +59,7 @@ class expCustomTagAttribute
     public function __construct( $name, array $spec = array() )
     {
         $this->name = (string)$name;
-        $type = isset( $spec['type'] ) ? strtolower( trim( (string)$spec['type'] ) ) : 'text';
+        $type = isset( $spec['type'] ) ? expCustomTagEscaper::lower( trim( (string)$spec['type'] ) ) : 'text';
         $this->type = in_array( $type, self::TYPES, true ) || self::typeHandler( $type ) !== null ? $type : 'text';
         $this->required = !empty( $spec['required'] );
         $this->default = isset( $spec['default'] ) && $spec['default'] !== '' ? (string)$spec['default'] : null;
@@ -67,8 +67,8 @@ class expCustomTagAttribute
         $this->max = isset( $spec['max'] ) && is_numeric( $spec['max'] ) ? (float)$spec['max'] : null;
         $this->options = isset( $spec['options'] ) ? array_values( array_map( 'strval', (array)$spec['options'] ) ) : array();
         $this->pattern = isset( $spec['pattern'] ) ? (string)$spec['pattern'] : '';
-        $this->schemes = isset( $spec['schemes'] ) ? array_values( array_map( 'strtolower', (array)$spec['schemes'] ) ) : array();
-        $this->label = isset( $spec['label'] ) && $spec['label'] !== '' ? (string)$spec['label'] : ucfirst( str_replace( '_', ' ', $this->name ) );
+        $this->schemes = isset( $spec['schemes'] ) ? array_values( array_map( array( 'expCustomTagEscaper', 'lower' ), (array)$spec['schemes'] ) ) : array();
+        $this->label = isset( $spec['label'] ) && $spec['label'] !== '' ? (string)$spec['label'] : expCustomTagEscaper::upperFirst( str_replace( '_', ' ', $this->name ) );
         $this->optionLabels = isset( $spec['option_labels'] ) ? array_map( 'strval', (array)$spec['option_labels'] ) : array();
     }
 
@@ -176,7 +176,7 @@ class expCustomTagAttribute
                     return $this->message( "The attribute '%name' must be at most %value.", array( '%value' => self::number( $this->max ) ) );
                 return null;
             case 'boolean':
-                return in_array( strtolower( trim( $value ) ), array( 'true', 'false', '1', '0', 'yes', 'no', 'on', 'off' ), true )
+                return in_array( expCustomTagEscaper::lower( trim( $value ) ), array( 'true', 'false', '1', '0', 'yes', 'no', 'on', 'off' ), true )
                     ? null : $this->message( "The attribute '%name' must be true or false." );
             case 'select':
                 return in_array( $value, $this->options, true ) ? null
@@ -241,7 +241,7 @@ class expCustomTagAttribute
                 $number = trim( $value );
                 return preg_match( '/^-?[0-9]+$/', $number ) ? (int)$number : (float)$number;
             case 'boolean':
-                return in_array( strtolower( trim( $value ) ), array( 'true', '1', 'yes', 'on' ), true );
+                return in_array( expCustomTagEscaper::lower( trim( $value ) ), array( 'true', '1', 'yes', 'on' ), true );
             case 'node':
             case 'image':
                 return (int)trim( $value );
