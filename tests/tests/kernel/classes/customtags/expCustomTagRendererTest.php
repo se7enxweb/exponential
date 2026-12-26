@@ -13,6 +13,7 @@
  *  CT-07  a stored alias renders through its tag with its old attribute names; the schema accepts it on input
  *  CT-08  input: a nesting rule broken is reported; tags that are not library tags pass unchanged
  *  CT-09  the output context: siteaccess setting, push/pop, run()
+ *  CT-11  the values input validation sees in every input form (custom:, simplified, the online editor's)
  *  CT-10  45,000 listed tags: Schema['custom']['customAttributes'] is the same full array as before, from the cache
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -321,5 +322,20 @@ class expCustomTagRendererTest extends eZXMLTextTestCase
         {
             $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', $saved );
         }
+    }
+
+    /** CT-11: the values validation sees: custom:x, x of the simplified input, the online editor's customattributes */
+    public function testGivenValuesOfEveryInputForm()
+    {
+        $dom = new DOMDocument();
+        $element = $dom->createElement( 'custom' );
+        $element->setAttribute( 'name', 'video_player' );
+        $element->setAttribute( 'customattributes', 'url|https://youtu.be/xattribute_separationtitle|A|Battribute_separationstart|5' );
+        $element->setAttribute( 'title', 'plain' );
+        $element->setAttribute( 'children_required', '1' );
+        $parser = new eZSimplifiedXMLInputParser( 0 );
+        $this->assertSame( array( 'title' => 'plain', 'url' => 'https://youtu.be/x', 'start' => '5' ), $parser->customTagGivenValues( $element ) );
+        $element->setAttributeNS( 'http://ez.no/namespaces/ezpublish3/custom/', 'custom:title', 'namespaced' );
+        $this->assertSame( 'namespaced', $parser->customTagGivenValues( $element )['title'] );
     }
 }

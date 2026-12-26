@@ -1077,6 +1077,44 @@ class eZXMLInputParser
      * @param DOMElement $element a custom element
      * @return bool false when the element was removed
      */
+    /**
+     * The attribute values a custom tag element was given, before the attributes are processed: custom:title, or
+     * title as the simplified XML input writes it, and the online editor's customattributes
+     * ("title|Valueattribute_separationopen|true"), which eZOEInputParser turns into custom: attributes later.
+     *
+     * @param DOMElement $element
+     * @return array name => value
+     */
+    function customTagGivenValues( $element )
+    {
+        $values = array();
+        foreach ( $element->attributes as $attribute )
+        {
+            if ( $attribute->prefix === 'custom' )
+                $values[$attribute->localName] = $attribute->value;
+        }
+        foreach ( $element->attributes as $attribute )
+        {
+            if ( $attribute->prefix !== '' || array_key_exists( $attribute->nodeName, $values )
+                 || in_array( $attribute->nodeName, array( 'name', 'align', 'class', 'id', 'inline', 'children_required', 'customattributes' ), true ) )
+                continue;
+            $values[$attribute->nodeName] = $attribute->value;
+        }
+        $editor = $element->getAttribute( 'customattributes' );
+        if ( $editor !== '' )
+        {
+            foreach ( explode( 'attribute_separation', $editor ) as $pair )
+            {
+                if ( strpos( $pair, '|' ) === false )
+                    continue;
+                list( $attributeName, $value ) = explode( '|', $pair, 2 );
+                if ( $attributeName !== '' && !array_key_exists( $attributeName, $values ) )
+                    $values[$attributeName] = $value;
+            }
+        }
+        return $values;
+    }
+
     function processCustomTagLibraryRules( $element )
     {
         $name = $element->getAttribute( 'name' );
@@ -1094,17 +1132,7 @@ class eZXMLInputParser
             $element->parentNode->removeChild( $element );
             return false;
         }
-        // the values as given (custom:title, or title before the attributes are processed), checked by their types
-        $values = array();
-        foreach ( $element->attributes as $attribute )
-        {
-            if ( $attribute->prefix === 'custom' )
-                $values[$attribute->localName] = $attribute->value;
-            else if ( $attribute->prefix === '' && !in_array( $attribute->nodeName, array( 'name', 'align', 'class', 'id', 'inline', 'children_required' ), true )
-                      && !array_key_exists( $attribute->nodeName, $values ) )
-                $values[$attribute->nodeName] = $attribute->value;
-        }
-        $values = $definition->storedValues( $values );
+        $values = $definition->storedValues( $this->customTagGivenValues( $element ) );
         foreach ( $definition->attributes() as $attributeName => $attribute )
         {
             $message = $attribute->validate( isset( $values[$attributeName] ) ? $values[$attributeName] : null );
