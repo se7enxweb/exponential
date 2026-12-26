@@ -178,6 +178,15 @@ class eZCache
                                        'path' => 'var/cache/ini',
                                        'function' => array( 'eZCache', 'clearGlobalINICache' ),
                                        'purge-function' => array( 'eZCache', 'clearGlobalINICache' ) ),
+                                // The compiled custom tag cache (var/cache/customtags, expCustomTagRegistry): rebuilt
+                                // by itself when content.ini changes; tagged ini so it goes with the settings
+                                array( 'name' => ezpI18n::tr( 'kernel/cache', 'Custom tag cache' ),
+                                       'id' => 'customtags',
+                                       'tag' => array( 'ini' ),
+                                       'enabled' => true,
+                                       'path' => 'var/cache/customtags',
+                                       'function' => array( 'expCustomTagRegistry', 'clearCache' ),
+                                       'purge-function' => array( 'expCustomTagRegistry', 'clearCache' ) ),
                                 array( 'name' => ezpI18n::tr( 'kernel/cache', 'INI cache' ),
                                        'id' => 'ini',
                                        'tag' => array( 'ini' ),

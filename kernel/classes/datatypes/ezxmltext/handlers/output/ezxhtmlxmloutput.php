@@ -572,8 +572,23 @@ class eZXHTMLXMLOutput extends eZXMLOutputHandler
             eZDebug::writeWarning( "Custom tag without a valid name is not rendered", 'XML output handler: custom' );
             return array( 'no_render' => true );
         }
+        // A library tag (or a stored alias of one) gets its typed, escaped $customtag variable and the template of
+        // the output context; any other tag is rendered exactly as before (expCustomTagRenderer)
+        $library = expCustomTagRenderer::prepare( $name, $attributes, $element, $this->CustomTagState, null, $this->customTagContext() );
+        if ( $library !== null )
+            return $library;
         $ret = array( 'template_name' => $name );
         return $ret;
+    }
+
+    /**
+     * The output context of library custom tags (expCustomTagContext) for this handler.
+     *
+     * @return string
+     */
+    function customTagContext()
+    {
+        return expCustomTagContext::current();
     }
 
     // Render handlers
@@ -790,6 +805,13 @@ class eZXHTMLXMLOutput extends eZXMLOutputHandler
     protected $SectionLevelStack = array();
 
     public $RenderParagraphInTableCells = true;
+
+    /**
+     * What library custom tags of this text share: the scripts and style sheets linked so far and the ids handed
+     * out (expCustomTagRenderer::prepare()).
+     * @var array
+     */
+    public $CustomTagState = array();
 }
 
 ?>

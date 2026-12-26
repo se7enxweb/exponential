@@ -1069,6 +1069,105 @@ class eZXMLInputParser
         }
     }
 
+    /**
+     * The rules a library custom tag (expCustomTagRegistry) adds when text is stored: a trusted tag (one that writes
+     * raw HTML) is removed unless the user has customtag/trusted for it, and a child its definition does not allow
+     * (Contains=, AllowedChildren[]) is reported. Any other custom tag passes unchanged.
+     *
+     * @param DOMElement $element a custom element
+     * @return bool false when the element was removed
+     */
+    function processCustomTagLibraryRules( $element )
+    {
+        $name = $element->getAttribute( 'name' );
+        $registry = expCustomTagRegistry::instance();
+        $definition = $registry->resolve( $name );
+        if ( !$definition || !$definition->isLibrary() )
+        {
+            return true;
+        }
+        if ( !$registry->mayStore( $name ) )
+        {
+            $this->handleError( self::ERROR_SCHEMA,
+                                ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' may only be used with the permission for trusted custom tags.",
+                                false, array( $name ) ) );
+            $element->parentNode->removeChild( $element );
+            return false;
+        }
+        // the values as given (custom:title, or title before the attributes are processed), checked by their types
+        $values = array();
+        foreach ( $element->attributes as $attribute )
+        {
+            if ( $attribute->prefix === 'custom' )
+                $values[$attribute->localName] = $attribute->value;
+            else if ( $attribute->prefix === '' && !in_array( $attribute->nodeName, array( 'name', 'align', 'class', 'id', 'inline', 'children_required' ), true )
+                      && !array_key_exists( $attribute->nodeName, $values ) )
+                $values[$attribute->nodeName] = $attribute->value;
+        }
+        $values = $definition->storedValues( $values );
+        foreach ( $definition->attributes() as $attributeName => $attribute )
+        {
+            $message = $attribute->validate( isset( $values[$attributeName] ) ? $values[$attributeName] : null );
+            if ( $message !== null )
+            {
+                $this->handleError( self::ERROR_DATA,
+                                    ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1': %2", false, array( $name, $message ) ) );
+            }
+        }
+
+        $problem = $this->customTagNestingProblem( $element, $definition, $registry );
+        if ( $problem !== null )
+        {
+            $this->handleError( self::ERROR_SCHEMA,
+                                ezpI18n::tr( 'kernel/classes/datatypes/ezxmltext', "Custom tag '%1' may not contain '%2'.",
+                                false, array( $name, $problem ) ) );
+        }
+        return true;
+    }
+
+    /**
+     * The first child a library tag may not hold, or null. Paragraphs and lines the parser wraps content in are
+     * looked through; a nested custom tag is checked by its name and not looked into.
+     *
+     * @param DOMElement $element
+     * @param expCustomTagDefinition $definition
+     * @param expCustomTagRegistry $registry
+     * @return string|null the child as element name, #text or custom:<tag>
+     */
+    protected function customTagNestingProblem( $element, $definition, $registry )
+    {
+        foreach ( $element->childNodes as $child )
+        {
+            if ( $child instanceof DOMText )
+            {
+                if ( trim( $child->textContent ) !== '' && !$definition->mayContain( '#text', true ) )
+                    return '#text';
+                continue;
+            }
+            if ( !$child instanceof DOMElement )
+                continue;
+            if ( $child->nodeName == 'paragraph' || $child->nodeName == 'line' )
+            {
+                $problem = $this->customTagNestingProblem( $child, $definition, $registry );
+                if ( $problem !== null )
+                    return $problem;
+                continue;
+            }
+            if ( $child->nodeName == 'custom' )
+            {
+                $childTag = $registry->canonicalName( $child->getAttribute( 'name' ) );
+                $childName = 'custom:' . ( $childTag !== null ? $childTag : $child->getAttribute( 'name' ) );
+            }
+            else
+            {
+                $childName = $child->nodeName;
+            }
+            if ( !$definition->mayContain( $childName, $this->XMLSchema->isInline( $child ) === true ) )
+                return $childName;
+        }
+        return null;
+    }
+
     // Check if the element is allowed to exist in this document and remove it if not.
     function processBySchemaPresence( $element )
     {
@@ -1085,6 +1184,12 @@ class eZXMLInputParser
                                         false, array( $element->getAttribute( 'name' ) ) ) );
                 }
                 $element = $parent->removeChild( $element );
+                return false;
+            }
+
+            // The rules of library custom tags: trusted tags need their role policy, nesting rules
+            if ( $element->nodeName == 'custom' && !$this->processCustomTagLibraryRules( $element ) )
+            {
                 return false;
             }
 

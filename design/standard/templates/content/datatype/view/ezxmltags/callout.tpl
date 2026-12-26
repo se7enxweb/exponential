@@ -1,0 +1,3 @@
+{* Library tag callout (content.ini [callout]): a highlighted note. The kind (info, tip, warning, danger, success)
+   becomes a class; its colors come from the design's tokens (stylesheets/customtags.css). *}
+<aside class="exp-tag exp-tag-callout exp-tag-callout--{$customtag.attr.variant}" data-exp-tag="callout" role="note"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>{if $customtag.attr.title|ne( '' )}<p class="exp-tag-callout__title" id="{$customtag.id}">{$customtag.attr.title}</p>{/if}<div class="exp-tag-callout__body">{$content}</div></aside>{$customtag.assets}

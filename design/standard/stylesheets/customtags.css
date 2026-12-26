@@ -1,0 +1,148 @@
+/*
+ * The shared style sheet of library custom tags (content.ini [CustomTagSettings] SharedStyleSheets[]), linked by the
+ * first library tag of a text. Colors, radius and spacing come from tokens: a design sets --exp-tag-* (or the
+ * --exp-color-* / --exp-radius tokens they fall back to) and the tags follow it, in light and dark mode. No
+ * per-element styles; a design overrides a tag with its own rules for the exp-tag-<name> class.
+ *
+ * Copyright (C) 1998 - 2026 Exponential Foundation and 7x; GNU General Public License v2.0 (or any later version)
+ */
+:root {
+    --exp-tag-radius: var(--exp-radius, 0.375rem);
+    --exp-tag-space: var(--exp-space, 1rem);
+    --exp-tag-text: var(--exp-color-text, #1f2933);
+    --exp-tag-surface: var(--exp-color-surface, #f4f6f8);
+    --exp-tag-border: var(--exp-color-border, #c5ccd3);
+    --exp-tag-accent: var(--exp-color-accent, #1d4ed8);
+    --exp-tag-neutral: var(--exp-color-neutral, #52606d);
+    --exp-tag-info: var(--exp-color-info, #1d4ed8);
+    --exp-tag-success: var(--exp-color-success, #166534);
+    --exp-tag-warning: var(--exp-color-warning, #92400e);
+    --exp-tag-danger: var(--exp-color-danger, #b91c1c);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --exp-tag-text: var(--exp-color-text, #e4e7eb);
+        --exp-tag-surface: var(--exp-color-surface, #1f2933);
+        --exp-tag-border: var(--exp-color-border, #3e4c59);
+        --exp-tag-accent: var(--exp-color-accent, #93c5fd);
+        --exp-tag-neutral: var(--exp-color-neutral, #cbd2d9);
+        --exp-tag-info: var(--exp-color-info, #93c5fd);
+        --exp-tag-success: var(--exp-color-success, #86efac);
+        --exp-tag-warning: var(--exp-color-warning, #fcd34d);
+        --exp-tag-danger: var(--exp-color-danger, #fca5a5);
+    }
+}
+
+html[data-theme="dark"], html[data-a4-theme="dark"] {
+    --exp-tag-text: var(--exp-color-text, #e4e7eb);
+    --exp-tag-surface: var(--exp-color-surface, #1f2933);
+    --exp-tag-border: var(--exp-color-border, #3e4c59);
+    --exp-tag-accent: var(--exp-color-accent, #93c5fd);
+    --exp-tag-neutral: var(--exp-color-neutral, #cbd2d9);
+    --exp-tag-info: var(--exp-color-info, #93c5fd);
+    --exp-tag-success: var(--exp-color-success, #86efac);
+    --exp-tag-warning: var(--exp-color-warning, #fcd34d);
+    --exp-tag-danger: var(--exp-color-danger, #fca5a5);
+}
+
+.exp-tag {
+    margin: var(--exp-tag-space) 0;
+    color: var(--exp-tag-text);
+}
+
+/* collapsible_section */
+.exp-tag-collapsible {
+    border: 1px solid var(--exp-tag-border);
+    border-radius: var(--exp-tag-radius);
+    background: var(--exp-tag-surface);
+}
+.exp-tag-collapsible__summary {
+    cursor: pointer;
+    padding: calc(var(--exp-tag-space) / 2) var(--exp-tag-space);
+    font-weight: bold;
+}
+.exp-tag-collapsible__summary:focus-visible {
+    outline: 2px solid var(--exp-tag-accent);
+    outline-offset: 2px;
+}
+.exp-tag-collapsible__body {
+    padding: 0 var(--exp-tag-space) var(--exp-tag-space);
+}
+
+/* callout */
+.exp-tag-callout {
+    --exp-tag-callout-color: var(--exp-tag-info);
+    border-left: 0.25rem solid var(--exp-tag-callout-color);
+    border-radius: var(--exp-tag-radius);
+    background: var(--exp-tag-surface);
+    padding: var(--exp-tag-space);
+}
+.exp-tag-callout--tip { --exp-tag-callout-color: var(--exp-tag-accent); }
+.exp-tag-callout--warning { --exp-tag-callout-color: var(--exp-tag-warning); }
+.exp-tag-callout--danger { --exp-tag-callout-color: var(--exp-tag-danger); }
+.exp-tag-callout--success { --exp-tag-callout-color: var(--exp-tag-success); }
+.exp-tag-callout__title {
+    margin: 0 0 calc(var(--exp-tag-space) / 2);
+    font-weight: bold;
+}
+.exp-tag-callout__body > :last-child {
+    margin-bottom: 0;
+}
+
+/* consent facade (video_player and every Consent= tag) */
+.exp-tag-consent__placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(var(--exp-tag-space) / 2);
+    border: 1px solid var(--exp-tag-border);
+    border-radius: var(--exp-tag-radius);
+    background: var(--exp-tag-surface);
+    padding: var(--exp-tag-space);
+    aspect-ratio: 16 / 9;
+    justify-content: center;
+}
+.exp-tag-consent__placeholder--loaded {
+    padding: 0;
+    border: 0;
+}
+.exp-tag-consent__frame {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: var(--exp-tag-radius);
+}
+.exp-tag-consent__load {
+    cursor: pointer;
+    border: 1px solid var(--exp-tag-accent);
+    border-radius: var(--exp-tag-radius);
+    background: transparent;
+    color: var(--exp-tag-accent);
+    padding: calc(var(--exp-tag-space) / 4) var(--exp-tag-space);
+    font: inherit;
+}
+.exp-tag-consent__load:focus-visible,
+.exp-tag-consent__link:focus-visible {
+    outline: 2px solid var(--exp-tag-accent);
+    outline-offset: 2px;
+}
+.exp-tag-consent__caption {
+    margin-top: calc(var(--exp-tag-space) / 2);
+    color: var(--exp-tag-neutral);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .exp-tag,
+    .exp-tag * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media print {
+    .exp-tag-consent__load {
+        display: none;
+    }
+}
