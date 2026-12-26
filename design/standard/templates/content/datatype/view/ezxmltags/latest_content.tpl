@@ -1,0 +1,8 @@
+{* Library tag latest_content (content.ini [latest_content], data family): Lists the newest content anywhere below a folder and its subfolders, such as the latest news of a site.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/latest_content.md). Override per design. *}
+<section class="exp-tag exp-tag-latest-content exp-tag-data exp-tag-data--list{if $customtag.attr.layout|ne( '' )} exp-tag-latest-content--{$customtag.attr.layout}{/if}" data-exp-tag="latest_content"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+{if $customtag.attr.title|ne( '' )}<h3 class="exp-tag-data__title" id="{$customtag.id}">{$customtag.attr.title}</h3>{/if}
+{def $cl_cls=array() $cl_nodes=array() $cl_p=hash()}{foreach $customtag.value.classes|explode( ',' ) as $cl_c}{if $cl_c|trim|ne( '' )}{set $cl_cls=$cl_cls|append( $cl_c|trim )}{/if}{/foreach}{set $cl_p=hash( 'parent_node_id', $customtag.value.node, 'limit', $customtag.value.limit, 'sort_by', array( 'published', false() ), 'main_node_only', true() )}{if $cl_cls|count}{set $cl_p=$cl_p|merge( hash( 'class_filter_type', 'include', 'class_filter_array', $cl_cls ) )}{/if}{if $customtag.value.node}{set $cl_nodes=fetch( 'content', 'tree', $cl_p )}{/if}
+{include uri='design:content/datatype/view/ezxmltags/customtag/data/content_items.tpl' customtag=$customtag nodes=$cl_nodes layout=$customtag.value.layout show_date=$customtag.value.show_date show_intro=$customtag.value.show_intro show_author=$customtag.value.show_author date_field='published'}
+{if $content|trim|ne( '' )}<div class="exp-tag-data__note">{$content}</div>{/if}{undef $cl_cls $cl_nodes $cl_p}
+</section>{$customtag.assets}

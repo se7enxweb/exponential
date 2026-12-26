@@ -1,0 +1,5 @@
+{* Library tag content_count (content.ini [content_count], data family): An inline number of content objects below a folder, such as the number of recipes or open positions.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/content_count.md). Override per design. *}
+<span class="exp-tag exp-tag-content-count exp-tag-data exp-tag-data--inline" data-exp-tag="content_count">
+{def $cl_cls=array() $cl_nodes=array() $cl_p=hash()}{foreach $customtag.value.classes|explode( ',' ) as $cl_c}{if $cl_c|trim|ne( '' )}{set $cl_cls=$cl_cls|append( $cl_c|trim )}{/if}{/foreach}{def $cc_n=0}{set $cl_p=hash( 'parent_node_id', $customtag.value.node, 'main_node_only', true() )}{if $cl_cls|count}{set $cl_p=$cl_p|merge( hash( 'class_filter_type', 'include', 'class_filter_array', $cl_cls ) )}{/if}{if $customtag.value.node}{set $cc_n=fetch( 'content', 'tree_count', $cl_p )}{/if}<span class="exp-tag-data__figure-inline">{$cc_n|wash}</span>{if $customtag.attr.label|ne( '' )} {$customtag.attr.label}{/if}{undef}
+</span>{$customtag.assets}

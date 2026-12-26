@@ -5089,6 +5089,1038 @@
         <translation>UN/CEFACT unit code</translation>
     </message>
     <message>
+        <source>Content list</source>
+        <translation>Content list</translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder, newest first, filtered by content class.</source>
+        <translation>Lists the content below a folder, newest first, filtered by content class.</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Folder</translation>
+    </message>
+    <message>
+        <source>Number of items</source>
+        <translation>Number of items</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Content classes</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>List</translation>
+    </message>
+    <message>
+        <source>Compact list</source>
+        <translation>Compact list</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>Cards</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>Table</translation>
+    </message>
+    <message>
+        <source>Show the date</source>
+        <translation>Show the date</translation>
+    </message>
+    <message>
+        <source>Show the introduction</source>
+        <translation>Show the introduction</translation>
+    </message>
+    <message>
+        <source>Show the author</source>
+        <translation>Show the author</translation>
+    </message>
+    <message>
+        <source>Latest content</source>
+        <translation>Latest content</translation>
+    </message>
+    <message>
+        <source>Lists the newest content anywhere below a folder and its subfolders, such as the latest news of a site.</source>
+        <translation>Lists the newest content anywhere below a folder and its subfolders, such as the latest news of a site.</translation>
+    </message>
+    <message>
+        <source>Recently updated</source>
+        <translation>Recently updated</translation>
+    </message>
+    <message>
+        <source>Lists the content changed most recently below a folder, with the date of the change.</source>
+        <translation>Lists the content changed most recently below a folder, with the date of the change.</translation>
+    </message>
+    <message>
+        <source>Related content</source>
+        <translation>Related content</translation>
+    </message>
+    <message>
+        <source>Lists the content an object links to through its relations, such as further reading chosen by the editor.</source>
+        <translation>Lists the content an object links to through its relations, such as further reading chosen by the editor.</translation>
+    </message>
+    <message>
+        <source>Content</source>
+        <translation>Content</translation>
+    </message>
+    <message>
+        <source>Linked from</source>
+        <translation>Linked from</translation>
+    </message>
+    <message>
+        <source>Lists the content that links to an object, such as every article that mentions a product page.</source>
+        <translation>Lists the content that links to an object, such as every article that mentions a product page.</translation>
+    </message>
+    <message>
+        <source>Popular content</source>
+        <translation>Popular content</translation>
+    </message>
+    <message>
+        <source>Lists the most viewed content of a section of the site, from the view counter.</source>
+        <translation>Lists the most viewed content of a section of the site, from the view counter.</translation>
+    </message>
+    <message>
+        <source>Section folder</source>
+        <translation>Section folder</translation>
+    </message>
+    <message>
+        <source>Section search</source>
+        <translation>Section search</translation>
+    </message>
+    <message>
+        <source>A search field that searches only one section of the site, such as the help pages or a product catalogue.</source>
+        <translation>A search field that searches only one section of the site, such as the help pages or a product catalogue.</translation>
+    </message>
+    <message>
+        <source>Search below</source>
+        <translation>Search below</translation>
+    </message>
+    <message>
+        <source>Placeholder</source>
+        <translation>Placeholder</translation>
+    </message>
+    <message>
+        <source>Keyword index</source>
+        <translation>Keyword index</translation>
+    </message>
+    <message>
+        <source>Lists the keywords used in content, from the keyword field, each linked to the content that carries it.</source>
+        <translation>Lists the keywords used in content, from the keyword field, each linked to the content that carries it.</translation>
+    </message>
+    <message>
+        <source>Below</source>
+        <translation>Below</translation>
+    </message>
+    <message>
+        <source>Starting with</source>
+        <translation>Starting with</translation>
+    </message>
+    <message>
+        <source>Content tree</source>
+        <translation>Content tree</translation>
+    </message>
+    <message>
+        <source>Shows the folders and pages below a node as a nested list, a few levels deep, such as a sitemap of a section.</source>
+        <translation>Shows the folders and pages below a node as a nested list, a few levels deep, such as a sitemap of a section.</translation>
+    </message>
+    <message>
+        <source>Levels</source>
+        <translation>Levels</translation>
+    </message>
+    <message>
+        <source>Archive by month</source>
+        <translation>Archive by month</translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder grouped by the month it was published, such as a blog archive.</source>
+        <translation>Lists the content below a folder grouped by the month it was published, such as a blog archive.</translation>
+    </message>
+    <message>
+        <source>Content field</source>
+        <translation>Content field</translation>
+    </message>
+    <message>
+        <source>Shows one field of another content object, such as the price of a product or the opening hours of an office, so it is kept in one place.</source>
+        <translation>Shows one field of another content object, such as the price of a product or the opening hours of an office, so it is kept in one place.</translation>
+    </message>
+    <message>
+        <source>Field identifier</source>
+        <translation>Field identifier</translation>
+    </message>
+    <message>
+        <source>Author box</source>
+        <translation>Author box</translation>
+    </message>
+    <message>
+        <source>Shows the author of a page with name, picture and short biography, from the user account, and links to their other articles.</source>
+        <translation>Shows the author of a page with name, picture and short biography, from the user account, and links to their other articles.</translation>
+    </message>
+    <message>
+        <source>Author (user)</source>
+        <translation>Author (user)</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Role</translation>
+    </message>
+    <message>
+        <source>States when a page or another content object was last changed, read from the content itself so it is never out of date.</source>
+        <translation>States when a page or another content object was last changed, read from the content itself so it is never out of date.</translation>
+    </message>
+    <message>
+        <source>Available translations</source>
+        <translation>Available translations</translation>
+    </message>
+    <message>
+        <source>Lists the languages a page is available in, each linked to that translation.</source>
+        <translation>Lists the languages a page is available in, each linked to that translation.</translation>
+    </message>
+    <message>
+        <source>Content count</source>
+        <translation>Content count</translation>
+    </message>
+    <message>
+        <source>An inline number of content objects below a folder, such as the number of recipes or open positions.</source>
+        <translation>An inline number of content objects below a folder, such as the number of recipes or open positions.</translation>
+    </message>
+    <message>
+        <source>Content statistics</source>
+        <translation>Content statistics</translation>
+    </message>
+    <message>
+        <source>A table of how many content objects of each class lie below a folder, such as articles, images and files.</source>
+        <translation>A table of how many content objects of each class lie below a folder, such as articles, images and files.</translation>
+    </message>
+    <message>
+        <source>Member list</source>
+        <translation>Member list</translation>
+    </message>
+    <message>
+        <source>Lists the members of a user group, such as the editorial team or a club board, by name.</source>
+        <translation>Lists the members of a user group, such as the editorial team or a club board, by name.</translation>
+    </message>
+    <message>
+        <source>User group</source>
+        <translation>User group</translation>
+    </message>
+    <message>
+        <source>Event list</source>
+        <translation>Event list</translation>
+    </message>
+    <message>
+        <source>Lists the events stored below a folder, such as the dates of a calendar, newest first.</source>
+        <translation>Lists the events stored below a folder, such as the dates of a calendar, newest first.</translation>
+    </message>
+    <message>
+        <source>Calendar folder</source>
+        <translation>Calendar folder</translation>
+    </message>
+    <message>
+        <source>A to Z index</source>
+        <translation>A to Z index</translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder alphabetically under its first letter, such as a lexicon or a staff directory.</source>
+        <translation>Lists the content below a folder alphabetically under its first letter, such as a lexicon or a staff directory.</translation>
+    </message>
+    <message>
+        <source>Comment list</source>
+        <translation>Comment list</translation>
+    </message>
+    <message>
+        <source>Lists the comments stored below a page, oldest first, with author and date.</source>
+        <translation>Lists the comments stored below a page, oldest first, with author and date.</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation>Page</translation>
+    </message>
+    <message>
+        <source>Content of a class</source>
+        <translation>Content of a class</translation>
+    </message>
+    <message>
+        <source>Lists every content object of one class anywhere below a node, such as all products or all locations, by name.</source>
+        <translation>Lists every content object of one class anywhere below a node, such as all products or all locations, by name.</translation>
+    </message>
+    <message>
+        <source>Content class</source>
+        <translation>Content class</translation>
+    </message>
+    <message>
+        <source>Feed list</source>
+        <translation>Feed list</translation>
+    </message>
+    <message>
+        <source>Lists the newest entries of an external RSS or Atom feed, read on the server from an allowed host and cached.</source>
+        <translation>Lists the newest entries of an external RSS or Atom feed, read on the server from an allowed host and cached.</translation>
+    </message>
+    <message>
+        <source>Remote data list</source>
+        <translation>Remote data list</translation>
+    </message>
+    <message>
+        <source>Lists records from an external JSON or CSV source as a list of label and value, read on the server from an allowed host.</source>
+        <translation>Lists records from an external JSON or CSV source as a list of label and value, read on the server from an allowed host.</translation>
+    </message>
+    <message>
+        <source>Value column</source>
+        <translation>Value column</translation>
+    </message>
+    <message>
+        <source>Service status</source>
+        <translation>Service status</translation>
+    </message>
+    <message>
+        <source>Shows whether services are operational, degraded, down or in maintenance, entered by hand or read from an external status source.</source>
+        <translation>Shows whether services are operational, degraded, down or in maintenance, entered by hand or read from an external status source.</translation>
+    </message>
+    <message>
+        <source>Services with status</source>
+        <translation>Services with status</translation>
+    </message>
+    <message>
+        <source>Name column</source>
+        <translation>Name column</translation>
+    </message>
+    <message>
+        <source>Status column</source>
+        <translation>Status column</translation>
+    </message>
+    <message>
+        <source>Remote record</source>
+        <translation>Remote record</translation>
+    </message>
+    <message>
+        <source>Shows the fields of one record from an external JSON source, such as the figures of a public registry entry.</source>
+        <translation>Shows the fields of one record from an external JSON source, such as the figures of a public registry entry.</translation>
+    </message>
+    <message>
+        <source>Fields to show</source>
+        <translation>Fields to show</translation>
+    </message>
+    <message>
+        <source>Labels of the fields</source>
+        <translation>Labels of the fields</translation>
+    </message>
+    <message>
+        <source>Unit conversion</source>
+        <translation>Unit conversion</translation>
+    </message>
+    <message>
+        <source>An inline value with its conversion into another unit, such as 10 km (6.2 mi) or 20 °C (68 °F), computed on the server.</source>
+        <translation>An inline value with its conversion into another unit, such as 10 km (6.2 mi) or 20 °C (68 °F), computed on the server.</translation>
+    </message>
+    <message>
+        <source>Conversion</source>
+        <translation>Conversion</translation>
+    </message>
+    <message>
+        <source>Kilometers to miles</source>
+        <translation>Kilometers to miles</translation>
+    </message>
+    <message>
+        <source>Miles to kilometers</source>
+        <translation>Miles to kilometers</translation>
+    </message>
+    <message>
+        <source>Kilograms to pounds</source>
+        <translation>Kilograms to pounds</translation>
+    </message>
+    <message>
+        <source>Pounds to kilograms</source>
+        <translation>Pounds to kilograms</translation>
+    </message>
+    <message>
+        <source>Celsius to Fahrenheit</source>
+        <translation>Celsius to Fahrenheit</translation>
+    </message>
+    <message>
+        <source>Fahrenheit to Celsius</source>
+        <translation>Fahrenheit to Celsius</translation>
+    </message>
+    <message>
+        <source>Meters to feet</source>
+        <translation>Meters to feet</translation>
+    </message>
+    <message>
+        <source>Feet to meters</source>
+        <translation>Feet to meters</translation>
+    </message>
+    <message>
+        <source>Liters to US gallons</source>
+        <translation>Liters to US gallons</translation>
+    </message>
+    <message>
+        <source>Centimeters to inches</source>
+        <translation>Centimeters to inches</translation>
+    </message>
+    <message>
+        <source>Decimals</source>
+        <translation>Decimals</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Coordinates</translation>
+    </message>
+    <message>
+        <source>An inline latitude and longitude written in degrees, minutes and seconds, linked to a map, marked up as schema.org coordinates.</source>
+        <translation>An inline latitude and longitude written in degrees, minutes and seconds, linked to a map, marked up as schema.org coordinates.</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Latitude</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Longitude</translation>
+    </message>
+    <message>
+        <source>Map link</source>
+        <translation>Map link</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Chemical formula</source>
+        <translation>Chemical formula</translation>
+    </message>
+    <message>
+        <source>An inline chemical formula such as H2O or CO2 with the digits set as subscripts and charges as superscripts.</source>
+        <translation>An inline chemical formula such as H2O or CO2 with the digits set as subscripts and charges as superscripts.</translation>
+    </message>
+    <message>
+        <source>Formula</source>
+        <translation>Formula</translation>
+    </message>
+    <message>
+        <source>Weather report</source>
+        <translation>Weather report</translation>
+    </message>
+    <message>
+        <source>Current weather at a place: condition, temperature, wind, humidity and precipitation, as observed at a time.</source>
+        <translation>Current weather at a place: condition, temperature, wind, humidity and precipitation, as observed at a time.</translation>
+    </message>
+    <message>
+        <source>Sunny</source>
+        <translation>Sunny</translation>
+    </message>
+    <message>
+        <source>Partly cloudy</source>
+        <translation>Partly cloudy</translation>
+    </message>
+    <message>
+        <source>Cloudy</source>
+        <translation>Cloudy</translation>
+    </message>
+    <message>
+        <source>Rain</source>
+        <translation>Rain</translation>
+    </message>
+    <message>
+        <source>Thunderstorm</source>
+        <translation>Thunderstorm</translation>
+    </message>
+    <message>
+        <source>Snow</source>
+        <translation>Snow</translation>
+    </message>
+    <message>
+        <source>Fog</source>
+        <translation>Fog</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>Temperature</translation>
+    </message>
+    <message>
+        <source>°C</source>
+        <translation>°C</translation>
+    </message>
+    <message>
+        <source>Wind speed</source>
+        <translation>Wind speed</translation>
+    </message>
+    <message>
+        <source>km/h</source>
+        <translation>km/h</translation>
+    </message>
+    <message>
+        <source>Humidity</source>
+        <translation>Humidity</translation>
+    </message>
+    <message>
+        <source>%</source>
+        <translation>%</translation>
+    </message>
+    <message>
+        <source>Precipitation</source>
+        <translation>Precipitation</translation>
+    </message>
+    <message>
+        <source>mm</source>
+        <translation>mm</translation>
+    </message>
+    <message>
+        <source>Observed on</source>
+        <translation>Observed on</translation>
+    </message>
+    <message>
+        <source>Emissions summary</source>
+        <translation>Emissions summary</translation>
+    </message>
+    <message>
+        <source>The greenhouse gas emissions of an organization or product by scope, with the total and the year.</source>
+        <translation>The greenhouse gas emissions of an organization or product by scope, with the total and the year.</translation>
+    </message>
+    <message>
+        <source>Scope 1 (direct)</source>
+        <translation>Scope 1 (direct)</translation>
+    </message>
+    <message>
+        <source>t CO2e</source>
+        <translation>t CO2e</translation>
+    </message>
+    <message>
+        <source>Scope 2 (energy)</source>
+        <translation>Scope 2 (energy)</translation>
+    </message>
+    <message>
+        <source>Scope 3 (value chain)</source>
+        <translation>Scope 3 (value chain)</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Financial summary</source>
+        <translation>Financial summary</translation>
+    </message>
+    <message>
+        <source>The key financial figures of a period: revenue, operating result, net income, cash flow and the change from the year before.</source>
+        <translation>The key financial figures of a period: revenue, operating result, net income, cash flow and the change from the year before.</translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation>Revenue</translation>
+    </message>
+    <message>
+        <source>Operating result</source>
+        <translation>Operating result</translation>
+    </message>
+    <message>
+        <source>Net income</source>
+        <translation>Net income</translation>
+    </message>
+    <message>
+        <source>Cash flow</source>
+        <translation>Cash flow</translation>
+    </message>
+    <message>
+        <source>Employees</source>
+        <translation>Employees</translation>
+    </message>
+    <message>
+        <source>Revenue change from the year before</source>
+        <translation>Revenue change from the year before</translation>
+    </message>
+    <message>
+        <source>Stock quote</source>
+        <translation>Stock quote</translation>
+    </message>
+    <message>
+        <source>The price of a share or index at a time with its change, stated by hand from a source, such as in an investor news item.</source>
+        <translation>The price of a share or index at a time with its change, stated by hand from a source, such as in an investor news item.</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>Symbol</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>Exchange</translation>
+    </message>
+    <message>
+        <source>As of</source>
+        <translation>As of</translation>
+    </message>
+    <message>
+        <source>Survey results</source>
+        <translation>Survey results</translation>
+    </message>
+    <message>
+        <source>The answers to one survey question as bars with their share, the number of respondents and the question asked.</source>
+        <translation>The answers to one survey question as bars with their share, the number of respondents and the question asked.</translation>
+    </message>
+    <message>
+        <source>Answers with shares</source>
+        <translation>Answers with shares</translation>
+    </message>
+    <message>
+        <source>Respondents</source>
+        <translation>Respondents</translation>
+    </message>
+    <message>
+        <source>Vote results</source>
+        <translation>Vote results</translation>
+    </message>
+    <message>
+        <source>The result of a vote or election: votes per option or candidate, their share, the turnout and whether a majority was reached.</source>
+        <translation>The result of a vote or election: votes per option or candidate, their share, the turnout and whether a majority was reached.</translation>
+    </message>
+    <message>
+        <source>Votes per option</source>
+        <translation>Votes per option</translation>
+    </message>
+    <message>
+        <source>Eligible voters</source>
+        <translation>Eligible voters</translation>
+    </message>
+    <message>
+        <source>Majority needed</source>
+        <translation>Majority needed</translation>
+    </message>
+    <message>
+        <source>Statistical figure</source>
+        <translation>Statistical figure</translation>
+    </message>
+    <message>
+        <source>One official statistical figure with what was measured, where, when and by whom, marked up as a schema.org Observation.</source>
+        <translation>One official statistical figure with what was measured, where, when and by whom, marked up as a schema.org Observation.</translation>
+    </message>
+    <message>
+        <source>What was measured</source>
+        <translation>What was measured</translation>
+    </message>
+    <message>
+        <source>Course</source>
+        <translation>Course</translation>
+    </message>
+    <message>
+        <source>A course with its provider, code, level, duration, language and price, marked up as a schema.org Course.</source>
+        <translation>A course with its provider, code, level, duration, language and price, marked up as a schema.org Course.</translation>
+    </message>
+    <message>
+        <source>Course code</source>
+        <translation>Course code</translation>
+    </message>
+    <message>
+        <source>Hours of study</source>
+        <translation>Hours of study</translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation>h</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Mode</translation>
+    </message>
+    <message>
+        <source>On site</source>
+        <translation>On site</translation>
+    </message>
+    <message>
+        <source>Blended</source>
+        <translation>Blended</translation>
+    </message>
+    <message>
+        <source>Registration</source>
+        <translation>Registration</translation>
+    </message>
+    <message>
+        <source>Syllabus</source>
+        <translation>Syllabus</translation>
+    </message>
+    <message>
+        <source>The units of a course in order, each with its topics and the week or session it is taught in.</source>
+        <translation>The units of a course in order, each with its topics and the week or session it is taught in.</translation>
+    </message>
+    <message>
+        <source>Lesson plan</source>
+        <translation>Lesson plan</translation>
+    </message>
+    <message>
+        <source>The plan of one lesson: subject, grade, duration, objectives, materials and the course of the lesson inside.</source>
+        <translation>The plan of one lesson: subject, grade, duration, objectives, materials and the course of the lesson inside.</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Subject</translation>
+    </message>
+    <message>
+        <source>Grade or age</source>
+        <translation>Grade or age</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>min</translation>
+    </message>
+    <message>
+        <source>Materials</source>
+        <translation>Materials</translation>
+    </message>
+    <message>
+        <source>Learning objective</source>
+        <translation>Learning objective</translation>
+    </message>
+    <message>
+        <source>One thing a learner can do after a unit, stated with an action verb and, if wanted, its level in Bloom's taxonomy.</source>
+        <translation>One thing a learner can do after a unit, stated with an action verb and, if wanted, its level in Bloom's taxonomy.</translation>
+    </message>
+    <message>
+        <source>Level of thinking</source>
+        <translation>Level of thinking</translation>
+    </message>
+    <message>
+        <source>Not stated</source>
+        <translation>Not stated</translation>
+    </message>
+    <message>
+        <source>Remember</source>
+        <translation>Remember</translation>
+    </message>
+    <message>
+        <source>Understand</source>
+        <translation>Understand</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Apply</translation>
+    </message>
+    <message>
+        <source>Analyze</source>
+        <translation>Analyze</translation>
+    </message>
+    <message>
+        <source>Evaluate</source>
+        <translation>Evaluate</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Create</translation>
+    </message>
+    <message>
+        <source>Study program</source>
+        <translation>Study program</translation>
+    </message>
+    <message>
+        <source>A degree program with its degree, duration, credits, language, start and admission, marked up as a schema.org EducationalOccupationalProgram.</source>
+        <translation>A degree program with its degree, duration, credits, language, start and admission, marked up as a schema.org EducationalOccupationalProgram.</translation>
+    </message>
+    <message>
+        <source>University or school</source>
+        <translation>University or school</translation>
+    </message>
+    <message>
+        <source>Degree</source>
+        <translation>Degree</translation>
+    </message>
+    <message>
+        <source>Duration in semesters</source>
+        <translation>Duration in semesters</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>Credits</translation>
+    </message>
+    <message>
+        <source>ECTS</source>
+        <translation>ECTS</translation>
+    </message>
+    <message>
+        <source>Admission</source>
+        <translation>Admission</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <source>Restricted</source>
+        <translation>Restricted</translation>
+    </message>
+    <message>
+        <source>Aptitude test</source>
+        <translation>Aptitude test</translation>
+    </message>
+    <message>
+        <source>Application deadline</source>
+        <translation>Application deadline</translation>
+    </message>
+    <message>
+        <source>Credential</source>
+        <translation>Credential</translation>
+    </message>
+    <message>
+        <source>A degree, certificate or badge someone holds, with its issuer, date and an address to verify it.</source>
+        <translation>A degree, certificate or badge someone holds, with its issuer, date and an address to verify it.</translation>
+    </message>
+    <message>
+        <source>Certificate</source>
+        <translation>Certificate</translation>
+    </message>
+    <message>
+        <source>Badge</source>
+        <translation>Badge</translation>
+    </message>
+    <message>
+        <source>Issued by</source>
+        <translation>Issued by</translation>
+    </message>
+    <message>
+        <source>Issued on</source>
+        <translation>Issued on</translation>
+    </message>
+    <message>
+        <source>Verification address</source>
+        <translation>Verification address</translation>
+    </message>
+    <message>
+        <source>Vocabulary list</source>
+        <translation>Vocabulary list</translation>
+    </message>
+    <message>
+        <source>Words in one language with their translation and an optional example, such as for a language lesson.</source>
+        <translation>Words in one language with their translation and an optional example, such as for a language lesson.</translation>
+    </message>
+    <message>
+        <source>Words with translations</source>
+        <translation>Words with translations</translation>
+    </message>
+    <message>
+        <source>Language of the words</source>
+        <translation>Language of the words</translation>
+    </message>
+    <message>
+        <source>Language of the translations</source>
+        <translation>Language of the translations</translation>
+    </message>
+    <message>
+        <source>Job posting</source>
+        <translation>Job posting</translation>
+    </message>
+    <message>
+        <source>A job offer with employer, place, type of employment, salary range and closing date, marked up as a schema.org JobPosting.</source>
+        <translation>A job offer with employer, place, type of employment, salary range and closing date, marked up as a schema.org JobPosting.</translation>
+    </message>
+    <message>
+        <source>Employer</source>
+        <translation>Employer</translation>
+    </message>
+    <message>
+        <source>Remote work</source>
+        <translation>Remote work</translation>
+    </message>
+    <message>
+        <source>Fully remote</source>
+        <translation>Fully remote</translation>
+    </message>
+    <message>
+        <source>Employment type</source>
+        <translation>Employment type</translation>
+    </message>
+    <message>
+        <source>Full time</source>
+        <translation>Full time</translation>
+    </message>
+    <message>
+        <source>Part time</source>
+        <translation>Part time</translation>
+    </message>
+    <message>
+        <source>Contract</source>
+        <translation>Contract</translation>
+    </message>
+    <message>
+        <source>Temporary</source>
+        <translation>Temporary</translation>
+    </message>
+    <message>
+        <source>Internship</source>
+        <translation>Internship</translation>
+    </message>
+    <message>
+        <source>Salary from</source>
+        <translation>Salary from</translation>
+    </message>
+    <message>
+        <source>Salary up to</source>
+        <translation>Salary up to</translation>
+    </message>
+    <message>
+        <source>Posted on</source>
+        <translation>Posted on</translation>
+    </message>
+    <message>
+        <source>Apply by</source>
+        <translation>Apply by</translation>
+    </message>
+    <message>
+        <source>Application address</source>
+        <translation>Application address</translation>
+    </message>
+    <message>
+        <source>Occupation profile</source>
+        <translation>Occupation profile</translation>
+    </message>
+    <message>
+        <source>Describes an occupation: tasks, qualifications, typical salary and outlook, marked up as a schema.org Occupation.</source>
+        <translation>Describes an occupation: tasks, qualifications, typical salary and outlook, marked up as a schema.org Occupation.</translation>
+    </message>
+    <message>
+        <source>Occupation code</source>
+        <translation>Occupation code</translation>
+    </message>
+    <message>
+        <source>Qualifications</source>
+        <translation>Qualifications</translation>
+    </message>
+    <message>
+        <source>Skills</source>
+        <translation>Skills</translation>
+    </message>
+    <message>
+        <source>Typical salary</source>
+        <translation>Typical salary</translation>
+    </message>
+    <message>
+        <source>Outlook</source>
+        <translation>Outlook</translation>
+    </message>
+    <message>
+        <source>Growing</source>
+        <translation>Growing</translation>
+    </message>
+    <message>
+        <source>Stable</source>
+        <translation>Stable</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Declining</translation>
+    </message>
+    <message>
+        <source>Organization profile</source>
+        <translation>Organization profile</translation>
+    </message>
+    <message>
+        <source>The key facts of an organization: legal name, founding year, headquarters, size, sector and registration, marked up as a schema.org Organization.</source>
+        <translation>The key facts of an organization: legal name, founding year, headquarters, size, sector and registration, marked up as a schema.org Organization.</translation>
+    </message>
+    <message>
+        <source>Legal name</source>
+        <translation>Legal name</translation>
+    </message>
+    <message>
+        <source>Founded</source>
+        <translation>Founded</translation>
+    </message>
+    <message>
+        <source>Headquarters</source>
+        <translation>Headquarters</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>Sector</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>Website</translation>
+    </message>
+    <message>
+        <source>Team roster</source>
+        <translation>Team roster</translation>
+    </message>
+    <message>
+        <source>The members of a team with their roles, each as a card with name, role and contact.</source>
+        <translation>The members of a team with their roles, each as a card with name, role and contact.</translation>
+    </message>
+    <message>
+        <source>Team member</source>
+        <translation>Team member</translation>
+    </message>
+    <message>
+        <source>One member of a team roster with name, role, department and a contact address.</source>
+        <translation>One member of a team roster with name, role, department and a contact address.</translation>
+    </message>
+    <message>
+        <source>Department</source>
+        <translation>Department</translation>
+    </message>
+    <message>
+        <source>Contact address</source>
+        <translation>Contact address</translation>
+    </message>
+    <message>
+        <source>Award list</source>
+        <translation>Award list</translation>
+    </message>
+    <message>
+        <source>The awards received by a person, organization or work, each with its year and the awarding body.</source>
+        <translation>The awards received by a person, organization or work, each with its year and the awarding body.</translation>
+    </message>
+    <message>
+        <source>One award with its year, category and the body that gave it.</source>
+        <translation>One award with its year, category and the body that gave it.</translation>
+    </message>
+    <message>
+        <source>Grant</source>
+        <translation>Grant</translation>
+    </message>
+    <message>
+        <source>States the funding of a project: funder, program, grant number, amount and period, marked up as a schema.org Grant.</source>
+        <translation>States the funding of a project: funder, program, grant number, amount and period, marked up as a schema.org Grant.</translation>
+    </message>
+    <message>
+        <source>Funder</source>
+        <translation>Funder</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Program</translation>
+    </message>
+    <message>
+        <source>Grant number</source>
+        <translation>Grant number</translation>
+    </message>
+    <message>
+        <source>Research project</source>
+        <translation>Research project</translation>
+    </message>
+    <message>
+        <source>A research project with its lead, partners, period, status and funding, marked up as a schema.org ResearchProject.</source>
+        <translation>A research project with its lead, partners, period, status and funding, marked up as a schema.org ResearchProject.</translation>
+    </message>
+    <message>
+        <source>Acronym</source>
+        <translation>Acronym</translation>
+    </message>
+    <message>
+        <source>Led by</source>
+        <translation>Led by</translation>
+    </message>
+    <message>
+        <source>Partners</source>
+        <translation>Partners</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>Running</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Completed</translation>
+    </message>
+    <message>
+        <source>Project website</source>
+        <translation>Project website</translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation>There is no data to show.</translation>
     </message>
@@ -5111,6 +6143,10 @@
     <message>
         <source>Count</source>
         <translation>Count</translation>
+    </message>
+    <message>
+        <source>Nothing to show yet.</source>
+        <translation>Nothing to show yet.</translation>
     </message>
     <message>
         <source>Only %name</source>
@@ -5285,10 +6321,6 @@
         <translation>Since %date</translation>
     </message>
     <message>
-        <source>min</source>
-        <translation>min</translation>
-    </message>
-    <message>
         <source>Step %number</source>
         <translation>Step %number</translation>
     </message>
@@ -5357,10 +6389,6 @@
         <translation>UTC</translation>
     </message>
     <message>
-        <source>h</source>
-        <translation>h</translation>
-    </message>
-    <message>
         <source>years</source>
         <translation>years</translation>
     </message>
@@ -5375,6 +6403,66 @@
     <message>
         <source>Closed since %date</source>
         <translation>Closed since %date</translation>
+    </message>
+    <message>
+        <source>Search in this section</source>
+        <translation>Search in this section</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Search</translation>
+    </message>
+    <message>
+        <source>Written by</source>
+        <translation>Written by</translation>
+    </message>
+    <message>
+        <source>Last updated on %date</source>
+        <translation>Last updated on %date</translation>
+    </message>
+    <message>
+        <source>Also available in</source>
+        <translation>Also available in</translation>
+    </message>
+    <message>
+        <source>Operational</source>
+        <translation>Operational</translation>
+    </message>
+    <message>
+        <source>Outage</source>
+        <translation>Outage</translation>
+    </message>
+    <message>
+        <source>Maintenance</source>
+        <translation>Maintenance</translation>
+    </message>
+    <message>
+        <source>Degraded</source>
+        <translation>Degraded</translation>
+    </message>
+    <message>
+        <source>Turnout</source>
+        <translation>Turnout</translation>
+    </message>
+    <message>
+        <source>Majority for %option</source>
+        <translation>Majority for %option</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Word</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Translation</translation>
+    </message>
+    <message>
+        <source>Example</source>
+        <translation>Example</translation>
+    </message>
+    <message>
+        <source>Contact</source>
+        <translation>Contact</translation>
     </message>
     <!-- End of custom tag family: data -->
 </context>

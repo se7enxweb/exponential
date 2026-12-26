@@ -495,7 +495,101 @@ a.exp-tag-data {
     }
 }
 
+/* ---- lists of content and of external entries ---- */
+ul.exp-tag-data__tree {
+    list-style: none;
+    margin: 0;
+    padding-left: 0;
+}
+.exp-tag-data__items {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.exp-tag-data__item {
+    padding: calc(var(--exp-tag-space) / 2) 0;
+    border-bottom: 1px solid var(--exp-tag-border);
+}
+.exp-tag-data__item:last-child { border-bottom: 0; }
+.exp-tag-data__items--compact .exp-tag-data__item { padding: calc(var(--exp-tag-space) / 4) 0; }
+.exp-tag-data__items--cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    gap: var(--exp-tag-space);
+}
+.exp-tag-data__items--cards .exp-tag-data__item {
+    border: 1px solid var(--exp-tag-border);
+    border-radius: var(--exp-tag-radius);
+    background: var(--exp-tag-surface);
+    padding: var(--exp-tag-space);
+}
+.exp-tag-data__item-title {
+    display: block;
+    font-weight: bold;
+}
+.exp-tag-data__item-intro { margin: calc(var(--exp-tag-space) / 4) 0 0; }
+.exp-tag-data__letter {
+    margin: var(--exp-tag-space) 0 calc(var(--exp-tag-space) / 4);
+    color: var(--exp-tag-accent);
+}
+.exp-tag-data__index .exp-tag-data__items {
+    columns: 14rem;
+    column-gap: var(--exp-tag-space);
+}
+.exp-tag-data__empty,
+.exp-tag-data__error { color: var(--exp-tag-neutral); font-style: italic; }
+.exp-tag-data__error { color: var(--exp-tag-danger); }
+.exp-tag-data__status {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.exp-tag-data__status li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--exp-tag-space);
+    padding: calc(var(--exp-tag-space) / 4) 0;
+    border-bottom: 1px solid var(--exp-tag-border);
+}
+.exp-tag-data__search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: calc(var(--exp-tag-space) / 2);
+}
+.exp-tag-data__search input {
+    flex: 1 1 12rem;
+    min-height: 2.75rem;
+}
+.exp-tag-data__search button,
+.exp-tag-data__copy {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+}
+.exp-tag-data__portrait {
+    float: left;
+    margin: 0 var(--exp-tag-space) calc(var(--exp-tag-space) / 2) 0;
+    border-radius: 50%;
+    max-width: 6rem;
+    height: auto;
+}
+.exp-tag-data__download { font-weight: bold; }
+.exp-tag-data__figure-inline { font-weight: bold; font-variant-numeric: tabular-nums; }
+.exp-tag-countdown__parts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--exp-tag-space);
+}
+.exp-tag-countdown__parts[hidden] { display: none; }
+.exp-tag-cite-this__text {
+    border-left: 3px solid var(--exp-tag-accent);
+    padding-left: calc(var(--exp-tag-space) / 2);
+}
+.exp-tag-chemical-formula__formula { white-space: nowrap; }
+
 @media print {
+    .exp-tag-data__search,
+    .exp-tag-data__copy { display: none; }
     .exp-tag-chart__data[open] summary,
     .exp-tag-data__filter,
     .exp-tag-data__sort-icon {

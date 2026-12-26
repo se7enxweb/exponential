@@ -1,0 +1,5 @@
+{* Library tag chemical_formula (content.ini [chemical_formula], data family): An inline chemical formula such as H2O or CO2 with the digits set as subscripts and charges as superscripts.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/chemical_formula.md). Override per design. *}
+<span class="exp-tag exp-tag-chemical-formula exp-tag-data exp-tag-data--inline" data-exp-tag="chemical_formula">
+{def $cf_parts=$customtag.value.formula|explode( '^' ) $cf_c='' $cf_out='' $cf_prev=''}{for 0 to sub( $cf_parts[0]|count_chars, 1 ) as $cf_i}{set $cf_c=$cf_parts[0]|extract( $cf_i, 1 )}{if and( $cf_c|is_numeric, $cf_i|gt( 0 ) )}{set $cf_out=concat( $cf_out, '<sub>', $cf_c|wash, '</sub>' )}{else}{set $cf_out=concat( $cf_out, $cf_c|wash )}{/if}{/for}<span class="exp-tag-chemical-formula__formula"{if $customtag.attr.name|ne( '' )} title="{$customtag.attr.name}"{/if}>{$cf_out}{if is_set( $cf_parts[1] )}<sup>{$cf_parts[1]|wash}</sup>{/if}</span>{if $customtag.attr.name|ne( '' )}<span class="exp-tag-data__sr"> ({$customtag.attr.name})</span>{/if}{undef}
+</span>{$customtag.assets}

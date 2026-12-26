@@ -2033,6 +2033,1074 @@
         <translation>UN/CEFACT-Einheitencode</translation>
     </message>
     <message>
+        <source>Content list</source>
+        <translation>Inhaltsliste</translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder, newest first, filtered by content class.</source>
+        <translation>Listet die Inhalte unter einem Ordner, neueste zuerst, nach Inhaltsklasse gefiltert.</translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation>Ordner</translation>
+    </message>
+    <message>
+        <source>Number of items</source>
+        <translation>Anzahl der Einträge</translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation>Inhaltsklassen</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Liste</translation>
+    </message>
+    <message>
+        <source>Compact list</source>
+        <translation>Kompakte Liste</translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation>Karten</translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation>Tabelle</translation>
+    </message>
+    <message>
+        <source>Show the date</source>
+        <translation>Datum zeigen</translation>
+    </message>
+    <message>
+        <source>Show the introduction</source>
+        <translation>Einleitung zeigen</translation>
+    </message>
+    <message>
+        <source>Show the author</source>
+        <translation>Autor zeigen</translation>
+    </message>
+    <message>
+        <source>Latest content</source>
+        <translation>Neueste Inhalte</translation>
+    </message>
+    <message>
+        <source>Lists the newest content anywhere below a folder and its subfolders, such as the latest news of a site.</source>
+        <translation>Listet die neuesten Inhalte irgendwo unter einem Ordner und seinen Unterordnern, etwa die letzten Neuigkeiten einer Website.</translation>
+    </message>
+    <message>
+        <source>Recently updated</source>
+        <translation>Kürzlich aktualisiert</translation>
+    </message>
+    <message>
+        <source>Lists the content changed most recently below a folder, with the date of the change.</source>
+        <translation>Listet die zuletzt geänderten Inhalte unter einem Ordner, mit dem Datum der Änderung.</translation>
+    </message>
+    <message>
+        <source>Related content</source>
+        <translation>Verwandte Inhalte</translation>
+    </message>
+    <message>
+        <source>Lists the content an object links to through its relations, such as further reading chosen by the editor.</source>
+        <translation>Listet die Inhalte, auf die ein Objekt über seine Beziehungen verweist, etwa vom Redakteur gewählte weiterführende Artikel.</translation>
+    </message>
+    <message>
+        <source>Content</source>
+        <translation>Inhalt</translation>
+    </message>
+    <message>
+        <source>Linked from</source>
+        <translation>Verlinkt von</translation>
+    </message>
+    <message>
+        <source>Lists the content that links to an object, such as every article that mentions a product page.</source>
+        <translation>Listet die Inhalte, die auf ein Objekt verweisen, etwa jeden Artikel, der eine Produktseite erwähnt.</translation>
+    </message>
+    <message>
+        <source>Popular content</source>
+        <translation>Beliebte Inhalte</translation>
+    </message>
+    <message>
+        <source>Lists the most viewed content of a section of the site, from the view counter.</source>
+        <translation>Listet die meistgesehenen Inhalte eines Bereichs der Website, nach dem Seitenaufrufzähler.</translation>
+    </message>
+    <message>
+        <source>Section folder</source>
+        <translation>Ordner des Bereichs</translation>
+    </message>
+    <message>
+        <source>Section search</source>
+        <translation>Bereichssuche</translation>
+    </message>
+    <message>
+        <source>A search field that searches only one section of the site, such as the help pages or a product catalogue.</source>
+        <translation>Ein Suchfeld, das nur einen Bereich der Website durchsucht, etwa die Hilfeseiten oder einen Produktkatalog.</translation>
+    </message>
+    <message>
+        <source>Search below</source>
+        <translation>Suchen unter</translation>
+    </message>
+    <message>
+        <source>Placeholder</source>
+        <translation>Platzhalter</translation>
+    </message>
+    <message>
+        <source>Keyword index</source>
+        <translation>Schlagwortverzeichnis</translation>
+    </message>
+    <message>
+        <source>Lists the keywords used in content, from the keyword field, each linked to the content that carries it.</source>
+        <translation>Listet die in Inhalten verwendeten Schlagwörter aus dem Schlagwortfeld, jedes mit den Inhalten verlinkt, die es tragen.</translation>
+    </message>
+    <message>
+        <source>Below</source>
+        <translation>Unter</translation>
+    </message>
+    <message>
+        <source>Starting with</source>
+        <translation>Beginnend mit</translation>
+    </message>
+    <message>
+        <source>Content tree</source>
+        <translation>Inhaltsbaum</translation>
+    </message>
+    <message>
+        <source>Shows the folders and pages below a node as a nested list, a few levels deep, such as a sitemap of a section.</source>
+        <translation>Zeigt die Ordner und Seiten unter einem Knoten als verschachtelte Liste über einige Ebenen, etwa eine Sitemap eines Bereichs.</translation>
+    </message>
+    <message>
+        <source>Levels</source>
+        <translation>Ebenen</translation>
+    </message>
+    <message>
+        <source>Archive by month</source>
+        <translation>Archiv nach Monat</translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder grouped by the month it was published, such as a blog archive.</source>
+        <translation>Listet die Inhalte unter einem Ordner nach Erscheinungsmonat gruppiert, etwa ein Blogarchiv.</translation>
+    </message>
+    <message>
+        <source>Content field</source>
+        <translation>Inhaltsfeld</translation>
+    </message>
+    <message>
+        <source>Shows one field of another content object, such as the price of a product or the opening hours of an office, so it is kept in one place.</source>
+        <translation>Zeigt ein Feld eines anderen Inhaltsobjekts, etwa den Preis eines Produkts oder die Öffnungszeiten eines Büros, damit er an einer Stelle gepflegt wird.</translation>
+    </message>
+    <message>
+        <source>Field identifier</source>
+        <translation>Feldkennung</translation>
+    </message>
+    <message>
+        <source>Author box</source>
+        <translation>Autorenkasten</translation>
+    </message>
+    <message>
+        <source>Shows the author of a page with name, picture and short biography, from the user account, and links to their other articles.</source>
+        <translation>Zeigt den Autor einer Seite mit Name, Bild und Kurzbiografie aus dem Benutzerkonto und verlinkt seine weiteren Artikel.</translation>
+    </message>
+    <message>
+        <source>Author (user)</source>
+        <translation>Autor (Benutzer)</translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation>Rolle</translation>
+    </message>
+    <message>
+        <source>States when a page or another content object was last changed, read from the content itself so it is never out of date.</source>
+        <translation>Nennt, wann eine Seite oder ein anderes Inhaltsobjekt zuletzt geändert wurde, aus dem Inhalt selbst gelesen und daher nie veraltet.</translation>
+    </message>
+    <message>
+        <source>Available translations</source>
+        <translation>Verfügbare Übersetzungen</translation>
+    </message>
+    <message>
+        <source>Lists the languages a page is available in, each linked to that translation.</source>
+        <translation>Listet die Sprachen, in denen eine Seite vorliegt, jede mit der Übersetzung verlinkt.</translation>
+    </message>
+    <message>
+        <source>Content count</source>
+        <translation>Inhaltsanzahl</translation>
+    </message>
+    <message>
+        <source>An inline number of content objects below a folder, such as the number of recipes or open positions.</source>
+        <translation>Eine Zahl im Text: die Anzahl der Inhaltsobjekte unter einem Ordner, etwa die Zahl der Rezepte oder offenen Stellen.</translation>
+    </message>
+    <message>
+        <source>Content statistics</source>
+        <translation>Inhaltsstatistik</translation>
+    </message>
+    <message>
+        <source>A table of how many content objects of each class lie below a folder, such as articles, images and files.</source>
+        <translation>Eine Tabelle, wie viele Inhaltsobjekte jeder Klasse unter einem Ordner liegen, etwa Artikel, Bilder und Dateien.</translation>
+    </message>
+    <message>
+        <source>Member list</source>
+        <translation>Mitgliederliste</translation>
+    </message>
+    <message>
+        <source>Lists the members of a user group, such as the editorial team or a club board, by name.</source>
+        <translation>Listet die Mitglieder einer Benutzergruppe namentlich, etwa die Redaktion oder einen Vereinsvorstand.</translation>
+    </message>
+    <message>
+        <source>User group</source>
+        <translation>Benutzergruppe</translation>
+    </message>
+    <message>
+        <source>Event list</source>
+        <translation>Veranstaltungsliste</translation>
+    </message>
+    <message>
+        <source>Lists the events stored below a folder, such as the dates of a calendar, newest first.</source>
+        <translation>Listet die Veranstaltungen unter einem Ordner, etwa die Termine eines Kalenders, neueste zuerst.</translation>
+    </message>
+    <message>
+        <source>Calendar folder</source>
+        <translation>Kalenderordner</translation>
+    </message>
+    <message>
+        <source>A to Z index</source>
+        <translation>Register von A bis Z</translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder alphabetically under its first letter, such as a lexicon or a staff directory.</source>
+        <translation>Listet die Inhalte unter einem Ordner alphabetisch unter ihrem Anfangsbuchstaben, etwa ein Lexikon oder ein Mitarbeiterverzeichnis.</translation>
+    </message>
+    <message>
+        <source>Comment list</source>
+        <translation>Kommentarliste</translation>
+    </message>
+    <message>
+        <source>Lists the comments stored below a page, oldest first, with author and date.</source>
+        <translation>Listet die Kommentare unter einer Seite, älteste zuerst, mit Autor und Datum.</translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation>Seite</translation>
+    </message>
+    <message>
+        <source>Content of a class</source>
+        <translation>Inhalte einer Klasse</translation>
+    </message>
+    <message>
+        <source>Lists every content object of one class anywhere below a node, such as all products or all locations, by name.</source>
+        <translation>Listet jedes Inhaltsobjekt einer Klasse irgendwo unter einem Knoten, etwa alle Produkte oder alle Standorte, nach Name.</translation>
+    </message>
+    <message>
+        <source>Content class</source>
+        <translation>Inhaltsklasse</translation>
+    </message>
+    <message>
+        <source>Feed list</source>
+        <translation>Feed-Liste</translation>
+    </message>
+    <message>
+        <source>Lists the newest entries of an external RSS or Atom feed, read on the server from an allowed host and cached.</source>
+        <translation>Listet die neuesten Einträge eines externen RSS- oder Atom-Feeds, auf dem Server von einem erlaubten Host gelesen und zwischengespeichert.</translation>
+    </message>
+    <message>
+        <source>Remote data list</source>
+        <translation>Externe Datenliste</translation>
+    </message>
+    <message>
+        <source>Lists records from an external JSON or CSV source as a list of label and value, read on the server from an allowed host.</source>
+        <translation>Listet Datensätze einer externen JSON- oder CSV-Quelle als Liste aus Beschriftung und Wert, auf dem Server von einem erlaubten Host gelesen.</translation>
+    </message>
+    <message>
+        <source>Value column</source>
+        <translation>Spalte des Werts</translation>
+    </message>
+    <message>
+        <source>Service status</source>
+        <translation>Dienststatus</translation>
+    </message>
+    <message>
+        <source>Shows whether services are operational, degraded, down or in maintenance, entered by hand or read from an external status source.</source>
+        <translation>Zeigt, ob Dienste in Betrieb, eingeschränkt, ausgefallen oder in Wartung sind, von Hand eingetragen oder aus einer externen Statusquelle gelesen.</translation>
+    </message>
+    <message>
+        <source>Services with status</source>
+        <translation>Dienste mit Status</translation>
+    </message>
+    <message>
+        <source>Name column</source>
+        <translation>Spalte des Namens</translation>
+    </message>
+    <message>
+        <source>Status column</source>
+        <translation>Spalte des Status</translation>
+    </message>
+    <message>
+        <source>Remote record</source>
+        <translation>Externer Datensatz</translation>
+    </message>
+    <message>
+        <source>Shows the fields of one record from an external JSON source, such as the figures of a public registry entry.</source>
+        <translation>Zeigt die Felder eines Datensatzes aus einer externen JSON-Quelle, etwa die Angaben eines öffentlichen Registereintrags.</translation>
+    </message>
+    <message>
+        <source>Fields to show</source>
+        <translation>Gezeigte Felder</translation>
+    </message>
+    <message>
+        <source>Labels of the fields</source>
+        <translation>Beschriftungen der Felder</translation>
+    </message>
+    <message>
+        <source>Unit conversion</source>
+        <translation>Einheitenumrechnung</translation>
+    </message>
+    <message>
+        <source>An inline value with its conversion into another unit, such as 10 km (6.2 mi) or 20 °C (68 °F), computed on the server.</source>
+        <translation>Ein Wert im Text mit seiner Umrechnung in eine andere Einheit, etwa 10 km (6,2 mi) oder 20 °C (68 °F), auf dem Server berechnet.</translation>
+    </message>
+    <message>
+        <source>Conversion</source>
+        <translation>Umrechnung</translation>
+    </message>
+    <message>
+        <source>Kilometers to miles</source>
+        <translation>Kilometer in Meilen</translation>
+    </message>
+    <message>
+        <source>Miles to kilometers</source>
+        <translation>Meilen in Kilometer</translation>
+    </message>
+    <message>
+        <source>Kilograms to pounds</source>
+        <translation>Kilogramm in Pfund</translation>
+    </message>
+    <message>
+        <source>Pounds to kilograms</source>
+        <translation>Pfund in Kilogramm</translation>
+    </message>
+    <message>
+        <source>Celsius to Fahrenheit</source>
+        <translation>Celsius in Fahrenheit</translation>
+    </message>
+    <message>
+        <source>Fahrenheit to Celsius</source>
+        <translation>Fahrenheit in Celsius</translation>
+    </message>
+    <message>
+        <source>Meters to feet</source>
+        <translation>Meter in Fuß</translation>
+    </message>
+    <message>
+        <source>Feet to meters</source>
+        <translation>Fuß in Meter</translation>
+    </message>
+    <message>
+        <source>Liters to US gallons</source>
+        <translation>Liter in US-Gallonen</translation>
+    </message>
+    <message>
+        <source>Centimeters to inches</source>
+        <translation>Zentimeter in Zoll</translation>
+    </message>
+    <message>
+        <source>Decimals</source>
+        <translation>Nachkommastellen</translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation>Koordinaten</translation>
+    </message>
+    <message>
+        <source>An inline latitude and longitude written in degrees, minutes and seconds, linked to a map, marked up as schema.org coordinates.</source>
+        <translation>Breite und Länge im Text in Grad, Minuten und Sekunden, mit einer Karte verlinkt, als schema.org-Koordinaten ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation>Breite</translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation>Länge</translation>
+    </message>
+    <message>
+        <source>Map link</source>
+        <translation>Kartenlink</translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Chemical formula</source>
+        <translation>Chemische Formel</translation>
+    </message>
+    <message>
+        <source>An inline chemical formula such as H2O or CO2 with the digits set as subscripts and charges as superscripts.</source>
+        <translation>Eine chemische Formel im Text wie H2O oder CO2, Ziffern tiefgestellt und Ladungen hochgestellt.</translation>
+    </message>
+    <message>
+        <source>Formula</source>
+        <translation>Formel</translation>
+    </message>
+    <message>
+        <source>Weather report</source>
+        <translation>Wetterbericht</translation>
+    </message>
+    <message>
+        <source>Current weather at a place: condition, temperature, wind, humidity and precipitation, as observed at a time.</source>
+        <translation>Das aktuelle Wetter an einem Ort: Lage, Temperatur, Wind, Luftfeuchte und Niederschlag zu einem Beobachtungszeitpunkt.</translation>
+    </message>
+    <message>
+        <source>Condition</source>
+        <translation>Wetterlage</translation>
+    </message>
+    <message>
+        <source>Sunny</source>
+        <translation>Sonnig</translation>
+    </message>
+    <message>
+        <source>Partly cloudy</source>
+        <translation>Teilweise bewölkt</translation>
+    </message>
+    <message>
+        <source>Cloudy</source>
+        <translation>Bewölkt</translation>
+    </message>
+    <message>
+        <source>Rain</source>
+        <translation>Regen</translation>
+    </message>
+    <message>
+        <source>Thunderstorm</source>
+        <translation>Gewitter</translation>
+    </message>
+    <message>
+        <source>Snow</source>
+        <translation>Schnee</translation>
+    </message>
+    <message>
+        <source>Fog</source>
+        <translation>Nebel</translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation>Temperatur</translation>
+    </message>
+    <message>
+        <source>°C</source>
+        <translation>°C</translation>
+    </message>
+    <message>
+        <source>Wind speed</source>
+        <translation>Windgeschwindigkeit</translation>
+    </message>
+    <message>
+        <source>km/h</source>
+        <translation>km/h</translation>
+    </message>
+    <message>
+        <source>Humidity</source>
+        <translation>Luftfeuchte</translation>
+    </message>
+    <message>
+        <source>%</source>
+        <translation>%</translation>
+    </message>
+    <message>
+        <source>Precipitation</source>
+        <translation>Niederschlag</translation>
+    </message>
+    <message>
+        <source>mm</source>
+        <translation>mm</translation>
+    </message>
+    <message>
+        <source>Observed on</source>
+        <translation>Beobachtet am</translation>
+    </message>
+    <message>
+        <source>Emissions summary</source>
+        <translation>Emissionsbilanz</translation>
+    </message>
+    <message>
+        <source>The greenhouse gas emissions of an organization or product by scope, with the total and the year.</source>
+        <translation>Die Treibhausgasemissionen einer Organisation oder eines Produkts nach Scope, mit Summe und Jahr.</translation>
+    </message>
+    <message>
+        <source>Scope 1 (direct)</source>
+        <translation>Scope 1 (direkt)</translation>
+    </message>
+    <message>
+        <source>t CO2e</source>
+        <translation>t CO2e</translation>
+    </message>
+    <message>
+        <source>Scope 2 (energy)</source>
+        <translation>Scope 2 (Energie)</translation>
+    </message>
+    <message>
+        <source>Scope 3 (value chain)</source>
+        <translation>Scope 3 (Wertschöpfungskette)</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Financial summary</source>
+        <translation>Finanzkennzahlen</translation>
+    </message>
+    <message>
+        <source>The key financial figures of a period: revenue, operating result, net income, cash flow and the change from the year before.</source>
+        <translation>Die wichtigsten Finanzkennzahlen eines Zeitraums: Umsatz, operatives Ergebnis, Jahresüberschuss, Cashflow und die Veränderung zum Vorjahr.</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Währung</translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation>Umsatz</translation>
+    </message>
+    <message>
+        <source>Operating result</source>
+        <translation>Operatives Ergebnis</translation>
+    </message>
+    <message>
+        <source>Net income</source>
+        <translation>Jahresüberschuss</translation>
+    </message>
+    <message>
+        <source>Cash flow</source>
+        <translation>Cashflow</translation>
+    </message>
+    <message>
+        <source>Employees</source>
+        <translation>Beschäftigte</translation>
+    </message>
+    <message>
+        <source>Revenue change from the year before</source>
+        <translation>Umsatzveränderung zum Vorjahr</translation>
+    </message>
+    <message>
+        <source>Stock quote</source>
+        <translation>Kursangabe</translation>
+    </message>
+    <message>
+        <source>The price of a share or index at a time with its change, stated by hand from a source, such as in an investor news item.</source>
+        <translation>Der Kurs einer Aktie oder eines Index zu einem Zeitpunkt mit seiner Veränderung, von Hand aus einer Quelle übernommen, etwa in einer Investorenmeldung.</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation>Kürzel</translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation>Börse</translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation>Kurs</translation>
+    </message>
+    <message>
+        <source>As of</source>
+        <translation>Stand</translation>
+    </message>
+    <message>
+        <source>Survey results</source>
+        <translation>Umfrageergebnis</translation>
+    </message>
+    <message>
+        <source>The answers to one survey question as bars with their share, the number of respondents and the question asked.</source>
+        <translation>Die Antworten auf eine Umfragefrage als Balken mit ihrem Anteil, der Zahl der Befragten und der gestellten Frage.</translation>
+    </message>
+    <message>
+        <source>Answers with shares</source>
+        <translation>Antworten mit Anteilen</translation>
+    </message>
+    <message>
+        <source>Respondents</source>
+        <translation>Befragte</translation>
+    </message>
+    <message>
+        <source>Vote results</source>
+        <translation>Abstimmungsergebnis</translation>
+    </message>
+    <message>
+        <source>The result of a vote or election: votes per option or candidate, their share, the turnout and whether a majority was reached.</source>
+        <translation>Das Ergebnis einer Abstimmung oder Wahl: Stimmen je Option oder Kandidat, ihr Anteil, die Beteiligung und ob eine Mehrheit erreicht wurde.</translation>
+    </message>
+    <message>
+        <source>Votes per option</source>
+        <translation>Stimmen je Option</translation>
+    </message>
+    <message>
+        <source>Eligible voters</source>
+        <translation>Stimmberechtigte</translation>
+    </message>
+    <message>
+        <source>Majority needed</source>
+        <translation>Nötige Mehrheit</translation>
+    </message>
+    <message>
+        <source>Statistical figure</source>
+        <translation>Statistische Angabe</translation>
+    </message>
+    <message>
+        <source>One official statistical figure with what was measured, where, when and by whom, marked up as a schema.org Observation.</source>
+        <translation>Eine amtliche statistische Zahl mit dem Gemessenen, Ort, Zeitpunkt und Quelle, als schema.org-Observation ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>What was measured</source>
+        <translation>Was gemessen wurde</translation>
+    </message>
+    <message>
+        <source>Course</source>
+        <translation>Kurs</translation>
+    </message>
+    <message>
+        <source>A course with its provider, code, level, duration, language and price, marked up as a schema.org Course.</source>
+        <translation>Ein Kurs mit Anbieter, Kursnummer, Niveau, Dauer, Sprache und Preis, als schema.org-Course ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Provider</source>
+        <translation>Anbieter</translation>
+    </message>
+    <message>
+        <source>Course code</source>
+        <translation>Kursnummer</translation>
+    </message>
+    <message>
+        <source>Hours of study</source>
+        <translation>Lernstunden</translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation>Std.</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Form</translation>
+    </message>
+    <message>
+        <source>On site</source>
+        <translation>Vor Ort</translation>
+    </message>
+    <message>
+        <source>Blended</source>
+        <translation>Gemischt</translation>
+    </message>
+    <message>
+        <source>Registration</source>
+        <translation>Anmeldung</translation>
+    </message>
+    <message>
+        <source>Syllabus</source>
+        <translation>Lehrplan</translation>
+    </message>
+    <message>
+        <source>The units of a course in order, each with its topics and the week or session it is taught in.</source>
+        <translation>Die Einheiten eines Kurses in ihrer Reihenfolge, jede mit Themen und der Woche oder Sitzung, in der sie behandelt wird.</translation>
+    </message>
+    <message>
+        <source>Lesson plan</source>
+        <translation>Unterrichtsentwurf</translation>
+    </message>
+    <message>
+        <source>The plan of one lesson: subject, grade, duration, objectives, materials and the course of the lesson inside.</source>
+        <translation>Der Plan einer Unterrichtsstunde: Fach, Klassenstufe, Dauer, Ziele, Material und der Verlauf darin.</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Fach</translation>
+    </message>
+    <message>
+        <source>Grade or age</source>
+        <translation>Klassenstufe oder Alter</translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation>Min.</translation>
+    </message>
+    <message>
+        <source>Materials</source>
+        <translation>Material</translation>
+    </message>
+    <message>
+        <source>Learning objective</source>
+        <translation>Lernziel</translation>
+    </message>
+    <message>
+        <source>One thing a learner can do after a unit, stated with an action verb and, if wanted, its level in Bloom's taxonomy.</source>
+        <translation>Etwas, das Lernende nach einer Einheit können, mit einem Handlungsverb und auf Wunsch der Stufe der Bloomschen Taxonomie.</translation>
+    </message>
+    <message>
+        <source>Level of thinking</source>
+        <translation>Denkstufe</translation>
+    </message>
+    <message>
+        <source>Not stated</source>
+        <translation>Ohne Angabe</translation>
+    </message>
+    <message>
+        <source>Remember</source>
+        <translation>Erinnern</translation>
+    </message>
+    <message>
+        <source>Understand</source>
+        <translation>Verstehen</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Anwenden</translation>
+    </message>
+    <message>
+        <source>Analyze</source>
+        <translation>Analysieren</translation>
+    </message>
+    <message>
+        <source>Evaluate</source>
+        <translation>Bewerten</translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation>Erschaffen</translation>
+    </message>
+    <message>
+        <source>Study program</source>
+        <translation>Studiengang</translation>
+    </message>
+    <message>
+        <source>A degree program with its degree, duration, credits, language, start and admission, marked up as a schema.org EducationalOccupationalProgram.</source>
+        <translation>Ein Studiengang mit Abschluss, Dauer, Leistungspunkten, Sprache, Beginn und Zulassung, als schema.org-EducationalOccupationalProgram.</translation>
+    </message>
+    <message>
+        <source>University or school</source>
+        <translation>Hochschule oder Schule</translation>
+    </message>
+    <message>
+        <source>Degree</source>
+        <translation>Abschluss</translation>
+    </message>
+    <message>
+        <source>Duration in semesters</source>
+        <translation>Regelstudienzeit in Semestern</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation>Leistungspunkte</translation>
+    </message>
+    <message>
+        <source>ECTS</source>
+        <translation>ECTS</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Beginn</translation>
+    </message>
+    <message>
+        <source>Admission</source>
+        <translation>Zulassung</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Zulassungsfrei</translation>
+    </message>
+    <message>
+        <source>Restricted</source>
+        <translation>Zulassungsbeschränkt</translation>
+    </message>
+    <message>
+        <source>Aptitude test</source>
+        <translation>Eignungsprüfung</translation>
+    </message>
+    <message>
+        <source>Application deadline</source>
+        <translation>Bewerbungsfrist</translation>
+    </message>
+    <message>
+        <source>Credential</source>
+        <translation>Nachweis</translation>
+    </message>
+    <message>
+        <source>A degree, certificate or badge someone holds, with its issuer, date and an address to verify it.</source>
+        <translation>Ein Abschluss, Zertifikat oder Abzeichen einer Person, mit Aussteller, Datum und einer Adresse zur Prüfung.</translation>
+    </message>
+    <message>
+        <source>Certificate</source>
+        <translation>Zertifikat</translation>
+    </message>
+    <message>
+        <source>Badge</source>
+        <translation>Abzeichen</translation>
+    </message>
+    <message>
+        <source>Issued by</source>
+        <translation>Ausgestellt von</translation>
+    </message>
+    <message>
+        <source>Issued on</source>
+        <translation>Ausgestellt am</translation>
+    </message>
+    <message>
+        <source>Verification address</source>
+        <translation>Adresse zur Prüfung</translation>
+    </message>
+    <message>
+        <source>Vocabulary list</source>
+        <translation>Vokabelliste</translation>
+    </message>
+    <message>
+        <source>Words in one language with their translation and an optional example, such as for a language lesson.</source>
+        <translation>Wörter in einer Sprache mit Übersetzung und optionalem Beispiel, etwa für eine Sprachlektion.</translation>
+    </message>
+    <message>
+        <source>Words with translations</source>
+        <translation>Wörter mit Übersetzungen</translation>
+    </message>
+    <message>
+        <source>Language of the words</source>
+        <translation>Sprache der Wörter</translation>
+    </message>
+    <message>
+        <source>Language of the translations</source>
+        <translation>Sprache der Übersetzungen</translation>
+    </message>
+    <message>
+        <source>Job posting</source>
+        <translation>Stellenanzeige</translation>
+    </message>
+    <message>
+        <source>A job offer with employer, place, type of employment, salary range and closing date, marked up as a schema.org JobPosting.</source>
+        <translation>Ein Stellenangebot mit Arbeitgeber, Ort, Art der Anstellung, Gehaltsspanne und Bewerbungsschluss, als schema.org-JobPosting.</translation>
+    </message>
+    <message>
+        <source>Employer</source>
+        <translation>Arbeitgeber</translation>
+    </message>
+    <message>
+        <source>Remote work</source>
+        <translation>Remote-Arbeit</translation>
+    </message>
+    <message>
+        <source>Hybrid</source>
+        <translation>Hybrid</translation>
+    </message>
+    <message>
+        <source>Fully remote</source>
+        <translation>Vollständig remote</translation>
+    </message>
+    <message>
+        <source>Employment type</source>
+        <translation>Anstellungsart</translation>
+    </message>
+    <message>
+        <source>Full time</source>
+        <translation>Vollzeit</translation>
+    </message>
+    <message>
+        <source>Part time</source>
+        <translation>Teilzeit</translation>
+    </message>
+    <message>
+        <source>Contract</source>
+        <translation>Freiberuflich</translation>
+    </message>
+    <message>
+        <source>Temporary</source>
+        <translation>Befristet</translation>
+    </message>
+    <message>
+        <source>Internship</source>
+        <translation>Praktikum</translation>
+    </message>
+    <message>
+        <source>Salary from</source>
+        <translation>Gehalt ab</translation>
+    </message>
+    <message>
+        <source>Salary up to</source>
+        <translation>Gehalt bis</translation>
+    </message>
+    <message>
+        <source>Posted on</source>
+        <translation>Veröffentlicht am</translation>
+    </message>
+    <message>
+        <source>Apply by</source>
+        <translation>Bewerbung bis</translation>
+    </message>
+    <message>
+        <source>Application address</source>
+        <translation>Bewerbungsadresse</translation>
+    </message>
+    <message>
+        <source>Occupation profile</source>
+        <translation>Berufsprofil</translation>
+    </message>
+    <message>
+        <source>Describes an occupation: tasks, qualifications, typical salary and outlook, marked up as a schema.org Occupation.</source>
+        <translation>Beschreibt einen Beruf: Aufgaben, Qualifikationen, übliches Gehalt und Aussichten, als schema.org-Occupation ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Occupation code</source>
+        <translation>Berufskennziffer</translation>
+    </message>
+    <message>
+        <source>Qualifications</source>
+        <translation>Qualifikationen</translation>
+    </message>
+    <message>
+        <source>Skills</source>
+        <translation>Fähigkeiten</translation>
+    </message>
+    <message>
+        <source>Typical salary</source>
+        <translation>Übliches Gehalt</translation>
+    </message>
+    <message>
+        <source>Outlook</source>
+        <translation>Aussichten</translation>
+    </message>
+    <message>
+        <source>Growing</source>
+        <translation>Wachsend</translation>
+    </message>
+    <message>
+        <source>Stable</source>
+        <translation>Stabil</translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation>Rückläufig</translation>
+    </message>
+    <message>
+        <source>Organization profile</source>
+        <translation>Organisationsprofil</translation>
+    </message>
+    <message>
+        <source>The key facts of an organization: legal name, founding year, headquarters, size, sector and registration, marked up as a schema.org Organization.</source>
+        <translation>Die Eckdaten einer Organisation: Firmenname, Gründungsjahr, Sitz, Größe, Branche und Registereintrag, als schema.org-Organization ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Legal name</source>
+        <translation>Firmenname</translation>
+    </message>
+    <message>
+        <source>Founded</source>
+        <translation>Gegründet</translation>
+    </message>
+    <message>
+        <source>Headquarters</source>
+        <translation>Sitz</translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation>Branche</translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation>Website</translation>
+    </message>
+    <message>
+        <source>Team roster</source>
+        <translation>Teamübersicht</translation>
+    </message>
+    <message>
+        <source>The members of a team with their roles, each as a card with name, role and contact.</source>
+        <translation>Die Mitglieder eines Teams mit ihren Rollen, jedes als Karte mit Name, Rolle und Kontakt.</translation>
+    </message>
+    <message>
+        <source>Team member</source>
+        <translation>Teammitglied</translation>
+    </message>
+    <message>
+        <source>One member of a team roster with name, role, department and a contact address.</source>
+        <translation>Ein Mitglied einer Teamübersicht mit Name, Rolle, Abteilung und Kontaktadresse.</translation>
+    </message>
+    <message>
+        <source>Department</source>
+        <translation>Abteilung</translation>
+    </message>
+    <message>
+        <source>Contact address</source>
+        <translation>Kontaktadresse</translation>
+    </message>
+    <message>
+        <source>Award list</source>
+        <translation>Auszeichnungen</translation>
+    </message>
+    <message>
+        <source>The awards received by a person, organization or work, each with its year and the awarding body.</source>
+        <translation>Die Auszeichnungen einer Person, Organisation oder eines Werks, jede mit Jahr und verleihender Stelle.</translation>
+    </message>
+    <message>
+        <source>Award</source>
+        <translation>Auszeichnung</translation>
+    </message>
+    <message>
+        <source>One award with its year, category and the body that gave it.</source>
+        <translation>Eine Auszeichnung mit Jahr, Kategorie und verleihender Stelle.</translation>
+    </message>
+    <message>
+        <source>Awarded by</source>
+        <translation>Verliehen von</translation>
+    </message>
+    <message>
+        <source>Grant</source>
+        <translation>Förderung</translation>
+    </message>
+    <message>
+        <source>States the funding of a project: funder, program, grant number, amount and period, marked up as a schema.org Grant.</source>
+        <translation>Nennt die Förderung eines Projekts: Förderer, Programm, Förderkennzeichen, Betrag und Laufzeit, als schema.org-Grant ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Funder</source>
+        <translation>Förderer</translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation>Programm</translation>
+    </message>
+    <message>
+        <source>Grant number</source>
+        <translation>Förderkennzeichen</translation>
+    </message>
+    <message>
+        <source>Research project</source>
+        <translation>Forschungsprojekt</translation>
+    </message>
+    <message>
+        <source>A research project with its lead, partners, period, status and funding, marked up as a schema.org ResearchProject.</source>
+        <translation>Ein Forschungsprojekt mit Leitung, Partnern, Laufzeit, Status und Förderung, als schema.org-ResearchProject ausgezeichnet.</translation>
+    </message>
+    <message>
+        <source>Acronym</source>
+        <translation>Akronym</translation>
+    </message>
+    <message>
+        <source>Led by</source>
+        <translation>Leitung</translation>
+    </message>
+    <message>
+        <source>Partners</source>
+        <translation>Partner</translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation>Ende</translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation>Laufend</translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation>Abgeschlossen</translation>
+    </message>
+    <message>
+        <source>Project website</source>
+        <translation>Projektwebsite</translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation>Es gibt keine Daten zum Anzeigen.</translation>
     </message>
@@ -2055,6 +3123,10 @@
     <message>
         <source>Count</source>
         <translation>Anzahl</translation>
+    </message>
+    <message>
+        <source>Nothing to show yet.</source>
+        <translation>Noch nichts zu zeigen.</translation>
     </message>
     <message>
         <source>Only %name</source>
@@ -2233,10 +3305,6 @@
         <translation>Seit %date</translation>
     </message>
     <message>
-        <source>min</source>
-        <translation>Min.</translation>
-    </message>
-    <message>
         <source>Step %number</source>
         <translation>Schritt %number</translation>
     </message>
@@ -2305,10 +3373,6 @@
         <translation>UTC</translation>
     </message>
     <message>
-        <source>h</source>
-        <translation>Std.</translation>
-    </message>
-    <message>
         <source>years</source>
         <translation>Jahre</translation>
     </message>
@@ -2323,6 +3387,66 @@
     <message>
         <source>Closed since %date</source>
         <translation>Geschlossen seit %date</translation>
+    </message>
+    <message>
+        <source>Search in this section</source>
+        <translation>In diesem Bereich suchen</translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation>Suchen</translation>
+    </message>
+    <message>
+        <source>Written by</source>
+        <translation>Geschrieben von</translation>
+    </message>
+    <message>
+        <source>Last updated on %date</source>
+        <translation>Zuletzt aktualisiert am %date</translation>
+    </message>
+    <message>
+        <source>Also available in</source>
+        <translation>Auch verfügbar in</translation>
+    </message>
+    <message>
+        <source>Operational</source>
+        <translation>In Betrieb</translation>
+    </message>
+    <message>
+        <source>Outage</source>
+        <translation>Ausfall</translation>
+    </message>
+    <message>
+        <source>Maintenance</source>
+        <translation>Wartung</translation>
+    </message>
+    <message>
+        <source>Degraded</source>
+        <translation>Eingeschränkt</translation>
+    </message>
+    <message>
+        <source>Turnout</source>
+        <translation>Beteiligung</translation>
+    </message>
+    <message>
+        <source>Majority for %option</source>
+        <translation>Mehrheit für %option</translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation>Wort</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Übersetzung</translation>
+    </message>
+    <message>
+        <source>Example</source>
+        <translation>Beispiel</translation>
+    </message>
+    <message>
+        <source>Contact</source>
+        <translation>Kontakt</translation>
     </message>
     <!-- End of custom tag family: data -->
 

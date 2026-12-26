@@ -54,7 +54,7 @@ show only what the reader may read and are cached with the page's view cache lik
 - Scripts are vanilla modules loaded only by the tags that need them, and the tags read well without them.
 - E-mail gets static forms: charts become their tables, interactive tags the shared fallback.
 
-## The tags (100)
+## The tags (151)
 
 ### Charts
 
@@ -185,3 +185,66 @@ show only what the reader may read and are cached with the page's view cache lik
 ### Measures, science and statistics
 
 - [Quantity](quantity.md) (`quantity`): An inline value with its unit, such as 42 km or 3.5 kg, machine readable as a schema.org quantitative value.
+- [Unit conversion](unit_conversion.md) (`unit_conversion`): An inline value with its conversion into another unit, such as 10 km (6.2 mi) or 20 °C (68 °F), computed on the server.
+- [Coordinates](geo_coordinates.md) (`geo_coordinates`): An inline latitude and longitude written in degrees, minutes and seconds, linked to a map, marked up as schema.org coordinates.
+- [Chemical formula](chemical_formula.md) (`chemical_formula`): An inline chemical formula such as H2O or CO2 with the digits set as subscripts and charges as superscripts.
+- [Weather report](weather_report.md) (`weather_report`): Current weather at a place: condition, temperature, wind, humidity and precipitation, as observed at a time.
+- [Emissions summary](emissions_summary.md) (`emissions_summary`): The greenhouse gas emissions of an organization or product by scope, with the total and the year.
+- [Financial summary](financial_summary.md) (`financial_summary`): The key financial figures of a period: revenue, operating result, net income, cash flow and the change from the year before.
+- [Stock quote](stock_quote.md) (`stock_quote`): The price of a share or index at a time with its change, stated by hand from a source, such as in an investor news item.
+- [Survey results](survey_results.md) (`survey_results`): The answers to one survey question as bars with their share, the number of respondents and the question asked.
+- [Vote results](vote_results.md) (`vote_results`): The result of a vote or election: votes per option or candidate, their share, the turnout and whether a majority was reached.
+- [Statistical figure](statistical_observation.md) (`statistical_observation`): One official statistical figure with what was measured, where, when and by whom, marked up as a schema.org Observation.
+
+### Content from the site
+
+- [Content list](content_list.md) (`content_list`): Lists the content below a folder, newest first, filtered by content class.
+- [Latest content](latest_content.md) (`latest_content`): Lists the newest content anywhere below a folder and its subfolders, such as the latest news of a site.
+- [Recently updated](recently_updated.md) (`recently_updated`): Lists the content changed most recently below a folder, with the date of the change.
+- [Related content](related_content.md) (`related_content`): Lists the content an object links to through its relations, such as further reading chosen by the editor.
+- [Linked from](reverse_related.md) (`reverse_related`): Lists the content that links to an object, such as every article that mentions a product page.
+- [Popular content](popular_content.md) (`popular_content`): Lists the most viewed content of a section of the site, from the view counter.
+- [Section search](content_search.md) (`content_search`): A search field that searches only one section of the site, such as the help pages or a product catalogue.
+- [Keyword index](keyword_list.md) (`keyword_list`): Lists the keywords used in content, from the keyword field, each linked to the content that carries it.
+- [Content tree](content_tree.md) (`content_tree`): Shows the folders and pages below a node as a nested list, a few levels deep, such as a sitemap of a section.
+- [Archive by month](content_archive.md) (`content_archive`): Lists the content below a folder grouped by the month it was published, such as a blog archive.
+- [Content field](content_field.md) (`content_field`): Shows one field of another content object, such as the price of a product or the opening hours of an office, so it is kept in one place.
+- [Author box](author_box.md) (`author_box`): Shows the author of a page with name, picture and short biography, from the user account, and links to their other articles.
+- [Last updated](last_updated.md) (`last_updated`): States when a page or another content object was last changed, read from the content itself so it is never out of date.
+- [Available translations](available_translations.md) (`available_translations`): Lists the languages a page is available in, each linked to that translation.
+- [Content count](content_count.md) (`content_count`): An inline number of content objects below a folder, such as the number of recipes or open positions.
+- [Content statistics](content_statistics.md) (`content_statistics`): A table of how many content objects of each class lie below a folder, such as articles, images and files.
+- [Member list](member_list.md) (`member_list`): Lists the members of a user group, such as the editorial team or a club board, by name.
+- [Event list](event_list.md) (`event_list`): Lists the events stored below a folder, such as the dates of a calendar, newest first.
+- [A to Z index](a_to_z_index.md) (`a_to_z_index`): Lists the content below a folder alphabetically under its first letter, such as a lexicon or a staff directory.
+- [Comment list](comment_list.md) (`comment_list`): Lists the comments stored below a page, oldest first, with author and date.
+- [Content of a class](content_by_class.md) (`content_by_class`): Lists every content object of one class anywhere below a node, such as all products or all locations, by name.
+
+### External data
+
+- [Feed list](feed_list.md) (`feed_list`): Lists the newest entries of an external RSS or Atom feed, read on the server from an allowed host and cached.
+- [Remote data list](data_list.md) (`data_list`): Lists records from an external JSON or CSV source as a list of label and value, read on the server from an allowed host.
+- [Service status](service_status.md) (`service_status`): Shows whether services are operational, degraded, down or in maintenance, entered by hand or read from an external status source.
+- [Remote record](remote_record.md) (`remote_record`): Shows the fields of one record from an external JSON source, such as the figures of a public registry entry.
+
+### Education
+
+- [Course](course.md) (`course`): A course with its provider, code, level, duration, language and price, marked up as a schema.org Course.
+- [Syllabus](syllabus.md) (`syllabus`): The units of a course in order, each with its topics and the week or session it is taught in.
+- [Lesson plan](lesson_plan.md) (`lesson_plan`): The plan of one lesson: subject, grade, duration, objectives, materials and the course of the lesson inside.
+- [Learning objective](learning_objective.md) (`learning_objective`): One thing a learner can do after a unit, stated with an action verb and, if wanted, its level in Bloom's taxonomy.
+- [Study program](study_program.md) (`study_program`): A degree program with its degree, duration, credits, language, start and admission, marked up as a schema.org EducationalOccupationalProgram.
+- [Credential](credential_info.md) (`credential_info`): A degree, certificate or badge someone holds, with its issuer, date and an address to verify it.
+- [Vocabulary list](vocabulary_list.md) (`vocabulary_list`): Words in one language with their translation and an optional example, such as for a language lesson.
+
+### People, organizations and work
+
+- [Job posting](job_posting.md) (`job_posting`): A job offer with employer, place, type of employment, salary range and closing date, marked up as a schema.org JobPosting.
+- [Occupation profile](occupation_profile.md) (`occupation_profile`): Describes an occupation: tasks, qualifications, typical salary and outlook, marked up as a schema.org Occupation.
+- [Organization profile](organization_profile.md) (`organization_profile`): The key facts of an organization: legal name, founding year, headquarters, size, sector and registration, marked up as a schema.org Organization.
+- [Team roster](team_roster.md) (`team_roster`): The members of a team with their roles, each as a card with name, role and contact.
+- [Team member](team_member.md) (`team_member`): One member of a team roster with name, role, department and a contact address.
+- [Award list](award_list.md) (`award_list`): The awards received by a person, organization or work, each with its year and the awarding body.
+- [Award](award_entry.md) (`award_entry`): One award with its year, category and the body that gave it.
+- [Grant](grant_info.md) (`grant_info`): States the funding of a project: funder, program, grant number, amount and period, marked up as a schema.org Grant.
+- [Research project](research_project.md) (`research_project`): A research project with its lead, partners, period, status and funding, marked up as a schema.org ResearchProject.

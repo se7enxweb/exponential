@@ -2033,6 +2033,1074 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Content list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder, newest first, filtered by content class.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number of items</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content classes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Compact list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cards</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Table</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the introduction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show the author</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Latest content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the newest content anywhere below a folder and its subfolders, such as the latest news of a site.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recently updated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the content changed most recently below a folder, with the date of the change.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Related content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the content an object links to through its relations, such as further reading chosen by the editor.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Linked from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the content that links to an object, such as every article that mentions a product page.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Popular content</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the most viewed content of a section of the site, from the view counter.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Section folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Section search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A search field that searches only one section of the site, such as the help pages or a product catalogue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Placeholder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keyword index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the keywords used in content, from the keyword field, each linked to the content that carries it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Below</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Starting with</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content tree</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows the folders and pages below a node as a nested list, a few levels deep, such as a sitemap of a section.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Levels</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Archive by month</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder grouped by the month it was published, such as a blog archive.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content field</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows one field of another content object, such as the price of a product or the opening hours of an office, so it is kept in one place.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Field identifier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Author box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows the author of a page with name, picture and short biography, from the user account, and links to their other articles.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Author (user)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Role</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States when a page or another content object was last changed, read from the content itself so it is never out of date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Available translations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the languages a page is available in, each linked to that translation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline number of content objects below a folder, such as the number of recipes or open positions.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content statistics</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A table of how many content objects of each class lie below a folder, such as articles, images and files.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Member list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the members of a user group, such as the editorial team or a club board, by name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>User group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Event list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the events stored below a folder, such as the dates of a calendar, newest first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Calendar folder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A to Z index</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the content below a folder alphabetically under its first letter, such as a lexicon or a staff directory.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Comment list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the comments stored below a page, oldest first, with author and date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Page</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content of a class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists every content object of one class anywhere below a node, such as all products or all locations, by name.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content class</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feed list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists the newest entries of an external RSS or Atom feed, read on the server from an allowed host and cached.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remote data list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lists records from an external JSON or CSV source as a list of label and value, read on the server from an allowed host.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Value column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Service status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows whether services are operational, degraded, down or in maintenance, entered by hand or read from an external status source.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Services with status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Status column</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remote record</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shows the fields of one record from an external JSON source, such as the figures of a public registry entry.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fields to show</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Labels of the fields</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unit conversion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline value with its conversion into another unit, such as 10 km (6.2 mi) or 20 °C (68 °F), computed on the server.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conversion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kilometers to miles</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Miles to kilometers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Kilograms to pounds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pounds to kilograms</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Celsius to Fahrenheit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fahrenheit to Celsius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Meters to feet</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feet to meters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Liters to US gallons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Centimeters to inches</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decimals</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coordinates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline latitude and longitude written in degrees, minutes and seconds, linked to a map, marked up as schema.org coordinates.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Latitude</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Longitude</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Map link</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OpenStreetMap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Chemical formula</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An inline chemical formula such as H2O or CO2 with the digits set as subscripts and charges as superscripts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Formula</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Weather report</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current weather at a place: condition, temperature, wind, humidity and precipitation, as observed at a time.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Condition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sunny</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Partly cloudy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cloudy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rain</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Thunderstorm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Snow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fog</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Temperature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>°C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Wind speed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>km/h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Humidity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Precipitation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>mm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Observed on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Emissions summary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The greenhouse gas emissions of an organization or product by scope, with the total and the year.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scope 1 (direct)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>t CO2e</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scope 2 (energy)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scope 3 (value chain)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Financial summary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key financial figures of a period: revenue, operating result, net income, cash flow and the change from the year before.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Revenue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Operating result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Net income</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cash flow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Employees</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Revenue change from the year before</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stock quote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The price of a share or index at a time with its change, stated by hand from a source, such as in an investor news item.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exchange</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Price</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As of</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Survey results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The answers to one survey question as bars with their share, the number of respondents and the question asked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Answers with shares</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Respondents</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vote results</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The result of a vote or election: votes per option or candidate, their share, the turnout and whether a majority was reached.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Votes per option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Eligible voters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Majority needed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Statistical figure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One official statistical figure with what was measured, where, when and by whom, marked up as a schema.org Observation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What was measured</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Course</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A course with its provider, code, level, duration, language and price, marked up as a schema.org Course.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Provider</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Course code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hours of study</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>On site</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Blended</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Registration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Syllabus</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The units of a course in order, each with its topics and the week or session it is taught in.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lesson plan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The plan of one lesson: subject, grade, duration, objectives, materials and the course of the lesson inside.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grade or age</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>min</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Materials</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Learning objective</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One thing a learner can do after a unit, stated with an action verb and, if wanted, its level in Bloom's taxonomy.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Level of thinking</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not stated</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remember</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Understand</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Analyze</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Evaluate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Create</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Study program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A degree program with its degree, duration, credits, language, start and admission, marked up as a schema.org EducationalOccupationalProgram.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>University or school</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Degree</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duration in semesters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ECTS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Admission</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restricted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aptitude test</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Application deadline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Credential</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A degree, certificate or badge someone holds, with its issuer, date and an address to verify it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Certificate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Badge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Issued by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Issued on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Verification address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vocabulary list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Words in one language with their translation and an optional example, such as for a language lesson.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Words with translations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language of the words</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language of the translations</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Job posting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A job offer with employer, place, type of employment, salary range and closing date, marked up as a schema.org JobPosting.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Employer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remote work</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hybrid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fully remote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Employment type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Full time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Part time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contract</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Temporary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Internship</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Salary from</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Salary up to</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Posted on</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Apply by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Application address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Occupation profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Describes an occupation: tasks, qualifications, typical salary and outlook, marked up as a schema.org Occupation.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Occupation code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Qualifications</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Skills</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Typical salary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outlook</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Growing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Declining</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Organization profile</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The key facts of an organization: legal name, founding year, headquarters, size, sector and registration, marked up as a schema.org Organization.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Legal name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Founded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Headquarters</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sector</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Team roster</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The members of a team with their roles, each as a card with name, role and contact.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Team member</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One member of a team roster with name, role, department and a contact address.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Department</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contact address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Award list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The awards received by a person, organization or work, each with its year and the awarding body.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Award</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One award with its year, category and the body that gave it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Awarded by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grant</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States the funding of a project: funder, program, grant number, amount and period, marked up as a schema.org Grant.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Funder</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Program</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Grant number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Research project</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A research project with its lead, partners, period, status and funding, marked up as a schema.org ResearchProject.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Acronym</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Led by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Partners</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>End</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Completed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Project website</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>There is no data to show.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2054,6 +3122,10 @@
     </message>
     <message>
         <source>Count</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nothing to show yet.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2233,10 +3305,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>min</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Step %number</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2305,10 +3373,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>h</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>years</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2322,6 +3386,66 @@
     </message>
     <message>
         <source>Closed since %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search in this section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Written by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Last updated on %date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Also available in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Operational</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Maintenance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Degraded</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Turnout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Majority for %option</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Example</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Contact</source>
         <translation type="unfinished"></translation>
     </message>
     <!-- End of custom tag family: data -->

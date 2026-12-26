@@ -1,0 +1,7 @@
+{* Library tag unit_conversion (content.ini [unit_conversion], data family): An inline value with its conversion into another unit, such as 10 km (6.2 mi) or 20 °C (68 °F), computed on the server.
+   Values come from $customtag, escaped (doc/eng-us/reference/custom-tags/data/unit_conversion.md). Override per design. *}
+<span class="exp-tag exp-tag-unit-conversion exp-tag-data exp-tag-data--inline" data-exp-tag="unit_conversion">
+{def $uc_v=$customtag.value.value $uc_f=1 $uc_o=0 $uc_a='' $uc_b='' $uc_p=1}{for 1 to $customtag.value.decimals as $uc_i}{set $uc_p=mul( $uc_p, 10 )}{/for}
+{switch match=$customtag.value.conversion}{case match='km_mi'}{set $uc_f=0.621371 $uc_a='km' $uc_b='mi'}{/case}{case match='mi_km'}{set $uc_f=1.609344 $uc_a='mi' $uc_b='km'}{/case}{case match='kg_lb'}{set $uc_f=2.204623 $uc_a='kg' $uc_b='lb'}{/case}{case match='lb_kg'}{set $uc_f=0.453592 $uc_a='lb' $uc_b='kg'}{/case}{case match='c_f'}{set $uc_f=1.8 $uc_o=32 $uc_a='°C' $uc_b='°F'}{/case}{case match='f_c'}{set $uc_f=0.555556 $uc_o=-17.777778 $uc_a='°F' $uc_b='°C'}{/case}{case match='m_ft'}{set $uc_f=3.280840 $uc_a='m' $uc_b='ft'}{/case}{case match='ft_m'}{set $uc_f=0.3048 $uc_a='ft' $uc_b='m'}{/case}{case match='l_gal'}{set $uc_f=0.264172 $uc_a='l' $uc_b='gal'}{/case}{case}{set $uc_f=0.393701 $uc_a='cm' $uc_b='in'}{/case}{/switch}
+{$customtag.attr.value}&nbsp;{$uc_a} ({div( round( mul( sum( mul( $uc_v, $uc_f ), $uc_o ), $uc_p ) ), $uc_p )}&nbsp;{$uc_b}){undef}
+</span>{$customtag.assets}

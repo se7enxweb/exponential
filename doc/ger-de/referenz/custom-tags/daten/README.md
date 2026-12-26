@@ -55,7 +55,7 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 - Skripte sind Vanilla-Module, die nur die Tags laden, die sie brauchen; ohne Skript bleiben die Tags lesbar.
 - E-Mails erhalten statische Formen: Diagramme werden zu ihren Tabellen, interaktive Tags zur gemeinsamen Ersatzform.
 
-## Die Tags (100)
+## Die Tags (151)
 
 ### Diagramme
 
@@ -186,3 +186,66 @@ Sie zeigen nur, was der Leser lesen darf, und werden wie jeder Inhalt mit dem Vi
 ### Maße, Wissenschaft und Statistik
 
 - [Größe mit Einheit](quantity.md) (`quantity`): Ein Wert mit Einheit im Text, etwa 42 km oder 3,5 kg, maschinenlesbar als schema.org-Wert mit Einheit.
+- [Einheitenumrechnung](unit_conversion.md) (`unit_conversion`): Ein Wert im Text mit seiner Umrechnung in eine andere Einheit, etwa 10 km (6,2 mi) oder 20 °C (68 °F), auf dem Server berechnet.
+- [Koordinaten](geo_coordinates.md) (`geo_coordinates`): Breite und Länge im Text in Grad, Minuten und Sekunden, mit einer Karte verlinkt, als schema.org-Koordinaten ausgezeichnet.
+- [Chemische Formel](chemical_formula.md) (`chemical_formula`): Eine chemische Formel im Text wie H2O oder CO2, Ziffern tiefgestellt und Ladungen hochgestellt.
+- [Wetterbericht](weather_report.md) (`weather_report`): Das aktuelle Wetter an einem Ort: Lage, Temperatur, Wind, Luftfeuchte und Niederschlag zu einem Beobachtungszeitpunkt.
+- [Emissionsbilanz](emissions_summary.md) (`emissions_summary`): Die Treibhausgasemissionen einer Organisation oder eines Produkts nach Scope, mit Summe und Jahr.
+- [Finanzkennzahlen](financial_summary.md) (`financial_summary`): Die wichtigsten Finanzkennzahlen eines Zeitraums: Umsatz, operatives Ergebnis, Jahresüberschuss, Cashflow und die Veränderung zum Vorjahr.
+- [Kursangabe](stock_quote.md) (`stock_quote`): Der Kurs einer Aktie oder eines Index zu einem Zeitpunkt mit seiner Veränderung, von Hand aus einer Quelle übernommen, etwa in einer Investorenmeldung.
+- [Umfrageergebnis](survey_results.md) (`survey_results`): Die Antworten auf eine Umfragefrage als Balken mit ihrem Anteil, der Zahl der Befragten und der gestellten Frage.
+- [Abstimmungsergebnis](vote_results.md) (`vote_results`): Das Ergebnis einer Abstimmung oder Wahl: Stimmen je Option oder Kandidat, ihr Anteil, die Beteiligung und ob eine Mehrheit erreicht wurde.
+- [Statistische Angabe](statistical_observation.md) (`statistical_observation`): Eine amtliche statistische Zahl mit dem Gemessenen, Ort, Zeitpunkt und Quelle, als schema.org-Observation ausgezeichnet.
+
+### Inhalte der Website
+
+- [Inhaltsliste](content_list.md) (`content_list`): Listet die Inhalte unter einem Ordner, neueste zuerst, nach Inhaltsklasse gefiltert.
+- [Neueste Inhalte](latest_content.md) (`latest_content`): Listet die neuesten Inhalte irgendwo unter einem Ordner und seinen Unterordnern, etwa die letzten Neuigkeiten einer Website.
+- [Kürzlich aktualisiert](recently_updated.md) (`recently_updated`): Listet die zuletzt geänderten Inhalte unter einem Ordner, mit dem Datum der Änderung.
+- [Verwandte Inhalte](related_content.md) (`related_content`): Listet die Inhalte, auf die ein Objekt über seine Beziehungen verweist, etwa vom Redakteur gewählte weiterführende Artikel.
+- [Verlinkt von](reverse_related.md) (`reverse_related`): Listet die Inhalte, die auf ein Objekt verweisen, etwa jeden Artikel, der eine Produktseite erwähnt.
+- [Beliebte Inhalte](popular_content.md) (`popular_content`): Listet die meistgesehenen Inhalte eines Bereichs der Website, nach dem Seitenaufrufzähler.
+- [Bereichssuche](content_search.md) (`content_search`): Ein Suchfeld, das nur einen Bereich der Website durchsucht, etwa die Hilfeseiten oder einen Produktkatalog.
+- [Schlagwortverzeichnis](keyword_list.md) (`keyword_list`): Listet die in Inhalten verwendeten Schlagwörter aus dem Schlagwortfeld, jedes mit den Inhalten verlinkt, die es tragen.
+- [Inhaltsbaum](content_tree.md) (`content_tree`): Zeigt die Ordner und Seiten unter einem Knoten als verschachtelte Liste über einige Ebenen, etwa eine Sitemap eines Bereichs.
+- [Archiv nach Monat](content_archive.md) (`content_archive`): Listet die Inhalte unter einem Ordner nach Erscheinungsmonat gruppiert, etwa ein Blogarchiv.
+- [Inhaltsfeld](content_field.md) (`content_field`): Zeigt ein Feld eines anderen Inhaltsobjekts, etwa den Preis eines Produkts oder die Öffnungszeiten eines Büros, damit er an einer Stelle gepflegt wird.
+- [Autorenkasten](author_box.md) (`author_box`): Zeigt den Autor einer Seite mit Name, Bild und Kurzbiografie aus dem Benutzerkonto und verlinkt seine weiteren Artikel.
+- [Zuletzt aktualisiert](last_updated.md) (`last_updated`): Nennt, wann eine Seite oder ein anderes Inhaltsobjekt zuletzt geändert wurde, aus dem Inhalt selbst gelesen und daher nie veraltet.
+- [Verfügbare Übersetzungen](available_translations.md) (`available_translations`): Listet die Sprachen, in denen eine Seite vorliegt, jede mit der Übersetzung verlinkt.
+- [Inhaltsanzahl](content_count.md) (`content_count`): Eine Zahl im Text: die Anzahl der Inhaltsobjekte unter einem Ordner, etwa die Zahl der Rezepte oder offenen Stellen.
+- [Inhaltsstatistik](content_statistics.md) (`content_statistics`): Eine Tabelle, wie viele Inhaltsobjekte jeder Klasse unter einem Ordner liegen, etwa Artikel, Bilder und Dateien.
+- [Mitgliederliste](member_list.md) (`member_list`): Listet die Mitglieder einer Benutzergruppe namentlich, etwa die Redaktion oder einen Vereinsvorstand.
+- [Veranstaltungsliste](event_list.md) (`event_list`): Listet die Veranstaltungen unter einem Ordner, etwa die Termine eines Kalenders, neueste zuerst.
+- [Register von A bis Z](a_to_z_index.md) (`a_to_z_index`): Listet die Inhalte unter einem Ordner alphabetisch unter ihrem Anfangsbuchstaben, etwa ein Lexikon oder ein Mitarbeiterverzeichnis.
+- [Kommentarliste](comment_list.md) (`comment_list`): Listet die Kommentare unter einer Seite, älteste zuerst, mit Autor und Datum.
+- [Inhalte einer Klasse](content_by_class.md) (`content_by_class`): Listet jedes Inhaltsobjekt einer Klasse irgendwo unter einem Knoten, etwa alle Produkte oder alle Standorte, nach Name.
+
+### Externe Daten
+
+- [Feed-Liste](feed_list.md) (`feed_list`): Listet die neuesten Einträge eines externen RSS- oder Atom-Feeds, auf dem Server von einem erlaubten Host gelesen und zwischengespeichert.
+- [Externe Datenliste](data_list.md) (`data_list`): Listet Datensätze einer externen JSON- oder CSV-Quelle als Liste aus Beschriftung und Wert, auf dem Server von einem erlaubten Host gelesen.
+- [Dienststatus](service_status.md) (`service_status`): Zeigt, ob Dienste in Betrieb, eingeschränkt, ausgefallen oder in Wartung sind, von Hand eingetragen oder aus einer externen Statusquelle gelesen.
+- [Externer Datensatz](remote_record.md) (`remote_record`): Zeigt die Felder eines Datensatzes aus einer externen JSON-Quelle, etwa die Angaben eines öffentlichen Registereintrags.
+
+### Bildung
+
+- [Kurs](course.md) (`course`): Ein Kurs mit Anbieter, Kursnummer, Niveau, Dauer, Sprache und Preis, als schema.org-Course ausgezeichnet.
+- [Lehrplan](syllabus.md) (`syllabus`): Die Einheiten eines Kurses in ihrer Reihenfolge, jede mit Themen und der Woche oder Sitzung, in der sie behandelt wird.
+- [Unterrichtsentwurf](lesson_plan.md) (`lesson_plan`): Der Plan einer Unterrichtsstunde: Fach, Klassenstufe, Dauer, Ziele, Material und der Verlauf darin.
+- [Lernziel](learning_objective.md) (`learning_objective`): Etwas, das Lernende nach einer Einheit können, mit einem Handlungsverb und auf Wunsch der Stufe der Bloomschen Taxonomie.
+- [Studiengang](study_program.md) (`study_program`): Ein Studiengang mit Abschluss, Dauer, Leistungspunkten, Sprache, Beginn und Zulassung, als schema.org-EducationalOccupationalProgram.
+- [Nachweis](credential_info.md) (`credential_info`): Ein Abschluss, Zertifikat oder Abzeichen einer Person, mit Aussteller, Datum und einer Adresse zur Prüfung.
+- [Vokabelliste](vocabulary_list.md) (`vocabulary_list`): Wörter in einer Sprache mit Übersetzung und optionalem Beispiel, etwa für eine Sprachlektion.
+
+### Personen, Organisationen und Arbeit
+
+- [Stellenanzeige](job_posting.md) (`job_posting`): Ein Stellenangebot mit Arbeitgeber, Ort, Art der Anstellung, Gehaltsspanne und Bewerbungsschluss, als schema.org-JobPosting.
+- [Berufsprofil](occupation_profile.md) (`occupation_profile`): Beschreibt einen Beruf: Aufgaben, Qualifikationen, übliches Gehalt und Aussichten, als schema.org-Occupation ausgezeichnet.
+- [Organisationsprofil](organization_profile.md) (`organization_profile`): Die Eckdaten einer Organisation: Firmenname, Gründungsjahr, Sitz, Größe, Branche und Registereintrag, als schema.org-Organization ausgezeichnet.
+- [Teamübersicht](team_roster.md) (`team_roster`): Die Mitglieder eines Teams mit ihren Rollen, jedes als Karte mit Name, Rolle und Kontakt.
+- [Teammitglied](team_member.md) (`team_member`): Ein Mitglied einer Teamübersicht mit Name, Rolle, Abteilung und Kontaktadresse.
+- [Auszeichnungen](award_list.md) (`award_list`): Die Auszeichnungen einer Person, Organisation oder eines Werks, jede mit Jahr und verleihender Stelle.
+- [Auszeichnung](award_entry.md) (`award_entry`): Eine Auszeichnung mit Jahr, Kategorie und verleihender Stelle.
+- [Förderung](grant_info.md) (`grant_info`): Nennt die Förderung eines Projekts: Förderer, Programm, Förderkennzeichen, Betrag und Laufzeit, als schema.org-Grant ausgezeichnet.
+- [Forschungsprojekt](research_project.md) (`research_project`): Ein Forschungsprojekt mit Leitung, Partnern, Laufzeit, Status und Förderung, als schema.org-ResearchProject ausgezeichnet.
