@@ -34516,5 +34516,5 @@ f5bbbb1f5800f10475bbc67c5189cab8  share/translations-customtags/zgh-MA/translati
 345cf11684ef831f59027c3ace3ffbbf  share/translations-customtags/zul-ZA/translation.ts
 1d32c8b1866cd96217942e0a1626585b  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
 47cede3eabdf40e9b5857a41bdf5817c  doc/changelogs/6.0/unreleased/custom-tag-gallery.md
-aecc3d963c537bfbe316cf549c9604a7  doc/eng-us/features/6.0/custom-tag-gallery.md
-e397c1302867f310bf61dfde2cd816c0  doc/ger-de/funktionen/6.0/custom-tag-galerie.md
+a84a2874773f47ca6b5a2ca560c970b4  doc/eng-us/features/6.0/custom-tag-gallery.md
+1f5f1d70ff444cda5342d759911d8c10  doc/ger-de/funktionen/6.0/custom-tag-galerie.md
