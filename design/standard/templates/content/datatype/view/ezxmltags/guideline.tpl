@@ -1,0 +1,3 @@
+{* Library tag guideline (content.ini [guideline], family layout): one recommendation marked as do, don't or caution.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-guideline exp-tag-guideline--kind-{$customtag.attr.kind}" data-exp-tag="guideline"><p class="exp-tag-guideline__title">{if eq( $customtag.value.kind, 'dont' )}{'Don’t'|i18n( 'design/standard/content/datatype/customtag' )}{elseif eq( $customtag.value.kind, 'caution' )}{'Caution'|i18n( 'design/standard/content/datatype/customtag' )}{else}{'Do'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-guideline__body">{$content}</div></div>{$customtag.assets}

@@ -1,0 +1,3 @@
+{* Library tag abstract (content.ini [abstract], family layout): the abstract of a paper or report.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-abstract" data-exp-tag="abstract" role="doc-abstract" aria-labelledby="{$customtag.id}"><h2 class="exp-tag-abstract__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Abstract'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</h2><div class="exp-tag-abstract__body">{$content}</div></section>{$customtag.assets}

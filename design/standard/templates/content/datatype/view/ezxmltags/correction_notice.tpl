@@ -1,0 +1,3 @@
+{* Library tag correction_notice (content.ini [correction_notice], family layout): a dated notice that tells readers what was corrected in the text.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-correction-notice" data-exp-tag="correction_notice" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-correction-notice__title" id="{$customtag.id}">{'Correction'|i18n( 'design/standard/content/datatype/customtag' )} <time datetime="{$customtag.attr.date}">{$customtag.attr.date}</time></p><div class="exp-tag-correction-notice__body">{$content}</div></aside>{$customtag.assets}{$customtag.jsonld}

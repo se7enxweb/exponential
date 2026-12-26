@@ -1,0 +1,3 @@
+{* Library tag background_box (content.ini [background_box], family layout): context the reader needs to understand the story, such as earlier events.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-background-box" data-exp-tag="background_box" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-background-box__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Background'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-background-box__body">{$content}</div></aside>{$customtag.assets}

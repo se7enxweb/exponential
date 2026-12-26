@@ -1,0 +1,3 @@
+{* Library tag long_description (content.ini [long_description], family layout): a full text description of a complex chart or diagram, for readers who cannot see it.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<details class="exp-tag exp-tag-long-description" data-exp-tag="long_description"><summary class="exp-tag-long-description__summary">{'Description'|i18n( 'design/standard/content/datatype/customtag' )}{if $customtag.attr.title|ne( '' )}: {$customtag.attr.title}{/if}</summary><div class="exp-tag-long-description__body">{$content}</div></details>{$customtag.assets}

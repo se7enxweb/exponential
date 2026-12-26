@@ -1,0 +1,3 @@
+{* Library tag summary_box (content.ini [summary_box], family layout): a short summary of a long text, placed at its start or end.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-summary-box" data-exp-tag="summary_box" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-summary-box__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Summary'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-summary-box__body">{$content}</div></aside>{$customtag.assets}

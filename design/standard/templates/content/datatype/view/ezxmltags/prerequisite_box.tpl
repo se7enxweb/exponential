@@ -1,0 +1,3 @@
+{* Library tag prerequisite_box (content.ini [prerequisite_box], family layout): what the reader needs before starting a guide: knowledge, tools or access.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-prerequisite-box" data-exp-tag="prerequisite_box" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-prerequisite-box__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Before you begin'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-prerequisite-box__body">{$content}</div></aside>{$customtag.assets}

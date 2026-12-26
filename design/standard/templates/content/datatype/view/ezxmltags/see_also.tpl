@@ -1,0 +1,3 @@
+{* Library tag see_also (content.ini [see_also], family layout): links to related pages or sources at the end of a section.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-see-also" data-exp-tag="see_also" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-see-also__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'See also'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-see-also__body">{$content}</div></aside>{$customtag.assets}

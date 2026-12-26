@@ -1,0 +1,3 @@
+{* Library tag user_story (content.ini [user_story], family layout): a requirement written from the user's view: who wants what, and why.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-user-story" data-exp-tag="user_story"><p class="exp-tag-user-story__title">{'As %role, I want %goal'|i18n( 'design/standard/content/datatype/customtag', , hash( '%role', $customtag.attr.role, '%goal', $customtag.attr.goal ) )}{if $customtag.attr.benefit|ne( '' )}{', so that %benefit'|i18n( 'design/standard/content/datatype/customtag', , hash( '%benefit', $customtag.attr.benefit ) )}{/if}.</p><div class="exp-tag-user-story__body">{$content}</div></div>{$customtag.assets}

@@ -619,5 +619,529 @@
         <source>A section on a colored background to set it apart.</source>
         <translation>Ein Abschnitt auf farbigem Hintergrund, um ihn abzuheben.</translation>
     </message>
+    <message>
+        <source>Abstract</source>
+        <translation>Kurzreferat</translation>
+    </message>
+    <message>
+        <source>The abstract of a paper or report.</source>
+        <translation>Der Abstract einer wissenschaftlichen Arbeit oder eines Berichts.</translation>
+    </message>
+    <message>
+        <source>Action item</source>
+        <translation>Aufgabe</translation>
+    </message>
+    <message>
+        <source>A task from a meeting or plan, with who does it and by when.</source>
+        <translation>Eine Aufgabe aus einer Besprechung oder einem Plan, mit wer sie bis wann erledigt.</translation>
+    </message>
+    <message>
+        <source>Responsible</source>
+        <translation>Verantwortlich</translation>
+    </message>
+    <message>
+        <source>Due</source>
+        <translation>Fällig</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Erledigt</translation>
+    </message>
+    <message>
+        <source>Audience label</source>
+        <translation>Zielgruppenhinweis</translation>
+    </message>
+    <message>
+        <source>Says who a passage is for, such as "For administrators".</source>
+        <translation>Sagt, für wen ein Abschnitt gedacht ist, etwa „Für Administratoren“.</translation>
+    </message>
+    <message>
+        <source>Audience</source>
+        <translation>Zielgruppe</translation>
+    </message>
+    <message>
+        <source>Context the reader needs to understand the story, such as earlier events.</source>
+        <translation>Zusammenhang, den der Leser zum Verständnis braucht, etwa frühere Ereignisse.</translation>
+    </message>
+    <message>
+        <source>Book section</source>
+        <translation>Buchteil</translation>
+    </message>
+    <message>
+        <source>A front or back part of a book or long document, such as preface, appendix or colophon.</source>
+        <translation>Ein Vor- oder Nachspann eines Buchs oder langen Dokuments, etwa Vorwort, Anhang oder Impressum.</translation>
+    </message>
+    <message>
+        <source>Change entry</source>
+        <translation>Änderungseintrag</translation>
+    </message>
+    <message>
+        <source>One entry of a change log: added, updated, removed, renamed, fixed or security.</source>
+        <translation>Ein Eintrag eines Änderungsprotokolls: hinzugefügt, aktualisiert, entfernt, umbenannt, behoben oder Sicherheit.</translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation>Version</translation>
+    </message>
+    <message>
+        <source>Chapter opener</source>
+        <translation>Kapitelanfang</translation>
+    </message>
+    <message>
+        <source>The opening of a chapter with its number, title and subtitle.</source>
+        <translation>Der Anfang eines Kapitels mit Nummer, Titel und Untertitel.</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation>Nummer</translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation>Untertitel</translation>
+    </message>
+    <message>
+        <source>Clause</source>
+        <translation>Klausel</translation>
+    </message>
+    <message>
+        <source>A numbered clause of a contract, policy or statute.</source>
+        <translation>Eine nummerierte Klausel eines Vertrags, einer Richtlinie oder eines Gesetzes.</translation>
+    </message>
+    <message>
+        <source>Content warning</source>
+        <translation>Inhaltswarnung</translation>
+    </message>
+    <message>
+        <source>Hides distressing content behind a warning that the reader opens deliberately.</source>
+        <translation>Verbirgt belastende Inhalte hinter einer Warnung, die der Leser bewusst öffnet.</translation>
+    </message>
+    <message>
+        <source>What the content shows</source>
+        <translation>Was der Inhalt zeigt</translation>
+    </message>
+    <message>
+        <source>Correction</source>
+        <translation>Korrektur</translation>
+    </message>
+    <message>
+        <source>A dated notice that tells readers what was corrected in the text.</source>
+        <translation>Ein datierter Hinweis, der den Lesern sagt, was im Text korrigiert wurde.</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Decision</source>
+        <translation>Entscheidung</translation>
+    </message>
+    <message>
+        <source>A recorded decision with its status and date.</source>
+        <translation>Eine festgehaltene Entscheidung mit Status und Datum.</translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Difficulty level</source>
+        <translation>Schwierigkeitsgrad</translation>
+    </message>
+    <message>
+        <source>Marks how hard a guide or exercise is: beginner, intermediate, advanced or expert.</source>
+        <translation>Markiert, wie schwer eine Anleitung oder Übung ist: Einsteiger, Fortgeschrittene, Profis oder Experten.</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Stufe</translation>
+    </message>
+    <message>
+        <source>Disclaimer</source>
+        <translation>Haftungshinweis</translation>
+    </message>
+    <message>
+        <source>A disclaimer or legal notice that limits what the text promises.</source>
+        <translation>Ein Haftungsausschluss oder rechtlicher Hinweis, der einschränkt, was der Text verspricht.</translation>
+    </message>
+    <message>
+        <source>Do and don't</source>
+        <translation>Richtig und falsch</translation>
+    </message>
+    <message>
+        <source>A pair of guidelines that contrasts what to do with what to avoid.</source>
+        <translation>Ein Paar von Richtlinien, das Empfohlenes und zu Vermeidendes gegenüberstellt.</translation>
+    </message>
+    <message>
+        <source>Editor's note</source>
+        <translation>Anmerkung der Redaktion</translation>
+    </message>
+    <message>
+        <source>A note from the editors about the text, its context or how it was made.</source>
+        <translation>Eine Anmerkung der Redaktion zum Text, seinem Zusammenhang oder seiner Entstehung.</translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation>Autor</translation>
+    </message>
+    <message>
+        <source>Epigraph</source>
+        <translation>Motto</translation>
+    </message>
+    <message>
+        <source>A short quotation at the start of a text or chapter that sets its theme.</source>
+        <translation>Ein kurzes Zitat am Anfang eines Textes oder Kapitels, das sein Thema anklingen lässt.</translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation>Quelle</translation>
+    </message>
+    <message>
+        <source>Example</source>
+        <translation>Beispiel</translation>
+    </message>
+    <message>
+        <source>A worked example that illustrates the text around it.</source>
+        <translation>Ein ausgearbeitetes Beispiel, das den umgebenden Text veranschaulicht.</translation>
+    </message>
+    <message>
+        <source>Exercise</source>
+        <translation>Übung</translation>
+    </message>
+    <message>
+        <source>A task for the reader to practise what was explained.</source>
+        <translation>Eine Aufgabe, mit der der Leser das Erklärte übt.</translation>
+    </message>
+    <message>
+        <source>Solution</source>
+        <translation>Lösung</translation>
+    </message>
+    <message>
+        <source>The solution to an exercise, hidden until the reader opens it.</source>
+        <translation>Die Lösung einer Übung, verborgen, bis der Leser sie öffnet.</translation>
+    </message>
+    <message>
+        <source>Fact check</source>
+        <translation>Faktencheck</translation>
+    </message>
+    <message>
+        <source>Checks a claim and states the verdict, with schema.org ClaimReview data.</source>
+        <translation>Prüft eine Behauptung und nennt das Urteil, mit schema.org-Daten ClaimReview.</translation>
+    </message>
+    <message>
+        <source>Claim</source>
+        <translation>Behauptung</translation>
+    </message>
+    <message>
+        <source>Verdict</source>
+        <translation>Urteil</translation>
+    </message>
+    <message>
+        <source>Flashcard</source>
+        <translation>Lernkarte</translation>
+    </message>
+    <message>
+        <source>A card with a question on the front and the answer on the back, for learning.</source>
+        <translation>Eine Karte mit einer Frage vorne und der Antwort hinten, zum Lernen.</translation>
+    </message>
+    <message>
+        <source>Front side</source>
+        <translation>Vorderseite</translation>
+    </message>
+    <message>
+        <source>Footnote</source>
+        <translation>Fußnote</translation>
+    </message>
+    <message>
+        <source>A note to a passage, gathered as a numbered list at the end of the text.</source>
+        <translation>Eine Anmerkung zu einer Textstelle, gesammelt als nummerierte Liste am Ende des Textes.</translation>
+    </message>
+    <message>
+        <source>Footnote list</source>
+        <translation>Fußnotenliste</translation>
+    </message>
+    <message>
+        <source>The place where the footnotes of the text are listed.</source>
+        <translation>Die Stelle, an der die Fußnoten des Textes aufgelistet werden.</translation>
+    </message>
+    <message>
+        <source>Guideline</source>
+        <translation>Richtlinie</translation>
+    </message>
+    <message>
+        <source>One recommendation marked as do, don't or caution.</source>
+        <translation>Eine Empfehlung, markiert als richtig, falsch oder Vorsicht.</translation>
+    </message>
+    <message>
+        <source>Key takeaway</source>
+        <translation>Das Wichtigste</translation>
+    </message>
+    <message>
+        <source>The one point the reader should remember, set apart from the text.</source>
+        <translation>Der eine Punkt, den der Leser behalten soll, vom Text abgesetzt.</translation>
+    </message>
+    <message>
+        <source>Lead paragraph</source>
+        <translation>Vorspann</translation>
+    </message>
+    <message>
+        <source>The opening paragraph of an article, set larger than the body text.</source>
+        <translation>Der einleitende Absatz eines Artikels, größer gesetzt als der Fließtext.</translation>
+    </message>
+    <message>
+        <source>Long description</source>
+        <translation>Ausführliche Beschreibung</translation>
+    </message>
+    <message>
+        <source>A full text description of a complex chart or diagram, for readers who cannot see it.</source>
+        <translation>Eine ausführliche Textbeschreibung eines komplexen Diagramms für Leser, die es nicht sehen können.</translation>
+    </message>
+    <message>
+        <source>What is described</source>
+        <translation>Was beschrieben wird</translation>
+    </message>
+    <message>
+        <source>Memo header</source>
+        <translation>Memokopf</translation>
+    </message>
+    <message>
+        <source>The header of a memo: to, from, date and subject.</source>
+        <translation>Der Kopf eines Memos: an, von, Datum und Betreff.</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>An</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Von</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Betreff</translation>
+    </message>
+    <message>
+        <source>Learning objectives</source>
+        <translation>Lernziele</translation>
+    </message>
+    <message>
+        <source>What the reader will be able to do after the lesson or guide.</source>
+        <translation>Was der Leser nach der Lektion oder Anleitung können wird.</translation>
+    </message>
+    <message>
+        <source>Plain language summary</source>
+        <translation>Zusammenfassung in einfacher Sprache</translation>
+    </message>
+    <message>
+        <source>A summary of the text in plain, easy words for readers who need it.</source>
+        <translation>Eine Zusammenfassung des Textes in einfachen Worten für Leser, die sie brauchen.</translation>
+    </message>
+    <message>
+        <source>Language code</source>
+        <translation>Sprachcode</translation>
+    </message>
+    <message>
+        <source>Platform label</source>
+        <translation>Plattformhinweis</translation>
+    </message>
+    <message>
+        <source>Says on which system a passage applies, such as Linux, Windows or macOS.</source>
+        <translation>Sagt, auf welchem System ein Abschnitt gilt, etwa Linux, Windows oder macOS.</translation>
+    </message>
+    <message>
+        <source>Platform</source>
+        <translation>Plattform</translation>
+    </message>
+    <message>
+        <source>Postscript</source>
+        <translation>Nachsatz</translation>
+    </message>
+    <message>
+        <source>A postscript after the end of a letter or message.</source>
+        <translation>Ein Nachsatz nach dem Ende eines Briefs oder einer Nachricht.</translation>
+    </message>
+    <message>
+        <source>Before you begin</source>
+        <translation>Bevor Sie beginnen</translation>
+    </message>
+    <message>
+        <source>What the reader needs before starting a guide: knowledge, tools or access.</source>
+        <translation>Was der Leser vor dem Start einer Anleitung braucht: Wissen, Werkzeuge oder Zugänge.</translation>
+    </message>
+    <message>
+        <source>Pros or cons list</source>
+        <translation>Liste der Vor- oder Nachteile</translation>
+    </message>
+    <message>
+        <source>The list of advantages or of disadvantages in a pros and cons tag.</source>
+        <translation>Die Liste der Vor- oder der Nachteile in einem Vor-und-Nachteile-Tag.</translation>
+    </message>
+    <message>
+        <source>Problem and solution</source>
+        <translation>Problem und Lösung</translation>
+    </message>
+    <message>
+        <source>A troubleshooting entry: the problem, its cause and the fix.</source>
+        <translation>Ein Eintrag zur Fehlerbehebung: das Problem, seine Ursache und die Lösung.</translation>
+    </message>
+    <message>
+        <source>Problem</source>
+        <translation>Problem</translation>
+    </message>
+    <message>
+        <source>Cause</source>
+        <translation>Ursache</translation>
+    </message>
+    <message>
+        <source>Proof</source>
+        <translation>Beweis</translation>
+    </message>
+    <message>
+        <source>The proof of a theorem, ended with the end-of-proof mark.</source>
+        <translation>Der Beweis eines Satzes, beendet mit dem Beweisende-Zeichen.</translation>
+    </message>
+    <message>
+        <source>Pros and cons</source>
+        <translation>Vor- und Nachteile</translation>
+    </message>
+    <message>
+        <source>Advantages and disadvantages side by side.</source>
+        <translation>Vor- und Nachteile nebeneinander.</translation>
+    </message>
+    <message>
+        <source>Pull quote</source>
+        <translation>Herausgestelltes Zitat</translation>
+    </message>
+    <message>
+        <source>A striking sentence from the text, repeated in large type to catch the eye.</source>
+        <translation>Ein markanter Satz aus dem Text, in großer Schrift wiederholt, um den Blick zu fangen.</translation>
+    </message>
+    <message>
+        <source>Reflection prompt</source>
+        <translation>Denkanstoß</translation>
+    </message>
+    <message>
+        <source>A question that invites the reader to stop and think about what they read.</source>
+        <translation>Eine Frage, die den Leser einlädt, innezuhalten und über das Gelesene nachzudenken.</translation>
+    </message>
+    <message>
+        <source>Requirement</source>
+        <translation>Anforderung</translation>
+    </message>
+    <message>
+        <source>A numbered requirement of a specification with its priority.</source>
+        <translation>Eine nummerierte Anforderung einer Spezifikation mit ihrer Priorität.</translation>
+    </message>
+    <message>
+        <source>Identifier</source>
+        <translation>Kennung</translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation>Priorität</translation>
+    </message>
+    <message>
+        <source>See also</source>
+        <translation>Siehe auch</translation>
+    </message>
+    <message>
+        <source>Links to related pages or sources at the end of a section.</source>
+        <translation>Links zu verwandten Seiten oder Quellen am Ende eines Abschnitts.</translation>
+    </message>
+    <message>
+        <source>Side note</source>
+        <translation>Randnotiz</translation>
+    </message>
+    <message>
+        <source>A short remark beside the text that the reader may skip.</source>
+        <translation>Eine kurze Bemerkung neben dem Text, die der Leser überspringen kann.</translation>
+    </message>
+    <message>
+        <source>Signature</source>
+        <translation>Unterschrift</translation>
+    </message>
+    <message>
+        <source>The closing of a letter or statement with name, role, place and date.</source>
+        <translation>Der Schluss eines Briefs oder einer Erklärung mit Name, Funktion, Ort und Datum.</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Ort</translation>
+    </message>
+    <message>
+        <source>Speakable section</source>
+        <translation>Vorlesbarer Abschnitt</translation>
+    </message>
+    <message>
+        <source>Marks the passage that voice assistants should read out, as schema.org speakable content.</source>
+        <translation>Markiert den Abschnitt, den Sprachassistenten vorlesen sollen, als schema.org-Inhalt „speakable“.</translation>
+    </message>
+    <message>
+        <source>A short summary of a long text, placed at its start or end.</source>
+        <translation>Eine kurze Zusammenfassung eines langen Textes, an seinem Anfang oder Ende.</translation>
+    </message>
+    <message>
+        <source>Theorem</source>
+        <translation>Satz</translation>
+    </message>
+    <message>
+        <source>A theorem, lemma, corollary, proposition, definition or conjecture in a mathematical text.</source>
+        <translation>Ein Satz, Lemma, Korollar, eine Proposition, Definition oder Vermutung in einem mathematischen Text.</translation>
+    </message>
+    <message>
+        <source>Time estimate</source>
+        <translation>Zeitbedarf</translation>
+    </message>
+    <message>
+        <source>How long a task or guide takes, such as "15 min".</source>
+        <translation>Wie lange eine Aufgabe oder Anleitung dauert, etwa „15 Min.“.</translation>
+    </message>
+    <message>
+        <source>Minutes</source>
+        <translation>Minuten</translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation>Aktualisierung</translation>
+    </message>
+    <message>
+        <source>A dated notice that the text was updated, with what changed.</source>
+        <translation>Ein datierter Hinweis, dass der Text aktualisiert wurde, mit dem Geänderten.</translation>
+    </message>
+    <message>
+        <source>User story</source>
+        <translation>User Story</translation>
+    </message>
+    <message>
+        <source>A requirement written from the user's view: who wants what, and why.</source>
+        <translation>Eine Anforderung aus Sicht des Nutzers: wer will was, und warum.</translation>
+    </message>
+    <message>
+        <source>As a</source>
+        <translation>Als</translation>
+    </message>
+    <message>
+        <source>I want</source>
+        <translation>möchte ich</translation>
+    </message>
+    <message>
+        <source>So that</source>
+        <translation>damit</translation>
+    </message>
+    <message>
+        <source>Version note</source>
+        <translation>Versionshinweis</translation>
+    </message>
+    <message>
+        <source>Marks in which version something was added, changed, deprecated or removed.</source>
+        <translation>Markiert, in welcher Version etwas hinzukam, sich änderte, veraltet ist oder entfernt wurde.</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation>Änderung</translation>
+    </message>
 </context>
 </TS>

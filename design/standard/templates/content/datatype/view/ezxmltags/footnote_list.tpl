@@ -1,0 +1,3 @@
+{* Library tag footnote_list (content.ini [footnote_list], family layout): the place where the footnotes of the text are listed.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-footnote-list" data-exp-tag="footnote_list" role="doc-endnotes" aria-labelledby="{$customtag.id}" data-exp-back="{'Back to the text'|i18n( 'design/standard/content/datatype/customtag' )}" hidden><p class="exp-tag-footnote-list__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Notes'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</p><div class="exp-tag-footnote-list__body"></div></aside>{$customtag.assets}

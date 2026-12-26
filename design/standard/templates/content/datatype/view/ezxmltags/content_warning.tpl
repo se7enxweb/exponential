@@ -1,0 +1,3 @@
+{* Library tag content_warning (content.ini [content_warning], family layout): hides distressing content behind a warning that the reader opens deliberately.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<details class="exp-tag exp-tag-content-warning" data-exp-tag="content_warning"><summary class="exp-tag-content-warning__summary">{'Content warning'|i18n( 'design/standard/content/datatype/customtag' )}: {$customtag.attr.topic} <span class="exp-tag-content-warning__hint">{'Show'|i18n( 'design/standard/content/datatype/customtag' )}</span></summary><div class="exp-tag-content-warning__body">{$content}</div></details>{$customtag.assets}

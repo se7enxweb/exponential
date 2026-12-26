@@ -96347,6 +96347,322 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
         <source>Print this page</source>
         <translation>Diese Seite drucken</translation>
     </message>
+    <message>
+        <source>Key takeaway</source>
+        <translation>Das Wichtigste</translation>
+    </message>
+    <message>
+        <source>Summary</source>
+        <translation>Zusammenfassung</translation>
+    </message>
+    <message>
+        <source>Abstract</source>
+        <translation>Kurzreferat</translation>
+    </message>
+    <message>
+        <source>Back to the text</source>
+        <translation>Zurück zum Text</translation>
+    </message>
+    <message>
+        <source>Notes</source>
+        <translation>Anmerkungen</translation>
+    </message>
+    <message>
+        <source>Editor’s note</source>
+        <translation>Anmerkung der Redaktion</translation>
+    </message>
+    <message>
+        <source>Correction</source>
+        <translation>Korrektur</translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation>Aktualisierung</translation>
+    </message>
+    <message>
+        <source>Disclaimer</source>
+        <translation>Haftungshinweis</translation>
+    </message>
+    <message>
+        <source>Content warning</source>
+        <translation>Inhaltswarnung</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <translation>Anzeigen</translation>
+    </message>
+    <message>
+        <source>Changed in %version</source>
+        <translation>Geändert in %version</translation>
+    </message>
+    <message>
+        <source>Deprecated since %version</source>
+        <translation>Veraltet seit %version</translation>
+    </message>
+    <message>
+        <source>Removed in %version</source>
+        <translation>Entfernt in %version</translation>
+    </message>
+    <message>
+        <source>Added in %version</source>
+        <translation>Hinzugefügt in %version</translation>
+    </message>
+    <message>
+        <source>Before you begin</source>
+        <translation>Bevor Sie beginnen</translation>
+    </message>
+    <message>
+        <source>What you will learn</source>
+        <translation>Was Sie lernen</translation>
+    </message>
+    <message>
+        <source>Example</source>
+        <translation>Beispiel</translation>
+    </message>
+    <message>
+        <source>Exercise</source>
+        <translation>Übung</translation>
+    </message>
+    <message>
+        <source>Show solution</source>
+        <translation>Lösung zeigen</translation>
+    </message>
+    <message>
+        <source>Solution</source>
+        <translation>Lösung</translation>
+    </message>
+    <message>
+        <source>Don’t</source>
+        <translation>Nicht so</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Vorsicht</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>So</translation>
+    </message>
+    <message>
+        <source>Cons</source>
+        <translation>Nachteile</translation>
+    </message>
+    <message>
+        <source>Pros</source>
+        <translation>Vorteile</translation>
+    </message>
+    <message>
+        <source>Background</source>
+        <translation>Hintergrund</translation>
+    </message>
+    <message>
+        <source>In plain language</source>
+        <translation>In einfacher Sprache</translation>
+    </message>
+    <message>
+        <source>Claim</source>
+        <translation>Behauptung</translation>
+    </message>
+    <message>
+        <source>Verdict</source>
+        <translation>Urteil</translation>
+    </message>
+    <message>
+        <source>True</source>
+        <translation>Wahr</translation>
+    </message>
+    <message>
+        <source>Mostly true</source>
+        <translation>Überwiegend wahr</translation>
+    </message>
+    <message>
+        <source>Mixed</source>
+        <translation>Teils, teils</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Überwiegend falsch</translation>
+    </message>
+    <message>
+        <source>False</source>
+        <translation>Falsch</translation>
+    </message>
+    <message>
+        <source>Unproven</source>
+        <translation>Unbelegt</translation>
+    </message>
+    <message>
+        <source>Accepted</source>
+        <translation>Angenommen</translation>
+    </message>
+    <message>
+        <source>Rejected</source>
+        <translation>Abgelehnt</translation>
+    </message>
+    <message>
+        <source>Superseded</source>
+        <translation>Ersetzt</translation>
+    </message>
+    <message>
+        <source>Proposed</source>
+        <translation>Vorgeschlagen</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation>Erledigt</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Offen</translation>
+    </message>
+    <message>
+        <source>due</source>
+        <translation>fällig</translation>
+    </message>
+    <message>
+        <source>should</source>
+        <translation>soll</translation>
+    </message>
+    <message>
+        <source>may</source>
+        <translation>kann</translation>
+    </message>
+    <message>
+        <source>must</source>
+        <translation>muss</translation>
+    </message>
+    <message>
+        <source>As %role, I want %goal</source>
+        <translation>Als %role möchte ich %goal</translation>
+    </message>
+    <message>
+        <source>, so that %benefit</source>
+        <translation>, damit %benefit</translation>
+    </message>
+    <message>
+        <source>Cause</source>
+        <translation>Ursache</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Aktualisiert</translation>
+    </message>
+    <message>
+        <source>Removed</source>
+        <translation>Entfernt</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Umbenannt</translation>
+    </message>
+    <message>
+        <source>Fixed</source>
+        <translation>Behoben</translation>
+    </message>
+    <message>
+        <source>Security</source>
+        <translation>Sicherheit</translation>
+    </message>
+    <message>
+        <source>Added</source>
+        <translation>Hinzugefügt</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>Hilfssatz</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Korollar</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Satz</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Begriffsbestimmung</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Vermutung</translation>
+    </message>
+    <message>
+        <source>Theorem</source>
+        <translation>Satz</translation>
+    </message>
+    <message>
+        <source>Proof</source>
+        <translation>Beweis</translation>
+    </message>
+    <message>
+        <source>End of proof</source>
+        <translation>Ende des Beweises</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation>An</translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation>Von</translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation>Datum</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation>Betreff</translation>
+    </message>
+    <message>
+        <source>P.S.</source>
+        <translation>PS</translation>
+    </message>
+    <message>
+        <source>Chapter</source>
+        <translation>Kapitel</translation>
+    </message>
+    <message>
+        <source>Think about it</source>
+        <translation>Denken Sie darüber nach</translation>
+    </message>
+    <message>
+        <source>%minutes min</source>
+        <translation>%minutes Min.</translation>
+    </message>
+    <message>
+        <source>Intermediate</source>
+        <translation>Fortgeschrittene</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation>Profis</translation>
+    </message>
+    <message>
+        <source>Expert</source>
+        <translation>Experten</translation>
+    </message>
+    <message>
+        <source>Beginner</source>
+        <translation>Einsteiger</translation>
+    </message>
+    <message>
+        <source>For %audience</source>
+        <translation>Für %audience</translation>
+    </message>
+    <message>
+        <source>Only on %platform</source>
+        <translation>Nur unter %platform</translation>
+    </message>
+    <message>
+        <source>See also</source>
+        <translation>Siehe auch</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beschreibung</translation>
+    </message>
 </context>
 <!-- End of custom tag family: layout -->
 </TS>

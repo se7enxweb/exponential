@@ -1,0 +1,3 @@
+{* Library tag exercise_solution (content.ini [exercise_solution], family layout): the solution to an exercise, hidden until the reader opens it.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<details class="exp-tag exp-tag-exercise-solution" data-exp-tag="exercise_solution"><summary class="exp-tag-exercise-solution__summary">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Show solution'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</summary><div class="exp-tag-exercise-solution__body">{$content}</div></details>{$customtag.assets}

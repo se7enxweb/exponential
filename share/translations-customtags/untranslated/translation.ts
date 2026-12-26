@@ -619,5 +619,529 @@
         <source>A section on a colored background to set it apart.</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Abstract</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The abstract of a paper or report.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Action item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A task from a meeting or plan, with who does it and by when.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Responsible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Due</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audience label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Says who a passage is for, such as "For administrators".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audience</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Context the reader needs to understand the story, such as earlier events.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Book section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A front or back part of a book or long document, such as preface, appendix or colophon.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change entry</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One entry of a change log: added, updated, removed, renamed, fixed or security.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Version</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Chapter opener</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The opening of a chapter with its number, title and subtitle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subtitle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Clause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A numbered clause of a contract, policy or statute.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Content warning</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hides distressing content behind a warning that the reader opens deliberately.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the content shows</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Correction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A dated notice that tells readers what was corrected in the text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Date</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decision</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A recorded decision with its status and date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Difficulty level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks how hard a guide or exercise is: beginner, intermediate, advanced or expert.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disclaimer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A disclaimer or legal notice that limits what the text promises.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Do and don't</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A pair of guidelines that contrasts what to do with what to avoid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Editor's note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A note from the editors about the text, its context or how it was made.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Author</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Epigraph</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short quotation at the start of a text or chapter that sets its theme.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Source</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Example</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A worked example that illustrates the text around it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exercise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A task for the reader to practise what was explained.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Solution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The solution to an exercise, hidden until the reader opens it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fact check</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Checks a claim and states the verdict, with schema.org ClaimReview data.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Claim</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Verdict</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Flashcard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A card with a question on the front and the answer on the back, for learning.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Front side</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Footnote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A note to a passage, gathered as a numbered list at the end of the text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Footnote list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The place where the footnotes of the text are listed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Guideline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One recommendation marked as do, don't or caution.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key takeaway</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The one point the reader should remember, set apart from the text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lead paragraph</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The opening paragraph of an article, set larger than the body text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Long description</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A full text description of a complex chart or diagram, for readers who cannot see it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What is described</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Memo header</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The header of a memo: to, from, date and subject.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>From</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Learning objectives</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the reader will be able to do after the lesson or guide.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Plain language summary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A summary of the text in plain, easy words for readers who need it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Platform label</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Says on which system a passage applies, such as Linux, Windows or macOS.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Platform</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Postscript</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A postscript after the end of a letter or message.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Before you begin</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the reader needs before starting a guide: knowledge, tools or access.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pros or cons list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The list of advantages or of disadvantages in a pros and cons tag.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Problem and solution</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A troubleshooting entry: the problem, its cause and the fix.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Problem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cause</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Proof</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The proof of a theorem, ended with the end-of-proof mark.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pros and cons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advantages and disadvantages side by side.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pull quote</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A striking sentence from the text, repeated in large type to catch the eye.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reflection prompt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A question that invites the reader to stop and think about what they read.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Requirement</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A numbered requirement of a specification with its priority.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Identifier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Priority</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>See also</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Links to related pages or sources at the end of a section.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Side note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short remark beside the text that the reader may skip.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Signature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The closing of a letter or statement with name, role, place and date.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speakable section</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks the passage that voice assistants should read out, as schema.org speakable content.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short summary of a long text, placed at its start or end.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Theorem</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A theorem, lemma, corollary, proposition, definition or conjecture in a mathematical text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time estimate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How long a task or guide takes, such as "15 min".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Minutes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A dated notice that the text was updated, with what changed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>User story</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A requirement written from the user's view: who wants what, and why.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>As a</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I want</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>So that</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Version note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marks in which version something was added, changed, deprecated or removed.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>
