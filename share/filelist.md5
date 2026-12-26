@@ -34,7 +34,7 @@ b7540fdcef018ec86a7185ccc734ac2f  Makefile
 24bf5bcc9c6c80eff17b15dce9e700af  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
-4cd989c75b5399e4051c27acec4f999d  autoload/ezp_kernel.php
+8e9192c88e75a60b77a1296d5b0892fb  autoload/ezp_kernel.php
 4f5aae97c4777e3d9fe309fc409be8d6  benchmarks/classes/ezbenchmark.php
 9c88f2cf9ede23d32cabee36659239f2  benchmarks/classes/ezbenchmarkcase.php
 dbc264cff80d6c4b0b5fd393d1b45297  benchmarks/classes/ezbenchmarkclirunner.php
@@ -26603,7 +26603,7 @@ fa2513f0829f93fcb8d4c989412d389e  kernel/classes/datatypes/ezxmltext/ezxmltextty
 b75618df236184189f52b8bd5c21e401  kernel/classes/datatypes/ezxmltext/handlers/input/ezsimplifiedxmlinputparser.php
 248384087136405b75ab4cc6562563ab  kernel/classes/datatypes/ezxmltext/handlers/output/ezpdfxmloutput.php
 6875f345d31a3c230ab2a4518c7ed1d4  kernel/classes/datatypes/ezxmltext/handlers/output/ezplainxmloutput.php
-9d710151389de160bb9798bcc7d43799  kernel/classes/datatypes/ezxmltext/handlers/output/ezxhtmlxmloutput.php
+de61f59a323f597d2b764eb79d20b1ea  kernel/classes/datatypes/ezxmltext/handlers/output/ezxhtmlxmloutput.php
 18e52787aaa66c9f41d3f2a10a72a811  kernel/classes/debugbar/expdebugbariplist.php
 f22c2f3f568883a80b5594285821d809  kernel/classes/debugbar/expdebugbarlog.php
 551b83dd3707a8c31cb38ab2ae097651  kernel/classes/debugbar/expdebugbarpanelinterface.php
@@ -34319,9 +34319,9 @@ eb864a001bb3f2a54d0a936dc1617685  doc/eng-us/customtags/callout.md
 293004ffcbba8f7d211417be9027e269  doc/eng-us/customtags/collapsible_section.md
 dc79425bfc9cc7ab79b18059d7c1ae22  doc/eng-us/customtags/video_player.md
 0cb300f535054adda2702703a77f62a8  doc/eng-us/features/6.0/custom-tag-library.md
-b2a0fde7960df01d71921c6a7bbc187c  doc/eng-us/guides/custom-tags-developer.md
+c555a893f8126f80f2de4cce018bfc7b  doc/eng-us/guides/custom-tags-developer.md
 5ae7db78c767a4b27bfc47c88d538f78  doc/eng-us/reference/custom-tag-definition.md
-ceb6f78fc43f2b57285b632c421d570f  doc/ger-de/anleitungen/custom-tags-entwickler.md
+cbb7c054535d37c2438264885772b325  doc/ger-de/anleitungen/custom-tags-entwickler.md
 f788305501675e18434003424ddf1934  doc/ger-de/bc/6.0/custom-tag-bibliothek.md
 776b1ea70cb346cd31b66d264c9a7f85  doc/ger-de/customtags/README.md
 18e9c14b95f66f07ff7658eddec910a7  doc/ger-de/customtags/callout.md
@@ -34341,7 +34341,7 @@ ef56bbb6037e77e217539c68c18dc37a  kernel/classes/customtags/expcustomtagdataprov
 5ee9614a087a58cd6507129f74c9f5dd  kernel/classes/customtags/expcustomtagdefinition.php
 433a4aa980b31efc27f454748ddb66fa  kernel/classes/customtags/expcustomtagescaper.php
 5f2629604623e001b801d32dbde0aaf9  kernel/classes/customtags/expcustomtagregistry.php
-3dd1578dc586a16a12dfab23dfcfd57f  kernel/classes/customtags/expcustomtagrenderer.php
+7e2ddf36d82a27910fe6563e13c09819  kernel/classes/customtags/expcustomtagrenderer.php
 15b1dc500bd29c43b6cbf8b30952d05b  kernel/classes/customtags/expcustomtagscaffold.php
 29ab1fffc21c9ea698490ca995219513  kernel/classes/customtags/expcustomtagscanner.php
 3983fa2f93ab56b5e038f97a3bb5eb84  kernel/customtag/module.php
@@ -34515,3 +34515,5 @@ adc8e06592e357c340e5e8fda9ace01c  share/translations-customtags/yid-US/translati
 f5bbbb1f5800f10475bbc67c5189cab8  share/translations-customtags/zgh-MA/translation.ts
 345cf11684ef831f59027c3ace3ffbbf  share/translations-customtags/zul-ZA/translation.ts
 1d32c8b1866cd96217942e0a1626585b  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
+90197ff32413f863b8cb22eb748e483c  kernel/classes/customtags/expcustomtagheadings.php
+023e530bdfed47e832ec9cc068a67096  tests/tests/kernel/classes/customtags/expCustomTagHeadingsTest.php
