@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-dc17dee5813d3ebf15923d5af6e697f4  doc/changelogs/6.0/6.0.15.md
+cefd0385618df21b09e3cb162dff08ef  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -14221,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-77b9bc07ac978169fc34e09759d11476  doc/eng-us/translation-waves.md
+efd64d032d51ea0e998d26b6062e313e  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -24666,7 +24666,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-54a32a054e47a43621ab5532a3e6a6ed  doc/ger-de/uebersetzungswellen.md
+cdcfc183e32b5019606153fb2a309f8e  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -34312,7 +34312,6 @@ f9c6ee6c6294d55c1f1405be006e3855  design/standard/templates/content/datatype/vie
 61689a75e034af242e2aaeb9ee95e596  design/standard/templates/content/datatype/view/ezxmltags/customtag/fallback.tpl
 82b5545bd78d019e760a34140fbb42c1  design/standard/templates/content/datatype/view/ezxmltags/email/collapsible_section.tpl
 65af17977526aa9b2b2cf42762a9365e  design/standard/templates/content/datatype/view/ezxmltags/video_player.tpl
-a7cd3b1d874533f74b23e9187964ac96  doc/changelogs/6.0/unreleased/custom-tags-system-core.md
 f3bd1d5b57382e1d3c957b394aa2f72b  doc/eng-us/bc/6.0/custom-tag-library.md
 c6a380fc03c89c72b5dd735afd7f70ab  doc/eng-us/customtags/README.md
 eb864a001bb3f2a54d0a936dc1617685  doc/eng-us/customtags/callout.md
