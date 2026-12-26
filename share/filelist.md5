@@ -3666,7 +3666,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-d1a8cf4a83e359b7ea4899f4ea8d5b57  doc/changelogs/6.0/6.0.15.md
+fe8064ed8f9466c437caf5e2e13e927c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -7317,7 +7317,7 @@ dabff75a311362f40ae3a24bf5b55b51  doc/eng-us/features/6.0/cache-until.md
 9190c04f882edc9cb782b949391fbd25  doc/eng-us/features/6.0/clean-install-defaults.md
 1bc8032cb457d723299ccf788cb7a19f  doc/eng-us/features/6.0/cloud-nosql-import.md
 86597994d5677dec2673d4953564c126  doc/eng-us/features/6.0/cluster-commands.md
-5fdbfff064406d5b7279d1b64eeacef1  doc/eng-us/features/6.0/columnar-databases.md
+acde3ac498adaf04365ba10472ded61b  doc/eng-us/features/6.0/columnar-databases.md
 3dbc9977f0761b8864aacf4497879bed  doc/eng-us/features/6.0/content-checks.md
 1556c10374f1697edaeff2d30c5b4474  doc/eng-us/features/6.0/content-finder.md
 e06cc3abd3b3ab1521656a5918d0204f  doc/eng-us/features/6.0/content-hide-event.md
@@ -14221,7 +14221,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-9f152b9f0e86d1558e0d7720ed312413  doc/eng-us/translation-waves.md
+59931a8ae167821006a9492011ad0795  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -18228,7 +18228,7 @@ f5fb128cb0497fa6c520ac09a69c23a3  doc/ger-de/funktionen/6.0/sichere-weiterleitun
 10dde52679c491e41c5216b23cacfa18  doc/ger-de/funktionen/6.0/smarty-templates.md
 048b85449fe4f1d1f763247b12b53ae7  doc/ger-de/funktionen/6.0/soap-client-tls.md
 c622d935f4e14bd1f509b16f2c08c311  doc/ger-de/funktionen/6.0/sortierung-der-bestellliste.md
-835a79c4e068aa0612711cae5da7d590  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
+1ec24b5166bb6ee8cf92dd86acd2ad97  doc/ger-de/funktionen/6.0/spaltenorientierte-datenbanken.md
 b537aa8c6d256ebf7b81e16a1aca8bce  doc/ger-de/funktionen/6.0/speculation-rules.md
 917991a439b8296bd9f2ca49bde82efe  doc/ger-de/funktionen/6.0/sqlite-datenbank.md
 daa2b8034eb8a5eafbed24d7fd3360d7  doc/ger-de/funktionen/6.0/sqlite-dfs-cluster.md
@@ -24666,7 +24666,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-6985641eebdce8f09a88aafeeccc5e1c  doc/ger-de/uebersetzungswellen.md
+656643d9af02c465b9a7f2c488bc03bb  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -28942,7 +28942,7 @@ b4feca53c1a1550f85b69bfaa8caeab6  lib/ezdb/classes/explibsqlconnection.php
 4a617a0dfa85427ecd1f59da7a3a0944  lib/ezdb/classes/explibsqlprofile.php
 7da76532d1bbe4ab8b3e99e942c7a1bc  lib/ezdb/classes/explibsqlresult.php
 c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
-9dd757e69f13e13c3ae45e2d352009ab  lib/ezdb/classes/expmonetdbdb.php
+eb2b45bde670ca431269a9a1029316cf  lib/ezdb/classes/expmonetdbdb.php
 8c1a98614a9e5de21c067c91877e2053  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
 dc2e896da50f5efca007e7dccd956061  lib/ezdb/classes/expmongodb.php
@@ -32959,12 +32959,12 @@ a34331cc3c8b53d9fb98ae744227955b  tests/tests/lib/ezdb/columnar/expClickHouseDia
 507a09525f159990b3aa78b57067d2ef  tests/tests/lib/ezdb/columnar/expClickHouseHttpTest.php
 d1be0474d26d0296eb5ec6979a203130  tests/tests/lib/ezdb/columnar/expClickHouseSchemaTest.php
 53c2eeb65641eb89977516a75ec7f10a  tests/tests/lib/ezdb/columnar/expColumnarTestKit.php
-af45aab7c7ee9e01787df1725532de8f  tests/tests/lib/ezdb/columnar/expMonetDBDBTest.php
+024ee0e17ca0f2850e57943067d2de6d  tests/tests/lib/ezdb/columnar/expMonetDBDBTest.php
 756f4950f6e84cbed00838a2e78a76e9  tests/tests/lib/ezdb/columnar/expMonetDBDialectTest.php
 d01ee9288e0d3308514766d9f4f54f56  tests/tests/lib/ezdb/columnar/expMonetDBMapiTest.php
 b1333796db73698657089d12eb47c660  tests/tests/lib/ezdb/columnar/expMonetDBSchemaTest.php
 eba3fbeee8617ac59bb4b32995fd2611  tests/tests/lib/ezdb/columnar/live/expClickHouseLiveTest.php
-903aaca861647009848434ae6bf970fa  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
+25b1d52b8c862f2ccc6cf47d44801c51  tests/tests/lib/ezdb/columnar/live/expMonetDBLiveTest.php
 300be83b0130f7204036b2f1b54f6e22  tests/tests/lib/ezdb/eZDBExceptionCodeTest.php
 21c2bb2553193dcd8b830599d2e874a2  tests/tests/lib/ezdb/eZDBInterfaceHelpersTest.php
 c9f8655269a6d767e56cc39b7544f715  tests/tests/lib/ezdb/eZDBInterfaceTest.php
@@ -33785,11 +33785,11 @@ f6c98ab779332003d6a80c94bac42c2f  kernel/classes/passkey/exppasskeyprompts.php
 a52b9bebf4f6b8c24d90ba294c78192a  tests/tests/kernel/classes/passkey/expPasskeyPromptsTest.php
 6d1050d02ec0a4f02423fa5dc87d1cbb  tests/tests/kernel/classes/help/expHelpLinkCheckTest.php
 bf7e4d20a6fd3dc07db45af70c600a51  doc/eng-us/GETTING_STARTED.md
-2c30a4f7350f49ffda8d442efe0bdab7  doc/eng-us/INTRODUCING.md
+1eb33a6cf06f5a1a6d027d7765232390  doc/eng-us/INTRODUCING.md
 d0540d96ba6f0c40ce0622cc08bff6d3  doc/eng-us/images/readme/admin-content-tree.webp
 884e90d3cc66db03ffb528ec7031a347  doc/eng-us/images/readme/admin-folder-edit.webp
 f7dc8ba13152fd88027da641491ed331  doc/ger-de/GETTING_STARTED.md
-4dd9f1d78d2023b636eea4cf5572dad9  doc/ger-de/INTRODUCING.md
+1c93db424c5158cee4e42943986e9b81  doc/ger-de/INTRODUCING.md
 ecb3cd27e3fa3fe38c351166d0abdb60  tests/toolkit/exptestreleaseclassstatics.php
 3996417b583a22bae24d4dbc73adb16a  doc/eng-us/DATABASES.md
 ad9824fb8b651e1a8cd6a3fdfc9fe2c3  doc/ger-de/DATABASES.md
@@ -34286,5 +34286,3 @@ dbe1cfc8ebe2e9a1579fcefa791bae74  doc/eng-us/bc/6.0/autoload-overrides.md
 2d95eee69b6e570a0d4ab3048b63f56c  doc/ger-de/funktionen/6.0/klassen-overrides-aus-erweiterungen.md
 d3ffb4cceae50e9685aab7e8e8eab734  tests/tests/kernel/classes/expVelocityDeploySiteServersTest.php
 0a4a8d59d6604642e38982e4c92491ad  tests/tests/kernel/classes/expVelocityStartTimeoutTest.php
-fffa53739e5bbd7888315ccfa4c4055a  doc/changelogs/6.0/unreleased/fix-monetdb-reserved-remote-column.md
-310e10d444872a8b33794539d7d25d04  doc/changelogs/6.0/unreleased/fix-monetdb-leftover-sequence.md
