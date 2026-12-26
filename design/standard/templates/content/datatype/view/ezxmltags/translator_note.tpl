@@ -1,0 +1,3 @@
+{* Library tag translator_note (content.ini [translator_note], family layout): a note from the translator about a word, a pun or a reference that does not carry over.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<aside class="exp-tag exp-tag-translator-note" data-exp-tag="translator_note" role="note" aria-labelledby="{$customtag.id}"><p class="exp-tag-translator-note__title" id="{$customtag.id}">{'Translator’s note'|i18n( 'design/standard/content/datatype/customtag' )}</p><div class="exp-tag-translator-note__body">{$content}</div>{if $customtag.attr.translator|ne( '' )}<p class="exp-tag-translator-note__translator">{$customtag.attr.translator}</p>{/if}</aside>{$customtag.assets}

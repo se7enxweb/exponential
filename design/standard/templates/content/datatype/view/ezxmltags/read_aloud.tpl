@@ -1,3 +1,0 @@
-{* Library tag read_aloud (content.ini [read_aloud], family layout): a button that reads a passage aloud with the speech synthesis of the browser.
-   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
-<div class="exp-tag exp-tag-read-aloud" data-exp-tag="read_aloud"{if $customtag.attr.lang|ne( '' )} lang="{$customtag.attr.lang}"{/if} data-exp-play="{'Read aloud'|i18n( 'design/standard/content/datatype/customtag' )}" data-exp-stop="{'Stop reading'|i18n( 'design/standard/content/datatype/customtag' )}"><div class="exp-tag-read-aloud__body">{$content}</div></div>{$customtag.assets}

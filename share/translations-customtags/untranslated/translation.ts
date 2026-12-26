@@ -680,14 +680,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Correction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A dated notice that tells readers what was corrected in the text.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Update</source>
         <translation type="unfinished"></translation>
     </message>
@@ -833,38 +825,6 @@
     </message>
     <message>
         <source>Verdict</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Decision</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A recorded decision with its status and date.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Status</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Action item</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A task from a meeting or plan, with who does it and by when.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Responsible</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Due</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Done</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1028,14 +988,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Difficulty level</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Marks how hard a guide or exercise is: beginner, intermediate, advanced or expert.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Audience label</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1120,6 +1072,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Marker list</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1161,14 +1117,6 @@
     </message>
     <message>
         <source>Term</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Glossary</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A section that explains the special terms of a text in alphabetical order.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1656,19 +1604,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Keywords</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The keywords of a paper or article, shown as a short labelled line.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Search keywords</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Extra words under which the search finds the page; they are not shown.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keywords</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1741,14 +1685,6 @@
     </message>
     <message>
         <source>Reading</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Pronunciation</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How a word is pronounced, in IPA or a simple respelling, after the word.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2224,14 +2160,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Read aloud</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A button that reads a passage aloud with the speech synthesis of the browser.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Printable section</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2480,6 +2408,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Status</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Responsible</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Classification label</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2557,6 +2493,106 @@
     </message>
     <message>
         <source>Locale</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Emoji</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An emoji or symbol with a text alternative that screen readers announce instead of the character.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aspect ratio box</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A box that keeps a fixed ratio of width to height, for a picture or a short text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translator's note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A note from the translator about a word, a pun or a reference that does not carry over.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translated by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Did you know</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A surprising or useful extra fact beside the main text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Interview question</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One question of an interview and the answer to it, with the names of both speakers.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Asked by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Answered by</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Letter address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The address of the recipient at the top of a letter, one line per part.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Recipient</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Street and number</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Postal code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>City</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Myth and fact</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>States a common mistaken belief and corrects it with the facts.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Myth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Numbered formula</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A formula on its own line with a number that the text can refer to.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -7348,10 +7384,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Correction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Update</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7457,34 +7489,6 @@
     </message>
     <message>
         <source>Unproven</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Accepted</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Rejected</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Superseded</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Proposed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Done</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>due</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7596,10 +7600,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Expert</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>For %audience</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7616,7 +7616,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Glossary</source>
+        <source>Done</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7708,10 +7712,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Keywords</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>redacted</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7741,14 +7741,6 @@
     </message>
     <message>
         <source>%minutes min read</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Read aloud</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Stop reading</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7897,6 +7889,22 @@
     </message>
     <message>
         <source>Place, date, signature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Translator’s note</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Did you know?</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Myth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fact</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -68,7 +68,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Footnote](footnote.md) (`footnote`) | layout | A note to a passage, gathered as a numbered list at the end of the text. |
 | [Footnote list](footnote_list.md) (`footnote_list`) | layout | The place where the footnotes of the text are listed. |
 | [Editor's note](editor_note.md) (`editor_note`) | layout | A note from the editors about the text, its context or how it was made. |
-| [Correction](correction_notice.md) (`correction_notice`) | layout | A dated notice that tells readers what was corrected in the text. |
 | [Update](update_notice.md) (`update_notice`) | layout | A dated notice that the text was updated, with what changed. |
 | [Disclaimer](disclaimer.md) (`disclaimer`) | layout | A disclaimer or legal notice that limits what the text promises. |
 | [Content warning](content_warning.md) (`content_warning`) | layout | Hides distressing content behind a warning that the reader opens deliberately. |
@@ -86,8 +85,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Plain language summary](plain_language_summary.md) (`plain_language_summary`) | layout | A summary of the text in plain, easy words for readers who need it. |
 | [Speakable section](speakable_section.md) (`speakable_section`) | layout | Marks the passage that voice assistants should read out, as schema.org speakable content. |
 | [Fact check](fact_check.md) (`fact_check`) | layout | Checks a claim and states the verdict, with schema.org ClaimReview data. |
-| [Decision](decision_record.md) (`decision_record`) | layout | A recorded decision with its status and date. |
-| [Action item](action_item.md) (`action_item`) | layout | A task from a meeting or plan, with who does it and by when. |
 | [Requirement](requirement_item.md) (`requirement_item`) | layout | A numbered requirement of a specification with its priority. |
 | [User story](user_story.md) (`user_story`) | layout | A requirement written from the user's view: who wants what, and why. |
 | [Problem and solution](problem_solution.md) (`problem_solution`) | layout | A troubleshooting entry: the problem, its cause and the fix. |
@@ -102,7 +99,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Chapter opener](chapter_opener.md) (`chapter_opener`) | layout | The opening of a chapter with its number, title and subtitle. |
 | [Reflection prompt](reflection_prompt.md) (`reflection_prompt`) | layout | A question that invites the reader to stop and think about what they read. |
 | [Time estimate](time_estimate.md) (`time_estimate`) | layout | How long a task or guide takes, such as "15 min". |
-| [Difficulty level](difficulty_level.md) (`difficulty_level`) | layout | Marks how hard a guide or exercise is: beginner, intermediate, advanced or expert. |
 | [Audience label](audience_label.md) (`audience_label`) | layout | Says who a passage is for, such as "For administrators". |
 | [Platform label](platform_label.md) (`platform_label`) | layout | Says on which system a passage applies, such as Linux, Windows or macOS. |
 | [See also](see_also.md) (`see_also`) | layout | Links to related pages or sources at the end of a section. |
@@ -116,7 +112,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Marker list item](marker_item.md) (`marker_item`) | layout | One item of a marker list. |
 | [Definition list](definition_list.md) (`definition_list`) | layout | Terms with their explanations, such as settings with what they do. |
 | [Definition](definition_item.md) (`definition_item`) | layout | One term and its explanation in a definition list. |
-| [Glossary](glossary.md) (`glossary`) | layout | A section that explains the special terms of a text in alphabetical order. |
 | [Reference list](reference_list.md) (`reference_list`) | layout | The list of sources a text cites. |
 | [Reference](reference_item.md) (`reference_item`) | layout | One source in a reference list, which citations can link to. |
 | [Citation](citation.md) (`citation`) | layout | A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list. |
@@ -167,7 +162,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Margin number](margin_number.md) (`margin_number`) | layout | A paragraph number in the margin, as in commentaries and legal texts, that others can cite. |
 | [Verse number](verse_number.md) (`verse_number`) | layout | The number of a verse or line in scripture, poetry or a numbered text. |
 | [Print page marker](print_page_marker.md) (`print_page_marker`) | layout | Marks where a page of the printed edition begins, so readers can cite page numbers. |
-| [Keywords](keyword_list.md) (`keyword_list`) | layout | The keywords of a paper or article, shown as a short labelled line. |
 | [Search keywords](search_keywords.md) (`search_keywords`) | layout | Extra words under which the search finds the page; they are not shown. |
 | [Keep out of search snippets](no_snippet.md) (`no_snippet`) | layout | A passage that search engines may index but must not quote in their result snippets. |
 | [Excerpt](excerpt_marker.md) (`excerpt_marker`) | layout | Marks the passage that lists and teasers show as the excerpt of the page. |
@@ -177,7 +171,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Foreign phrase](foreign_phrase.md) (`foreign_phrase`) | layout | A word or phrase in another language, so screen readers pronounce it correctly. |
 | [Text direction](text_direction.md) (`text_direction`) | layout | Isolates text written right to left, such as Arabic or Hebrew, inside left-to-right text, or the reverse. |
 | [Ruby annotation](ruby_annotation.md) (`ruby_annotation`) | layout | A small reading aid above characters, such as furigana for Japanese kanji. |
-| [Pronunciation](pronunciation.md) (`pronunciation`) | layout | How a word is pronounced, in IPA or a simple respelling, after the word. |
 | [Transliteration](transliteration.md) (`transliteration`) | layout | A word in Latin letters that comes from another script, with that script's language. |
 | [Gloss](gloss.md) (`gloss`) | layout | A word followed by its meaning in quotation marks, as in language teaching. |
 | [Abbreviation](abbreviation.md) (`abbreviation`) | layout | An abbreviation or acronym with its full form. |
@@ -228,7 +221,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Content option](content_option.md) (`content_option`) | layout | One version of the content in a content switch. |
 | [Filterable list](filterable_list.md) (`filterable_list`) | layout | A long list with a search field that shows only the items that match what the reader types. |
 | [Reading time](reading_time.md) (`reading_time`) | layout | An estimate of how long the text takes to read, counted in the browser. |
-| [Read aloud](read_aloud.md) (`read_aloud`) | layout | A button that reads a passage aloud with the speech synthesis of the browser. |
 | [Printable section](printable_section.md) (`printable_section`) | layout | A passage with a button that prints only this passage, such as a form, a recipe card or directions. |
 | [Full screen view](fullscreen_section.md) (`fullscreen_section`) | layout | A passage with a button that shows it full screen, for wide code, tables or diagrams. |
 | [Walkthrough](walkthrough.md) (`walkthrough`) | layout | Steps shown one at a time with previous and next buttons, for guided tasks. |
@@ -260,6 +252,14 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Signature line](signature_line.md) (`signature_line`) | layout | A blank line for a handwritten signature on printouts, with a caption below. |
 | [Scheduled content](scheduled_content.md) (`scheduled_content`) | layout | A passage shown only from a start date and until an end date. |
 | [Language-specific content](locale_content.md) (`locale_content`) | layout | A passage shown only in the siteaccesses of one locale, such as a note for German readers. |
+| [Emoji](emoji.md) (`emoji`) | layout | An emoji or symbol with a text alternative that screen readers announce instead of the character. |
+| [Aspect ratio box](aspect_box.md) (`aspect_box`) | layout | A box that keeps a fixed ratio of width to height, for a picture or a short text. |
+| [Translator's note](translator_note.md) (`translator_note`) | layout | A note from the translator about a word, a pun or a reference that does not carry over. |
+| [Did you know](did_you_know.md) (`did_you_know`) | layout | A surprising or useful extra fact beside the main text. |
+| [Interview question](interview_qa.md) (`interview_qa`) | layout | One question of an interview and the answer to it, with the names of both speakers. |
+| [Letter address](letter_address.md) (`letter_address`) | layout | The address of the recipient at the top of a letter, one line per part. |
+| [Myth and fact](myth_fact.md) (`myth_fact`) | layout | States a common mistaken belief and corrects it with the facts. |
+| [Numbered formula](numbered_formula.md) (`numbered_formula`) | layout | A formula on its own line with a number that the text can refer to. |
 
 The existing tags `factbox`, `quote`, `strike`, `sub`, `sup` and those of extensions keep their pages and behave as
 before: [Templates for custom tags](../help/designers/templates/custom-tags-templates.md).

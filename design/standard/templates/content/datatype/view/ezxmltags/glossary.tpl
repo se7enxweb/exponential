@@ -1,3 +1,0 @@
-{* Library tag glossary (content.ini [glossary], family layout): a section that explains the special terms of a text in alphabetical order.
-   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
-<section class="exp-tag exp-tag-glossary" data-exp-tag="glossary" role="doc-glossary" aria-labelledby="{$customtag.id}"><h2 class="exp-tag-glossary__title" id="{$customtag.id}">{if $customtag.attr.title|ne( '' )}{$customtag.attr.title}{else}{'Glossary'|i18n( 'design/standard/content/datatype/customtag' )}{/if}</h2><dl class="exp-tag-glossary__list">{$content}</dl></section>{$customtag.assets}

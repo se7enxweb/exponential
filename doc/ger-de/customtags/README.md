@@ -68,7 +68,6 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Fußnote](footnote.md) (`footnote`) | layout | Eine Anmerkung zu einer Textstelle, gesammelt als nummerierte Liste am Ende des Textes. |
 | [Fußnotenliste](footnote_list.md) (`footnote_list`) | layout | Die Stelle, an der die Fußnoten des Textes aufgelistet werden. |
 | [Anmerkung der Redaktion](editor_note.md) (`editor_note`) | layout | Eine Anmerkung der Redaktion zum Text, seinem Zusammenhang oder seiner Entstehung. |
-| [Korrektur](correction_notice.md) (`correction_notice`) | layout | Ein datierter Hinweis, der den Lesern sagt, was im Text korrigiert wurde. |
 | [Aktualisierung](update_notice.md) (`update_notice`) | layout | Ein datierter Hinweis, dass der Text aktualisiert wurde, mit dem Geänderten. |
 | [Haftungshinweis](disclaimer.md) (`disclaimer`) | layout | Ein Haftungsausschluss oder rechtlicher Hinweis, der einschränkt, was der Text verspricht. |
 | [Inhaltswarnung](content_warning.md) (`content_warning`) | layout | Verbirgt belastende Inhalte hinter einer Warnung, die der Leser bewusst öffnet. |
@@ -86,8 +85,6 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Zusammenfassung in einfacher Sprache](plain_language_summary.md) (`plain_language_summary`) | layout | Eine Zusammenfassung des Textes in einfachen Worten für Leser, die sie brauchen. |
 | [Vorlesbarer Abschnitt](speakable_section.md) (`speakable_section`) | layout | Markiert den Abschnitt, den Sprachassistenten vorlesen sollen, als schema.org-Inhalt „speakable“. |
 | [Faktencheck](fact_check.md) (`fact_check`) | layout | Prüft eine Behauptung und nennt das Urteil, mit schema.org-Daten ClaimReview. |
-| [Entscheidung](decision_record.md) (`decision_record`) | layout | Eine festgehaltene Entscheidung mit Status und Datum. |
-| [Aufgabe](action_item.md) (`action_item`) | layout | Eine Aufgabe aus einer Besprechung oder einem Plan, mit wer sie bis wann erledigt. |
 | [Anforderung](requirement_item.md) (`requirement_item`) | layout | Eine nummerierte Anforderung einer Spezifikation mit ihrer Priorität. |
 | [User Story](user_story.md) (`user_story`) | layout | Eine Anforderung aus Sicht des Nutzers: wer will was, und warum. |
 | [Problem und Lösung](problem_solution.md) (`problem_solution`) | layout | Ein Eintrag zur Fehlerbehebung: das Problem, seine Ursache und die Lösung. |
@@ -102,7 +99,6 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Kapitelanfang](chapter_opener.md) (`chapter_opener`) | layout | Der Anfang eines Kapitels mit Nummer, Titel und Untertitel. |
 | [Denkanstoß](reflection_prompt.md) (`reflection_prompt`) | layout | Eine Frage, die den Leser einlädt, innezuhalten und über das Gelesene nachzudenken. |
 | [Zeitbedarf](time_estimate.md) (`time_estimate`) | layout | Wie lange eine Aufgabe oder Anleitung dauert, etwa „15 Min.“. |
-| [Schwierigkeitsgrad](difficulty_level.md) (`difficulty_level`) | layout | Markiert, wie schwer eine Anleitung oder Übung ist: Einsteiger, Fortgeschrittene, Profis oder Experten. |
 | [Zielgruppenhinweis](audience_label.md) (`audience_label`) | layout | Sagt, für wen ein Abschnitt gedacht ist, etwa „Für Administratoren“. |
 | [Plattformhinweis](platform_label.md) (`platform_label`) | layout | Sagt, auf welchem System ein Abschnitt gilt, etwa Linux, Windows oder macOS. |
 | [Siehe auch](see_also.md) (`see_also`) | layout | Links zu verwandten Seiten oder Quellen am Ende eines Abschnitts. |
@@ -116,7 +112,6 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Eintrag einer Symbolliste](marker_item.md) (`marker_item`) | layout | Ein Eintrag einer Liste mit Symbolen. |
 | [Definitionsliste](definition_list.md) (`definition_list`) | layout | Begriffe mit ihren Erklärungen, etwa Einstellungen mit ihrer Wirkung. |
 | [Begriffserklärung](definition_item.md) (`definition_item`) | layout | Ein Begriff und seine Erklärung in einer Definitionsliste. |
-| [Glossar](glossary.md) (`glossary`) | layout | Ein Abschnitt, der die Fachbegriffe eines Textes alphabetisch erklärt. |
 | [Literaturverzeichnis](reference_list.md) (`reference_list`) | layout | Die Liste der Quellen, die ein Text zitiert. |
 | [Quellenangabe](reference_item.md) (`reference_item`) | layout | Eine Quelle in einem Literaturverzeichnis, auf die Zitate verlinken können. |
 | [Zitatverweis](citation.md) (`citation`) | layout | Ein kurzer Verweis im Text, etwa [1] oder (Müller 2020), der auf einen Eintrag des Literaturverzeichnisses verlinkt. |
@@ -167,7 +162,6 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Randnummer](margin_number.md) (`margin_number`) | layout | Eine Absatznummer am Rand, wie in Kommentaren und Rechtstexten, die andere zitieren können. |
 | [Versnummer](verse_number.md) (`verse_number`) | layout | Die Nummer eines Verses oder einer Zeile in heiligen Schriften, Gedichten oder nummerierten Texten. |
 | [Seitenmarke der Druckausgabe](print_page_marker.md) (`print_page_marker`) | layout | Markiert, wo eine Seite der gedruckten Ausgabe beginnt, damit Leser Seitenzahlen zitieren können. |
-| [Schlagwörter](keyword_list.md) (`keyword_list`) | layout | Die Schlagwörter einer Arbeit oder eines Artikels als kurze beschriftete Zeile. |
 | [Suchbegriffe](search_keywords.md) (`search_keywords`) | layout | Zusätzliche Wörter, unter denen die Suche die Seite findet; sie werden nicht angezeigt. |
 | [Nicht in Suchauszügen](no_snippet.md) (`no_snippet`) | layout | Ein Abschnitt, den Suchmaschinen indexieren, aber nicht in ihren Ergebnisauszügen zitieren dürfen. |
 | [Auszug](excerpt_marker.md) (`excerpt_marker`) | layout | Markiert den Abschnitt, den Listen und Anrisse als Auszug der Seite zeigen. |
@@ -177,7 +171,6 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Fremdsprachige Wendung](foreign_phrase.md) (`foreign_phrase`) | layout | Ein Wort oder eine Wendung in einer anderen Sprache, damit Screenreader sie richtig aussprechen. |
 | [Textrichtung](text_direction.md) (`text_direction`) | layout | Isoliert rechts nach links geschriebenen Text, etwa Arabisch oder Hebräisch, in links-nach-rechts-Text, oder umgekehrt. |
 | [Ruby-Annotation](ruby_annotation.md) (`ruby_annotation`) | layout | Eine kleine Lesehilfe über Schriftzeichen, etwa Furigana über japanischen Kanji. |
-| [Aussprache](pronunciation.md) (`pronunciation`) | layout | Wie ein Wort ausgesprochen wird, in IPA oder vereinfachter Umschrift, hinter dem Wort. |
 | [Umschrift](transliteration.md) (`transliteration`) | layout | Ein Wort in lateinischen Buchstaben, das aus einer anderen Schrift stammt, mit der Sprache dieser Schrift. |
 | [Glosse](gloss.md) (`gloss`) | layout | Ein Wort, gefolgt von seiner Bedeutung in Anführungszeichen, wie im Sprachunterricht. |
 | [Abkürzung](abbreviation.md) (`abbreviation`) | layout | Eine Abkürzung oder ein Akronym mit der vollen Form. |
@@ -228,7 +221,6 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Inhaltsfassung](content_option.md) (`content_option`) | layout | Eine Fassung des Inhalts in einem Inhaltsumschalter. |
 | [Filterbare Liste](filterable_list.md) (`filterable_list`) | layout | Eine lange Liste mit Suchfeld, die nur die Einträge zeigt, die zur Eingabe des Lesers passen. |
 | [Lesezeit](reading_time.md) (`reading_time`) | layout | Eine Schätzung, wie lange das Lesen des Textes dauert, im Browser gezählt. |
-| [Vorlesen](read_aloud.md) (`read_aloud`) | layout | Eine Schaltfläche, die einen Abschnitt mit der Sprachausgabe des Browsers vorliest. |
 | [Druckbarer Abschnitt](printable_section.md) (`printable_section`) | layout | Ein Abschnitt mit einer Schaltfläche, die nur diesen Abschnitt druckt, etwa ein Formular oder eine Wegbeschreibung. |
 | [Vollbildansicht](fullscreen_section.md) (`fullscreen_section`) | layout | Ein Abschnitt mit einer Schaltfläche für die Vollbildansicht, für breiten Code, Tabellen oder Diagramme. |
 | [Schritt-für-Schritt-Ansicht](walkthrough.md) (`walkthrough`) | layout | Schritte, einzeln gezeigt mit Zurück- und Weiter-Schaltflächen, für geführte Aufgaben. |
@@ -260,6 +252,14 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Unterschriftszeile](signature_line.md) (`signature_line`) | layout | Eine leere Linie für eine handschriftliche Unterschrift auf Ausdrucken, mit Beschriftung darunter. |
 | [Zeitgesteuerter Inhalt](scheduled_content.md) (`scheduled_content`) | layout | Ein Abschnitt, der nur ab einem Startdatum und bis zu einem Enddatum gezeigt wird. |
 | [Sprachabhängiger Inhalt](locale_content.md) (`locale_content`) | layout | Ein Abschnitt, der nur in den Siteaccesses eines Gebietsschemas erscheint, etwa ein Hinweis für deutsche Leser. |
+| [Emoji-Zeichen](emoji.md) (`emoji`) | layout | Ein Emoji oder Symbol mit einer Textalternative, die Screenreader statt des Zeichens vorlesen. |
+| [Seitenverhältnis-Box](aspect_box.md) (`aspect_box`) | layout | Eine Box mit festem Verhältnis von Breite zu Höhe, für ein Bild oder einen kurzen Text. |
+| [Anmerkung der Übersetzung](translator_note.md) (`translator_note`) | layout | Eine Anmerkung zur Übersetzung, etwa zu einem Wort, einem Wortspiel oder einer Anspielung, die sich nicht übertragen lässt. |
+| [Wussten Sie schon](did_you_know.md) (`did_you_know`) | layout | Eine überraschende oder nützliche Zusatzinformation neben dem Haupttext. |
+| [Interviewfrage](interview_qa.md) (`interview_qa`) | layout | Eine Frage eines Interviews und die Antwort darauf, mit den Namen beider Gesprächspartner. |
+| [Briefanschrift](letter_address.md) (`letter_address`) | layout | Die Anschrift des Empfängers oben in einem Brief, eine Zeile je Bestandteil. |
+| [Irrtum und Tatsache](myth_fact.md) (`myth_fact`) | layout | Nennt einen verbreiteten Irrtum und stellt ihn mit den Tatsachen richtig. |
+| [Nummerierte Formel](numbered_formula.md) (`numbered_formula`) | layout | Eine Formel in eigener Zeile mit einer Nummer, auf die der Text verweisen kann. |
 
 Die vorhandenen Tags `factbox`, `quote`, `strike`, `sub`, `sup` und die der Erweiterungen behalten ihre Seiten und
 verhalten sich wie zuvor: [Templates für Custom Tags](../hilfe/designer/vorlagen/templates-fuer-custom-tags.md).

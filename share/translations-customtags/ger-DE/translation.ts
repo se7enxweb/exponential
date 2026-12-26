@@ -680,14 +680,6 @@
         <translation>Eine Anmerkung der Redaktion zum Text, seinem Zusammenhang oder seiner Entstehung.</translation>
     </message>
     <message>
-        <source>Correction</source>
-        <translation>Korrektur</translation>
-    </message>
-    <message>
-        <source>A dated notice that tells readers what was corrected in the text.</source>
-        <translation>Ein datierter Hinweis, der den Lesern sagt, was im Text korrigiert wurde.</translation>
-    </message>
-    <message>
         <source>Update</source>
         <translation>Aktualisierung</translation>
     </message>
@@ -834,38 +826,6 @@
     <message>
         <source>Verdict</source>
         <translation>Urteil</translation>
-    </message>
-    <message>
-        <source>Decision</source>
-        <translation>Entscheidung</translation>
-    </message>
-    <message>
-        <source>A recorded decision with its status and date.</source>
-        <translation>Eine festgehaltene Entscheidung mit Status und Datum.</translation>
-    </message>
-    <message>
-        <source>Status</source>
-        <translation>Status</translation>
-    </message>
-    <message>
-        <source>Action item</source>
-        <translation>Aufgabe</translation>
-    </message>
-    <message>
-        <source>A task from a meeting or plan, with who does it and by when.</source>
-        <translation>Eine Aufgabe aus einer Besprechung oder einem Plan, mit wer sie bis wann erledigt.</translation>
-    </message>
-    <message>
-        <source>Responsible</source>
-        <translation>Verantwortlich</translation>
-    </message>
-    <message>
-        <source>Due</source>
-        <translation>Fällig</translation>
-    </message>
-    <message>
-        <source>Done</source>
-        <translation>Erledigt</translation>
     </message>
     <message>
         <source>Requirement</source>
@@ -1028,14 +988,6 @@
         <translation>Minuten</translation>
     </message>
     <message>
-        <source>Difficulty level</source>
-        <translation>Schwierigkeitsgrad</translation>
-    </message>
-    <message>
-        <source>Marks how hard a guide or exercise is: beginner, intermediate, advanced or expert.</source>
-        <translation>Markiert, wie schwer eine Anleitung oder Übung ist: Einsteiger, Fortgeschrittene, Profis oder Experten.</translation>
-    </message>
-    <message>
         <source>Audience label</source>
         <translation>Zielgruppenhinweis</translation>
     </message>
@@ -1120,6 +1072,10 @@
         <translation>Ein Punkt einer Checkliste, erledigt oder offen.</translation>
     </message>
     <message>
+        <source>Done</source>
+        <translation>Erledigt</translation>
+    </message>
+    <message>
         <source>Marker list</source>
         <translation>Liste mit Symbolen</translation>
     </message>
@@ -1162,14 +1118,6 @@
     <message>
         <source>Term</source>
         <translation>Begriff</translation>
-    </message>
-    <message>
-        <source>Glossary</source>
-        <translation>Glossar</translation>
-    </message>
-    <message>
-        <source>A section that explains the special terms of a text in alphabetical order.</source>
-        <translation>Ein Abschnitt, der die Fachbegriffe eines Textes alphabetisch erklärt.</translation>
     </message>
     <message>
         <source>Reference list</source>
@@ -1656,20 +1604,16 @@
         <translation>Seite</translation>
     </message>
     <message>
-        <source>Keywords</source>
-        <translation>Schlagwörter</translation>
-    </message>
-    <message>
-        <source>The keywords of a paper or article, shown as a short labelled line.</source>
-        <translation>Die Schlagwörter einer Arbeit oder eines Artikels als kurze beschriftete Zeile.</translation>
-    </message>
-    <message>
         <source>Search keywords</source>
         <translation>Suchbegriffe</translation>
     </message>
     <message>
         <source>Extra words under which the search finds the page; they are not shown.</source>
         <translation>Zusätzliche Wörter, unter denen die Suche die Seite findet; sie werden nicht angezeigt.</translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation>Suchbegriffe</translation>
     </message>
     <message>
         <source>Keep out of search snippets</source>
@@ -1742,14 +1686,6 @@
     <message>
         <source>Reading</source>
         <translation>Lesung</translation>
-    </message>
-    <message>
-        <source>Pronunciation</source>
-        <translation>Aussprache</translation>
-    </message>
-    <message>
-        <source>How a word is pronounced, in IPA or a simple respelling, after the word.</source>
-        <translation>Wie ein Wort ausgesprochen wird, in IPA oder vereinfachter Umschrift, hinter dem Wort.</translation>
     </message>
     <message>
         <source>Transliteration</source>
@@ -2224,14 +2160,6 @@
         <translation>Wörter pro Minute</translation>
     </message>
     <message>
-        <source>Read aloud</source>
-        <translation>Vorlesen</translation>
-    </message>
-    <message>
-        <source>A button that reads a passage aloud with the speech synthesis of the browser.</source>
-        <translation>Eine Schaltfläche, die einen Abschnitt mit der Sprachausgabe des Browsers vorliest.</translation>
-    </message>
-    <message>
         <source>Printable section</source>
         <translation>Druckbarer Abschnitt</translation>
     </message>
@@ -2480,6 +2408,14 @@
         <translation>Der Prüfstand eines Dokuments: Entwurf, in Prüfung, freigegeben oder veraltet.</translation>
     </message>
     <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Responsible</source>
+        <translation>Verantwortlich</translation>
+    </message>
+    <message>
         <source>Classification label</source>
         <translation>Einstufung</translation>
     </message>
@@ -2558,6 +2494,106 @@
     <message>
         <source>Locale</source>
         <translation>Gebietsschema</translation>
+    </message>
+    <message>
+        <source>Emoji</source>
+        <translation>Emoji-Zeichen</translation>
+    </message>
+    <message>
+        <source>An emoji or symbol with a text alternative that screen readers announce instead of the character.</source>
+        <translation>Ein Emoji oder Symbol mit einer Textalternative, die Screenreader statt des Zeichens vorlesen.</translation>
+    </message>
+    <message>
+        <source>Aspect ratio box</source>
+        <translation>Seitenverhältnis-Box</translation>
+    </message>
+    <message>
+        <source>A box that keeps a fixed ratio of width to height, for a picture or a short text.</source>
+        <translation>Eine Box mit festem Verhältnis von Breite zu Höhe, für ein Bild oder einen kurzen Text.</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Verhältnis</translation>
+    </message>
+    <message>
+        <source>Translator's note</source>
+        <translation>Anmerkung der Übersetzung</translation>
+    </message>
+    <message>
+        <source>A note from the translator about a word, a pun or a reference that does not carry over.</source>
+        <translation>Eine Anmerkung zur Übersetzung, etwa zu einem Wort, einem Wortspiel oder einer Anspielung, die sich nicht übertragen lässt.</translation>
+    </message>
+    <message>
+        <source>Translated by</source>
+        <translation>Übersetzt von</translation>
+    </message>
+    <message>
+        <source>Did you know</source>
+        <translation>Wussten Sie schon</translation>
+    </message>
+    <message>
+        <source>A surprising or useful extra fact beside the main text.</source>
+        <translation>Eine überraschende oder nützliche Zusatzinformation neben dem Haupttext.</translation>
+    </message>
+    <message>
+        <source>Interview question</source>
+        <translation>Interviewfrage</translation>
+    </message>
+    <message>
+        <source>One question of an interview and the answer to it, with the names of both speakers.</source>
+        <translation>Eine Frage eines Interviews und die Antwort darauf, mit den Namen beider Gesprächspartner.</translation>
+    </message>
+    <message>
+        <source>Asked by</source>
+        <translation>Gefragt von</translation>
+    </message>
+    <message>
+        <source>Answered by</source>
+        <translation>Beantwortet von</translation>
+    </message>
+    <message>
+        <source>Letter address</source>
+        <translation>Briefanschrift</translation>
+    </message>
+    <message>
+        <source>The address of the recipient at the top of a letter, one line per part.</source>
+        <translation>Die Anschrift des Empfängers oben in einem Brief, eine Zeile je Bestandteil.</translation>
+    </message>
+    <message>
+        <source>Recipient</source>
+        <translation>Empfänger</translation>
+    </message>
+    <message>
+        <source>Street and number</source>
+        <translation>Straße und Hausnummer</translation>
+    </message>
+    <message>
+        <source>Postal code</source>
+        <translation>Postleitzahl</translation>
+    </message>
+    <message>
+        <source>City</source>
+        <translation>Stadt</translation>
+    </message>
+    <message>
+        <source>Myth and fact</source>
+        <translation>Irrtum und Tatsache</translation>
+    </message>
+    <message>
+        <source>States a common mistaken belief and corrects it with the facts.</source>
+        <translation>Nennt einen verbreiteten Irrtum und stellt ihn mit den Tatsachen richtig.</translation>
+    </message>
+    <message>
+        <source>Myth</source>
+        <translation>Irrtum</translation>
+    </message>
+    <message>
+        <source>Numbered formula</source>
+        <translation>Nummerierte Formel</translation>
+    </message>
+    <message>
+        <source>A formula on its own line with a number that the text can refer to.</source>
+        <translation>Eine Formel in eigener Zeile mit einer Nummer, auf die der Text verweisen kann.</translation>
     </message>
 </context>
 <!-- Custom tag family: commerce -->
@@ -7348,10 +7384,6 @@
         <translation>Anmerkung der Redaktion</translation>
     </message>
     <message>
-        <source>Correction</source>
-        <translation>Korrektur</translation>
-    </message>
-    <message>
         <source>Update</source>
         <translation>Aktualisierung</translation>
     </message>
@@ -7458,34 +7490,6 @@
     <message>
         <source>Unproven</source>
         <translation>Unbelegt</translation>
-    </message>
-    <message>
-        <source>Accepted</source>
-        <translation>Angenommen</translation>
-    </message>
-    <message>
-        <source>Rejected</source>
-        <translation>Abgelehnt</translation>
-    </message>
-    <message>
-        <source>Superseded</source>
-        <translation>Ersetzt</translation>
-    </message>
-    <message>
-        <source>Proposed</source>
-        <translation>Vorgeschlagen</translation>
-    </message>
-    <message>
-        <source>Done</source>
-        <translation>Erledigt</translation>
-    </message>
-    <message>
-        <source>Open</source>
-        <translation>Offen</translation>
-    </message>
-    <message>
-        <source>due</source>
-        <translation>fällig</translation>
     </message>
     <message>
         <source>should</source>
@@ -7596,10 +7600,6 @@
         <translation>%minutes Min.</translation>
     </message>
     <message>
-        <source>Expert</source>
-        <translation>Experten</translation>
-    </message>
-    <message>
         <source>For %audience</source>
         <translation>Für %audience</translation>
     </message>
@@ -7616,8 +7616,12 @@
         <translation>Beschreibung</translation>
     </message>
     <message>
-        <source>Glossary</source>
-        <translation>Glossar</translation>
+        <source>Done</source>
+        <translation>Erledigt</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Offen</translation>
     </message>
     <message>
         <source>References</source>
@@ -7708,10 +7712,6 @@
         <translation>Seite</translation>
     </message>
     <message>
-        <source>Keywords</source>
-        <translation>Schlagwörter</translation>
-    </message>
-    <message>
         <source>redacted</source>
         <translation>geschwärzt</translation>
     </message>
@@ -7742,14 +7742,6 @@
     <message>
         <source>%minutes min read</source>
         <translation>%minutes Min. Lesezeit</translation>
-    </message>
-    <message>
-        <source>Read aloud</source>
-        <translation>Vorlesen</translation>
-    </message>
-    <message>
-        <source>Stop reading</source>
-        <translation>Vorlesen beenden</translation>
     </message>
     <message>
         <source>Print this section</source>
@@ -7898,6 +7890,22 @@
     <message>
         <source>Place, date, signature</source>
         <translation>Ort, Datum, Unterschrift</translation>
+    </message>
+    <message>
+        <source>Translator’s note</source>
+        <translation>Anmerkung der Übersetzung</translation>
+    </message>
+    <message>
+        <source>Did you know?</source>
+        <translation>Wussten Sie schon?</translation>
+    </message>
+    <message>
+        <source>Myth</source>
+        <translation>Irrtum</translation>
+    </message>
+    <message>
+        <source>Fact</source>
+        <translation>Tatsache</translation>
     </message>
 </context>
 </TS>

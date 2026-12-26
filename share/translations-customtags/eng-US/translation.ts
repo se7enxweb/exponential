@@ -3848,14 +3848,6 @@
         <translation>A note from the editors about the text, its context or how it was made.</translation>
     </message>
     <message>
-        <source>Correction</source>
-        <translation>Correction</translation>
-    </message>
-    <message>
-        <source>A dated notice that tells readers what was corrected in the text.</source>
-        <translation>A dated notice that tells readers what was corrected in the text.</translation>
-    </message>
-    <message>
         <source>Update</source>
         <translation>Update</translation>
     </message>
@@ -4002,38 +3994,6 @@
     <message>
         <source>Verdict</source>
         <translation>Verdict</translation>
-    </message>
-    <message>
-        <source>Decision</source>
-        <translation>Decision</translation>
-    </message>
-    <message>
-        <source>A recorded decision with its status and date.</source>
-        <translation>A recorded decision with its status and date.</translation>
-    </message>
-    <message>
-        <source>Status</source>
-        <translation>Status</translation>
-    </message>
-    <message>
-        <source>Action item</source>
-        <translation>Action item</translation>
-    </message>
-    <message>
-        <source>A task from a meeting or plan, with who does it and by when.</source>
-        <translation>A task from a meeting or plan, with who does it and by when.</translation>
-    </message>
-    <message>
-        <source>Responsible</source>
-        <translation>Responsible</translation>
-    </message>
-    <message>
-        <source>Due</source>
-        <translation>Due</translation>
-    </message>
-    <message>
-        <source>Done</source>
-        <translation>Done</translation>
     </message>
     <message>
         <source>Requirement</source>
@@ -4196,14 +4156,6 @@
         <translation>Minutes</translation>
     </message>
     <message>
-        <source>Difficulty level</source>
-        <translation>Difficulty level</translation>
-    </message>
-    <message>
-        <source>Marks how hard a guide or exercise is: beginner, intermediate, advanced or expert.</source>
-        <translation>Marks how hard a guide or exercise is: beginner, intermediate, advanced or expert.</translation>
-    </message>
-    <message>
         <source>Audience label</source>
         <translation>Audience label</translation>
     </message>
@@ -4288,6 +4240,10 @@
         <translation>One item of a checklist, done or open.</translation>
     </message>
     <message>
+        <source>Done</source>
+        <translation>Done</translation>
+    </message>
+    <message>
         <source>Marker list</source>
         <translation>Marker list</translation>
     </message>
@@ -4330,14 +4286,6 @@
     <message>
         <source>Term</source>
         <translation>Term</translation>
-    </message>
-    <message>
-        <source>Glossary</source>
-        <translation>Glossary</translation>
-    </message>
-    <message>
-        <source>A section that explains the special terms of a text in alphabetical order.</source>
-        <translation>A section that explains the special terms of a text in alphabetical order.</translation>
     </message>
     <message>
         <source>Reference list</source>
@@ -4824,20 +4772,16 @@
         <translation>Page</translation>
     </message>
     <message>
-        <source>Keywords</source>
-        <translation>Keywords</translation>
-    </message>
-    <message>
-        <source>The keywords of a paper or article, shown as a short labelled line.</source>
-        <translation>The keywords of a paper or article, shown as a short labelled line.</translation>
-    </message>
-    <message>
         <source>Search keywords</source>
         <translation>Search keywords</translation>
     </message>
     <message>
         <source>Extra words under which the search finds the page; they are not shown.</source>
         <translation>Extra words under which the search finds the page; they are not shown.</translation>
+    </message>
+    <message>
+        <source>Keywords</source>
+        <translation>Keywords</translation>
     </message>
     <message>
         <source>Keep out of search snippets</source>
@@ -4910,14 +4854,6 @@
     <message>
         <source>Reading</source>
         <translation>Reading</translation>
-    </message>
-    <message>
-        <source>Pronunciation</source>
-        <translation>Pronunciation</translation>
-    </message>
-    <message>
-        <source>How a word is pronounced, in IPA or a simple respelling, after the word.</source>
-        <translation>How a word is pronounced, in IPA or a simple respelling, after the word.</translation>
     </message>
     <message>
         <source>Transliteration</source>
@@ -5392,14 +5328,6 @@
         <translation>Words per minute</translation>
     </message>
     <message>
-        <source>Read aloud</source>
-        <translation>Read aloud</translation>
-    </message>
-    <message>
-        <source>A button that reads a passage aloud with the speech synthesis of the browser.</source>
-        <translation>A button that reads a passage aloud with the speech synthesis of the browser.</translation>
-    </message>
-    <message>
         <source>Printable section</source>
         <translation>Printable section</translation>
     </message>
@@ -5648,6 +5576,14 @@
         <translation>The review state of a document: draft, in review, approved or obsolete.</translation>
     </message>
     <message>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Responsible</source>
+        <translation>Responsible</translation>
+    </message>
+    <message>
         <source>Classification label</source>
         <translation>Classification label</translation>
     </message>
@@ -5726,6 +5662,106 @@
     <message>
         <source>Locale</source>
         <translation>Locale</translation>
+    </message>
+    <message>
+        <source>Emoji</source>
+        <translation>Emoji</translation>
+    </message>
+    <message>
+        <source>An emoji or symbol with a text alternative that screen readers announce instead of the character.</source>
+        <translation>An emoji or symbol with a text alternative that screen readers announce instead of the character.</translation>
+    </message>
+    <message>
+        <source>Aspect ratio box</source>
+        <translation>Aspect ratio box</translation>
+    </message>
+    <message>
+        <source>A box that keeps a fixed ratio of width to height, for a picture or a short text.</source>
+        <translation>A box that keeps a fixed ratio of width to height, for a picture or a short text.</translation>
+    </message>
+    <message>
+        <source>Ratio</source>
+        <translation>Ratio</translation>
+    </message>
+    <message>
+        <source>Translator's note</source>
+        <translation>Translator's note</translation>
+    </message>
+    <message>
+        <source>A note from the translator about a word, a pun or a reference that does not carry over.</source>
+        <translation>A note from the translator about a word, a pun or a reference that does not carry over.</translation>
+    </message>
+    <message>
+        <source>Translated by</source>
+        <translation>Translated by</translation>
+    </message>
+    <message>
+        <source>Did you know</source>
+        <translation>Did you know</translation>
+    </message>
+    <message>
+        <source>A surprising or useful extra fact beside the main text.</source>
+        <translation>A surprising or useful extra fact beside the main text.</translation>
+    </message>
+    <message>
+        <source>Interview question</source>
+        <translation>Interview question</translation>
+    </message>
+    <message>
+        <source>One question of an interview and the answer to it, with the names of both speakers.</source>
+        <translation>One question of an interview and the answer to it, with the names of both speakers.</translation>
+    </message>
+    <message>
+        <source>Asked by</source>
+        <translation>Asked by</translation>
+    </message>
+    <message>
+        <source>Answered by</source>
+        <translation>Answered by</translation>
+    </message>
+    <message>
+        <source>Letter address</source>
+        <translation>Letter address</translation>
+    </message>
+    <message>
+        <source>The address of the recipient at the top of a letter, one line per part.</source>
+        <translation>The address of the recipient at the top of a letter, one line per part.</translation>
+    </message>
+    <message>
+        <source>Recipient</source>
+        <translation>Recipient</translation>
+    </message>
+    <message>
+        <source>Street and number</source>
+        <translation>Street and number</translation>
+    </message>
+    <message>
+        <source>Postal code</source>
+        <translation>Postal code</translation>
+    </message>
+    <message>
+        <source>City</source>
+        <translation>City</translation>
+    </message>
+    <message>
+        <source>Myth and fact</source>
+        <translation>Myth and fact</translation>
+    </message>
+    <message>
+        <source>States a common mistaken belief and corrects it with the facts.</source>
+        <translation>States a common mistaken belief and corrects it with the facts.</translation>
+    </message>
+    <message>
+        <source>Myth</source>
+        <translation>Myth</translation>
+    </message>
+    <message>
+        <source>Numbered formula</source>
+        <translation>Numbered formula</translation>
+    </message>
+    <message>
+        <source>A formula on its own line with a number that the text can refer to.</source>
+        <translation>A formula on its own line with a number that the text can refer to.</translation>
     </message>
 </context>
 <context>
@@ -7343,10 +7379,6 @@
         <translation>Editor’s note</translation>
     </message>
     <message>
-        <source>Correction</source>
-        <translation>Correction</translation>
-    </message>
-    <message>
         <source>Update</source>
         <translation>Update</translation>
     </message>
@@ -7453,34 +7485,6 @@
     <message>
         <source>Unproven</source>
         <translation>Unproven</translation>
-    </message>
-    <message>
-        <source>Accepted</source>
-        <translation>Accepted</translation>
-    </message>
-    <message>
-        <source>Rejected</source>
-        <translation>Rejected</translation>
-    </message>
-    <message>
-        <source>Superseded</source>
-        <translation>Superseded</translation>
-    </message>
-    <message>
-        <source>Proposed</source>
-        <translation>Proposed</translation>
-    </message>
-    <message>
-        <source>Done</source>
-        <translation>Done</translation>
-    </message>
-    <message>
-        <source>Open</source>
-        <translation>Open</translation>
-    </message>
-    <message>
-        <source>due</source>
-        <translation>due</translation>
     </message>
     <message>
         <source>should</source>
@@ -7591,10 +7595,6 @@
         <translation>%minutes min</translation>
     </message>
     <message>
-        <source>Expert</source>
-        <translation>Expert</translation>
-    </message>
-    <message>
         <source>For %audience</source>
         <translation>For %audience</translation>
     </message>
@@ -7611,8 +7611,12 @@
         <translation>Description</translation>
     </message>
     <message>
-        <source>Glossary</source>
-        <translation>Glossary</translation>
+        <source>Done</source>
+        <translation>Done</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Open</translation>
     </message>
     <message>
         <source>References</source>
@@ -7703,10 +7707,6 @@
         <translation>Page</translation>
     </message>
     <message>
-        <source>Keywords</source>
-        <translation>Keywords</translation>
-    </message>
-    <message>
         <source>redacted</source>
         <translation>redacted</translation>
     </message>
@@ -7737,14 +7737,6 @@
     <message>
         <source>%minutes min read</source>
         <translation>%minutes min read</translation>
-    </message>
-    <message>
-        <source>Read aloud</source>
-        <translation>Read aloud</translation>
-    </message>
-    <message>
-        <source>Stop reading</source>
-        <translation>Stop reading</translation>
     </message>
     <message>
         <source>Print this section</source>
@@ -7893,6 +7885,22 @@
     <message>
         <source>Place, date, signature</source>
         <translation>Place, date, signature</translation>
+    </message>
+    <message>
+        <source>Translator’s note</source>
+        <translation>Translator’s note</translation>
+    </message>
+    <message>
+        <source>Did you know?</source>
+        <translation>Did you know?</translation>
+    </message>
+    <message>
+        <source>Myth</source>
+        <translation>Myth</translation>
+    </message>
+    <message>
+        <source>Fact</source>
+        <translation>Fact</translation>
     </message>
 </context>
 </TS>

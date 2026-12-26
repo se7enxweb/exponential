@@ -1,0 +1,3 @@
+{* Library tag myth_fact (content.ini [myth_fact], family layout): states a common mistaken belief and corrects it with the facts.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<div class="exp-tag exp-tag-myth-fact" data-exp-tag="myth_fact" role="group" aria-labelledby="{$customtag.id}"><p class="exp-tag-myth-fact__myth" id="{$customtag.id}"><strong class="exp-tag-myth-fact__label">{'Myth'|i18n( 'design/standard/content/datatype/customtag' )}:</strong> {$customtag.attr.myth}</p><p class="exp-tag-myth-fact__head"><strong class="exp-tag-myth-fact__label">{'Fact'|i18n( 'design/standard/content/datatype/customtag' )}:</strong></p><div class="exp-tag-myth-fact__body">{$content}</div></div>{$customtag.assets}
