@@ -34340,7 +34340,7 @@ e4de82bdbaf359fe3887e84aefd85c6d  kernel/classes/customtags/expcustomtagcompiler
 ef56bbb6037e77e217539c68c18dc37a  kernel/classes/customtags/expcustomtagdataprovider.php
 5ee9614a087a58cd6507129f74c9f5dd  kernel/classes/customtags/expcustomtagdefinition.php
 433a4aa980b31efc27f454748ddb66fa  kernel/classes/customtags/expcustomtagescaper.php
-5f2629604623e001b801d32dbde0aaf9  kernel/classes/customtags/expcustomtagregistry.php
+4d047f6464cc8eafb04c8c328389d29e  kernel/classes/customtags/expcustomtagregistry.php
 3dd1578dc586a16a12dfab23dfcfd57f  kernel/classes/customtags/expcustomtagrenderer.php
 15b1dc500bd29c43b6cbf8b30952d05b  kernel/classes/customtags/expcustomtagscaffold.php
 29ab1fffc21c9ea698490ca995219513  kernel/classes/customtags/expcustomtagscanner.php
@@ -34349,7 +34349,7 @@ ef56bbb6037e77e217539c68c18dc37a  kernel/classes/customtags/expcustomtagdataprov
 1c1e8dff9eb023ce11fbab228db9b65c  tests/tests/kernel/classes/customtags/expCustomTagAttributeTest.php
 6e444063618fa0062b4d7c5fe8ceee50  tests/tests/kernel/classes/customtags/expCustomTagInputCompatibilityTest.php
 4683b0d76f920db972e114a84826490b  tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php
-3c09063b79188cfb69d433fcf4d55078  tests/tests/kernel/classes/customtags/expCustomTagRegistryTest.php
+767276e640513173311ba5ce80389279  tests/tests/kernel/classes/customtags/expCustomTagRegistryTest.php
 51781ea64437bcb830ce771da0620db4  tests/tests/kernel/classes/customtags/expCustomTagRendererTest.php
 638ceee8817816ce781be9cf5586d6c8  tests/tests/kernel/classes/customtags/expCustomTagSafetyTest.php
 dd72df69c8aed6989c67727b75a2ce20  tests/tests/kernel/classes/customtags/expCustomTagScaffoldTest.php
@@ -35304,3 +35304,4 @@ cbc9c9c1a6b071d61553125135275e93  doc/ger-de/referenz/custom-tags/handel/webinar
 e097a344bfe871dff58330762bc8d4ad  doc/ger-de/referenz/custom-tags/handel/winner_announcement.md
 be7f665085cf50a227e76307b5a51b21  doc/ger-de/referenz/custom-tags/handel/withdrawal_notice.md
 7c861542d05bffd2481fec01e5b0459e  doc/changelogs/6.0/unreleased/i18n-draft-answers-as-objects.md
+355ccbd3eac94b11d43b331276d88519  doc/changelogs/6.0/unreleased/customtag-cache-changed-settings.md

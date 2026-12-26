@@ -12,7 +12,8 @@
  *  CR-07  structure(): every custom tag of a text, typed, nested, aliases resolved; searchText() only SearchText[]
  *  CR-08  the kernel's content.ini: the three sample tags are library tags, the alias of the starter content, the
  *         existing tags (factbox, quote, strike, sub, sup) are not library tags
- *
+ *  CR-09  settings changed in memory (setVariable) are never written to or read from the compiled cache
+ * *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
  * @package tests
@@ -186,6 +187,30 @@ class expCustomTagRegistryTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'Lid', $registry->searchText( $xml ), 'only SearchText[] attributes, as plain text' );
         $this->assertSame( '', $registry->searchText( self::NS . '<paragraph>x</paragraph></section>' ) );
         $this->assertSame( array(), $registry->structure( 'not xml' ) );
+    }
+
+    /** CR-09: settings changed in memory never reach the cache other processes read */
+    public function testChangedSettingsAreNotCached()
+    {
+        eZINI::resetInstance( 'content.ini' );
+        expCustomTagRegistry::resetInstances();
+        $ini = eZINI::instance( 'content.ini' );
+        $ini->setVariable( 'CustomTagSettings', 'AvailableCustomTags', array( 'only_in_memory' ) );
+        $ini->setVariable( 'only_in_memory', 'CustomAttributes', array( 'x' ) );
+        try
+        {
+            $registry = expCustomTagRegistry::instance( $ini );
+            $this->assertNotNull( $registry->definition( 'only_in_memory' ) );
+            $this->assertNull( $registry->definition( 'factbox' ) );
+        }
+        finally
+        {
+            eZINI::resetInstance( 'content.ini' );
+            expCustomTagRegistry::resetInstances();
+        }
+        $registry = expCustomTagRegistry::instance( eZINI::instance( 'content.ini' ) );
+        $this->assertNull( $registry->definition( 'only_in_memory' ) );
+        $this->assertNotNull( $registry->definition( 'factbox' ) );
     }
 
     /** CR-08 */
