@@ -141,7 +141,8 @@ class expCustomTagRendererTest extends eZXMLTextTestCase
         $video = '<paragraph><custom name="video_player" custom:url="https://vimeo.com/76979871" custom:title="&lt;/script&gt;V"><paragraph>cap</paragraph></custom></paragraph>';
         $state = array();
         $first = self::prepare( $video, 'web', $state )['tpl_vars']['customtag'];
-        $this->assertStringContainsString( 'customtags.css', $first['assets'] );
+        // the style sheet by name, or packed by ezjscore into one file below var/cache/public
+        $this->assertMatchesRegularExpression( '#<link rel="stylesheet" href="[^"]*(customtags\.css|/stylesheets/[0-9a-f]{32}_all\.css)"#', $first['assets'] );
         $this->assertStringContainsString( '<script type="module"', $first['assets'] );
         $this->assertSame( '', self::prepare( $video, 'web', $state )['tpl_vars']['customtag']['assets'], 'once per text' );
         $this->assertSame( '', self::prepare( $video, 'email' )['tpl_vars']['customtag']['assets'] );

@@ -79,6 +79,10 @@ vendor/bin/phpunit --no-coverage tests/tests/lib/ezi18n/expTranslationQualityTes
 php bin/php/ezchecktranslation.php <code> --allow-root-user
 ```
 
+New strings for every catalogue at once (custom tag labels, a site's own strings) go through
+`./console exp:i18n:draft` (doc/eng-us/translation-drafts.md): machine-drafted with the shared glossary
+`share/translations/glossary.json` and each language's `GUIDE.md`, and checked by these rules before they are written.
+
 Then read the result in the running administration: a user preference or a siteaccess with `Locale=<code>`, after
 clearing the translation cache (`php bin/php/ezcache.php --clear-tag=i18n --allow-root-user`).
 

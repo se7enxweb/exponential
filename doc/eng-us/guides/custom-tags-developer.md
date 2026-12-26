@@ -265,6 +265,16 @@ not depend on the request beyond the user's rights.
   pattern (digits, letters, `.`, `%`, `#`, `-`, space, at most 40 characters).
 - **Reserved names.** `align` and `class` belong to the element; a tag never declares them as typed attributes.
 
+## Translating a tag
+
+The label, description and attribute and option labels of a tag are translated in a catalogue of their own,
+`share/translations-customtags/<locale>/translation.ts` (an extension: `translations-customtags/` beside its
+`translations/`), context `content/customtags`. Collect the strings with `./console exp:customtag:strings
+--output=var/tmp/customtags/<family>.json` and translate them with `./console exp:i18n:draft translate -s admin
+--input=... --catalogue=share/translations-customtags`; the details are in the
+[reference](../reference/custom-tag-definition.md#9-translations). In PHP: `$definition->translatedLabel()`,
+`$attribute->translatedLabel()`, `$attribute->optionLabel( $value )`, `expCustomTagTranslations::tr( $source )`.
+
 ## Finding what content uses
 
 `./console exp:customtag:scan --siteaccess=<site>` reads every current rich text and lists each custom tag: its

@@ -61,6 +61,19 @@ class expCustomTagDefinition
         return isset( $this->data['label'] ) ? $this->data['label'] : $this->data['name'];
     }
 
+    /** @return string the label in the current language (expCustomTagTranslations) */
+    public function translatedLabel()
+    {
+        return isset( $this->data['label'] ) ? expCustomTagTranslations::tr( $this->data['label'] ) : $this->data['name'];
+    }
+
+    /** @return string the description in the current language, '' without one */
+    public function translatedDescription()
+    {
+        $description = (string)$this->get( 'description', '' );
+        return $description !== '' ? expCustomTagTranslations::tr( $description ) : '';
+    }
+
     /** @return bool whether the tag may write raw HTML from its html attributes */
     public function isTrusted()
     {

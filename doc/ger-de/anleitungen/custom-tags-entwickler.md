@@ -277,6 +277,16 @@ dargestellten Text gecacht und darf daher über die Rechte des Benutzers hinaus 
   strengen Muster passt (Ziffern, Buchstaben, `.`, `%`, `#`, `-`, Leerzeichen, höchstens 40 Zeichen).
 - **Reservierte Namen.** `align` und `class` gehören zum Element; ein Tag deklariert sie nie als typisierte Attribute.
 
+## Einen Tag übersetzen
+
+Beschriftung, Beschreibung sowie Attribut- und Optionsbeschriftungen eines Tags werden in einem eigenen Katalog übersetzt,
+`share/translations-customtags/<locale>/translation.ts` (eine Erweiterung: `translations-customtags/` neben ihrem
+`translations/`), Kontext `content/customtags`. Sammeln Sie die Texte mit `./console exp:customtag:strings
+--output=var/tmp/customtags/<family>.json` und übersetzen Sie sie mit `./console exp:i18n:draft translate -s admin
+--input=... --catalogue=share/translations-customtags`; Einzelheiten stehen in der
+[Referenz](../referenz/custom-tag-definition.md#9-übersetzungen). In PHP: `$definition->translatedLabel()`,
+`$attribute->translatedLabel()`, `$attribute->optionLabel( $value )`, `expCustomTagTranslations::tr( $source )`.
+
 ## Herausfinden, was Inhalte verwenden
 
 `./console exp:customtag:scan --siteaccess=<site>` liest jeden aktuellen Rich Text und listet jeden Custom Tag auf:
