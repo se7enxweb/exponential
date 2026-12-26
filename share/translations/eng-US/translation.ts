@@ -89098,6 +89098,58 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Description</source>
         <translation>Description</translation>
     </message>
+    <message>
+        <source>Glossary</source>
+        <translation>Glossary</translation>
+    </message>
+    <message>
+        <source>References</source>
+        <translation>References</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copy</translation>
+    </message>
+    <message>
+        <source>Copied</source>
+        <translation>Copied</translation>
+    </message>
+    <message>
+        <source>Output</source>
+        <translation>Output</translation>
+    </message>
+    <message>
+        <source>required</source>
+        <translation>required</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Default</translation>
+    </message>
+    <message>
+        <source>Result</source>
+        <translation>Result</translation>
+    </message>
+    <message>
+        <source>Next steps</source>
+        <translation>Next steps</translation>
+    </message>
+    <message>
+        <source>DANGER</source>
+        <translation>DANGER</translation>
+    </message>
+    <message>
+        <source>CAUTION</source>
+        <translation>CAUTION</translation>
+    </message>
+    <message>
+        <source>NOTICE</source>
+        <translation>NOTICE</translation>
+    </message>
+    <message>
+        <source>WARNING</source>
+        <translation>WARNING</translation>
+    </message>
 </context>
 <!-- End of custom tag family: layout -->
 </TS>

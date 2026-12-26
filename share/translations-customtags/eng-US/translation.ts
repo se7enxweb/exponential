@@ -1143,5 +1143,401 @@
         <source>Change</source>
         <translation>Change</translation>
     </message>
+    <message>
+        <source>Change log</source>
+        <translation>Change log</translation>
+    </message>
+    <message>
+        <source>A list of changes grouped by version, newest first.</source>
+        <translation>A list of changes grouped by version, newest first.</translation>
+    </message>
+    <message>
+        <source>Checklist</source>
+        <translation>Checklist</translation>
+    </message>
+    <message>
+        <source>A list of items with a mark for each that is done.</source>
+        <translation>A list of items with a mark for each that is done.</translation>
+    </message>
+    <message>
+        <source>Checklist item</source>
+        <translation>Checklist item</translation>
+    </message>
+    <message>
+        <source>One item of a checklist, done or open.</source>
+        <translation>One item of a checklist, done or open.</translation>
+    </message>
+    <message>
+        <source>Lyrics with chords</source>
+        <translation>Lyrics with chords</translation>
+    </message>
+    <message>
+        <source>Song lyrics with chord names above the words, kept in their columns.</source>
+        <translation>Song lyrics with chord names above the words, kept in their columns.</translation>
+    </message>
+    <message>
+        <source>Citation</source>
+        <translation>Citation</translation>
+    </message>
+    <message>
+        <source>A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list.</source>
+        <translation>A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list.</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Key</translation>
+    </message>
+    <message>
+        <source>Code block</source>
+        <translation>Code block</translation>
+    </message>
+    <message>
+        <source>Program code shown in a fixed-width font, with its language, a file name and a copy button.</source>
+        <translation>Program code shown in a fixed-width font, with its language, a file name and a copy button.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Language</translation>
+    </message>
+    <message>
+        <source>File name</source>
+        <translation>File name</translation>
+    </message>
+    <message>
+        <source>Line numbers</source>
+        <translation>Line numbers</translation>
+    </message>
+    <message>
+        <source>Highlighted lines</source>
+        <translation>Highlighted lines</translation>
+    </message>
+    <message>
+        <source>Code group</source>
+        <translation>Code group</translation>
+    </message>
+    <message>
+        <source>The same example in several languages or variants, shown one at a time by tabs.</source>
+        <translation>The same example in several languages or variants, shown one at a time by tabs.</translation>
+    </message>
+    <message>
+        <source>Program output</source>
+        <translation>Program output</translation>
+    </message>
+    <message>
+        <source>The output a program or command produced, set apart from the code.</source>
+        <translation>The output a program or command produced, set apart from the code.</translation>
+    </message>
+    <message>
+        <source>Code walkthrough</source>
+        <translation>Code walkthrough</translation>
+    </message>
+    <message>
+        <source>Code next to its explanation, so the reader can follow both at once.</source>
+        <translation>Code next to its explanation, so the reader can follow both at once.</translation>
+    </message>
+    <message>
+        <source>Command synopsis</source>
+        <translation>Command synopsis</translation>
+    </message>
+    <message>
+        <source>The syntax of a command with its options and arguments.</source>
+        <translation>The syntax of a command with its options and arguments.</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Command</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Definition</translation>
+    </message>
+    <message>
+        <source>One term and its explanation in a definition list.</source>
+        <translation>One term and its explanation in a definition list.</translation>
+    </message>
+    <message>
+        <source>Term</source>
+        <translation>Term</translation>
+    </message>
+    <message>
+        <source>Definition list</source>
+        <translation>Definition list</translation>
+    </message>
+    <message>
+        <source>Terms with their explanations, such as settings with what they do.</source>
+        <translation>Terms with their explanations, such as settings with what they do.</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <source>Dialogue</source>
+        <translation>Dialogue</translation>
+    </message>
+    <message>
+        <source>A conversation or interview, line by line, with the name of each speaker.</source>
+        <translation>A conversation or interview, line by line, with the name of each speaker.</translation>
+    </message>
+    <message>
+        <source>Code changes</source>
+        <translation>Code changes</translation>
+    </message>
+    <message>
+        <source>Changes to a file as a diff, with added and removed lines marked.</source>
+        <translation>Changes to a file as a diff, with added and removed lines marked.</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Expected result</translation>
+    </message>
+    <message>
+        <source>What the reader should see after a step, so they can check they got it right.</source>
+        <translation>What the reader should see after a step, so they can check they got it right.</translation>
+    </message>
+    <message>
+        <source>Glossary</source>
+        <translation>Glossary</translation>
+    </message>
+    <message>
+        <source>A section that explains the special terms of a text in alphabetical order.</source>
+        <translation>A section that explains the special terms of a text in alphabetical order.</translation>
+    </message>
+    <message>
+        <source>Inline code</source>
+        <translation>Inline code</translation>
+    </message>
+    <message>
+        <source>A short piece of code, a command or an identifier inside a sentence.</source>
+        <translation>A short piece of code, a command or an identifier inside a sentence.</translation>
+    </message>
+    <message>
+        <source>Marker list item</source>
+        <translation>Marker list item</translation>
+    </message>
+    <message>
+        <source>One item of a marker list.</source>
+        <translation>One item of a marker list.</translation>
+    </message>
+    <message>
+        <source>Marker list</source>
+        <translation>Marker list</translation>
+    </message>
+    <message>
+        <source>A bulleted list with a chosen marker, such as check marks, arrows or stars.</source>
+        <translation>A bulleted list with a chosen marker, such as check marks, arrows or stars.</translation>
+    </message>
+    <message>
+        <source>Marker</source>
+        <translation>Marker</translation>
+    </message>
+    <message>
+        <source>Next steps</source>
+        <translation>Next steps</translation>
+    </message>
+    <message>
+        <source>Where to go from here: follow-up tasks and further guides at the end of a text.</source>
+        <translation>Where to go from here: follow-up tasks and further guides at the end of a text.</translation>
+    </message>
+    <message>
+        <source>Numbered outline</source>
+        <translation>Numbered outline</translation>
+    </message>
+    <message>
+        <source>A nested list numbered in legal or outline style, such as 1.1.2 or I. A. 1.</source>
+        <translation>A nested list numbered in legal or outline style, such as 1.1.2 or I. A. 1.</translation>
+    </message>
+    <message>
+        <source>Numbering</source>
+        <translation>Numbering</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>Parameter</translation>
+    </message>
+    <message>
+        <source>One parameter, option or setting with its type, default and meaning.</source>
+        <translation>One parameter, option or setting with its type, default and meaning.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Type</translation>
+    </message>
+    <message>
+        <source>Default value</source>
+        <translation>Default value</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Required</translation>
+    </message>
+    <message>
+        <source>Preformatted text</source>
+        <translation>Preformatted text</translation>
+    </message>
+    <message>
+        <source>Text whose spaces and line breaks are kept exactly, such as text art or aligned columns.</source>
+        <translation>Text whose spaces and line breaks are kept exactly, such as text art or aligned columns.</translation>
+    </message>
+    <message>
+        <source>Text alternative</source>
+        <translation>Text alternative</translation>
+    </message>
+    <message>
+        <source>Process flow</source>
+        <translation>Process flow</translation>
+    </message>
+    <message>
+        <source>The stages of a process shown in a row with arrows between them.</source>
+        <translation>The stages of a process shown in a row with arrows between them.</translation>
+    </message>
+    <message>
+        <source>Process stage</source>
+        <translation>Process stage</translation>
+    </message>
+    <message>
+        <source>One stage of a process flow.</source>
+        <translation>One stage of a process flow.</translation>
+    </message>
+    <message>
+        <source>Ranked item</source>
+        <translation>Ranked item</translation>
+    </message>
+    <message>
+        <source>One item of a ranked list, with its own heading.</source>
+        <translation>One item of a ranked list, with its own heading.</translation>
+    </message>
+    <message>
+        <source>Ranked list</source>
+        <translation>Ranked list</translation>
+    </message>
+    <message>
+        <source>A ranking of items with large numbers, counting up or down.</source>
+        <translation>A ranking of items with large numbers, counting up or down.</translation>
+    </message>
+    <message>
+        <source>Order</source>
+        <translation>Order</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>Reference</translation>
+    </message>
+    <message>
+        <source>One source in a reference list, which citations can link to.</source>
+        <translation>One source in a reference list, which citations can link to.</translation>
+    </message>
+    <message>
+        <source>Reference list</source>
+        <translation>Reference list</translation>
+    </message>
+    <message>
+        <source>The list of sources a text cites.</source>
+        <translation>The list of sources a text cites.</translation>
+    </message>
+    <message>
+        <source>Safety notice</source>
+        <translation>Safety notice</translation>
+    </message>
+    <message>
+        <source>A hazard notice with a signal word, the hazard, its consequence and how to avoid it.</source>
+        <translation>A hazard notice with a signal word, the hazard, its consequence and how to avoid it.</translation>
+    </message>
+    <message>
+        <source>Signal word</source>
+        <translation>Signal word</translation>
+    </message>
+    <message>
+        <source>Hazard</source>
+        <translation>Hazard</translation>
+    </message>
+    <message>
+        <source>Consequence</source>
+        <translation>Consequence</translation>
+    </message>
+    <message>
+        <source>Scene heading</source>
+        <translation>Scene heading</translation>
+    </message>
+    <message>
+        <source>The heading of a scene in a script, such as "INT. KITCHEN – DAY".</source>
+        <translation>The heading of a scene in a script, such as "INT. KITCHEN – DAY".</translation>
+    </message>
+    <message>
+        <source>Inline list</source>
+        <translation>Inline list</translation>
+    </message>
+    <message>
+        <source>A short list shown on one line with separators, such as "Home · About · Contact".</source>
+        <translation>A short list shown on one line with separators, such as "Home · About · Contact".</translation>
+    </message>
+    <message>
+        <source>Separator</source>
+        <translation>Separator</translation>
+    </message>
+    <message>
+        <source>Speaker line</source>
+        <translation>Speaker line</translation>
+    </message>
+    <message>
+        <source>What one speaker says in a dialogue.</source>
+        <translation>What one speaker says in a dialogue.</translation>
+    </message>
+    <message>
+        <source>Speaker</source>
+        <translation>Speaker</translation>
+    </message>
+    <message>
+        <source>Stage direction</source>
+        <translation>Stage direction</translation>
+    </message>
+    <message>
+        <source>A stage direction or action note in a script, set apart from the spoken words.</source>
+        <translation>A stage direction or action note in a script, set apart from the spoken words.</translation>
+    </message>
+    <message>
+        <source>Step</source>
+        <translation>Step</translation>
+    </message>
+    <message>
+        <source>One step of a steps tag, with an optional short title.</source>
+        <translation>One step of a steps tag, with an optional short title.</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation>Steps</translation>
+    </message>
+    <message>
+        <source>Numbered instructions that the reader follows in order.</source>
+        <translation>Numbered instructions that the reader follows in order.</translation>
+    </message>
+    <message>
+        <source>Terminal session</source>
+        <translation>Terminal session</translation>
+    </message>
+    <message>
+        <source>Commands typed in a terminal and their output, with a prompt before each command.</source>
+        <translation>Commands typed in a terminal and their output, with a prompt before each command.</translation>
+    </message>
+    <message>
+        <source>Prompt</source>
+        <translation>Prompt</translation>
+    </message>
+    <message>
+        <source>Tree list</source>
+        <translation>Tree list</translation>
+    </message>
+    <message>
+        <source>A nested list drawn as a tree, such as a folder structure or a hierarchy.</source>
+        <translation>A nested list drawn as a tree, such as a folder structure or a hierarchy.</translation>
+    </message>
+    <message>
+        <source>Verse</source>
+        <translation>Verse</translation>
+    </message>
+    <message>
+        <source>A poem or song lyrics with their line breaks and indents kept.</source>
+        <translation>A poem or song lyrics with their line breaks and indents kept.</translation>
+    </message>
 </context>
 </TS>

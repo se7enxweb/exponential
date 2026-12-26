@@ -10,45 +10,6 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [Collapsible section](collapsible_section.md) (`collapsible_section`) | layout | A section the reader opens and closes; also renders the Jumper extension's `Ausklappbarer_Textabschnitt`. |
 | [Callout](callout.md) (`callout`) | layout | A highlighted tip, warning or other note. |
 | [Video player](video_player.md) (`video_player`) | media | A YouTube or Vimeo video behind the consent facade. |
-| [Steps](steps.md) (`steps`) | layout | Numbered instructions that the reader follows in order. |
-| [Step](step.md) (`step`) | layout | One step of a steps tag, with an optional short title. |
-| [Checklist](checklist.md) (`checklist`) | layout | A list of items with a mark for each that is done. |
-| [Checklist item](checklist_item.md) (`checklist_item`) | layout | One item of a checklist, done or open. |
-| [Marker list](marker_list.md) (`marker_list`) | layout | A bulleted list with a chosen marker, such as check marks, arrows or stars. |
-| [Marker list item](marker_item.md) (`marker_item`) | layout | One item of a marker list. |
-| [Definition list](definition_list.md) (`definition_list`) | layout | Terms with their explanations, such as settings with what they do. |
-| [Definition](definition_item.md) (`definition_item`) | layout | One term and its explanation in a definition list. |
-| [Glossary](glossary.md) (`glossary`) | layout | A section that explains the special terms of a text in alphabetical order. |
-| [Reference list](reference_list.md) (`reference_list`) | layout | The list of sources a text cites. |
-| [Reference](reference_item.md) (`reference_item`) | layout | One source in a reference list, which citations can link to. |
-| [Citation](citation.md) (`citation`) | layout | A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list. |
-| [Tree list](tree_list.md) (`tree_list`) | layout | A nested list drawn as a tree, such as a folder structure or a hierarchy. |
-| [Ranked list](ranked_list.md) (`ranked_list`) | layout | A ranking of items with large numbers, counting up or down. |
-| [Ranked item](ranked_item.md) (`ranked_item`) | layout | One item of a ranked list, with its own heading. |
-| [Process flow](process_flow.md) (`process_flow`) | layout | The stages of a process shown in a row with arrows between them. |
-| [Process stage](process_stage.md) (`process_stage`) | layout | One stage of a process flow. |
-| [Numbered outline](numbered_outline.md) (`numbered_outline`) | layout | A nested list numbered in legal or outline style, such as 1.1.2 or I. A. 1. |
-| [Inline list](separated_list.md) (`separated_list`) | layout | A short list shown on one line with separators, such as "Home · About · Contact". |
-| [Code block](code_block.md) (`code_block`) | layout | Program code shown in a fixed-width font, with its language, a file name and a copy button. |
-| [Inline code](inline_code.md) (`inline_code`) | layout | A short piece of code, a command or an identifier inside a sentence. |
-| [Terminal session](terminal_session.md) (`terminal_session`) | layout | Commands typed in a terminal and their output, with a prompt before each command. |
-| [Code changes](diff_block.md) (`diff_block`) | layout | Changes to a file as a diff, with added and removed lines marked. |
-| [Code group](code_group.md) (`code_group`) | layout | The same example in several languages or variants, shown one at a time by tabs. |
-| [Code walkthrough](code_walkthrough.md) (`code_walkthrough`) | layout | Code next to its explanation, so the reader can follow both at once. |
-| [Program output](code_output.md) (`code_output`) | layout | The output a program or command produced, set apart from the code. |
-| [Command synopsis](command_synopsis.md) (`command_synopsis`) | layout | The syntax of a command with its options and arguments. |
-| [Parameter](parameter_item.md) (`parameter_item`) | layout | One parameter, option or setting with its type, default and meaning. |
-| [Expected result](expected_result.md) (`expected_result`) | layout | What the reader should see after a step, so they can check they got it right. |
-| [Next steps](next_steps.md) (`next_steps`) | layout | Where to go from here: follow-up tasks and further guides at the end of a text. |
-| [Safety notice](safety_notice.md) (`safety_notice`) | layout | A hazard notice with a signal word, the hazard, its consequence and how to avoid it. |
-| [Change log](change_log.md) (`change_log`) | layout | A list of changes grouped by version, newest first. |
-| [Preformatted text](preformatted.md) (`preformatted`) | layout | Text whose spaces and line breaks are kept exactly, such as text art or aligned columns. |
-| [Verse](verse.md) (`verse`) | layout | A poem or song lyrics with their line breaks and indents kept. |
-| [Lyrics with chords](chord_lyrics.md) (`chord_lyrics`) | layout | Song lyrics with chord names above the words, kept in their columns. |
-| [Dialogue](dialogue.md) (`dialogue`) | layout | A conversation or interview, line by line, with the name of each speaker. |
-| [Speaker line](speaker_line.md) (`speaker_line`) | layout | What one speaker says in a dialogue. |
-| [Stage direction](stage_direction.md) (`stage_direction`) | layout | A stage direction or action note in a script, set apart from the spoken words. |
-| [Scene heading](scene_heading.md) (`scene_heading`) | layout | The heading of a scene in a script, such as "INT. KITCHEN – DAY". |
 | [Keyboard key](keyboard_key.md) (`keyboard_key`) | layout | A key or key combination the reader presses, such as Ctrl+C. |
 | [Sample output](sample_output.md) (`sample_output`) | layout | A short piece of program output inside a sentence. |
 | [User input](user_input.md) (`user_input`) | layout | Text the reader types in exactly as written. |
@@ -260,6 +221,45 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 | [See also](see_also.md) (`see_also`) | layout | Links to related pages or sources at the end of a section. |
 | [Long description](long_description.md) (`long_description`) | layout | A full text description of a complex chart or diagram, for readers who cannot see it. |
 | [Flashcard](flashcard.md) (`flashcard`) | layout | A card with a question on the front and the answer on the back, for learning. |
+| [Steps](steps.md) (`steps`) | layout | Numbered instructions that the reader follows in order. |
+| [Step](step.md) (`step`) | layout | One step of a steps tag, with an optional short title. |
+| [Checklist](checklist.md) (`checklist`) | layout | A list of items with a mark for each that is done. |
+| [Checklist item](checklist_item.md) (`checklist_item`) | layout | One item of a checklist, done or open. |
+| [Marker list](marker_list.md) (`marker_list`) | layout | A bulleted list with a chosen marker, such as check marks, arrows or stars. |
+| [Marker list item](marker_item.md) (`marker_item`) | layout | One item of a marker list. |
+| [Definition list](definition_list.md) (`definition_list`) | layout | Terms with their explanations, such as settings with what they do. |
+| [Definition](definition_item.md) (`definition_item`) | layout | One term and its explanation in a definition list. |
+| [Glossary](glossary.md) (`glossary`) | layout | A section that explains the special terms of a text in alphabetical order. |
+| [Reference list](reference_list.md) (`reference_list`) | layout | The list of sources a text cites. |
+| [Reference](reference_item.md) (`reference_item`) | layout | One source in a reference list, which citations can link to. |
+| [Citation](citation.md) (`citation`) | layout | A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list. |
+| [Tree list](tree_list.md) (`tree_list`) | layout | A nested list drawn as a tree, such as a folder structure or a hierarchy. |
+| [Ranked list](ranked_list.md) (`ranked_list`) | layout | A ranking of items with large numbers, counting up or down. |
+| [Ranked item](ranked_item.md) (`ranked_item`) | layout | One item of a ranked list, with its own heading. |
+| [Process flow](process_flow.md) (`process_flow`) | layout | The stages of a process shown in a row with arrows between them. |
+| [Process stage](process_stage.md) (`process_stage`) | layout | One stage of a process flow. |
+| [Numbered outline](numbered_outline.md) (`numbered_outline`) | layout | A nested list numbered in legal or outline style, such as 1.1.2 or I. A. 1. |
+| [Inline list](separated_list.md) (`separated_list`) | layout | A short list shown on one line with separators, such as "Home · About · Contact". |
+| [Code block](code_block.md) (`code_block`) | layout | Program code shown in a fixed-width font, with its language, a file name and a copy button. |
+| [Inline code](inline_code.md) (`inline_code`) | layout | A short piece of code, a command or an identifier inside a sentence. |
+| [Terminal session](terminal_session.md) (`terminal_session`) | layout | Commands typed in a terminal and their output, with a prompt before each command. |
+| [Code changes](diff_block.md) (`diff_block`) | layout | Changes to a file as a diff, with added and removed lines marked. |
+| [Code group](code_group.md) (`code_group`) | layout | The same example in several languages or variants, shown one at a time by tabs. |
+| [Code walkthrough](code_walkthrough.md) (`code_walkthrough`) | layout | Code next to its explanation, so the reader can follow both at once. |
+| [Program output](code_output.md) (`code_output`) | layout | The output a program or command produced, set apart from the code. |
+| [Command synopsis](command_synopsis.md) (`command_synopsis`) | layout | The syntax of a command with its options and arguments. |
+| [Parameter](parameter_item.md) (`parameter_item`) | layout | One parameter, option or setting with its type, default and meaning. |
+| [Expected result](expected_result.md) (`expected_result`) | layout | What the reader should see after a step, so they can check they got it right. |
+| [Next steps](next_steps.md) (`next_steps`) | layout | Where to go from here: follow-up tasks and further guides at the end of a text. |
+| [Safety notice](safety_notice.md) (`safety_notice`) | layout | A hazard notice with a signal word, the hazard, its consequence and how to avoid it. |
+| [Change log](change_log.md) (`change_log`) | layout | A list of changes grouped by version, newest first. |
+| [Preformatted text](preformatted.md) (`preformatted`) | layout | Text whose spaces and line breaks are kept exactly, such as text art or aligned columns. |
+| [Verse](verse.md) (`verse`) | layout | A poem or song lyrics with their line breaks and indents kept. |
+| [Lyrics with chords](chord_lyrics.md) (`chord_lyrics`) | layout | Song lyrics with chord names above the words, kept in their columns. |
+| [Dialogue](dialogue.md) (`dialogue`) | layout | A conversation or interview, line by line, with the name of each speaker. |
+| [Speaker line](speaker_line.md) (`speaker_line`) | layout | What one speaker says in a dialogue. |
+| [Stage direction](stage_direction.md) (`stage_direction`) | layout | A stage direction or action note in a script, set apart from the spoken words. |
+| [Scene heading](scene_heading.md) (`scene_heading`) | layout | The heading of a scene in a script, such as "INT. KITCHEN – DAY". |
 
 The existing tags `factbox`, `quote`, `strike`, `sub`, `sup` and those of extensions keep their pages and behave as
 before: [Templates for custom tags](../help/designers/templates/custom-tags-templates.md).

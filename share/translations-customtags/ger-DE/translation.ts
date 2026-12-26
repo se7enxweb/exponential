@@ -1143,5 +1143,401 @@
         <source>Change</source>
         <translation>Änderung</translation>
     </message>
+    <message>
+        <source>Change log</source>
+        <translation>Änderungsprotokoll</translation>
+    </message>
+    <message>
+        <source>A list of changes grouped by version, newest first.</source>
+        <translation>Eine Liste von Änderungen, nach Version gruppiert, die neueste zuerst.</translation>
+    </message>
+    <message>
+        <source>Checklist</source>
+        <translation>Checkliste</translation>
+    </message>
+    <message>
+        <source>A list of items with a mark for each that is done.</source>
+        <translation>Eine Liste von Punkten mit einer Markierung für jeden erledigten.</translation>
+    </message>
+    <message>
+        <source>Checklist item</source>
+        <translation>Checklistenpunkt</translation>
+    </message>
+    <message>
+        <source>One item of a checklist, done or open.</source>
+        <translation>Ein Punkt einer Checkliste, erledigt oder offen.</translation>
+    </message>
+    <message>
+        <source>Lyrics with chords</source>
+        <translation>Liedtext mit Akkorden</translation>
+    </message>
+    <message>
+        <source>Song lyrics with chord names above the words, kept in their columns.</source>
+        <translation>Liedtext mit Akkordnamen über den Wörtern, in ihren Spalten erhalten.</translation>
+    </message>
+    <message>
+        <source>Citation</source>
+        <translation>Zitatverweis</translation>
+    </message>
+    <message>
+        <source>A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list.</source>
+        <translation>Ein kurzer Verweis im Text, etwa [1] oder (Müller 2020), der auf einen Eintrag des Literaturverzeichnisses verlinkt.</translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation>Schlüssel</translation>
+    </message>
+    <message>
+        <source>Code block</source>
+        <translation>Codeblock</translation>
+    </message>
+    <message>
+        <source>Program code shown in a fixed-width font, with its language, a file name and a copy button.</source>
+        <translation>Programmcode in Festbreitenschrift, mit Sprache, Dateiname und Kopierschaltfläche.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation>Sprache</translation>
+    </message>
+    <message>
+        <source>File name</source>
+        <translation>Dateiname</translation>
+    </message>
+    <message>
+        <source>Line numbers</source>
+        <translation>Zeilennummern</translation>
+    </message>
+    <message>
+        <source>Highlighted lines</source>
+        <translation>Hervorgehobene Zeilen</translation>
+    </message>
+    <message>
+        <source>Code group</source>
+        <translation>Codegruppe</translation>
+    </message>
+    <message>
+        <source>The same example in several languages or variants, shown one at a time by tabs.</source>
+        <translation>Dasselbe Beispiel in mehreren Sprachen oder Varianten, einzeln über Reiter gezeigt.</translation>
+    </message>
+    <message>
+        <source>Program output</source>
+        <translation>Programmausgabe</translation>
+    </message>
+    <message>
+        <source>The output a program or command produced, set apart from the code.</source>
+        <translation>Die Ausgabe eines Programms oder Befehls, vom Code abgesetzt.</translation>
+    </message>
+    <message>
+        <source>Code walkthrough</source>
+        <translation>Code-Erläuterung</translation>
+    </message>
+    <message>
+        <source>Code next to its explanation, so the reader can follow both at once.</source>
+        <translation>Code neben seiner Erklärung, damit der Leser beidem zugleich folgen kann.</translation>
+    </message>
+    <message>
+        <source>Command synopsis</source>
+        <translation>Befehlsübersicht</translation>
+    </message>
+    <message>
+        <source>The syntax of a command with its options and arguments.</source>
+        <translation>Die Syntax eines Befehls mit seinen Optionen und Argumenten.</translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation>Befehl</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation>Begriffserklärung</translation>
+    </message>
+    <message>
+        <source>One term and its explanation in a definition list.</source>
+        <translation>Ein Begriff und seine Erklärung in einer Definitionsliste.</translation>
+    </message>
+    <message>
+        <source>Term</source>
+        <translation>Begriff</translation>
+    </message>
+    <message>
+        <source>Definition list</source>
+        <translation>Definitionsliste</translation>
+    </message>
+    <message>
+        <source>Terms with their explanations, such as settings with what they do.</source>
+        <translation>Begriffe mit ihren Erklärungen, etwa Einstellungen mit ihrer Wirkung.</translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation>Anordnung</translation>
+    </message>
+    <message>
+        <source>Dialogue</source>
+        <translation>Dialog</translation>
+    </message>
+    <message>
+        <source>A conversation or interview, line by line, with the name of each speaker.</source>
+        <translation>Ein Gespräch oder Interview, Zeile für Zeile, mit dem Namen jedes Sprechers.</translation>
+    </message>
+    <message>
+        <source>Code changes</source>
+        <translation>Codeänderungen</translation>
+    </message>
+    <message>
+        <source>Changes to a file as a diff, with added and removed lines marked.</source>
+        <translation>Änderungen einer Datei als Diff, mit markierten hinzugefügten und entfernten Zeilen.</translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation>Erwartetes Ergebnis</translation>
+    </message>
+    <message>
+        <source>What the reader should see after a step, so they can check they got it right.</source>
+        <translation>Was der Leser nach einem Schritt sehen sollte, damit er prüfen kann, ob alles stimmt.</translation>
+    </message>
+    <message>
+        <source>Glossary</source>
+        <translation>Glossar</translation>
+    </message>
+    <message>
+        <source>A section that explains the special terms of a text in alphabetical order.</source>
+        <translation>Ein Abschnitt, der die Fachbegriffe eines Textes alphabetisch erklärt.</translation>
+    </message>
+    <message>
+        <source>Inline code</source>
+        <translation>Code im Text</translation>
+    </message>
+    <message>
+        <source>A short piece of code, a command or an identifier inside a sentence.</source>
+        <translation>Ein kurzes Stück Code, ein Befehl oder ein Bezeichner im Satz.</translation>
+    </message>
+    <message>
+        <source>Marker list item</source>
+        <translation>Eintrag einer Symbolliste</translation>
+    </message>
+    <message>
+        <source>One item of a marker list.</source>
+        <translation>Ein Eintrag einer Liste mit Symbolen.</translation>
+    </message>
+    <message>
+        <source>Marker list</source>
+        <translation>Liste mit Symbolen</translation>
+    </message>
+    <message>
+        <source>A bulleted list with a chosen marker, such as check marks, arrows or stars.</source>
+        <translation>Eine Aufzählung mit gewähltem Symbol, etwa Häkchen, Pfeilen oder Sternen.</translation>
+    </message>
+    <message>
+        <source>Marker</source>
+        <translation>Symbol</translation>
+    </message>
+    <message>
+        <source>Next steps</source>
+        <translation>Nächste Schritte</translation>
+    </message>
+    <message>
+        <source>Where to go from here: follow-up tasks and further guides at the end of a text.</source>
+        <translation>Wie es weitergeht: Folgeaufgaben und weitere Anleitungen am Ende eines Textes.</translation>
+    </message>
+    <message>
+        <source>Numbered outline</source>
+        <translation>Nummerierte Gliederung</translation>
+    </message>
+    <message>
+        <source>A nested list numbered in legal or outline style, such as 1.1.2 or I. A. 1.</source>
+        <translation>Eine verschachtelte Liste mit juristischer oder Gliederungsnummerierung, etwa 1.1.2 oder I. A. 1.</translation>
+    </message>
+    <message>
+        <source>Numbering</source>
+        <translation>Nummerierung</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>Parameterangabe</translation>
+    </message>
+    <message>
+        <source>One parameter, option or setting with its type, default and meaning.</source>
+        <translation>Ein Parameter, eine Option oder Einstellung mit Typ, Standardwert und Bedeutung.</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Default value</source>
+        <translation>Standardwert</translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation>Pflicht</translation>
+    </message>
+    <message>
+        <source>Preformatted text</source>
+        <translation>Vorformatierter Text</translation>
+    </message>
+    <message>
+        <source>Text whose spaces and line breaks are kept exactly, such as text art or aligned columns.</source>
+        <translation>Text, dessen Leerzeichen und Zeilenumbrüche genau erhalten bleiben, etwa Textgrafik oder ausgerichtete Spalten.</translation>
+    </message>
+    <message>
+        <source>Text alternative</source>
+        <translation>Textalternative</translation>
+    </message>
+    <message>
+        <source>Process flow</source>
+        <translation>Prozessablauf</translation>
+    </message>
+    <message>
+        <source>The stages of a process shown in a row with arrows between them.</source>
+        <translation>Die Stufen eines Ablaufs in einer Reihe mit Pfeilen dazwischen.</translation>
+    </message>
+    <message>
+        <source>Process stage</source>
+        <translation>Prozessstufe</translation>
+    </message>
+    <message>
+        <source>One stage of a process flow.</source>
+        <translation>Eine Stufe eines Prozessablaufs.</translation>
+    </message>
+    <message>
+        <source>Ranked item</source>
+        <translation>Ranglisteneintrag</translation>
+    </message>
+    <message>
+        <source>One item of a ranked list, with its own heading.</source>
+        <translation>Ein Eintrag einer Rangliste mit eigener Überschrift.</translation>
+    </message>
+    <message>
+        <source>Ranked list</source>
+        <translation>Rangliste</translation>
+    </message>
+    <message>
+        <source>A ranking of items with large numbers, counting up or down.</source>
+        <translation>Eine Rangfolge von Einträgen mit großen Zahlen, auf- oder absteigend.</translation>
+    </message>
+    <message>
+        <source>Order</source>
+        <translation>Reihenfolge</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation>Quellenangabe</translation>
+    </message>
+    <message>
+        <source>One source in a reference list, which citations can link to.</source>
+        <translation>Eine Quelle in einem Literaturverzeichnis, auf die Zitate verlinken können.</translation>
+    </message>
+    <message>
+        <source>Reference list</source>
+        <translation>Literaturverzeichnis</translation>
+    </message>
+    <message>
+        <source>The list of sources a text cites.</source>
+        <translation>Die Liste der Quellen, die ein Text zitiert.</translation>
+    </message>
+    <message>
+        <source>Safety notice</source>
+        <translation>Sicherheitshinweis</translation>
+    </message>
+    <message>
+        <source>A hazard notice with a signal word, the hazard, its consequence and how to avoid it.</source>
+        <translation>Ein Gefahrenhinweis mit Signalwort, der Gefahr, ihrer Folge und ihrer Vermeidung.</translation>
+    </message>
+    <message>
+        <source>Signal word</source>
+        <translation>Signalwort</translation>
+    </message>
+    <message>
+        <source>Hazard</source>
+        <translation>Gefahr</translation>
+    </message>
+    <message>
+        <source>Consequence</source>
+        <translation>Folge</translation>
+    </message>
+    <message>
+        <source>Scene heading</source>
+        <translation>Szenenüberschrift</translation>
+    </message>
+    <message>
+        <source>The heading of a scene in a script, such as "INT. KITCHEN – DAY".</source>
+        <translation>Die Überschrift einer Szene in einem Skript, etwa „INNEN. KÜCHE – TAG“.</translation>
+    </message>
+    <message>
+        <source>Inline list</source>
+        <translation>Fließliste</translation>
+    </message>
+    <message>
+        <source>A short list shown on one line with separators, such as "Home · About · Contact".</source>
+        <translation>Eine kurze Liste in einer Zeile mit Trennzeichen, etwa „Start · Über uns · Kontakt“.</translation>
+    </message>
+    <message>
+        <source>Separator</source>
+        <translation>Trennzeichen</translation>
+    </message>
+    <message>
+        <source>Speaker line</source>
+        <translation>Sprecherzeile</translation>
+    </message>
+    <message>
+        <source>What one speaker says in a dialogue.</source>
+        <translation>Was ein Sprecher in einem Dialog sagt.</translation>
+    </message>
+    <message>
+        <source>Speaker</source>
+        <translation>Sprecher</translation>
+    </message>
+    <message>
+        <source>Stage direction</source>
+        <translation>Regieanweisung</translation>
+    </message>
+    <message>
+        <source>A stage direction or action note in a script, set apart from the spoken words.</source>
+        <translation>Eine Regieanweisung oder Handlungsnotiz in einem Skript, vom Gesprochenen abgesetzt.</translation>
+    </message>
+    <message>
+        <source>Step</source>
+        <translation>Schritt</translation>
+    </message>
+    <message>
+        <source>One step of a steps tag, with an optional short title.</source>
+        <translation>Ein Schritt eines Schritte-Tags, wahlweise mit kurzem Titel.</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation>Schritte</translation>
+    </message>
+    <message>
+        <source>Numbered instructions that the reader follows in order.</source>
+        <translation>Nummerierte Anweisungen, denen der Leser der Reihe nach folgt.</translation>
+    </message>
+    <message>
+        <source>Terminal session</source>
+        <translation>Terminalsitzung</translation>
+    </message>
+    <message>
+        <source>Commands typed in a terminal and their output, with a prompt before each command.</source>
+        <translation>In einem Terminal eingegebene Befehle und ihre Ausgabe, mit einer Eingabeaufforderung vor jedem Befehl.</translation>
+    </message>
+    <message>
+        <source>Prompt</source>
+        <translation>Eingabeaufforderung</translation>
+    </message>
+    <message>
+        <source>Tree list</source>
+        <translation>Baumliste</translation>
+    </message>
+    <message>
+        <source>A nested list drawn as a tree, such as a folder structure or a hierarchy.</source>
+        <translation>Eine verschachtelte Liste, als Baum gezeichnet, etwa eine Ordnerstruktur oder Hierarchie.</translation>
+    </message>
+    <message>
+        <source>Verse</source>
+        <translation>Vers</translation>
+    </message>
+    <message>
+        <source>A poem or song lyrics with their line breaks and indents kept.</source>
+        <translation>Ein Gedicht oder Liedtext mit erhaltenen Zeilenumbrüchen und Einzügen.</translation>
+    </message>
 </context>
 </TS>

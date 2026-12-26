@@ -1,0 +1,3 @@
+{* Library tag checklist_item (content.ini [checklist_item], family layout): one item of a checklist, done or open.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<li class="exp-tag exp-tag-checklist-item{if $customtag.value.checked} exp-tag-checklist-item--checked{/if}" data-exp-tag="checklist_item"><span class="exp-tag-checklist-item__box" aria-hidden="true"></span><span class="exp-tag-sr">{if $customtag.value.checked}{'Done'|i18n( 'design/standard/content/datatype/customtag' )}:{else}{'Open'|i18n( 'design/standard/content/datatype/customtag' )}:{/if} </span>{$content}</li>{$customtag.assets}

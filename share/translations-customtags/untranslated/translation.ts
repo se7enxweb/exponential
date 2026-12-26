@@ -1143,5 +1143,401 @@
         <source>Change</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Change log</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of changes grouped by version, newest first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Checklist</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A list of items with a mark for each that is done.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Checklist item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One item of a checklist, done or open.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Lyrics with chords</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Song lyrics with chord names above the words, kept in their columns.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Citation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Code block</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Program code shown in a fixed-width font, with its language, a file name and a copy button.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>File name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Line numbers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Highlighted lines</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Code group</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The same example in several languages or variants, shown one at a time by tabs.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Program output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The output a program or command produced, set apart from the code.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Code walkthrough</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Code next to its explanation, so the reader can follow both at once.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command synopsis</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The syntax of a command with its options and arguments.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Command</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One term and its explanation in a definition list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Term</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Definition list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terms with their explanations, such as settings with what they do.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dialogue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A conversation or interview, line by line, with the name of each speaker.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Code changes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Changes to a file as a diff, with added and removed lines marked.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Expected result</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What the reader should see after a step, so they can check they got it right.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Glossary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A section that explains the special terms of a text in alphabetical order.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inline code</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short piece of code, a command or an identifier inside a sentence.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marker list item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One item of a marker list.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marker list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A bulleted list with a chosen marker, such as check marks, arrows or stars.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Marker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next steps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Where to go from here: follow-up tasks and further guides at the end of a text.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Numbered outline</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A nested list numbered in legal or outline style, such as 1.1.2 or I. A. 1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Numbering</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One parameter, option or setting with its type, default and meaning.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Required</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preformatted text</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text whose spaces and line breaks are kept exactly, such as text art or aligned columns.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Text alternative</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Process flow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The stages of a process shown in a row with arrows between them.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Process stage</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One stage of a process flow.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ranked item</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One item of a ranked list, with its own heading.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Ranked list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A ranking of items with large numbers, counting up or down.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Order</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One source in a reference list, which citations can link to.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reference list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The list of sources a text cites.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Safety notice</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A hazard notice with a signal word, the hazard, its consequence and how to avoid it.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Signal word</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hazard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Consequence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scene heading</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The heading of a scene in a script, such as "INT. KITCHEN – DAY".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Inline list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A short list shown on one line with separators, such as "Home · About · Contact".</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Separator</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speaker line</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>What one speaker says in a dialogue.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speaker</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stage direction</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A stage direction or action note in a script, set apart from the spoken words.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Step</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One step of a steps tag, with an optional short title.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Numbered instructions that the reader follows in order.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Terminal session</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Commands typed in a terminal and their output, with a prompt before each command.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Prompt</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tree list</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A nested list drawn as a tree, such as a folder structure or a hierarchy.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Verse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A poem or song lyrics with their line breaks and indents kept.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 </TS>

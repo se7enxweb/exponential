@@ -1,0 +1,3 @@
+{* Library tag ranked_list (content.ini [ranked_list], family layout): a ranking of items with large numbers, counting up or down.
+   Values come from $customtag only, escaped by default. Styles: stylesheets/customtags/layout.css. *}
+<section class="exp-tag exp-tag-ranked-list exp-tag-ranked-list--order-{$customtag.attr.order}" data-exp-tag="ranked_list"{if $customtag.attr.title|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>{if $customtag.attr.title|ne( '' )}<p class="exp-tag-ranked-list__title" id="{$customtag.id}">{$customtag.attr.title}</p>{/if}<ol class="exp-tag-ranked-list__list"{if eq( $customtag.value.order, 'descending' )} reversed{/if}>{$content}</ol></section>{$customtag.assets}
