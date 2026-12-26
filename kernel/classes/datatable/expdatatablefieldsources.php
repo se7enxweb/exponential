@@ -99,7 +99,10 @@ class expDataTableFieldSources
      */
     public static function columnName( $text )
     {
-        $text = strtolower( (string)$text );
+        // never strtolower() before the text is ASCII: up to PHP 8.1 it follows LC_CTYPE, and under a single-byte locale
+        // it changes the lead bytes of UTF-8 ("Ü" = C3 9C became E3 9C), so the transliteration failed and the letter
+        // was lost ("Über uns" became "ber_uns")
+        $text = (string)$text;
         // intl's transliteration first: iconv's //TRANSLIT depends on the C library and the locale (on the PHP 8.6
         // CI runner it turned "Über" into "ber"); iconv where intl is missing
         $ascii = false;
@@ -113,6 +116,8 @@ class expDataTableFieldSources
             $ascii = @iconv( 'UTF-8', 'ASCII//TRANSLIT', $text );
         if ( $ascii !== false )
             $text = strtolower( $ascii );
+        else
+            $text = function_exists( 'mb_strtolower' ) ? mb_strtolower( $text, 'UTF-8' ) : $text;
         $text = trim( preg_replace( '/[^a-z0-9]+/', '_', $text ), '_' );
         if ( $text !== '' && !preg_match( '/^[a-z]/', $text ) )
             $text = 'f_' . $text;

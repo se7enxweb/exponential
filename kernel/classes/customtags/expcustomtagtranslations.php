@@ -121,11 +121,12 @@ class expCustomTagTranslations
             $table = array_merge( $table, self::parse( $file ) );
         if ( $cacheFile !== '' )
         {
-            if ( !is_dir( dirname( $cacheFile ) ) )
-                @mkdir( dirname( $cacheFile ), 0777, true );
-            $temporary = $cacheFile . '.' . getmypid() . '.tmp';
-            if ( @file_put_contents( $temporary, "<?php\nreturn " . var_export( $table, true ) . ";\n" ) !== false )
-                @rename( $temporary, $cacheFile );
+            if ( is_dir( dirname( $cacheFile ) ) || eZDir::mkdir( dirname( $cacheFile ), false, true ) )
+            {
+                $temporary = $cacheFile . '.' . getmypid() . '.' . bin2hex( random_bytes( 4 ) ) . '.tmp';
+                if ( @file_put_contents( $temporary, "<?php\nreturn " . var_export( $table, true ) . ";\n" ) !== false && !@rename( $temporary, $cacheFile ) )
+                    @unlink( $temporary );
+            }
         }
         return self::$tables[$locale] = $table;
     }

@@ -95,8 +95,32 @@ class expCustomTagEscaper
     {
         if ( !is_scalar( $value ) )
             return '';
-        $value = strtolower( trim( (string)$value ) );
+        $value = expCustomTagEscaper::lower( trim( (string)$value ) );
         return preg_match( '/^[a-z][a-z0-9-]{0,63}$/', $value ) ? $value : '';
+    }
+
+    /**
+     * Lower case of the ASCII letters only. strtolower() of PHP 8.1 and older follows LC_CTYPE and, under a single-byte
+     * locale, changes the bytes of UTF-8 text; this never does.
+     *
+     * @param mixed $value
+     * @return string
+     */
+    public static function lower( $value )
+    {
+        return strtr( (string)$value, 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz' );
+    }
+
+    /**
+     * The first character in upper case when it is an ASCII letter (see lower()).
+     *
+     * @param mixed $value
+     * @return string
+     */
+    public static function upperFirst( $value )
+    {
+        $value = (string)$value;
+        return $value !== '' && $value[0] >= 'a' && $value[0] <= 'z' ? strtr( $value[0], 'abcdefghijklmnopqrstuvwxyz', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' ) . substr( $value, 1 ) : $value;
     }
 
     /**
@@ -117,10 +141,10 @@ class expCustomTagEscaper
             return '';
         if ( strpos( $url, '//' ) === 0 || strpos( $url, '\\\\' ) === 0 || strpos( $url, '/\\' ) === 0 )
             return '';
-        $schemes = $schemes === null ? self::siteSchemes() : array_map( 'strtolower', (array)$schemes );
+        $schemes = $schemes === null ? self::siteSchemes() : array_map( array( 'expCustomTagEscaper', 'lower' ), (array)$schemes );
         if ( preg_match( '/^([a-zA-Z][a-zA-Z0-9+.-]*):/', $url, $matches ) )
         {
-            return in_array( strtolower( $matches[1] ), $schemes, true ) ? $url : '';
+            return in_array( expCustomTagEscaper::lower( $matches[1] ), $schemes, true ) ? $url : '';
         }
         // no scheme: a path, a query or a fragment, as long as no colon comes before the first / ? #
         $head = preg_split( '/[\/?#]/', $url, 2 );
@@ -143,7 +167,7 @@ class expCustomTagEscaper
             if ( $ini->hasVariable( 'CustomTagSettings', 'SafeUrlSchemes' ) )
                 $schemes = (array)$ini->variable( 'CustomTagSettings', 'SafeUrlSchemes' );
         }
-        $schemes = array_values( array_filter( array_map( 'strtolower', array_map( 'trim', $schemes ) ), 'strlen' ) );
+        $schemes = array_values( array_filter( array_map( array( 'expCustomTagEscaper', 'lower' ), array_map( 'trim', $schemes ) ), 'strlen' ) );
         return $schemes ? $schemes : self::DEFAULT_SCHEMES;
     }
 }
