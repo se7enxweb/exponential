@@ -160,9 +160,9 @@ Nur vom [Custom-Tag-Katalog der Editoren](../funktionen/6.0/custom-tag-editoren.
 | Schlüssel | Wert |
 | --- | --- |
 | `AttributeHelp[<a>]` | ein englischer Satz unter dem Feld des Attributs (übersetzt, Kontext `content/customtags`) |
-| `AttributeOptionLabels[<a>]` | select: englische Bezeichnungen der Optionen, `value=Label;value=Label`; eine Option ohne Bezeichnung zeigt ihren Wert in Worten (`left_side`: „Left side“) |
 
-Das Bedienelement des Katalogs für jeden Typ steht auf der [Seite des Katalogs](../funktionen/6.0/custom-tag-editoren.md#ein-bedienelement-je-attributtyp).
+Der Katalog zeigt eine Option ohne `AttributeOptionLabel[]` als ihren Wert in Worten (`left_side`: „Left side“). Sein
+Bedienelement für jeden Typ steht auf der [Seite des Katalogs](../funktionen/6.0/custom-tag-editoren.md#ein-bedienelement-je-attributtyp).
 
 ## 5. Die Wahl des Templates
 
@@ -392,36 +392,44 @@ Tags, die keine Bibliothekstags sind (ohne `Label`), werden genau wie vor 6.0.15
 
 ## 14. Einen Tag mit dem Online-Editor einfügen
 
-Im Online-Editor (ezoe):
+Im Online-Editor (ezoe auf TinyMCE 3 oder TinyMCE 8, und exp_oe_tiptap), mit dem
+[Custom-Tag-Katalog](../funktionen/6.0/custom-tag-editoren.md) (`ezoe.ini [EditorSettings] CustomTagCatalog=enabled`,
+der Standard):
 
 1. Setzen Sie den Cursor an die Stelle des Tags; für einen Inline-Tag markieren Sie den Text, den er umschließt.
-2. Wählen Sie in der Werkzeugleiste die Schaltfläche **Custom Tag**. Der Dialog listet die hier angebotenen Tags
-   (Siteaccess, Klassenattribut, Rolle, Section und Subtree); wählen Sie einen.
-3. Der Dialog zeigt ein Feld pro Attribut, nach seinem Typ:
+2. Wählen Sie in der Werkzeugleiste die Schaltfläche **Custom Tag** (oder tippen Sie `/` am Anfang eines leeren
+   Absatzes). Der Katalog listet die hier angebotenen Tags (Siteaccess, Klassenattribut, Rolle, Section und Subtree),
+   nach Familien, mit Favoriten, den zuletzt verwendeten Tags und einer Live-Vorschau; suchen Sie und wählen Sie einen.
+3. Das Formular zeigt ein Bedienelement pro Attribut, nach seinem Typ:
 
-   | Attributtyp | Feld im Dialog |
+   | Attributtyp | Bedienelement |
    | --- | --- |
-   | `text`, `textarea`, `date`, `html` | Textfeld |
+   | `text` | Textfeld mit der Höchstlänge |
+   | `textarea`, `html` | Textbereich |
    | `number` | Zahlenfeld mit Minimum und Maximum |
-   | `url` | Linkfeld |
-   | `select` | Auswahlliste der Optionen, beschriftet nach `AttributeOptionLabel[]` |
-   | `color` | Auswahlliste aus `ColorTokens[]` |
+   | `url` | Adressfeld, geprüft gegen die erlaubten Schemata |
+   | `select` | Auswahlliste der Optionen, beschriftet nach `AttributeOptionLabel[]` (sonst der Wert in Worten) |
+   | `color` | Farbfelder aus `ColorTokens[]` |
    | `boolean` | Kontrollkästchen |
-   | `node`, `image` | Feld für die Objekt-ID |
+   | `date` | Datumsfeld mit Minimum und Maximum |
+   | `node`, `image` | Suche nach Name oder Knoten-ID, Treffer mit Vorschaubild, Klasse und Pfad, und eine Karte des gewählten Knotens |
 
-   Ein Pflichtattribut ist markiert und muss vor **OK** ausgefüllt sein; der Standardwert ist vorausgefüllt.
-4. Wählen Sie **OK**. Der Editor sendet den Tag als `<div type="custom" class="ezoeItemCustomTag callout"
+   Ein Pflichtattribut ist markiert und muss vor **Einfügen** ausgefüllt sein; der Standardwert ist vorausgefüllt,
+   `AttributeHelp[]` steht unter dem Feld, und die Vorschau folgt jeder Änderung.
+4. Wählen Sie **Einfügen**. Der Editor sendet den Tag als `<div type="custom" class="ezoeItemCustomTag callout"
    customattributes="variant|warningattribute_separationtitle|Before you start">`; beim Speichern wird er in der Form
    aus §12 gespeichert, nach den Prüfungen aus §13.
 
-Um einen Tag zu ändern, doppelklicken Sie ihn (oder setzen den Cursor hinein und wählen die Schaltfläche erneut): Der
-Dialog öffnet sich mit seinen Werten. Ein gespeicherter Alias öffnet sich als sein Bibliothekstag, die alten
-Attributnamen den neuen Feldern zugeordnet. Ein Tag, der für neue Inhalte nicht mehr angeboten wird, lässt sich dort,
-wo er schon steht, weiter öffnen.
+Um einen Tag zu ändern, doppelklicken Sie ihn (oder setzen den Cursor hinein und wählen die Schaltfläche erneut): Das
+Formular öffnet sich mit seinen Werten; wählen Sie **Übernehmen**. Ein gespeicherter Alias öffnet sich als sein
+Bibliothekstag, die alten Attributnamen den neuen Feldern zugeordnet; Attribute, die der Tag nicht deklariert, bleiben
+erhalten. Ein Tag, der für neue Inhalte nicht mehr angeboten wird, lässt sich dort, wo er schon steht, weiter öffnen.
+Innerhalb eines Custom Tags bietet das Einfügen mit Schrägstrich nur die Tags an, die `Contains=` und
+`AllowedChildren[]` erlauben.
 
-Der admin4-Editor und das TinyMCE-8-Plugin verwenden dieselben Definitionen und Dialogfelder. Die Editor-Arbeiten von
-6.0.15 bringen eine Knotenauswahl mit Vorschau für `node`- und `image`-Attribute und Custom-Tag-Unterstützung im
-dritten Editor (`exp_oe_tiptap`); bis dahin nehmen diese Attribute eine Knoten-ID.
+Mit `CustomTagCatalog=disabled`, und wann immer sich der Katalog nicht laden lässt, öffnet sich der klassische Dialog:
+eine Liste der Tags, ein Feld pro Attribut (Text, Zahl, Link, Auswahlliste, Kontrollkästchen, ein ID-Feld für `node`
+und `image`) und **OK**.
 
 ## 15. Einen Tag dokumentieren
 

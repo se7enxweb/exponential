@@ -13,7 +13,7 @@
 - Added: the ezjscore functions `expcustomtag::catalog`, `::preview`, `::node` and `::nodes` (signed-in users who may
   edit content), the classes `expCustomTagEditorCatalog` and `expCustomTagServerFunctions`, the TinyMCE 3 plugin
   `exp_customtag_catalog` and the script `javascript/customtags/exp-customtag-catalog.js` (`window.ExpCustomTagCatalog`).
-- Added: the optional tag keys `AttributeHelp[]` and `AttributeOptionLabels[]` for the forms.
+- Added: the optional tag key `AttributeHelp[]`, a help text below a field of the form.
 
 ### Updated
 

@@ -41,7 +41,7 @@ Redakteure: [Wie füge ich ein benutzerdefiniertes Tag ein?](../../hilfe/handbuc
 | `url` | ein Adressfeld; die erlaubten Schemata (`AttributeSchemes[]`, sonst `SafeUrlSchemes[]`) werden geprüft, eine relative Adresse ist erlaubt |
 | `color` | die Farbtokens des Designs (`ColorTokens[]`) als Farbfelder |
 | `node`, `image` | eine Suche nach Name oder Knoten-ID (`image`: nur die Bildklassen aus `[RelationGroupSettings] ImagesClassList[]`), die Treffer mit Vorschaubild, Klasse und Pfad, und eine Karte des gewählten Inhalts; gefunden wird nur, was der Redakteur lesen darf |
-| `select` | eine Liste der Optionen mit ihren übersetzten Bezeichnungen; „(keine Auswahl)“, wenn das Attribut kein Pflichtfeld ist |
+| `select` | eine Liste der Optionen mit ihren übersetzten Bezeichnungen (`AttributeOptionLabel[]`); „(keine Auswahl)“, wenn das Attribut kein Pflichtfeld ist |
 | `boolean` | ein Kontrollkästchen |
 | `date` | ein Datumsfeld mit Minimum und Maximum |
 
@@ -68,17 +68,17 @@ Welche Tags ein Feld anbietet, entscheiden wie bisher die Freigaberegeln der Bib
 `ClassAttributeLibraryTags[]`, die Richtlinie `customtag/use`) und `IsHidden[]`. Der Katalog fragt nach den Tags des
 Felds, in dem er geöffnet ist, eine Liste je Klassenattribut gilt also.
 
-Zwei optionale Schlüssel eines Tag-Abschnitts in `content.ini` speisen die Formulare:
+Die Formulare lesen die Feldbezeichnungen (`AttributeLabel[]`) und die Optionsbezeichnungen
+(`AttributeOptionLabel[<attribute>/<value>]`) der Tag-Definition; eine Option ohne Bezeichnung erscheint als ihr Wert in
+Worten (`left_side` wird „Left side“). Ein weiterer optionaler Schlüssel gibt einem Feld einen Hilfetext:
 
 ```ini
 [callout]
 AttributeHelp[title]=Shown above the text.
-AttributeOptionLabels[variant]=info=Information;tip=Tip;warning=Warning
 ```
 
-`AttributeHelp[<attribute>]` ist ein englischer Satz unter dem Feld, `AttributeOptionLabels[<attribute>]` die
-englischen Bezeichnungen der Optionen als `value=Label;value=Label` (eine Option ohne Bezeichnung erscheint als ihr Wert
-in Worten: `left_side` wird „Left side“). Beide werden im Kontext `content/customtags` übersetzt.
+`AttributeHelp[<attribute>]` ist ein englischer Satz unter dem Feld. Jeder Text wird im Kontext `content/customtags`
+übersetzt, zuerst aus den Custom-Tag-Katalogen (`share/translations-customtags/`).
 
 ## Wie es funktioniert
 

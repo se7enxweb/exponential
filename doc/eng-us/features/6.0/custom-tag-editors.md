@@ -39,7 +39,7 @@ What custom tags are and how a tag is defined is in [The custom tag library](cus
 | `url` | an address field; the allowed schemes (`AttributeSchemes[]`, else `SafeUrlSchemes[]`) are checked, a relative address is allowed |
 | `color` | the design's color tokens (`ColorTokens[]`) as swatches |
 | `node`, `image` | a search by name or node ID (`image`: only the image classes of `[RelationGroupSettings] ImagesClassList[]`), the results with thumbnail, class and path, and a card of the chosen content; only content the editor may read is found |
-| `select` | a list of the options with their translated labels; "(none)" when the attribute is not required |
+| `select` | a list of the options with their translated labels (`AttributeOptionLabel[]`); "(none)" when the attribute is not required |
 | `boolean` | a check box |
 | `date` | a date field with the minimum and maximum |
 
@@ -66,17 +66,17 @@ Which tags a field offers is decided as before by the library's enabling rules (
 `ClassAttributeLibraryTags[]`, the `customtag/use` policy) and `IsHidden[]`. The catalog asks for the tags of the field
 it is open in, so a list per class attribute applies.
 
-Two optional keys of a tag section in `content.ini` feed the forms:
+The forms read the field labels (`AttributeLabel[]`) and the option labels (`AttributeOptionLabel[<attribute>/<value>]`)
+of the tag definition; an option without a label is shown as its value in words (`left_side` becomes "Left side"). One
+more optional key gives a field a help text:
 
 ```ini
 [callout]
 AttributeHelp[title]=Shown above the text.
-AttributeOptionLabels[variant]=info=Information;tip=Tip;warning=Warning
 ```
 
-`AttributeHelp[<attribute>]` is one English sentence below the field, `AttributeOptionLabels[<attribute>]` the English
-labels of select options as `value=Label;value=Label` (an option without one is shown as its value in words:
-`left_side` becomes "Left side"). Both are translated in the context `content/customtags`.
+`AttributeHelp[<attribute>]` is one English sentence below the field. Every text is translated in the context
+`content/customtags`, from the custom tag catalogues (`share/translations-customtags/`) first.
 
 ## How it works
 
