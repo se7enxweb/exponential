@@ -232,6 +232,16 @@ class expMonetDBDB extends eZDBInterface
         $isWrite = expMonetDBDialect::isWrite( $sent );
         // the sequences of a table's serial columns go with the table (see dropUnusedSequences())
         $serialSequences = $word === 'DROP' ? $this->serialSequencesOfDroppedTable( $sent ) : array();
+        // a sequence an earlier CREATE TABLE left behind when it failed is made again, and the sequences of a CREATE
+        // TABLE that fails are dropped with it (see dropLeftoverSequences())
+        $tableSequences = array();
+        if ( $word === 'CREATE' )
+        {
+            $created = self::createdSequence( $sent );
+            if ( $created !== null )
+                $this->dropLeftoverSequences( array( $created ) );
+            $tableSequences = self::sequencesOfCreatedTable( $sent );
+        }
         if ( $isWrite && !$this->InSQLTransaction && $this->writeLockEnabled() )
         {
             // a write outside a transaction: in a transaction of its own that holds the write lock
@@ -271,6 +281,9 @@ class expMonetDBDB extends eZDBInterface
 
         if ( $error !== null )
         {
+            // in an open transaction the rollback takes a sequence made in it back; outside one it would stay
+            if ( $tableSequences && !$this->InSQLTransaction && $this->IsConnected )
+                $this->dropLeftoverSequences( $tableSequences );
             $this->ErrorMessage = $error;
             $this->ErrorNumber = expMonetDBDialect::errorCode( $state, $error );
             eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sent ), __CLASS__ );
@@ -341,6 +354,74 @@ class expMonetDBDB extends eZDBInterface
                                                           AND NOT EXISTS (SELECT 1 FROM sys.dependencies d WHERE d.id = s.id)" );
             if ( $error === null && !empty( $rows[0]['rows'] ) )
                 $this->run( 'DROP SEQUENCE ' . self::quoteName( $sequence ) );
+        }
+    }
+
+    /**
+     * The sequence a CREATE SEQUENCE statement makes; null for any other statement. An unquoted name is folded to
+     * lower case, a quoted one is taken as it is.
+     *
+     * @param string $sql
+     * @return string|null
+     */
+    public static function createdSequence( $sql )
+    {
+        if ( !preg_match( '/^\s*CREATE\s+SEQUENCE\s+(?:"([A-Za-z0-9_]+)"|([A-Za-z0-9_]+))/i', $sql, $m ) )
+            return null;
+        return isset( $m[2] ) && $m[2] !== '' ? strtolower( $m[2] ) : $m[1];
+    }
+
+    /**
+     * The sequences the column defaults (NEXT VALUE FOR <sequence>) of a CREATE TABLE statement read; none for any
+     * other statement.
+     *
+     * @param string $sql
+     * @return string[]
+     */
+    public static function sequencesOfCreatedTable( $sql )
+    {
+        if ( !preg_match( '/^\s*CREATE\s+TABLE\s/i', $sql )
+             || !preg_match_all( '/NEXT\s+VALUE\s+FOR\s+(?:"?[A-Za-z0-9_]+"?\.)?(?:"([A-Za-z0-9_]+)"|([A-Za-z0-9_]+))/i', $sql, $m, PREG_SET_ORDER ) )
+            return array();
+        $sequences = array();
+        foreach ( $m as $match )
+            $sequences[] = isset( $match[2] ) && $match[2] !== '' ? strtolower( $match[2] ) : $match[1];
+        return array_values( array_unique( $sequences ) );
+    }
+
+    /**
+     * Drops the sequences of the list that are left over: no column default reads them (no dependency) and no value
+     * was ever taken from them (the next value is still the start value). A serial column's sequence is made just
+     * before its table (see expMonetDBSchema); when the CREATE TABLE failed, the sequence stayed, and the next
+     * attempt (exp:migration:resume, the setup run again) failed on its CREATE SEQUENCE with "name already in use".
+     * A sequence in use, or one that has handed out a value, is left, so its CREATE SEQUENCE still fails as before.
+     * A failure here is not reported: the statement that follows reports its own.
+     *
+     * @param string[] $sequences
+     */
+    protected function dropLeftoverSequences( array $sequences )
+    {
+        foreach ( $sequences as $sequence )
+        {
+            $name = expMonetDBDialect::escape( $sequence );
+            list( $rows, $error, $state ) = $this->send( "SELECT s.id FROM sys.sequences s
+                                                          WHERE s.schema_id = (SELECT id FROM sys.schemas WHERE name = CURRENT_SCHEMA)
+                                                          AND s.name = '$name'
+                                                          AND NOT EXISTS (SELECT 1 FROM sys.dependencies d WHERE d.id = s.id)
+                                                          AND get_value_for(CURRENT_SCHEMA, s.name) = s.\"start\"" );
+            if ( $error !== null || empty( $rows[0]['rows'] ) )
+                continue;
+            $message = $this->ErrorMessage;
+            $number = $this->ErrorNumber;
+            try
+            {
+                $this->run( 'DROP SEQUENCE ' . self::quoteName( $sequence ) );
+            }
+            catch ( eZDBException $e )
+            {
+            }
+            $this->ErrorMessage = $message;
+            $this->ErrorNumber = $number;
         }
     }
 
