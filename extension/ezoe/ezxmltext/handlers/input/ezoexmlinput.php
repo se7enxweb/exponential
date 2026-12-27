@@ -477,7 +477,7 @@ class eZOEXMLInput extends eZXMLInputHandler
             }
             $attributes[] = array(
                 'id'         => $attributeName,
-                'name'       => $setting( 'Name', isset( $labels[$attributeName] ) ? $labels[$attributeName] : ( $typed ? $typed->translatedLabel() : ucfirst( $attributeName ) ) ),
+                'name'       => $setting( 'Name', $typed ? $typed->translatedLabel() : ( isset( $labels[$attributeName] ) ? $labels[$attributeName] : ucfirst( $attributeName ) ) ),
                 'title'      => $setting( 'Title' ),
                 'type'       => $setting( 'Type', $typed ? $typed->editorType() : 'text' ),
                 'default'    => $setting( 'Default', isset( $defaults[$attributeName] ) ? $defaults[$attributeName] : ( $typed && $typed->default !== null ? $typed->default : '' ) ),

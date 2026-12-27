@@ -9,6 +9,8 @@
 - Fixed: `elapsed_time` counts whole days on both sides of a change to or from summer time.
 - Fixed: Wrong German names in the custom tag dialogs, among them "An" and "Betreff" of a memo, "Mitwirkende",
   "Verteilung", "Symbol", "Nummer" and "Quellenangabe".
+- Fixed: In every language but English the dialog called a field of a library tag "Title", "Name" or "Author" where the
+  tag gives it a name of its own, such as "Full form" of an abbreviation.
 
 ### Added
 

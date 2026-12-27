@@ -16,6 +16,7 @@
  *  CC-07 - ezjscore registers expcustomtag; every server function checks the user first
  *  CC-08 - the catalog style sheet uses the admin4 tokens and system colors only (no hard-coded colors)
  *  CC-09 - both edit templates pass the catalog settings and the field (data-exp-customtag-field)
+ *  CC-10 - a field of a library tag has the name the tag gives it, not the editor's general word for "title"
  *
  * Run: php vendor/bin/phpunit tests/tests/extension/ezoe/expOECustomTagCatalogTest.php
  *
@@ -126,6 +127,29 @@ class expOECustomTagCatalogTest extends PHPUnit\Framework\TestCase
         $this->assertContains( array( 'id' => 'layout', 'label' => '[Layout]' ), $catalog['families'] );
         $this->assertEquals( (object)array( 'Kiste' => 'box' ), $catalog['aliases'] );
         $this->assertEquals( (object)array( 'Name' => 'title' ), $box['attribute_aliases'] );
+    }
+
+    /** CC-10 */
+    public function testAFieldOfALibraryTagHasItsOwnName()
+    {
+        expCustomTagTranslations::$locale = 'ger-DE';
+        expCustomTagTranslations::reset();
+        try
+        {
+            $names = array();
+            foreach ( eZOEXMLInput::getCustomTagDefinitions() as $definition )
+            {
+                foreach ( $definition['attributes'] as $attribute )
+                    $names[$definition['name'] . '/' . $attribute['id']] = $attribute['name'];
+            }
+        }
+        finally
+        {
+            expCustomTagTranslations::$locale = null;
+            expCustomTagTranslations::reset();
+        }
+        $this->assertSame( 'Volle Form', $names['abbreviation/title'] );
+        $this->assertSame( 'Überschrift', $names['callout/title'] );
     }
 
     /** CC-02 */
