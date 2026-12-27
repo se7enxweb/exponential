@@ -12,7 +12,7 @@ Label=Side note
 Description=A short remark beside the text that the reader may skip.
 Family=layout
 Since=6.0.15
-Icon=sidenote
+Icon=layout-sidebar-reverse
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

@@ -12,7 +12,7 @@ Label=Theorem
 Description=A theorem, lemma, corollary, proposition, definition or conjecture in a mathematical text.
 Family=layout
 Since=6.0.15
-Icon=theorem
+Icon=infinity
 CustomAttributes[]
 CustomAttributes[]=kind
 CustomAttributes[]=number

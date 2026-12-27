@@ -12,7 +12,7 @@ Label=Drop cap
 Description=Sets the first letter of a passage as a large initial over several lines.
 Family=layout
 Since=6.0.15
-Icon=drop-cap
+Icon=fonts
 CustomAttributes[]
 CustomAttributes[]=lines
 AttributeType[lines]=select

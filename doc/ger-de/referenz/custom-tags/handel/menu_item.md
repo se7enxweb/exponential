@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `none` |
-| Symbol | `restaurant_menu` |
+| Symbol | `fork-knife` |
 | schema.org | `MenuItem` (name ← name, description ← text) |
 | Ausgaben | web, e-mail, print, feed, api |
 

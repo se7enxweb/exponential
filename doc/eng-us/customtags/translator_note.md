@@ -12,7 +12,7 @@ Label=Translator's note
 Description=A note from the translator about a word, a pun or a reference that does not carry over.
 Family=layout
 Since=6.0.15
-Icon=translate-note
+Icon=translate
 CustomAttributes[]
 CustomAttributes[]=translator
 AttributeType[translator]=text

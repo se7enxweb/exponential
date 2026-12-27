@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | ja |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `campaign` |
+| Symbol | `megaphone` |
 | Skript | `customtags/exp-countdown.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/sale_banner.tpl`), print, feed, api |
 

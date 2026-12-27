@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `inventory` |
+| Symbol | `boxes` |
 | schema.org | `Offer` (name ← title, price ← price, url ← url, description ← @content) |
 | Ausgaben | web, e-mail, print, feed, api |
 

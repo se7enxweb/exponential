@@ -12,7 +12,7 @@ Label=Interview question
 Description=One question of an interview and the answer to it, with the names of both speakers.
 Family=layout
 Since=6.0.15
-Icon=interview
+Icon=chat-dots
 CustomAttributes[]
 CustomAttributes[]=question
 CustomAttributes[]=interviewer

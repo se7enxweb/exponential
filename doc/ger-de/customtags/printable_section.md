@@ -12,7 +12,7 @@ Label=Printable section
 Description=A passage with a button that prints only this passage, such as a form, a recipe card or directions.
 Family=layout
 Since=6.0.15
-Icon=print-section
+Icon=printer
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

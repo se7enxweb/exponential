@@ -12,7 +12,7 @@ Label=Dialog box
 Description=Content that opens in a dialog window from a button, such as terms or a longer explanation.
 Family=layout
 Since=6.0.15
-Icon=dialog
+Icon=window
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=button_label

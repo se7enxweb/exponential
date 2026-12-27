@@ -12,7 +12,7 @@ Label=Aside box
 Description=Related content beside the main text, such as background or a side story.
 Family=layout
 Since=6.0.15
-Icon=aside
+Icon=layout-sidebar-reverse
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=position

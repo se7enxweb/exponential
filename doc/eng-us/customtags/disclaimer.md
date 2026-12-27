@@ -12,7 +12,7 @@ Label=Disclaimer
 Description=A disclaimer or legal notice that limits what the text promises.
 Family=layout
 Since=6.0.15
-Icon=disclaimer
+Icon=info-circle
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

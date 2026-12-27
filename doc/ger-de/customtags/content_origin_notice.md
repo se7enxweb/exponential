@@ -12,7 +12,7 @@ Label=Content origin notice
 Description=Discloses how the content was made, such as generated or assisted by artificial intelligence.
 Family=layout
 Since=6.0.15
-Icon=origin
+Icon=geo-alt
 CustomAttributes[]
 CustomAttributes[]=origin
 AttributeType[origin]=select

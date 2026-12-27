@@ -12,7 +12,7 @@ Label=Cross-reference
 Description=A link to a numbered item elsewhere in the text, such as "see Figure 3".
 Family=layout
 Since=6.0.15
-Icon=cross-ref
+Icon=link-45deg
 CustomAttributes[]
 CustomAttributes[]=target
 AttributeType[target]=text

@@ -12,7 +12,7 @@ Label=Vertical text
 Description=Text set top to bottom, as in traditional Chinese, Japanese or Korean layouts.
 Family=layout
 Since=6.0.15
-Icon=vertical
+Icon=arrows-vertical
 CustomAttributes[]
 CustomAttributes[]=lang
 AttributeType[lang]=text

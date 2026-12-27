@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | no |
 | Contains | `block` |
-| Icon | `support_agent` |
+| Icon | `headset` |
 | schema.org | `ContactPoint` (telephone ← phone, email ← email, hoursAvailable ← hours, url ← url) |
 | Outputs | web, e-mail, print, feed, api |
 

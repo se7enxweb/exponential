@@ -12,7 +12,7 @@ Label=Continuation note
 Description=Tells the reader where a text continues or where it was continued from.
 Family=layout
 Since=6.0.15
-Icon=continue
+Icon=arrow-right-circle
 CustomAttributes[]
 CustomAttributes[]=direction
 CustomAttributes[]=url

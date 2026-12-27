@@ -12,7 +12,7 @@ Label=Variable
 Description=The name of a variable in a formula or in code.
 Family=layout
 Since=6.0.15
-Icon=variable
+Icon=braces
 CustomAttributes[]
 Contains=text
 StyleSheets[]

@@ -12,7 +12,7 @@ Label=Trademark
 Description=A product or company name with its trademark sign.
 Family=layout
 Since=6.0.15
-Icon=trademark
+Icon=badge-tm
 CustomAttributes[]
 CustomAttributes[]=sign
 AttributeType[sign]=select

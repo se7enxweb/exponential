@@ -12,7 +12,7 @@ Label=Tooltip
 Description=A word or phrase with a short explanation that opens when the reader activates it.
 Family=layout
 Since=6.0.15
-Icon=tooltip
+Icon=chat-square-dots
 CustomAttributes[]
 CustomAttributes[]=tip
 AttributeType[tip]=text

@@ -12,7 +12,7 @@ Label=Gap word
 Description=A word of a gap text that the learner reveals by clicking, to test themselves.
 Family=layout
 Since=6.0.15
-Icon=gap
+Icon=input-cursor-text
 CustomAttributes[]
 Contains=text
 JavaScript[]

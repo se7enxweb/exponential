@@ -12,7 +12,7 @@ Label=Lyrics with chords
 Description=Song lyrics with chord names above the words, kept in their columns.
 Family=layout
 Since=6.0.15
-Icon=music
+Icon=music-note
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

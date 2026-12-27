@@ -12,7 +12,7 @@ Label=Ranked list
 Description=A ranking of items with large numbers, counting up or down.
 Family=layout
 Since=6.0.15
-Icon=ranking
+Icon=trophy
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=order

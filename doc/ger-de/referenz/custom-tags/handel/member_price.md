@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | ja |
 | Inhalt | `none` |
-| Symbol | `card_membership` |
+| Symbol | `person-vcard` |
 | Ausgaben | web, e-mail, print, feed, api |
 
 ## Attribute

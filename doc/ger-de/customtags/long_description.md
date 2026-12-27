@@ -12,7 +12,7 @@ Label=Long description
 Description=A full text description of a complex chart or diagram, for readers who cannot see it.
 Family=layout
 Since=6.0.15
-Icon=description
+Icon=file-earmark-text
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

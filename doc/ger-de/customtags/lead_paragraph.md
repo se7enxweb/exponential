@@ -12,7 +12,7 @@ Label=Lead paragraph
 Description=The opening paragraph of an article, set larger than the body text.
 Family=layout
 Since=6.0.15
-Icon=lead
+Icon=text-paragraph
 InDefaultSet=true
 CustomAttributes[]
 Contains=block

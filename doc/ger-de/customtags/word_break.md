@@ -12,7 +12,7 @@ Label=Word break opportunity
 Description=A place where a long word or address may break onto the next line, with or without a hyphen.
 Family=layout
 Since=6.0.15
-Icon=hyphen
+Icon=dash
 CustomAttributes[]
 CustomAttributes[]=hyphen
 AttributeType[hyphen]=boolean

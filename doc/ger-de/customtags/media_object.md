@@ -12,7 +12,7 @@ Label=Media object
 Description=A picture or icon beside a block of text; the first block inside is the media part.
 Family=layout
 Since=6.0.15
-Icon=media-object
+Icon=image
 CustomAttributes[]
 CustomAttributes[]=position
 CustomAttributes[]=alignment

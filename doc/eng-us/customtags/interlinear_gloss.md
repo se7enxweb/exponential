@@ -12,7 +12,7 @@ Label=Interlinear gloss
 Description=A linguistic example with the original line, a word-by-word gloss and a free translation.
 Family=layout
 Since=6.0.15
-Icon=interlinear
+Icon=translate
 CustomAttributes[]
 CustomAttributes[]=original
 CustomAttributes[]=gloss

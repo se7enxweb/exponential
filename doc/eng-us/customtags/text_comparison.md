@@ -12,7 +12,7 @@ Label=Text comparison
 Description=An old and a new wording side by side, as in a synopsis of amendments.
 Family=layout
 Since=6.0.15
-Icon=compare
+Icon=layout-split
 CustomAttributes[]
 CustomAttributes[]=old_label
 CustomAttributes[]=new_label

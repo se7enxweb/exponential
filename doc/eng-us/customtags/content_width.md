@@ -12,7 +12,7 @@ Label=Content width
 Description=Limits the line length of a passage to a comfortable reading width.
 Family=layout
 Since=6.0.15
-Icon=width
+Icon=arrows
 CustomAttributes[]
 CustomAttributes[]=width
 AttributeType[width]=select

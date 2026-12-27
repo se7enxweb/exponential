@@ -12,7 +12,7 @@ Label=Exercise
 Description=A task for the reader to practise what was explained.
 Family=layout
 Since=6.0.15
-Icon=exercise
+Icon=pencil
 CustomAttributes[]
 CustomAttributes[]=number
 CustomAttributes[]=title

@@ -12,7 +12,7 @@ Label=Badge
 Description=A small label such as "New", "Beta" or a count.
 Family=layout
 Since=6.0.15
-Icon=badge
+Icon=award
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=color

@@ -12,7 +12,7 @@ Label=Input action
 Description=A mouse or touch action, such as right-click or swipe, written the same way everywhere.
 Family=layout
 Since=6.0.15
-Icon=pointer
+Icon=cursor
 CustomAttributes[]
 CustomAttributes[]=action
 AttributeType[action]=select

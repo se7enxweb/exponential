@@ -12,7 +12,7 @@ Label=Verse
 Description=A poem or song lyrics with their line breaks and indents kept.
 Family=layout
 Since=6.0.15
-Icon=verse
+Icon=text-left
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=author

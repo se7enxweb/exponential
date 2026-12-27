@@ -12,7 +12,7 @@ Label=Menu path
 Description=A path through menus or tabs of a program, such as Setup > Custom tags.
 Family=layout
 Since=6.0.15
-Icon=menu
+Icon=list
 CustomAttributes[]
 Contains=text
 StyleSheets[]

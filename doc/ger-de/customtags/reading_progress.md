@@ -12,7 +12,7 @@ Label=Reading progress
 Description=A thin bar at the top of the window that shows how far the reader has scrolled through the text.
 Family=layout
 Since=6.0.15
-Icon=progress-bar
+Icon=bar-chart-steps
 CustomAttributes[]
 Contains=none
 Interactive=true

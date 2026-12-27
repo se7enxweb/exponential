@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | ja |
 | Inhalt | `inline` |
-| Symbol | `mail` |
+| Symbol | `envelope` |
 | Skript | `customtags/exp-share.js` (braucht JavaScript) |
 | Ausgaben | web, e-mail (Ersatzdarstellung), print, feed, api |
 

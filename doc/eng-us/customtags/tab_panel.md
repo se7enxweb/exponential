@@ -12,7 +12,7 @@ Label=Tab panel
 Description=One panel of a tabs tag; its title becomes the tab.
 Family=layout
 Since=6.0.15
-Icon=tab
+Icon=segmented-nav
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

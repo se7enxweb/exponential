@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | ja |
 | Inhalt | `none` |
-| Symbol | `print` |
+| Symbol | `printer` |
 | Skript | `customtags/exp-print.js` (braucht JavaScript) |
 | Ausgaben | web, e-mail (Ersatzdarstellung), print, feed, api |
 

@@ -12,7 +12,7 @@ Label=Expandable detail
 Description=A short phrase that expands into a longer explanation in place when the reader asks for it.
 Family=layout
 Since=6.0.15
-Icon=expand
+Icon=arrows-expand
 CustomAttributes[]
 CustomAttributes[]=summary
 AttributeType[summary]=text

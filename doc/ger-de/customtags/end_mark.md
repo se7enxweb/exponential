@@ -12,7 +12,7 @@ Label=End mark
 Description=A small symbol that marks the end of an article, as in magazines.
 Family=layout
 Since=6.0.15
-Icon=end
+Icon=stop-circle
 CustomAttributes[]
 CustomAttributes[]=symbol
 AttributeType[symbol]=select

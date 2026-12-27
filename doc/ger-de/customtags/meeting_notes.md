@@ -12,7 +12,7 @@ Label=Meeting notes
 Description=Notes of a meeting with its date and attendees, holding decisions and action items.
 Family=layout
 Since=6.0.15
-Icon=meeting
+Icon=people
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=date

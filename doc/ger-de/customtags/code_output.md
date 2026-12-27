@@ -12,7 +12,7 @@ Label=Program output
 Description=The output a program or command produced, set apart from the code.
 Family=layout
 Since=6.0.15
-Icon=output
+Icon=terminal
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

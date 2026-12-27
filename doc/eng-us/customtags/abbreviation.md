@@ -12,7 +12,7 @@ Label=Abbreviation
 Description=An abbreviation or acronym with its full form.
 Family=layout
 Since=6.0.15
-Icon=abbr
+Icon=type
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=title

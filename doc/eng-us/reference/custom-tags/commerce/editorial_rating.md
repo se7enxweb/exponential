@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` (`rating_criteria`, `pros_and_cons`) |
-| Icon | `grading` |
+| Icon | `clipboard-check` |
 | schema.org | `Review` (itemReviewed ← item, author ← author, datePublished ← date, reviewBody ← @content) |
 | Outputs | web, e-mail, print, feed, api |
 

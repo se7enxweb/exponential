@@ -12,7 +12,7 @@ Label=Keep words together
 Description=Keeps words on one line, such as a name, a number with its unit or a date.
 Family=layout
 Since=6.0.15
-Icon=no-wrap
+Icon=text-wrap
 CustomAttributes[]
 Contains=text
 StyleSheets[]

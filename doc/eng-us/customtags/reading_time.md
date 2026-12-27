@@ -12,7 +12,7 @@ Label=Reading time
 Description=An estimate of how long the text takes to read, counted in the browser.
 Family=layout
 Since=6.0.15
-Icon=reading-time
+Icon=clock
 CustomAttributes[]
 CustomAttributes[]=words_per_minute
 AttributeType[words_per_minute]=number

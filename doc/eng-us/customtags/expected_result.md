@@ -12,7 +12,7 @@ Label=Expected result
 Description=What the reader should see after a step, so they can check they got it right.
 Family=layout
 Since=6.0.15
-Icon=result
+Icon=check-circle
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

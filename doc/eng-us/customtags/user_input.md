@@ -12,7 +12,7 @@ Label=User input
 Description=Text the reader types in exactly as written.
 Family=layout
 Since=6.0.15
-Icon=input
+Icon=input-cursor-text
 CustomAttributes[]
 Contains=text
 StyleSheets[]

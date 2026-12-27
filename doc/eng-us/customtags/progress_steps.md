@@ -12,7 +12,7 @@ Label=Progress steps
 Description=Shows which step of a multi-part guide or process the reader is on.
 Family=layout
 Since=6.0.15
-Icon=progress
+Icon=bar-chart-steps
 CustomAttributes[]
 CustomAttributes[]=current
 CustomAttributes[]=total

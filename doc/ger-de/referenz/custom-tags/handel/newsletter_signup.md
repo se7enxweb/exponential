@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | ja |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `mail` |
+| Symbol | `envelope` |
 | Ausgaben | web, e-mail (`email/newsletter_signup.tpl`), print, feed, api |
 
 ## Attribute

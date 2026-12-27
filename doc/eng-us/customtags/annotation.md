@@ -12,7 +12,7 @@ Label=Annotation
 Description=A marked passage with a short comment attached to it.
 Family=layout
 Since=6.0.15
-Icon=comment
+Icon=chat-left-text
 CustomAttributes[]
 CustomAttributes[]=note
 AttributeType[note]=text

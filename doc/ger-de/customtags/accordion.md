@@ -12,7 +12,7 @@ Label=Accordion
 Description=A group of collapsible items, optionally with only one open at a time.
 Family=layout
 Since=6.0.15
-Icon=accordion
+Icon=menu-button-wide
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=exclusive

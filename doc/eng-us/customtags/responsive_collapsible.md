@@ -12,7 +12,7 @@ Label=Collapsible on small screens
 Description=A section that is open on large screens and collapsed behind its summary on small ones.
 Family=layout
 Since=6.0.15
-Icon=collapse-mobile
+Icon=phone
 Aliases[]
 Aliases[]=Ausklappbarer_Abschnitt_mobil
 AttributeAliases[]

@@ -12,7 +12,7 @@ Label=Text change
 Description=Marks text as inserted or deleted, with the date and reason of the change.
 Family=layout
 Since=6.0.15
-Icon=track-changes
+Icon=file-diff
 CustomAttributes[]
 CustomAttributes[]=kind
 CustomAttributes[]=date

@@ -12,7 +12,7 @@ Label=Citation
 Description=A short in-text reference, such as [1] or (Smith 2020), that links to an entry of the reference list.
 Family=layout
 Since=6.0.15
-Icon=cite
+Icon=quote
 CustomAttributes[]
 CustomAttributes[]=key
 AttributeType[key]=text

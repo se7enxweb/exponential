@@ -12,7 +12,7 @@ Label=Column break
 Description=Starts a new column inside text columns.
 Family=layout
 Since=6.0.15
-Icon=column-break
+Icon=layout-three-columns
 CustomAttributes[]
 Contains=none
 StyleSheets[]

@@ -12,7 +12,7 @@ Label=Summary
 Description=A short summary of a long text, placed at its start or end.
 Family=layout
 Since=6.0.15
-Icon=summary
+Icon=card-text
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=title

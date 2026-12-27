@@ -12,7 +12,7 @@ Label=Scene heading
 Description=The heading of a scene in a script, such as "INT. KITCHEN – DAY".
 Family=layout
 Since=6.0.15
-Icon=scene
+Icon=film
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

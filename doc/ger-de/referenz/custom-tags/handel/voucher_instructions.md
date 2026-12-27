@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `redeem` |
+| Symbol | `gift` |
 | Skript | `customtags/exp-copy-text.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/voucher_instructions.tpl`), print, feed, api |
 

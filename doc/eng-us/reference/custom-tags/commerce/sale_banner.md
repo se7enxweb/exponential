@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | no |
 | Contains | `block` |
-| Icon | `campaign` |
+| Icon | `megaphone` |
 | Script | `customtags/exp-countdown.js` (enhancement only, works without) |
 | Outputs | web, e-mail (`email/sale_banner.tpl`), print, feed, api |
 

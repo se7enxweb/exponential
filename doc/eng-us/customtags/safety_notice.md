@@ -12,7 +12,7 @@ Label=Safety notice
 Description=A hazard notice with a signal word, the hazard, its consequence and how to avoid it.
 Family=layout
 Since=6.0.15
-Icon=hazard
+Icon=exclamation-triangle
 CustomAttributes[]
 CustomAttributes[]=signal
 CustomAttributes[]=hazard

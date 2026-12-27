@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `inline` |
-| Symbol | `featured_seasonal_and_gifts` |
+| Symbol | `gift` |
 | Ausgaben | web, e-mail, print, feed, api |
 
 ## Attribute

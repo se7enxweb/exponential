@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `hourglass_top` |
+| Symbol | `hourglass-top` |
 | Ausgaben | web, e-mail (`email/waitlist_signup.tpl`), print, feed, api |
 
 ## Attribute

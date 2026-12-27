@@ -12,7 +12,7 @@ Label=Marker list
 Description=A bulleted list with a chosen marker, such as check marks, arrows or stars.
 Family=layout
 Since=6.0.15
-Icon=list-marker
+Icon=list-ul
 CustomAttributes[]
 CustomAttributes[]=marker
 CustomAttributes[]=color

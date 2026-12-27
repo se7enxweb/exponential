@@ -12,7 +12,7 @@ Label=Do not translate
 Description=Keeps names and terms unchanged when the page is machine-translated.
 Family=layout
 Since=6.0.15
-Icon=no-translate
+Icon=translate
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

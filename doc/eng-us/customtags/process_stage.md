@@ -12,7 +12,7 @@ Label=Process stage
 Description=One stage of a process flow.
 Family=layout
 Since=6.0.15
-Icon=flow-stage
+Icon=diagram-2
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

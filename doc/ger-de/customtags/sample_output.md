@@ -12,7 +12,7 @@ Label=Sample output
 Description=A short piece of program output inside a sentence.
 Family=layout
 Since=6.0.15
-Icon=output
+Icon=terminal
 CustomAttributes[]
 Contains=text
 StyleSheets[]

@@ -12,7 +12,7 @@ Label=Text direction
 Description=Isolates text written right to left, such as Arabic or Hebrew, inside left-to-right text, or the reverse.
 Family=layout
 Since=6.0.15
-Icon=direction
+Icon=arrow-left-right
 CustomAttributes[]
 CustomAttributes[]=dir
 AttributeType[dir]=select

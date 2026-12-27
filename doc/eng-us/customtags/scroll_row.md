@@ -12,7 +12,7 @@ Label=Scrolling row
 Description=A row of items that scrolls sideways when it is wider than the page.
 Family=layout
 Since=6.0.15
-Icon=scroll-row
+Icon=arrows-expand-vertical
 CustomAttributes[]
 CustomAttributes[]=label
 CustomAttributes[]=snap

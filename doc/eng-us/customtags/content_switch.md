@@ -12,7 +12,7 @@ Label=Content switch
 Description=Lets the reader switch between versions of the same content, such as metric and imperial or beginner and expert.
 Family=layout
 Since=6.0.15
-Icon=switch
+Icon=toggles
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

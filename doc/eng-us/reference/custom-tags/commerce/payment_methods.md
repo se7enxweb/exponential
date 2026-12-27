@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | no |
 | Contains | `none` |
-| Icon | `credit_card` |
+| Icon | `credit-card` |
 | Outputs | web, e-mail, print, feed, api |
 
 ## Attributes

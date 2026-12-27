@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `add_circle` |
+| Symbol | `plus-circle` |
 | Skript | `customtags/exp-countdown.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/matching_gift_notice.tpl`), print, feed, api |
 

@@ -12,7 +12,7 @@ Label=Change entry
 Description=One entry of a change log: added, updated, removed, renamed, fixed or security.
 Family=layout
 Since=6.0.15
-Icon=changelog
+Icon=clock-history
 CustomAttributes[]
 CustomAttributes[]=kind
 CustomAttributes[]=version

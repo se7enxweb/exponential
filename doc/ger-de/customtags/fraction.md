@@ -12,7 +12,7 @@ Label=Fraction
 Description=A fraction set with a small numerator over a denominator, such as ¾.
 Family=layout
 Since=6.0.15
-Icon=fraction
+Icon=percent
 CustomAttributes[]
 CustomAttributes[]=numerator
 CustomAttributes[]=denominator

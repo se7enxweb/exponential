@@ -12,7 +12,7 @@ Label=User story
 Description=A requirement written from the user's view: who wants what, and why.
 Family=layout
 Since=6.0.15
-Icon=user-story
+Icon=person
 CustomAttributes[]
 CustomAttributes[]=role
 CustomAttributes[]=goal

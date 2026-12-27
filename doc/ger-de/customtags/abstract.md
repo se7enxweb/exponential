@@ -12,7 +12,7 @@ Label=Abstract
 Description=The abstract of a paper or report.
 Family=layout
 Since=6.0.15
-Icon=abstract
+Icon=file-earmark-text
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

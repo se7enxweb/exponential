@@ -12,7 +12,7 @@ Label=Memo header
 Description=The header of a memo: to, from, date and subject.
 Family=layout
 Since=6.0.15
-Icon=memo
+Icon=sticky
 CustomAttributes[]
 CustomAttributes[]=to
 CustomAttributes[]=from

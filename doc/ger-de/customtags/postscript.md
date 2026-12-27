@@ -12,7 +12,7 @@ Label=Postscript
 Description=A postscript after the end of a letter or message.
 Family=layout
 Since=6.0.15
-Icon=postscript
+Icon=pen
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

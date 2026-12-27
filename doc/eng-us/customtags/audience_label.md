@@ -12,7 +12,7 @@ Label=Audience label
 Description=Says who a passage is for, such as "For administrators".
 Family=layout
 Since=6.0.15
-Icon=audience
+Icon=people
 CustomAttributes[]
 CustomAttributes[]=audience
 AttributeType[audience]=text

@@ -12,7 +12,7 @@ Label=Numbered outline
 Description=A nested list numbered in legal or outline style, such as 1.1.2 or I. A. 1.
 Family=layout
 Since=6.0.15
-Icon=outline
+Icon=list-nested
 CustomAttributes[]
 CustomAttributes[]=style
 AttributeType[style]=select

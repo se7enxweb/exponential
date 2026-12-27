@@ -12,7 +12,7 @@ Label=Change bar
 Description=A bar in the margin that marks a passage changed since the last version of a document.
 Family=layout
 Since=6.0.15
-Icon=change-bar
+Icon=border-left
 CustomAttributes[]
 CustomAttributes[]=version
 AttributeType[version]=text

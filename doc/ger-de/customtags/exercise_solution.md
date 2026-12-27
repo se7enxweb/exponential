@@ -12,7 +12,7 @@ Label=Solution
 Description=The solution to an exercise, hidden until the reader opens it.
 Family=layout
 Since=6.0.15
-Icon=solution
+Icon=check-circle
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

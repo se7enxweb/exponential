@@ -12,7 +12,7 @@ Label=Change log
 Description=A list of changes grouped by version, newest first.
 Family=layout
 Since=6.0.15
-Icon=history-list
+Icon=clock-history
 CustomAttributes[]
 CustomAttributes[]=version
 CustomAttributes[]=date

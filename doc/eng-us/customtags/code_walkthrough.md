@@ -12,7 +12,7 @@ Label=Code walkthrough
 Description=Code next to its explanation, so the reader can follow both at once.
 Family=layout
 Since=6.0.15
-Icon=code-explain
+Icon=code-square
 CustomAttributes[]
 Contains=block
 StyleSheets[]

@@ -12,7 +12,7 @@ Label=Icon box
 Description=A short text with a heading and a symbol above it, for features or key points.
 Family=layout
 Since=6.0.15
-Icon=icon-box
+Icon=info-square
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=symbol

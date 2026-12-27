@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` (`coupon`) |
-| Symbol | `local_activity` |
+| Symbol | `ticket-perforated` |
 | Ausgaben | web, e-mail, print, feed, api |
 
 ## Attribute

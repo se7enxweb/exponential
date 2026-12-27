@@ -12,7 +12,7 @@ Label=Group
 Description=Groups several blocks so they move, nest and are styled together, without a visible frame.
 Family=layout
 Since=6.0.15
-Icon=group
+Icon=collection
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

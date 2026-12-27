@@ -12,7 +12,7 @@ Label=Signature
 Description=The closing of a letter or statement with name, role, place and date.
 Family=layout
 Since=6.0.15
-Icon=signature
+Icon=pen
 CustomAttributes[]
 CustomAttributes[]=name
 CustomAttributes[]=role

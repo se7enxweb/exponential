@@ -12,7 +12,7 @@ Label=Document status
 Description=The review state of a document: draft, in review, approved or obsolete.
 Family=layout
 Since=6.0.15
-Icon=status-doc
+Icon=file-earmark-check
 CustomAttributes[]
 CustomAttributes[]=status
 CustomAttributes[]=date

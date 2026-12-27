@@ -12,7 +12,7 @@ Label=Project status
 Description=The state of a project or work stream: on track, at risk or off track, with a summary.
 Family=layout
 Since=6.0.15
-Icon=traffic-light
+Icon=stoplights
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=status

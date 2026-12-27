@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `school` |
+| Symbol | `mortarboard` |
 | schema.org | `Course` (name ← title, description ← @content, url ← url) |
 | Ausgaben | web, e-mail, print, feed, api |
 

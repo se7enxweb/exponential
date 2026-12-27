@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `rocket_launch` |
+| Symbol | `rocket-takeoff` |
 | Skript | `customtags/exp-countdown.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/launch_countdown.tpl`), print, feed, api |
 

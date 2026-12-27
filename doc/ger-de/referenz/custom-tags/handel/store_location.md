@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `store` |
+| Symbol | `geo-alt` |
 | schema.org | `Store` (name ← name, address ← address, telephone ← phone, openingHours ← hours, url ← url) |
 | Ausgaben | web, e-mail, print, feed, api |
 

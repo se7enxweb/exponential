@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | yes |
 | Contains | `inline` |
-| Icon | `call` |
+| Icon | `telephone` |
 | Outputs | web, e-mail, print, feed, api |
 
 ## Attributes

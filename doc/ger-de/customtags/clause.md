@@ -12,7 +12,7 @@ Label=Clause
 Description=A numbered clause of a contract, policy or statute.
 Family=layout
 Since=6.0.15
-Icon=clause
+Icon=file-earmark-text
 CustomAttributes[]
 CustomAttributes[]=number
 CustomAttributes[]=title

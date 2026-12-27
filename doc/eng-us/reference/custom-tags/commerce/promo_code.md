@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | yes |
 | Contains | `none` |
-| Icon | `confirmation_number` |
+| Icon | `ticket-perforated` |
 | Script | `customtags/exp-copy-text.js` (enhancement only, works without) |
 | Outputs | web, e-mail (`email/promo_code.tpl`), print, feed, api |
 

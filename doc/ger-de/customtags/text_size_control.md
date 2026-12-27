@@ -12,7 +12,7 @@ Label=Text size control
 Description=Buttons that let the reader make the text larger or smaller.
 Family=layout
 Since=6.0.15
-Icon=text-size
+Icon=fonts
 CustomAttributes[]
 Contains=none
 Interactive=true

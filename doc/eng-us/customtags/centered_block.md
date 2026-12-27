@@ -12,7 +12,7 @@ Label=Centered block
 Description=A narrower block centered in the text column, for a short statement or a call to read on.
 Family=layout
 Since=6.0.15
-Icon=center
+Icon=align-center
 CustomAttributes[]
 CustomAttributes[]=width
 CustomAttributes[]=text_center

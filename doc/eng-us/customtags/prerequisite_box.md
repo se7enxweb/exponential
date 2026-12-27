@@ -12,7 +12,7 @@ Label=Before you begin
 Description=What the reader needs before starting a guide: knowledge, tools or access.
 Family=layout
 Since=6.0.15
-Icon=checklist
+Icon=list-check
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

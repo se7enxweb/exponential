@@ -12,7 +12,7 @@ Label=Screen size visibility
 Description=Shows a passage only on small or only on large screens.
 Family=layout
 Since=6.0.15
-Icon=devices
+Icon=display
 CustomAttributes[]
 CustomAttributes[]=show
 AttributeType[show]=select

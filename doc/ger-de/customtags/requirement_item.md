@@ -12,7 +12,7 @@ Label=Requirement
 Description=A numbered requirement of a specification with its priority.
 Family=layout
 Since=6.0.15
-Icon=requirement
+Icon=list-check
 CustomAttributes[]
 CustomAttributes[]=identifier
 CustomAttributes[]=priority

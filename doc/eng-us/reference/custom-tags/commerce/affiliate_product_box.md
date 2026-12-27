@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `storefront` |
+| Icon | `shop` |
 | schema.org | `Product` (name ← name, image ← image, description ← @content) |
 | Outputs | web, e-mail, print, feed, api |
 

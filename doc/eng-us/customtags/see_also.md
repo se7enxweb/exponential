@@ -12,7 +12,7 @@ Label=See also
 Description=Links to related pages or sources at the end of a section.
 Family=layout
 Since=6.0.15
-Icon=see-also
+Icon=signpost-split
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

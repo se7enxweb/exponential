@@ -12,7 +12,7 @@ Label=Parameter
 Description=One parameter, option or setting with its type, default and meaning.
 Family=layout
 Since=6.0.15
-Icon=parameter
+Icon=sliders
 CustomAttributes[]
 CustomAttributes[]=name
 CustomAttributes[]=type

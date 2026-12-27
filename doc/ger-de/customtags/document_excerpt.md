@@ -12,7 +12,7 @@ Label=Document excerpt
 Description=An excerpt reproduced from a document, letter or record, with its source.
 Family=layout
 Since=6.0.15
-Icon=document
+Icon=file-earmark-text
 CustomAttributes[]
 CustomAttributes[]=source
 CustomAttributes[]=url

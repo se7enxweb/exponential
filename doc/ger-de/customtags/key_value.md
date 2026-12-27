@@ -12,7 +12,7 @@ Label=Label and value
 Description=A short pair of a label and its value inside the text, such as "Status: open".
 Family=layout
 Since=6.0.15
-Icon=key-value
+Icon=key
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

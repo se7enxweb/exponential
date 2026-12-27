@@ -12,7 +12,7 @@ Label=Print button
 Description=A button that opens the print dialog of the browser for the page.
 Family=layout
 Since=6.0.15
-Icon=print
+Icon=printer
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

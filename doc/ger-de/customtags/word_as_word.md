@@ -12,7 +12,7 @@ Label=Word as a word
 Description=Marks a word that is talked about rather than used, such as the word in "the word and is short".
 Family=layout
 Since=6.0.15
-Icon=quote-word
+Icon=quote
 CustomAttributes[]
 Contains=text
 StyleSheets[]

@@ -12,7 +12,7 @@ Label=Step
 Description=One step of a steps tag, with an optional short title.
 Family=layout
 Since=6.0.15
-Icon=step
+Icon=1-circle
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

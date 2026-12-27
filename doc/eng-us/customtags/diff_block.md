@@ -12,7 +12,7 @@ Label=Code changes
 Description=Changes to a file as a diff, with added and removed lines marked.
 Family=layout
 Since=6.0.15
-Icon=diff
+Icon=file-diff
 CustomAttributes[]
 CustomAttributes[]=filename
 AttributeType[filename]=text

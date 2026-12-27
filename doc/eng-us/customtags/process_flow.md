@@ -12,7 +12,7 @@ Label=Process flow
 Description=The stages of a process shown in a row with arrows between them.
 Family=layout
 Since=6.0.15
-Icon=flow
+Icon=diagram-3
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

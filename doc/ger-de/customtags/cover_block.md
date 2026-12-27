@@ -12,7 +12,7 @@ Label=Cover block
 Description=A tall block whose content is centered vertically, for an opening statement.
 Family=layout
 Since=6.0.15
-Icon=cover
+Icon=image
 CustomAttributes[]
 CustomAttributes[]=height
 AttributeType[height]=select

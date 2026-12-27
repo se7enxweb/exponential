@@ -12,7 +12,7 @@ Label=Scroll box
 Description=A box of limited height whose content scrolls, for long lists or legal text.
 Family=layout
 Since=6.0.15
-Icon=scroll-box
+Icon=arrows-vertical
 CustomAttributes[]
 CustomAttributes[]=label
 CustomAttributes[]=height

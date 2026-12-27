@@ -12,7 +12,7 @@ Label=Text style
 Description=A typographic style for a phrase: small capitals, upper case, lower case, fixed width, serif or tabular figures.
 Family=layout
 Since=6.0.15
-Icon=typography
+Icon=type
 CustomAttributes[]
 CustomAttributes[]=style
 AttributeType[style]=select

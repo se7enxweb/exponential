@@ -12,7 +12,7 @@ Label=Stage direction
 Description=A stage direction or action note in a script, set apart from the spoken words.
 Family=layout
 Since=6.0.15
-Icon=stage
+Icon=easel
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

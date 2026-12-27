@@ -12,7 +12,7 @@ Label=Omission
 Description=Marks where words were left out of a quotation: […].
 Family=layout
 Since=6.0.15
-Icon=ellipsis
+Icon=three-dots
 CustomAttributes[]
 Contains=none
 StyleSheets[]

@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | ja |
 | Im Satz (inline) | nein |
 | Inhalt | `block` (`customer_review`) |
-| Symbol | `reviews` |
+| Symbol | `star` |
 | schema.org | `AggregateRating` (ratingValue ← rating, reviewCount ← review_count) |
 | Ausgaben | web, e-mail, print, feed, api |
 

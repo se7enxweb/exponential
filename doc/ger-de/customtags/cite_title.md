@@ -12,7 +12,7 @@ Label=Title of a work
 Description=The title of a book, film, song or other work.
 Family=layout
 Since=6.0.15
-Icon=book-title
+Icon=book
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

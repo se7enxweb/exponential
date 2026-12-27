@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `none` |
-| Symbol | `shopping_cart_checkout` |
+| Symbol | `cart-check` |
 | Ausgaben | web, e-mail (`email/buy_now_button.tpl`), print, feed, api |
 
 ## Attribute

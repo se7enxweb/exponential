@@ -12,7 +12,7 @@ Label=Epigraph
 Description=A short quotation at the start of a text or chapter that sets its theme.
 Family=layout
 Since=6.0.15
-Icon=epigraph
+Icon=chat-square-quote
 CustomAttributes[]
 CustomAttributes[]=author
 CustomAttributes[]=source

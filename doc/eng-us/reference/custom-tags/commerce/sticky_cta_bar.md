@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `inline` |
-| Icon | `push_pin` |
+| Icon | `pin-angle` |
 | Script | `customtags/exp-dismiss.js` (enhancement only, works without) |
 | Outputs | web, e-mail (`email/sticky_cta_bar.tpl`), print, feed, api |
 

@@ -12,7 +12,7 @@ Label=Table of contents
 Description=A list of the headings of the text, made on the server, with links to each.
 Family=layout
 Since=6.0.15
-Icon=toc
+Icon=list-nested
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=title
