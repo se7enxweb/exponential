@@ -54,13 +54,15 @@ ergibt (in der Sprache der Oberfläche)
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt; markieren Sie zuerst den Text, den er umschließt.
 2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Trennzeichen**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
 | `symbol` | select | Auswahlliste: dot, bar, slash, bullet, dash (Standard dot) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/inline_separator-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Trennzeichen“](images/inline_separator-dialog.png)
 
 ## Ausgaben
 

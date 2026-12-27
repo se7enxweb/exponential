@@ -1,4 +1,4 @@
-# Gruppe von Blöcken (`group_block`)
+# Gruppe (`group_block`)
 
 Ein Block-Custom-Tag der Familie layout, seit 6.0.15, eingeschaltet mit `[CustomTagSettings] EnabledLibraryTags[]`. Gruppiert mehrere Blöcke, damit sie gemeinsam verschoben, verschachtelt und gestaltet werden, ohne sichtbaren Rahmen.
 
@@ -52,8 +52,8 @@ ergibt (in der Sprache der Oberfläche)
 ## Mit dem Online-Editor einfügen
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt.
-2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Gruppe von Blöcken**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Gruppe**.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
@@ -63,7 +63,7 @@ ergibt (in der Sprache der Oberfläche)
 
 Der Dialog zeigt diese Felder in dieser Reihenfolge:
 
-![Der Dialog von „Gruppe von Blöcken“](images/group_block-dialog.png)
+![Der Dialog von „Gruppe“](images/group_block-dialog.png)
 
 ## Ausgaben
 

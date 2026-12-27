@@ -63,11 +63,11 @@ ergibt (in der Sprache der Oberfläche)
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt; markieren Sie zuerst den Text, den er umschließt.
 2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Definierter Begriff**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
-| `definition` | text | Textfeld (Erklärung, höchstens 300 Zeichen) | nein |
+| `definition` | text | Textfeld (Begriffserklärung, höchstens 300 Zeichen) | nein |
 | `url` | text | Textfeld (Adresse) | nein |
 
 Der Dialog zeigt diese Felder in dieser Reihenfolge:

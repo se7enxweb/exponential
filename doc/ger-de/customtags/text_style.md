@@ -54,13 +54,15 @@ ergibt (in der Sprache der Oberfläche)
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt; markieren Sie zuerst den Text, den er umschließt.
 2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Schriftstil**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
 | `style` | select | Auswahlliste: small_caps, uppercase, lowercase, monospace, serif, sans_serif, tabular_numbers (Standard small_caps) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/text_style-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Schriftstil“](images/text_style-dialog.png)
 
 ## Ausgaben
 

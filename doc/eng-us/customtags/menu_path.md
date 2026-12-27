@@ -49,7 +49,7 @@ gives
 
 1. Place the cursor where the tag goes; select the text it wraps first.
 2. Choose the custom tag button of the toolbar, then **Menu path**.
-3. Fill in the dialog and choose **OK**. Double-click the tag to open the dialog again.
+3. Fill in the dialog and choose **Insert**. Double-click the tag to open the dialog again.
 
 The tag has no attributes; the dialog inserts it at once.
 

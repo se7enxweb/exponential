@@ -54,13 +54,15 @@ ergibt (in der Sprache der Oberfläche)
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt.
 2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Sichtbarkeit je Bildschirmgröße**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
 | `show` | select | Auswahlliste: small_only, large_only (Standard small_only) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/responsive_visibility-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Sichtbarkeit je Bildschirmgröße“](images/responsive_visibility-dialog.png)
 
 ## Ausgaben
 
