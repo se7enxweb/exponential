@@ -6,6 +6,9 @@
  *  CT-T2  a translation is read from the tag catalogue of the locale; unfinished messages and other contexts are not
  *  CT-T3  the shipped catalogues: one per locale of share/translations, every sample tag string finished in ger-DE
  *  CT-T4  labels, option labels and the editor's tag title use the translation
+ *  CT-T5  a message with a comment is the translation in that place only (<tag>/<attribute>)
+ *  CT-T6  every option of a select attribute has a German name, also one without AttributeOptionLabel[] (the editor
+ *         shows the value in words); the media family's options are names of services and are left out
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -110,6 +113,73 @@ class expCustomTagTranslationsTest extends PHPUnit\Framework\TestCase
             expCustomTagTranslations::$locale = 'xyz-XY';
             expCustomTagTranslations::reset();
             $this->assertSame( 'Callout', $definition->translatedLabel(), 'no catalogue: the source' );
+        }
+        finally
+        {
+            chdir( $previous );
+        }
+    }
+
+    /** CT-T5 */
+    public function testACommentNamesThePlace()
+    {
+        $previous = getcwd();
+        chdir( dirname( __DIR__, 5 ) );
+        try
+        {
+            expCustomTagTranslations::$locale = 'ger-DE';
+            $registry = expCustomTagRegistry::fromBlocks( eZINI::instance( 'content.ini' )->groups() );
+            $label = function ( $tag, $attribute ) use ( $registry ) {
+                return $registry->definition( $tag )->attribute( $attribute )->translatedLabel();
+            };
+            $this->assertSame( 'Bis', $label( 'date_range', 'end' ) );
+            $this->assertSame( 'An', $label( 'memo_header', 'to' ) );
+            $this->assertSame( 'Nach', $label( 'map_route', 'to' ) );
+            $this->assertSame( 'Fach', $label( 'lesson_plan', 'subject' ) );
+            $this->assertSame( 'Betreff', $label( 'memo_header', 'subject' ) );
+            $this->assertSame( 'Leistungspunkte', $label( 'study_program', 'credits' ) );
+            $this->assertSame( 'Mitwirkende', $registry->definition( 'credits_section' )->translatedLabel() );
+            $this->assertSame( 'Verteilung', $label( 'cluster', 'justify' ) );
+            $this->assertSame( 'Kürzel', $label( 'stock_quote', 'symbol' ) );
+            foreach ( array( 'icon_box', 'section_break', 'inline_separator', 'end_mark' ) as $tag )
+                $this->assertSame( 'Symbol', $label( $tag, 'symbol' ), $tag );
+            $this->assertSame( 'Nummer', $label( 'chapter_opener', 'number' ) );
+            $this->assertSame( 'Zahl', $label( 'social_proof_stat', 'value' ) );
+            $this->assertSame( 'Zahl', $registry->definition( 'trend_indicator' )->attribute( 'unit_kind' )->optionLabel( 'number' ) );
+        }
+        finally
+        {
+            chdir( $previous );
+        }
+    }
+
+    /** CT-T6 */
+    public function testEveryOptionHasAGermanName()
+    {
+        $previous = getcwd();
+        chdir( dirname( __DIR__, 5 ) );
+        try
+        {
+            $table = expCustomTagTranslations::parse( 'share/translations-customtags/ger-DE/translation.ts' );
+            $missing = array();
+            $options = 0;
+            foreach ( expCustomTagRegistry::fromBlocks( eZINI::instance( 'content.ini' )->groups() )->libraryDefinitions() as $definition )
+            {
+                if ( $definition->get( 'family' ) === 'media' )
+                    continue;
+                foreach ( $definition->attributes() as $name => $attribute )
+                {
+                    foreach ( $attribute->type === 'select' ? $attribute->options : array() as $option )
+                    {
+                        $options++;
+                        $label = isset( $attribute->optionLabels[$option] ) && $attribute->optionLabels[$option] !== '' ? $attribute->optionLabels[$option] : expCustomTagEditorCatalog::humanize( $option );
+                        if ( !isset( $table[$label] ) )
+                            $missing[] = $definition->name() . '/' . $name . '/' . $option . ': ' . $label;
+                    }
+                }
+            }
+            $this->assertGreaterThan( 500, $options );
+            $this->assertSame( array(), $missing );
         }
         finally
         {

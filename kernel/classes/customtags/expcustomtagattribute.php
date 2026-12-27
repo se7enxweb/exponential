@@ -55,6 +55,8 @@ class expCustomTagAttribute
     public $label = '';
     /** @var string|null the value of a preview, null for none */
     public $example = null;
+    /** @var string the tag the attribute belongs to, '' for an attribute on its own */
+    public $tag = '';
 
     /**
      * @param string $name
@@ -117,13 +119,24 @@ class expCustomTagAttribute
     {
         if ( !isset( $this->optionLabels[$option] ) )
             return (string)$option;
-        return expCustomTagTranslations::tr( $this->optionLabels[$option] );
+        return expCustomTagTranslations::tr( $this->optionLabels[$option], $this->translationComment( $option ) );
     }
 
     /** @return string the label in the current language (expCustomTagTranslations) */
     public function translatedLabel()
     {
-        return expCustomTagTranslations::tr( $this->label );
+        return expCustomTagTranslations::tr( $this->label, $this->translationComment() );
+    }
+
+    /**
+     * The place of the attribute's label, or of one option's, as a translation's <comment> names it.
+     *
+     * @param string|null $option
+     * @return string|null <tag>/<attribute>[/<option>], null for an attribute on its own
+     */
+    public function translationComment( $option = null )
+    {
+        return $this->tag === '' ? null : $this->tag . '/' . $this->name . ( $option === null ? '' : '/' . $option );
     }
 
     /** @var array option => English label */
@@ -224,7 +237,8 @@ class expCustomTagAttribute
     /**
      * The typed value of a stored value: the default when it is empty or invalid, null when there is none.
      * text, textarea, url, html, select, color: string; number: int or float; boolean: bool; node, image: int;
-     * date: array( 'iso' => 'YYYY-MM-DD', 'timestamp' => int ).
+     * date: array( 'iso' => 'YYYY-MM-DD', 'timestamp' => int ), the timestamp being the start of that day in the site's
+     * time zone, so the l10n and datetime operators of a template print the day that was entered.
      *
      * @param string|null $value
      * @return mixed
@@ -252,8 +266,8 @@ class expCustomTagAttribute
             case 'image':
                 return (int)trim( $value );
             case 'date':
-                $time = self::dateTimestamp( $value );
-                return array( 'iso' => gmdate( 'Y-m-d', $time ), 'timestamp' => $time );
+                list( $year, $month, $day ) = array_map( 'intval', explode( '-', trim( $value ) ) );
+                return array( 'iso' => trim( $value ), 'timestamp' => mktime( 0, 0, 0, $month, $day, $year ) );
             case 'url':
                 return expCustomTagEscaper::safeUrl( $value, $this->schemes ? $this->schemes : null );
             default:
@@ -352,7 +366,7 @@ class expCustomTagAttribute
 
     /**
      * @param string $value YYYY-MM-DD
-     * @return int|null the UTC timestamp of midnight, null when not a real date
+     * @return int|null the UTC timestamp of midnight, for comparing with min and max; null when not a real date
      */
     public static function dateTimestamp( $value )
     {
