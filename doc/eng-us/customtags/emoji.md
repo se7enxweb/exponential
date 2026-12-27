@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `label` | text | text field (Text alternative, at most 80 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/emoji-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Emoji](images/emoji-dialog.png)
 
 ## Outputs
 

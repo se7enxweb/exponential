@@ -62,7 +62,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `number` | text | Textfeld (Nummer, höchstens 8 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/numbered_example-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Nummeriertes Beispiel“](images/numbered_example-dialog.png)
 
 ## Ausgaben
 

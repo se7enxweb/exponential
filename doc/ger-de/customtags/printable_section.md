@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Standard: „Diesen Abschnitt drucken“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/printable_section-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Druckbarer Abschnitt“](images/printable_section-dialog.png)
 
 ## Ausgaben
 

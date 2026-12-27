@@ -63,7 +63,9 @@ gives
 
 - `title`: Default: "Credits".
 
-The dialog shows these fields in this order; its screenshot (`images/credits_section-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Credits](images/credits_section-dialog.png)
 
 ## Outputs
 

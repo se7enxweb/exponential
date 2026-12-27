@@ -73,7 +73,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `source`: Das Werk, aus dem das Zitat stammt.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/epigraph-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Motto“](images/epigraph-dialog.png)
 
 ## Ausgaben
 

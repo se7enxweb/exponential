@@ -65,7 +65,9 @@ gives
 
 - `title`: Default: "Output".
 
-The dialog shows these fields in this order; its screenshot (`images/code_output-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Program output](images/code_output-dialog.png)
 
 ## Outputs
 

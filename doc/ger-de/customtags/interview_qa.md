@@ -74,7 +74,9 @@ ergibt (in der Sprache der Oberfläche)
 | `interviewer` | text | Textfeld (Gefragt von, höchstens 80 Zeichen) | nein |
 | `interviewee` | text | Textfeld (Beantwortet von, höchstens 80 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/interview_qa-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Interviewfrage“](images/interview_qa-dialog.png)
 
 ## Ausgaben
 

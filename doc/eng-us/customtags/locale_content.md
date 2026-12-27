@@ -64,7 +64,9 @@ gives
 
 - `locale`: An Exponential locale such as ger-DE or eng-GB.
 
-The dialog shows these fields in this order; its screenshot (`images/locale_content-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Language-specific content](images/locale_content-dialog.png)
 
 ## Outputs
 

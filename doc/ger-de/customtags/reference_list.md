@@ -65,7 +65,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Quellen“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/reference_list-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Literaturverzeichnis“](images/reference_list-dialog.png)
 
 ## Ausgaben
 

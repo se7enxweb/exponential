@@ -64,7 +64,9 @@ gives
 
 - `key`: The key of the reference item.
 
-The dialog shows these fields in this order; its screenshot (`images/citation-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Citation](images/citation-dialog.png)
 
 ## Outputs
 

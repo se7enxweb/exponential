@@ -78,7 +78,9 @@ gives
 - `ratio`: wide_start and wide_end make the first or the last column twice as wide (two columns only).
 - `gap`: Space between the parts.
 
-The dialog shows these fields in this order; its screenshot (`images/columns-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Columns](images/columns-dialog.png)
 
 ## Outputs
 

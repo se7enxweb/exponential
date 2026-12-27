@@ -69,7 +69,9 @@ gives
 | `date` | date | text field (Date) | no |
 | `owner` | text | text field (Responsible, at most 120 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/document_status-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Document status](images/document_status-dialog.png)
 
 ## Outputs
 

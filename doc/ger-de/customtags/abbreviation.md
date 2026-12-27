@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `title` | text | Textfeld (Volle Form, höchstens 200 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/abbreviation-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Abkürzung“](images/abbreviation-dialog.png)
 
 ## Ausgaben
 

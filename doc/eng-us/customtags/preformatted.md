@@ -61,7 +61,9 @@ gives
 
 - `description`: Needed when the text forms a picture.
 
-The dialog shows these fields in this order; its screenshot (`images/preformatted-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Preformatted text](images/preformatted-dialog.png)
 
 ## Outputs
 

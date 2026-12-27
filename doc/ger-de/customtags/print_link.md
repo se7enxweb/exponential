@@ -67,7 +67,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Standard: „Diese Seite drucken“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/print_link-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Drucken-Schaltfläche“](images/print_link-dialog.png)
 
 ## Ausgaben
 

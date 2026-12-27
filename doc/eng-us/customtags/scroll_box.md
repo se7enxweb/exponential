@@ -66,7 +66,9 @@ gives
 | `label` | text | text field (Name for screen readers, at most 80 characters) | yes |
 | `height` | select | drop-down list: small, medium, large (default medium) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/scroll_box-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Scroll box](images/scroll_box-dialog.png)
 
 ## Outputs
 

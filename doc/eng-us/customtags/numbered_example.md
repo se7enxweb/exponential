@@ -62,7 +62,9 @@ gives
 |---|---|---|---|
 | `number` | text | text field (Number, at most 8 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/numbered_example-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Numbered example](images/numbered_example-dialog.png)
 
 ## Outputs
 

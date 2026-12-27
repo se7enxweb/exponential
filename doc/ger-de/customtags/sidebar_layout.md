@@ -68,7 +68,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `side`: Wo der Seitenteil auf breiten Bildschirmen steht.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/sidebar_layout-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Layout mit Seitenleiste“](images/sidebar_layout-dialog.png)
 
 ## Ausgaben
 

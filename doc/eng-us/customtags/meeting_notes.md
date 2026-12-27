@@ -74,7 +74,9 @@ gives
 | `date` | date | text field (Date) | yes |
 | `attendees` | text | text field (Attendees, at most 500 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/meeting_notes-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Meeting notes](images/meeting_notes-dialog.png)
 
 ## Outputs
 

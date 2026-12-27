@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Standard: „Vollbild“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/fullscreen_section-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Vollbildansicht“](images/fullscreen_section-dialog.png)
 
 ## Ausgaben
 

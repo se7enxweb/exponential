@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Das Wichtigste“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/key_takeaway-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Das Wichtigste“](images/key_takeaway-dialog.png)
 
 ## Ausgaben
 

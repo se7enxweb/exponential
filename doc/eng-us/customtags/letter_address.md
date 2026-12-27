@@ -89,7 +89,9 @@ gives
 | `city` | text | text field (City, at most 80 characters) | no |
 | `country` | text | text field (Country, at most 80 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/letter_address-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Letter address](images/letter_address-dialog.png)
 
 ## Outputs
 

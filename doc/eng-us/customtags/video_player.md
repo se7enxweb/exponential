@@ -85,7 +85,9 @@ gives
 | `title` | text | text field (at most 200 characters) | yes |
 | `start` | number | number field (0 to 86400 seconds) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/video_player-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Video player](images/video_player-dialog.png)
 
 ## Outputs
 

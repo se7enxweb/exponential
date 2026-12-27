@@ -62,7 +62,9 @@ gives
 |---|---|---|---|
 | `title` | text | text field (Option name, at most 80 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/content_option-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Content option](images/content_option-dialog.png)
 
 ## Outputs
 

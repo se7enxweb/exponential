@@ -66,7 +66,9 @@ ergibt (in der Sprache der Oberfläche)
 | `position` | select | Auswahlliste: start, end (Standard start) | nein |
 | `alignment` | select | Auswahlliste: top, center (Standard top) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/media_object-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Medienobjekt“](images/media_object-dialog.png)
 
 ## Ausgaben
 

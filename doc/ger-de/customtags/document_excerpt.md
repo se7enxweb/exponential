@@ -65,7 +65,9 @@ ergibt (in der Sprache der Oberfläche)
 | `source` | text | Textfeld (Quelle, höchstens 200 Zeichen) | nein |
 | `url` | text | Textfeld (Adresse) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/document_excerpt-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Dokumentauszug“](images/document_excerpt-dialog.png)
 
 ## Ausgaben
 

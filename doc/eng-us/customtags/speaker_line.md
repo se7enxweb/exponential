@@ -63,7 +63,9 @@ gives
 |---|---|---|---|
 | `speaker` | text | text field (Speaker, at most 80 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/speaker_line-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Speaker line](images/speaker_line-dialog.png)
 
 ## Outputs
 

@@ -62,7 +62,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `title` | text | Textfeld (Name der Fassung, höchstens 80 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/content_option-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Inhaltsfassung“](images/content_option-dialog.png)
 
 ## Ausgaben
 

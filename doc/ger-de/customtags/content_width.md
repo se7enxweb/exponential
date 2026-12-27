@@ -60,7 +60,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `width` | select | Auswahlliste: narrow, text, wide (Standard text) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/content_width-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Inhaltsbreite“](images/content_width-dialog.png)
 
 ## Ausgaben
 

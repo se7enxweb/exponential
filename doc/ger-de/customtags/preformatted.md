@@ -61,7 +61,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `description`: Nötig, wenn der Text ein Bild ergibt.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/preformatted-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Vorformatierter Text“](images/preformatted-dialog.png)
 
 ## Ausgaben
 

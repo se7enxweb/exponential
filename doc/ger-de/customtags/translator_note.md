@@ -61,7 +61,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `translator` | text | Textfeld (Übersetzt von, höchstens 120 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/translator_note-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Anmerkung der Übersetzung“](images/translator_note-dialog.png)
 
 ## Ausgaben
 

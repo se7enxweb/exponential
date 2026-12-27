@@ -69,7 +69,9 @@ gives
 | `title` | text | text field (Title, at most 160 characters) | no |
 | `order` | select | drop-down list: ascending, descending (default ascending) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/ranked_list-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Ranked list](images/ranked_list-dialog.png)
 
 ## Outputs
 

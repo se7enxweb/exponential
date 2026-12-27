@@ -60,7 +60,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `date` | date | Textfeld (Datum) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/update_notice-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Aktualisierung“](images/update_notice-dialog.png)
 
 ## Ausgaben
 

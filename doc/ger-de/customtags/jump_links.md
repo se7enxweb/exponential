@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Auf dieser Seite“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/jump_links-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Sprunglinks“](images/jump_links-dialog.png)
 
 ## Ausgaben
 

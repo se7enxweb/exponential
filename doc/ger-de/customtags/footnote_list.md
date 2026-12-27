@@ -67,7 +67,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Anmerkungen“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/footnote_list-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Fußnotenliste“](images/footnote_list-dialog.png)
 
 ## Ausgaben
 

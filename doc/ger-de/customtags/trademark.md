@@ -60,7 +60,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `sign` | select | Auswahlliste: tm, registered, service, none (Standard tm) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/trademark-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Marke“](images/trademark-dialog.png)
 
 ## Ausgaben
 

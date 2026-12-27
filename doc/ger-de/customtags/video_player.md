@@ -91,7 +91,9 @@ Auf Deutsch:
 | `title` | text | Textfeld (höchstens 200 Zeichen) | ja |
 | `start` | number | Zahlenfeld (0 bis 86400 Sekunden) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/video_player-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Videoplayer“](images/video_player-dialog.png)
 
 ## Ausgaben
 

@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `position` | select | drop-down list: top, bottom (default top) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/sticky_block-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Sticky block](images/sticky_block-dialog.png)
 
 ## Outputs
 

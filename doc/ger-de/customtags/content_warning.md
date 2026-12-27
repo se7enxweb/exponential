@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `topic` | text | Textfeld (Was der Inhalt zeigt, höchstens 120 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/content_warning-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Inhaltswarnung“](images/content_warning-dialog.png)
 
 ## Ausgaben
 

@@ -68,7 +68,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `key`: Kurze Kennung, auf die Zitat-Tags verweisen.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/reference_item-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Quellenangabe“](images/reference_item-dialog.png)
 
 ## Ausgaben
 

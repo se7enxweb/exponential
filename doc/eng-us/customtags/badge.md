@@ -66,7 +66,9 @@ gives
 | `color` | color | drop-down list (Color) | no |
 | `variant` | select | drop-down list: soft, solid, outline (default soft) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/badge-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Badge](images/badge-dialog.png)
 
 ## Outputs
 

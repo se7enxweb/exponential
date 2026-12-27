@@ -78,7 +78,9 @@ gives
 | `default` | text | text field (Default value, at most 80 characters) | no |
 | `required` | boolean | checkbox (Required) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/parameter_item-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Parameter](images/parameter_item-dialog.png)
 
 ## Outputs
 

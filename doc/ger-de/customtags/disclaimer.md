@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Haftungshinweis“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/disclaimer-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Haftungshinweis“](images/disclaimer-dialog.png)
 
 ## Ausgaben
 

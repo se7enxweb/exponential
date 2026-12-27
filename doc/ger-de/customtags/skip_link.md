@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Standard: „Diesen Teil überspringen“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/skip_link-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Überspringen-Link“](images/skip_link-dialog.png)
 
 ## Ausgaben
 

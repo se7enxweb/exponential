@@ -60,7 +60,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `word` | select | Auswahlliste: draft, sample, copy, confidential, void (Standard draft) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/watermark_block-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Wasserzeichen“](images/watermark_block-dialog.png)
 
 ## Ausgaben
 

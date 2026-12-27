@@ -66,7 +66,9 @@ gives
 | `span` | select | drop-down list: one, two, three, full (default one) | no |
 | `row_span` | select | drop-down list: one, two, three (default one) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/grid_cell-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Grid cell](images/grid_cell-dialog.png)
 
 ## Outputs
 

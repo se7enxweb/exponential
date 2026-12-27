@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `locale`: Ein Exponential-Gebietsschema wie ger-DE oder eng-GB.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/locale_content-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Sprachabhängiger Inhalt“](images/locale_content-dialog.png)
 
 ## Ausgaben
 

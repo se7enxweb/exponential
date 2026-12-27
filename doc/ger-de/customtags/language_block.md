@@ -68,7 +68,9 @@ ergibt (in der Sprache der Oberfläche)
 | `lang` | text | Textfeld (Sprachcode, höchstens 35 Zeichen) | ja |
 | `dir` | select | Auswahlliste: auto, ltr, rtl (Standard auto) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/language_block-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Fremdsprachiger Abschnitt“](images/language_block-dialog.png)
 
 ## Ausgaben
 

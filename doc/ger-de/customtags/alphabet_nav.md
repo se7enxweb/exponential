@@ -68,7 +68,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `letters`: Das gezeigte Alphabet, etwa ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/alphabet_nav-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Alphabetnavigation“](images/alphabet_nav-dialog.png)
 
 ## Ausgaben
 

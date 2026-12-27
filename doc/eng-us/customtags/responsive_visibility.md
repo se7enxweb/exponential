@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `show` | select | drop-down list: small_only, large_only (default small_only) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/responsive_visibility-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Screen size visibility](images/responsive_visibility-dialog.png)
 
 ## Outputs
 

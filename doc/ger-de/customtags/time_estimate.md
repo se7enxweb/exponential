@@ -62,7 +62,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `minutes` | number | Zahlenfeld (Minuten, 1-1440) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/time_estimate-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Zeitbedarf“](images/time_estimate-dialog.png)
 
 ## Ausgaben
 

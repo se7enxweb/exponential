@@ -62,7 +62,9 @@ gives
 |---|---|---|---|
 | `number` | number | number field (Number, 1-99) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/number_marker-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Number marker](images/number_marker-dialog.png)
 
 ## Outputs
 

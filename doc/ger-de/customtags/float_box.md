@@ -66,7 +66,9 @@ ergibt (in der Sprache der Oberfläche)
 | `side` | select | Auswahlliste: end, start (Standard end) | nein |
 | `width` | select | Auswahlliste: small, medium, large (Standard medium) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/float_box-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Umflossener Kasten“](images/float_box-dialog.png)
 
 ## Ausgaben
 

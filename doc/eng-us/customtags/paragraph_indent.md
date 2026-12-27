@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `style` | select | drop-down list: first_line, hanging (default first_line) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/paragraph_indent-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Paragraph indents](images/paragraph_indent-dialog.png)
 
 ## Outputs
 

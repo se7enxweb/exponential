@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `state` | select | drop-down list: unknown, online, away, busy, offline (default unknown) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/status_indicator-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Status indicator](images/status_indicator-dialog.png)
 
 ## Outputs
 

@@ -61,7 +61,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `caption`: Standard: „Ort, Datum, Unterschrift“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/signature_line-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Unterschriftszeile“](images/signature_line-dialog.png)
 
 ## Ausgaben
 

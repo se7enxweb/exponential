@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 | `cite` | url | Linkfeld (Adresse der Quelle) | nein |
 | `lang` | text | Textfeld (Sprachcode, höchstens 35 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/inline_quote-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Zitat im Text“](images/inline_quote-dialog.png)
 
 ## Ausgaben
 

@@ -65,7 +65,9 @@ gives
 
 - `title`: Default: "Show solution".
 
-The dialog shows these fields in this order; its screenshot (`images/exercise_solution-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Solution](images/exercise_solution-dialog.png)
 
 ## Outputs
 

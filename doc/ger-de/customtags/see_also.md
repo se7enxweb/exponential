@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Siehe auch“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/see_also-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Siehe auch“](images/see_also-dialog.png)
 
 ## Ausgaben
 

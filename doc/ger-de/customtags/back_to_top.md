@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Standard: „Nach oben“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/back_to_top-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Nach oben“](images/back_to_top-dialog.png)
 
 ## Ausgaben
 

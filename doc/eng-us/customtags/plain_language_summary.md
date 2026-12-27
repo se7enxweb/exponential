@@ -70,7 +70,9 @@ gives
 - `title`: Default: "In plain language".
 - `lang`: Only when the summary is in another language than the page.
 
-The dialog shows these fields in this order; its screenshot (`images/plain_language_summary-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Plain language summary](images/plain_language_summary-dialog.png)
 
 ## Outputs
 

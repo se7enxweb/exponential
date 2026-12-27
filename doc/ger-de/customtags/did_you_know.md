@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Wussten Sie schon?“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/did_you_know-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Wussten Sie schon“](images/did_you_know-dialog.png)
 
 ## Ausgaben
 

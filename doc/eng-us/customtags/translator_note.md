@@ -61,7 +61,9 @@ gives
 |---|---|---|---|
 | `translator` | text | text field (Translated by, at most 120 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/translator_note-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Translator's note](images/translator_note-dialog.png)
 
 ## Outputs
 

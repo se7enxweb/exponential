@@ -68,7 +68,9 @@ gives
 
 - `gap`: Space between the parts.
 
-The dialog shows these fields in this order; its screenshot (`images/cluster-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Cluster](images/cluster-dialog.png)
 
 ## Outputs
 

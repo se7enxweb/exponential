@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Hintergrund“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/background_box-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Hintergrund“](images/background_box-dialog.png)
 
 ## Ausgaben
 

@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `front` | text | Textfeld (Vorderseite, höchstens 200 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/flashcard-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Lernkarte“](images/flashcard-dialog.png)
 
 ## Ausgaben
 

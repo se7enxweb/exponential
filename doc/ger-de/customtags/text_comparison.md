@@ -67,7 +67,9 @@ ergibt (in der Sprache der Oberfläche)
 - `old_label`: Standard: „Alte Fassung“.
 - `new_label`: Standard: „Neue Fassung“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/text_comparison-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Textgegenüberstellung“](images/text_comparison-dialog.png)
 
 ## Ausgaben
 

@@ -63,7 +63,9 @@ gives
 
 - `title`: Default: "What you will learn".
 
-The dialog shows these fields in this order; its screenshot (`images/objectives-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Learning objectives](images/objectives-dialog.png)
 
 ## Outputs
 

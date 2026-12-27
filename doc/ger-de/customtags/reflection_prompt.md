@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Denken Sie darüber nach“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/reflection_prompt-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Denkanstoß“](images/reflection_prompt-dialog.png)
 
 ## Ausgaben
 

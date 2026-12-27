@@ -83,7 +83,9 @@ gives
 
 - `highlight`: Line numbers and ranges, such as 2,5-7.
 
-The dialog shows these fields in this order; its screenshot (`images/code_block-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Code block](images/code_block-dialog.png)
 
 ## Outputs
 

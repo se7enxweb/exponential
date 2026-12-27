@@ -75,7 +75,9 @@ gives
 | `goal` | text | text field (I want, at most 200 characters) | yes |
 | `benefit` | text | text field (So that, at most 200 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/user_story-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of User story](images/user_story-dialog.png)
 
 ## Outputs
 

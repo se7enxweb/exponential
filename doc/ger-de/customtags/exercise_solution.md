@@ -65,7 +65,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Lösung zeigen“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/exercise_solution-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Lösung“](images/exercise_solution-dialog.png)
 
 ## Ausgaben
 

@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 | `author` | text | Textfeld (Autor, höchstens 120 Zeichen) | nein |
 | `date` | date | Textfeld (Datum) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/editor_note-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Anmerkung der Redaktion“](images/editor_note-dialog.png)
 
 ## Ausgaben
 

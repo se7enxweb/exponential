@@ -68,7 +68,9 @@ gives
 | `version` | text | text field (Version, at most 32 characters) | no |
 | `date` | date | text field (Date) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/change_log-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Change log](images/change_log-dialog.png)
 
 ## Outputs
 

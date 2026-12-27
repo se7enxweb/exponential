@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `word` | select | drop-down list: draft, sample, copy, confidential, void (default draft) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/watermark_block-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Watermark](images/watermark_block-dialog.png)
 
 ## Outputs
 

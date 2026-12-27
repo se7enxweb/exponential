@@ -72,7 +72,9 @@ ergibt (in der Sprache der Oberfläche)
 | `claim` | text | Textfeld (Behauptung, höchstens 300 Zeichen) | ja |
 | `rating` | select | Auswahlliste: unproven, true, mostly_true, mixed, mostly_false, false (Standard unproven) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/fact_check-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Faktencheck“](images/fact_check-dialog.png)
 
 ## Ausgaben
 

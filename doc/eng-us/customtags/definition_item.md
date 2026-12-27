@@ -62,7 +62,9 @@ gives
 |---|---|---|---|
 | `term` | text | text field (Term, at most 160 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/definition_item-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Definition](images/definition_item-dialog.png)
 
 ## Outputs
 

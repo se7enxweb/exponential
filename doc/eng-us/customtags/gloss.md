@@ -63,7 +63,9 @@ gives
 |---|---|---|---|
 | `meaning` | text | text field (Meaning, at most 200 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/gloss-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Gloss](images/gloss-dialog.png)
 
 ## Outputs
 

@@ -64,7 +64,9 @@ gives
 | `cite` | url | link field (Source address) | no |
 | `lang` | text | text field (Language code, at most 35 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/inline_quote-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Inline quotation](images/inline_quote-dialog.png)
 
 ## Outputs
 

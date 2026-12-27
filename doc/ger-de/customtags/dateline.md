@@ -67,7 +67,9 @@ ergibt (in der Sprache der Oberfläche)
 | `place` | text | Textfeld (Ort, höchstens 80 Zeichen) | ja |
 | `date` | date | Textfeld (Datum) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/dateline-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Ortsmarke“](images/dateline-dialog.png)
 
 ## Ausgaben
 

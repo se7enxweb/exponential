@@ -63,7 +63,9 @@ gives
 |---|---|---|---|
 | `label` | text | text field (Label, at most 60 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/key_value-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Label and value](images/key_value-dialog.png)
 
 ## Outputs
 

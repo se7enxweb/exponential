@@ -83,7 +83,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `highlight`: Zeilennummern und Bereiche, etwa 2,5-7.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/code_block-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Codeblock“](images/code_block-dialog.png)
 
 ## Ausgaben
 

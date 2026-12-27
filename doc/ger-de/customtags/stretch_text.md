@@ -65,7 +65,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `summary` | text | Textfeld (Kurzform, höchstens 160 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/stretch_text-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Aufklappbares Detail“](images/stretch_text-dialog.png)
 
 ## Ausgaben
 

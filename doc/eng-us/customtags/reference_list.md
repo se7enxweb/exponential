@@ -65,7 +65,9 @@ gives
 
 - `title`: Default: "References".
 
-The dialog shows these fields in this order; its screenshot (`images/reference_list-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Reference list](images/reference_list-dialog.png)
 
 ## Outputs
 

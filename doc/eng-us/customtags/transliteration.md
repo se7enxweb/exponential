@@ -64,7 +64,9 @@ gives
 
 - `lang`: A language code ending in -Latn, such as ru-Latn.
 
-The dialog shows these fields in this order; its screenshot (`images/transliteration-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Transliteration](images/transliteration-dialog.png)
 
 ## Outputs
 

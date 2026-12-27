@@ -62,7 +62,9 @@ ergibt (in der Sprache der Oberfläche)
 | `start` | date | Textfeld (Zeigen ab) | nein |
 | `end` | date | Textfeld (Zeigen bis) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/scheduled_content-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Zeitgesteuerter Inhalt“](images/scheduled_content-dialog.png)
 
 ## Ausgaben
 

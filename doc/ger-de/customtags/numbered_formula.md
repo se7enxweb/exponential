@@ -61,7 +61,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `number` | text | Textfeld (Nummer, höchstens 16 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/numbered_formula-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Nummerierte Formel“](images/numbered_formula-dialog.png)
 
 ## Ausgaben
 

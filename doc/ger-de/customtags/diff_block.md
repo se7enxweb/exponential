@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `filename` | text | Textfeld (Dateiname, höchstens 200 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/diff_block-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Codeänderungen“](images/diff_block-dialog.png)
 
 ## Ausgaben
 

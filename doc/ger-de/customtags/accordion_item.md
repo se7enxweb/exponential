@@ -69,7 +69,9 @@ ergibt (in der Sprache der Oberfläche)
 | `title` | text | Textfeld (Überschrift, höchstens 200 Zeichen) | ja |
 | `open` | boolean | Kontrollkästchen (Anfangs geöffnet) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/accordion_item-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Akkordeon-Eintrag“](images/accordion_item-dialog.png)
 
 ## Ausgaben
 

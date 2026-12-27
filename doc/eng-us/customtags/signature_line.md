@@ -61,7 +61,9 @@ gives
 
 - `caption`: Default: "Place, date, signature".
 
-The dialog shows these fields in this order; its screenshot (`images/signature_line-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Signature line](images/signature_line-dialog.png)
 
 ## Outputs
 

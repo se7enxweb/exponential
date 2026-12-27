@@ -62,7 +62,9 @@ gives
 |---|---|---|---|
 | `page` | text | text field (Page, at most 12 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/print_page_marker-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Print page marker](images/print_page_marker-dialog.png)
 
 ## Outputs
 

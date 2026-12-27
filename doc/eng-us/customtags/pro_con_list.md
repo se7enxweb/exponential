@@ -69,7 +69,9 @@ gives
 
 - `title`: Default: "Pros" or "Cons".
 
-The dialog shows these fields in this order; its screenshot (`images/pro_con_list-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Pros or cons list](images/pro_con_list-dialog.png)
 
 ## Outputs
 

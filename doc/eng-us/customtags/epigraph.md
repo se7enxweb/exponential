@@ -73,7 +73,9 @@ gives
 
 - `source`: The work the quotation comes from.
 
-The dialog shows these fields in this order; its screenshot (`images/epigraph-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Epigraph](images/epigraph-dialog.png)
 
 ## Outputs
 

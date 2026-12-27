@@ -64,7 +64,9 @@ gives
 |---|---|---|---|
 | `topic` | text | text field (What the content shows, at most 120 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/content_warning-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Content warning](images/content_warning-dialog.png)
 
 ## Outputs
 

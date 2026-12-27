@@ -76,7 +76,9 @@ ergibt (in der Sprache der Oberfläche)
 | `date` | date | Textfeld (Datum) | nein |
 | `subject` | text | Textfeld (Betreff, höchstens 200 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/memo_header-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Memokopf“](images/memo_header-dialog.png)
 
 ## Ausgaben
 

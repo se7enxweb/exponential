@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `level` | select | drop-down list: h2, h3, h4 (default h2) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/hidden_heading-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Hidden heading](images/hidden_heading-dialog.png)
 
 ## Outputs
 

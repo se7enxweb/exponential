@@ -62,7 +62,9 @@ gives
 |---|---|---|---|
 | `layout` | select | drop-down list: stacked, side_by_side (default stacked) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/definition_list-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Definition list](images/definition_list-dialog.png)
 
 ## Outputs
 

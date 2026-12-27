@@ -59,7 +59,9 @@ gives
 |---|---|---|---|
 | `color` | color | drop-down list (Color) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/text_color-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Colored text](images/text_color-dialog.png)
 
 ## Outputs
 

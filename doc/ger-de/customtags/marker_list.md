@@ -67,7 +67,9 @@ ergibt (in der Sprache der Oberfläche)
 | `marker` | select | Auswahlliste: check, cross, arrow, dot, star, plus, minus (Standard check) | nein |
 | `color` | color | Auswahlliste (Farbe) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/marker_list-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Liste mit Symbolen“](images/marker_list-dialog.png)
 
 ## Ausgaben
 

@@ -68,7 +68,9 @@ gives
 | `version` | text | text field (Version, at most 32 characters) | yes |
 | `change` | select | drop-down list: added, changed, deprecated, removed (default added) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/version_note-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Version note](images/version_note-dialog.png)
 
 ## Outputs
 

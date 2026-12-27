@@ -74,7 +74,9 @@ ergibt (in der Sprache der Oberfläche)
 | `hazard` | text | Textfeld (Gefahr, höchstens 200 Zeichen) | ja |
 | `consequence` | text | Textfeld (Folge, höchstens 300 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/safety_notice-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Sicherheitshinweis“](images/safety_notice-dialog.png)
 
 ## Ausgaben
 

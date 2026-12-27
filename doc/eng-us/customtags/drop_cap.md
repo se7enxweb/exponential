@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `lines` | select | drop-down list: two, three, four (default three) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/drop_cap-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Drop cap](images/drop_cap-dialog.png)
 
 ## Outputs
 

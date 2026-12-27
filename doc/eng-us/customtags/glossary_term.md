@@ -70,7 +70,9 @@ gives
 | `definition` | text | text field (Definition, at most 300 characters) | no |
 | `url` | text | text field (Address) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/glossary_term-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Defined term](images/glossary_term-dialog.png)
 
 ## Outputs
 

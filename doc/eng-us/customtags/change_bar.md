@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `version` | text | text field (Version, at most 32 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/change_bar-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Change bar](images/change_bar-dialog.png)
 
 ## Outputs
 

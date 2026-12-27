@@ -66,7 +66,9 @@ gives
 | `length` | number | number field (Length in characters, 1-60) | no |
 | `reason` | text | text field (Reason, at most 120 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/redacted-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Redacted text](images/redacted-dialog.png)
 
 ## Outputs
 

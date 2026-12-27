@@ -66,7 +66,9 @@ gives
 |---|---|---|---|
 | `keywords` | text | text field (Keywords, at most 500 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/search_keywords-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Search keywords](images/search_keywords-dialog.png)
 
 ## Outputs
 

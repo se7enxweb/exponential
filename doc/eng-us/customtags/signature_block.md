@@ -76,7 +76,9 @@ gives
 | `place` | text | text field (Place, at most 80 characters) | no |
 | `date` | date | text field (Date) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/signature_block-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Signature](images/signature_block-dialog.png)
 
 ## Outputs
 

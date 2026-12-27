@@ -76,7 +76,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Ein kurzes Wort in der Mitte der Linie, etwa „oder“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/divider-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Trennlinie“](images/divider-dialog.png)
 
 ## Ausgaben
 

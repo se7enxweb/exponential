@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `origin` | select | drop-down list: ai_generated, ai_assisted, human_reviewed (default ai_assisted) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/content_origin_notice-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Content origin notice](images/content_origin_notice-dialog.png)
 
 ## Outputs
 

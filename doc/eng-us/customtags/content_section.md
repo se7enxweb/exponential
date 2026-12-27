@@ -68,7 +68,9 @@ gives
 | `title` | text | text field (Title, at most 160 characters) | yes |
 | `level` | select | drop-down list: h2, h3, h4, h5 (default h2) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/content_section-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Named section](images/content_section-dialog.png)
 
 ## Outputs
 

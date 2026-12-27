@@ -73,7 +73,9 @@ gives
 | `title` | text | text field (Title, at most 160 characters) | yes |
 | `subtitle` | text | text field (Subtitle, at most 200 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/chapter_opener-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Chapter opener](images/chapter_opener-dialog.png)
 
 ## Outputs
 

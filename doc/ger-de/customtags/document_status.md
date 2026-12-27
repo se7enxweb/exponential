@@ -69,7 +69,9 @@ ergibt (in der Sprache der Oberfläche)
 | `date` | date | Textfeld (Datum) | nein |
 | `owner` | text | Textfeld (Verantwortlich, höchstens 120 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/document_status-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Dokumentstatus“](images/document_status-dialog.png)
 
 ## Ausgaben
 

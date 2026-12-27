@@ -68,7 +68,9 @@ gives
 
 - `letters`: The alphabet to show, such as ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ.
 
-The dialog shows these fields in this order; its screenshot (`images/alphabet_nav-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Alphabet navigation](images/alphabet_nav-dialog.png)
 
 ## Outputs
 

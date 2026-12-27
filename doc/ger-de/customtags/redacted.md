@@ -66,7 +66,9 @@ ergibt (in der Sprache der Oberfläche)
 | `length` | number | Zahlenfeld (Länge in Zeichen, 1-60) | nein |
 | `reason` | text | Textfeld (Grund, höchstens 120 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/redacted-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Geschwärzter Text“](images/redacted-dialog.png)
 
 ## Ausgaben
 

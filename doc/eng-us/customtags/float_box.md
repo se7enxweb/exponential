@@ -66,7 +66,9 @@ gives
 | `side` | select | drop-down list: end, start (default end) | no |
 | `width` | select | drop-down list: small, medium, large (default medium) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/float_box-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Float box](images/float_box-dialog.png)
 
 ## Outputs
 

@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `symbol` | select | drop-down list: dot, bar, slash, bullet, dash (default dot) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/inline_separator-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Inline separator](images/inline_separator-dialog.png)
 
 ## Outputs
 

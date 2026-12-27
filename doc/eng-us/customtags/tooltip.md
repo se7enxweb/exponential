@@ -66,7 +66,9 @@ gives
 |---|---|---|---|
 | `tip` | text | text field (Explanation, at most 300 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/tooltip-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Tooltip](images/tooltip-dialog.png)
 
 ## Outputs
 

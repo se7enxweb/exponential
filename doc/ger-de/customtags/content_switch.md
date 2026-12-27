@@ -65,7 +65,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `label` | text | Textfeld (Beschriftung der Auswahl, höchstens 80 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/content_switch-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Inhaltsumschalter“](images/content_switch-dialog.png)
 
 ## Ausgaben
 

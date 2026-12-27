@@ -81,7 +81,9 @@ gives
 | `total` | number | number field (Number of parts, 1-999) | no |
 | `url` | text | text field (Address) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/series_note-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Series note](images/series_note-dialog.png)
 
 ## Outputs
 

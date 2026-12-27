@@ -73,7 +73,9 @@ ergibt (in der Sprache der Oberfläche)
 | `number` | text | Textfeld (Nummer, höchstens 16 Zeichen) | nein |
 | `title` | text | Textfeld (Name, höchstens 120 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/theorem-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Satz“](images/theorem-dialog.png)
 
 ## Ausgaben
 

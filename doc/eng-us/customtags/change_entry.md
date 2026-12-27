@@ -66,7 +66,9 @@ gives
 | `kind` | select | drop-down list: added, updated, removed, renamed, fixed, security (default added) | no |
 | `version` | text | text field (Version, at most 32 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/change_entry-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Change entry](images/change_entry-dialog.png)
 
 ## Outputs
 

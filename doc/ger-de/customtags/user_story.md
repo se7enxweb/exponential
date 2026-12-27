@@ -75,7 +75,9 @@ ergibt (in der Sprache der Oberfläche)
 | `goal` | text | Textfeld (möchte ich, höchstens 200 Zeichen) | ja |
 | `benefit` | text | Textfeld (damit, höchstens 200 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/user_story-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „User Story“](images/user_story-dialog.png)
 
 ## Ausgaben
 

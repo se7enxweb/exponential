@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Standard: „Filtern“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/filterable_list-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Filterbare Liste“](images/filterable_list-dialog.png)
 
 ## Ausgaben
 

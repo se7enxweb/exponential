@@ -67,7 +67,9 @@ gives
 | `date` | date | text field (Date of the text) | yes |
 | `years` | number | number field (After how many years, 1-20) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/outdated_notice-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Outdated notice](images/outdated_notice-dialog.png)
 
 ## Outputs
 

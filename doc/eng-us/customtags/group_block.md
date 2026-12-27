@@ -61,7 +61,9 @@ gives
 
 - `label`: Only when the group should be announced as a group.
 
-The dialog shows these fields in this order; its screenshot (`images/group_block-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Group](images/group_block-dialog.png)
 
 ## Outputs
 

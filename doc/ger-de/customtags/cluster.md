@@ -68,7 +68,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `gap`: Abstand zwischen den Teilen.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/cluster-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Gruppe“](images/cluster-dialog.png)
 
 ## Ausgaben
 

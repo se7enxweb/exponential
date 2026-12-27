@@ -68,7 +68,9 @@ gives
 | `problem` | text | text field (Problem, at most 200 characters) | yes |
 | `cause` | text | text field (Cause, at most 300 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/problem_solution-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Problem and solution](images/problem_solution-dialog.png)
 
 ## Outputs
 

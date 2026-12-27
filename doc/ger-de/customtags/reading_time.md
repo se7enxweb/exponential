@@ -67,7 +67,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `words_per_minute` | number | Zahlenfeld (Wörter pro Minute, 100-400) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/reading_time-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Lesezeit“](images/reading_time-dialog.png)
 
 ## Ausgaben
 
