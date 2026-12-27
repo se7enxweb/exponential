@@ -30276,7 +30276,14 @@
         "Div": "HTML element name",
         "%seconds s": "placeholder and the unit symbol s, the language has no other",
         "render": "Setup > Image aliases: setting value, stays as in the source",
-        "SMS": "international acronym kept as written in this language"
+        "SMS": "international acronym kept as written in this language",
+        "ArcGIS StoryMap": "product name",
+        "ISO": "the standards organisation's name",
+        "Sic": "the Latin word, used the same way",
+        "Spoiler": "Spoiler is spelled the same in Standard Moroccan Tamazight",
+        "Street View": "product name",
+        "Microsoft Sway": "product name",
+        "pp": "pp is spelled the same in Standard Moroccan Tamazight"
     },
     "nqo-GN": {
         "OK": "button label OK",
