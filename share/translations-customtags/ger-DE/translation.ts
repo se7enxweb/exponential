@@ -690,7 +690,7 @@
     </message>
     <message>
         <source>Number</source>
-        <translation>Zahl</translation>
+        <translation>Nummer</translation>
     </message>
     <message>
         <source>Counting figure</source>
@@ -11021,6 +11021,859 @@
         <source>uMap map</source>
         <translation>uMap-Karte</translation>
     </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>Danksagung</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>Nachwort</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>Mit KI-Unterstützung</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>KI-generiert</translation>
+    </message>
+    <message>
+        <source>Apache</source>
+        <translation>Apache</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>Anhang</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Pfeil</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Aufsteigend</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>Asterismus</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Gefährdet</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Automatisch</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Abwesend</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Senkrechter Strich</translation>
+    </message>
+    <message>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>Mit Zwischenraum verteilt</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>Blitz</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>Mit Rahmen</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>Aufzählungspunkt</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>Beschäftigt</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Vorsicht</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Häkchen</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Klicken</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Uhr</translation>
+    </message>
+    <message>
+        <source>Colophon</source>
+        <translation>Kolophon</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>Komma</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>Kontra</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>Schluss</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Vertraulich</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Vermutung</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Fortsetzung von</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Fortsetzung auf</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Korollar</translation>
+    </message>
+    <message>
+        <source>Cpp</source>
+        <translation>C++</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Kreuz</translation>
+    </message>
+    <message>
+        <source>Csharp</source>
+        <translation>C#</translation>
+    </message>
+    <message>
+        <source>Css</source>
+        <translation>CSS</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Bogen</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Gedankenstrich</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>Gestrichelt</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>Widmung</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Gelöscht</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>Veraltet</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Absteigend</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>Raute</translation>
+    </message>
+    <message>
+        <source>Diff</source>
+        <translation>Diff</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>Drei Sternchen</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>So machen</translation>
+    </message>
+    <message>
+        <source>Dockerfile</source>
+        <translation>Dockerfile</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>So nicht</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Punkt</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>Gepunktet</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Doppelt</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>Doppelklicken</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Ziehen</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>Acht</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>Nur E-Mail</translation>
+    </message>
+    <message>
+        <source>Epilogue</source>
+        <translation>Epilog</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Gleich</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>Einblenden</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>Erste Zeile</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>Fünf</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>Zierblatt</translation>
+    </message>
+    <message>
+        <source>Foreword</source>
+        <translation>Geleitwort</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>Vier</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Volle Breite</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>Weltkugel</translation>
+    </message>
+    <message>
+        <source>Go</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <source>H2</source>
+        <translation>H2</translation>
+    </message>
+    <message>
+        <source>H3</source>
+        <translation>H3</translation>
+    </message>
+    <message>
+        <source>H4</source>
+        <translation>H4</translation>
+    </message>
+    <message>
+        <source>H5</source>
+        <translation>H5</translation>
+    </message>
+    <message>
+        <source>Hanging</source>
+        <translation>Hängend</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>Herz</translation>
+    </message>
+    <message>
+        <source>Html</source>
+        <translation>HTML</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>Riesig</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>Von Menschen geprüft</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Info</translation>
+    </message>
+    <message>
+        <source>Ini</source>
+        <translation>INI</translation>
+    </message>
+    <message>
+        <source>Inline</source>
+        <translation>Im Text</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>Eingefügt</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Intern</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>Einleitung</translation>
+    </message>
+    <message>
+        <source>Java</source>
+        <translation>Java</translation>
+    </message>
+    <message>
+        <source>Javascript</source>
+        <translation>JavaScript</translation>
+    </message>
+    <message>
+        <source>Json</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Justify</source>
+        <translation>Blocksatz</translation>
+    </message>
+    <message>
+        <source>Kotlin</source>
+        <translation>Kotlin</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>Nur große Bildschirme</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>Blatt</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Juristisch</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>Lemma</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>Logopunkt</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>Lange drücken</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Kleinbuchstaben</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>Von links nach rechts</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>Maschinell übersetzt</translation>
+    </message>
+    <message>
+        <source>Markdown</source>
+        <translation>Markdown</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>Kann</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>Minus</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>Feste Zeichenbreite</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Überwiegend falsch</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>Muss</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>Schmal</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>Neutral</translation>
+    </message>
+    <message>
+        <source>Nginx</source>
+        <translation>nginx</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>Nicht in E-Mails</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>Nicht im Druck</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>Hinweis</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Überholt</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Nicht im Plan</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Im Plan</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>Eins</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>Nur in dieser Sprache</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>Veraltete Übersetzung</translation>
+    </message>
+    <message>
+        <source>Php</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Schlicht</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Plus</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Hochformat</translation>
+    </message>
+    <message>
+        <source>Powershell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>Vorwort</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>Nur Druck</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Pro</translation>
+    </message>
+    <message>
+        <source>Prologue</source>
+        <translation>Prolog</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Proposition</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Öffentlich</translation>
+    </message>
+    <message>
+        <source>Python</source>
+        <translation>Python</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>Erhöht</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>Eingetragene Marke</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Umbenannt</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>Rechtsklicken</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>Aufsteigen</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>Von rechts nach links</translation>
+    </message>
+    <message>
+        <source>Ruby</source>
+        <translation>Ruby</translation>
+    </message>
+    <message>
+        <source>Rust</source>
+        <translation>Rust</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Muster</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>Serifenlos</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Bildschirmhöhe</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Scrollen</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>Mit Serifen</translation>
+    </message>
+    <message>
+        <source>Shell</source>
+        <translation>Shell</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Schild</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>Soll</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Nebeneinander</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>Sechs</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>Schräge</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>Schrägstrich</translation>
+    </message>
+    <message>
+        <source>Small caps</source>
+        <translation>Kapitälchen</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>Nur kleine Bildschirme</translation>
+    </message>
+    <message>
+        <source>Smarty</source>
+        <translation>Smarty</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Dezent</translation>
+    </message>
+    <message>
+        <source>Sql</source>
+        <translation>SQL</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Quadrat</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Untereinander</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Gestreckt</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Streng vertraulich</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>Flächenfarbe</translation>
+    </message>
+    <message>
+        <source>Swift</source>
+        <translation>Swift</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Wischen</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>Tabellenziffern</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Tippen</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>Dick</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>Drei</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>Getönt</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>Marke (TM)</translation>
+    </message>
+    <message>
+        <source>Twig</source>
+        <translation>Twig</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>Zwei</translation>
+    </message>
+    <message>
+        <source>Typescript</source>
+        <translation>TypeScript</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Unbekannt</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Aktualisiert</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Großbuchstaben</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Ungültig</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Welle</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>Nur Web</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Breit</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>Ende breiter</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>Anfang breiter</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>Sehr groß</translation>
+    </message>
+    <message>
+        <source>Xml</source>
+        <translation>XML</translation>
+    </message>
+    <message>
+        <source>Yaml</source>
+        <translation>YAML</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Zickzack</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <comment>memo_header/to</comment>
+        <translation>An</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <comment>map_route/to</comment>
+        <translation>Nach</translation>
+    </message>
+    <message>
+        <source>To</source>
+        <comment>flight_info/to_airport</comment>
+        <translation>Nach</translation>
+    </message>
+    <message>
+        <source>Subject</source>
+        <comment>memo_header/subject</comment>
+        <translation>Betreff</translation>
+    </message>
+    <message>
+        <source>Credits</source>
+        <comment>credits_section</comment>
+        <translation>Mitwirkende</translation>
+    </message>
+    <message>
+        <source>Distribution</source>
+        <comment>cluster/justify</comment>
+        <translation>Verteilung</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <comment>icon_box/symbol</comment>
+        <translation>Symbol</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <comment>section_break/symbol</comment>
+        <translation>Symbol</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <comment>inline_separator/symbol</comment>
+        <translation>Symbol</translation>
+    </message>
+    <message>
+        <source>Symbol</source>
+        <comment>end_mark/symbol</comment>
+        <translation>Symbol</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <comment>trend_indicator/unit_kind/number</comment>
+        <translation>Zahl</translation>
+    </message>
+    <message>
+        <source>Number</source>
+        <comment>social_proof_stat/value</comment>
+        <translation>Zahl</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <comment>code_block/language/plain</comment>
+        <translation>Einfacher Text</translation>
+    </message>
+    <message>
+        <source>Outline</source>
+        <comment>numbered_outline/style/outline</comment>
+        <translation>Gliederung</translation>
+    </message>
+    <message>
+        <source>Service</source>
+        <comment>trademark/sign/service</comment>
+        <translation>Dienstleistungsmarke</translation>
+    </message>
+    <message>
+        <source>Definition</source>
+        <comment>theorem/kind/definition</comment>
+        <translation>Definition</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>cluster/gap/none</comment>
+        <translation>Keiner</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>columns/gap/none</comment>
+        <translation>Keiner</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>grid/gap/none</comment>
+        <translation>Keiner</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>scroll_reveal/effect/none</comment>
+        <translation>Keiner</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>trademark/sign/none</comment>
+        <translation>Keins</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <comment>watermark_block/word/copy</comment>
+        <translation>Kopie</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <comment>classification_label/level</comment>
+        <translation>Stufe</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <comment>parameter_item/type</comment>
+        <translation>Typ</translation>
+    </message>
+    <message>
+        <source>Reference</source>
+        <comment>reference_item</comment>
+        <translation>Literatureintrag</translation>
+    </message>
 </context>
 <!-- Custom tag family: commerce -->
 <context>
@@ -12859,7 +13712,7 @@
     </message>
     <message>
         <source>Number</source>
-        <translation>Zahl</translation>
+        <translation>Nummer</translation>
     </message>
     <message>
         <source>Number of installments</source>

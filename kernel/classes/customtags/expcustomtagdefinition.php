@@ -64,7 +64,7 @@ class expCustomTagDefinition
     /** @return string the label in the current language (expCustomTagTranslations) */
     public function translatedLabel()
     {
-        return isset( $this->data['label'] ) ? expCustomTagTranslations::tr( $this->data['label'] ) : $this->data['name'];
+        return isset( $this->data['label'] ) ? expCustomTagTranslations::tr( $this->data['label'], $this->data['name'] ) : $this->data['name'];
     }
 
     /** @return string the description in the current language, '' without one */
@@ -99,7 +99,10 @@ class expCustomTagDefinition
             if ( isset( $this->data['attributes'] ) )
             {
                 foreach ( $this->data['attributes'] as $name => $spec )
+                {
                     $this->attributes[$name] = new expCustomTagAttribute( $name, $spec );
+                    $this->attributes[$name]->tag = (string)$this->data['name'];
+                }
             }
         }
         return $this->attributes;

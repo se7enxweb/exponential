@@ -81,7 +81,7 @@ class expCustomTagAttributeTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( $this->attribute( 'boolean' )->normalize( '' ) );
         $this->assertTrue( $this->attribute( 'boolean', array( 'default' => 'true' ) )->normalize( 'bogus' ) );
         $this->assertSame( 42, $this->attribute( 'node' )->normalize( '42' ) );
-        $this->assertSame( array( 'iso' => '2026-12-26', 'timestamp' => gmmktime( 0, 0, 0, 12, 26, 2026 ) ), $this->attribute( 'date' )->normalize( '2026-12-26' ) );
+        $this->assertSame( array( 'iso' => '2026-12-26', 'timestamp' => mktime( 0, 0, 0, 12, 26, 2026 ) ), $this->attribute( 'date' )->normalize( '2026-12-26' ) );
         $select = $this->attribute( 'select', array( 'options' => array( 'info', 'tip' ), 'default' => 'info' ) );
         $this->assertSame( 'tip', $select->normalize( 'tip' ) );
         $this->assertSame( 'info', $select->normalize( 'evil' ), 'an invalid stored value shows as the default' );

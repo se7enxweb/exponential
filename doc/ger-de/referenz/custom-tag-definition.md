@@ -116,7 +116,7 @@ Was jeder Typ annimmt und dem Template übergibt:
 | `node`, `image` | eine Knoten-ID (positive ganze Zahl) | int | die ID |
 | `select` | eine der Optionen (exakt) | Zeichenkette | maskiert |
 | `boolean` | `true`, `false`, `1`, `0`, `yes`, `no`, `on`, `off` | bool | `1` oder leer |
-| `date` | `YYYY-MM-DD` innerhalb min/max | `hash( iso, timestamp )` | das ISO-Datum |
+| `date` | `YYYY-MM-DD` innerhalb min/max | `hash( iso, timestamp )`; der Zeitstempel ist der Beginn des Tages in der Zeitzone der Site, `l10n` gibt also den eingegebenen Tag aus | das ISO-Datum |
 | `html` | beliebiges HTML (nur von Benutzern mit `customtag/trusted` gespeichert und nur in einem Tag mit `Trusted=true`) | Zeichenkette | roh in einem vertrauenswürdigen Tag, sonst maskiert |
 
 Ein ungültiger gespeicherter Wert wird als Standardwert (oder leer) dargestellt und in `$customtag.errors` aufgeführt;
@@ -242,6 +242,22 @@ Datenbankverbindung false oder eine leere Liste (der Render-Test hat keine).
 `content/customtags`. Schreiben Sie sie so, dass ein maschineller Entwurf und eine Glossarprüfung sie übersetzen
 können: kurz, wörtlich, ohne Redewendungen. Derselbe Text in vielen Tags (`Title`, `Heading`) ist eine Meldung und wird
 einmal übersetzt.
+
+Eine Option ohne `AttributeOptionLabel[]` erscheint als ihr Wert in Worten (`not_print`: `Not print`), und dieser Text
+wird im selben Kontext nachgeschlagen.
+
+**Ein Text, zwei Bedeutungen.** `To` beendet in einem Tag einen Zeitraum und nennt in einem anderen, an wen ein Memo
+geht. Eine Sprache, die dafür zwei Wörter braucht, fügt eine zweite Meldung mit einem `<comment>` hinzu, der die Stelle
+nennt: `<tag>` für die Bezeichnung eines Tags, `<tag>/<attribut>` für die eines Attributs und
+`<tag>/<attribut>/<option>` für die einer Option. Sie gilt dort; überall sonst gilt die Meldung ohne Kommentar.
+
+```xml
+<message>
+    <source>To</source>
+    <comment>memo_header/to</comment>
+    <translation>An</translation>
+</message>
+```
 
 **Sie haben einen eigenen Katalog.** Die Übersetzungen stehen in `share/translations-customtags/<locale>/translation.ts`,
 eine Datei je Sprache der Administration (dieselben Locale-Codes wie in `share/translations/`), nie im Katalog der

@@ -48,12 +48,15 @@ class expCustomTagTranslations
     public static $locale = null;
 
     /**
-     * The translation of a custom tag string in the current locale; the source when there is none.
+     * The translation of a custom tag string in the current locale; the source when there is none. One English word can
+     * need two translations ("To" of a date range and of a memo): a catalogue message with a <comment> naming the place,
+     * <tag>, <tag>/<attribute> or <tag>/<attribute>/<option>, wins over the message without one.
      *
      * @param string $source the English text from content.ini
+     * @param string|null $comment the place the text is used in
      * @return string
      */
-    public static function tr( $source )
+    public static function tr( $source, $comment = null )
     {
         $source = (string)$source;
         if ( $source === '' )
@@ -61,12 +64,12 @@ class expCustomTagTranslations
         $locale = self::locale();
         if ( $locale !== null && $locale !== 'eng-GB' )
         {
-            $translation = self::lookup( self::CONTEXT, $source, null, $locale );
+            $translation = self::lookup( self::CONTEXT, $source, $comment, $locale );
             if ( $translation !== null )
                 return $translation;
         }
         if ( self::$locale === null && class_exists( 'ezpI18n' ) && class_exists( 'eZINI' ) )
-            return ezpI18n::tr( self::CONTEXT, $source );
+            return ezpI18n::tr( self::CONTEXT, $source, $comment );
         return $source;
     }
 

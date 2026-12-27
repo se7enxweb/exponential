@@ -112,7 +112,7 @@ What each type accepts and gives the template:
 | `node`, `image` | a node id (positive integer) | int | the id |
 | `select` | one of the options (exact) | string | escaped |
 | `boolean` | `true`, `false`, `1`, `0`, `yes`, `no`, `on`, `off` | bool | `1` or empty |
-| `date` | `YYYY-MM-DD` within min/max | `hash( iso, timestamp )` | the ISO date |
+| `date` | `YYYY-MM-DD` within min/max | `hash( iso, timestamp )`; the timestamp is the start of the day in the site's time zone, so `l10n` prints the day entered | the ISO date |
 | `html` | any HTML (only stored by `customtag/trusted` users, and only in a `Trusted=true` tag) | string | raw in a trusted tag, escaped otherwise |
 
 An invalid stored value renders as the default (or empty) and is listed in `$customtag.errors`; storing a new or
@@ -235,6 +235,22 @@ database connection (the render test has none).
 `Label`, `Description`, `AttributeLabel[]` and `AttributeOptionLabel[]` are English source strings in the context
 `content/customtags`. Write them so a machine draft and a glossary check can translate them: short, literal, no idioms.
 The same text in many tags (`Title`, `Heading`) is one message, translated once.
+
+An option without `AttributeOptionLabel[]` is shown as its value in words (`not_print`: `Not print`), and that text is
+looked up in the same context.
+
+**One text, two meanings.** `To` ends a date range in one tag and names the reader of a memo in another. A language
+that needs two words for it adds a second message with a `<comment>` that names the place: `<tag>` for a tag's label,
+`<tag>/<attribute>` for an attribute's and `<tag>/<attribute>/<option>` for an option's. It wins there; the message
+without a comment is used everywhere else.
+
+```xml
+<message>
+    <source>To</source>
+    <comment>memo_header/to</comment>
+    <translation>An</translation>
+</message>
+```
 
 **Their catalogue is separate.** The translations live in `share/translations-customtags/<locale>/translation.ts`, one
 file per administration language (the same locale codes as `share/translations/`), never in the administration's

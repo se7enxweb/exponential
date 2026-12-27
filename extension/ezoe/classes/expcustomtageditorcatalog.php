@@ -93,7 +93,7 @@ class expCustomTagEditorCatalog
             $tag = array(
                 'name' => $name,
                 'library' => (bool)$library,
-                'label' => $library ? call_user_func( $translate, $library->label() ) : (string)$definition['title'],
+                'label' => $library ? call_user_func( $translate, $library->label(), $library->name() ) : (string)$definition['title'],
                 'description' => $library && (string)$library->get( 'description' ) !== '' ? call_user_func( $translate, $library->get( 'description' ) ) : '',
                 'family' => $library ? (string)$library->get( 'family', 'general' ) : 'general',
                 'icon' => self::iconName( $library ? (string)$library->get( 'icon', '' ) : '' ),
@@ -181,7 +181,7 @@ class expCustomTagEditorCatalog
             $attribute['type'] = $typed->type;
             // a Name of ezoe_attributes.ini wins; else the typed label, translated
             if ( $attribute['label'] === $typed->label || $attribute['label'] === ucfirst( $name ) )
-                $attribute['label'] = call_user_func( $translate, $typed->label !== '' ? $typed->label : self::humanize( $name ) );
+                $attribute['label'] = call_user_func( $translate, $typed->label !== '' ? $typed->label : self::humanize( $name ), $typed->translationComment() );
             $attribute['required'] = $attribute['required'] || $typed->required;
             if ( $typed->default !== null )
                 $attribute['default'] = (string)$typed->default;
@@ -199,7 +199,7 @@ class expCustomTagEditorCatalog
                 {
                     $attribute['options'][] = array(
                         'value' => (string)$option,
-                        'label' => call_user_func( $translate, isset( $labels[$option] ) && $labels[$option] !== '' ? $labels[$option] : self::humanize( $option ) ),
+                        'label' => call_user_func( $translate, isset( $labels[$option] ) && $labels[$option] !== '' ? $labels[$option] : self::humanize( $option ), $typed->translationComment( $option ) ),
                     );
                 }
             }
@@ -232,13 +232,14 @@ class expCustomTagEditorCatalog
 
     /**
      * @param string $text English source text
+     * @param string|null $comment the place the text is used in (expCustomTagTranslations::tr())
      * @return string the translation in content/customtags
      */
-    public static function translate( $text )
+    public static function translate( $text, $comment = null )
     {
         if ( class_exists( 'expCustomTagTranslations' ) )
-            return expCustomTagTranslations::tr( $text );
-        return class_exists( 'ezpI18n' ) ? ezpI18n::tr( self::CONTEXT, $text ) : $text;
+            return expCustomTagTranslations::tr( $text, $comment );
+        return class_exists( 'ezpI18n' ) ? ezpI18n::tr( self::CONTEXT, $text, $comment ) : $text;
     }
 
     /**
