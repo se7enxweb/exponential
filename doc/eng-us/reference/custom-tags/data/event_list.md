@@ -21,6 +21,7 @@ Lists the events stored below a folder, such as the dates of a calendar, newest 
 | `limit` | Number of items | number | default `5`; 1–50 |
 | `layout` | Layout | select | default `list`; `list` (List), `compact` (Compact list), `cards` (Cards), `table` (Table) |
 | `show_intro` | Show the introduction | boolean | default `false` |
+| `classes` | Content classes | text | –300 |
 
 ## Example
 

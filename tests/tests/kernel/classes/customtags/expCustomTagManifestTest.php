@@ -167,4 +167,34 @@ class expCustomTagManifestTest extends PHPUnit\Framework\TestCase
         unlink( $file );
         $this->assertSame( array( 'raw_html' => 'trusted: no raw HTML on Platform', 'map' => 'needs the Platform map widget' ), $exceptions );
     }
+
+    /** An attribute a template reads but its tag does not declare is always empty: no editor can set it. */
+    public function testTemplatesReadOnlyDeclaredAttributes()
+    {
+        $root = dirname( __DIR__, 5 );
+        $manifest = json_decode( file_get_contents( $root . '/share/customtags/manifest.json' ), true );
+        $declared = array();
+        foreach ( $manifest['tags'] as $key => $tag )
+        {
+            $names = array();
+            foreach ( $tag['attributes'] as $id => $attribute )
+                $names[] = isset( $attribute['name'] ) ? $attribute['name'] : $id;
+            $declared[isset( $tag['name'] ) ? $tag['name'] : $key] = $names;
+        }
+        $directory = $root . '/design/standard/templates/content/datatype/view/ezxmltags';
+        $checked = 0;
+        $undeclared = array();
+        foreach ( array_merge( glob( $directory . '/*.tpl' ), glob( $directory . '/*/*.tpl' ) ) as $file )
+        {
+            $name = basename( $file, '.tpl' );
+            if ( !isset( $declared[$name] ) )
+                continue;
+            $checked++;
+            preg_match_all( '/\$customtag\.value\.([a-z0-9_]+)/', file_get_contents( $file ), $m );
+            foreach ( array_diff( array_unique( $m[1] ), $declared[$name] ) as $attribute )
+                $undeclared[] = substr( $file, strlen( $directory ) + 1 ) . ': ' . $attribute;
+        }
+        $this->assertGreaterThan( 900, $checked );
+        $this->assertSame( array(), $undeclared );
+    }
 }

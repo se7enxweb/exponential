@@ -25,6 +25,7 @@ Präsentationsfolien, als Bilder in einen Ordner exportiert, einzeln mit Folienn
 | `folder` | Bilderordner | Knoten | ja |  |  |
 | `title` | Titel | Text | ja |  | höchstens 200 Zeichen |
 | `file` | Datei | Knoten | nein |  |  |
+| `limit` | Anzahl der Einträge | Zahl | nein | `100` | 1 - 100 |
 
 ## Beispiel
 

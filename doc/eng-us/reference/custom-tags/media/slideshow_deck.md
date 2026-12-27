@@ -25,6 +25,7 @@ Presentation slides, exported as images into a folder, shown one at a time with 
 | `folder` | Image folder | node | yes |  |  |
 | `title` | Title | text | yes |  | at most 200 characters |
 | `file` | File | node | no |  |  |
+| `limit` | Number of items | number | no | `100` | 1 - 100 |
 
 ## Example
 

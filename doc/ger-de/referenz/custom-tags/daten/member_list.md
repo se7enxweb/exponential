@@ -20,6 +20,7 @@ Listet die Mitglieder einer Benutzergruppe namentlich, etwa die Redaktion oder e
 | `node` | Benutzergruppe | Knoten | Pflicht |
 | `limit` | Anzahl der Einträge | Zahl | Vorgabe `20`; 1–200 |
 | `layout` | Darstellung | Auswahl | Vorgabe `list`; `list` (Liste), `compact` (Kompakte Liste), `cards` (Karten), `table` (Tabelle) |
+| `classes` | Inhaltsklassen | Text | –300 |
 
 ## Beispiel
 

@@ -19,6 +19,7 @@ Listet die Kommentare unter einer Seite, älteste zuerst, mit Autor und Datum.
 | `title` | Titel | Text | –200 |
 | `node` | Seite | Knoten | Pflicht |
 | `limit` | Anzahl der Einträge | Zahl | Vorgabe `20`; 1–200 |
+| `classes` | Inhaltsklassen | Text | –300 |
 
 ## Beispiel
 

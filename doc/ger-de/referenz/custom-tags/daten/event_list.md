@@ -21,6 +21,7 @@ Listet die Veranstaltungen unter einem Ordner, etwa die Termine eines Kalenders,
 | `limit` | Anzahl der Einträge | Zahl | Vorgabe `5`; 1–50 |
 | `layout` | Darstellung | Auswahl | Vorgabe `list`; `list` (Liste), `compact` (Kompakte Liste), `cards` (Karten), `table` (Tabelle) |
 | `show_intro` | Einleitung zeigen | Ja/Nein | Vorgabe `false` |
+| `classes` | Inhaltsklassen | Text | –300 |
 
 ## Beispiel
 
