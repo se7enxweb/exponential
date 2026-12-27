@@ -12,7 +12,7 @@ Label=Command synopsis
 Description=The syntax of a command with its options and arguments.
 Family=layout
 Since=6.0.15
-Icon=synopsis
+Icon=terminal
 CustomAttributes[]
 CustomAttributes[]=command
 AttributeType[command]=text

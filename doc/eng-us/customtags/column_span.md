@@ -12,7 +12,7 @@ Label=Span all columns
 Description=A block inside text columns that runs across all of them, such as an intermediate heading.
 Family=layout
 Since=6.0.15
-Icon=span
+Icon=layout-three-columns
 CustomAttributes[]
 Contains=block
 StyleSheets[]

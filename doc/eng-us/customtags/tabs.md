@@ -12,7 +12,7 @@ Label=Tabs
 Description=Panels of content of which the reader sees one at a time, chosen by tabs.
 Family=layout
 Since=6.0.15
-Icon=tabs
+Icon=segmented-nav
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=label

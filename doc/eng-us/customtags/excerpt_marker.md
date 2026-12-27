@@ -12,7 +12,7 @@ Label=Excerpt
 Description=Marks the passage that lists and teasers show as the excerpt of the page.
 Family=layout
 Since=6.0.15
-Icon=excerpt
+Icon=crop
 CustomAttributes[]
 Contains=block
 StyleSheets[]

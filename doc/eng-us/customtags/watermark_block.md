@@ -12,7 +12,7 @@ Label=Watermark
 Description=Shows a word such as "Draft" or "Sample" faintly behind a block.
 Family=layout
 Since=6.0.15
-Icon=watermark
+Icon=droplet-half
 CustomAttributes[]
 CustomAttributes[]=word
 AttributeType[word]=select

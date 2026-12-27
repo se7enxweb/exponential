@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | ja |
 | Im Satz (inline) | nein |
 | Inhalt | `inline` |
-| Symbol | `campaign` |
+| Symbol | `megaphone` |
 | Skript | `customtags/exp-dismiss.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/promo_bar.tpl`), print, feed, api |
 

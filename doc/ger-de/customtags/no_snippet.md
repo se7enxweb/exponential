@@ -12,7 +12,7 @@ Label=Keep out of search snippets
 Description=A passage that search engines may index but must not quote in their result snippets.
 Family=layout
 Since=6.0.15
-Icon=no-snippet
+Icon=slash-circle
 CustomAttributes[]
 Contains=block
 StyleSheets[]

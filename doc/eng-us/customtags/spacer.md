@@ -12,7 +12,7 @@ Label=Spacer
 Description=Empty vertical space between two blocks.
 Family=layout
 Since=6.0.15
-Icon=spacer
+Icon=arrows-vertical
 CustomAttributes[]
 CustomAttributes[]=size
 AttributeType[size]=select

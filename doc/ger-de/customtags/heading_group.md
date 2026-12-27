@@ -12,7 +12,7 @@ Label=Heading group
 Description=A heading kept together with its tagline or alternative title.
 Family=layout
 Since=6.0.15
-Icon=hgroup
+Icon=type-h1
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=tagline

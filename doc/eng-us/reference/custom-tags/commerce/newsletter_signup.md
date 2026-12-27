@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | no |
 | Contains | `block` |
-| Icon | `mail` |
+| Icon | `envelope` |
 | Outputs | web, e-mail (`email/newsletter_signup.tpl`), print, feed, api |
 
 ## Attributes

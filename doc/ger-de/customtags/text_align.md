@@ -12,7 +12,7 @@ Label=Text alignment
 Description=Aligns a passage to the start, center, end or both edges.
 Family=layout
 Since=6.0.15
-Icon=align
+Icon=text-center
 CustomAttributes[]
 CustomAttributes[]=alignment
 AttributeType[alignment]=select

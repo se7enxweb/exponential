@@ -12,7 +12,7 @@ Label=Signature line
 Description=A blank line for a handwritten signature on printouts, with a caption below.
 Family=layout
 Since=6.0.15
-Icon=sign-line
+Icon=vector-pen
 CustomAttributes[]
 CustomAttributes[]=caption
 AttributeType[caption]=text

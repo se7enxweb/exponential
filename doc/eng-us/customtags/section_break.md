@@ -12,7 +12,7 @@ Label=Section break
 Description=A decorative break, such as three asterisks, that marks a change of scene or topic.
 Family=layout
 Since=6.0.15
-Icon=asterism
+Icon=asterisk
 CustomAttributes[]
 CustomAttributes[]=symbol
 AttributeType[symbol]=select

@@ -12,7 +12,7 @@ Label=End text flow
 Description=Ends the flow of text around a floated box, so the next block starts below it.
 Family=layout
 Since=6.0.15
-Icon=clear
+Icon=distribute-vertical
 Aliases[]
 Aliases[]=Umfliessen_beenden
 CustomAttributes[]

@@ -12,7 +12,7 @@ Label=Footnote list
 Description=The place where the footnotes of the text are listed.
 Family=layout
 Since=6.0.15
-Icon=footnotes
+Icon=list-ol
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

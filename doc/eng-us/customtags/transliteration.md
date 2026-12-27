@@ -12,7 +12,7 @@ Label=Transliteration
 Description=A word in Latin letters that comes from another script, with that script's language.
 Family=layout
 Since=6.0.15
-Icon=transliterate
+Icon=alphabet-uppercase
 CustomAttributes[]
 CustomAttributes[]=lang
 AttributeType[lang]=text

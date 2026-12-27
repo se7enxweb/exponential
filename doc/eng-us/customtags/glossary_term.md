@@ -12,7 +12,7 @@ Label=Defined term
 Description=The place where a term is defined, with a short definition for readers and search engines.
 Family=layout
 Since=6.0.15
-Icon=term
+Icon=journal-text
 CustomAttributes[]
 CustomAttributes[]=definition
 CustomAttributes[]=url

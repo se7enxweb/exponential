@@ -12,7 +12,7 @@ Label=Line break
 Description=Forces a line break inside a paragraph.
 Family=layout
 Since=6.0.15
-Icon=line-break
+Icon=arrow-return-left
 Aliases[]
 Aliases[]=Zeilenumbruch_erzwingen
 CustomAttributes[]

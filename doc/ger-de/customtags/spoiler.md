@@ -12,7 +12,7 @@ Label=Spoiler
 Description=Hides a plot twist or answer until the reader chooses to reveal it.
 Family=layout
 Since=6.0.15
-Icon=spoiler
+Icon=eye-slash
 CustomAttributes[]
 Contains=inline
 JavaScript[]

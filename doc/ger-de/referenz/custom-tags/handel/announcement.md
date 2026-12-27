@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `new_releases` |
+| Symbol | `stars` |
 | Ausgaben | web, e-mail, print, feed, api |
 
 ## Attribute

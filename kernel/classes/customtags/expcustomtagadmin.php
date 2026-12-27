@@ -489,8 +489,7 @@ class expCustomTagAdmin
     }
 
     /**
-     * The value of each attribute for a preview: the value given when it is valid, else the default, else a
-     * sample of its type.
+     * The value of each attribute for a preview: the value given when it is valid, else its sample (sampleOf()).
      *
      * @param expCustomTagDefinition $definition
      * @param array $given attribute name => value (from the preview form)
@@ -518,21 +517,46 @@ class expCustomTagAdmin
     }
 
     /**
-     * A valid value of an attribute: its default, else a sample of its type.
+     * The value of an attribute in a preview: its AttributeExample, else its default, else a sample of its type. An
+     * optional address, node or image stays empty, and so does an optional attribute whose sample would not be valid.
      *
      * @param expCustomTagAttribute $attribute
      * @return string
      */
     public static function sampleOf( expCustomTagAttribute $attribute )
     {
-        if ( $attribute->default !== null && $attribute->default !== '' )
-            return (string)$attribute->default;
+        $candidates = array();
+        if ( $attribute->example !== null )
+        {
+            if ( $attribute->example === '' && !$attribute->required )
+                return '';
+            $candidates[] = $attribute->type === 'date' && preg_match( '/^[+-]\d+ (day|week|month|year)s?$/', $attribute->example )
+                ? date( 'Y-m-d', strtotime( $attribute->example ) ) : $attribute->example;
+        }
+        if ( $attribute->default !== null )
+            $candidates[] = (string)$attribute->default;
+        if ( $attribute->required || !in_array( $attribute->type, array( 'url', 'node', 'image' ), true ) )
+            $candidates[] = self::sampleOfType( $attribute );
+        foreach ( $candidates as $value )
+        {
+            if ( $value !== '' && $attribute->validate( $value ) === null )
+                return $value;
+        }
+        return $attribute->required ? (string)end( $candidates ) : '';
+    }
+
+    /**
+     * @param expCustomTagAttribute $attribute
+     * @return string
+     */
+    protected static function sampleOfType( expCustomTagAttribute $attribute )
+    {
         switch ( $attribute->type )
         {
             case 'number': return $attribute->min !== null ? (string)$attribute->min : '1';
-            case 'url': return 'https://youtu.be/dQw4w9WgXcQ';
+            case 'url': return 'https://www.example.org/';
             case 'color': $tokens = expCustomTagAttribute::colorTokens(); return $tokens ? (string)$tokens[0] : 'accent';
-            case 'node': case 'image': return '2';
+            case 'node': case 'image': return (string)expCustomTagSample::NODE_ID;
             case 'select': return $attribute->options ? (string)$attribute->options[0] : '';
             case 'boolean': return 'true';
             case 'date': return date( 'Y-m-d' );
@@ -573,7 +597,7 @@ class expCustomTagAdmin
     }
 
     /**
-     * The HTML of a sample text in one output, with this request's templates.
+     * The HTML of a sample text in one output, with this request's templates and the samples of expCustomTagSample.
      *
      * @param string $xml sampleXml()
      * @param string $context web, email, print, feed or api
@@ -581,9 +605,11 @@ class expCustomTagAdmin
      */
     public static function render( $xml, $context = 'web' )
     {
-        return (string)expCustomTagContext::run( $context, function () use ( $xml ) {
-            $handler = new eZXHTMLXMLOutput( $xml, false );
-            return (string)$handler->outputText();
+        return (string)expCustomTagSample::run( function () use ( $xml, $context ) {
+            return expCustomTagContext::run( $context, function () use ( $xml ) {
+                $handler = new eZXHTMLXMLOutput( $xml, false );
+                return (string)$handler->outputText();
+            } );
         } );
     }
 }

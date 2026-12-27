@@ -127,6 +127,14 @@ textarea.exp-cte__input { padding: var( --a4-space-2, .5rem ); resize: vertical;
     font-weight: var( --a4-weight-bold, 700 );
 }
 .exp-cte__icon img { max-width: 1.4rem; max-height: 1.4rem; }
+.exp-cte__glyph {
+    width: 1.2rem;
+    height: 1.2rem;
+    background-color: currentColor;
+    -webkit-mask: var( --exp-cte-glyph ) center / contain no-repeat;
+    mask: var( --exp-cte-glyph ) center / contain no-repeat;
+    forced-color-adjust: none;
+}
 .exp-cte__item-text,
 .exp-cte__node-text { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .exp-cte__item-label { font-weight: var( --a4-weight-medium, 500 ); }

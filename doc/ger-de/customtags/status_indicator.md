@@ -12,7 +12,7 @@ Label=Status indicator
 Description=A colored dot with a word for a state, such as online, busy or offline.
 Family=layout
 Since=6.0.15
-Icon=status
+Icon=circle-half
 CustomAttributes[]
 CustomAttributes[]=state
 AttributeType[state]=select

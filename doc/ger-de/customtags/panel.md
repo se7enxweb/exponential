@@ -12,7 +12,7 @@ Label=Panel
 Description=A framed box that groups related content.
 Family=layout
 Since=6.0.15
-Icon=panel
+Icon=window
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=title

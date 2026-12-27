@@ -12,7 +12,7 @@ Label=Update
 Description=A dated notice that the text was updated, with what changed.
 Family=layout
 Since=6.0.15
-Icon=update
+Icon=arrow-clockwise
 CustomAttributes[]
 CustomAttributes[]=date
 AttributeType[date]=date

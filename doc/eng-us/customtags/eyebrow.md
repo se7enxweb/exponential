@@ -12,7 +12,7 @@ Label=Eyebrow
 Description=A short label above a heading that names the topic or section, also called a kicker.
 Family=layout
 Since=6.0.15
-Icon=eyebrow
+Icon=type
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

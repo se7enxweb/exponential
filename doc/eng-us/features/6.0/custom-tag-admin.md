@@ -47,6 +47,12 @@ for `select` and `boolean`, a number field, a date field, a text field) and the 
 each change both frames show the new values. A value the attribute refuses is replaced by a valid sample, and the
 frame names the attribute and the reason. Nothing is stored.
 
+The samples are the tag's `AttributeExample[]` values, else its defaults, else a value of the type; an optional address,
+node or image without an example stays empty. Node 2, the content root, stands for a sample picture or file, `www.example.org` addresses
+of the data tags for sample rows, and a list that finds no content on the site shows three sample items. No sample is
+read from another server. The preview of the online editor uses the same samples for required attributes that have no
+value yet.
+
 Without JavaScript the button "Show the preview" sends the form to the light frame. The frame's own address is
 `customtag/preview/<tag>/(siteaccess)/<siteaccess>/(theme)/dark`; it accepts the fields `Attributes[<name>]` and
 `Text` by POST.

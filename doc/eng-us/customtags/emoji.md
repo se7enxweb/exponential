@@ -12,7 +12,7 @@ Label=Emoji
 Description=An emoji or symbol with a text alternative that screen readers announce instead of the character.
 Family=layout
 Since=6.0.15
-Icon=emoji
+Icon=emoji-smile
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

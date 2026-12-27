@@ -12,7 +12,7 @@ Label=Grid cell
 Description=A cell of a grid that can span several columns or rows.
 Family=layout
 Since=6.0.15
-Icon=grid-cell
+Icon=grid-1x2
 CustomAttributes[]
 CustomAttributes[]=span
 CustomAttributes[]=row_span

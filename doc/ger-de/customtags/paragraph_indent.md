@@ -12,7 +12,7 @@ Label=Paragraph indents
 Description=Book-style first-line indents or hanging indents for the paragraphs of a passage.
 Family=layout
 Since=6.0.15
-Icon=indent-first
+Icon=text-indent-left
 CustomAttributes[]
 CustomAttributes[]=style
 AttributeType[style]=select

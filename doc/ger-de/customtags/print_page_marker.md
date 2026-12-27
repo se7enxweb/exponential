@@ -12,7 +12,7 @@ Label=Print page marker
 Description=Marks where a page of the printed edition begins, so readers can cite page numbers.
 Family=layout
 Since=6.0.15
-Icon=page-number
+Icon=file-earmark
 CustomAttributes[]
 CustomAttributes[]=page
 AttributeType[page]=text

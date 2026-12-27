@@ -7,6 +7,7 @@
 {if is_set( $show_intro )|not}{def $show_intro=false()}{/if}
 {if is_set( $show_author )|not}{def $show_author=false()}{/if}
 {if is_set( $date_field )|not}{def $date_field='published'}{/if}
+{if $nodes|count|eq( 0 )}{set $nodes=fetch( 'customtag', 'sample', hash( 'kind', 'nodes' ) )}{/if}
 {if $nodes|count|eq( 0 )}
 <p class="exp-tag-data__empty">{'Nothing to show yet.'|i18n( 'content/customtags' )}</p>
 {elseif $layout|eq( 'table' )}

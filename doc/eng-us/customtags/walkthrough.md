@@ -12,7 +12,7 @@ Label=Walkthrough
 Description=Steps shown one at a time with previous and next buttons, for guided tasks.
 Family=layout
 Since=6.0.15
-Icon=walkthrough
+Icon=signpost-split
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

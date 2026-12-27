@@ -12,7 +12,7 @@ Label=Preformatted text
 Description=Text whose spaces and line breaks are kept exactly, such as text art or aligned columns.
 Family=layout
 Since=6.0.15
-Icon=preformatted
+Icon=textarea-t
 CustomAttributes[]
 CustomAttributes[]=description
 AttributeType[description]=text

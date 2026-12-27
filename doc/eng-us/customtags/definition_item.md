@@ -12,7 +12,7 @@ Label=Definition
 Description=One term and its explanation in a definition list.
 Family=layout
 Since=6.0.15
-Icon=definition
+Icon=journal-text
 CustomAttributes[]
 CustomAttributes[]=term
 AttributeType[term]=text

@@ -12,7 +12,7 @@ Label=Informal heading
 Description=A heading-like line that structures a passage but stays out of the table of contents.
 Family=layout
 Since=6.0.15
-Icon=rubric
+Icon=type-h3
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

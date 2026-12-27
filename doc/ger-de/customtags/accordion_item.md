@@ -12,7 +12,7 @@ Label=Accordion item
 Description=One collapsible item of an accordion.
 Family=layout
 Since=6.0.15
-Icon=accordion-item
+Icon=menu-button
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=open

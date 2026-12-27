@@ -12,7 +12,7 @@ Label=Margin number
 Description=A paragraph number in the margin, as in commentaries and legal texts, that others can cite.
 Family=layout
 Since=6.0.15
-Icon=margin-number
+Icon=layout-sidebar
 CustomAttributes[]
 CustomAttributes[]=number
 AttributeType[number]=text

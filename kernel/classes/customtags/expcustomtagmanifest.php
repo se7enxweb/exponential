@@ -108,6 +108,7 @@ class expCustomTagManifest
         {
             $attribute = new expCustomTagAttribute( $name, (array)$spec );
             $form = $attribute->toArray();
+            unset( $form['example'] );   // for the previews of this kernel, not part of the tag's contract
             foreach ( array( 'min', 'max' ) as $bound )
             {
                 // whole numbers as integers, so the JSON reads back to the same value

@@ -12,7 +12,7 @@ Label=Gloss
 Description=A word followed by its meaning in quotation marks, as in language teaching.
 Family=layout
 Since=6.0.15
-Icon=gloss
+Icon=chat-left-text
 CustomAttributes[]
 CustomAttributes[]=meaning
 AttributeType[meaning]=text

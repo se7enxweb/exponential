@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `phone_callback` |
+| Symbol | `telephone-inbound` |
 | Ausgaben | web, e-mail, print, feed, api |
 
 ## Attribute

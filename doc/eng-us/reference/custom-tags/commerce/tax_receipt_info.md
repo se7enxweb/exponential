@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `inline` |
-| Icon | `receipt_long` |
+| Icon | `receipt` |
 | Outputs | web, e-mail, print, feed, api |
 
 ## Attributes

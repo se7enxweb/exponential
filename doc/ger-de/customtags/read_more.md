@@ -12,7 +12,7 @@ Label=Read more
 Description=Shows the first lines of a long passage and the rest after the reader asks for it.
 Family=layout
 Since=6.0.15
-Icon=read-more
+Icon=arrow-right-circle
 CustomAttributes[]
 CustomAttributes[]=lines
 CustomAttributes[]=label

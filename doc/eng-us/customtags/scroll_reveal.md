@@ -12,7 +12,7 @@ Label=Scroll reveal
 Description=Fades or slides a block into view as the reader scrolls to it, unless the reader prefers less motion.
 Family=layout
 Since=6.0.15
-Icon=reveal
+Icon=eye
 CustomAttributes[]
 CustomAttributes[]=effect
 AttributeType[effect]=select

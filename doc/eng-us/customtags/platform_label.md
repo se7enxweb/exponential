@@ -12,7 +12,7 @@ Label=Platform label
 Description=Says on which system a passage applies, such as Linux, Windows or macOS.
 Family=layout
 Since=6.0.15
-Icon=platform
+Icon=laptop
 CustomAttributes[]
 CustomAttributes[]=platform
 AttributeType[platform]=text

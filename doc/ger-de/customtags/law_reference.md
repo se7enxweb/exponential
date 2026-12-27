@@ -12,7 +12,7 @@ Label=Law reference
 Description=A reference to a statute or regulation, such as § 5 (2) TMG, optionally linked to its text.
 Family=layout
 Since=6.0.15
-Icon=law
+Icon=bank
 CustomAttributes[]
 CustomAttributes[]=url
 AttributeType[url]=text

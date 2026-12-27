@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `description` |
+| Icon | `file-earmark-text` |
 | Outputs | web, e-mail (`email/promotion_terms.tpl`), print, feed, api |
 
 ## Attributes

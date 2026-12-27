@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `rocket_launch` |
+| Icon | `rocket-takeoff` |
 | Script | `customtags/exp-countdown.js` (enhancement only, works without) |
 | Outputs | web, e-mail (`email/launch_countdown.tpl`), print, feed, api |
 

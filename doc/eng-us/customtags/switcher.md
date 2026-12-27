@@ -12,7 +12,7 @@ Label=Switcher
 Description=Equal parts in one row that switch to one column below a chosen width.
 Family=layout
 Since=6.0.15
-Icon=switcher
+Icon=toggles
 CustomAttributes[]
 CustomAttributes[]=threshold
 AttributeType[threshold]=select

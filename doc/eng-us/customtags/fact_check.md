@@ -12,7 +12,7 @@ Label=Fact check
 Description=Checks a claim and states the verdict, with schema.org ClaimReview data.
 Family=layout
 Since=6.0.15
-Icon=fact-check
+Icon=patch-check
 CustomAttributes[]
 CustomAttributes[]=claim
 CustomAttributes[]=rating

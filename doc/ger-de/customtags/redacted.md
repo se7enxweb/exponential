@@ -12,7 +12,7 @@ Label=Redacted text
 Description=A blacked-out gap that shows where text was withheld.
 Family=layout
 Since=6.0.15
-Icon=redact
+Icon=eraser
 CustomAttributes[]
 CustomAttributes[]=length
 CustomAttributes[]=reason

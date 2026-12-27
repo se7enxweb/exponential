@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `lock_open` |
+| Symbol | `unlock` |
 | Skript | `customtags/exp-copy-text.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/pre_sale_access.tpl`), print, feed, api |
 

@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `directions_car` |
+| Symbol | `car-front` |
 | schema.org | `Car` (brand ← make, model ← model, vehicleModelDate ← year, image ← image, url ← url) |
 | Ausgaben | web, e-mail, print, feed, api |
 

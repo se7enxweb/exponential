@@ -12,6 +12,7 @@ Label=Callout
 Description=A highlighted note that draws attention to a tip, a warning or other information.
 Family=layout
 Since=6.0.15
+Icon=info-circle
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=variant

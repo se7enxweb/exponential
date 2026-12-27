@@ -12,7 +12,7 @@ Label=Content warning
 Description=Hides distressing content behind a warning that the reader opens deliberately.
 Family=layout
 Since=6.0.15
-Icon=warning-eye
+Icon=eye-slash
 CustomAttributes[]
 CustomAttributes[]=topic
 AttributeType[topic]=text

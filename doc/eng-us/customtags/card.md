@@ -12,7 +12,7 @@ Label=Card
 Description=A self-contained card with a heading and text, optionally linked as a whole.
 Family=layout
 Since=6.0.15
-Icon=card
+Icon=card-text
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=title

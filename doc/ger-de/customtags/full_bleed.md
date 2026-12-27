@@ -12,7 +12,7 @@ Label=Full-width band
 Description=A band that runs across the full width of the window, outside the text column.
 Family=layout
 Since=6.0.15
-Icon=full-width
+Icon=arrows-fullscreen
 CustomAttributes[]
 CustomAttributes[]=background
 AttributeType[background]=select

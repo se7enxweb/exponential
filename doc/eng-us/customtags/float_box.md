@@ -12,7 +12,7 @@ Label=Float box
 Description=A box beside which the following text flows, on the left or the right.
 Family=layout
 Since=6.0.15
-Icon=float
+Icon=layout-text-sidebar
 CustomAttributes[]
 CustomAttributes[]=side
 CustomAttributes[]=width

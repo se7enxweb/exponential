@@ -12,7 +12,7 @@ Label=Column
 Description=One column of a columns layout.
 Family=layout
 Since=6.0.15
-Icon=column
+Icon=layout-split
 CustomAttributes[]
 CustomAttributes[]=alignment
 AttributeType[alignment]=select

@@ -12,7 +12,7 @@ Label=Parallel text
 Description=An original and its translation side by side, passage by passage.
 Family=layout
 Since=6.0.15
-Icon=parallel
+Icon=layout-split
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

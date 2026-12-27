@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `nutrition` |
+| Symbol | `egg-fried` |
 | schema.org | `NutritionInformation` (servingSize ← serving) |
 | Ausgaben | web, e-mail, print, feed, api |
 

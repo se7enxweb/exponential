@@ -12,7 +12,7 @@ Label=Marker list item
 Description=One item of a marker list.
 Family=layout
 Since=6.0.15
-Icon=list-item
+Icon=dot
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

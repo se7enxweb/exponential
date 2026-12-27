@@ -12,7 +12,7 @@ Label=Ranked item
 Description=One item of a ranked list, with its own heading.
 Family=layout
 Since=6.0.15
-Icon=ranking-item
+Icon=award
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

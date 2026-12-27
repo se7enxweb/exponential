@@ -12,7 +12,7 @@ Label=Pull quote
 Description=A striking sentence from the text, repeated in large type to catch the eye.
 Family=layout
 Since=6.0.15
-Icon=pull-quote
+Icon=chat-square-quote
 CustomAttributes[]
 CustomAttributes[]=author
 CustomAttributes[]=alignment

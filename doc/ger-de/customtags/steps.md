@@ -12,7 +12,7 @@ Label=Steps
 Description=Numbered instructions that the reader follows in order.
 Family=layout
 Since=6.0.15
-Icon=steps
+Icon=list-ol
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=title

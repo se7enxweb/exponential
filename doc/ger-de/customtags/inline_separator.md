@@ -12,7 +12,7 @@ Label=Inline separator
 Description=A small separator between items on one line, such as a middle dot.
 Family=layout
 Since=6.0.15
-Icon=separator-dot
+Icon=dot
 CustomAttributes[]
 CustomAttributes[]=symbol
 AttributeType[symbol]=select

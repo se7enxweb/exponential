@@ -49,6 +49,12 @@ Feld pro Attribut (eine Auswahl für `select` und `boolean`, ein Zahlenfeld, ein
 im Tag. Kurz nach jeder Änderung zeigen beide Rahmen die neuen Werte. Einen Wert, den das Attribut ablehnt, ersetzt
 ein gültiges Beispiel, und der Rahmen nennt Attribut und Grund. Nichts wird gespeichert.
 
+Die Beispiele sind die Werte aus `AttributeExample[]` des Tags, sonst seine Standardwerte, sonst ein Wert des Typs;
+eine optionale Adresse, ein Knoten oder ein Bild ohne Beispiel bleibt leer. Knoten 2, die Inhaltswurzel, steht für ein Beispielbild oder
+eine Beispieldatei, die Adressen von `www.example.org` in den Daten-Tags stehen für Beispielzeilen, und eine Liste, die
+auf der Website keinen Inhalt findet, zeigt drei Beispieleinträge. Kein Beispiel wird von einem anderen Server gelesen.
+Die Vorschau des Online-Editors verwendet dieselben Beispiele für Pflichtattribute, die noch keinen Wert haben.
+
 Ohne JavaScript schickt die Schaltfläche „Vorschau zeigen“ das Formular an den hellen Rahmen. Die Adresse des Rahmens
 ist `customtag/preview/<tag>/(siteaccess)/<siteaccess>/(theme)/dark`; sie nimmt die Felder `Attributes[<name>]` und
 `Text` per POST an.

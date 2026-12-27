@@ -12,7 +12,7 @@ Label=Margin heading
 Description=A short heading set in the margin beside its passage, as in reports and legal texts.
 Family=layout
 Since=6.0.15
-Icon=margin-heading
+Icon=layout-sidebar
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

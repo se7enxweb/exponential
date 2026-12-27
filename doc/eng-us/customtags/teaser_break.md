@@ -12,7 +12,7 @@ Label=Teaser break
 Description=Marks where the teaser of the text ends in lists and overviews.
 Family=layout
 Since=6.0.15
-Icon=more
+Icon=three-dots
 CustomAttributes[]
 Contains=none
 StyleSheets[]

@@ -12,7 +12,7 @@ Label=Myth and fact
 Description=States a common mistaken belief and corrects it with the facts.
 Family=layout
 Since=6.0.15
-Icon=myth
+Icon=question-diamond
 CustomAttributes[]
 CustomAttributes[]=myth
 AttributeType[myth]=text

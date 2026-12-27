@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `timer` |
+| Symbol | `stopwatch` |
 | Skript | `customtags/exp-countdown.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/flash_sale_countdown.tpl`), print, feed, api |
 

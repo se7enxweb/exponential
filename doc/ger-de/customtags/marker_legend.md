@@ -12,7 +12,7 @@ Label=Marker legend
 Description=Explains the numbered markers of a picture or code example, one line per number.
 Family=layout
 Since=6.0.15
-Icon=legend
+Icon=palette
 CustomAttributes[]
 Contains=block
 StyleSheets[]

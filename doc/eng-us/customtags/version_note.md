@@ -12,7 +12,7 @@ Label=Version note
 Description=Marks in which version something was added, changed, deprecated or removed.
 Family=layout
 Since=6.0.15
-Icon=version
+Icon=git
 CustomAttributes[]
 CustomAttributes[]=version
 CustomAttributes[]=change

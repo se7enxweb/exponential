@@ -12,7 +12,7 @@ Label=Editor's note
 Description=A note from the editors about the text, its context or how it was made.
 Family=layout
 Since=6.0.15
-Icon=editor-note
+Icon=pencil-square
 CustomAttributes[]
 CustomAttributes[]=author
 CustomAttributes[]=date

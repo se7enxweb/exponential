@@ -12,7 +12,7 @@ Label=Series note
 Description=Says that the text is part of a series, which part it is and links to the series.
 Family=layout
 Since=6.0.15
-Icon=series
+Icon=collection
 CustomAttributes[]
 CustomAttributes[]=series
 CustomAttributes[]=part

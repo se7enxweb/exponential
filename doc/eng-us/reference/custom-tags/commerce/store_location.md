@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `store` |
+| Icon | `geo-alt` |
 | schema.org | `Store` (name ← name, address ← address, telephone ← phone, openingHours ← hours, url ← url) |
 | Outputs | web, e-mail, print, feed, api |
 

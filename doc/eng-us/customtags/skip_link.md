@@ -12,7 +12,7 @@ Label=Skip link
 Description=A link before a long block, such as a large table or embedded content, that lets keyboard users skip past it.
 Family=layout
 Since=6.0.15
-Icon=skip
+Icon=skip-forward
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

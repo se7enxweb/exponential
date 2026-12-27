@@ -12,7 +12,7 @@ Label=Speaker line
 Description=What one speaker says in a dialogue.
 Family=layout
 Since=6.0.15
-Icon=speech
+Icon=chat-left-quote
 CustomAttributes[]
 CustomAttributes[]=speaker
 AttributeType[speaker]=text

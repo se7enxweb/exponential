@@ -12,7 +12,7 @@ Label=Learning objectives
 Description=What the reader will be able to do after the lesson or guide.
 Family=layout
 Since=6.0.15
-Icon=target
+Icon=bullseye
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

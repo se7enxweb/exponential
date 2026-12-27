@@ -12,7 +12,7 @@ Label=Background
 Description=Context the reader needs to understand the story, such as earlier events.
 Family=layout
 Since=6.0.15
-Icon=history
+Icon=clock-history
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

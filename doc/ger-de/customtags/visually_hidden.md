@@ -12,7 +12,7 @@ Label=Screen reader text
 Description=Text that screen readers read out but that is not shown on the screen.
 Family=layout
 Since=6.0.15
-Icon=hidden-text
+Icon=eye-slash
 InDefaultSet=true
 CustomAttributes[]
 Contains=inline

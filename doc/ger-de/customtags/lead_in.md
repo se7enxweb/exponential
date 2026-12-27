@@ -12,7 +12,7 @@ Label=Lead-in
 Description=The first words of a paragraph set in bold small capitals to lead the eye in.
 Family=layout
 Since=6.0.15
-Icon=lead-in
+Icon=text-left
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

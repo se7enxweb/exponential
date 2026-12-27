@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | no |
 | Contains | `block` |
-| Icon | `ads_click` |
+| Icon | `hand-index` |
 | Outputs | web, e-mail, print, feed, api |
 
 ## Attributes

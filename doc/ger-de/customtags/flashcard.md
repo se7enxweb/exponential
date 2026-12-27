@@ -12,7 +12,7 @@ Label=Flashcard
 Description=A card with a question on the front and the answer on the back, for learning.
 Family=layout
 Since=6.0.15
-Icon=flashcard
+Icon=card-heading
 CustomAttributes[]
 CustomAttributes[]=front
 AttributeType[front]=text

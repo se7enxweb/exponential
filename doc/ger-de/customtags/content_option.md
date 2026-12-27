@@ -12,7 +12,7 @@ Label=Content option
 Description=One version of the content in a content switch.
 Family=layout
 Since=6.0.15
-Icon=switch-option
+Icon=toggle-on
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

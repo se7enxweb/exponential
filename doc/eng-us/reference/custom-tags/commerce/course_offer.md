@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `school` |
+| Icon | `mortarboard` |
 | schema.org | `Course` (name ← title, description ← @content, url ← url) |
 | Outputs | web, e-mail, print, feed, api |
 

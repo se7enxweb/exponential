@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | no |
 | Contains | `block` |
-| Icon | `local_offer` |
+| Icon | `tag` |
 | schema.org | `Offer` (name ← title, price ← price, url ← url, description ← @content) |
 | Outputs | web, e-mail, print, feed, api |
 

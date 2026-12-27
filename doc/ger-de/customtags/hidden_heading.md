@@ -12,7 +12,7 @@ Label=Hidden heading
 Description=A heading that screen readers use to navigate but that is not shown on the screen.
 Family=layout
 Since=6.0.15
-Icon=hidden-heading
+Icon=type-h2
 CustomAttributes[]
 CustomAttributes[]=level
 AttributeType[level]=select

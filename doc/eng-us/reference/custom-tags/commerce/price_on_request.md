@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | yes |
 | Contains | `none` |
-| Icon | `contact_support` |
+| Icon | `chat-left-dots` |
 | Outputs | web, e-mail, print, feed, api |
 
 ## Attributes

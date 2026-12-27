@@ -12,7 +12,7 @@ Label=Plain language summary
 Description=A summary of the text in plain, easy words for readers who need it.
 Family=layout
 Since=6.0.15
-Icon=easy-read
+Icon=emoji-smile
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=lang

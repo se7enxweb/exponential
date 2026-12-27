@@ -12,7 +12,7 @@ Label=Problem and solution
 Description=A troubleshooting entry: the problem, its cause and the fix.
 Family=layout
 Since=6.0.15
-Icon=troubleshoot
+Icon=wrench
 CustomAttributes[]
 CustomAttributes[]=problem
 CustomAttributes[]=cause

@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | no |
 | Contains | `none` |
-| Icon | `add_shopping_cart` |
+| Icon | `cart-plus` |
 | Outputs | web, e-mail (`email/add_to_cart_button.tpl`), print, feed, api |
 
 ## Attributes

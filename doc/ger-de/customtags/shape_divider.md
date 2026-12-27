@@ -12,7 +12,7 @@ Label=Shape divider
 Description=A decorative wave, slant or curve between two sections.
 Family=layout
 Since=6.0.15
-Icon=wave
+Icon=water
 CustomAttributes[]
 CustomAttributes[]=shape
 CustomAttributes[]=color

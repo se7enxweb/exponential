@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | yes |
 | Contains | `inline` |
-| Icon | `mail` |
+| Icon | `envelope` |
 | Script | `customtags/exp-share.js` (needs JavaScript) |
 | Outputs | web, e-mail (fallback), print, feed, api |
 

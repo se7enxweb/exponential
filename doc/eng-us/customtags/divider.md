@@ -12,7 +12,7 @@ Label=Divider
 Description=A horizontal line that separates two parts of the text, with an optional label.
 Family=layout
 Since=6.0.15
-Icon=divider
+Icon=hr
 InDefaultSet=true
 Aliases[]
 Aliases[]=trennlinie

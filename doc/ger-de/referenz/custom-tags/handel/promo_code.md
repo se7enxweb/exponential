@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | ja |
 | Im Satz (inline) | ja |
 | Inhalt | `none` |
-| Symbol | `confirmation_number` |
+| Symbol | `ticket-perforated` |
 | Skript | `customtags/exp-copy-text.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/promo_code.tpl`), print, feed, api |
 

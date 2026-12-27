@@ -12,7 +12,7 @@ Label=Tinted section
 Description=A section on a colored background to set it apart.
 Family=layout
 Since=6.0.15
-Icon=tint
+Icon=paint-bucket
 CustomAttributes[]
 CustomAttributes[]=color
 CustomAttributes[]=title

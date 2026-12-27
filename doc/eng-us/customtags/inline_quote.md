@@ -12,7 +12,7 @@ Label=Inline quotation
 Description=A short quotation inside a sentence, with the quotation marks of the language.
 Family=layout
 Since=6.0.15
-Icon=quote-inline
+Icon=quote
 CustomAttributes[]
 CustomAttributes[]=cite
 CustomAttributes[]=lang

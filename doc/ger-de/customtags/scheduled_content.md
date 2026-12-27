@@ -12,7 +12,7 @@ Label=Scheduled content
 Description=A passage shown only from a start date and until an end date.
 Family=layout
 Since=6.0.15
-Icon=schedule
+Icon=clock
 CustomAttributes[]
 CustomAttributes[]=start
 CustomAttributes[]=end

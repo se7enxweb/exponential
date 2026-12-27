@@ -12,7 +12,7 @@ Label=Outdated notice
 Description=Tells readers that a text is older than a set number of years, worked out when the page is shown.
 Family=layout
 Since=6.0.15
-Icon=calendar-old
+Icon=calendar-x
 CustomAttributes[]
 CustomAttributes[]=date
 CustomAttributes[]=years

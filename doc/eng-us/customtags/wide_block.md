@@ -12,7 +12,7 @@ Label=Wide block
 Description=A block that is wider than the text column but not as wide as the window.
 Family=layout
 Since=6.0.15
-Icon=wide
+Icon=arrows-expand-vertical
 CustomAttributes[]
 Contains=block
 StyleSheets[]

@@ -12,7 +12,7 @@ Label=Inline list
 Description=A short list shown on one line with separators, such as "Home · About · Contact".
 Family=layout
 Since=6.0.15
-Icon=inline-list
+Icon=three-dots
 CustomAttributes[]
 CustomAttributes[]=separator
 AttributeType[separator]=select

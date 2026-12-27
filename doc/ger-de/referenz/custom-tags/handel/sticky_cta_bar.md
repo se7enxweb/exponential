@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `inline` |
-| Symbol | `push_pin` |
+| Symbol | `pin-angle` |
 | Skript | `customtags/exp-dismiss.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/sticky_cta_bar.tpl`), print, feed, api |
 

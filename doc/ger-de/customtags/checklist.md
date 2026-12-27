@@ -12,7 +12,7 @@ Label=Checklist
 Description=A list of items with a mark for each that is done.
 Family=layout
 Since=6.0.15
-Icon=checklist
+Icon=list-check
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=title

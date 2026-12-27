@@ -12,7 +12,7 @@ Label=Editor comment
 Description=A comment for the editors that is stored with the text but never published.
 Family=layout
 Since=6.0.15
-Icon=comment-hidden
+Icon=eye-slash
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

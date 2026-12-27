@@ -12,7 +12,7 @@ Label=Example
 Description=A worked example that illustrates the text around it.
 Family=layout
 Since=6.0.15
-Icon=example
+Icon=lightbulb
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

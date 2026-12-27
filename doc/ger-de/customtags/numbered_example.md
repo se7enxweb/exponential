@@ -12,7 +12,7 @@ Label=Numbered example
 Description=An example sentence numbered (1), (2) ... so the text can refer to it, as in linguistics.
 Family=layout
 Since=6.0.15
-Icon=example-number
+Icon=list-ol
 CustomAttributes[]
 CustomAttributes[]=number
 AttributeType[number]=text

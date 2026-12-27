@@ -12,7 +12,7 @@ Label=Foreign phrase
 Description=A word or phrase in another language, so screen readers pronounce it correctly.
 Family=layout
 Since=6.0.15
-Icon=language
+Icon=translate
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=lang

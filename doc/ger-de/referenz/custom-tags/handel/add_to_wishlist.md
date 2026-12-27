@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `none` |
-| Symbol | `favorite` |
+| Symbol | `heart` |
 | Ausgaben | web, e-mail (`email/add_to_wishlist.tpl`), print, feed, api |
 
 ## Attribute

@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `add_circle` |
+| Icon | `plus-circle` |
 | Script | `customtags/exp-countdown.js` (enhancement only, works without) |
 | Outputs | web, e-mail (`email/matching_gift_notice.tpl`), print, feed, api |
 

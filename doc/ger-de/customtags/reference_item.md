@@ -12,7 +12,7 @@ Label=Reference
 Description=One source in a reference list, which citations can link to.
 Family=layout
 Since=6.0.15
-Icon=reference
+Icon=bookmark
 CustomAttributes[]
 CustomAttributes[]=key
 CustomAttributes[]=url

@@ -12,7 +12,7 @@ Label=Proof
 Description=The proof of a theorem, ended with the end-of-proof mark.
 Family=layout
 Since=6.0.15
-Icon=proof
+Icon=check2-square
 CustomAttributes[]
 Contains=block
 StyleSheets[]

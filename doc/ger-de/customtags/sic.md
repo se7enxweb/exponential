@@ -12,7 +12,7 @@ Label=Sic
 Description=Marks an error that is in the original source and was kept on purpose.
 Family=layout
 Since=6.0.15
-Icon=sic
+Icon=spellcheck
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

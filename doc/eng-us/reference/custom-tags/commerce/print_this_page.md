@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | yes |
 | Contains | `none` |
-| Icon | `print` |
+| Icon | `printer` |
 | Script | `customtags/exp-print.js` (needs JavaScript) |
 | Outputs | web, e-mail (fallback), print, feed, api |
 

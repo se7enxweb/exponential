@@ -12,7 +12,7 @@ Label=Split heading
 Description=A heading in a narrow column beside its text in a wide one, a common layout for intro sections.
 Family=layout
 Since=6.0.15
-Icon=split-heading
+Icon=type-h1
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

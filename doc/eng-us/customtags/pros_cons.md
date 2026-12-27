@@ -12,7 +12,7 @@ Label=Pros and cons
 Description=Advantages and disadvantages side by side.
 Family=layout
 Since=6.0.15
-Icon=pros-cons
+Icon=plus-slash-minus
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

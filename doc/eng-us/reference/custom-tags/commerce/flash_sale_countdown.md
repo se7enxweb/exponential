@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `timer` |
+| Icon | `stopwatch` |
 | Script | `customtags/exp-countdown.js` (enhancement only, works without) |
 | Outputs | web, e-mail (`email/flash_sale_countdown.tpl`), print, feed, api |
 

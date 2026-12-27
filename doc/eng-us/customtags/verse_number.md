@@ -12,7 +12,7 @@ Label=Verse number
 Description=The number of a verse or line in scripture, poetry or a numbered text.
 Family=layout
 Since=6.0.15
-Icon=verse-number
+Icon=123
 CustomAttributes[]
 CustomAttributes[]=number
 AttributeType[number]=text

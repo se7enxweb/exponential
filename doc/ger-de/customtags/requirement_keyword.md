@@ -12,7 +12,7 @@ Label=Requirement keyword
 Description=A keyword of a specification such as MUST, SHOULD or MAY, in the sense of RFC 2119.
 Family=layout
 Since=6.0.15
-Icon=requirement-word
+Icon=exclamation-circle
 CustomAttributes[]
 Contains=text
 StyleSheets[]

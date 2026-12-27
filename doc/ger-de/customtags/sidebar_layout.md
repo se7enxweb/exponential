@@ -12,7 +12,7 @@ Label=Sidebar layout
 Description=A narrow side part next to a wide main part; the first block inside is the side part.
 Family=layout
 Since=6.0.15
-Icon=sidebar
+Icon=layout-sidebar
 CustomAttributes[]
 CustomAttributes[]=side
 CustomAttributes[]=side_width

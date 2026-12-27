@@ -12,7 +12,7 @@ Label=Code group
 Description=The same example in several languages or variants, shown one at a time by tabs.
 Family=layout
 Since=6.0.15
-Icon=code-tabs
+Icon=window-stack
 CustomAttributes[]
 CustomAttributes[]=label
 AttributeType[label]=text

@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | ja |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `verified_user` |
+| Symbol | `shield-check` |
 | Ausgaben | web, e-mail, print, feed, api |
 
 ## Attribute

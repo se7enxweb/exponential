@@ -12,7 +12,7 @@ Label=Guideline
 Description=One recommendation marked as do, don't or caution.
 Family=layout
 Since=6.0.15
-Icon=guideline
+Icon=signpost
 CustomAttributes[]
 CustomAttributes[]=kind
 AttributeType[kind]=select

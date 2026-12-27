@@ -12,7 +12,7 @@ Label=Cluster
 Description=Small items in a row that wrap onto the next line when space runs out.
 Family=layout
 Since=6.0.15
-Icon=cluster
+Icon=boxes
 CustomAttributes[]
 CustomAttributes[]=justify
 CustomAttributes[]=gap

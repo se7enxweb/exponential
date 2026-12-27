@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `hotel` |
+| Icon | `house-door` |
 | schema.org | `HotelRoom` (name ← name, image ← image, url ← url, description ← @content) |
 | Outputs | web, e-mail, print, feed, api |
 

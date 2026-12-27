@@ -12,7 +12,7 @@ Label=Subtitle
 Description=The subtitle that belongs to the title of a text or section.
 Family=layout
 Since=6.0.15
-Icon=subtitle
+Icon=type-h2
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

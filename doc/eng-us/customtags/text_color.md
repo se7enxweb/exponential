@@ -12,7 +12,7 @@ Label=Colored text
 Description=Text in one of the design colors, for emphasis that matches the site.
 Family=layout
 Since=6.0.15
-Icon=text-color
+Icon=palette
 CustomAttributes[]
 CustomAttributes[]=color
 AttributeType[color]=color

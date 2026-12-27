@@ -163,6 +163,10 @@ class expCustomTagConsent
                 $hosts = (array)$ini->variable( 'CustomTagSettings', 'ConsentFrameHosts' );
         }
         $hosts = array_values( array_filter( array_map( array( 'expCustomTagEscaper', 'lower' ), expCustomTagCompiler::stringList( $hosts ) ) ) );
-        return $hosts ? $hosts : self::DEFAULT_FRAME_HOSTS;
+        $hosts = $hosts ? $hosts : self::DEFAULT_FRAME_HOSTS;
+        // the sample address of a service anyone can run has a host no list names; a preview loads no frame
+        if ( expCustomTagSample::active() )
+            $hosts[] = expCustomTagSample::FRAME_HOST;
+        return $hosts;
     }
 }

@@ -12,7 +12,7 @@ Label=Title page
 Description=The title page of a report or long document: title, subtitle, author, organization and date.
 Family=layout
 Since=6.0.15
-Icon=title-page
+Icon=book
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=subtitle

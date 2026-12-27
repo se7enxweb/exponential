@@ -12,7 +12,7 @@ Label=Reference list
 Description=The list of sources a text cites.
 Family=layout
 Since=6.0.15
-Icon=bibliography
+Icon=journals
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

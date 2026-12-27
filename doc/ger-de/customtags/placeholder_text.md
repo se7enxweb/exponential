@@ -12,7 +12,7 @@ Label=Placeholder
 Description=A placeholder the reader replaces with their own value, such as your-domain.
 Family=layout
 Since=6.0.15
-Icon=placeholder
+Icon=textarea
 CustomAttributes[]
 Contains=text
 StyleSheets[]

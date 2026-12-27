@@ -12,7 +12,7 @@ Label=Number marker
 Description=A circled number that points to a matching place in a picture, a code example or a legend.
 Family=layout
 Since=6.0.15
-Icon=number
+Icon=123
 CustomAttributes[]
 CustomAttributes[]=number
 AttributeType[number]=number

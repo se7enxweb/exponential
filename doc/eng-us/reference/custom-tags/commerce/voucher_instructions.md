@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `redeem` |
+| Icon | `gift` |
 | Script | `customtags/exp-copy-text.js` (enhancement only, works without) |
 | Outputs | web, e-mail (`email/voucher_instructions.tpl`), print, feed, api |
 

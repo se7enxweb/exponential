@@ -12,7 +12,7 @@ Label=Language passage
 Description=A passage in another language than the page, with its direction, so it is read out correctly.
 Family=layout
 Since=6.0.15
-Icon=language-block
+Icon=globe
 CustomAttributes[]
 CustomAttributes[]=lang
 CustomAttributes[]=dir

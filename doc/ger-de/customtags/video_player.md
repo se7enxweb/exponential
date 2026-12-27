@@ -12,6 +12,7 @@ Label=Video player
 Description=A YouTube or Vimeo video that loads only after the reader chose to, with a link that works without JavaScript.
 Family=media
 Since=6.0.15
+Icon=film
 InDefaultSet=true
 CustomAttributes[]
 CustomAttributes[]=url

@@ -12,7 +12,7 @@ Label=Inline code
 Description=A short piece of code, a command or an identifier inside a sentence.
 Family=layout
 Since=6.0.15
-Icon=code-inline
+Icon=code-slash
 InDefaultSet=true
 CustomAttributes[]
 Contains=text

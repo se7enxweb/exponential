@@ -12,7 +12,7 @@ Label=Language-specific content
 Description=A passage shown only in the siteaccesses of one locale, such as a note for German readers.
 Family=layout
 Since=6.0.15
-Icon=locale
+Icon=globe
 CustomAttributes[]
 CustomAttributes[]=locale
 AttributeType[locale]=text

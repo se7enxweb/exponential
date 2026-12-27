@@ -12,7 +12,7 @@ Label=Dateline
 Description=The place and date at the start of a news story, such as "HAMBURG, 26 December –".
 Family=layout
 Since=6.0.15
-Icon=dateline
+Icon=calendar-event
 CustomAttributes[]
 CustomAttributes[]=place
 CustomAttributes[]=date

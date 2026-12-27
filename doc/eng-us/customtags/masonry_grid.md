@@ -12,7 +12,7 @@ Label=Masonry grid
 Description=Blocks of different heights packed into columns without gaps, like a pinboard.
 Family=layout
 Since=6.0.15
-Icon=masonry
+Icon=columns-gap
 CustomAttributes[]
 CustomAttributes[]=columns
 AttributeType[columns]=select

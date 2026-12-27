@@ -12,6 +12,7 @@ Label=Collapsible section
 Description=A section with a visible summary that the reader opens and closes.
 Family=layout
 Since=6.0.15
+Icon=chevron-down
 InDefaultSet=true
 Aliases[]
 Aliases[]=Ausklappbarer_Textabschnitt

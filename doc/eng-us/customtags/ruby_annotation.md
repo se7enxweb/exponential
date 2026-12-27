@@ -12,7 +12,7 @@ Label=Ruby annotation
 Description=A small reading aid above characters, such as furigana for Japanese kanji.
 Family=layout
 Since=6.0.15
-Icon=ruby
+Icon=translate
 CustomAttributes[]
 CustomAttributes[]=reading
 AttributeType[reading]=text

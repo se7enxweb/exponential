@@ -12,7 +12,7 @@ Label=Text columns
 Description=Flows a long passage over several newspaper-style columns.
 Family=layout
 Since=6.0.15
-Icon=text-columns
+Icon=columns
 CustomAttributes[]
 CustomAttributes[]=count
 CustomAttributes[]=rule

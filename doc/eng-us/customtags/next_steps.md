@@ -12,7 +12,7 @@ Label=Next steps
 Description=Where to go from here: follow-up tasks and further guides at the end of a text.
 Family=layout
 Since=6.0.15
-Icon=next
+Icon=arrow-right-circle
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

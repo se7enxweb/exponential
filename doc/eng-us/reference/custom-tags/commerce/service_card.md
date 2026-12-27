@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | no |
 | Inline | no |
 | Contains | `block` |
-| Icon | `home_repair_service` |
+| Icon | `tools` |
 | schema.org | `Service` (name ← name, description ← text, areaServed ← region, url ← url) |
 | Outputs | web, e-mail, print, feed, api |
 

@@ -12,7 +12,7 @@ Label=Jump links
 Description=A short list of links to sections further down the page.
 Family=layout
 Since=6.0.15
-Icon=jump
+Icon=box-arrow-in-down
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

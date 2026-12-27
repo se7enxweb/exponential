@@ -12,7 +12,7 @@ Label=Small print
 Description=Side comments and fine print, such as conditions or copyright lines.
 Family=layout
 Since=6.0.15
-Icon=small
+Icon=type
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

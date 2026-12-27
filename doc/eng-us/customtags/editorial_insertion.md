@@ -12,7 +12,7 @@ Label=Editorial insertion
 Description=Words added by the editor inside a quotation, shown in square brackets.
 Family=layout
 Since=6.0.15
-Icon=insert
+Icon=plus-square
 CustomAttributes[]
 Contains=inline
 StyleSheets[]

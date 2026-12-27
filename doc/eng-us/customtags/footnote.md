@@ -12,7 +12,7 @@ Label=Footnote
 Description=A note to a passage, gathered as a numbered list at the end of the text.
 Family=layout
 Since=6.0.15
-Icon=footnote
+Icon=superscript
 InDefaultSet=true
 CustomAttributes[]
 Contains=inline

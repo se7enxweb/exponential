@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `group_add` |
+| Symbol | `person-plus` |
 | Skript | `customtags/exp-copy-text.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/referral_link.tpl`), print, feed, api |
 

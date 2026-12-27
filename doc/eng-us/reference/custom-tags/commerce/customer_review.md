@@ -10,7 +10,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | In the default set | yes |
 | Inline | no |
 | Contains | `block` |
-| Icon | `reviews` |
+| Icon | `star` |
 | schema.org | `Review` (name ← title, reviewBody ← @content, author ← author) |
 | Outputs | web, e-mail, print, feed, api |
 

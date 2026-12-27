@@ -174,6 +174,10 @@ class AdminIconsTest extends PHPUnit\Framework\TestCase
         $named = self::iniFiles();
         foreach ( self::stylesheetUrls() as list( , $url ) )
             $named[] = basename( $url );
+        // the custom tag library's icons, which the editor's catalog draws (expCustomTagIconsTest)
+        preg_match_all( '/^Icon=([a-z0-9-]+)\s*$/m', AdminFiles::read( self::root() . '/settings/content.ini' ), $m );
+        foreach ( $m[1] as $icon )
+            $named[] = $icon . '.svg';
         $this->assertSame( array(), array_values( array_diff( self::svgFiles(), $named ) ), 'SVGs in the theme that nothing draws' );
     }
 

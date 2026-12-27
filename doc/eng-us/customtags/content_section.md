@@ -12,7 +12,7 @@ Label=Named section
 Description=A section with its own heading that screen readers list as a region.
 Family=layout
 Since=6.0.15
-Icon=section
+Icon=layout-text-window
 CustomAttributes[]
 CustomAttributes[]=title
 CustomAttributes[]=level

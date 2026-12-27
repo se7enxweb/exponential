@@ -12,7 +12,7 @@ Label=Dialogue
 Description=A conversation or interview, line by line, with the name of each speaker.
 Family=layout
 Since=6.0.15
-Icon=dialogue
+Icon=chat-quote
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

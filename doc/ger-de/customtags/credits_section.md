@@ -12,7 +12,7 @@ Label=Credits
 Description=Who contributed to a text or production: authors, photos, editing, translation.
 Family=layout
 Since=6.0.15
-Icon=credits
+Icon=people
 CustomAttributes[]
 CustomAttributes[]=title
 AttributeType[title]=text

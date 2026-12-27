@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `inline` |
-| Symbol | `event` |
+| Symbol | `calendar-event` |
 | Skript | `customtags/exp-countdown.js` (nur Verbesserung, funktioniert ohne) |
 | Ausgaben | web, e-mail (`email/order_cutoff_notice.tpl`), print, feed, api |
 

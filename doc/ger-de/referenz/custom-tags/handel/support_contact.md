@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | ja |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `support_agent` |
+| Symbol | `headset` |
 | schema.org | `ContactPoint` (telephone ← phone, email ← email, hoursAvailable ← hours, url ← url) |
 | Ausgaben | web, e-mail, print, feed, api |
 

@@ -12,7 +12,7 @@ Label=Do and don't
 Description=A pair of guidelines that contrasts what to do with what to avoid.
 Family=layout
 Since=6.0.15
-Icon=do-dont
+Icon=check2-square
 CustomAttributes[]
 Contains=block
 AllowedChildren[]

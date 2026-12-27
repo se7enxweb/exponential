@@ -12,7 +12,7 @@ Label=Chapter opener
 Description=The opening of a chapter with its number, title and subtitle.
 Family=layout
 Since=6.0.15
-Icon=chapter
+Icon=bookmark
 CustomAttributes[]
 CustomAttributes[]=number
 CustomAttributes[]=title

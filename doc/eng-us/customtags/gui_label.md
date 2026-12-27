@@ -12,7 +12,7 @@ Label=Interface label
 Description=The exact name of a button, field or other element on screen.
 Family=layout
 Since=6.0.15
-Icon=label
+Icon=tag
 CustomAttributes[]
 Contains=text
 StyleSheets[]

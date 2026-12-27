@@ -12,6 +12,8 @@
  *         valid for their types; consent and schema keys known
  *  CL-02  web: renders, root element carries data-exp-tag, no hostile value reaches the HTML unescaped
  *  CL-03  e-mail, print and each output of Outputs[]: renders, no script, no style sheet link
+ *  CL-04  the preview with sample values (expCustomTagAdmin::sampleValues()): every sample is valid, the tag shows no
+ *         error, no empty-data message and no refused address, and nothing outside is read
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -202,6 +204,43 @@ class expCustomTagLibraryRenderTest extends eZXMLTextTestCase
         $this->assertStringNotContainsString( '<script>alert(1)', $hostile, "$name: unescaped value" );
         $this->assertStringNotContainsString( 'href="javascript:', $hostile, "$name: unsafe address" );
         $this->assertStringNotContainsString( 'style="', $hostile, "$name: inline style" );
+    }
+
+    #[PHPUnit\Framework\Attributes\DataProvider( 'libraryTags' )]
+    public function testPreviewSample( $name )
+    {
+        $definition = self::definition( $name );
+        $sample = expCustomTagAdmin::sampleValues( $definition );
+        $this->assertSame( array(), $sample['errors'], $name );
+        foreach ( $definition->attributes() as $attributeName => $attribute )
+            $this->assertNull( $attribute->validate( $sample['values'][$attributeName] ), "$name: the sample of $attributeName" );
+
+        // the module repositories, as index.php sets them, so that fetch( 'customtag', ... ) finds its definitions
+        $pathList = isset( $GLOBALS['eZModuleGlobalPathList'] ) ? $GLOBALS['eZModuleGlobalPathList'] : null;
+        $reads = array();
+        eZModule::setGlobalPathList( eZModule::activeModuleRepositories() );
+        unset( $GLOBALS['eZGlobalModuleFunctionList']['customtag'] );
+        expCustomTagDataSource::$reader = function ( $url ) use ( &$reads ) {
+            $reads[] = $url;
+            return false;
+        };
+        try
+        {
+            $html = expCustomTagAdmin::render( expCustomTagAdmin::sampleXml( $definition, $sample['values'] ) );
+        }
+        finally
+        {
+            expCustomTagDataSource::$reader = null;
+            unset( $GLOBALS['eZGlobalModuleFunctionList']['customtag'] );
+            if ( $pathList === null )
+                unset( $GLOBALS['eZModuleGlobalPathList'] );
+            else
+                eZModule::setGlobalPathList( $pathList );
+        }
+        $this->assertSame( array(), $reads, "$name: an address was read for a sample" );
+        $this->assertStringContainsString( 'data-exp-tag="' . $name . '"', $html, "$name: root element" );
+        $this->assertDoesNotMatchRegularExpression( '/class="[^"]*__(?:empty|error|missing|unavailable)[ "]/', $html, "$name: a message instead of the tag" );
+        $this->assertStringNotContainsString( 'cannot be shown', $html, $name );
     }
 
     #[PHPUnit\Framework\Attributes\DataProvider( 'libraryTags' )]

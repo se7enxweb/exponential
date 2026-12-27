@@ -12,7 +12,7 @@ Label=Definition list
 Description=Terms with their explanations, such as settings with what they do.
 Family=layout
 Since=6.0.15
-Icon=definition-list
+Icon=card-list
 CustomAttributes[]
 CustomAttributes[]=layout
 AttributeType[layout]=select

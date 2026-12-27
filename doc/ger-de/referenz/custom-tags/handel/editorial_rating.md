@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` (`rating_criteria`, `pros_and_cons`) |
-| Symbol | `grading` |
+| Symbol | `clipboard-check` |
 | schema.org | `Review` (itemReviewed ← item, author ← author, datePublished ← date, reviewBody ← @content) |
 | Ausgaben | web, e-mail, print, feed, api |
 

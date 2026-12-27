@@ -12,7 +12,7 @@ Label=Numbered formula
 Description=A formula on its own line with a number that the text can refer to.
 Family=layout
 Since=6.0.15
-Icon=formula
+Icon=calculator
 CustomAttributes[]
 CustomAttributes[]=number
 AttributeType[number]=text

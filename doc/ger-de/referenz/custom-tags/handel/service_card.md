@@ -10,7 +10,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | Im Standardsatz | nein |
 | Im Satz (inline) | nein |
 | Inhalt | `block` |
-| Symbol | `home_repair_service` |
+| Symbol | `tools` |
 | schema.org | `Service` (name ← name, description ← text, areaServed ← region, url ← url) |
 | Ausgaben | web, e-mail, print, feed, api |
 

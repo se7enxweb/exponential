@@ -182,6 +182,7 @@ class expCustomTagCompiler
         $patterns = $map( 'AttributeValidation' );
         $schemes = $map( 'AttributeSchemes' );
         $labels = $map( 'AttributeLabel' );
+        $examples = $map( 'AttributeExample' );
         $optionLabels = array();
         foreach ( $map( 'AttributeOptionLabel' ) as $key => $label )
         {
@@ -209,6 +210,7 @@ class expCustomTagCompiler
                 'schemes' => isset( $schemes[$attributeName] ) ? self::stringList( explode( ';', $schemes[$attributeName] ) ) : array(),
                 'label' => isset( $labels[$attributeName] ) ? $labels[$attributeName] : '',
                 'option_labels' => isset( $optionLabels[$attributeName] ) ? $optionLabels[$attributeName] : array(),
+                'example' => isset( $examples[$attributeName] ) ? $examples[$attributeName] : null,
             ) );
             $attributes[$attributeName] = $attribute->toArray();
         }
