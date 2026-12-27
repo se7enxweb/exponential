@@ -1,4 +1,4 @@
-# Plakette (`badge`)
+# Abzeichen (`badge`)
 
 Ein Inline-Custom-Tag der Familie layout, seit 6.0.15 in der Standardauswahl. Eine kleine Marke wie „Neu“, „Beta“ oder eine Anzahl.
 
@@ -58,8 +58,8 @@ ergibt (in der Sprache der Oberfläche)
 ## Mit dem Online-Editor einfügen
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt; markieren Sie zuerst den Text, den er umschließt.
-2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Plakette**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Abzeichen**.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
@@ -68,7 +68,7 @@ ergibt (in der Sprache der Oberfläche)
 
 Der Dialog zeigt diese Felder in dieser Reihenfolge:
 
-![Der Dialog von „Plakette“](images/badge-dialog.png)
+![Der Dialog von „Abzeichen“](images/badge-dialog.png)
 
 ## Ausgaben
 

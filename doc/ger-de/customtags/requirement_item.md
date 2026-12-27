@@ -63,14 +63,16 @@ ergibt (in der Sprache der Oberfläche)
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt.
 2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Anforderung**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
 | `identifier` | text | Textfeld (Kennung, höchstens 32 Zeichen) | ja |
 | `priority` | select | Auswahlliste: must, should, may (Standard must) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/requirement_item-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Anforderung“](images/requirement_item-dialog.png)
 
 ## Ausgaben
 

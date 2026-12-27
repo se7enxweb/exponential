@@ -130,7 +130,7 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Code-Erläuterung](code_walkthrough.md) (`code_walkthrough`) | layout | Code neben seiner Erklärung, damit der Leser beidem zugleich folgen kann. |
 | [Programmausgabe](code_output.md) (`code_output`) | layout | Die Ausgabe eines Programms oder Befehls, vom Code abgesetzt. |
 | [Befehlsübersicht](command_synopsis.md) (`command_synopsis`) | layout | Die Syntax eines Befehls mit seinen Optionen und Argumenten. |
-| [Parameterangabe](parameter_item.md) (`parameter_item`) | layout | Ein Parameter, eine Option oder Einstellung mit Typ, Standardwert und Bedeutung. |
+| [Parameter](parameter_item.md) (`parameter_item`) | layout | Ein Parameter, eine Option oder Einstellung mit Typ, Standardwert und Bedeutung. |
 | [Erwartetes Ergebnis](expected_result.md) (`expected_result`) | layout | Was der Leser nach einem Schritt sehen sollte, damit er prüfen kann, ob alles stimmt. |
 | [Nächste Schritte](next_steps.md) (`next_steps`) | layout | Wie es weitergeht: Folgeaufgaben und weitere Anleitungen am Ende eines Textes. |
 | [Sicherheitshinweis](safety_notice.md) (`safety_notice`) | layout | Ein Gefahrenhinweis mit Signalwort, der Gefahr, ihrer Folge und ihrer Vermeidung. |
@@ -182,7 +182,7 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Schriftstil](text_style.md) (`text_style`) | layout | Ein typografischer Stil für eine Wendung: Kapitälchen, Großbuchstaben, Kleinbuchstaben, Festbreite, Serifen oder Tabellenziffern. |
 | [Zitat im Text](inline_quote.md) (`inline_quote`) | layout | Ein kurzes Zitat im Satz, mit den Anführungszeichen der Sprache. |
 | [Datum](date_time.md) (`date_time`) | layout | Ein Datum im Text, maschinenlesbar für Kalender und Suchmaschinen. |
-| [Plakette](badge.md) (`badge`) | layout | Eine kleine Marke wie „Neu“, „Beta“ oder eine Anzahl. |
+| [Abzeichen](badge.md) (`badge`) | layout | Eine kleine Marke wie „Neu“, „Beta“ oder eine Anzahl. |
 | [Statusanzeige](status_indicator.md) (`status_indicator`) | layout | Ein farbiger Punkt mit einem Wort für einen Zustand, etwa online, beschäftigt oder offline. |
 | [Geschwärzter Text](redacted.md) (`redacted`) | layout | Eine geschwärzte Lücke, die zeigt, wo Text zurückgehalten wurde. |
 | [Sic-Vermerk](sic.md) (`sic`) | layout | Markiert einen Fehler, der in der Originalquelle steht und absichtlich übernommen wurde. |
@@ -235,7 +235,7 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Breiter Block](wide_block.md) (`wide_block`) | layout | Ein Block, breiter als die Textspalte, aber nicht so breit wie das Fenster. |
 | [Wasserzeichen](watermark_block.md) (`watermark_block`) | layout | Zeigt ein Wort wie „Entwurf“ oder „Muster“ blass hinter einem Block. |
 | [Mauerwerk-Raster](masonry_grid.md) (`masonry_grid`) | layout | Blöcke unterschiedlicher Höhe lückenlos in Spalten gepackt, wie an einer Pinnwand. |
-| [Gruppe von Blöcken](group_block.md) (`group_block`) | layout | Gruppiert mehrere Blöcke, damit sie gemeinsam verschoben, verschachtelt und gestaltet werden, ohne sichtbaren Rahmen. |
+| [Gruppe](group_block.md) (`group_block`) | layout | Gruppiert mehrere Blöcke, damit sie gemeinsam verschoben, verschachtelt und gestaltet werden, ohne sichtbaren Rahmen. |
 | [Formtrenner](shape_divider.md) (`shape_divider`) | layout | Eine dekorative Welle, Schräge oder Kurve zwischen zwei Abschnitten. |
 | [Mitwirkende](credits_section.md) (`credits_section`) | layout | Wer an einem Text oder einer Produktion mitgewirkt hat: Autoren, Fotos, Redaktion, Übersetzung. |
 | [Fortsetzungshinweis](continuation_note.md) (`continuation_note`) | layout | Sagt dem Leser, wo ein Text weitergeht oder woher er fortgesetzt wird. |
@@ -264,5 +264,4 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 Die vorhandenen Tags `factbox`, `quote`, `strike`, `sub`, `sup` und die der Erweiterungen behalten ihre Seiten und
 verhalten sich wie zuvor: [Templates für Custom Tags](../hilfe/designer/vorlagen/templates-fuer-custom-tags.md).
 
-Die Seiten der Tags mit Einstellungen zeigen den Dialog des Online-Editors (`images/<id>-dialog.png`); bei 30 Tags
-kommt das Bild noch hinzu.
+Die Seiten der Tags mit Einstellungen zeigen den Dialog des Online-Editors (`images/<id>-dialog.png`).

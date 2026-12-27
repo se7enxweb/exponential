@@ -83,7 +83,7 @@ Auf Deutsch:
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt.
 2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Video player**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|

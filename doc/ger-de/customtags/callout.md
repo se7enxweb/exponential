@@ -69,12 +69,12 @@ Auf Deutsch:
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt.
 2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Callout**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
 | `variant` | select | Auswahlliste: Information, Tipp, Warnung, Gefahr, Erfolg (Standard Information), Beschriftungen übersetzt | nein |
-| `title` | text | Textfeld (Heading, höchstens 120 Zeichen) | nein |
+| `title` | text | Textfeld (Überschrift, höchstens 120 Zeichen) | nein |
 
 Der Dialog zeigt diese Felder in dieser Reihenfolge:
 

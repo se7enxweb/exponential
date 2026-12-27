@@ -293,7 +293,7 @@ class expCustomTagScaffold
         $md .= "An attribute the tag does not have is refused: `Attribute 'custom:<name>' is not allowed in <custom> element.`\n\n";
         $md .= "## Inserting it with the online editor\n\n1. Place the cursor where the tag goes (select text first for an inline tag).\n"
              . "2. Choose the custom tag button of the toolbar, then **" . $tag['label'] . "** in the list of tags.\n"
-             . "3. Fill in the fields of the dialog and choose **OK**. Double-click the tag in the text to open the dialog again.\n\n"
+             . "3. Fill in the fields of the dialog and choose **Insert**. Double-click the tag in the text to open the dialog again.\n\n"
              . "| Attribute | Type | Field in the dialog | Required |\n|---|---|---|---|\n" . ( $fields ? implode( "\n", $fields ) : '| (none) | | | |' ) . "\n\n"
              . '![The dialog of ' . $tag['label'] . '](images/' . $name . "-dialog.png)\n\n";
         $md .= "## Outputs\n\n| Output | Template |\n|---|---|\n| web | `content/datatype/view/ezxmltags/" . $name . ".tpl` |\n";

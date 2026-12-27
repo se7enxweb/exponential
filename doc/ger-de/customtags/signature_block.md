@@ -67,12 +67,12 @@ ergibt (in der Sprache der Oberfläche)
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt.
 2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Unterschrift**.
-3. Füllen Sie den Dialog aus und wählen Sie **OK**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
+3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
 | `name` | text | Textfeld (Name, höchstens 120 Zeichen) | ja |
-| `role` | text | Textfeld (Funktion, höchstens 120 Zeichen) | nein |
+| `role` | text | Textfeld (Position, höchstens 120 Zeichen) | nein |
 | `place` | text | Textfeld (Ort, höchstens 80 Zeichen) | nein |
 | `date` | date | Textfeld (Datum) | nein |
 
