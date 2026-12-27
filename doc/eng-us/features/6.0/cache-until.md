@@ -147,7 +147,8 @@ as `time() + cache_ttl`, are stored in the cache file as an absolute time (`$Res
 
 When the entry is **replayed**, it reports its expiry to the request again, so every cache after it gets the
 **remaining** time, not the original lifetime. Entries written before 6.0.15 carry only `cache_ttl`; their expiry is
-the file time plus `cache_ttl`, also as remaining time.
+the file time plus `cache_ttl`, also as remaining time. A view replayed from the view cache in Valkey
+(`sevenx_valkey_cache`) reports its expiry the same way.
 
 `cache_until( 0 )` in the view is `cache_ttl=0`: the view stores its "no cache" marker, as `cache_ttl=0` always did.
 The marker stays until the node's view cache is cleared (for example on the next publish), and the page is rendered

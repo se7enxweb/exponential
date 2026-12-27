@@ -393,6 +393,24 @@ class eZNodeviewfunctions
     }
 
     /**
+     * Gives the page the expiry of the view it was replayed from (cachedViewExpiry()), so the caches after the view
+     * cache keep the page for the time that is left and not for their own full lifetime. Every reader of the view
+     * cache calls it on a hit: contentViewRetrieve() for the files and content/view for the cache shared in Valkey.
+     *
+     * @param array $result the cached $Result
+     * @param int $mtime the time the view was stored; now, when it is not known
+     * @return int|null the expiry, null when the view has none of its own
+     */
+    static function limitToCachedView( array $result, $mtime )
+    {
+        $expires = self::cachedViewExpiry( $result, $mtime );
+        if ( $expires !== null && class_exists( 'expCacheUntil' ) )
+            expCacheUntil::limit( $expires, isset( $result['cache_expires_source'] )
+                                            ? 'view cache: ' . $result['cache_expires_source'] : 'view cache' );
+        return $expires;
+    }
+
+    /**
      * How long a generated view is kept in the view cache shared in Valkey (sevenx_valkey_cache), in seconds;
      * false when it is not stored at all.
      *
@@ -768,9 +786,7 @@ class eZNodeviewfunctions
             if ( !$cacheExpired )
             {
                 // The page keeps the view's expiry: the caches after this one get the time that is left
-                if ( $cachedExpiry !== null && class_exists( 'expCacheUntil' ) )
-                    expCacheUntil::limit( $cachedExpiry, isset( $Result['cache_expires_source'] )
-                                                         ? 'view cache: ' . $Result['cache_expires_source'] : 'view cache' );
+                self::limitToCachedView( $Result, $mtime );
                 if ( !isset( $Result['content_info'] ) )
                 {
                     // set error type & number for kernel errors (see https://jira.ez.no/browse/EZP-23046)

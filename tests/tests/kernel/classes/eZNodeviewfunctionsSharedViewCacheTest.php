@@ -8,6 +8,7 @@
  *  SVC-04 — An earlier cache_expires shortens the lifetime; one that has come means not stored
  *  SVC-05 — Signed-in visitors neither read nor write the shared cache: the view turns it off before the lookup
  *  SVC-06 — A view that is not stored gives back the generation lock (releaseLock(), else purge())
+ *  SVC-07 — A view replayed from the shared cache gives the page its expiry, so the page cache does not keep it longer
  *
  * No database.
  *
@@ -93,5 +94,38 @@ class eZNodeviewfunctionsSharedViewCacheTest extends PHPUnit\Framework\TestCase
         $this->assertMatchesRegularExpression(
             '/releaseLock\( \$cacheFileArray\[\'cache_path\'\] \);\s*else\s*\$sevenxValkeyCacheBlock->purge\( \$cacheFileArray\[\'cache_path\'\] \);/',
             $source );
+    }
+
+    /** SVC-07 */
+    public function testReplayedViewGivesThePageItsExpiry()
+    {
+        expCacheUntil::reset();
+        expCacheUntil::setClock( self::NOW );
+        try
+        {
+            $this->assertNull( eZNodeviewfunctions::limitToCachedView( array( 'cache_ttl' => -1 ), self::NOW ) );
+            $this->assertNull( expCacheUntil::expires(), 'a view without a lifetime sets none' );
+
+            // generated 14 minutes ago with cache_ttl=900: one minute is left
+            $this->assertSame( self::NOW + 60, eZNodeviewfunctions::limitToCachedView(
+                array( 'cache_ttl' => 900, 'cache_expires' => self::NOW + 60, 'cache_expires_source' => 'cache_ttl=900' ), self::NOW ) );
+            $this->assertSame( 60, expCacheUntil::remaining() );
+            $this->assertSame( 'view cache: cache_ttl=900', expCacheUntil::source() );
+        }
+        finally
+        {
+            expCacheUntil::setClock( null );
+            expCacheUntil::reset();
+        }
+    }
+
+    /** SVC-07 */
+    public function testBothViewCachesHandOnTheExpiryOnAHit()
+    {
+        $this->assertMatchesRegularExpression(
+            '/limitToCachedView\( \$result, time\(\) \);\s*class_exists\( \'expRenderStats\' \) && \\\\expRenderStats::noteViewCacheHit\(\);/',
+            self::viewSource(), 'the hit in the cache shared in Valkey' );
+        $this->assertStringContainsString( 'self::limitToCachedView( $Result, $mtime );',
+            file_get_contents( dirname( __DIR__, 4 ) . '/kernel/classes/eznodeviewfunctions.php' ), 'the hit in the cache files' );
     }
 }

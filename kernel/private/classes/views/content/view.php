@@ -267,6 +267,9 @@ class View extends \Exponential\Runnable\ModuleView
                     }
                     else
                     {
+                        // The page keeps the view's expiry, as with the cache files (contentViewRetrieve())
+                        if ( is_array( $result ) )
+                            \eZNodeviewfunctions::limitToCachedView( $result, time() );
                         class_exists( 'expRenderStats' ) && \expRenderStats::noteViewCacheHit();
                     }
                 }
