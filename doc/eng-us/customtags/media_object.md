@@ -15,15 +15,15 @@ Since=6.0.15
 Icon=media-object
 CustomAttributes[]
 CustomAttributes[]=position
-CustomAttributes[]=align
+CustomAttributes[]=alignment
 AttributeType[position]=select
 AttributeDefault[position]=start
 AttributeOptions[position]=start;end
 AttributeLabel[position]=Position
-AttributeType[align]=select
-AttributeDefault[align]=top
-AttributeOptions[align]=top;center
-AttributeLabel[align]=Vertical alignment
+AttributeType[alignment]=select
+AttributeDefault[alignment]=top
+AttributeOptions[alignment]=top;center
+AttributeLabel[alignment]=Vertical alignment
 Contains=block
 StyleSheets[]
 StyleSheets[]=customtags/layout.css
@@ -64,7 +64,7 @@ gives
 | Attribute | Type | Field in the dialog | Required |
 |---|---|---|---|
 | `position` | select | drop-down list: start, end (default start) | no |
-| `align` | select | drop-down list: top, center (default top) | no |
+| `alignment` | select | drop-down list: top, center (default top) | no |
 
 The dialog shows these fields in this order; its screenshot (`images/media_object-dialog.png`) is added once a site runs 6.0.15.
 

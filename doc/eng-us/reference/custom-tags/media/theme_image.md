@@ -25,7 +25,7 @@ An image with a second version that is shown when the reader uses dark mode.
 | `dark` | Dark mode image | image (node) | yes |  |  |
 | `alt` | Alternative text | text | yes |  | at most 250 characters |
 | `size` | Size | select | no | `large` | `small`, `medium`, `large`, `original` |
-| `align` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Example
 

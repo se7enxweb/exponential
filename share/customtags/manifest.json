@@ -12789,7 +12789,25 @@
                 "customtags/layout.css"
             ],
             "data_provider": "",
-            "attributes": []
+            "attributes": {
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "stretch",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "start",
+                        "center",
+                        "end",
+                        "stretch"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Vertical alignment",
+                    "option_labels": []
+                }
+            }
         },
         "column_break": {
             "id": "column_break",
@@ -16713,6 +16731,26 @@
                     "schemes": [],
                     "label": "Color",
                     "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "start",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "start",
+                        "center",
+                        "end"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
+                    "option_labels": {
+                        "start": "Start",
+                        "center": "Center",
+                        "end": "End"
+                    }
                 }
             }
         },
@@ -16830,6 +16868,26 @@
                     "schemes": [],
                     "label": "Color",
                     "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "start",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "start",
+                        "center",
+                        "end"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
+                    "option_labels": {
+                        "start": "Start",
+                        "center": "Center",
+                        "end": "End"
+                    }
                 }
             }
         },
@@ -16921,6 +16979,26 @@
                         "medium": "Medium",
                         "small": "Small",
                         "large": "Large"
+                    }
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "start",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "start",
+                        "center",
+                        "end"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
+                    "option_labels": {
+                        "start": "Start",
+                        "center": "Center",
+                        "end": "End"
                     }
                 }
             }
@@ -25078,6 +25156,24 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "Size",
+                    "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "center",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "center",
+                        "left",
+                        "right",
+                        "wide",
+                        "full"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
                     "option_labels": []
                 }
             }
@@ -37138,6 +37234,24 @@
                     "schemes": [],
                     "label": "Size",
                     "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "center",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "center",
+                        "left",
+                        "right",
+                        "wide",
+                        "full"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
+                    "option_labels": []
                 }
             }
         },
@@ -40436,6 +40550,21 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "Position",
+                    "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "top",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "top",
+                        "center"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Vertical alignment",
                     "option_labels": []
                 }
             }
@@ -52316,6 +52445,22 @@
                     "schemes": [],
                     "label": "Author",
                     "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "center",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "center",
+                        "start",
+                        "end"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
+                    "option_labels": []
                 }
             }
         },
@@ -56058,6 +56203,24 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "Alternative text",
+                    "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "center",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "center",
+                        "left",
+                        "right",
+                        "wide",
+                        "full"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
                     "option_labels": []
                 }
             }
@@ -66641,6 +66804,24 @@
                     "schemes": [],
                     "label": "Size",
                     "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "center",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "center",
+                        "left",
+                        "right",
+                        "wide",
+                        "full"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
+                    "option_labels": []
                 }
             }
         },
@@ -68211,7 +68392,25 @@
                 "customtags/layout.css"
             ],
             "data_provider": "",
-            "attributes": []
+            "attributes": {
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "center",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "center",
+                        "start",
+                        "end",
+                        "justify"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
+                    "option_labels": []
+                }
+            }
         },
         "text_change": {
             "id": "text_change",
@@ -68671,6 +68870,24 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "Size",
+                    "option_labels": []
+                },
+                "alignment": {
+                    "type": "select",
+                    "required": false,
+                    "default": "center",
+                    "min": null,
+                    "max": null,
+                    "options": [
+                        "center",
+                        "left",
+                        "right",
+                        "wide",
+                        "full"
+                    ],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Alignment",
                     "option_labels": []
                 }
             }

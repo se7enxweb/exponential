@@ -24,7 +24,7 @@ Eine SVG-Zeichnung aus der Mediathek, als Bild mit Textalternative gezeigt.
 | `file` | Datei | Knoten | ja |  |  |
 | `alt` | Alternativtext | Text | ja |  | höchstens 250 Zeichen |
 | `size` | Größe | Auswahl | nein | `large` | `small`, `medium`, `large`, `original` |
-| `align` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Beispiel
 

@@ -21,7 +21,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | `label` | Schaltflächentext | Text | ja |  | höchstens 60 Zeichen |
 | `emphasis` | Betonung | Auswahl | nein | `primary` | `primary`, `secondary`, `outline` |
 | `size` | Größe | Auswahl | nein | `medium` | `medium`, `small`, `large` |
-| `align` | Ausrichtung | Auswahl | nein | `start` | `start`, `center`, `end` |
+| `alignment` | Ausrichtung | Auswahl | nein | `start` | `start`, `center`, `end` |
 
 ## Beispiel
 

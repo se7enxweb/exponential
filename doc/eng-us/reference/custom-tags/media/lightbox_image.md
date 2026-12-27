@@ -25,7 +25,7 @@ A small image that opens large in a lightbox, with its caption.
 | `image` | Image | image (node) | yes |  |  |
 | `alt` | Alternative text | text | no |  | at most 250 characters |
 | `size` | Size | select | no | `medium` | `small`, `medium`, `large` |
-| `align` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Example
 

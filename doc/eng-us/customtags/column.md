@@ -14,11 +14,11 @@ Family=layout
 Since=6.0.15
 Icon=column
 CustomAttributes[]
-CustomAttributes[]=align
-AttributeType[align]=select
-AttributeDefault[align]=stretch
-AttributeOptions[align]=start;center;end;stretch
-AttributeLabel[align]=Vertical alignment
+CustomAttributes[]=alignment
+AttributeType[alignment]=select
+AttributeDefault[alignment]=stretch
+AttributeOptions[alignment]=start;center;end;stretch
+AttributeLabel[alignment]=Vertical alignment
 Contains=block
 StyleSheets[]
 StyleSheets[]=customtags/layout.css
@@ -58,7 +58,7 @@ gives
 
 | Attribute | Type | Field in the dialog | Required |
 |---|---|---|---|
-| `align` | select | drop-down list: start, center, end, stretch (default stretch) | no |
+| `alignment` | select | drop-down list: start, center, end, stretch (default stretch) | no |
 
 The dialog shows these fields in this order; its screenshot (`images/column-dialog.png`) is added once a site runs 6.0.15.
 

@@ -15,14 +15,14 @@ Since=6.0.15
 Icon=pull-quote
 CustomAttributes[]
 CustomAttributes[]=author
-CustomAttributes[]=align
+CustomAttributes[]=alignment
 AttributeType[author]=text
 AttributeMax[author]=120
 AttributeLabel[author]=Author
-AttributeType[align]=select
-AttributeDefault[align]=center
-AttributeOptions[align]=center;start;end
-AttributeLabel[align]=Alignment
+AttributeType[alignment]=select
+AttributeDefault[alignment]=center
+AttributeOptions[alignment]=center;start;end
+AttributeLabel[alignment]=Alignment
 Contains=block
 StyleSheets[]
 StyleSheets[]=customtags/layout.css
@@ -39,7 +39,7 @@ SearchText[]=author
 Der Tag im gespeicherten Rich Text, seine Attribute im Namensraum `custom:` (§12 der Referenz):
 
 ```xml
-<paragraph><custom name="pull_quote" custom:align="center"><paragraph>Text</paragraph></custom></paragraph>
+<paragraph><custom name="pull_quote" custom:alignment="center"><paragraph>Text</paragraph></custom></paragraph>
 ```
 
 ## Von Hand schreiben
@@ -47,7 +47,7 @@ Der Tag im gespeicherten Rich Text, seine Attribute im Namensraum `custom:` (§1
 In der vereinfachten XML-Eingabe (Importe, die REST- und GraphQL-Content-APIs, `exp:content`-Skripte), ohne das Präfix:
 
 ```xml
-<custom name="pull_quote" align="center"><paragraph>Text</paragraph></custom>
+<custom name="pull_quote" alignment="center"><paragraph>Text</paragraph></custom>
 ```
 
 Ein ungültiger Wert wird abgelehnt; zum Beispiel
@@ -69,7 +69,7 @@ ergibt (in der Sprache der Oberfläche)
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
 | `author` | text | Textfeld (Autor, höchstens 120 Zeichen) | nein |
-| `align` | select | Auswahlliste: center, start, end (Standard center) | nein |
+| `alignment` | select | Auswahlliste: center, start, end (Standard center) | nein |
 
 Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/pull_quote-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
 

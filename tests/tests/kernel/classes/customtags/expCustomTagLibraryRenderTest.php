@@ -155,6 +155,27 @@ class expCustomTagLibraryRenderTest extends eZXMLTextTestCase
         $this->assertSame( array(), $clashes, 'aliases that are also the id of a tag' );
     }
 
+    /**
+     * align and class belong to the <custom> element itself, the compiler leaves them out of a tag's attributes. A
+     * library tag that declares one would offer editors nothing and print an empty value.
+     */
+    public function testNoLibraryTagDeclaresAReservedAttribute()
+    {
+        $section = '';
+        $family = $declared = array();
+        foreach ( file( 'settings/content.ini', FILE_IGNORE_NEW_LINES ) as $line )
+        {
+            if ( preg_match( '/^\[([^\]]+)\]\s*$/', $line, $m ) )
+                $section = $m[1];
+            else if ( preg_match( '/^Family=\S/', $line ) )
+                $family[$section] = true;
+            else if ( preg_match( '/^(?:CustomAttributes\[\]=|AttributeType\[)([^\]\s]+)/', $line, $m ) && in_array( $m[1], expCustomTagCompiler::RESERVED_ATTRIBUTES, true ) )
+                $declared[$section] = $section . ': ' . $m[1];
+        }
+        $this->assertGreaterThan( 5, count( $family ), 'the library tags of content.ini were read' );
+        $this->assertSame( array(), array_values( array_intersect_key( $declared, $family ) ) );
+    }
+
     #[PHPUnit\Framework\Attributes\DataProvider( 'libraryTags' )]
     public function testDefinition( $name )
     {

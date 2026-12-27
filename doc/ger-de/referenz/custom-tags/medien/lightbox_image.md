@@ -25,7 +25,7 @@ Ein kleines Bild, das sich groß in einer Lightbox öffnet, mit Bildunterschrift
 | `image` | Bild | Bild (Knoten) | ja |  |  |
 | `alt` | Alternativtext | Text | nein |  | höchstens 250 Zeichen |
 | `size` | Größe | Auswahl | nein | `medium` | `small`, `medium`, `large` |
-| `align` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Beispiel
 

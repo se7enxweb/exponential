@@ -25,7 +25,7 @@ Ein Bild mit einer zweiten Fassung, die im dunklen Modus gezeigt wird.
 | `dark` | Bild für den dunklen Modus | Bild (Knoten) | ja |  |  |
 | `alt` | Alternativtext | Text | ja |  | höchstens 250 Zeichen |
 | `size` | Größe | Auswahl | nein | `large` | `small`, `medium`, `large`, `original` |
-| `align` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Beispiel
 

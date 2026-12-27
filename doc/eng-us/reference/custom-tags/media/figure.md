@@ -28,7 +28,7 @@ An image from the media library with a caption, credit and license.
 | `license` | License | select | no | `none` | `none`, `cc0`, `cc_by`, `cc_by_sa`, `cc_by_nd`, `cc_by_nc`, `cc_by_nc_sa`, `cc_by_nc_nd`, `public_domain`, `copyright` |
 | `link` | Link | address (URL) | no |  |  |
 | `size` | Size | select | no | `large` | `small`, `medium`, `large`, `original` |
-| `align` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Example
 

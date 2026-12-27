@@ -1,7 +1,7 @@
 {* Library tag cta (content.ini [cta]). A headline with a short text and one or two buttons that ask the reader to act.
    Commerce family layout (stylesheets/customtags/commerce.css); every value comes escaped from $customtag.
    Override this template per design. *}
-<section class="exp-tag exp-tag-cta exp-cm exp-cm--block exp-tag-cta--{$customtag.attr.color} exp-cm--{$customtag.attr.color} exp-tag-cta--{$customtag.attr.align} exp-cm--{$customtag.attr.align}" data-exp-tag="cta"{if $customtag.attr.headline|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
+<section class="exp-tag exp-tag-cta exp-cm exp-cm--block exp-tag-cta--{$customtag.attr.color} exp-cm--{$customtag.attr.color} exp-tag-cta--{$customtag.attr.alignment} exp-cm--{$customtag.attr.alignment}" data-exp-tag="cta"{if $customtag.attr.headline|ne( '' )} aria-labelledby="{$customtag.id}"{/if}>
 {if $customtag.attr.headline|ne( '' )}<h3 class="exp-cm__title exp-tag-cta__title" id="{$customtag.id}">{$customtag.attr.headline}</h3>{/if}
 {if $customtag.attr.text|ne( '' )}<p class="exp-cm__lead exp-tag-cta__text">{$customtag.attr.text|nl2br}</p>{/if}
 {if $content|trim|ne( '' )}<div class="exp-cm__body">{$content}</div>{/if}

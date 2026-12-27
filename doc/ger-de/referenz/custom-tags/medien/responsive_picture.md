@@ -24,7 +24,7 @@ Ein Bild mit anderem Ausschnitt oder Motiv für kleine Bildschirme.
 | `image` | Bild | Bild (Knoten) | ja |  |  |
 | `small` | Bild für kleine Bildschirme | Bild (Knoten) | ja |  |  |
 | `alt` | Alternativtext | Text | ja |  | höchstens 250 Zeichen |
-| `align` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Beispiel
 
