@@ -59,7 +59,9 @@ gives
 |---|---|---|---|
 | `label` | text | text field (Name for screen readers, at most 80 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/tree_list-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Tree list](images/tree_list-dialog.png)
 
 ## Outputs
 

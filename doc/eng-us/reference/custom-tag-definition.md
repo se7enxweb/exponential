@@ -465,7 +465,7 @@ the RAD wizard) writes them for a new tag as `doc/customtags/<id>.md`:
 3. **Stored form (ezxml)**: a stored example with every attribute, and a nested or inline example where it applies.
 4. **Typing it by hand**: the simplified XML input, and the message of an invalid value.
 5. **Inserting it with the online editor**: the steps, the dialog fields of its attributes, and a screenshot of the
-   dialog (`images/<id>-dialog.png`, 1440 px wide, light mode; the 6.0.15 tags get theirs once a site runs 6.0.15).
+   dialog (`images/<id>-dialog.png`, 1440 px wide, light mode).
 6. **Outputs**: the HTML of web, e-mail and print, and the API structure (`customTags`).
 
 ## 16. Exponential Platform

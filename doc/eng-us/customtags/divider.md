@@ -76,7 +76,9 @@ gives
 
 - `label`: A short word in the middle of the line, such as "or".
 
-The dialog shows these fields in this order; its screenshot (`images/divider-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Divider](images/divider-dialog.png)
 
 ## Outputs
 

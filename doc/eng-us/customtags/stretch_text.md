@@ -65,7 +65,9 @@ gives
 |---|---|---|---|
 | `summary` | text | text field (Short form, at most 160 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/stretch_text-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Expandable detail](images/stretch_text-dialog.png)
 
 ## Outputs
 

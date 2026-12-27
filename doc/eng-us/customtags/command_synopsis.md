@@ -63,7 +63,9 @@ gives
 |---|---|---|---|
 | `command` | text | text field (Command, at most 80 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/command_synopsis-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Command synopsis](images/command_synopsis-dialog.png)
 
 ## Outputs
 

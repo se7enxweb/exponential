@@ -69,7 +69,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `position`: start und end lassen die Box auf breiten Bildschirmen umfließen.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/aside_box-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Randbox“](images/aside_box-dialog.png)
 
 ## Ausgaben
 

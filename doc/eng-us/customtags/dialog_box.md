@@ -73,7 +73,9 @@ gives
 
 - `button_label`: Default: the dialog heading.
 
-The dialog shows these fields in this order; its screenshot (`images/dialog_box-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Dialog box](images/dialog_box-dialog.png)
 
 ## Outputs
 

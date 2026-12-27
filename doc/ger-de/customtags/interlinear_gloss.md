@@ -84,7 +84,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `lang`: Sprache der Originalzeile.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/interlinear_gloss-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Interlineare Glossierung“](images/interlinear_gloss-dialog.png)
 
 ## Ausgaben
 

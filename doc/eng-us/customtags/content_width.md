@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `width` | select | drop-down list: narrow, text, wide (default text) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/content_width-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Content width](images/content_width-dialog.png)
 
 ## Outputs
 

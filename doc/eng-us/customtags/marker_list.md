@@ -67,7 +67,9 @@ gives
 | `marker` | select | drop-down list: check, cross, arrow, dot, star, plus, minus (default check) | no |
 | `color` | color | drop-down list (Color) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/marker_list-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Marker list](images/marker_list-dialog.png)
 
 ## Outputs
 

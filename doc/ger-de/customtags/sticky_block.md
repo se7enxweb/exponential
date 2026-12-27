@@ -60,7 +60,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `position` | select | Auswahlliste: top, bottom (Standard top) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/sticky_block-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Haftender Block“](images/sticky_block-dialog.png)
 
 ## Ausgaben
 

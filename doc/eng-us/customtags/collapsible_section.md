@@ -86,7 +86,9 @@ gives
 | `title` | text | text field | yes |
 | `open` | boolean | checkbox (Open at first) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/collapsible_section-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Collapsible section](images/collapsible_section-dialog.png)
 
 ## Outputs
 

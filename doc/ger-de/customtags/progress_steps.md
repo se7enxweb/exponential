@@ -70,7 +70,9 @@ ergibt (in der Sprache der Oberfläche)
 | `current` | number | Zahlenfeld (Aktueller Schritt, 1-20) | ja |
 | `total` | number | Zahlenfeld (Anzahl der Schritte, 2-20) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/progress_steps-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Fortschrittsanzeige“](images/progress_steps-dialog.png)
 
 ## Ausgaben
 

@@ -67,7 +67,9 @@ gives
 |---|---|---|---|
 | `words_per_minute` | number | number field (Words per minute, 100-400) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/reading_time-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Reading time](images/reading_time-dialog.png)
 
 ## Outputs
 

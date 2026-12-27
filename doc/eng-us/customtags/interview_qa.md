@@ -74,7 +74,9 @@ gives
 | `interviewer` | text | text field (Asked by, at most 80 characters) | no |
 | `interviewee` | text | text field (Answered by, at most 80 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/interview_qa-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Interview question](images/interview_qa-dialog.png)
 
 ## Outputs
 

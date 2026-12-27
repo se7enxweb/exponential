@@ -63,7 +63,9 @@ gives
 
 - `title`: Default: "On this page".
 
-The dialog shows these fields in this order; its screenshot (`images/jump_links-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Jump links](images/jump_links-dialog.png)
 
 ## Outputs
 

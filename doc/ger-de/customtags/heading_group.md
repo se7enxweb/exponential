@@ -76,7 +76,9 @@ ergibt (in der Sprache der Oberfläche)
 | `tagline` | text | Textfeld (Unterzeile, höchstens 200 Zeichen) | ja |
 | `level` | select | Auswahlliste: h2, h3, h4 (Standard h2) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/heading_group-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Überschriftengruppe“](images/heading_group-dialog.png)
 
 ## Ausgaben
 

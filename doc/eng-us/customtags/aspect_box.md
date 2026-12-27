@@ -62,7 +62,9 @@ gives
 
 - `ratio`: `wide` is 16:9, `standard` 4:3, `square` 1:1, `portrait` 3:4.
 
-The dialog shows these fields in this order; its screenshot (`images/aspect_box-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Aspect ratio box](images/aspect_box-dialog.png)
 
 ## Outputs
 

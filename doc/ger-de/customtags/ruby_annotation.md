@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `reading` | text | Textfeld (Lesung, höchstens 120 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/ruby_annotation-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Ruby-Annotation“](images/ruby_annotation-dialog.png)
 
 ## Ausgaben
 

@@ -63,7 +63,9 @@ gives
 
 - `title`: Default: "Did you know?".
 
-The dialog shows these fields in this order; its screenshot (`images/did_you_know-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Did you know](images/did_you_know-dialog.png)
 
 ## Outputs
 

@@ -64,7 +64,9 @@ gives
 
 - `title`: Default: "Key takeaway".
 
-The dialog shows these fields in this order; its screenshot (`images/key_takeaway-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Key takeaway](images/key_takeaway-dialog.png)
 
 ## Outputs
 

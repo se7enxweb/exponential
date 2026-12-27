@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `style` | select | drop-down list: legal, outline (default legal) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/numbered_outline-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Numbered outline](images/numbered_outline-dialog.png)
 
 ## Outputs
 

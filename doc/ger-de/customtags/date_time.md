@@ -60,7 +60,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `date` | date | Textfeld (Datum) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/date_time-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Datum“](images/date_time-dialog.png)
 
 ## Ausgaben
 

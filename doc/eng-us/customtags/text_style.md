@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `style` | select | drop-down list: small_caps, uppercase, lowercase, monospace, serif, sans_serif, tabular_numbers (default small_caps) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/text_style-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Text style](images/text_style-dialog.png)
 
 ## Outputs
 

@@ -70,7 +70,9 @@ gives
 | `numerator` | text | text field (Numerator, at most 8 characters) | yes |
 | `denominator` | text | text field (Denominator, at most 8 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/fraction-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Fraction](images/fraction-dialog.png)
 
 ## Outputs
 

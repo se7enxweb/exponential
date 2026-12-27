@@ -68,7 +68,9 @@ gives
 | `title` | text | text field (Title, at most 120 characters) | no |
 | `variant` | select | drop-down list: bordered, plain, raised, tinted (default bordered) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/panel-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Panel](images/panel-dialog.png)
 
 ## Outputs
 

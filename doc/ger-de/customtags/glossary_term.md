@@ -70,7 +70,9 @@ ergibt (in der Sprache der Oberfläche)
 | `definition` | text | Textfeld (Erklärung, höchstens 300 Zeichen) | nein |
 | `url` | text | Textfeld (Adresse) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/glossary_term-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Definierter Begriff“](images/glossary_term-dialog.png)
 
 ## Ausgaben
 

@@ -59,7 +59,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `hyphen` | boolean | Kontrollkästchen (Bindestrich zeigen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/word_break-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Trennstelle“](images/word_break-dialog.png)
 
 ## Ausgaben
 

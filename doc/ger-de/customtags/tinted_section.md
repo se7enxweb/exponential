@@ -66,7 +66,9 @@ ergibt (in der Sprache der Oberfläche)
 | `color` | color | Auswahlliste (Farbe) | nein |
 | `title` | text | Textfeld (Titel, höchstens 120 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/tinted_section-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Farbiger Abschnitt“](images/tinted_section-dialog.png)
 
 ## Ausgaben
 

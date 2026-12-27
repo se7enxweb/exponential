@@ -65,7 +65,9 @@ gives
 | `count` | select | drop-down list: two, three, four (default two) | no |
 | `rule` | boolean | checkbox (Line between columns) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/text_columns-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Text columns](images/text_columns-dialog.png)
 
 ## Outputs
 

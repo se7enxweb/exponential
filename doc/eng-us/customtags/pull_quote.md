@@ -71,7 +71,9 @@ gives
 | `author` | text | text field (Author, at most 120 characters) | no |
 | `alignment` | select | drop-down list: center, start, end (default center) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/pull_quote-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Pull quote](images/pull_quote-dialog.png)
 
 ## Outputs
 

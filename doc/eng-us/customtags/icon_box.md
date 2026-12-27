@@ -73,7 +73,9 @@ gives
 | `symbol` | select | drop-down list: star, check, info, bolt, heart, shield, globe, clock, leaf, chat (default star) | no |
 | `color` | color | drop-down list (Color) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/icon_box-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Icon box](images/icon_box-dialog.png)
 
 ## Outputs
 

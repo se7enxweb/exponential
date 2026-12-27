@@ -484,8 +484,7 @@ RAD-Assistenten verwendet) schreibt sie für einen neuen Tag als `doc/customtags
    Inline-Beispiel, wo es passt.
 4. **Von Hand schreiben**: die vereinfachte XML-Eingabe und die Meldung eines ungültigen Werts.
 5. **Mit dem Online-Editor einfügen**: die Schritte, die Dialogfelder seiner Attribute und ein Screenshot des Dialogs
-   (`images/<id>-dialog.png`, 1440 px breit, heller Modus; die Tags von 6.0.15 bekommen ihre, sobald eine Site 6.0.15
-   ausführt).
+   (`images/<id>-dialog.png`, 1440 px breit, heller Modus).
 6. **Ausgaben**: das HTML von Web, E-Mail und Druck und die API-Struktur (`customTags`).
 
 ## 16. Exponential Platform

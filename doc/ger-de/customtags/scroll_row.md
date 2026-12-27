@@ -65,7 +65,9 @@ ergibt (in der Sprache der Oberfläche)
 | `label` | text | Textfeld (Name für Screenreader, höchstens 80 Zeichen) | ja |
 | `snap` | boolean | Kontrollkästchen (An Elementen einrasten) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/scroll_row-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Scrollreihe“](images/scroll_row-dialog.png)
 
 ## Ausgaben
 

@@ -62,7 +62,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `title` | text | Textfeld (Titel, höchstens 80 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/margin_heading-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Randüberschrift“](images/margin_heading-dialog.png)
 
 ## Ausgaben
 

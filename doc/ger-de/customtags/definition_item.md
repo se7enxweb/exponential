@@ -62,7 +62,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `term` | text | Textfeld (Begriff, höchstens 160 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/definition_item-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Begriffserklärung“](images/definition_item-dialog.png)
 
 ## Ausgaben
 

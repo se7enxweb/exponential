@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `title` | text | Textfeld (Titel, höchstens 120 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/pros_cons-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Vor- und Nachteile“](images/pros_cons-dialog.png)
 
 ## Ausgaben
 

@@ -61,7 +61,9 @@ gives
 |---|---|---|---|
 | `number` | text | text field (Number, at most 16 characters) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/numbered_formula-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Numbered formula](images/numbered_formula-dialog.png)
 
 ## Outputs
 

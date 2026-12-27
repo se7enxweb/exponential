@@ -264,4 +264,5 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 Die vorhandenen Tags `factbox`, `quote`, `strike`, `sub`, `sup` und die der Erweiterungen behalten ihre Seiten und
 verhalten sich wie zuvor: [Templates für Custom Tags](../hilfe/designer/vorlagen/templates-fuer-custom-tags.md).
 
-Die Screenshots der Dialoge (`images/<id>-dialog.png`) kommen hinzu, sobald eine Site 6.0.15 ausführt.
+Die Seiten der Tags mit Einstellungen zeigen den Dialog des Online-Editors (`images/<id>-dialog.png`); bei 30 Tags
+kommt das Bild noch hinzu.

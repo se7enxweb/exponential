@@ -67,7 +67,9 @@ gives
 
 - `title`: Default: "Notes".
 
-The dialog shows these fields in this order; its screenshot (`images/footnote_list-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Footnote list](images/footnote_list-dialog.png)
 
 ## Outputs
 

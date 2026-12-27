@@ -73,7 +73,9 @@ ergibt (in der Sprache der Oberfläche)
 | `symbol` | select | Auswahlliste: star, check, info, bolt, heart, shield, globe, clock, leaf, chat (Standard star) | nein |
 | `color` | color | Auswahlliste (Farbe) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/icon_box-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Symbolbox“](images/icon_box-dialog.png)
 
 ## Ausgaben
 

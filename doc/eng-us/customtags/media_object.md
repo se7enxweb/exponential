@@ -66,7 +66,9 @@ gives
 | `position` | select | drop-down list: start, end (default start) | no |
 | `alignment` | select | drop-down list: top, center (default top) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/media_object-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Media object](images/media_object-dialog.png)
 
 ## Outputs
 

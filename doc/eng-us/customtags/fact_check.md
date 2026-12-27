@@ -72,7 +72,9 @@ gives
 | `claim` | text | text field (Claim, at most 300 characters) | yes |
 | `rating` | select | drop-down list: unproven, true, mostly_true, mixed, mostly_false, false (default unproven) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/fact_check-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Fact check](images/fact_check-dialog.png)
 
 ## Outputs
 

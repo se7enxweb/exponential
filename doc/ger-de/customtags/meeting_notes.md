@@ -74,7 +74,9 @@ ergibt (in der Sprache der Oberfläche)
 | `date` | date | Textfeld (Datum) | ja |
 | `attendees` | text | Textfeld (Teilnehmende, höchstens 500 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/meeting_notes-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Besprechungsnotizen“](images/meeting_notes-dialog.png)
 
 ## Ausgaben
 

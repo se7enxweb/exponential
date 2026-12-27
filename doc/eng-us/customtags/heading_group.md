@@ -76,7 +76,9 @@ gives
 | `tagline` | text | text field (Tagline, at most 200 characters) | yes |
 | `level` | select | drop-down list: h2, h3, h4 (default h2) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/heading_group-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Heading group](images/heading_group-dialog.png)
 
 ## Outputs
 

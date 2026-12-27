@@ -70,7 +70,9 @@ gives
 | `identifier` | text | text field (Identifier, at most 32 characters) | yes |
 | `priority` | select | drop-down list: must, should, may (default must) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/requirement_item-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Requirement](images/requirement_item-dialog.png)
 
 ## Outputs
 

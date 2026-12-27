@@ -66,7 +66,9 @@ ergibt (in der Sprache der Oberfläche)
 | `kind` | select | Auswahlliste: added, updated, removed, renamed, fixed, security (Standard added) | nein |
 | `version` | text | Textfeld (Version, höchstens 32 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/change_entry-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Änderungseintrag“](images/change_entry-dialog.png)
 
 ## Ausgaben
 

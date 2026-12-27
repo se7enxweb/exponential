@@ -66,7 +66,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `tip` | text | Textfeld (Erklärung, höchstens 300 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/tooltip-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Kurzinfo“](images/tooltip-dialog.png)
 
 ## Ausgaben
 

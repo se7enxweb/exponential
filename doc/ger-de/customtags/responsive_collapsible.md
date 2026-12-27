@@ -76,7 +76,9 @@ ergibt (in der Sprache der Oberfläche)
 | `title` | text | Textfeld (Zusammenfassung, höchstens 200 Zeichen) | ja |
 | `breakpoint` | select | Auswahlliste: small, medium (Standard small) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/responsive_collapsible-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Auf kleinen Bildschirmen einklappbar“](images/responsive_collapsible-dialog.png)
 
 ## Ausgaben
 

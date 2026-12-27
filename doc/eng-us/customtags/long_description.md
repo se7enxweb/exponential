@@ -63,7 +63,9 @@ gives
 |---|---|---|---|
 | `title` | text | text field (What is described, at most 120 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/long_description-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Long description](images/long_description-dialog.png)
 
 ## Outputs
 

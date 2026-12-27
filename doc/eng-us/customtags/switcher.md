@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `threshold` | select | drop-down list: narrow, medium, wide (default medium) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/switcher-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Switcher](images/switcher-dialog.png)
 
 ## Outputs
 

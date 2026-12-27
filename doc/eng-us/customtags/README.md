@@ -264,4 +264,4 @@ what the library is: [The custom tag library](../features/6.0/custom-tag-library
 The existing tags `factbox`, `quote`, `strike`, `sub`, `sup` and those of extensions keep their pages and behave as
 before: [Templates for custom tags](../help/designers/templates/custom-tags-templates.md).
 
-The screenshots of the dialogs (`images/<id>-dialog.png`) are added once a site runs 6.0.15.
+The pages of the tags with settings show the dialog of the online editor (`images/<id>-dialog.png`).

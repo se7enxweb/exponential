@@ -81,7 +81,9 @@ ergibt (in der Sprache der Oberfläche)
 | `total` | number | Zahlenfeld (Anzahl der Teile, 1-999) | nein |
 | `url` | text | Textfeld (Adresse) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/series_note-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Serienhinweis“](images/series_note-dialog.png)
 
 ## Ausgaben
 

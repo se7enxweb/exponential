@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Bevor Sie beginnen“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/prerequisite_box-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Bevor Sie beginnen“](images/prerequisite_box-dialog.png)
 
 ## Ausgaben
 

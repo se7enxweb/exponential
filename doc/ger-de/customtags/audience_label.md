@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `audience` | text | Textfeld (Zielgruppe, höchstens 60 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/audience_label-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Zielgruppenhinweis“](images/audience_label-dialog.png)
 
 ## Ausgaben
 

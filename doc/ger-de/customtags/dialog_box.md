@@ -73,7 +73,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `button_label`: Standard: die Dialogüberschrift.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/dialog_box-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Dialogfenster“](images/dialog_box-dialog.png)
 
 ## Ausgaben
 

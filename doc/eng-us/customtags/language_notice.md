@@ -64,7 +64,9 @@ gives
 | `kind` | select | drop-down list: only_language, machine_translated, outdated_translation (default machine_translated) | no |
 | `url` | text | text field (Address of the original) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/language_notice-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Language notice](images/language_notice-dialog.png)
 
 ## Outputs
 

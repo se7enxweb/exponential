@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `background` | select | drop-down list: none, surface, accent, neutral (default surface) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/full_bleed-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Full-width band](images/full_bleed-dialog.png)
 
 ## Outputs
 

@@ -61,7 +61,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Nur wenn die Gruppe als Gruppe angesagt werden soll.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/group_block-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Gruppe von Blöcken“](images/group_block-dialog.png)
 
 ## Ausgaben
 

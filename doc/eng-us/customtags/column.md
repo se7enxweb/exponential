@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `alignment` | select | drop-down list: start, center, end, stretch (default stretch) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/column-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Column](images/column-dialog.png)
 
 ## Outputs
 

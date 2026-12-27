@@ -65,7 +65,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Ausgabe“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/code_output-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Programmausgabe“](images/code_output-dialog.png)
 
 ## Ausgaben
 

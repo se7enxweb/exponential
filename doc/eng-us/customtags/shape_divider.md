@@ -65,7 +65,9 @@ gives
 | `shape` | select | drop-down list: wave, slant, curve, zigzag (default wave) | no |
 | `color` | color | drop-down list (Color) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/shape_divider-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Shape divider](images/shape_divider-dialog.png)
 
 ## Outputs
 

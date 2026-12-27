@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `effect` | select | drop-down list: fade, rise, none (default fade) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/scroll_reveal-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Scroll reveal](images/scroll_reveal-dialog.png)
 
 ## Outputs
 

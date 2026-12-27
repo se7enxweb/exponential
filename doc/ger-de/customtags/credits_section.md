@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Mitwirkende“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/credits_section-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Mitwirkende“](images/credits_section-dialog.png)
 
 ## Ausgaben
 

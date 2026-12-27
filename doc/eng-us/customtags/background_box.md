@@ -63,7 +63,9 @@ gives
 
 - `title`: Default: "Background".
 
-The dialog shows these fields in this order; its screenshot (`images/background_box-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Background](images/background_box-dialog.png)
 
 ## Outputs
 

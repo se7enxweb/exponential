@@ -69,7 +69,9 @@ ergibt (in der Sprache der Oberfläche)
 | `prompt` | text | Textfeld (Eingabeaufforderung, höchstens 16 Zeichen) | nein |
 | `title` | text | Textfeld (Titel, höchstens 120 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/terminal_session-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Terminalsitzung“](images/terminal_session-dialog.png)
 
 ## Ausgaben
 

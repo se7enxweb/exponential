@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Zusammenfassung“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/summary_box-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Zusammenfassung“](images/summary_box-dialog.png)
 
 ## Ausgaben
 

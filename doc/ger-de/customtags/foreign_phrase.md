@@ -70,7 +70,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `lang`: Ein Sprachcode wie fr, de oder pt-BR.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/foreign_phrase-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Fremdsprachige Wendung“](images/foreign_phrase-dialog.png)
 
 ## Ausgaben
 

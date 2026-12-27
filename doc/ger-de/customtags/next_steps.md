@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Nächste Schritte“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/next_steps-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Nächste Schritte“](images/next_steps-dialog.png)
 
 ## Ausgaben
 

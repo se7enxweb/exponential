@@ -68,7 +68,9 @@ gives
 
 - `key`: Short id that citation tags point to.
 
-The dialog shows these fields in this order; its screenshot (`images/reference_item-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Reference](images/reference_item-dialog.png)
 
 ## Outputs
 

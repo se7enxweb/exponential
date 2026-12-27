@@ -83,7 +83,9 @@ ergibt (in der Sprache der Oberfläche)
 | `organization` | text | Textfeld (Organisation, höchstens 160 Zeichen) | nein |
 | `date` | date | Textfeld (Datum) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/title_page-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Titelseite“](images/title_page-dialog.png)
 
 ## Ausgaben
 

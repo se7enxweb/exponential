@@ -67,7 +67,9 @@ gives
 | `place` | text | text field (Place, at most 80 characters) | yes |
 | `date` | date | text field (Date) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/dateline-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Dateline](images/dateline-dialog.png)
 
 ## Outputs
 

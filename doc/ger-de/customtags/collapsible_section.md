@@ -92,7 +92,9 @@ Auf Deutsch:
 | `title` | text | Textfeld | ja |
 | `open` | boolean | Kontrollkästchen (Open at first) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/collapsible_section-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Ausklappbarer Abschnitt“](images/collapsible_section-dialog.png)
 
 ## Ausgaben
 

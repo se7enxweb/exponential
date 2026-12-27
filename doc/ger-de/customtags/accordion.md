@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `exclusive` | boolean | Kontrollkästchen (Nur einer gleichzeitig offen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/accordion-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Akkordeon“](images/accordion-dialog.png)
 
 ## Ausgaben
 

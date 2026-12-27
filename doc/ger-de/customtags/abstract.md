@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Kurzreferat“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/abstract-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Kurzreferat“](images/abstract-dialog.png)
 
 ## Ausgaben
 

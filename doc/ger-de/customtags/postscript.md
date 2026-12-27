@@ -61,7 +61,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `label`: Standard: „PS“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/postscript-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Nachsatz“](images/postscript-dialog.png)
 
 ## Ausgaben
 

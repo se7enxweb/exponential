@@ -59,7 +59,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `label` | text | Textfeld (Name für Screenreader, höchstens 80 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/tree_list-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Baumliste“](images/tree_list-dialog.png)
 
 ## Ausgaben
 

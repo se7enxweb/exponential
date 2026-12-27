@@ -69,7 +69,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `title`: Standard: „Vorteile“ oder „Nachteile“.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/pro_con_list-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Liste der Vor- oder Nachteile“](images/pro_con_list-dialog.png)
 
 ## Ausgaben
 

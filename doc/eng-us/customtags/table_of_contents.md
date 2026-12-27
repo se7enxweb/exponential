@@ -72,7 +72,9 @@ gives
 - `title`: Default: "Contents".
 - `depth`: `two` lists the top headings, `three` adds the level below them, `four` one more.
 
-The dialog shows these fields in this order; its screenshot (`images/table_of_contents-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Table of contents](images/table_of_contents-dialog.png)
 
 ## Outputs
 

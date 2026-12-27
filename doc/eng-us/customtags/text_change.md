@@ -69,7 +69,9 @@ gives
 | `date` | date | text field (Date) | no |
 | `reason` | text | text field (Reason, at most 200 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/text_change-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Text change](images/text_change-dialog.png)
 
 ## Outputs
 

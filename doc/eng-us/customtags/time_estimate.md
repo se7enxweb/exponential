@@ -62,7 +62,9 @@ gives
 |---|---|---|---|
 | `minutes` | number | number field (Minutes, 1-1440) | yes |
 
-The dialog shows these fields in this order; its screenshot (`images/time_estimate-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Time estimate](images/time_estimate-dialog.png)
 
 ## Outputs
 

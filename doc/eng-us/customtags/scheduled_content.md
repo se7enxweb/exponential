@@ -62,7 +62,9 @@ gives
 | `start` | date | text field (Show from) | no |
 | `end` | date | text field (Show until) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/scheduled_content-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Scheduled content](images/scheduled_content-dialog.png)
 
 ## Outputs
 

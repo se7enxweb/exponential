@@ -63,7 +63,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `command` | text | Textfeld (Befehl, höchstens 80 Zeichen) | ja |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/command_synopsis-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Befehlsübersicht“](images/command_synopsis-dialog.png)
 
 ## Ausgaben
 

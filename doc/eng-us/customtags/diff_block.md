@@ -63,7 +63,9 @@ gives
 |---|---|---|---|
 | `filename` | text | text field (File name, at most 200 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/diff_block-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Code changes](images/diff_block-dialog.png)
 
 ## Outputs
 

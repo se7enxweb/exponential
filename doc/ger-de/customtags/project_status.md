@@ -72,7 +72,9 @@ ergibt (in der Sprache der Oberfläche)
 | `status` | select | Auswahlliste: on_track, at_risk, off_track, done (Standard on_track) | nein |
 | `date` | date | Textfeld (Datum) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/project_status-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Projektstatus“](images/project_status-dialog.png)
 
 ## Ausgaben
 

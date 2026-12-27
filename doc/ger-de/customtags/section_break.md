@@ -60,7 +60,9 @@ ergibt (in der Sprache der Oberfläche)
 |---|---|---|---|
 | `symbol` | select | Auswahlliste: dinkus, asterism, fleuron, line (Standard dinkus) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/section_break-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Abschnittswechsel“](images/section_break-dialog.png)
 
 ## Ausgaben
 

@@ -68,7 +68,9 @@ gives
 | `lang` | text | text field (Language code, at most 35 characters) | yes |
 | `dir` | select | drop-down list: auto, ltr, rtl (default auto) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/language_block-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Language passage](images/language_block-dialog.png)
 
 ## Outputs
 

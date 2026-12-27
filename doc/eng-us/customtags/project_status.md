@@ -72,7 +72,9 @@ gives
 | `status` | select | drop-down list: on_track, at_risk, off_track, done (default on_track) | no |
 | `date` | date | text field (Date) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/project_status-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Project status](images/project_status-dialog.png)
 
 ## Outputs
 

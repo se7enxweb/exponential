@@ -76,7 +76,9 @@ Auf Deutsch:
 | `variant` | select | Auswahlliste: Information, Tipp, Warnung, Gefahr, Erfolg (Standard Information), Beschriftungen übersetzt | nein |
 | `title` | text | Textfeld (Heading, höchstens 120 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/callout-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Hinweiskasten“](images/callout-dialog.png)
 
 ## Ausgaben
 

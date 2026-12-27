@@ -67,7 +67,9 @@ gives
 | `kind` | select | drop-down list: preface, foreword, introduction, prologue, epilogue, afterword, conclusion, appendix, acknowledgments, dedication, colophon (default preface) | no |
 | `title` | text | text field (Title, at most 160 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/book_section-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Book section](images/book_section-dialog.png)
 
 ## Outputs
 

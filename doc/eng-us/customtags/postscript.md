@@ -61,7 +61,9 @@ gives
 
 - `label`: Default: "P.S."
 
-The dialog shows these fields in this order; its screenshot (`images/postscript-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Postscript](images/postscript-dialog.png)
 
 ## Outputs
 

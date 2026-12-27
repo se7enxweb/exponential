@@ -68,7 +68,9 @@ ergibt (in der Sprache der Oberfläche)
 | `problem` | text | Textfeld (Problem, höchstens 200 Zeichen) | ja |
 | `cause` | text | Textfeld (Ursache, höchstens 300 Zeichen) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/problem_solution-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Problem und Lösung“](images/problem_solution-dialog.png)
 
 ## Ausgaben
 

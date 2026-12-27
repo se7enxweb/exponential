@@ -63,7 +63,9 @@ gives
 |---|---|---|---|
 | `show` | select | drop-down list: not_print, web_only, email_only, print_only, not_email (default not_print) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/output_visibility-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Output visibility](images/output_visibility-dialog.png)
 
 ## Outputs
 

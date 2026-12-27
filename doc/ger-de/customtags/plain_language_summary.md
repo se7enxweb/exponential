@@ -70,7 +70,9 @@ ergibt (in der Sprache der Oberfläche)
 - `title`: Standard: „In einfacher Sprache“.
 - `lang`: Nur wenn die Zusammenfassung eine andere Sprache als die Seite hat.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/plain_language_summary-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Zusammenfassung in einfacher Sprache“](images/plain_language_summary-dialog.png)
 
 ## Ausgaben
 

@@ -68,7 +68,9 @@ gives
 
 - `side`: Where the side part appears on wide screens.
 
-The dialog shows these fields in this order; its screenshot (`images/sidebar_layout-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Sidebar layout](images/sidebar_layout-dialog.png)
 
 ## Outputs
 

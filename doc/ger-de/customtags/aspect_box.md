@@ -62,7 +62,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `ratio`: `wide` ist 16:9, `standard` 4:3, `square` 1:1, `portrait` 3:4.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/aspect_box-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Seitenverhältnis-Box“](images/aspect_box-dialog.png)
 
 ## Ausgaben
 

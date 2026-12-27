@@ -60,7 +60,9 @@ gives
 |---|---|---|---|
 | `symbol` | select | drop-down list: square, diamond, logo_dot (default square) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/end_mark-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of End mark](images/end_mark-dialog.png)
 
 ## Outputs
 

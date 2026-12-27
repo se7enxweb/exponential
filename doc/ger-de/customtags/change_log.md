@@ -68,7 +68,9 @@ ergibt (in der Sprache der Oberfläche)
 | `version` | text | Textfeld (Version, höchstens 32 Zeichen) | nein |
 | `date` | date | Textfeld (Datum) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/change_log-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Änderungsprotokoll“](images/change_log-dialog.png)
 
 ## Ausgaben
 

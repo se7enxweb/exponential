@@ -72,7 +72,9 @@ gives
 | `variant` | select | drop-down list: Information, Tip, Warning, Danger, Success (default Information), labels translated | no |
 | `title` | text | text field (Heading, at most 120 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/callout-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Callout](images/callout-dialog.png)
 
 ## Outputs
 

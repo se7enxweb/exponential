@@ -74,7 +74,9 @@ gives
 | `hazard` | text | text field (Hazard, at most 200 characters) | yes |
 | `consequence` | text | text field (Consequence, at most 300 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/safety_notice-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Safety notice](images/safety_notice-dialog.png)
 
 ## Outputs
 

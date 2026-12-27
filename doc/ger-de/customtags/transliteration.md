@@ -64,7 +64,9 @@ ergibt (in der Sprache der Oberfläche)
 
 - `lang`: Ein Sprachcode mit der Endung -Latn, etwa ru-Latn.
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/transliteration-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Umschrift“](images/transliteration-dialog.png)
 
 ## Ausgaben
 

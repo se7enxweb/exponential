@@ -67,7 +67,9 @@ ergibt (in der Sprache der Oberfläche)
 | `date` | date | Textfeld (Datum des Textes) | ja |
 | `years` | number | Zahlenfeld (Nach wie vielen Jahren, 1-20) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/outdated_notice-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Hinweis auf Alter“](images/outdated_notice-dialog.png)
 
 ## Ausgaben
 

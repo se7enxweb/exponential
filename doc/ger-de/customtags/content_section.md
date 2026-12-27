@@ -68,7 +68,9 @@ ergibt (in der Sprache der Oberfläche)
 | `title` | text | Textfeld (Titel, höchstens 160 Zeichen) | ja |
 | `level` | select | Auswahlliste: h2, h3, h4, h5 (Standard h2) | nein |
 
-Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/content_section-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
+Der Dialog zeigt diese Felder in dieser Reihenfolge:
+
+![Der Dialog von „Benannter Abschnitt“](images/content_section-dialog.png)
 
 ## Ausgaben
 

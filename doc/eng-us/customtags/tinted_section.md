@@ -66,7 +66,9 @@ gives
 | `color` | color | drop-down list (Color) | no |
 | `title` | text | text field (Title, at most 120 characters) | no |
 
-The dialog shows these fields in this order; its screenshot (`images/tinted_section-dialog.png`) is added once a site runs 6.0.15.
+The dialog shows these fields in this order:
+
+![The dialog of Tinted section](images/tinted_section-dialog.png)
 
 ## Outputs
 
