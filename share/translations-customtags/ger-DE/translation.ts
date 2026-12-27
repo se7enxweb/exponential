@@ -11872,7 +11872,12 @@
     <message>
         <source>Reference</source>
         <comment>reference_item</comment>
-        <translation>Literatureintrag</translation>
+        <translation>Quellenangabe</translation>
+    </message>
+    <message>
+        <source>Steps</source>
+        <comment>steps</comment>
+        <translation>Schritte</translation>
     </message>
 </context>
 <!-- Custom tag family: commerce -->

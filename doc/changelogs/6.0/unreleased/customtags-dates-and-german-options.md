@@ -8,7 +8,7 @@
   in the site's time zone instead of midnight UTC.
 - Fixed: `elapsed_time` counts whole days on both sides of a change to or from summer time.
 - Fixed: Wrong German names in the custom tag dialogs, among them "An" and "Betreff" of a memo, "Mitwirkende",
-  "Verteilung", "Symbol", "Nummer" and "Literatureintrag".
+  "Verteilung", "Symbol", "Nummer" and "Quellenangabe".
 
 ### Added
 
