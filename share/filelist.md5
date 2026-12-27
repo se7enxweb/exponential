@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-9e6c05edba5ca52ca0cdf657614d49a4  doc/changelogs/6.0/6.0.15.md
+520a1408225ed87a7b4a3ddaa3fa9a22  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9145,7 +9145,7 @@ e731fe24c4b181ab33740460b4ea3da6  doc/eng-us/features/6.0/benchmark.md
 457ed37f55792f132d65cf84e8825a68  doc/eng-us/features/6.0/bookmark-folders.md
 5c77cbe69fa7e3424fbbdda91b017a5d  doc/eng-us/features/6.0/bookmarks-of-system-pages.md
 73986af5ddf303d1baee0bc49446baf1  doc/eng-us/features/6.0/cache-clear-rename-aside.md
-dabff75a311362f40ae3a24bf5b55b51  doc/eng-us/features/6.0/cache-until.md
+abf5fae24358658b6bc39192fcc36198  doc/eng-us/features/6.0/cache-until.md
 558b5499642e620d7e385d0f3f012d53  doc/eng-us/features/6.0/class-attribute-move-to-edge.md
 9190c04f882edc9cb782b949391fbd25  doc/eng-us/features/6.0/clean-install-defaults.md
 1bc8032cb457d723299ccf788cb7a19f  doc/eng-us/features/6.0/cloud-nosql-import.md
@@ -16815,7 +16815,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-02c0632fa739ce4facc19bccb8205a4d  doc/eng-us/translation-waves.md
+ff354e3eaf67a07c672ae81d960e7907  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -21102,7 +21102,7 @@ a8530942a98733c1c236926fcfb06177  doc/ger-de/funktionen/6.0/benutzerbenachrichti
 dcb3a9249b7895ce43a2fc239356fe22  doc/ger-de/funktionen/6.0/bestellungen-nach-siteaccess.md
 1f1a89109f14133da5ec552dcd12b106  doc/ger-de/funktionen/6.0/bild-aliase-auf-abruf.md
 e5e4bca0d8e45f940df7c289f45b3bb6  doc/ger-de/funktionen/6.0/cache-leeren-durch-umbenennen.md
-2b6169e143bdad0c915ad3878f5f34ae  doc/ger-de/funktionen/6.0/cache-until.md
+51a1ad4e239d82e02b39bffda3727cff  doc/ger-de/funktionen/6.0/cache-until.md
 dffd75064c873e6075945d5346a649b3  doc/ger-de/funktionen/6.0/cloud-nosql-import.md
 d32da02fcdd8bbaa86a6b08e0b6b2cb5  doc/ger-de/funktionen/6.0/cluster-befehle.md
 c60cd2b24e9d7d010b86a57124ae2ab2  doc/ger-de/funktionen/6.0/content-security-policy.md
@@ -28473,7 +28473,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-c30f309c85998e611b4658b08fbf06c0  doc/ger-de/uebersetzungswellen.md
+db82597abd21be1336bd0e7169553d97  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30616,7 +30616,7 @@ ae35e432b5aed1bf80f6ca47efbbaad8  kernel/classes/ezinformationcollectionattribut
 e30a7ef167021bdff442cf3638f53a0a  kernel/classes/eznamepatternresolver.php
 38d4654a32facadae6e482e52f67f9d3  kernel/classes/eznavigationpart.php
 0456af9cb3776943727e133078d57a57  kernel/classes/eznodeassignment.php
-ef9c35f85e2646c68ce3406c795e5d95  kernel/classes/eznodeviewfunctions.php
+34fc270cb6634d44c8b9f053c4c3bc63  kernel/classes/eznodeviewfunctions.php
 9eace7f8f3251a0ef85786ec8287179f  kernel/classes/ezorder.php
 003c52d73b1fe83286b216ff1931cb81  kernel/classes/ezorderitem.php
 2f83f9c2e4865f0edd8161a17aed4a61  kernel/classes/ezorderstatus.php
@@ -32067,7 +32067,7 @@ ed7411022fa17dc849c0365f0e549c5b  kernel/private/classes/views/content/urlexport
 4ec53fb98e41b99518d49a3ea5750dbb  kernel/private/classes/views/content/urlimporthistory.php
 bc972cd17c4971cae00f4ea4c56256f5  kernel/private/classes/views/content/urlredirects.php
 b4e904cb2961b0272af4716cecd7b226  kernel/private/classes/views/content/versionview.php
-6890aca4b95a3ecaf7c478b74d05866d  kernel/private/classes/views/content/view.php
+6e89924adcc7d19790e07d45ef8e026f  kernel/private/classes/views/content/view.php
 83e422424dd54b9957ca9d09618210a9  kernel/private/classes/views/contentcheck/brokenrelations.php
 27206fc56dc9604d3fd83d73b95d1d04  kernel/private/classes/views/contentcheck/fixfiles.php
 c7868ec552739192289f02a963cd7da9  kernel/private/classes/views/contentcheck/scope.php
@@ -37841,7 +37841,7 @@ a69bed6d302c1485c959a494c856751f  tests/tests/lib/ezdb/mongodb/expMongoDBQueryTr
 ca0c01b1346e4d4ac1a2b75ce9a290fe  share/icons/bootstrap-icons/svg/arrow-left.svg
 8be4c113ab10023d3dfffa48539a2284  share/icons/bootstrap-icons/svg/floppy.svg
 b8aa8a8d1bc5f7ccbfb4b54e9e227506  share/icons/bootstrap-icons/svg/send.svg
-9adeeb8210bdc373fa22b8ffc32d3092  tests/tests/kernel/classes/eZNodeviewfunctionsSharedViewCacheTest.php
+6285d2710788af58e459901c0f206638  tests/tests/kernel/classes/eZNodeviewfunctionsSharedViewCacheTest.php
 5e6750539a84517537662ab164ed5901  tests/tests/kernel/classes/eZContentObjectMongoLanguagePickTest.php
 dd5d84deec39299194de3ad7841911e9  tests/tests/kernel/classes/eZPersistentObjectMongoNextIDTest.php
 a8cdafbc8ac496244c88e0732d319f16  doc/eng-us/bc/6.0/node-list-distinct.md
