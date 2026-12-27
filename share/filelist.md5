@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-b63e682b589bd5eaf6568d0b6ff8a6ed  doc/changelogs/6.0/6.0.15.md
+6b480cd25aaf5f5d0da1fe0c394830b5  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -15864,7 +15864,7 @@ d2c3406d115b1c3155b38e23cd53911b  doc/eng-us/reference/custom-tags/data/chemical
 2aef55740684c15b90c129a5309e8345  doc/eng-us/reference/custom-tags/data/cli_command.md
 2d1597a6da496f4f4f98c98d12e44b0a  doc/eng-us/reference/custom-tags/data/climate_table.md
 2c6402e12cc0d54d3a5adea0c57e760b  doc/eng-us/reference/custom-tags/data/clinical_trial.md
-189720c55b4e1361c3b40d6883cdd253  doc/eng-us/reference/custom-tags/data/comment_list.md
+79a38fccf81c4d06df560f011b97c919  doc/eng-us/reference/custom-tags/data/comment_list.md
 f9e70f426685d9f21fbcaebbe45c0450  doc/eng-us/reference/custom-tags/data/compatibility_matrix.md
 e79918e5b97ffbed6df6908c02d16748  doc/eng-us/reference/custom-tags/data/config_reference.md
 e66435f2c530e597bc6cd116f1a01c27  doc/eng-us/reference/custom-tags/data/conjugation_table.md
@@ -15911,7 +15911,7 @@ b26682763152db1b5444bbb3a2dba81e  doc/eng-us/reference/custom-tags/data/dosage_s
 e887c2093b9443b2600f1b31241b0556  doc/eng-us/reference/custom-tags/data/error_codes.md
 5f7d30160c17eaa5a120e142334abf14  doc/eng-us/reference/custom-tags/data/estimate.md
 ae5f5e5b30d5e2f1d83902fde7db6a75  doc/eng-us/reference/custom-tags/data/event.md
-747a6f307d58354e7d31750862680f66  doc/eng-us/reference/custom-tags/data/event_list.md
+3c609d319bd1caf62a31455bde2abe74  doc/eng-us/reference/custom-tags/data/event_list.md
 a0def31450ae4c4dc9d493d4a98cc172  doc/eng-us/reference/custom-tags/data/event_series.md
 a916482a63135b9e1ca19588e06b2b60  doc/eng-us/reference/custom-tags/data/exercise_plan.md
 1411b421fb3c496c2ba03d4e233fa087  doc/eng-us/reference/custom-tags/data/faq.md
@@ -15969,7 +15969,7 @@ fce58f313eb3e904a2d26723b1e49f46  doc/eng-us/reference/custom-tags/data/match_li
 6a50448b9019288495ee63b3ca0f5009  doc/eng-us/reference/custom-tags/data/medal_table.md
 870241bc27ee73d066e8a08e491106a6  doc/eng-us/reference/custom-tags/data/medical_condition.md
 5b24ac1ed53e65285c72a5f9c1ad445e  doc/eng-us/reference/custom-tags/data/meeting_minutes.md
-edba0a5e70a3bfcd3d0c351b970e2803  doc/eng-us/reference/custom-tags/data/member_list.md
+39de671af24098722240639755bd758d  doc/eng-us/reference/custom-tags/data/member_list.md
 6ce7c9bc44c9baff1f5f914717c66c33  doc/eng-us/reference/custom-tags/data/methodology_note.md
 0ee909eea8363c10ed55c1f357b27b47  doc/eng-us/reference/custom-tags/data/movie.md
 3663b30a72bb15d198da530aa77e0218  doc/eng-us/reference/custom-tags/data/music_album.md
@@ -16165,7 +16165,7 @@ f9d8ca822eebeb276fed1b269e4063d8  doc/eng-us/reference/custom-tags/media/image_h
 840631ad6bb5418422c802c19d8f9948  doc/eng-us/reference/custom-tags/media/image_hotspots.md
 9828110ff42fc8464899fda1e6fed017  doc/eng-us/reference/custom-tags/media/image_hover_swap.md
 638ced324eecd358a01507401fa8fbfe  doc/eng-us/reference/custom-tags/media/image_license.md
-0c08309375755a6b1175c8dce2dae110  doc/eng-us/reference/custom-tags/media/image_mosaic.md
+b59279f8a6cfa1b783c25715c2b70850  doc/eng-us/reference/custom-tags/media/image_mosaic.md
 d1f784cda7de03863d8417e0e26c8038  doc/eng-us/reference/custom-tags/media/image_spin.md
 ecbc8618b40e8b77e65b3c9ea53dc40e  doc/eng-us/reference/custom-tags/media/image_timelapse.md
 4399fbfa5ae53f14ecafb68e038ba0ad  doc/eng-us/reference/custom-tags/media/image_zoom.md
@@ -16259,7 +16259,7 @@ f4da1bc3b92e8ad9e8c35b97e9a1b387  doc/eng-us/reference/custom-tags/media/scrolly
 30753ba16457eaa77a09ced8b75996b7  doc/eng-us/reference/custom-tags/media/simplecast_episode.md
 c555f96b9a4303888661df259ef21f22  doc/eng-us/reference/custom-tags/media/sketchfab_model.md
 9c93c406f4bde8aa6ff30c6f17fc045e  doc/eng-us/reference/custom-tags/media/slideshare_deck.md
-30b2a9ace8d85466801cc41ddf26ffdf  doc/eng-us/reference/custom-tags/media/slideshow_deck.md
+38c779aa4b577d23a38822478ee97c94  doc/eng-us/reference/custom-tags/media/slideshow_deck.md
 c3a852872c9dd26bc062bf9766502fb8  doc/eng-us/reference/custom-tags/media/social_post_card.md
 bc94a222a3ceaa73a2c4fa972471e277  doc/eng-us/reference/custom-tags/media/sound_clip.md
 5701a194c240c54172a4c9e9d15b42f0  doc/eng-us/reference/custom-tags/media/soundboard.md
@@ -16305,7 +16305,7 @@ d9873f8be6b2937d1e92f0468954d40c  doc/eng-us/reference/custom-tags/media/video_f
 8040725e6a706afce4f54c32c9277704  doc/eng-us/reference/custom-tags/media/video_loop.md
 6832749d39add507ab38d1763dfd9d1f  doc/eng-us/reference/custom-tags/media/video_playlist.md
 9cb478a677236bd8a5ae42cbf358ebd6  doc/eng-us/reference/custom-tags/media/video_popup.md
-c8122edc68ad091b5bad009d1604612c  doc/eng-us/reference/custom-tags/media/video_transcript.md
+f71a7da299a9cc680b84aa0f0dc1bcaf  doc/eng-us/reference/custom-tags/media/video_transcript.md
 27e14e2c6f7178750785bd9614e97abb  doc/eng-us/reference/custom-tags/media/videopress_video.md
 e7c4c6598eb940fa1450d85064a4d454  doc/eng-us/reference/custom-tags/media/vidyard_video.md
 51849907209c254c86f7613c2c5e4684  doc/eng-us/reference/custom-tags/media/vimeo_live_event.md
@@ -16611,7 +16611,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-de0e69b4b395b7ea2cac640bab2951f9  doc/eng-us/translation-waves.md
+333ecdc0712ade77617c9cd3fe63d05b  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -27088,7 +27088,7 @@ c00ef2215facacabd77c97bbab2cb7fd  doc/ger-de/referenz/custom-tags/daten/chemical
 453ab9387f58d3aa2cb8911b86b207d5  doc/ger-de/referenz/custom-tags/daten/cli_command.md
 1d6ce90ffe05b43d3f1ec114d8cb127f  doc/ger-de/referenz/custom-tags/daten/climate_table.md
 ca6a05f58e44a13c960d059607319498  doc/ger-de/referenz/custom-tags/daten/clinical_trial.md
-34d58f8cecd27f64d941185c49de4843  doc/ger-de/referenz/custom-tags/daten/comment_list.md
+25147c9e5bc594383304f8856556486e  doc/ger-de/referenz/custom-tags/daten/comment_list.md
 13ddd961badad5633c4b5e9aa84fcc8c  doc/ger-de/referenz/custom-tags/daten/compatibility_matrix.md
 cf3456f9a0f83b74b6aacafbc091fc09  doc/ger-de/referenz/custom-tags/daten/config_reference.md
 7ee4d89df246bdab993581ed265e420c  doc/ger-de/referenz/custom-tags/daten/conjugation_table.md
@@ -27135,7 +27135,7 @@ d34d34364015d535fae6a967bbe0618b  doc/ger-de/referenz/custom-tags/daten/elapsed_
 aa7fd962b482994efd0290dbae53e998  doc/ger-de/referenz/custom-tags/daten/error_codes.md
 3c1eb48e0e258f6d879bb6bc2ce1fe45  doc/ger-de/referenz/custom-tags/daten/estimate.md
 b093f0801126e341257a031349e232d2  doc/ger-de/referenz/custom-tags/daten/event.md
-c44dff1687be017f44a21137383561c7  doc/ger-de/referenz/custom-tags/daten/event_list.md
+015bdce50fcfba7211d52797a60cc12e  doc/ger-de/referenz/custom-tags/daten/event_list.md
 e949f9bfefe70eb2873c61d0eec4aa25  doc/ger-de/referenz/custom-tags/daten/event_series.md
 f5790073887f66361379a022d943963d  doc/ger-de/referenz/custom-tags/daten/exercise_plan.md
 587621c8f7378078a46678e16d865362  doc/ger-de/referenz/custom-tags/daten/faq.md
@@ -27193,7 +27193,7 @@ c9b52be5cd0fc4ff8bfc80b4d4d6a202  doc/ger-de/referenz/custom-tags/daten/match_li
 ecd87bfef32f29290828300602bcdc6d  doc/ger-de/referenz/custom-tags/daten/medal_table.md
 c5feb514ca3234088f95e5d8a67984bc  doc/ger-de/referenz/custom-tags/daten/medical_condition.md
 104d628dbeed893c3bb60e7aff49efc0  doc/ger-de/referenz/custom-tags/daten/meeting_minutes.md
-e78cb876cfbb9ebdfe5f9a2411b51cac  doc/ger-de/referenz/custom-tags/daten/member_list.md
+73372b82a538937e0126258a4dc2b55a  doc/ger-de/referenz/custom-tags/daten/member_list.md
 1a1dadc446b45b9b557c3dd77abb383d  doc/ger-de/referenz/custom-tags/daten/methodology_note.md
 7f59a641c6e615938b088818bda62fc9  doc/ger-de/referenz/custom-tags/daten/movie.md
 8e9ce76f1fe3c166440a4c99c3641767  doc/ger-de/referenz/custom-tags/daten/music_album.md
@@ -27640,7 +27640,7 @@ f459c50943ef2dcc35287e8bde6abdeb  doc/ger-de/referenz/custom-tags/medien/image_c
 13717036522145d04ef319844164be33  doc/ger-de/referenz/custom-tags/medien/image_hotspots.md
 958ec90f64e63ac5626ee05424bda80f  doc/ger-de/referenz/custom-tags/medien/image_hover_swap.md
 7213a7cb6e31e42bd8558cc7bf0cf0ba  doc/ger-de/referenz/custom-tags/medien/image_license.md
-867e30416aa64e98e571b4e1fbeebc44  doc/ger-de/referenz/custom-tags/medien/image_mosaic.md
+bfc159b2f5c7bbc4f27274c2bdd965a1  doc/ger-de/referenz/custom-tags/medien/image_mosaic.md
 533ceb2c389f0c41a685a20d51190b8b  doc/ger-de/referenz/custom-tags/medien/image_spin.md
 5901b89fec516b27f7b055b9cf104306  doc/ger-de/referenz/custom-tags/medien/image_timelapse.md
 415ecad61e9bc0f52c382e8412072665  doc/ger-de/referenz/custom-tags/medien/image_zoom.md
@@ -27734,7 +27734,7 @@ c8174fd0443d30f13e54eaa1b11b86d5  doc/ger-de/referenz/custom-tags/medien/sign_la
 57c840f857b8a376de556d3780911a8e  doc/ger-de/referenz/custom-tags/medien/simplecast_episode.md
 e5cc689fa6acd7a9f1d64fb28f276670  doc/ger-de/referenz/custom-tags/medien/sketchfab_model.md
 5cbebd31e5fadbbbc66321b4c0cc649a  doc/ger-de/referenz/custom-tags/medien/slideshare_deck.md
-3e31a00ab23f46e7a6f6182da8fa26f2  doc/ger-de/referenz/custom-tags/medien/slideshow_deck.md
+736a3c6d60ab2ced1c62b71603142ad7  doc/ger-de/referenz/custom-tags/medien/slideshow_deck.md
 e6bb316537a957507890dd1da9b8c120  doc/ger-de/referenz/custom-tags/medien/social_post_card.md
 a5c09492200f3dee122046225aab20ef  doc/ger-de/referenz/custom-tags/medien/sound_clip.md
 9b70ef3c29daad85cc4a2c686f9b9858  doc/ger-de/referenz/custom-tags/medien/soundboard.md
@@ -27780,7 +27780,7 @@ e6f3de95a3637e33952228e3cfbcd35f  doc/ger-de/referenz/custom-tags/medien/video_g
 be1423998bb9b13c6c7759c00f220986  doc/ger-de/referenz/custom-tags/medien/video_loop.md
 91617c56b3d8945bb06b1a595eebf024  doc/ger-de/referenz/custom-tags/medien/video_playlist.md
 95c9cfee67adc863a2745c38bb8785e9  doc/ger-de/referenz/custom-tags/medien/video_popup.md
-cadd605b0e97715d85f220fe55fed3da  doc/ger-de/referenz/custom-tags/medien/video_transcript.md
+fac6289ff78dc54b5299602cf355aaed  doc/ger-de/referenz/custom-tags/medien/video_transcript.md
 1d6bcbd4d534b2765977987d6906f203  doc/ger-de/referenz/custom-tags/medien/videopress_video.md
 946e0c7c245013350c79a677ae2dddb5  doc/ger-de/referenz/custom-tags/medien/vidyard_video.md
 b56843f388652cb05987dee39d109c7e  doc/ger-de/referenz/custom-tags/medien/vimeo_live_event.md
@@ -28065,7 +28065,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-0775347e5637a79aba9fce3137434e63  doc/ger-de/uebersetzungswellen.md
+e5439e711a82993aaa55fe04d495089f  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -33052,7 +33052,7 @@ f51119798b587a9318fc43b18aeec244  settings/admininterface.ini
 69b7abd76c6aad8b54776c6f2b9bb65e  settings/codetemplate.ini
 de45042ac0530e8a52e3a2ac0e519d8a  settings/collaboration.ini
 182107cb19ce2f10279176af2ccb2819  settings/collect.ini
-5285cf7500461e43633991ff6c3163a6  settings/content.ini
+f85a2c8f01ebd7d22aee319f14f59ac1  settings/content.ini
 5a57137294a415e06b0009c05e110036  settings/contentcheck.ini
 3f17f13b308164f04a7c3dad1613e464  settings/contentfinder.ini
 1dbcfc8da1b2cb204ea10c28c2caec6b  settings/contentstructuremenu.ini
@@ -33184,7 +33184,7 @@ f18e6605875590291f90885a0343ee7e  share/codepages/windows-1255
 eaa7db664afb110a64363237774df335  share/codepages/windows-1256
 79264476ec01a0e9b25a3db4af230ec0  share/codepages/windows-1257
 e09ea6080b30bd37271947416c3bde63  share/codepages/windows-1258
-7b583f959c39af8f7e74d4e9b73552b6  share/customtags/manifest.json
+b24fb0deccca769fab2b485b209ecb61  share/customtags/manifest.json
 053cfdf49209e96211d5a977c233e1e2  share/db_data.dba
 b131d17a52609f79ed7e88211af58102  share/db_schema.dba
 c407cbe33e07a0bc9fedc30e41929f62  share/graphql/starters/astro/README.md
@@ -35194,7 +35194,7 @@ c65f711e3f02a4f83db3e1e8b6a1f907  tests/tests/kernel/classes/customtags/expCusto
 023e530bdfed47e832ec9cc068a67096  tests/tests/kernel/classes/customtags/expCustomTagHeadingsTest.php
 b2a4da4942cab70621d9136b197aa25f  tests/tests/kernel/classes/customtags/expCustomTagIconsTest.php
 44f7702727a319d43ef1b552f235fca6  tests/tests/kernel/classes/customtags/expCustomTagLibraryScaleTest.php
-69fe9609ead4fd3f4efc2c548295aa13  tests/tests/kernel/classes/customtags/expCustomTagManifestTest.php
+1f5d0b5d9684b6c94667fb02dce4680e  tests/tests/kernel/classes/customtags/expCustomTagManifestTest.php
 de4a64b4c3d9949204aa856538d74884  tests/tests/kernel/classes/customtags/expCustomTagMediaRenderTest.php
 5e1cea3ef3480228cd4ee587f1297cc5  tests/tests/kernel/classes/customtags/expCustomTagRadTest.php
 489aaf3f43755c2a028a3d38504f29f7  tests/tests/kernel/classes/customtags/expCustomTagTableOfContentsTest.php
