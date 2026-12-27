@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-1fe371946623b2515a360c203635347b  doc/changelogs/6.0/6.0.15.md
+b63e682b589bd5eaf6568d0b6ff8a6ed  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -33052,7 +33052,7 @@ f51119798b587a9318fc43b18aeec244  settings/admininterface.ini
 69b7abd76c6aad8b54776c6f2b9bb65e  settings/codetemplate.ini
 de45042ac0530e8a52e3a2ac0e519d8a  settings/collaboration.ini
 182107cb19ce2f10279176af2ccb2819  settings/collect.ini
-9b16e9ecf1ed82ab3553359e13b08cd5  settings/content.ini
+5285cf7500461e43633991ff6c3163a6  settings/content.ini
 5a57137294a415e06b0009c05e110036  settings/contentcheck.ini
 3f17f13b308164f04a7c3dad1613e464  settings/contentfinder.ini
 1dbcfc8da1b2cb204ea10c28c2caec6b  settings/contentstructuremenu.ini
@@ -33184,7 +33184,7 @@ f18e6605875590291f90885a0343ee7e  share/codepages/windows-1255
 eaa7db664afb110a64363237774df335  share/codepages/windows-1256
 79264476ec01a0e9b25a3db4af230ec0  share/codepages/windows-1257
 e09ea6080b30bd37271947416c3bde63  share/codepages/windows-1258
-cd65bd02fd795e627bc7045862fb52c1  share/customtags/manifest.json
+7b583f959c39af8f7e74d4e9b73552b6  share/customtags/manifest.json
 053cfdf49209e96211d5a977c233e1e2  share/db_data.dba
 b131d17a52609f79ed7e88211af58102  share/db_schema.dba
 c407cbe33e07a0bc9fedc30e41929f62  share/graphql/starters/astro/README.md
@@ -34472,8 +34472,8 @@ a63e08428ab4f3a1fa69ae7f96114595  share/translations/mai-IN/translation.ts
 d06065e6a97115c1e311f80ba21931b5  share/translations/mlg-MG/translation.ts
 3a2cb5e8a53fa3709e6fd30b33993f39  share/translations/mlt-MT/GUIDE.md
 529072252cd98398bd1850e74e40ba41  share/translations/mlt-MT/translation.ts
-cee9984ff6cc312c3938c4f9725e666a  share/translations/mni-IN/GUIDE.md
-23ac7de550eb64fb07f99a76d15254ae  share/translations/mni-IN/translation.ts
+b847e444b28d68d17c5217a092a015df  share/translations/mni-IN/GUIDE.md
+137be194630e18ed36a7f982c1ad962d  share/translations/mni-IN/translation.ts
 65b3864a4033dd61154e8885f0a5984e  share/translations/mon-MN/GUIDE.md
 0280130566603f2c813284a023697589  share/translations/mon-MN/translation.ts
 cfa9a28bbe82d971e11a0e3d1f9cbc89  share/translations/mri-NZ/GUIDE.md
@@ -36731,7 +36731,7 @@ bb57993b1d110100fe1526d2b9a985de  tests/tests/lib/ezi18n/expChineseHongKongFallb
 497722a5fd5f8624049db3bea0d408b7  tests/tests/lib/ezi18n/expSpanishTuFormTest.php
 14eed42a0ea619cad59fa62d1fba8146  tests/tests/lib/ezi18n/expTranslationMeaningTest.php
 7141a8a790cca80a49d609168a123b40  tests/tests/lib/ezi18n/expTranslationQualityTest.php
-e62bece7d0ddf1c254b94251345d4a5b  tests/tests/lib/ezi18n/translation-identical-allowlist.json
+c9299e3292bf643410fc96cb1a859950  tests/tests/lib/ezi18n/translation-identical-allowlist.json
 99d562ea5691945a73f1649c6b7cc76b  tests/tests/lib/ezimage/data/andernach.jpg
 e20e34d1b6a2efc798e50ebbabee680d  tests/tests/lib/ezimage/data/svg/badge.svg
 b8c98ff2af8dc8e9def7bfe094faeb8b  tests/tests/lib/ezimage/data/svg/chart.svg
@@ -38135,7 +38135,7 @@ c9b3d0f66cd146b748d881acd68dfe6c  share/translations-customtags/untranslated/tra
 efdfd21cc98aec533781555cc53533d1  share/translations-customtags/xho-ZA/translation.ts
 1462b575d89bbe689c153a2e223fd90f  share/translations-customtags/yid-US/translation.ts
 2ca43a847b63b7aefb0e20900b44fd95  share/translations-customtags/yor-NG/translation.ts
-f5bbbb1f5800f10475bbc67c5189cab8  share/translations-customtags/zgh-MA/translation.ts
+88e464eb69b174bd9440dfae41966413  share/translations-customtags/zgh-MA/translation.ts
 c956f7194c106e25e4fdbc6a3eddfb75  share/translations-customtags/zul-ZA/translation.ts
 1d32c8b1866cd96217942e0a1626585b  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
 a84a2874773f47ca6b5a2ca560c970b4  doc/eng-us/features/6.0/custom-tag-gallery.md
