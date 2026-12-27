@@ -14,6 +14,8 @@
  *   AttributeSchemes[<name>]=https;http  url: the allowed schemes (the site's SafeUrlSchemes[] otherwise)
  *   AttributeLabel[<name>]=<label>       the English label (translated in the editors)
  *   AttributeOptionLabel[<name>/<value>]=<label>  select: the English label of an option (translated)
+ *   AttributeExample[<name>]=<value>     the value a preview shows before one is entered; for a date also a distance
+ *                        from today (+30 days); an empty one leaves an optional attribute out of the preview
  *
  * validate() says what is wrong with a stored value, normalize() turns it into the typed value the templates get.
  * A stored value is never changed: an invalid value is shown as the attribute's default.
@@ -51,6 +53,8 @@ class expCustomTagAttribute
     public $schemes = array();
     /** @var string */
     public $label = '';
+    /** @var string|null the value of a preview, null for none */
+    public $example = null;
 
     /**
      * @param string $name
@@ -69,6 +73,7 @@ class expCustomTagAttribute
         $this->pattern = isset( $spec['pattern'] ) ? (string)$spec['pattern'] : '';
         $this->schemes = isset( $spec['schemes'] ) ? array_values( array_map( array( 'expCustomTagEscaper', 'lower' ), (array)$spec['schemes'] ) ) : array();
         $this->label = isset( $spec['label'] ) && $spec['label'] !== '' ? (string)$spec['label'] : expCustomTagEscaper::upperFirst( str_replace( '_', ' ', $this->name ) );
+        $this->example = isset( $spec['example'] ) ? (string)$spec['example'] : null;
         $this->optionLabels = isset( $spec['option_labels'] ) ? array_map( 'strval', (array)$spec['option_labels'] ) : array();
     }
 
@@ -133,7 +138,8 @@ class expCustomTagAttribute
     {
         return array( 'type' => $this->type, 'required' => $this->required, 'default' => $this->default,
                       'min' => $this->min, 'max' => $this->max, 'options' => $this->options, 'pattern' => $this->pattern,
-                      'schemes' => $this->schemes, 'label' => $this->label, 'option_labels' => $this->optionLabels );
+                      'schemes' => $this->schemes, 'label' => $this->label, 'option_labels' => $this->optionLabels )
+             + ( $this->example === null ? array() : array( 'example' => $this->example ) );
     }
 
     /**

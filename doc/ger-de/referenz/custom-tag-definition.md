@@ -76,7 +76,7 @@ keiner der folgenden Schlüssel gilt.
 | `Description` | ein englischer Satz, höchstens 200 Zeichen, endet mit einem Punkt | ja für Kernel-Tags | Im Katalog des Editors und in der Dokumentation angezeigt. |
 | `Family` | Wort in Kleinbuchstaben: `layout`, `text`, `media`, `data`, `content`, `commerce`, `marketing`, `navigation`, `social`, `form` ... | ja für Kernel-Tags | Standard `general`. |
 | `Since` | die Version, die den Tag hinzugefügt hat: `6.0.15` | ja für Kernel-Tags | |
-| `Icon` | ein Symbolname aus dem Symbolsatz der Administration | nein | |
+| `Icon` | der Name einer Datei in `share/icons/bootstrap-icons/svg/` ohne `.svg` (Bootstrap Icons); der Katalog des Editors zeigt das Symbol, bei einem Namen, den der Satz nicht hat, das neutrale `tag` | nein | `tag` |
 | `InDefaultSet` | `true` | nein | In der kuratierten Standardauswahl. |
 | `Aliases[]` | alte Kennungen | nein | Ignoriert, wenn die Site selbst einen Tag mit dieser Kennung definiert. |
 | `AttributeAliases[<stored>]` | `<attribute>` | nein | Ordnet einen Attributnamen gespeicherter Inhalte dem neuen zu. |
@@ -97,6 +97,7 @@ das nur in `AttributeType[]` genannt ist, wird ebenfalls hinzugefügt.
 | `AttributeSchemes[<a>]` | url: `https;mailto` (Standard `SafeUrlSchemes[]`) |
 | `AttributeLabel[<a>]` | englische Feldbeschriftung (§9) |
 | `AttributeOptionLabel[<a>/<value>]` | select: die englische Beschriftung einer Option, übersetzt in der Auswahlliste des Editors gezeigt (§9); ohne sie der Wert |
+| `AttributeExample[<a>]` | der Wert, den eine Vorschau zeigt, bis einer eingegeben ist (die Daten eines Diagramms, eine Adresse des passenden Dienstes); ohne ihn der Standardwert oder ein Beispiel des Typs. Bei einem Datum auch ein Abstand von heute wie `+30 days`. Ein leeres Beispiel lässt ein optionales Attribut weg. Wird nie gespeichert |
 
 **Attributtypen aus Erweiterungen.** `[CustomTagSettings] AttributeTypeHandlers[<type>]=<class>` fügt einen Typ hinzu;
 die Klasse implementiert `expCustomTagAttributeType` (`validate()`, `normalize()`, `canonical()`, `printable()` und

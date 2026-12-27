@@ -634,14 +634,18 @@
     };
 
     Dialog.prototype.icon = function ( tag ) {
-        var icon = el( 'span', { className: 'exp-cte__icon', 'aria-hidden': 'true', 'data-icon': tag.icon || tag.family || 'tag' } );
+        // no data-icon attribute here: the admin designs draw any element that has one with their icon font
+        var icon = el( 'span', { className: 'exp-cte__icon', 'aria-hidden': 'true' } );
         var src = safeImageUrl( tag.image );
+        var base = safeImageUrl( this.client.catalog.icon_base );
         if ( src ) {
             var img = el( 'img', { alt: '' } );
             img.src = src;
             icon.appendChild( img );
-        } else {
-            icon.textContent = String( tag.label || tag.name ).charAt( 0 ).toUpperCase();
+        } else if ( base && /^[a-z0-9-]+$/.test( tag.icon || '' ) ) {
+            var glyph = el( 'span', { className: 'exp-cte__glyph' } );
+            glyph.style.setProperty( '--exp-cte-glyph', 'url("' + encodeURI( base + tag.icon ) + '.svg")' );
+            icon.appendChild( glyph );
         }
         return icon;
     };

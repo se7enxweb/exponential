@@ -10,7 +10,8 @@
  *   fetch( 'customtag', 'media_images', hash( 'parent_node_id', 42, 'alias', 'medium', 'limit', 24 ) )
  *       the images of the children, in the folder's sort order
  *   fetch( 'customtag', 'media_file', hash( 'node_id', 42 ) )
- *       url (the download address), name, filename, mime, size, node_url, poster (an image of the node or false)
+ *       url (the download address), name, filename, mime, size, node_url, poster (an image of the node or false);
+ *       with 'kind' only a file of that kind
  *   fetch( 'customtag', 'media_files', hash( 'parent_node_id', 42, 'kind', 'audio', 'limit', 50 ) )
  *       the files of the children; kind audio, video, image, pdf or '' for any
  *
@@ -45,9 +46,9 @@ class expCustomTagMediaFetch
         return array( 'result' => self::images( $parentNodeId, $alias, $limit ) );
     }
 
-    public static function fetchFile( $nodeId )
+    public static function fetchFile( $nodeId, $kind = '' )
     {
-        return array( 'result' => self::file( $nodeId ) );
+        return array( 'result' => self::file( $nodeId, $kind ) );
     }
 
     public static function fetchFiles( $parentNodeId, $kind = '', $limit = 50 )
@@ -67,6 +68,8 @@ class expCustomTagMediaFetch
             return false;
         if ( self::$fixtures !== null )
             return isset( self::$fixtures['image'] ) ? self::$fixtures['image'] : false;
+        if ( expCustomTagSample::isNode( $nodeId ) )
+            return expCustomTagSample::image();
         $node = self::readableNode( $nodeId );
         return $node ? self::imageOfNode( $node, $alias ) : false;
     }
@@ -84,6 +87,8 @@ class expCustomTagMediaFetch
             return array();
         if ( self::$fixtures !== null )
             return isset( self::$fixtures['image'] ) ? array_fill( 0, 3, self::$fixtures['image'] ) : array();
+        if ( expCustomTagSample::isNode( $parentNodeId ) )
+            return array_fill( 0, 3, expCustomTagSample::image() );
         $images = array();
         foreach ( self::children( $parentNodeId, $limit ) as $child )
         {
@@ -96,17 +101,21 @@ class expCustomTagMediaFetch
 
     /**
      * @param int $nodeId
+     * @param string $kind audio, video, image, pdf or '' for any file; a file of another kind gives false
      * @return array|false
      */
-    public static function file( $nodeId )
+    public static function file( $nodeId, $kind = '' )
     {
         $nodeId = (int)$nodeId;
         if ( $nodeId <= 0 )
             return false;
         if ( self::$fixtures !== null )
             return isset( self::$fixtures['file'] ) ? self::$fixtures['file'] : false;
+        if ( expCustomTagSample::isNode( $nodeId ) )
+            return expCustomTagSample::file( $kind );
         $node = self::readableNode( $nodeId );
-        return $node ? self::fileOfNode( $node ) : false;
+        $file = $node ? self::fileOfNode( $node ) : false;
+        return $file && self::isKind( $file['mime'], $kind ) ? $file : false;
     }
 
     /**
@@ -122,6 +131,8 @@ class expCustomTagMediaFetch
             return array();
         if ( self::$fixtures !== null )
             return isset( self::$fixtures['file'] ) ? array_fill( 0, 3, self::$fixtures['file'] ) : array();
+        if ( expCustomTagSample::isNode( $parentNodeId ) )
+            return array_fill( 0, 3, expCustomTagSample::file( $kind ) );
         $files = array();
         foreach ( self::children( $parentNodeId, $limit ) as $child )
         {

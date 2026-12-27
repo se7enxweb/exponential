@@ -73,7 +73,7 @@ of the keys below apply.
 | `Description` | one English sentence, at most 200 characters, ends with a period | yes for kernel tags | Shown in the editor's catalogue and the docs. |
 | `Family` | lower case word: `layout`, `text`, `media`, `data`, `content`, `commerce`, `marketing`, `navigation`, `social`, `form` ... | yes for kernel tags | Default `general`. |
 | `Since` | the version that added the tag: `6.0.15` | yes for kernel tags | |
-| `Icon` | an icon name of the admin icon set | no | |
+| `Icon` | the name of a file in `share/icons/bootstrap-icons/svg/` without `.svg` (Bootstrap Icons); the editor's catalog shows it, and the neutral `tag` for a name the set does not have | no | `tag` |
 | `InDefaultSet` | `true` | no | In the curated default set. |
 | `Aliases[]` | old ids | no | Ignored when the site defines a tag with that id itself. |
 | `AttributeAliases[<stored>]` | `<attribute>` | no | Maps an attribute name of stored content to the new one. |
@@ -94,6 +94,7 @@ of the keys below apply.
 | `AttributeSchemes[<a>]` | url: `https;mailto` (default `SafeUrlSchemes[]`) |
 | `AttributeLabel[<a>]` | English field label (§9) |
 | `AttributeOptionLabel[<a>/<value>]` | select: the English label of one option, shown translated in the editor's drop-down list (§9); the value when missing |
+| `AttributeExample[<a>]` | the value a preview shows until one is entered (a chart's data, an address of the right service); without it the default or a sample of the type. For a date also a distance from today such as `+30 days`. An empty example leaves an optional attribute out. Never stored |
 
 **Attribute types of extensions.** `[CustomTagSettings] AttributeTypeHandlers[<type>]=<class>` adds a type; the class
 implements `expCustomTagAttributeType` (`validate()`, `normalize()`, `canonical()`, `printable()` and `editorType()`,

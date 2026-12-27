@@ -74,6 +74,9 @@ class expCustomTagDataSource
             $result['error'] = 'Unknown data format.';
             return $result;
         }
+        $sample = expCustomTagSample::body( $url );
+        if ( $sample !== null )
+            return array( 'fetched' => time(), 'host' => 'www.example.org' ) + self::parse( $sample, $format, $path, $maxRows );
         $error = self::checkUrl( $url, $settings );
         if ( $error !== null )
         {

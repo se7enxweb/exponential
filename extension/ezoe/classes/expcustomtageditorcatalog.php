@@ -31,6 +31,12 @@ class expCustomTagEditorCatalog
     /** Tags the editors handle with their own buttons, never offered in the catalog. */
     const NATIVE_TAGS = array( 'sub', 'sup' );
 
+    /** Where the icons of the library tags (Icon=<name>) are, below the web directory */
+    const ICON_DIRECTORY = 'share/icons/bootstrap-icons/svg';
+
+    /** The icon of a tag without one, or with a name the set does not have */
+    const DEFAULT_ICON = 'tag';
+
     /** At most this many nodes per search of the node widget. */
     const NODE_LIMIT = 12;
 
@@ -90,7 +96,7 @@ class expCustomTagEditorCatalog
                 'label' => $library ? call_user_func( $translate, $library->label() ) : (string)$definition['title'],
                 'description' => $library && (string)$library->get( 'description' ) !== '' ? call_user_func( $translate, $library->get( 'description' ) ) : '',
                 'family' => $library ? (string)$library->get( 'family', 'general' ) : 'general',
-                'icon' => $library ? (string)$library->get( 'icon', '' ) : '',
+                'icon' => self::iconName( $library ? (string)$library->get( 'icon', '' ) : '' ),
                 'image' => isset( $definition['icon'] ) ? (string)$definition['icon'] : '',
                 'example' => isset( $definition['preview'] ) ? (string)$definition['preview'] : '',
                 'inline' => $definition['inline'] === 'image' ? 'image' : (bool)$definition['inline'],
@@ -124,7 +130,26 @@ class expCustomTagEditorCatalog
 
         // old tag ids (Aliases[]) => tag, so a tag stored under an old id opens as its library tag
         $aliases = $registry ? $registry->aliases() : array();
-        return array( 'tags' => $tags, 'families' => $familyList, 'color_tokens' => $tokens, 'aliases' => (object)$aliases );
+        return array( 'tags' => $tags, 'families' => $familyList, 'color_tokens' => $tokens, 'aliases' => (object)$aliases,
+                      'icon_base' => ( class_exists( 'eZSys' ) ? rtrim( (string)eZSys::wwwDir(), '/' ) : '' ) . '/' . self::ICON_DIRECTORY . '/' );
+    }
+
+    /**
+     * The file name (without .svg) of a tag's icon in ICON_DIRECTORY, the neutral DEFAULT_ICON for a name the icon set
+     * does not have.
+     *
+     * @param string $icon content.ini [<tag>] Icon
+     * @return string
+     */
+    public static function iconName( $icon )
+    {
+        static $known = array();
+        if ( !isset( $known[$icon] ) )
+        {
+            $known[$icon] = preg_match( '/^[a-z0-9][a-z0-9-]*$/', $icon ) &&
+                            is_file( eZWordToImageOperator::iconRootDirectory() . self::ICON_DIRECTORY . '/' . $icon . '.svg' );
+        }
+        return $known[$icon] ? $icon : self::DEFAULT_ICON;
     }
 
     /**
@@ -361,18 +386,31 @@ class expCustomTagEditorCatalog
 
         $registry = class_exists( 'expCustomTagRegistry' ) ? expCustomTagRegistry::instance() : null;
         $errors = self::validate( $tag, $values, $registry );
+        // a required attribute without a value yet: the preview shows its sample, the form still asks for it
+        $library = $registry ? $registry->definition( $tag['name'] ) : null;
+        $sampled = false;
+        foreach ( $library && $library->isLibrary() ? $library->attributes() : array() as $attributeName => $attribute )
+        {
+            if ( $attribute->required && ( !isset( $values[$attributeName] ) || trim( (string)$values[$attributeName] ) === '' ) )
+            {
+                $values[$attributeName] = expCustomTagAdmin::sampleOf( $attribute );
+                $sampled = true;
+            }
+        }
         $xml = self::storedXml( $tag, $values, $text );
         $render = function () use ( $xml ) {
             $handler = new eZXHTMLXMLOutput( $xml, false );
             return (string)$handler->outputText();
         };
-        $html = class_exists( 'expCustomTagContext' ) ? expCustomTagContext::run( 'web', $render ) : $render();
+        $show = function () use ( $render ) {
+            return class_exists( 'expCustomTagContext' ) ? expCustomTagContext::run( 'web', $render ) : $render();
+        };
+        $html = $sampled ? expCustomTagSample::run( $show ) : $show();
 
         $sheets = array();
         if ( class_exists( 'ezjscPacker' ) )
         {
             $files = array( 'customtags.css' );
-            $library = $registry ? $registry->definition( $tag['name'] ) : null;
             if ( $library && $library->isLibrary() )
             {
                 foreach ( (array)$library->get( 'stylesheets', array() ) as $sheet )

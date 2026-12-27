@@ -11,6 +11,9 @@
  *       true when the content fetch functions can answer (the database is connected); the tags that list the
  *       site's own content ask it first and show their empty state otherwise
  *
+ *   fetch( 'customtag', 'sample', hash( 'kind', 'nodes' ) )
+ *       in a preview, sample items for a content list that found nothing (nodes, keywords or field); empty on a page
+ *
  * The media_* functions are the safe media fetches of the media custom tags
  * (expCustomTagMediaFetch). Every function returns only what the current user may read.
  *
@@ -47,6 +50,12 @@ $FunctionList['content_available'] = array( 'name' => 'content_available',
                                             'parameter_type' => 'standard',
                                             'parameters' => array() );
 
+$FunctionList['sample'] = array( 'name' => 'sample',
+                                 'operation_types' => array( 'read' ),
+                                 'call_method' => array( 'class' => 'expCustomTagSample', 'method' => 'fetchSample' ),
+                                 'parameter_type' => 'standard',
+                                 'parameters' => array( array( 'name' => 'kind', 'type' => 'string', 'required' => true ) ) );
+
 $FunctionList['media_image'] = array( 'name' => 'media_image',
                                       'operation_types' => array( 'read' ),
                                       'call_method' => array( 'class' => 'expCustomTagMediaFetch', 'method' => 'fetchImage' ),
@@ -66,7 +75,8 @@ $FunctionList['media_file'] = array( 'name' => 'media_file',
                                      'operation_types' => array( 'read' ),
                                      'call_method' => array( 'class' => 'expCustomTagMediaFetch', 'method' => 'fetchFile' ),
                                      'parameter_type' => 'standard',
-                                     'parameters' => array( array( 'name' => 'node_id', 'type' => 'integer', 'required' => false, 'default' => 0 ) ) );
+                                     'parameters' => array( array( 'name' => 'node_id', 'type' => 'integer', 'required' => false, 'default' => 0 ),
+                                                            array( 'name' => 'kind', 'type' => 'string', 'required' => false, 'default' => '' ) ) );
 
 $FunctionList['media_files'] = array( 'name' => 'media_files',
                                       'operation_types' => array( 'read' ),
