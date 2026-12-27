@@ -186,7 +186,7 @@ settled Manipuri usage.
 | default | ডিফল্ট | |
 | link | লিংক | |
 | none / all | অমুক ফংদে / খুদিংমক | |
-| yes / no | অমুক / মতোক | |
+| yes / no | হোয় / নত্তে | |
 | name / title / description | মমিং / মৈখুম / বর্ণনা | |
 | value / type / list | মান / মরীক / তালিকা | |
 | page / path | পেজ / পথ | |

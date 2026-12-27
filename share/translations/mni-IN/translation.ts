@@ -1240,11 +1240,11 @@
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Object count</source>
@@ -9887,7 +9887,7 @@
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -10959,7 +10959,7 @@
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>min</source>
@@ -12288,7 +12288,7 @@ You can also remove the package without uninstalling it from the package list.</
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Node %node</source>
@@ -12452,7 +12452,7 @@ You can also remove the package without uninstalling it from the package list.</
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>class differs</source>
@@ -16473,11 +16473,11 @@ Note: The packages will not be uninstalled.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>by %name</source>
@@ -16743,11 +16743,11 @@ Note: The packages will not be uninstalled.</source>
     <name>design/admin/preview/article</name>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Comments allowed</source>
@@ -16804,11 +16804,11 @@ Note: The packages will not be uninstalled.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
 </context>
 <context>
@@ -36640,7 +36640,7 @@ Note: The packages will not be uninstalled.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>State group</source>
@@ -36820,7 +36820,7 @@ Note: The packages will not be uninstalled.</source>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Roles that use this group</source>
@@ -37305,11 +37305,11 @@ Note: The packages will not be uninstalled.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Roles that name this state</source>
@@ -40151,11 +40151,11 @@ your account.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>There are currently no tools in this toolbar</source>
@@ -42841,11 +42841,11 @@ your account.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>combobox</source>
@@ -43356,11 +43356,11 @@ your account.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Member of groups</source>
@@ -43979,11 +43979,11 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>User account information</source>
@@ -46215,11 +46215,11 @@ If you want to send comments to the approver or view the status use the URL belo
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Update Placement</source>
@@ -48411,11 +48411,11 @@ menu on the top.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>RSS feeds</source>
@@ -52563,11 +52563,11 @@ To do this you need to change the %chown commands under Alternative shell comman
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Tool List for Toolbar_%toolbar_position</source>
@@ -54787,11 +54787,11 @@ your account.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>There are currently no tools in this toolbar</source>
@@ -55233,11 +55233,11 @@ your account.</source>
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
 </context>
 <context>
@@ -66397,7 +66397,7 @@ You will need to change the class of the node by using the swap functionality.</
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Open the module</source>
@@ -69775,11 +69775,11 @@ You will need to change the class of the node by using the swap functionality.</
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>No site data matches the filter.</source>
@@ -74687,11 +74687,11 @@ You will need to change the class of the node by using the swap functionality.</
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Interface</source>
@@ -77286,7 +77286,7 @@ You will need to change the class of the node by using the swap functionality.</
     </message>
     <message>
         <source>Yes</source>
-        <translation>অমুক</translation>
+        <translation>হোয়</translation>
     </message>
     <message>
         <source>If not, what was wrong?</source>
@@ -77298,7 +77298,7 @@ You will need to change the class of the node by using the swap functionality.</
     </message>
     <message>
         <source>No</source>
-        <translation>মতোক</translation>
+        <translation>নত্তে</translation>
     </message>
     <message>
         <source>Only your answer is kept, not who you are.</source>
