@@ -109,7 +109,7 @@ gesetzt hat). Der Eintrag läuft zu diesem Zeitpunkt ab.
 Wird der Eintrag später wieder ausgeliefert, meldet er seinen Ablauf erneut an die Anfrage. Die Caches danach
 bekommen deshalb die **verbleibende** Zeit, nicht die ursprüngliche Lebensdauer. Einträge, die vor 6.0.15
 geschrieben wurden und nur `cache_ttl` kennen, laufen zur Dateizeit plus `cache_ttl` ab; auch sie melden die
-verbleibende Zeit.
+verbleibende Zeit. Eine Ansicht aus dem View-Cache in Valkey (`sevenx_valkey_cache`) meldet ihren Ablauf ebenso.
 
 `cache_until( 0 )` in der Ansicht wirkt wie `cache_ttl` = 0: Die Ansicht speichert die Markierung `no_cache`, wie es
 `cache_ttl` = 0 immer getan hat. Diese Markierung bleibt, bis der View-Cache des Knotens geleert wird, etwa bei der
