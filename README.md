@@ -86,6 +86,12 @@ kickstarter, `exp:install`, containers), the web server and the steps after inst
   providers in the US or the EU or a model on your own server ([expai](doc/eng-us/features/6.0/extensions/expai.md)).
 - **Exponential Layouts**, a visual page builder: layouts, zones and blocks, and rules that decide which pages get them
   ([guide](doc/eng-us/bc/6.0/LAYOUTS.md)).
+- **The custom tag library**: 1,000 ready-made elements for rich text in four families (commerce, data, media, layout),
+  from price tables and charts to audio players and callouts. Editors pick them from a searchable catalog with a
+  preview, and administrators switch them on and off per site under Setup > Custom tags
+  ([library](doc/eng-us/features/6.0/custom-tag-library.md), [every tag](doc/eng-us/customtags/README.md),
+  [in the editor](doc/eng-us/features/6.0/custom-tag-editors.md), [your own tags](doc/eng-us/guides/custom-tags-developer.md),
+  [online gallery](https://doc.exponential.earth/custom-tags)).
 - **Class overrides from extensions**: an active extension replaces a kernel class, a Composer library class or
   another extension's class by carrying a class of the same name, with no `composer.json` change and no settings file;
   `./console exp:autoload:overrides check` reports every override
