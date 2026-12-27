@@ -34,7 +34,7 @@ b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
 761c87979ac8e92df40378abdecee23c  LICENSE
 70a6fb77793402ca3a6cb15cb42d56f2  LICENSE.md
 b7540fdcef018ec86a7185ccc734ac2f  Makefile
-24bf5bcc9c6c80eff17b15dce9e700af  README.md
+e31af5239b6daecb5fa030b1b066f32b  README.md
 edc8679bb8f166efb213766609d84034  SECURITY.md
 424494e9b02d8daf17b2bc61e946183c  autoload.php
 44dafeeb0ba624abdd39eb302d8eb8fa  autoload/ezp_kernel.php
@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-0ff302f8fddf70387d07944c299b8719  doc/changelogs/6.0/6.0.15.md
+95981bcbcb631c7c6bc9edab905b8549  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
