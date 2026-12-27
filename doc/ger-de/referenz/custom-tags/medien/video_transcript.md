@@ -25,6 +25,7 @@ Eine Videodatei mit interaktivem Transkript, das dem Video folgt und auf Wunsch 
 | `file` | Videodatei | Knoten | ja |  |  |
 | `title` | Titel | Text | ja |  | höchstens 200 Zeichen |
 | `poster` | Posterbild | Bild (Knoten) | nein |  |  |
+| `captions` | Untertitel | Knoten | nein |  |  |
 | `transcript` | Transkript | Knoten | ja |  |  |
 
 ## Beispiel

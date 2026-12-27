@@ -24,6 +24,7 @@ Eine Collage aus Bildern eines Ordners in einem festen Muster großer und kleine
 | `folder` | Bilderordner | Knoten | ja |  |  |
 | `pattern` | Muster | Auswahl | nein | `one_two` | `one_two`, `two_one`, `one_three`, `quad` |
 | `title` | Titel | Text | nein |  | höchstens 200 Zeichen |
+| `limit` | Anzahl der Einträge | Zahl | nein | `24` | 1 - 100 |
 
 ## Beispiel
 

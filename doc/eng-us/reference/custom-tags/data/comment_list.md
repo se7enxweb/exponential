@@ -19,6 +19,7 @@ Lists the comments stored below a page, oldest first, with author and date.
 | `title` | Title | text | –200 |
 | `node` | Page | node | required |
 | `limit` | Number of items | number | default `20`; 1–200 |
+| `classes` | Content classes | text | –300 |
 
 ## Example
 

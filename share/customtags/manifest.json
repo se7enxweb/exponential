@@ -13134,6 +13134,18 @@
                     "schemes": [],
                     "label": "Number of items",
                     "option_labels": []
+                },
+                "classes": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 300,
+                    "options": [],
+                    "pattern": "[A-Za-z0-9_, ]*",
+                    "schemes": [],
+                    "label": "Content classes",
+                    "option_labels": []
                 }
             }
         },
@@ -23322,6 +23334,18 @@
                     "schemes": [],
                     "label": "Show the introduction",
                     "option_labels": []
+                },
+                "classes": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 300,
+                    "options": [],
+                    "pattern": "[A-Za-z0-9_, ]*",
+                    "schemes": [],
+                    "label": "Content classes",
+                    "option_labels": []
                 }
             }
         },
@@ -32473,6 +32497,18 @@
                     "schemes": [],
                     "label": "Title",
                     "option_labels": []
+                },
+                "limit": {
+                    "type": "number",
+                    "required": false,
+                    "default": "24",
+                    "min": 1,
+                    "max": 100,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Number of items",
+                    "option_labels": []
                 }
             }
         },
@@ -41108,6 +41144,18 @@
                         "cards": "Cards",
                         "table": "Table"
                     }
+                },
+                "classes": {
+                    "type": "text",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": 300,
+                    "options": [],
+                    "pattern": "[A-Za-z0-9_, ]*",
+                    "schemes": [],
+                    "label": "Content classes",
+                    "option_labels": []
                 }
             }
         },
@@ -61772,6 +61820,18 @@
                     "schemes": [],
                     "label": "File",
                     "option_labels": []
+                },
+                "limit": {
+                    "type": "number",
+                    "required": false,
+                    "default": "100",
+                    "min": 1,
+                    "max": 100,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Number of items",
+                    "option_labels": []
                 }
             }
         },
@@ -74885,6 +74945,18 @@
                     "pattern": "",
                     "schemes": [],
                     "label": "Poster image",
+                    "option_labels": []
+                },
+                "captions": {
+                    "type": "node",
+                    "required": false,
+                    "default": null,
+                    "min": null,
+                    "max": null,
+                    "options": [],
+                    "pattern": "",
+                    "schemes": [],
+                    "label": "Captions",
                     "option_labels": []
                 },
                 "transcript": {

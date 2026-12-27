@@ -24,6 +24,7 @@ A collage of images from a folder in a fixed pattern of large and small tiles.
 | `folder` | Image folder | node | yes |  |  |
 | `pattern` | Pattern | select | no | `one_two` | `one_two`, `two_one`, `one_three`, `quad` |
 | `title` | Title | text | no |  | at most 200 characters |
+| `limit` | Number of items | number | no | `24` | 1 - 100 |
 
 ## Example
 

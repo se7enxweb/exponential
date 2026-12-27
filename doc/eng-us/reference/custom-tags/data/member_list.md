@@ -20,6 +20,7 @@ Lists the members of a user group, such as the editorial team or a club board, b
 | `node` | User group | node | required |
 | `limit` | Number of items | number | default `20`; 1–200 |
 | `layout` | Layout | select | default `list`; `list` (List), `compact` (Compact list), `cards` (Cards), `table` (Table) |
+| `classes` | Content classes | text | –300 |
 
 ## Example
 

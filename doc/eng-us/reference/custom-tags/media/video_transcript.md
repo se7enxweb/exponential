@@ -25,6 +25,7 @@ A video file with an interactive transcript that follows the video and jumps to 
 | `file` | Video file | node | yes |  |  |
 | `title` | Title | text | yes |  | at most 200 characters |
 | `poster` | Poster image | image (node) | no |  |  |
+| `captions` | Captions | node | no |  |  |
 | `transcript` | Transcript | node | yes |  |  |
 
 ## Example
