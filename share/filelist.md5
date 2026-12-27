@@ -3256,7 +3256,7 @@ d018c8b35635a42e60d80a6a1ff9748c  design/standard/templates/content/datatype/vie
 a84759230e1b955c700a2033bd0f2638  design/standard/templates/content/datatype/view/ezxmltags/editorial_insertion.tpl
 3607eb2c021f055678cc978de59ebebd  design/standard/templates/content/datatype/view/ezxmltags/editorial_rating.tpl
 369457de86619395afd28dd5b0528ff9  design/standard/templates/content/datatype/view/ezxmltags/edpuzzle_lesson.tpl
-708b6abb5c4701ae265539f23eb17089  design/standard/templates/content/datatype/view/ezxmltags/elapsed_time.tpl
+de0402996b1d8855b9e14fbbd1ea6276  design/standard/templates/content/datatype/view/ezxmltags/elapsed_time.tpl
 ba3965ebad33cc664fef7483b07cef45  design/standard/templates/content/datatype/view/ezxmltags/election_candidate.tpl
 bf5b9bfadc9d370cc600a97349dc663f  design/standard/templates/content/datatype/view/ezxmltags/email/acast_episode.tpl
 e427faf1b7289b71e62f563c8140fd84  design/standard/templates/content/datatype/view/ezxmltags/email/accordion_item.tpl
@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-d4f3b4527e61efb45ed9779d2067347e  doc/changelogs/6.0/6.0.15.md
+adf9001e2742d6ca7f51593fe0f01e44  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -16815,7 +16815,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-2d39b74690e21fe882ba2b6369349037  doc/eng-us/translation-waves.md
+02c0632fa739ce4facc19bccb8205a4d  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -28443,7 +28443,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-f36105deb270d4952fca4798da42e8d4  doc/ger-de/uebersetzungswellen.md
+c30f309c85998e611b4658b08fbf06c0  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -29965,7 +29965,7 @@ f3bffc88e81741de46f06135aac557bf  extension/ezoe/design/standard/templates/ezoe/
 70322a77a52a65c55b7f33427a6c6eb4  extension/ezoe/doc/path_concept.gif
 f0cf2d4f34b03fbf085b27136ab0ffec  extension/ezoe/extension.xml
 d53f32ff5c11cc79eb599bdcc3ba038e  extension/ezoe/ezxmltext/handlers/input/ezoeinputparser.php
-6f7d6224495a9fb1c9b9d0ed9245e128  extension/ezoe/ezxmltext/handlers/input/ezoexmlinput.php
+98b0baa392fabc298a3f74a0085baedc  extension/ezoe/ezxmltext/handlers/input/ezoexmlinput.php
 84be03f87c6a63ead6d791281c09bda5  extension/ezoe/modules/ezoe/classes/EnchantSpell.php
 787d438d95f5914490d1b346720672eb  extension/ezoe/modules/ezoe/classes/GoogleSpell.php
 61c42625117fd10f3bf7c497841b774c  extension/ezoe/modules/ezoe/classes/PSpell.php
@@ -35340,7 +35340,7 @@ bba2907ef92102bd177cc0f7981e5543  tests/tests/extension/ezoe/expOEAtdRemovedTest
 07e12117083530dbbc9e9b0ee10a4568  tests/tests/extension/ezoe/expOEContentSecurityPolicyEngineTest.php
 d7cd9371255c10d6b5244621b3a368c0  tests/tests/extension/ezoe/expOEContentTypeAndLoadTest.php
 3d54bdee6d8a93ae6555f247e08111e9  tests/tests/extension/ezoe/expOECustomTagAssetsTest.php
-886af1727e341abced799829adb37384  tests/tests/extension/ezoe/expOECustomTagCatalogTest.php
+976a046b21b9a3ae7fd43afad0dc634e  tests/tests/extension/ezoe/expOECustomTagCatalogTest.php
 05c9d99e588443117c6e16ae833e54d3  tests/tests/extension/ezoe/expOECustomTagListTest.php
 d671aae641a32bcc2ba3b2edbb6cce50  tests/tests/extension/ezoe/expOECustomTagNameTest.php
 0523db0db43e3830b44c3578547c22fe  tests/tests/extension/ezoe/expOEDeadLinkMessageTest.php
@@ -35568,6 +35568,7 @@ eb2c636e280d79b5d62f0e8d7921dddd  tests/tests/kernel/classes/contentmodel/expCon
 c3d2d62204d86bfb196b30b0e041268d  tests/tests/kernel/classes/contentwriter/expContentWriterTest.php
 c65f711e3f02a4f83db3e1e8b6a1f907  tests/tests/kernel/classes/customtags/expCustomTagAdminTest.php
 1f52090912fca2c9af270367810569e7  tests/tests/kernel/classes/customtags/expCustomTagDataSourceTest.php
+4dbf57f329b988399f3d493a51d0f8dd  tests/tests/kernel/classes/customtags/expCustomTagDateZoneTest.php
 9082623cd6e07b9934b0b7a1683ea290  tests/tests/kernel/classes/customtags/expCustomTagGalleryWriterTest.php
 023e530bdfed47e832ec9cc068a67096  tests/tests/kernel/classes/customtags/expCustomTagHeadingsTest.php
 b2a4da4942cab70621d9136b197aa25f  tests/tests/kernel/classes/customtags/expCustomTagIconsTest.php
@@ -38321,7 +38322,7 @@ bf079ecca9f7f9c56f4856c028f01b76  doc/eng-us/customtags/collapsible_section.md
 eb5c3763ed0aa12328d78d1cb9c5629b  doc/eng-us/customtags/video_player.md
 ecd99027f46ca8ba953b7b90eebcdfcc  doc/eng-us/features/6.0/custom-tag-library.md
 c0f634b1774fb39b09dcb1e8e5ce3746  doc/eng-us/guides/custom-tags-developer.md
-7e30644a59f8c08d1ffe6295959a9999  doc/eng-us/reference/custom-tag-definition.md
+2e5806f1ba80d6ec460a6270be62e89f  doc/eng-us/reference/custom-tag-definition.md
 0a90ed9812ee5596d253896215f5e628  doc/ger-de/anleitungen/custom-tags-entwickler.md
 3f0cc06e782d50822a596ea87a503ff1  doc/ger-de/bc/6.0/custom-tag-bibliothek.md
 8d980faea1de962e91bdad2bf9144834  doc/ger-de/customtags/README.md
@@ -38329,9 +38330,9 @@ c0f634b1774fb39b09dcb1e8e5ce3746  doc/eng-us/guides/custom-tags-developer.md
 9ba58ab67b402a0cae7037843991a7a1  doc/ger-de/customtags/collapsible_section.md
 5056802fab0fbbd4f4ae07ac90bf8964  doc/ger-de/customtags/video_player.md
 7caafdfc3504e024b5f3ccbd237adcd7  doc/ger-de/funktionen/6.0/custom-tag-bibliothek.md
-ec3d6efd837c6268677dc52e3e5b4ff7  doc/ger-de/referenz/custom-tag-definition.md
+dca56a6fa6a4ce41bbae52c189a180be  doc/ger-de/referenz/custom-tag-definition.md
 d071eed44355f7906cf646505a8a6874  kernel/classes/customtags/expcustomtagassets.php
-1dab33d3e1f9a8f8db936b1af221893c  kernel/classes/customtags/expcustomtagattribute.php
+04cf3fccd9f432372b6129ca765e6f23  kernel/classes/customtags/expcustomtagattribute.php
 50e885c0f08bc993fdd6f4fcc1596eee  kernel/classes/customtags/expcustomtagattributetype.php
 38ba8f215e2d39a72c10433a44f6d1fa  kernel/classes/customtags/expcustomtagcompiler.php
 c797a091f2adfbca6b1cbd8b75ad0983  kernel/classes/customtags/expcustomtagconsent.php
@@ -38339,7 +38340,7 @@ c797a091f2adfbca6b1cbd8b75ad0983  kernel/classes/customtags/expcustomtagconsent.
 77fb72c8b522cb12dc9e270bb9125055  kernel/classes/customtags/expcustomtagconsentvideo.php
 23988d1f8de3427fc22dc8e4b885a0ff  kernel/classes/customtags/expcustomtagcontext.php
 ef56bbb6037e77e217539c68c18dc37a  kernel/classes/customtags/expcustomtagdataprovider.php
-5ee9614a087a58cd6507129f74c9f5dd  kernel/classes/customtags/expcustomtagdefinition.php
+758176c6d6e2e9f3b9a61d82bc327f26  kernel/classes/customtags/expcustomtagdefinition.php
 433a4aa980b31efc27f454748ddb66fa  kernel/classes/customtags/expcustomtagescaper.php
 f3bf46a005b2da355d733f4079d4ba86  kernel/classes/customtags/expcustomtagregistry.php
 7e2ddf36d82a27910fe6563e13c09819  kernel/classes/customtags/expcustomtagrenderer.php
@@ -38347,7 +38348,7 @@ f3bf46a005b2da355d733f4079d4ba86  kernel/classes/customtags/expcustomtagregistry
 29ab1fffc21c9ea698490ca995219513  kernel/classes/customtags/expcustomtagscanner.php
 8b0d0c09d817aa7b8d0163449fda1632  kernel/customtag/module.php
 0f6d0e23c5b0853b90e14a2bd4b41a45  kernel/private/classes/commands/expcustomtagscan.php
-1c1e8dff9eb023ce11fbab228db9b65c  tests/tests/kernel/classes/customtags/expCustomTagAttributeTest.php
+e3301b497c134b0c006547dd21d4fc92  tests/tests/kernel/classes/customtags/expCustomTagAttributeTest.php
 6e444063618fa0062b4d7c5fe8ceee50  tests/tests/kernel/classes/customtags/expCustomTagInputCompatibilityTest.php
 41260e6f88907e796b762de1988efed8  tests/tests/kernel/classes/customtags/expCustomTagLibraryRenderTest.php
 6fb2f7c8377e2f68ca3c306e03cbf834  tests/tests/kernel/classes/customtags/expCustomTagRegistryTest.php
@@ -38356,7 +38357,7 @@ f3bf46a005b2da355d733f4079d4ba86  kernel/classes/customtags/expcustomtagregistry
 dd72df69c8aed6989c67727b75a2ce20  tests/tests/kernel/classes/customtags/expCustomTagScaffoldTest.php
 36bbd84b6aa7f1884e9d15f26e4abe1d  tests/tests/kernel/classes/customtags/fixtures/input-compatibility-main.json
 4f37c8f3c945c0704530d02f57351a77  bin/php/expcustomtagstrings.php
-14c35b09cfe0ba0dec0473927ee1272b  kernel/classes/customtags/expcustomtagtranslations.php
+65728e9933ff486b7b0f08bd4a5caf00  kernel/classes/customtags/expcustomtagtranslations.php
 328a28fb30ea3a1fe347a5cff9b1d7a8  kernel/private/classes/commands/expcustomtagstrings.php
 fac5448ae33618d800ada8b8e9c1e121  share/translations-customtags/afr-ZA/translation.ts
 9ffb6e0d556c31f968f0459fc43a2e6a  share/translations-customtags/aka-GH/translation.ts
@@ -38407,7 +38408,7 @@ d76044ebdd01af00baebd4755d56436f  share/translations-customtags/fin-FI/translati
 97bfe499de70918788dae08cc80d2f03  share/translations-customtags/fre-FR/translation.ts
 7b0ce0cad50d7dc372d7fda179ebdb82  share/translations-customtags/fry-NL/translation.ts
 ce1884fa91a6bd27fe6c4ed73d6ef9da  share/translations-customtags/ful-SN/translation.ts
-469e9106272374ec29d224f97e5c99f1  share/translations-customtags/ger-DE/translation.ts
+059e29961a60bba875df368845ef1357  share/translations-customtags/ger-DE/translation.ts
 415e133218467a95b7b0d91f233502e7  share/translations-customtags/gla-GB/translation.ts
 048954007614a72e9ff32871a232a004  share/translations-customtags/gle-IE/translation.ts
 f5101956fca747c815f28a7b04a30c50  share/translations-customtags/glg-ES/translation.ts
@@ -38515,6 +38516,6 @@ efdfd21cc98aec533781555cc53533d1  share/translations-customtags/xho-ZA/translati
 2ca43a847b63b7aefb0e20900b44fd95  share/translations-customtags/yor-NG/translation.ts
 88e464eb69b174bd9440dfae41966413  share/translations-customtags/zgh-MA/translation.ts
 c956f7194c106e25e4fdbc6a3eddfb75  share/translations-customtags/zul-ZA/translation.ts
-1d32c8b1866cd96217942e0a1626585b  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
+535740a7210170d44793283cd178eb18  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
 a84a2874773f47ca6b5a2ca560c970b4  doc/eng-us/features/6.0/custom-tag-gallery.md
 1f5f1d70ff444cda5342d759911d8c10  doc/ger-de/funktionen/6.0/custom-tag-galerie.md
