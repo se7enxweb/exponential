@@ -24,7 +24,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | `url` | Link address | url | no |  |  |
 | `label` | Button text | text | no |  | at most 60 characters |
 | `color` | Color | color | no |  | ColorTokens[] |
-| `align` | Alignment | select | no | `start` | `start`, `center`, `end` |
+| `alignment` | Alignment | select | no | `start` | `start`, `center`, `end` |
 
 ## Example
 

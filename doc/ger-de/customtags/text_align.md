@@ -14,11 +14,11 @@ Family=layout
 Since=6.0.15
 Icon=align
 CustomAttributes[]
-CustomAttributes[]=align
-AttributeType[align]=select
-AttributeDefault[align]=center
-AttributeOptions[align]=center;start;end;justify
-AttributeLabel[align]=Alignment
+CustomAttributes[]=alignment
+AttributeType[alignment]=select
+AttributeDefault[alignment]=center
+AttributeOptions[alignment]=center;start;end;justify
+AttributeLabel[alignment]=Alignment
 Contains=block
 StyleSheets[]
 StyleSheets[]=customtags/layout.css
@@ -29,7 +29,7 @@ StyleSheets[]=customtags/layout.css
 Der Tag im gespeicherten Rich Text, seine Attribute im Namensraum `custom:` (§12 der Referenz):
 
 ```xml
-<paragraph><custom name="text_align" custom:align="center"><paragraph>Text</paragraph></custom></paragraph>
+<paragraph><custom name="text_align" custom:alignment="center"><paragraph>Text</paragraph></custom></paragraph>
 ```
 
 ## Von Hand schreiben
@@ -37,7 +37,7 @@ Der Tag im gespeicherten Rich Text, seine Attribute im Namensraum `custom:` (§1
 In der vereinfachten XML-Eingabe (Importe, die REST- und GraphQL-Content-APIs, `exp:content`-Skripte), ohne das Präfix:
 
 ```xml
-<custom name="text_align" align="center"><paragraph>Text</paragraph></custom>
+<custom name="text_align" alignment="center"><paragraph>Text</paragraph></custom>
 ```
 
 Ein Attribut, das der Tag nicht hat, wird abgelehnt; zum Beispiel
@@ -58,7 +58,7 @@ ergibt (in der Sprache der Oberfläche)
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
 |---|---|---|---|
-| `align` | select | Auswahlliste: center, start, end, justify (Standard center) | nein |
+| `alignment` | select | Auswahlliste: center, start, end, justify (Standard center) | nein |
 
 Der Dialog zeigt diese Felder in dieser Reihenfolge; sein Screenshot (`images/text_align-dialog.png`) kommt hinzu, sobald eine Site 6.0.15 ausführt.
 

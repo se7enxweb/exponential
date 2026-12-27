@@ -24,7 +24,7 @@ Ein Tag der Bibliothek benutzerdefinierter Tags, Familie **commerce** (Handel un
 | `secondary_url` | Zweite Linkadresse | Adresse | nein |  |  |
 | `secondary_label` | Zweiter Schaltflächentext | Text | nein |  | höchstens 60 Zeichen |
 | `color` | Farbe | Farbtoken | nein |  | ColorTokens[] |
-| `align` | Ausrichtung | Auswahl | nein | `start` | `start`, `center`, `end` |
+| `alignment` | Ausrichtung | Auswahl | nein | `start` | `start`, `center`, `end` |
 
 ## Beispiel
 

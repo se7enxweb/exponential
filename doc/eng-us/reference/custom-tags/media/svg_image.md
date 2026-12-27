@@ -24,7 +24,7 @@ An SVG drawing from the media library, shown as an image with a text alternative
 | `file` | File | node | yes |  |  |
 | `alt` | Alternative text | text | yes |  | at most 250 characters |
 | `size` | Size | select | no | `large` | `small`, `medium`, `large`, `original` |
-| `align` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Example
 

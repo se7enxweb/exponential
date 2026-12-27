@@ -24,7 +24,7 @@ An image with a different crop or picture for small screens.
 | `image` | Image | image (node) | yes |  |  |
 | `small` | Small screen image | image (node) | yes |  |  |
 | `alt` | Alternative text | text | yes |  | at most 250 characters |
-| `align` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Alignment | select | no | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Example
 

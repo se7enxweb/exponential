@@ -15,14 +15,14 @@ Since=6.0.15
 Icon=pull-quote
 CustomAttributes[]
 CustomAttributes[]=author
-CustomAttributes[]=align
+CustomAttributes[]=alignment
 AttributeType[author]=text
 AttributeMax[author]=120
 AttributeLabel[author]=Author
-AttributeType[align]=select
-AttributeDefault[align]=center
-AttributeOptions[align]=center;start;end
-AttributeLabel[align]=Alignment
+AttributeType[alignment]=select
+AttributeDefault[alignment]=center
+AttributeOptions[alignment]=center;start;end
+AttributeLabel[alignment]=Alignment
 Contains=block
 StyleSheets[]
 StyleSheets[]=customtags/layout.css
@@ -39,7 +39,7 @@ SearchText[]=author
 The tag in stored rich text, its attributes in the `custom:` namespace (§12 of the reference):
 
 ```xml
-<paragraph><custom name="pull_quote" custom:align="center"><paragraph>Text</paragraph></custom></paragraph>
+<paragraph><custom name="pull_quote" custom:alignment="center"><paragraph>Text</paragraph></custom></paragraph>
 ```
 
 ## Typing it by hand
@@ -47,7 +47,7 @@ The tag in stored rich text, its attributes in the `custom:` namespace (§12 of 
 In the simplified XML input (imports, the REST and GraphQL content APIs, `exp:content` scripts), without the prefix:
 
 ```xml
-<custom name="pull_quote" align="center"><paragraph>Text</paragraph></custom>
+<custom name="pull_quote" alignment="center"><paragraph>Text</paragraph></custom>
 ```
 
 An invalid value is refused; for example
@@ -69,7 +69,7 @@ gives
 | Attribute | Type | Field in the dialog | Required |
 |---|---|---|---|
 | `author` | text | text field (Author, at most 120 characters) | no |
-| `align` | select | drop-down list: center, start, end (default center) | no |
+| `alignment` | select | drop-down list: center, start, end (default center) | no |
 
 The dialog shows these fields in this order; its screenshot (`images/pull_quote-dialog.png`) is added once a site runs 6.0.15.
 

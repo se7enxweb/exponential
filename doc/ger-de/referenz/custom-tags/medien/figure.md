@@ -28,7 +28,7 @@ Ein Bild aus der Mediathek mit Bildunterschrift, Bildnachweis und Lizenz.
 | `license` | Lizenz | Auswahl | nein | `none` | `none`, `cc0`, `cc_by`, `cc_by_sa`, `cc_by_nd`, `cc_by_nc`, `cc_by_nc_sa`, `cc_by_nc_nd`, `public_domain`, `copyright` |
 | `link` | Verweis | Adresse (URL) | nein |  |  |
 | `size` | Größe | Auswahl | nein | `large` | `small`, `medium`, `large`, `original` |
-| `align` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
+| `alignment` | Ausrichtung | Auswahl | nein | `center` | `center`, `left`, `right`, `wide`, `full` |
 
 ## Beispiel
 

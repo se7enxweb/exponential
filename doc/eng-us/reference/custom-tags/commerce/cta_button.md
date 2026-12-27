@@ -21,7 +21,7 @@ A tag of the custom tag library, family **commerce** (commerce and marketing), s
 | `label` | Button text | text | yes |  | at most 60 characters |
 | `emphasis` | Emphasis | select | no | `primary` | `primary`, `secondary`, `outline` |
 | `size` | Size | select | no | `medium` | `medium`, `small`, `large` |
-| `align` | Alignment | select | no | `start` | `start`, `center`, `end` |
+| `alignment` | Alignment | select | no | `start` | `start`, `center`, `end` |
 
 ## Example
 
