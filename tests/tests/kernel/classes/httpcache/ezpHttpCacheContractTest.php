@@ -919,8 +919,9 @@ class ezpHttpCacheContractTest extends PHPUnit\Framework\TestCase
 
         // A page that expires sooner ({cache_until()}) is kept no longer than that
         $key = $c->entryKey( 'https', 'example.org', 'site', '/soon', $c->anonymousContext( 'site' ) );
-        $soon = $c->storeEntry( $key, 200, array(), '<p>soon</p>', array( 'ez-all' ), array(), null, time() + 40 );
-        $this->assertSame( 'public, max-age=40', ezpHttpCacheListener::sharedAnswerHeaders( $soon, time() )['Cache-Control'] );
+        $now = time();
+        $soon = $c->storeEntry( $key, 200, array(), '<p>soon</p>', array( 'ez-all' ), array(), null, $now + 40 );
+        $this->assertSame( 'public, max-age=40', ezpHttpCacheListener::sharedAnswerHeaders( $soon, $now )['Cache-Control'] );
     }
 
     /** HC-31 */
