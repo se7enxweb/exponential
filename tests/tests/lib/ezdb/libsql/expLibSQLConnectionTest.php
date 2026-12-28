@@ -14,6 +14,9 @@
  *  LC-09 - A refused token: AUTH, code 23, nothing sent again; close() closes the stream
  *  LC-10 - expLibSQLResult: fetchArray() in the three modes, numColumns(), columnName(), reset(), finalize()
  *  LC-11 - expLibSQLProfile: the profiles, apply(), url() from Server/Port/TLS/URL, token() from the settings
+ *  LC-12 - A write whose answer is lost is not sent a second time; a read, and a write that never left, are
+ *  LC-13 - A real request: a server that never answers (sent), a closed port (not sent), with curl and without
+ *  LC-14 - Bytes that are not UTF-8: a text value as a blob literal with the same bytes, elsewhere an error
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -199,6 +202,94 @@ class expLibSQLConnectionTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( $c->inTransaction() );
     }
 
+    /** LC-12 */
+    public function testAWriteWhoseAnswerIsLostIsNotSentTwice()
+    {
+        $c = new expLibSQLLostAnswerConnection();
+        $c->exec( 'CREATE TABLE t ( a )' );
+        foreach ( array( array( 'status' => 0, 'body' => '', 'error' => 'Operation timed out' ),
+                         array( 'status' => 504, 'body' => 'Gateway Timeout', 'error' => '' ),
+                         array( 'status' => 200, 'body' => '<html>', 'error' => '' ) ) as $n => $answer )
+        {
+            $retries = $c->Retries;
+            $c->Lose = $answer;
+            $this->assertFalse( $c->exec( "INSERT INTO t VALUES ( $n )" ) );
+            $this->assertSame( $retries, $c->Retries );
+            $this->assertStringContainsString( 'not sent a second time', $c->lastErrorMsg() );
+            $this->assertSame( expLibSQLConnection::TRANSPORT_ERROR, $c->lastErrorCode() );
+            $this->assertSame( 1, $c->querySingle( "SELECT COUNT(*) FROM t WHERE a = $n" ), 'the server had run it once' );
+            // a read may run twice
+            $c->Lose = $answer;
+            $this->assertSame( 5, $c->querySingle( 'SELECT 5' ) );
+            $this->assertSame( $retries + 1, $c->Retries );
+        }
+        // a write that certainly did not reach the server, and one the server refused with its stream, are sent again
+        $c->Lose = array( 'status' => 0, 'body' => '', 'error' => 'Connection refused', 'unsent' => true );
+        $this->assertTrue( $c->exec( 'INSERT INTO t VALUES ( 10 )' ) );
+        $this->assertSame( 1, $c->querySingle( 'SELECT COUNT(*) FROM t WHERE a = 10' ) );
+        $c->ExpireNext = true;
+        $this->assertTrue( $c->exec( 'INSERT INTO t VALUES ( 11 )' ) );
+        $this->assertSame( 1, $c->querySingle( 'SELECT COUNT(*) FROM t WHERE a = 11' ) );
+        // a COMMIT without an answer: nobody knows, and the message says so
+        $c->exec( 'BEGIN' );
+        $c->Lose = array( 'status' => 0, 'body' => '', 'error' => 'Operation timed out' );
+        $this->assertFalse( $c->exec( 'COMMIT' ) );
+        $this->assertStringContainsString( 'may have been stored or not', $c->lastErrorMsg() );
+
+        foreach ( array( 'SELECT 1', 'SELECT 1;', "SELECT ';'", 'PRAGMA table_info(t)', 'BEGIN IMMEDIATE', 'WITH x AS ( SELECT 1 ) SELECT * FROM x',
+                         "WITH x AS ( SELECT 'DELETE' ) SELECT * FROM x" ) as $sql )
+            $this->assertTrue( expLibSQLConnection::isRepeatable( $sql ), $sql );
+        foreach ( array( 'INSERT INTO t VALUES ( 1 )', 'UPDATE t SET a = a + 1', 'DELETE FROM t', 'CREATE TABLE u ( a )', 'SELECT 1; DELETE FROM t',
+                         'WITH x AS ( SELECT 1 ) INSERT INTO t SELECT * FROM x' ) as $sql )
+            $this->assertFalse( expLibSQLConnection::isRepeatable( $sql ), $sql );
+    }
+
+    /** LC-13 */
+    public function testARealRequestKnowsWhetherItLeft()
+    {
+        foreach ( array( true, false ) as $curl )
+        {
+            if ( $curl ? !function_exists( 'curl_init' ) : !filter_var( ini_get( 'allow_url_fopen' ), FILTER_VALIDATE_BOOLEAN ) )
+                continue;
+            // accepts connections (the system does, for a listening socket) and never answers
+            $server = stream_socket_server( 'tcp://127.0.0.1:0' );
+            $name = stream_socket_get_name( $server, false );
+            $c = new expLibSQLConnection( 'http://' . $name, '', 1.0 );
+            $c->UseCurl = $curl;
+            $this->assertFalse( $c->exec( 'INSERT INTO t VALUES ( 1 )' ) );
+            $this->assertSame( 1, $c->Requests, 'sent once: ' . $c->lastErrorMsg() );
+            $this->assertStringContainsString( 'not sent a second time', $c->lastErrorMsg() );
+            fclose( $server );
+            // the port is closed now: nothing can have arrived, a second try is safe
+            $c = new expLibSQLConnection( 'http://' . $name, '', 1.0 );
+            $c->UseCurl = $curl;
+            $this->assertFalse( $c->exec( 'INSERT INTO t VALUES ( 1 )' ) );
+            $this->assertSame( 2, $c->Requests, $c->lastErrorMsg() );
+            $this->assertStringNotContainsString( 'not sent a second time', $c->lastErrorMsg() );
+        }
+    }
+
+    /** LC-14 */
+    public function testBytesThatAreNotUtf8AreKept()
+    {
+        $bytes = "caf\xe9 it's \xff\x00";
+        $c = new expLibSQLFakeConnection();
+        $c->exec( 'CREATE TABLE t ( id INTEGER PRIMARY KEY, a TEXT, b TEXT )' );
+        $this->assertTrue( $c->exec( "INSERT INTO t ( a, b ) VALUES ( '" . expLibSQLConnection::escapeString( $bytes ) . "', 'é' )" ), $c->lastErrorMsg() );
+        $this->assertSame( $bytes, $c->querySingle( 'SELECT a FROM t' ) );
+        $this->assertSame( 'é', $c->querySingle( 'SELECT b FROM t' ) );
+        $this->assertSame( 1, $c->querySingle( "SELECT COUNT(*) FROM t WHERE a = '" . expLibSQLConnection::escapeString( $bytes ) . "'" ) );
+        // UTF-8 is sent as it is
+        $sql = "INSERT INTO t ( a ) VALUES ( 'é''s' )";
+        $this->assertSame( $sql, expLibSQLConnection::binaryAsBlobs( $sql ) );
+        $this->assertSame( "VALUES ( X'ff27', 'é', '' )", expLibSQLConnection::binaryAsBlobs( "VALUES ( '\xff''', 'é', '' )" ) );
+        // not in a text value: refused, nothing sent
+        $sent = count( $c->Sent );
+        $this->assertFalse( $c->exec( "INSERT INTO t\xff VALUES ( 1 )" ) );
+        $this->assertStringContainsString( 'not UTF-8', $c->lastErrorMsg() );
+        $this->assertCount( $sent, $c->Sent );
+    }
+
     /** LC-08 */
     public function testHrana2()
     {
@@ -284,5 +375,25 @@ class expLibSQLConnectionTest extends PHPUnit\Framework\TestCase
         putenv( 'TURSO_AUTH_TOKEN' );
         $this->assertTrue( $turso['token_required'] );
         $this->assertFalse( $libsql['token_required'] );
+    }
+}
+
+/** A stand-in server that runs one request and whose answer is then lost ($Lose is what the client gets instead) */
+class expLibSQLLostAnswerConnection extends expLibSQLFakeConnection
+{
+    /** @var array|null */
+    public $Lose = null;
+
+    protected function send( $method, $url, $body )
+    {
+        $lose = $this->Lose;
+        $this->Lose = null;
+        if ( !empty( $lose['unsent'] ) )
+        {
+            $this->Requests++;
+            return $lose;
+        }
+        $answer = parent::send( $method, $url, $body );
+        return $lose !== null ? $lose : $answer;
     }
 }

@@ -271,6 +271,29 @@ class expMongoDBSqlFallbackTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'SELECT a FROM t JOIN u ON 1', expMongoDB::fallbackDialect( 'SELECT a FROM t STRAIGHT_JOIN u ON 1 FOR UPDATE' ) );
     }
 
+    /** A text value that reads like SQL is compared as it is */
+    public function testDialectLeavesTextValuesAlone()
+    {
+        foreach ( array( 'IF (then) else', 'a binary tree', 'LCASE( x ) COLLATE utf8', 'substring( a from 1 for 2 )', 'USE INDEX (a)', "it''s IF(1)", '0', '' ) as $text )
+        {
+            $this->assertSame( "SELECT iif( a = '$text', 1, 0 ) FROM t WHERE b = '$text' AND lower( c ) = '1'",
+                               expMongoDB::fallbackDialect( "SELECT IF( a = '$text', 1, 0 ) FROM t WHERE b = '$text' AND LCASE( c ) = '1'" ) );
+        }
+        $this->assertSame( "SELECT group_concat( a, 'IF (' ) FROM t WHERE 'x' = b",
+                           expMongoDB::fallbackDialect( "SELECT GROUP_CONCAT( a SEPARATOR 'IF (' ) FROM t WHERE BINARY 'x' = b" ) );
+        $this->assertSame( "SELECT 'it''s \\ IF ('", expMongoDB::fallbackDialect( "SELECT 'it\\'s \\\\ IF ('" ) );
+    }
+
+    /** The joined UPDATE: a comma or "alias." in a text value is part of the text */
+    public function testJoinedUpdateLeavesTextValuesAlone()
+    {
+        $this->assertSame( array( "a.name = 'one, a.two = ''2'''", " a.x = 1" ),
+                           expMongoDB::splitOutsideTexts( "a.name = 'one, a.two = ''2''', a.x = 1" ) );
+        $this->assertSame( array( 'a.x = 1' ), expMongoDB::splitOutsideTexts( 'a.x = 1' ) );
+        $this->assertSame( "name = 'see b.name' AND x = 1 AND ab.y = 2",
+                           expMongoDB::withoutAlias( "b.name = 'see b.name' AND b.x = 1 AND ab.y = 2", 'b' ) );
+    }
+
     public function testTableNames()
     {
         $names = expMongoDB::fallbackTableNames(

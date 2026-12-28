@@ -13,6 +13,7 @@
  *  LL-08 - Temporary tables as tables of their own; a second connection writing while the first holds a transaction
  *  LL-09 - A stream the server let expire (idle > 10 s) is replaced; a token the server refuses
  *  LL-10 - A data table connection (engine libsql): plan(), test(), open(), a table made, planned again: nothing
+ *  LL-12 - Text that reads like SQL and bytes that are not UTF-8 come back unchanged
  *  LL-11 - Without curl: the same statements over PHP's HTTP stream wrapper (allow_url_fopen), errors and an expired stream
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -297,6 +298,19 @@ class expLibSQLLiveTest extends PHPUnit\Framework\TestCase
         $again = expDataTableSchema::plan( $schema, $db );
         $this->assertSame( 'none', $again['tables']['ezdt_libsql']['action'], json_encode( $again['tables']['ezdt_libsql'] ) );
         $this->assertNotEmpty( expDataTableDescriber::columns( $db, 'ezdt_libsql' ) );
+    }
+
+    /** LL-12 */
+    public function testTextAndBytesComeBackUnchanged()
+    {
+        $db = $this->db();
+        $db->query( 'CREATE TABLE ezx ( id INTEGER PRIMARY KEY, n INTEGER, data TEXT )' );
+        foreach ( array( 'Use MOD(a, b) here', "BIT_OR(x), it's (", "caf\xe9 it's \xff\x01", 'é ✓' ) as $i => $text )
+        {
+            $value = "'" . $db->escapeString( $text ) . "'";
+            $this->assertTrue( $db->query( "INSERT INTO ezx ( id, n, data ) VALUES ( $i, MOD( 17, 5 ), $value )" ), (string)$db->errorMessage() );
+            $this->assertSame( array( array( 'n' => 2, 'data' => $text ) ), $db->arrayQuery( "SELECT n, data FROM ezx WHERE data = $value" ) );
+        }
     }
 
     /** LL-11 */

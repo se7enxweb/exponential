@@ -74,7 +74,7 @@ A database is four files: the database, `-wal`, `-shm` and the driver's `.writer
 
 Change or add PRAGMAs with `SQLitePragmas[]`, one `name=value` per entry. The driver accepts only letters and
 underscores in the name and letters, digits, `_` and `-` in the value, and skips anything else. WAL always wins: a
-`journal_mode` entry is switched back to WAL.
+`journal_mode` entry is skipped.
 
 ```ini
 [DatabaseSettings]

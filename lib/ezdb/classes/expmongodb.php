@@ -2207,7 +2207,7 @@ class expMongoDB extends eZDBInterface
             // everything in WHERE to the joined one, or the rewrite would not
             // mean the same thing.
             $setFields = array();
-            foreach ( explode( ',', $setClause ) as $assignment )
+            foreach ( self::splitOutsideTexts( $setClause ) as $assignment )
             {
                 if ( !preg_match( '/^\s*(\w+)\.(\w+)\s*=\s*(.+?)\s*$/s', $assignment, $am )
                     || $am[1] !== $leftAlias )
@@ -2219,8 +2219,7 @@ class expMongoDB extends eZDBInterface
                 $setFields[$am[2]] = self::castSqlLiteralForColumn( trim( $am[3] ), $left, $am[2] );
             }
 
-            $joinedWhere = $this->parseWhereClause(
-                preg_replace( '/\b' . preg_quote( $rightAlias, '/' ) . '\./', '', $whereSql ), $right );
+            $joinedWhere = $this->parseWhereClause( self::withoutAlias( $whereSql, $rightAlias ), $right );
             if ( $joinedWhere === false || empty( $joinedWhere ) )
             {
                 $this->logError( 'expMongoDB::query JOIN UPDATE refused, its WHERE could not be '
@@ -3062,6 +3061,14 @@ class expMongoDB extends eZDBInterface
                 return "'" . $inner . "'";
             }, $sql );
         }
+        // The text values out of the way of the rewrites below, as '0', '1' ...: a name like "IF (then)" or "binary
+        // tree" that a condition compares with was rewritten too, and its rows were not found
+        $texts = array();
+        $sql = preg_replace_callback( '/\'[^\']*+(?:\'\'[^\']*+)*+\'|"[^"]*+(?:""[^"]*+)*+"/', function ( $m ) use ( &$texts )
+        {
+            $texts[] = $m[0];
+            return "'" . ( count( $texts ) - 1 ) . "'";
+        }, $sql );
         $sql = preg_replace( '/\bsubstring\s*\(\s*([^()]+?)\s+from\s+([^()]+?)\s+for\s+([^()]+?)\s*\)/i', 'substr( $1, $2, $3 )', $sql );
         $sql = preg_replace( '/\bsubstring\s*\(\s*([^()]+?)\s+from\s+([^()]+?)\s*\)/i', 'substr( $1, $2 )', $sql );
         $sql = preg_replace( '/\bcast\s*\(\s*(.+?)\s+AS\s+(?:UNSIGNED|SIGNED)(?:\s+INTEGER)?\s*\)/i', 'CAST( $1 AS INTEGER )', $sql );
@@ -3076,7 +3083,7 @@ class expMongoDB extends eZDBInterface
         $sql = preg_replace( '/\bCHAR_LENGTH\s*\(/i', 'length(', $sql );
         $sql = preg_replace( '/\bRAND\s*\(\s*\)/i', 'random()', $sql );
         $sql = preg_replace( '/\bGROUP_CONCAT\s*\(\s*(.+?)\s+SEPARATOR\s+(\'[^\']*\')\s*\)/i', 'group_concat( $1, $2 )', $sql );
-        return $sql;
+        return preg_replace_callback( "/'(\\d+)'/", function ( $m ) use ( $texts ) { return $texts[(int)$m[1]]; }, $sql );
     }
 
     /**
@@ -4849,6 +4856,39 @@ class expMongoDB extends eZDBInterface
 
         self::$DeclaredColumns = $declared;
         return $map;
+    }
+
+    /**
+     * The parts of an SQL text between its commas; a comma in a text value separates nothing (pure).
+     *
+     * @param string $sql
+     * @return string[]
+     */
+    static function splitOutsideTexts( $sql )
+    {
+        $parts = array();
+        $start = 0;
+        foreach ( explode( ',', eZSQLite3DB::blankLiterals( $sql ) ) as $part )
+        {
+            $parts[] = substr( $sql, $start, strlen( $part ) );
+            $start += strlen( $part ) + 1;
+        }
+        return $parts;
+    }
+
+    /**
+     * An SQL text without the prefix "$alias." of its column names; a text value that holds it stays as it is (pure).
+     *
+     * @param string $sql
+     * @param string $alias
+     * @return string
+     */
+    static function withoutAlias( $sql, $alias )
+    {
+        preg_match_all( '/\b' . preg_quote( $alias, '/' ) . '\./', eZSQLite3DB::blankLiterals( $sql ), $found, PREG_OFFSET_CAPTURE );
+        foreach ( array_reverse( $found[0] ) as $prefix )
+            $sql = substr_replace( $sql, '', $prefix[1], strlen( $prefix[0] ) );
+        return $sql;
     }
 
     /**

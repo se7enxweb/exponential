@@ -32,6 +32,9 @@
  *  - WAL journal mode, so readers never wait for the writer;
  *  - LIKE patterns become GLOB patterns: GLOB is case sensitive, as MySQL's binary LIKE on name is, and a prefix
  *    uses the name index; a shell wildcard with {a,b} alternatives becomes several GLOB patterns;
+ *  - the cluster's tables may be in the site's own database file (exp:cluster:enable puts them there): while the site's
+ *    connection is in a transaction on it, the statements run in that transaction (expDFSSQLiteSiteConnection), as a
+ *    second connection of the same process would wait for a lock the process itself holds;
  *  - INSERT ... ON CONFLICT (name_hash) DO UPDATE for stores, as on PostgreSQL;
  *  - 64 bit integers for sizes and times (kernel/sql/sqlite/cluster_dfs_schema.sql), no 2038 limit.
  *
@@ -1476,6 +1479,23 @@ class expDFSFileHandlerSQLiteBackend implements eZClusterEventNotifier, expDFSFi
     }
 
     /**
+     * The connection for the next statement or transaction: the backend's own, or the site's while that is in a
+     * transaction on the same file and so holds its write lock (see expDFSSQLiteSiteConnection).
+     *
+     * @return PDO|expDFSSQLiteSiteConnection
+     */
+    protected function connection()
+    {
+        if ( class_exists( 'eZDB', false ) && eZDB::hasInstance() && self::$dbparams !== null )
+        {
+            $site = eZDB::instance();
+            if ( $site instanceof eZSQLite3DB && $site->isInTransactionOn( self::filePath( self::$dbparams['dbname'] ) ) )
+                return new expDFSSQLiteSiteConnection( $site->DBConnection );
+        }
+        return $this->db;
+    }
+
+    /**
      * Starts a new transaction with BEGIN IMMEDIATE: the database's write lock is taken at once (waiting up to the
      * busy timeout), so what the transaction reads cannot change before it writes. If a transaction is already
      * started nothing is executed.
@@ -1492,9 +1512,10 @@ class expDFSFileHandlerSQLiteBackend implements eZClusterEventNotifier, expDFSFi
         if ( $this->transactionCount == 1 )
         {
             $this->transactionFailed = false;
+            $this->transactionConnection = $this->connection();
             try
             {
-                $this->db->exec( 'BEGIN IMMEDIATE' );
+                $this->transactionConnection->exec( 'BEGIN IMMEDIATE' );
                 $this->inSqlTransaction = true;
             }
             catch ( PDOException $e )
@@ -1535,7 +1556,7 @@ class expDFSFileHandlerSQLiteBackend implements eZClusterEventNotifier, expDFSFi
         }
         try
         {
-            $this->db->exec( 'COMMIT' );
+            $this->transactionConnection->exec( 'COMMIT' );
             $this->inSqlTransaction = false;
             return true;
         }
@@ -1575,7 +1596,7 @@ class expDFSFileHandlerSQLiteBackend implements eZClusterEventNotifier, expDFSFi
         try
         {
             if ( $this->db )
-                $this->db->exec( 'ROLLBACK' );
+                $this->transactionConnection->exec( 'ROLLBACK' );
         }
         catch ( PDOException $e )
         {
@@ -1752,16 +1773,17 @@ class expDFSFileHandlerSQLiteBackend implements eZClusterEventNotifier, expDFSFi
         $this->lastError = null;
         try
         {
+            $db = $this->inSqlTransaction ? $this->transactionConnection : $this->connection();
             if ( $params )
             {
-                $stmt = $this->db->prepare( $query );
+                $stmt = $db->prepare( $query );
                 foreach ( $params as $name => $value )
                     $stmt->bindValue( $name, $value, is_int( $value ) ? PDO::PARAM_INT : ( $value === null ? PDO::PARAM_NULL : PDO::PARAM_STR ) );
                 $stmt->execute();
             }
             else
             {
-                $stmt = $this->db->query( $query );
+                $stmt = $db->query( $query );
             }
         }
         catch ( PDOException $e )
@@ -2275,6 +2297,12 @@ class expDFSFileHandlerSQLiteBackend implements eZClusterEventNotifier, expDFSFi
      * @var bool
      */
     protected $inSqlTransaction = false;
+
+    /**
+     * The connection the outermost transaction runs on, see connection()
+     * @var PDO|expDFSSQLiteSiteConnection|null
+     */
+    protected $transactionConnection = null;
 
     /**
      * array( SQLite result code, message ) of the last failed statement, null after a successful one

@@ -1516,6 +1516,8 @@ return array(
       'expDFSFileHandlerOracleBackend'                               => 'kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php',
       'expDFSFileHandlerPostgresqlBackend'                           => 'kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php',
       'expDFSFileHandlerSQLiteBackend'                               => 'kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php',
+      'expDFSSQLiteSiteConnection'                                   => 'kernel/private/classes/clusterfilehandlers/dfsbackends/expdfssqlitesiteconnection.php',
+      'expDFSSQLiteSiteStatement'                                    => 'kernel/private/classes/clusterfilehandlers/dfsbackends/expdfssqlitesiteconnection.php',
       'expDataConnection'                                            => 'kernel/classes/datatable/expdataconnection.php',
       'expDataConnections'                                           => 'kernel/classes/datatable/expdataconnections.php',
       'expDataSync'                                                  => 'kernel/classes/datatable/sync/expdatasync.php',

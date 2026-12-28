@@ -175,6 +175,89 @@ class expDFSSQLiteBackendIntegrationTest extends ezpTestCase
         $this->assertMatchesRegularExpression( '/INDEX ezdfsfile_(expired_)?name\b/', $plan );
     }
 
+    /** The site's driver on the cluster's own file, as exp:cluster:enable sets it up, as the global instance */
+    private function siteOnTheClusterFile()
+    {
+        if ( !extension_loaded( 'sqlite3' ) )
+            $this->markTestSkipped( 'the PHP extension sqlite3 is not loaded' );
+        $site = new eZSQLite3DB( array(
+            'server' => '', 'port' => '', 'user' => '', 'password' => '', 'database' => self::$file,
+            'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
+            'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
+            'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
+        $site->query( 'CREATE TABLE IF NOT EXISTS site_content ( id INTEGER PRIMARY KEY, name TEXT )' );
+        $site->query( 'DELETE FROM site_content' );
+        eZDB::setInstance( $site );
+        return $site;
+    }
+
+    /**
+     * A file stored, read, renamed and deleted while the site's own transaction holds the write lock of the file both
+     * share: the process does not wait for itself, and the rows are committed or rolled back with the content.
+     */
+    public function testFilesInTheTransactionOfTheSite()
+    {
+        $before = eZDB::hasInstance() ? eZDB::instance() : null;
+        $site = $this->siteOnTheClusterFile();
+        try
+        {
+            $old = $this->path( 'shared/old.txt' );
+            $this->assertTrue( $this->backend->_storeContents( $old, 'old', 'binaryfile', 'text/plain', 1700000000 ) !== false );
+
+            foreach ( array( true, false ) as $commit )
+            {
+                $new = $this->path( $commit ? 'shared/committed.txt' : 'shared/rolled-back.txt' );
+                $start = microtime( true );
+                $site->begin();
+                $site->query( "INSERT INTO site_content ( name ) VALUES ( '" . ( $commit ? 'kept' : 'lost' ) . "' )" );
+                $this->backend->_storeContents( $new, 'new text', 'binaryfile', 'text/plain', 1700000001 );
+                $this->assertTrue( $this->backend->_exists( $new ), 'the transaction sees its own file' );
+                $meta = $this->backend->_fetchMetadata( $new );
+                $this->assertSame( '8', $meta['size'], 'values are strings, as on the backend\'s own connection' );
+                $this->assertSame( 'new text', $this->backend->_fetchContents( $new ) );
+                $this->assertContains( $new, $this->backend->_getFileList( false, false, false, $this->path( 'shared' ) ) );
+                $this->assertTrue( $this->backend->_deleteByLike( $this->path( 'shared/old%' ) ) );
+                $this->assertFalse( $this->backend->_exists( $old ) );
+                $this->assertSame( array(), $this->rawRows( "SELECT name FROM ezdfsfile WHERE name = '$new'" ), 'nobody else sees it yet' );
+                if ( $commit )
+                    $this->assertTrue( $site->commit() );
+                else
+                    $site->rollback();
+                $this->assertLessThan( 1, microtime( true ) - $start, 'the process waited for itself' );
+                $this->assertCount( $commit ? 1 : 0, $this->rawRows( "SELECT name FROM ezdfsfile WHERE name = '$new'" ) );
+                $this->assertSame( $commit, $this->backend->_exists( $new ) );
+                // the deletion went the same way; made again for the second round
+                $this->assertSame( !$commit, $this->backend->_exists( $old ) );
+                $this->backend->_storeContents( $old, 'old', 'binaryfile', 'text/plain', 1700000000 );
+            }
+            $this->assertSame( array( array( 'name' => 'kept' ) ), $this->rawRows( 'SELECT name FROM site_content' ) );
+
+            // a failure of the backend's own transaction undoes its part only
+            $site->begin();
+            $site->query( "INSERT INTO site_content ( name ) VALUES ( 'kept too' )" );
+            $connection = new expDFSSQLiteSiteConnection( $site->DBConnection );
+            $connection->exec( 'BEGIN IMMEDIATE' );
+            $connection->exec( "INSERT INTO site_content ( name ) VALUES ( 'undone' )" );
+            try
+            {
+                $connection->query( 'SELECT nothing FROM site_content' );
+                $this->fail( 'an unknown column' );
+            }
+            catch ( PDOException $e )
+            {
+                $this->assertSame( '1', expDFSFileHandlerSQLiteBackend::errorCodeOf( $e ) );
+            }
+            $connection->exec( 'ROLLBACK' );
+            $this->assertTrue( $site->commit() );
+            $this->assertSame( array( array( 'name' => 'kept' ), array( 'name' => 'kept too' ) ), $this->rawRows( 'SELECT name FROM site_content ORDER BY id' ) );
+        }
+        finally
+        {
+            $site->close();
+            eZDB::setInstance( $before );
+        }
+    }
+
     /** Names are compared case sensitively, as MySQL's binary LIKE on name compares them */
     public function testNameSearchesAreCaseSensitive()
     {
