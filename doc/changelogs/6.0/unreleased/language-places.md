@@ -12,6 +12,6 @@
 ### Added
 
 - Added: `./console exp:language:purge-leftovers` lists what removed content languages left behind, by table; with
-  `--apply` it removes it. When only places with leftovers are free, no language is added, and Setup > Languages, the
+  `--apply` it makes a backup and removes it. When only places with leftovers are free, no language is added, and Setup > Languages, the
   translation service and the migrations say why, with the tables, the number of rows and this command.
 - Added: `eZContentLanguage::addLanguageError()`, the reason why the last `addLanguage()` returned false.

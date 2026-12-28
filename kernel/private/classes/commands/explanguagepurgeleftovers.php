@@ -24,17 +24,20 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
                              "language, or they would turn up in that one. This command shows them by table and removes them:\n" .
                              "a draft or old version that exists in no other language, else only the translation. An object,\n" .
                              "class, state or tag that exists in a removed language only stays and is listed (exit 1 with\n" .
-                             "--apply). Removed drafts and versions cannot be restored: make a backup of the database first.\n" .
-                             "Without --apply nothing is removed.\n" .
+                             "--apply). Without --apply nothing is removed, and the list says how many objects lose a version.\n" .
+                             "Removed drafts and versions cannot be restored, so --apply first makes the backup of\n" .
+                             "exp:upgrade:backup (var/backup/upgrade/<time>/) and stops when that fails.\n" .
                              "\n" .
                              "./console exp:language:purge-leftovers\n" .
-                             "./console exp:language:purge-leftovers --apply",
+                             "./console exp:language:purge-leftovers --apply\n" .
+                             "./console exp:language:purge-leftovers --apply --no-backup     (a backup was made another way)",
             'use-session' => false,
             'use-modules' => true,
             'use-extensions' => true,
         ) );
-        $options = $this->startup( '[apply][dry-run][format:]', '', array(
-            'apply' => 'Remove the leftovers; without it the command only lists them (a dry run)',
+        $options = $this->startup( '[apply][dry-run][no-backup][format:]', '', array(
+            'apply' => 'Make a backup and remove the leftovers; without it the command only lists them (a dry run)',
+            'no-backup' => 'Remove without making a backup first',
             'dry-run' => 'The default: list what would be removed, change nothing',
             'format' => 'text (default) or json (the machine output exp-language-leftovers/1)',
         ) );
@@ -46,7 +49,22 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
             $this->shutdown( 2 );
         }
 
-        $report = \expContentLanguageLeftovers::purge( $apply );
+        $report = \expContentLanguageLeftovers::purge( false );
+        if ( $apply && $report['changes'] )
+        {
+            $backup = null;
+            if ( empty( $options['no-backup'] ) )
+            {
+                $backup = \expUpgradeBackup::create( \eZDB::instance() );
+                if ( !$backup['ok'] )
+                {
+                    $this->error( 'FAIL: nothing was removed, the backup failed: ' . implode( '; ', $backup['messages'] ) );
+                    $this->shutdown( 1 );
+                }
+            }
+            $report = \expContentLanguageLeftovers::purge( true );
+            $report['backup'] = $backup ? $backup['dir'] : null;
+        }
         $exit = $apply && $report['kept'] ? 1 : 0;
         if ( $format === 'json' )
             $this->output( json_encode( array( 'schema' => 'exp-language-leftovers/1', 'dry_run' => !$apply ) + $report + array( 'exit' => $exit ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
@@ -70,11 +88,16 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
         $lines = array( 'Left behind by removed content languages, by the id of the language:' );
         foreach ( $report['leftovers'] as $bit => $counts )
             $lines[] = "  $bit: " . \expContentLanguagePlaces::describe( array( $counts ) );
+        if ( !empty( $report['backup'] ) )
+            $lines[] = 'Backup: ' . $report['backup'];
         $lines[] = $apply ? 'Changed:' : 'Would change (dry run, nothing changed; --apply makes the change):';
         foreach ( $report['changes'] as $text => $number )
             $lines[] = "  $text: $number";
         if ( !$report['changes'] )
             $lines[] = '  nothing';
+        if ( $report['objects'] )
+            $lines[] = sprintf( $apply ? 'Objects that lost a version or draft: %d (%d in all)' : 'WARN objects that would lose a version or draft: %d (%d in all); --apply makes a backup first',
+                                count( $report['objects'] ), array_sum( $report['objects'] ) );
         foreach ( $report['kept'] as $text )
             $lines[] = 'WARN stays: ' . $text . '; translate it into a content language or remove it, then run the command again';
         $lines[] = $apply && $report['kept'] ? 'FAIL (exit 1)' : 'PASS';

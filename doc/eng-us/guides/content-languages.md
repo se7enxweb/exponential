@@ -388,8 +388,9 @@ rows and the command that shows and removes them:
 ```
 
 It removes a draft or old version that exists in no other language, and only the translation from the others.
-What exists in a removed language only (an object, class, state or tag) stays and is listed. Make a backup of the
-database first: removed drafts and versions cannot be restored. The texts stored per locale are not part of this. How
+What exists in a removed language only (an object, class, state or tag) stays and is listed. The list says how many
+objects lose a version. Removed drafts and versions cannot be restored, so `--apply` first makes the backup of
+`exp:upgrade:backup` and stops when that fails (`--no-backup` leaves it out). The texts stored per locale are not part of this. How
 to convert content to another language instead, with the cache list to clear afterwards, is in
 [Content language fallback](../bc/6.0/content-object-fallback-locale.md#removing-eng-gb-from-an-existing-site).
 

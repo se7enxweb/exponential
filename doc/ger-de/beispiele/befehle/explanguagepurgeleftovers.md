@@ -30,19 +30,22 @@ versions, URL aliases, states or tags still have it; its place is then not given
 language, or they would turn up in that one. This command shows them by table and removes them:
 a draft or old version that exists in no other language, else only the translation. An object,
 class, state or tag that exists in a removed language only stays and is listed (exit 1 with
---apply). Removed drafts and versions cannot be restored: make a backup of the database first.
-Without --apply nothing is removed.
+--apply). Without --apply nothing is removed, and the list says how many objects lose a version.
+Removed drafts and versions cannot be restored, so --apply first makes the backup of
+exp:upgrade:backup (var/backup/upgrade/<time>/) and stops when that fails.
 
 ./console exp:language:purge-leftovers
 ./console exp:language:purge-leftovers --apply
+./console exp:language:purge-leftovers --apply --no-backup     (a backup was made another way)
 ```
 
 ## Optionen
 
 | Option | Wert | Hilfe |
 |---|---|---|
-| `--apply` |  | Die Reste entfernen; ohne die Option listet der Befehl sie nur auf (ein Probelauf) |
+| `--apply` |  | Eine Sicherung erstellen und die Reste entfernen; ohne die Option listet der Befehl sie nur auf (ein Probelauf) |
 | `--dry-run` |  | Die Vorgabe: auflisten, was entfernt würde, nichts ändern |
+| `--no-backup` |  | Entfernen, ohne vorher eine Sicherung zu erstellen |
 | `--format` | erforderlich | text (Vorgabe) oder json (die maschinenlesbare Ausgabe exp-language-leftovers/1) |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).

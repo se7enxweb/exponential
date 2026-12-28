@@ -28,19 +28,22 @@ versions, URL aliases, states or tags still have it; its place is then not given
 language, or they would turn up in that one. This command shows them by table and removes them:
 a draft or old version that exists in no other language, else only the translation. An object,
 class, state or tag that exists in a removed language only stays and is listed (exit 1 with
---apply). Removed drafts and versions cannot be restored: make a backup of the database first.
-Without --apply nothing is removed.
+--apply). Without --apply nothing is removed, and the list says how many objects lose a version.
+Removed drafts and versions cannot be restored, so --apply first makes the backup of
+exp:upgrade:backup (var/backup/upgrade/<time>/) and stops when that fails.
 
 ./console exp:language:purge-leftovers
 ./console exp:language:purge-leftovers --apply
+./console exp:language:purge-leftovers --apply --no-backup     (a backup was made another way)
 ```
 
 ## Options
 
 | Option | Value | Help |
 |---|---|---|
-| `--apply` |  | Remove the leftovers; without it the command only lists them (a dry run) |
+| `--apply` |  | Make a backup and remove the leftovers; without it the command only lists them (a dry run) |
 | `--dry-run` |  | The default: list what would be removed, change nothing |
+| `--no-backup` |  | Remove without making a backup first |
 | `--format` | required | text (default) or json (the machine output exp-language-leftovers/1) |
 
 Read from the option definitions in the code (`startup()`, `getOptions()`, `options()` or `ezcConsoleOption`). Every script also takes the standard options of the script framework (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).

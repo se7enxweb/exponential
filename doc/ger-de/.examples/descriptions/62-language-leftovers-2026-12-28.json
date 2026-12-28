@@ -4,8 +4,12 @@
         "de": "Entfernen, was entfernte Inhaltssprachen zurückgelassen haben (Entwürfe und alte Versionen, Namen, URL-Aliase, Zustände, Tags), damit ihre Plätze für andere Sprachen frei sind; ein Probelauf ohne --apply"
     },
     "command:explanguagepurgeleftovers --apply": {
-        "en": "Remove the leftovers; without it the command only lists them (a dry run)",
-        "de": "Die Reste entfernen; ohne die Option listet der Befehl sie nur auf (ein Probelauf)"
+        "en": "Make a backup and remove the leftovers; without it the command only lists them (a dry run)",
+        "de": "Eine Sicherung erstellen und die Reste entfernen; ohne die Option listet der Befehl sie nur auf (ein Probelauf)"
+    },
+    "command:explanguagepurgeleftovers --no-backup": {
+        "en": "Remove without making a backup first",
+        "de": "Entfernen, ohne vorher eine Sicherung zu erstellen"
     },
     "command:explanguagepurgeleftovers --dry-run": {
         "en": "The default: list what would be removed, change nothing",

@@ -13,6 +13,8 @@
  *        statement and in a node fetch's join
  *  QT-L5 a correlated EXISTS and NOT EXISTS
  *  QT-L6 QT-L4 and QT-L5 with the SQL fallback turned off: the adapter answers them itself
+ *  QT-L7 the places of the content languages (expContentLanguagePlaces): the rows of every language column by value,
+ *        and a new language on the lowest place nothing uses; the unique index decides between two at the same time
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string); skipped without it. Everything is
  * written to a database of its own, exp_test_qt_<pid>, which is dropped afterwards.
@@ -269,5 +271,33 @@ class expMongoDBQueryTranslationLiveTest extends PHPUnit\Framework\TestCase
             "SELECT id FROM cjwnl_subscription WHERE EXISTS ( SELECT 1 FROM cjwnl_user u WHERE u.id = cjwnl_subscription.newsletter_user_id AND u.email = 'nobody@example.invalid' )" ) ) );
         $this->assertSame( array( 1, 2, 3 ), self::ids( $this->db->arrayQuery(
             "SELECT id FROM cjwnl_subscription WHERE NOT EXISTS ( SELECT 1 FROM cjwnl_user u WHERE u.id = cjwnl_subscription.newsletter_user_id AND u.email = 'nobody@example.invalid' )" ) ) );
+    }
+
+    /** QT-L7 */
+    public function testANewContentLanguageGetsThePlaceNothingUses()
+    {
+        $messages = array();
+        $this->assertTrue( expKernelTableSchema::install( array( 'ezcontent_language' ), $this->db, null, $messages ), implode( '; ', $messages ) );
+        $this->assertTrue( $this->db->insert( 'ezcontent_language', array( 'id' => 2, 'locale' => 'eng-GB', 'name' => 'English', 'disabled' => 0 ) ) );
+        // the languages 4 and 8 were removed: 4 is left in two versions, 8 in the keyword of a tag
+        $this->assertTrue( $this->db->insert( 'ezcontentobject_version', array( 'id' => 1, 'contentobject_id' => 1, 'language_mask' => 7, 'initial_language_id' => 2 ) ) );
+        $this->assertTrue( $this->db->insert( 'ezcontentobject_version', array( 'id' => 2, 'contentobject_id' => 1, 'language_mask' => 7, 'initial_language_id' => 4 ) ) );
+        $this->assertTrue( $this->db->insert( 'ezcontentobject_version', array( 'id' => 3, 'contentobject_id' => 1, 'language_mask' => 3, 'initial_language_id' => 2 ) ) );
+        $this->assertTrue( $this->db->insert( 'eztags_keyword', array( 'keyword_id' => 1, 'language_id' => 9, 'keyword' => 'x', 'locale' => 'nor-NO' ) ) );
+
+        $places = new expContentLanguagePlaces( $this->db );
+        $usage = $places->usage();
+        ksort( $usage['ezcontentobject_version']['language_mask'] );
+        $this->assertSame( array( 3 => 1, 7 => 2 ), $usage['ezcontentobject_version']['language_mask'] );
+        $this->assertSame( array(), $usage['ezurlalias_ml']['lang_mask'], 'a collection that does not exist yet' );
+        $this->assertSame( array( 4 => array( 'ezcontentobject_version' => 2 ), 8 => array( 'eztags_keyword' => 1 ) ), $places->leftovers( array( 2 ) ) );
+
+        eZContentLanguage::expireCache();
+        $language = eZContentLanguage::addLanguage( 'fre-FR', 'French' );
+        $this->assertInstanceOf( 'eZContentLanguage', $language, eZContentLanguage::addLanguageError() );
+        $this->assertSame( 16, (int)$language->attribute( 'id' ) );
+        // lock() does nothing on MongoDB: a second language on the same place is refused by the index
+        $this->assertFalse( $this->db->insert( 'ezcontent_language', array( 'id' => 16, 'locale' => 'nor-NO', 'name' => 'Norsk', 'disabled' => 0 ) ) );
+        eZContentLanguage::expireCache();
     }
 }

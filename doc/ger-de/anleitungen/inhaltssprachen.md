@@ -424,8 +424,9 @@ Tabellen, die Anzahl der Zeilen und den Befehl, der sie zeigt und entfernt:
 
 Er entfernt einen Entwurf oder eine alte Version, die es in keiner anderen Sprache gibt, und aus den übrigen nur die
 Übersetzung. Was es nur in einer entfernten Sprache gibt (ein Objekt, eine Klasse, ein Zustand oder ein Tag), bleibt
-und wird aufgelistet. Erstellen Sie vorher eine Sicherung der Datenbank: Entfernte Entwürfe und Versionen lassen sich
-nicht wiederherstellen. Die je Locale gespeicherten Texte gehören nicht dazu. Wie Sie Inhalte stattdessen in eine
+und wird aufgelistet. Die Liste nennt auch, wie viele Objekte eine Version verlieren. Entfernte Entwürfe und Versionen
+lassen sich nicht wiederherstellen, deshalb erstellt `--apply` zuerst die Sicherung von `exp:upgrade:backup` und bricht
+ab, wenn das misslingt (`--no-backup` lässt sie weg). Die je Locale gespeicherten Texte gehören nicht dazu. Wie Sie Inhalte stattdessen in eine
 andere Sprache umwandeln, samt der Liste der danach zu leerenden Caches, steht unter
 [Rückfallsprache für Inhalte](../bc/6.0/ersatz-locale-fuer-inhaltsobjekte.md#eng-gb-aus-einer-bestehenden-website-entfernen).
 

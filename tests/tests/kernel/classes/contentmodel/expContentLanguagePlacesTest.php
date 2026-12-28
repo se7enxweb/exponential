@@ -303,6 +303,10 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 4 ), array_keys( $dry['leftovers'] ) );
         $this->assertSame( 1, $dry['changes']['versions and drafts removed'] );
         $this->assertSame( array( 'tag 2 exists in a removed language only' ), $dry['kept'] );
+        $this->assertSame( array( 10 => 1 ), $dry['objects'], 'object 10 loses one draft' );
+        $lines = implode( "\n", Exponential\Command\Kernel\Explanguagepurgeleftovers::lines( $dry, false ) );
+        $this->assertStringContainsString( 'WARN objects that would lose a version or draft: 1 (1 in all); --apply makes a backup first', $lines );
+        $this->assertStringContainsString( 'WARN stays: tag 2 ', $lines );
 
         $done = expContentLanguageLeftovers::purge( true, $this->db );
         $this->assertSame( $dry['kept'], $done['kept'] );
@@ -323,7 +327,7 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
 
         $this->db->query( 'DELETE FROM eztags WHERE id=2' );
         $this->db->query( 'DELETE FROM eztags_keyword WHERE keyword_id=2' );
-        $this->assertSame( array( 'leftovers' => array(), 'changes' => array(), 'kept' => array() ), expContentLanguageLeftovers::purge( true, $this->db ) );
+        $this->assertSame( array( 'leftovers' => array(), 'changes' => array(), 'kept' => array(), 'objects' => array() ), expContentLanguageLeftovers::purge( true, $this->db ) );
         $this->assertSame( 4, (int)eZContentLanguage::addLanguage( 'fre-FR', 'French' )->attribute( 'id' ) );
     }
 

@@ -36,6 +36,9 @@ class expContentLanguageLeftovers
     /** @var array action => number */
     private $changes = array();
 
+    /** @var array id of the object => number of its versions that are removed */
+    private $objects = array();
+
     /** @var string[] what stays */
     private $kept = array();
 
@@ -51,7 +54,8 @@ class expContentLanguageLeftovers
     /**
      * @param bool $apply false: only list
      * @param eZDBInterface|null $db
-     * @return array array( 'leftovers' => bit => table => rows (before), 'changes' => text => number, 'kept' => string[] )
+     * @return array array( 'leftovers' => bit => table => rows (before), 'changes' => text => number, 'kept' => string[],
+     *                      'objects' => object id => number of versions and drafts it loses )
      */
     public static function purge( $apply, $db = null )
     {
@@ -85,7 +89,7 @@ class expContentLanguageLeftovers
                 eZContentCacheManager::clearAllContentCache();
             }
         }
-        return array( 'leftovers' => $leftovers, 'changes' => $purge->changes, 'kept' => $purge->kept );
+        return array( 'leftovers' => $leftovers, 'changes' => $purge->changes, 'kept' => $purge->kept, 'objects' => $purge->objects );
     }
 
     /** Versions: removed when they have no other language, else without the translation. */
@@ -111,6 +115,7 @@ class expContentLanguageLeftovers
                     continue;
                 }
                 $remaining[$objectID]--;
+                $this->objects[$objectID] = ( isset( $this->objects[$objectID] ) ? $this->objects[$objectID] : 0 ) + 1;
                 $this->change( 'versions and drafts removed', function () use ( $objectID, $version ) {
                     $object = eZContentObjectVersion::fetchVersion( $version, $objectID );
                     if ( $object )
