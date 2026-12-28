@@ -196,7 +196,7 @@ Die PRAGMA-Standardwerte und warum jeder gewählt wurde:
 Mit `SQLitePragmas[]` können Sie PRAGMAs ändern oder hinzufügen, ein `name=value` pro Zeile (nächster Abschnitt).
 Zwei Regeln setzt der Treiber durch: Der Name darf nur Buchstaben und Unterstriche enthalten und der Wert nur
 Buchstaben, Ziffern, `_` und `-`; alles andere wird übersprungen. Und WAL gewinnt immer: Ein Eintrag `journal_mode`
-wird zuerst angewendet und dann von `useWAL()` wieder auf WAL umgeschaltet.
+wird übersprungen, weil die Sperren und Sicherungen des Treibers auf WAL aufbauen.
 
 Denken Sie daran, dass `cache_size` pro Verbindung gilt. Jeder PHP-FPM-Worker und jeder Velocity-Worker, der die
 Datenbank geöffnet hat, kann einen Seiten-Cache von bis zu 64 MB aufbauen. Planen Sie den Arbeitsspeicher dafür ein,
