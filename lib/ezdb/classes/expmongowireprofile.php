@@ -80,7 +80,7 @@ class expMongoWireProfile
             ),
             'ferretdb' => array(
                 'label' => 'FerretDB', 'alias' => 'ferretdb', 'aliases' => array( 'ferret' ), 'driver' => 'expFerretDB',
-                'port' => 27017, 'retry_writes' => false, 'text_index' => false,
+                'port' => 27017, 'retry_writes' => false, 'text_index' => false, 'transactions' => false,
                 // FerretDB 2 authenticates PostgreSQL's users with SCRAM-SHA-256 against admin
                 'auth_source' => 'admin', 'auth_mechanism' => 'SCRAM-SHA-256',
                 'notes' => array( 'FerretDB 2 over PostgreSQL with the DocumentDB extension',
@@ -93,7 +93,7 @@ class expMongoWireProfile
             'documentdb' => array(
                 'label' => 'Amazon DocumentDB', 'alias' => 'documentdb', 'aliases' => array( 'docdb', 'awsdocumentdb' ),
                 'driver' => 'expDocumentDB', 'port' => 27017, 'tls' => true, 'retry_writes' => false,
-                'replica_set' => 'rs0', 'lookup_let' => false, 'level' => 'datatable',
+                'replica_set' => 'rs0', 'lookup_let' => false, 'level' => 'datatable', 'transactions' => false,
                 'notes' => array( 'No retryable writes: retryWrites=false',
                                   'TLS with the Amazon RDS CA bundle ([MongoWireSettings] TLSCAFile)',
                                   'No $bitAnd/$bitOr/$bitXor/$bitNot in aggregation: written as arithmetic',
@@ -107,7 +107,7 @@ class expMongoWireProfile
                 'aliases' => array( 'cosmos', 'cosmosmongo', 'azurecosmosdb' ), 'driver' => 'expCosmosMongoDB',
                 'port' => 10255, 'tls' => true, 'retry_writes' => false, 'lookup_let' => false, 'bits_query' => false,
                 'index_every_field' => true, 'unique_index_on_empty' => true, 'max_indexes' => 0,
-                'text_index' => false, 'level' => 'datatable',
+                'text_index' => false, 'level' => 'datatable', 'transactions' => false,
                 'notes' => array( 'Request-unit API, server version 4.2 or later',
                                   'No retryable writes: retryWrites=false; TLS on port 10255',
                                   'No $bitAnd/$bitOr/$bitXor/$bitNot in aggregation: written as arithmetic',
@@ -119,7 +119,7 @@ class expMongoWireProfile
             'cosmosdbvcore' => array(
                 'label' => 'Azure Cosmos DB for MongoDB vCore', 'alias' => 'cosmosdbvcore',
                 'aliases' => array( 'cosmosvcore' ), 'driver' => 'expCosmosVCoreDB',
-                'port' => 10260, 'tls' => true, 'retry_writes' => false, 'text_index' => false,
+                'port' => 10260, 'tls' => true, 'retry_writes' => false, 'text_index' => false, 'transactions' => false,
                 'notes' => array( 'The DocumentDB engine on PostgreSQL, as FerretDB 2 uses it',
                                   'No retryable writes: retryWrites=false; TLS on port 10260' ),
             ),
@@ -180,6 +180,33 @@ class expMongoWireProfile
         if ( !preg_match( $profile['version_pattern'], (string)$serverVersion, $m ) )
             return false;
         return version_compare( $m[1], self::BITWISE_AGGREGATION_SINCE, '>=' );
+    }
+
+    /** The first wire version whose transactions may make a collection: MongoDB 4.4 */
+    const TRANSACTIONS_SINCE_WIRE_VERSION = 9;
+
+    /**
+     * Whether a server takes the driver's transactions.
+     *
+     * @param array $profile
+     * @param array $hello the server's answer to hello (or isMaster)
+     * @param string $setting [MongoWireSettings] Transactions: enabled, disabled, '' for the profile's
+     * @return array see expMongoDB::transactionSupport()
+     */
+    public static function transactions( array $profile, array $hello, $setting = '' )
+    {
+        $topology = isset( $hello['msg'] ) && $hello['msg'] === 'isdbgrid' ? 'sharded' : ( !empty( $hello['setName'] ) ? 'replicaset' : 'standalone' );
+        $reason = '';
+        if ( $setting === 'disabled' )
+            $reason = 'setting';
+        elseif ( !$profile['transactions'] && $setting !== 'enabled' )
+            $reason = 'profile';
+        elseif ( $topology === 'standalone' )
+            $reason = 'standalone';
+        elseif ( empty( $hello['logicalSessionTimeoutMinutes'] )
+                 || !isset( $hello['maxWireVersion'] ) || $hello['maxWireVersion'] < self::TRANSACTIONS_SINCE_WIRE_VERSION )
+            $reason = 'version';
+        return array( 'active' => $reason === '', 'topology' => $topology, 'reason' => $reason );
     }
 
     /**

@@ -202,7 +202,7 @@ class expMongoDBStoredDataLiveTest extends PHPUnit\Framework\TestCase
         $shell = trim( (string)getenv( 'EXP_TEST_MONGOSH' ) );
         if ( $shell === '' )
             $this->markTestSkipped( 'EXP_TEST_MONGOSH is not set (the command that starts the MongoDB shell)' );
-        $uri = 'mongodb://127.0.0.1:27017/' . $this->db->DB;
+        $uri = 'mongodb://127.0.0.1:' . ( $this->db->Port ? $this->db->Port : 27017 ) . '/' . $this->db->DB;
         exec( $shell . ' ' . escapeshellarg( $uri ) . ' --quiet --eval ' . escapeshellarg( file_get_contents( 'bin/mongodb/create_indexes.js' ) ) . ' 2>&1', $output, $status );
         $this->assertSame( 0, $status, implode( "\n", $output ) );
         return implode( "\n", $output );

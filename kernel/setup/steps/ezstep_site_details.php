@@ -606,6 +606,7 @@ class eZStepSiteDetails extends eZStepInstaller
             $this->Tpl->setVariable( 'database_default', $config->variable( 'DatabaseSettings', 'DefaultName' ) );
         }
         $this->Tpl->setVariable( 'database_is_file', $isSQLite );
+        $this->Tpl->setVariable( 'database_no_transactions', !empty( $this->PersistenceList['database_info']['no_transactions'] ) );
         $this->Tpl->setVariable( 'database_directory', eZSQLite3DB::STORAGE_DIRECTORY );
         $this->Tpl->setVariable( 'database_files', $sqliteFiles );
         $this->Tpl->setVariable( 'database_table_count', $this->TableCount );
