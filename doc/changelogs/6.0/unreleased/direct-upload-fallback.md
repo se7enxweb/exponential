@@ -1,5 +1,10 @@
 ## 2026-12-28: A form with a file is sent although the address for direct uploads is refused
 
+### Added
+
+- Added: A file field with `data-exp-direct-upload="off"` is left alone by `exp_direct_upload.js`, for datatypes that have an
+  upload of their own.
+
 ### Fixed
 
 - Fixed: With direct uploads to the bucket off, the script `exp_direct_upload.js` still asked `directupload/presign` before

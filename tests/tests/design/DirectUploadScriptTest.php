@@ -104,6 +104,19 @@ class DirectUploadScriptTest extends PHPUnit\Framework\TestCase
         $this->assertArrayNotHasKey( self::FIELDS['image'] . '__direct', $r['added'] );
     }
 
+    public function testAFieldThatOptsOutIsLeftAlone()
+    {
+        $r = $this->scriptResult( 'opted out' );
+        $this->assertFalse( $r['prevented'], 'the browser sends the form itself' );
+        $this->assertSame( array(), $r['requests'] );
+
+        $r = $this->scriptResult( 'one of two opted out' );
+        $this->assertSame( array( true, false ), $r['fileSent'] );
+        $this->assertSame( 1, $r['sent'] );
+        $this->assertArrayNotHasKey( self::FIELDS['file'] . '__direct', $r['added'] );
+        $this->assertArrayHasKey( self::FIELDS['image'] . '__direct', $r['added'] );
+    }
+
     public function testAFormWithoutAChosenFileIsLeftAlone()
     {
         $r = $this->scriptResult( 'no file chosen' );

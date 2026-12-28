@@ -9,6 +9,8 @@
  *
  * With direct uploads off the packer leaves this script out of the page (ezjscPacker::packFiles()).
  *
+ * A file field with data-exp-direct-upload="off" is left alone: its datatype has an upload of its own.
+ *
  * The presign address is the form's data-exp-direct-upload-url, else ezjscore's root URL + "directupload/presign",
  * else "/directupload/presign". No inline script, no framework.
  */
@@ -74,7 +76,7 @@
             return;
         }
         var inputs = Array.prototype.filter.call(form.querySelectorAll('input[type="file"]'), function (input) {
-            return input.files && input.files.length === 1 && input.name && !input.disabled;
+            return input.files && input.files.length === 1 && input.name && !input.disabled && input.dataset.expDirectUpload !== 'off';
         });
         if (!inputs.length) {
             return;

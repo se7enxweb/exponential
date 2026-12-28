@@ -11,11 +11,11 @@ const json = (status, data) => () => ({ ok: status >= 200 && status < 300, statu
 const html = (status) => () => ({ ok: status >= 200 && status < 300, status, json: () => Promise.reject(new SyntaxError('Unexpected token <')) });
 const signed = json(200, { url: 'https://bucket.example.com/staging/a', headers: { 'Content-Type': 'text/plain' }, ticket: 'T' });
 
-async function run(names, presign, bucket) {
+async function run(names, presign, bucket, off = []) {
     const seen = { requests: [], alerts: [], sent: 0, prevented: false, added: {} };
     let listener;
     class HTMLFormElement {}
-    const inputs = names.map((name) => ({ name, disabled: false, files: name === 'empty' ? [] : [{ name: 'a.txt', size: 3, type: 'text/plain' }] }));
+    const inputs = names.map((name) => ({ name, disabled: false, dataset: off.includes(name) ? { expDirectUpload: 'off' } : {}, files: name === 'empty' ? [] : [{ name: 'a.txt', size: 3, type: 'text/plain' }] }));
     const form = Object.assign(new HTMLFormElement(), {
         dataset: {},
         querySelector: () => ({ value: 'token' }),
@@ -63,6 +63,8 @@ process.on('unhandledRejection', () => {});
         out['bucket refuses / ' + kind] = await run([name], signed, () => ({ ok: false, status: 403 }));
     }
     out['no file chosen'] = await run(['empty'], signed);
+    out['opted out'] = await run([fields.file], signed, undefined, [fields.file]);
+    out['one of two opted out'] = await run([fields.file, fields.image], signed, () => ({ ok: true, status: 200 }), [fields.file]);
     let calls = 0;
     out['one of two'] = await run(Object.values(fields).slice(0, 2), () => (calls++ === 0 ? signed() : html(405)()), () => ({ ok: true, status: 200 }));
     process.stdout.write(JSON.stringify(out));

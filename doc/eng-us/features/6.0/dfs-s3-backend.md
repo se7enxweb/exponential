@@ -194,6 +194,9 @@ When `directupload/presign` gives no address (a guard in front of the site answe
 the answer is no JSON), the form is sent the usual way, with the file. Only a refusal of the file itself, which the
 address marks with `"refused": true`, is shown and keeps the form on the page.
 
+A datatype with an upload of its own puts `data-exp-direct-upload="off"` on its file field; the script leaves that field
+alone, and the file goes with the form.
+
 **After switching it on or off** clear the template and template-block caches (`./console exp:velocity deploy
 --clear-content`), so that the pages load the script, or stop loading it.
 
