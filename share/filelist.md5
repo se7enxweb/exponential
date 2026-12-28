@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-28a1ca6af5a77504d102b83958c2825f  doc/changelogs/6.0/6.0.15.md
+69d01268275de66e13c4e10a56361f2d  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -35122,7 +35122,7 @@ c2cdb3e79f1f7d57cf06df987bcae156  tests/tests/design/AdminJobTranslationsTest.ph
 771e2a778a72d9236ad7ed0c6e41e40e  tests/tests/design/AdminLandmarksTest.php
 4b1a09a8bed8b7eb1ba2570d49616fe8  tests/tests/design/AdminLanguageBadgeTest.php
 2fdcfff8cec448992a45782c5ec69e59  tests/tests/design/AdminLanguageStatesTest.php
-ae3927a24f4fc1ff15e337e1809c2790  tests/tests/design/AdminLayoutEditorWithoutJQueryTest.php
+24bee0ad4c67517a99ea13c6327cacbc  tests/tests/design/AdminLayoutEditorWithoutJQueryTest.php
 8d052b257b3a0e608fe59a2e441bf53f  tests/tests/design/AdminLeftColumnFontTest.php
 193ae3ee9f3867c05fb734057629710a  tests/tests/design/AdminLeftMenuGroupsTest.php
 71a1d5341f285f91d8c43b0c9ae93760  tests/tests/design/AdminLegacyControlsTest.php
@@ -38080,7 +38080,7 @@ b1d4afc78b8f4a406a1f7a7c9f1e5e28  kernel/classes/graphql/expgraphqlrichtextlinks
 0f71d41c22af6b0b3ae2e436555e720f  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksSqliteTest.php
 111ecd2ce12ffc3912ce8542f992b3f1  tests/tests/kernel/classes/graphql/expGraphQLRichTextLinksTest.php
 ffeaaeac254b37c752ca4f4bad18cc5a  doc/ger-de/.examples/descriptions/56-graphql-draft-editing-layout-editor-2026-12-04.json
-449462b599cadffb1034baa5f9b0bada  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorSqliteTest.php
+26ee5326ba13483658ea5e02c071a87d  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorSqliteTest.php
 fbe465a6c474802a5ede9edcc2563c0f  tests/tests/kernel/classes/graphql/expGraphQLLayoutsEditorTest.php
 5eeeef252a12bbac7f22a1ffb1c89e06  tests/tests/kernel/classes/graphql/expGraphQLWriterDraftsSqliteTest.php
 716eee7afcb1fda3ed05c452233e11d1  bin/php/expuserpurgeleftovers.php
