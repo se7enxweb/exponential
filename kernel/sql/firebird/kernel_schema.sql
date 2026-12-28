@@ -220,6 +220,78 @@ BEGIN
 END^
 SET TERM ; ^
 
+CREATE TABLE expusernotif (
+  browser_pending INTEGER DEFAULT 0 NOT NULL,
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  data BLOB SUB_TYPE TEXT DEFAULT NULL,
+  event_key VARCHAR(64) DEFAULT '' NOT NULL,
+  id INTEGER NOT NULL,
+  is_pending INTEGER DEFAULT 0 NOT NULL,
+  listed INTEGER DEFAULT 0 NOT NULL,
+  owner_id INTEGER DEFAULT 0 NOT NULL,
+  read_at INTEGER DEFAULT 0 NOT NULL,
+  reference VARCHAR(100) DEFAULT '' NOT NULL,
+  source VARCHAR(50) DEFAULT '' NOT NULL,
+  type VARCHAR(100) DEFAULT '' NOT NULL
+);
+ALTER TABLE expusernotif ADD CONSTRAINT PK_EXPUSERNOTIF PRIMARY KEY (id);
+CREATE INDEX expusernotif_created ON expusernotif (created);
+CREATE INDEX expusernotif_event ON expusernotif (owner_id, type, event_key);
+CREATE INDEX expusernotif_object ON expusernotif (contentobject_id);
+CREATE INDEX expusernotif_owner ON expusernotif (owner_id, listed, is_pending, created);
+CREATE INDEX expusernotif_ref ON expusernotif (source, reference);
+CREATE SEQUENCE S_EXPUSERNOTIF;
+COMMENT ON SEQUENCE S_EXPUSERNOTIF IS 'id';
+SET TERM ^ ;
+CREATE TRIGGER T_EXPUSERNOTIF_BI FOR expusernotif ACTIVE BEFORE INSERT POSITION 0 AS
+DECLARE VARIABLE moved BIGINT;
+BEGIN
+  IF (NEW.id IS NULL OR NEW.id = 0) THEN
+    NEW.id = NEXT VALUE FOR S_EXPUSERNOTIF;
+  ELSE IF (NEW.id > GEN_ID(S_EXPUSERNOTIF, 0)) THEN
+    moved = GEN_ID(S_EXPUSERNOTIF, NEW.id - GEN_ID(S_EXPUSERNOTIF, 0));
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID.EXPUSERNOTIF', NEW.id);
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID', NEW.id);
+END^
+SET TERM ; ^
+
+CREATE TABLE expusernotif_delivery (
+  attempts INTEGER DEFAULT 0 NOT NULL,
+  channel VARCHAR(20) DEFAULT '' NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  id INTEGER NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  notification_id INTEGER DEFAULT 0 NOT NULL,
+  payload BLOB SUB_TYPE TEXT DEFAULT NULL,
+  reason VARCHAR(100) DEFAULT '' NOT NULL,
+  reference VARCHAR(100) DEFAULT '' NOT NULL,
+  siteaccess VARCHAR(100) DEFAULT '' NOT NULL,
+  source VARCHAR(50) DEFAULT '' NOT NULL,
+  state VARCHAR(20) DEFAULT '' NOT NULL,
+  transport VARCHAR(50) DEFAULT '' NOT NULL,
+  type VARCHAR(100) DEFAULT '' NOT NULL
+);
+ALTER TABLE expusernotif_delivery ADD CONSTRAINT PK_EXPUSERNOTIF_DELIVERY PRIMARY KEY (id);
+CREATE INDEX expusernotif_delivery_expusernotif_dlv_notif ON expusernotif_delivery (notification_id);
+COMMENT ON INDEX expusernotif_delivery_expusernotif_dlv_notif IS 'exp:index:expusernotif_dlv_notif';
+CREATE INDEX expusernotif_delivery_expusernotif_dlv_state ON expusernotif_delivery (state, siteaccess, created);
+COMMENT ON INDEX expusernotif_delivery_expusernotif_dlv_state IS 'exp:index:expusernotif_dlv_state';
+CREATE SEQUENCE S_EXPUSERNOTIF_DELIVERY;
+COMMENT ON SEQUENCE S_EXPUSERNOTIF_DELIVERY IS 'id';
+SET TERM ^ ;
+CREATE TRIGGER T_EXPUSERNOTIF_DELIVERY_BI FOR expusernotif_delivery ACTIVE BEFORE INSERT POSITION 0 AS
+DECLARE VARIABLE moved BIGINT;
+BEGIN
+  IF (NEW.id IS NULL OR NEW.id = 0) THEN
+    NEW.id = NEXT VALUE FOR S_EXPUSERNOTIF_DELIVERY;
+  ELSE IF (NEW.id > GEN_ID(S_EXPUSERNOTIF_DELIVERY, 0)) THEN
+    moved = GEN_ID(S_EXPUSERNOTIF_DELIVERY, NEW.id - GEN_ID(S_EXPUSERNOTIF_DELIVERY, 0));
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID.EXPUSERNOTIF_DELIVERY', NEW.id);
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID', NEW.id);
+END^
+SET TERM ; ^
+
 CREATE TABLE ezapprove_items (
   collaboration_id INTEGER DEFAULT 0 NOT NULL,
   id INTEGER NOT NULL,
@@ -2205,6 +2277,47 @@ BEGIN
   RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID', NEW.id);
 END^
 SET TERM ; ^
+
+CREATE TABLE exp_webhook_endpoint (
+  created INTEGER DEFAULT 0 NOT NULL,
+  creator_id INTEGER DEFAULT 0 NOT NULL,
+  enabled INTEGER DEFAULT 1 NOT NULL,
+  id INTEGER NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  modifier_id INTEGER DEFAULT 0 NOT NULL,
+  name VARCHAR(40) DEFAULT '' NOT NULL,
+  secret VARCHAR(128) DEFAULT '' NOT NULL,
+  settings BLOB SUB_TYPE TEXT,
+  url VARCHAR(1000) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_webhook_endpoint ADD CONSTRAINT PK_EXP_WEBHOOK_ENDPOINT PRIMARY KEY (id);
+CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint (name);
+CREATE SEQUENCE S_EXP_WEBHOOK_ENDPOINT;
+COMMENT ON SEQUENCE S_EXP_WEBHOOK_ENDPOINT IS 'id';
+SET TERM ^ ;
+CREATE TRIGGER T_EXP_WEBHOOK_ENDPOINT_BI FOR exp_webhook_endpoint ACTIVE BEFORE INSERT POSITION 0 AS
+DECLARE VARIABLE moved BIGINT;
+BEGIN
+  IF (NEW.id IS NULL OR NEW.id = 0) THEN
+    NEW.id = NEXT VALUE FOR S_EXP_WEBHOOK_ENDPOINT;
+  ELSE IF (NEW.id > GEN_ID(S_EXP_WEBHOOK_ENDPOINT, 0)) THEN
+    moved = GEN_ID(S_EXP_WEBHOOK_ENDPOINT, NEW.id - GEN_ID(S_EXP_WEBHOOK_ENDPOINT, 0));
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID.EXP_WEBHOOK_ENDPOINT', NEW.id);
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID', NEW.id);
+END^
+SET TERM ; ^
+
+CREATE TABLE ezcontentobject_lock (
+  acquired INTEGER DEFAULT 0 NOT NULL,
+  broken_by INTEGER DEFAULT 0 NOT NULL,
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  expires INTEGER DEFAULT 0 NOT NULL,
+  language_code VARCHAR(20) DEFAULT '' NOT NULL,
+  user_id INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezcontentobject_lock ADD CONSTRAINT PK_EZCONTENTOBJECT_LOCK PRIMARY KEY (contentobject_id, language_code);
+CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock (expires);
+CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock (user_id);
 
 CREATE TABLE exp_data_sync (
   class_name VARCHAR(128) DEFAULT '' NOT NULL,

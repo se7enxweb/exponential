@@ -187,6 +187,59 @@ go
 CREATE UNIQUE INDEX expmail_suppression_hash ON expmail_suppression (email_hash)
 go
 
+CREATE TABLE expusernotif (
+  browser_pending INT DEFAULT 0 NOT NULL,
+  contentobject_id INT DEFAULT 0 NOT NULL,
+  created INT DEFAULT 0 NOT NULL,
+  data UNITEXT NULL,
+  event_key UNIVARCHAR(64) DEFAULT '' NOT NULL,
+  id INT IDENTITY NOT NULL,
+  is_pending INT DEFAULT 0 NOT NULL,
+  listed INT DEFAULT 0 NOT NULL,
+  owner_id INT DEFAULT 0 NOT NULL,
+  read_at INT DEFAULT 0 NOT NULL,
+  reference UNIVARCHAR(100) DEFAULT '' NOT NULL,
+  source UNIVARCHAR(50) DEFAULT '' NOT NULL,
+  type UNIVARCHAR(100) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE expusernotif ADD CONSTRAINT PK_expusernotif PRIMARY KEY (id)
+go
+CREATE INDEX expusernotif_created ON expusernotif (created)
+go
+CREATE INDEX expusernotif_event ON expusernotif (owner_id, type, event_key)
+go
+CREATE INDEX expusernotif_object ON expusernotif (contentobject_id)
+go
+CREATE INDEX expusernotif_owner ON expusernotif (owner_id, listed, is_pending, created)
+go
+CREATE INDEX expusernotif_ref ON expusernotif (source, reference)
+go
+
+CREATE TABLE expusernotif_delivery (
+  attempts INT DEFAULT 0 NOT NULL,
+  channel UNIVARCHAR(20) DEFAULT '' NOT NULL,
+  created INT DEFAULT 0 NOT NULL,
+  id INT IDENTITY NOT NULL,
+  modified INT DEFAULT 0 NOT NULL,
+  notification_id INT DEFAULT 0 NOT NULL,
+  payload UNITEXT NULL,
+  reason UNIVARCHAR(100) DEFAULT '' NOT NULL,
+  reference UNIVARCHAR(100) DEFAULT '' NOT NULL,
+  siteaccess UNIVARCHAR(100) DEFAULT '' NOT NULL,
+  source UNIVARCHAR(50) DEFAULT '' NOT NULL,
+  state UNIVARCHAR(20) DEFAULT '' NOT NULL,
+  transport UNIVARCHAR(50) DEFAULT '' NOT NULL,
+  type UNIVARCHAR(100) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE expusernotif_delivery ADD CONSTRAINT PK_expusernotif_delivery PRIMARY KEY (id)
+go
+CREATE INDEX expusernotif_dlv_notif ON expusernotif_delivery (notification_id)
+go
+CREATE INDEX expusernotif_dlv_state ON expusernotif_delivery (state, siteaccess, created)
+go
+
 CREATE TABLE ezapprove_items (
   collaboration_id INT DEFAULT 0 NOT NULL,
   id INT IDENTITY NOT NULL,
@@ -1530,6 +1583,40 @@ go
 CREATE UNIQUE INDEX exp_secret_name ON exp_secret (name)
 go
 CREATE INDEX exp_secret_scope ON exp_secret (scope)
+go
+
+CREATE TABLE exp_webhook_endpoint (
+  created INT DEFAULT 0 NOT NULL,
+  creator_id INT DEFAULT 0 NOT NULL,
+  enabled INT DEFAULT 1 NOT NULL,
+  id INT IDENTITY NOT NULL,
+  modified INT DEFAULT 0 NOT NULL,
+  modifier_id INT DEFAULT 0 NOT NULL,
+  name UNIVARCHAR(40) DEFAULT '' NOT NULL,
+  secret UNIVARCHAR(128) DEFAULT '' NOT NULL,
+  settings UNITEXT NULL,
+  url UNIVARCHAR(1000) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE exp_webhook_endpoint ADD CONSTRAINT PK_exp_webhook_endpoint PRIMARY KEY (id)
+go
+CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint (name)
+go
+
+CREATE TABLE ezcontentobject_lock (
+  acquired INT DEFAULT 0 NOT NULL,
+  broken_by INT DEFAULT 0 NOT NULL,
+  contentobject_id INT DEFAULT 0 NOT NULL,
+  expires INT DEFAULT 0 NOT NULL,
+  language_code UNIVARCHAR(20) DEFAULT '' NOT NULL,
+  user_id INT DEFAULT 0 NOT NULL
+)
+go
+ALTER TABLE ezcontentobject_lock ADD CONSTRAINT PK_ezcontentobject_lock PRIMARY KEY (contentobject_id, language_code)
+go
+CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock (expires)
+go
+CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock (user_id)
 go
 
 CREATE TABLE exp_data_sync (
