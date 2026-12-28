@@ -49,13 +49,31 @@ class expExtraLanguageContentTestDB extends expLanguageTestDriver
     function query( $sql, $server = false )
     {
         $this->log[] = $sql;
-        return parent::query( $this->fails !== '' && strpos( $sql, $this->fails ) !== false ? 'DELETE FROM no_such_table' : $sql, $server );
+        if ( $this->fails !== '' && strpos( $sql, $this->fails ) !== false )
+        {
+            if ( $this->databaseName() === 'mongodb' ) // knows no missing table; it says a failure by its return value
+            {
+                $this->ErrorMessage = 'refused by the test';
+                return false;
+            }
+            $sql = 'DELETE FROM no_such_table';
+        }
+        return parent::query( $sql, $server );
     }
 
     function arrayQuery( $sql, $params = array(), $server = false )
     {
         $this->log[] = $sql;
-        return parent::arrayQuery( $this->fails !== '' && strpos( $sql, $this->fails ) !== false ? 'SELECT * FROM no_such_table' : $sql, $params, $server );
+        if ( $this->fails !== '' && strpos( $sql, $this->fails ) !== false )
+        {
+            if ( $this->databaseName() === 'mongodb' ) // knows no missing table; it says a failure by its return value
+            {
+                $this->ErrorMessage = 'refused by the test';
+                return false;
+            }
+            $sql = 'SELECT * FROM no_such_table';
+        }
+        return parent::arrayQuery( $sql, $params, $server );
     }
 }
 

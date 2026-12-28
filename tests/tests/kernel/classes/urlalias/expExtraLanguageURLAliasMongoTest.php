@@ -175,6 +175,13 @@ class expExtraLanguageURLAliasMongoTestDB extends expExtraLanguageURLAliasTestDB
 #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
 class expExtraLanguageURLAliasMongoTest extends expExtraLanguageURLAliasTest
 {
+    protected function setUp(): void
+    {
+        if ( expLanguageTestDatabase::server() )
+            $this->markTestSkipped( 'MongoDB on the tables of SQLite; the server itself is asked by the parent class' );
+        parent::setUp();
+    }
+
     const DATABASE = 'expExtraLanguageURLAliasMongoTestDB';
 
     /** eZURLAliasML::storePath() leaves it its id on MongoDB, so the page is shown there: as without extra languages */
