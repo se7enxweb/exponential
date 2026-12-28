@@ -232,7 +232,7 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         {
             $this->markTestSkipped( 'This PHP cannot make certificates' );
         }
-        if ( expEncryptionProcess::onPath( 'openssl' ) === '' || DIRECTORY_SEPARATOR === '\\' )
+        if ( expEncryptionProcess::onPath( 'openssl' ) === '' || ( DIRECTORY_SEPARATOR === '\\' && getenv( 'EXP_TEST_ENCRYPTION_TOOLS' ) !== '1' ) )
             $this->markTestSkipped( 'S/MIME needs the openssl binary' );
         expEncryption::instance()->keyStore()->add( $cert );
         expEncryption::$settingsForTest = array( 'MailSettings' => array( 'Format' => 'smime', 'RecipientKeys' => array( 'admin@example.com' => $cert->id ) ) );
