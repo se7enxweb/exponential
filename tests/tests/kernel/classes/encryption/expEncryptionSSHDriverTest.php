@@ -60,6 +60,13 @@ class expEncryptionSSHDriverTest extends PHPUnit\Framework\TestCase
     {
         file_put_contents( $this->dir . '/' . $name, $content );
         chmod( $this->dir . '/' . $name, 0600 );
+        // Windows: OpenSSH takes a private key only when no other account may read the file
+        if ( DIRECTORY_SEPARATOR === '\\' && getenv( 'EXP_TEST_ENCRYPTION_TOOLS' ) === '1' )
+        {
+            $icacls = getenv( 'SystemRoot' ) . '\\System32\\icacls.exe';
+            $done = expEncryptionProcess::run( array( $icacls, str_replace( '/', '\\', $this->dir . '/' . $name ), '/inheritance:r', '/grant:r', getenv( 'USERNAME' ) . ':F' ) );
+            $this->assertSame( 0, $done['code'], $done['stdout'] . $done['stderr'] );
+        }
         return $this->dir . '/' . $name;
     }
 
