@@ -4,6 +4,10 @@
  *
  *  EP-01 - A signal that reaches the PHP process while the program runs (a handler installed, async signals) does not
  *          end the wait: the program's whole output and its exit code come back
+ *  EP-02 - A program that reads all of a large input before it answers, and one that answers while it reads, both give
+ *          the whole output, stderr and the exit code
+ *  EP-03 - The time limit ends a program that says nothing
+ *  EP-04 - Windows: a process the program leaves in the background does not hold run() up
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -13,6 +17,55 @@
 #[\PHPUnit\Framework\Attributes\Group('encryption')]
 class expEncryptionProcessTest extends PHPUnit\Framework\TestCase
 {
+    /** EP-02 */
+    public function testALargeInputAndOutput()
+    {
+        $data = str_repeat( "0123456789abcde\n", 40000 );
+        $programs = array(
+            'at the end' => 'echo strrev( stream_get_contents( STDIN ) ); fwrite( STDERR, "said" ); exit( 3 );',
+            'meanwhile' => 'while ( !feof( STDIN ) ) echo strrev( (string)fread( STDIN, 16 ) ); fwrite( STDERR, "said" ); exit( 3 );',
+        );
+        foreach ( $programs as $name => $code )
+        {
+            $result = expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', $code ), $data, array(), null, 50 );
+            $this->assertSame( 3, $result['code'], $name );
+            $this->assertSame( 'said', $result['stderr'], $name );
+            $this->assertSame( strlen( $data ), strlen( $result['stdout'] ), $name );
+        }
+        $this->assertSame( strrev( $data ), expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', $programs['at the end'] ), $data )['stdout'] );
+    }
+
+    /** EP-03 */
+    public function testTheTimeLimit()
+    {
+        $start = microtime( true );
+        try
+        {
+            expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', 'sleep( 30 );' ), 'text', array(), null, 2 );
+            $this->fail( 'a program that ran too long was waited for' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->assertStringContainsString( 'took longer than 2 s', $e->getMessage() );
+        }
+        $this->assertLessThan( 15, microtime( true ) - $start );
+    }
+
+    /** EP-04 */
+    public function testAProcessLeftInTheBackground()
+    {
+        if ( DIRECTORY_SEPARATOR !== '\\' )
+            $this->markTestSkipped( 'Elsewhere background processes close the output they were started with' );
+        $start = microtime( true );
+        // the second process inherits the output of the first and outlives it; the first is ended from outside, because
+        // PHP waits for the programs it started when it ends by itself
+        $code = 'proc_open( array( PHP_BINARY, "-n", "-r", "sleep( 25 );" ), array(), $p ); echo "done";'
+              . ' proc_open( "taskkill /F /PID " . getmypid(), array( 1 => array( "file", "NUL", "w" ), 2 => array( "file", "NUL", "w" ) ), $q ); sleep( 20 );';
+        $result = expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', $code ), '', array(), null, 60 );
+        $this->assertSame( 'done', $result['stdout'] );
+        $this->assertLessThan( 18, microtime( true ) - $start );
+    }
+
     /** EP-01 */
     public function testASignalDoesNotCutTheOutputOff()
     {

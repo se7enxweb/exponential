@@ -13,6 +13,11 @@
  * through pipes (stdin, and on systems other than Windows further descriptors such as 3), the result comes back on
  * stdout. Reading and writing are interleaved (stream_select()), so a large text never blocks the tool.
  *
+ * On Windows PHP can neither wait for an anonymous pipe nor read one without blocking: a program that reads its input
+ * to the end and this class waited for each other, and no timeout ended it. There the descriptors are local socket
+ * pairs, which stream_select() knows. Programs of the POSIX layer of Git for Windows (isEmulated()) cannot read a
+ * socket as stdin; they get a pipe for that one.
+ *
  *   $result = expEncryptionProcess::run( array( 'gpg', '--batch', '--decrypt' ), $payload, array( 3 => $passphrase ) );
  *   // array( 'code' => 0, 'stdout' => ..., 'stderr' => ... )
  *
@@ -37,6 +42,13 @@ class expEncryptionProcess
         if ( $inputs && self::isWindows() )
             throw new RuntimeException( 'expEncryptionProcess: more input pipes than stdin are not available on Windows' );
         $spec = array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) );
+        // Windows: descriptor 0 is a pipe that cannot be waited for, written in small blocks
+        $blockingInput = false;
+        if ( self::isWindows() )
+        {
+            $blockingInput = self::isEmulated( (string)$command[0] );
+            $spec = array( 0 => $blockingInput ? $spec[0] : array( 'socket' ), 1 => array( 'socket' ), 2 => array( 'socket' ) );
+        }
         foreach ( array_keys( $inputs ) as $fd )
             $spec[(int)$fd] = array( 'pipe', 'r' );
         $pipes = array();
@@ -51,6 +63,7 @@ class expEncryptionProcess
             stream_set_blocking( $pipe, false );
         $deadline = microtime( true ) + $timeout;
         $interrupted = 0;
+        $exitCode = null;
         while ( true )
         {
             $read = array();
@@ -80,8 +93,29 @@ class expEncryptionProcess
                 proc_close( $process );
                 throw new RuntimeException( 'expEncryptionProcess: ' . basename( (string)$command[0] ) . " took longer than $timeout s" );
             }
+            if ( $blockingInput && $write )
+            {
+                $write = array();
+                $written = @fwrite( $pipes[0], substr( $writes[0], 0, 4096 ) );
+                $writes[0] = $written === false || $written === 0 ? '' : (string)substr( $writes[0], $written );
+                if ( !$read )
+                    continue;
+            }
             $except = null;
-            if ( @stream_select( $read, $write, $except, 0, 200000 ) === false )
+            $ready = @stream_select( $read, $write, $except, 0, $blockingInput && isset( $pipes[0] ) ? 0 : 200000 );
+            if ( $ready === 0 && self::isWindows() )
+            {
+                // The program has ended and nothing is left to read: a process it started in the background
+                // (gpg-agent) may hold its output open for as long as it runs
+                $status = proc_get_status( $process );
+                if ( !$status['running'] )
+                {
+                    $exitCode = $status['exitcode'];
+                    break;
+                }
+                continue;
+            }
+            if ( $ready === false )
             {
                 // A signal that reaches this process while it waits (any signal with a handler, for example with
                 // pcntl_async_signals() on) interrupts the select: wait again. Leaving the loop here closed the
@@ -120,6 +154,9 @@ class expEncryptionProcess
         foreach ( $pipes as $pipe )
             @fclose( $pipe );
         $code = proc_close( $process );
+        // before PHP 8.3 proc_close() gives -1 once proc_get_status() has seen the end
+        if ( $exitCode !== null )
+            $code = $exitCode;
         return array( 'code' => (int)$code, 'stdout' => $out[1], 'stderr' => $out[2] );
     }
 
@@ -155,10 +192,22 @@ class expEncryptionProcess
     }
 
     /**
+     * Whether a program belongs to the POSIX layer (MSYS2, Cygwin) of Git for Windows and the like.
+     *
+     * @param string $program its path
+     * @return bool
+     */
+    public static function isEmulated( $program )
+    {
+        return self::isWindows() && ( is_file( dirname( $program ) . '/msys-2.0.dll' ) || is_file( dirname( $program ) . '/cygwin1.dll' ) );
+    }
+
+    /**
      * @param string $name
+     * @param bool $native on Windows, pass over programs of a POSIX layer (isEmulated())
      * @return string
      */
-    public static function onPath( $name )
+    public static function onPath( $name, $native = false )
     {
         $dirs = explode( PATH_SEPARATOR, (string)getenv( 'PATH' ) );
         if ( !self::isWindows() )
@@ -171,7 +220,7 @@ class expEncryptionProcess
             foreach ( $suffixes as $suffix )
             {
                 $path = rtrim( $dir, '/\\' ) . DIRECTORY_SEPARATOR . $name . $suffix;
-                if ( @is_file( $path ) && @is_executable( $path ) )
+                if ( @is_file( $path ) && @is_executable( $path ) && !( $native && self::isEmulated( $path ) ) )
                     return $path;
             }
         }
