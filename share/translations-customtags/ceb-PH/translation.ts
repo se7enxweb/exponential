@@ -14743,6 +14743,718 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>Sulod sa linya</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Lapad</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Kuwadrado</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Patindog nga hulagway</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>Neyutral</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Impormasyon</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Malumo</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>Pasiuna sa awtor</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>Pasiuna</translation>
+    </message>
+    <message>
+        <source>Prologue</source>
+        <translation>Prologo</translation>
+    </message>
+    <message>
+        <source>Epilogue</source>
+        <translation>Epilogo</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>Konklusyon</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>Apendise</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>Pagpasalamat</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>Paghalad</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>May utlanan</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>Gipataas</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>Gaan nga kolor</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Gi-update</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Giusban og ngalan</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Publiko</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Internal</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Kompidensiyal</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Estriktong kompidensiyal</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>Giapod-apod nga may gintang</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Yano</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Giinat</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>Duha</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>Tulo</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>Upat</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>Lima</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>Unom</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Managsama</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>Mas lapad ang sinugdanan</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>Mas lapad ang katapusan</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>Gihimo sa AI</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>Gitabangan sa AI</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>Gisusi sa tawo</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>Pig-ot</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Gipadayon sa</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Gipadayon gikan sa</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Gitas-on sa screen</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Nagpatong-patong</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Tupad-tupad</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>Dako kaayo</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>Higante</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>Putol-putol nga linya</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>Tuldok-tuldok nga linya</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Doble</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>Baga</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Daan na</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>Diyamante</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>Tuldok sa logo</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Kasagaran bakak</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>Pampublikong domain</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>Gipanalipdan sa copyright</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>Orihinal nga gidak-on</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Wala</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Tuo</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Tibuok gilapdon</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Walay serif</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>May serif</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Managsamang gilapdon</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Font sa mga ulohan</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>Kolor sa nawong</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Folder sa Google Drive</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>Usa</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Buhata</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>Ayaw buhata</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Pag-amping</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>Gitara</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>Ukulele</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Tsek</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>Kilat</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>Kasingkasing</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Taming</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>Globo</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Orasan</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>Dahon</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Pag-chat</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>Pahigda</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>Patindog</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Tanan</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>Usa ka dako, duha ka gamay</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>Duha ka gamay, usa ka dako</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>Usa ka dako, tulo ka gamay</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>Upat nga managsama</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Tuldok</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Patindog nga linya</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>Pahilig nga linya</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>Bullet</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Gitling</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>I-klik</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>I-double click</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>I-right click</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Tuploka</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>Pisla og dugay</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>I-swipe</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>I-drag</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>I-scroll</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Awtomatiko</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>Wala paingon sa tuo</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>Tuo paingon sa wala</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>Niining pinulongana lamang</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>Gihubad sa makina</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>Karaan nga hubad</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>Sa awto</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>Paglakaw</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>Sa bisikleta</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>Pampublikong transportasyon</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Ekis</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Pana</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Plus</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>Minus</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Legal</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>Dili sa print</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>Sa web lamang</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>Sa email lamang</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>Sa print lamang</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>Dili sa email</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>Unang linya</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Bentaha</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>Disbentaha</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Sakto sa plano</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Nameligro</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Nalihis</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Pataas</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Pababa</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>Walo</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>Kinahanglan</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>Angay</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>Mahimo</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>Gagmay nga screen lamang</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>Dagkong screen lamang</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>Pahibalo</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>Web browser</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>Telepono</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Laptop</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>Hinay-hinay nga pagtungha</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>Pagsaka</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>Tulo ka asterisko</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>Tulo ka asterisko nga trianggulo</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>Dekorasyong dahon</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>Kama</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Balod</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>Hilig</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Kurba</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Sigsag</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Wala mailhi</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Wala diri</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>Puliki</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Offline</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>Gisal-ot</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Napapas</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Dagkong letra</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Gagmayng letra</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>Managsamang gilapdon</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>Walay serif</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>Mga numerong managsama og gilapdon</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>Lemma</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Korolaryo</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Proposisyon</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Banabana sa matematika</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>Marka sa patigayon (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>Narehistrong marka sa patigayon</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Channel sa Twitch</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>Dili na girekomenda</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Event sa Vimeo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Sampol</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Walay bili</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>Hangin</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>Temperatura</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>Mga panganod</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>Playlist sa YouTube</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

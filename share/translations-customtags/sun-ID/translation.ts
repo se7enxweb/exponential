@@ -14743,6 +14743,726 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>Dina baris</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Lega</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Kuadrat</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Potrét</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>Nétral</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Émbaran</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Lemes</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>Pangjajap</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>Bubuka</translation>
+    </message>
+    <message>
+        <source>Prologue</source>
+        <translation>Prolog</translation>
+    </message>
+    <message>
+        <source>Epilogue</source>
+        <translation>Epilog</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>Kacindekan</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>Lampiran</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>Ucapan nuhun</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>Pangbakti</translation>
+    </message>
+    <message>
+        <source>Colophon</source>
+        <translation>Kolofon</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>Maké garis sisi</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>Timbul</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>Warna ipis</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Diropéa</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Digentos ngaran</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Umum</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Internal</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Rusiah</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Rusiah pisan</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>Disebar maké jarak</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Basajan</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Dimanjangkeun</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>Dua</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>Tilu</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>Opat</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>Lima</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>Genep</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Sarua</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>Awal leuwih lega</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>Ahir leuwih lega</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>Dijieun ku AI</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>Dibantuan ku AI</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>Dipariksa ku jalma</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>Heureut</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Dituluykeun dina</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Tuluyan ti</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Jangkungna layar</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Ti luhur ka handap</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Sisi ka sisi</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>Gedé pisan</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>Raksasa</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>Garis pegat-pegat</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>Garis titik-titik</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Ganda</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>Kandel</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Kadaluwarsa</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>Belah ketupat</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>Titik logo</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Seuseueurna palsu</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>Domain umum</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>Ditangtayungan hak cipta</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>Ukuran asli</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Kénca</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Katuhu</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Lébar pinuh</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Audio</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Vidéo</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Tanpa serif</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>Maké serif</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Lébar tetep</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Fon judul</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>Warna beungeut</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Map Google Drive</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>Hiji</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Kedah</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>Ulah</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Ati-ati</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>Gitar</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>Bas</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>Ukulélé</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Tanda céntang</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>Jantung</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Taméng</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>Bal dunya</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Jam</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>Daun</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Obrolan</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>Horisontal</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>Vértikal</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Sadayana</translation>
+    </message>
+    <message>
+        <source>Justified</source>
+        <translation>Baris rata</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>Hiji gedé, dua leutik</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>Dua leutik, hiji gedé</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>Hiji gedé, tilu leutik</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>Opat sarua gedéna</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Titik</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Garis nangtung</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>Garis miring</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>Tanda bulet</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Tanda pisah</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Klik</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>Klik dua kali</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>Klik katuhu</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Toél</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>Pencét lila</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Usap</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Séréd</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Gulung</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>Ti kénca ka katuhu</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>Ti katuhu ka kénca</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>Ngan dina basa ieu</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>Tarjamahan mesin</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>Tarjamahan heubeul</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>Kana mobil</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>Leumpang</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>Kana sapédah</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>Angkutan umum</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Tanda silang</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Panah</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Tambah</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>Kurang</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Hukum</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>Henteu dina citakan</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>Ngan dina wéb</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>Ngan dina surélék</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>Ngan dina citakan</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>Henteu dina surélék</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>Baris kahiji</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Kaleuwihan</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>Kakurangan</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Saluyu sareng rencana</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Aya résiko</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Nyimpang tina rencana</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Naék</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Turun</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>Dalapan</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>Wajib</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>Kedahna</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>Kénging</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>Ngan layar leutik</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>Ngan layar gedé</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>Béja</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>Panyungsi</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>Telepon</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Tablét</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Laptop</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>Némbongan lalaunan</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>Naék ka luhur</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>Tilu tanda béntang</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>Tilu tanda béntang wangun segitilu</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>Hiasan daun</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>Koma</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Ombak</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>Déngdék</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Lengkung</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Zigzag</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Teu dipikanyaho</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Keur euweuh</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>Sibuk</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Luring</translation>
+    </message>
+    <message>
+        <source>Justify</source>
+        <translation>Rata kénca katuhu</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>Diselapkeun</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Dihapus</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Hurup gedé</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Hurup leutik</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>Lébar tetep</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>Tanpa serif</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>Angka sarua lébar</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>Lema</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Korolari</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Proposisi</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Konjéktur</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>Mérek dagang (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>Mérek dagang kadaptar</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Saluran Twitch</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Acara Vimeo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Conto</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Teu sah</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>Angin</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>Suhu</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>Awan</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>Daptar puter YouTube</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

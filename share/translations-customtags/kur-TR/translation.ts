@@ -14743,6 +14743,710 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>Di rêzê de</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Fireh</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Çargoşe</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Portre</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>Bêalî</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Agahî</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Nerm</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>Pêşgotin</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>Destpêk</translation>
+    </message>
+    <message>
+        <source>Prologue</source>
+        <translation>Prolog</translation>
+    </message>
+    <message>
+        <source>Epilogue</source>
+        <translation>Epîlog</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>Paşgotin</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>Encam</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>Pêvek</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>Spasî</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>Diyarîkirin</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>Bi çarçove</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>Bilindkirî</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>Bi rengê sivik</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Hat nûkirin</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Hat navguherandin</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Gelemperî</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Navxweyî</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Veşartî</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Pir veşartî</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>Bi valahiya di navberê de</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Sade</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Vezilandî</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>Du</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>Sê</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>Çar</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>Pênc</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>Şeş</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Wekhev</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>Destpêk firehtir</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>Dawî firehtir</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>Ji aliyê AI ve hatiye çêkirin</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>Bi alîkariya AI</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>Ji aliyê mirov ve hatiye kontrolkirin</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>Teng</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Berdewam dike li</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Berdewama ji</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Bilindahiya ekranê</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Li bin hev</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Kêleka hev</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>Pir mezin</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>Xêza qutqutî</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>Xêza niqteyî</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Ducar</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>Stûr</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Kevnbûyî</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>Niqteya logoyê</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Bi piranî derew</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>Milkê giştî</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>Bi mafê kopîkirinê parastî</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>Mezinahiya resen</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Çep</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Rast</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Firehiya tevahî</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Deng</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Vîdyo</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Bê serîf</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>Bi serîf</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Firehiya wekhev</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Fonta sernavan</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>Rengê rûberê</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Peldanka Google Drive</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>Yek</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Bike</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>Neke</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Baldarî</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>Gîtar</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>Bas</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>Ukulele</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Nîşana rast</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>Birûsk</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>Dil</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Mertal</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>Gogê cîhanê</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Demjimêr</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>Pel</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Sohbet</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>Asoyî</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>Tîk</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Hemû</translation>
+    </message>
+    <message>
+        <source>Justified</source>
+        <translation>Rêzên wekhevkirî</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>Yek mezin, du biçûk</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>Du biçûk, yek mezin</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>Yek mezin, sê biçûk</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>Çar wekhev</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Niqte</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Xêza tîk</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>Xêza xwar</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Klîkkirin</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>Du caran klîkkirin</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>Klîka rastê</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Destdan</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>Dirêj pêlêkirin</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Şemitandin</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Kişandin</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Şematokirin</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Bixweber</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>Ji çepê ber bi rastê</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>Ji rastê ber bi çepê</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>Tenê bi vî zimanî</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>Wergera makîneyê</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>Wergera kevnbûyî</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>Bi otomobîlê</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>Bi peyatî</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>Bi bisiklêtê</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>Bi veguhastina giştî</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Nîşana xaçê</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Tîr</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Zêde</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>Kêm</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Hiqûqî</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>Ne di çapê de</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>Tenê li ser webê</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>Tenê di e-nameyê de</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>Tenê di çapê de</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>Ne di e-nameyê de</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>Rêza yekem</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Erênî</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>Neyînî</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Li gorî planê</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Di rîskê de</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Ji planê derketî</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Ji kêm ber bi zêde</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Ji zêde ber bi kêm</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>Heşt</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>Divê</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>Pêşniyarkirî</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>Bijarî</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>Tenê ekranên biçûk</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>Tenê ekranên mezin</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>Agahdarî</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>Gerok</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>Telefon</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Tablet</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Laptop</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>Hêdî hêdî xuyabûn</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>Bilindbûn</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>Sê stêrk</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>Sê stêrk wek sêgoşe</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>Xemla pelan</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>Bêhnok</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Pêl</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>Xwarbûn</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Kevan</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Zîgzag</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nenas</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Ne li vir e</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>Mijûl</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Negirêdayî</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>Hat lêzêdekirin</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Jêbirî</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Tîpên mezin</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Tîpên biçûk</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>Firehiya wekhev</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>Bê serîf</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>Reqemên bi firehiya wekhev</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Encama teoremê</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Pêşniyar</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Texmîn</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>Nîşana bazirganî (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>Nîşana bazirganî ya tomarkirî</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Kanala Twitch</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>Nayê pêşniyarkirin</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Bûyera Vimeo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Mînak</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Betal</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>Ba</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>Germahî</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>Ewr</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>Lîsteya lêdanê ya YouTube</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

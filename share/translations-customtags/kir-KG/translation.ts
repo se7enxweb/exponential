@@ -14743,6 +14743,742 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>Сап ичинде</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Кең</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Чарчы</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Портрет</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>Бейтарап</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Маалымат</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Жумшак</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>Баш сөз</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>Киришүү</translation>
+    </message>
+    <message>
+        <source>Prologue</source>
+        <translation>Пролог</translation>
+    </message>
+    <message>
+        <source>Epilogue</source>
+        <translation>Эпилог</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>Соңку сөз</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>Корутунду</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>Тиркеме</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>Ыраазычылык</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>Арноо</translation>
+    </message>
+    <message>
+        <source>Colophon</source>
+        <translation>Колофон</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>Чектүү</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>Көтөрүңкү</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>Өңдүү</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Жаңыртылды</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Аты өзгөртүлдү</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Ачык</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Ички</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Купуя</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Өтө купуя</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>Аралык менен бөлүштүрүлгөн</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Жөнөкөй</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Чоюлган</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>Эки</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>Үч</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>Төрт</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>Беш</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>Алты</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Бирдей</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>Башы кеңирээк</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>Аягы кеңирээк</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>ЖИ жараткан</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>ЖИ жардамы менен</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>Адам текшерген</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>Тар</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Уландысы мында:</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Уландысы мындан:</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Экран бийиктиги</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Биринин астына бири</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Жанаша</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>Абдан чоң</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>Эбегейсиз чоң</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>Үзүк сызык</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>Чекиттүү сызык</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Кош сызык</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>Жоон сызык</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Эскирген</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>Ромб</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>Логотип чекити</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Негизинен жалган</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>Коомдук менчик</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>Автордук укук менен корголгон</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>Түпнуска өлчөмү</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Сол</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Оң</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Толук туурасы</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Аудио</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Видео</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Серифсиз</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>Серифтүү</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Бирдей туурадагы</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Аталыш арибы</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>Беттин түсү</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive папкасы</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>Бир</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Кылыңыз</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>Кылбаңыз</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Этият болуңуз</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>Гитара</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>Бас-гитара</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>Укулеле</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Белги коюлган</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>Чагылган</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>Жүрөк</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Калкан</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>Глобус</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Саат</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>Жалбырак</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>Горизонталдуу</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>Вертикалдуу</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Баары</translation>
+    </message>
+    <message>
+        <source>Masonry</source>
+        <translation>Кыш тизүү</translation>
+    </message>
+    <message>
+        <source>Justified</source>
+        <translation>Тегизделген катарлар</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>Бир чоң, эки кичине</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>Эки кичине, бир чоң</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>Бир чоң, үч кичине</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>Төрт бирдей</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Чекит</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Вертикалдуу сызык</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>Кыйшык сызык</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>Тизме белгиси</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Сызыкча</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Чыкылдатуу</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>Эки жолу чыкылдатуу</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>Оң баскыч менен чыкылдатуу</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Таптоо</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>Узак басуу</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Сүрүү</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Сүйрөө</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Түрүү</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Авто</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>Солдон оңго</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>Оңдон солго</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>Ушул тилде гана</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>Машиналык котормо</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>Эскирген котормо</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>Унаа менен</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>Жөө</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>Велосипед менен</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>Коомдук транспорт менен</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Айкаш</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Жебе</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Плюс</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>Минус</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Юридикалык</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>Басып чыгарууда эмес</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>Вебде гана</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>Электрондук катта гана</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>Басып чыгарууда гана</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>Электрондук катта эмес</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>Биринчи сап</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Артыкчылыгы</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>Кемчилиги</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Графикте</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Тобокелде</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Графиктен чыкты</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Өсүү боюнча</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Кемүү боюнча</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>Сегиз</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>Милдеттүү</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>Сунушталат</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>Болот</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>Кичине экрандар гана</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>Чоң экрандар гана</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>Көңүл буруңуз</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>Браузер</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>Телефон</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Планшет</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Ноутбук</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>Акырындап пайда болуу</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>Көтөрүлүү</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>Үч жылдызча</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>Үч бурчтук түрүндөгү үч жылдызча</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>Өсүмдүк оймосу</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>Үтүр</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Толкун</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>Эңкейиш</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Ийри сызык</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Зигзаг</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Белгисиз</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Ордунда жок</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>Бош эмес</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Офлайн</translation>
+    </message>
+    <message>
+        <source>Justify</source>
+        <translation>Эки тарапка тегиздөө</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>Кошулган</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Жок кылынган</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Баш тамгалар</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Кичине тамгалар</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>Бирдей туурадагы</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>Серифсиз</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>Туурасы бирдей цифралар</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>Лемма</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Натыйжа</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Сунуш</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Гипотеза</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>Товардык белги (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>Катталган товардык белги</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch каналы</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>Сунушталбайт</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo иш-чарасы</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Үлгү</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Жараксыз</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>Шамал</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>Температура</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>Булуттар</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube плейлисти</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

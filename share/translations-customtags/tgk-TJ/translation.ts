@@ -14743,6 +14743,726 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>Дар сатр</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Васеъ</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Мураббаъ</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Амудӣ</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>Бетараф</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Маълумот</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Нарм</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>Пешгуфтор</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>Муқаддима</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>Пасгуфтор</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>Хулоса</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>Замима</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>Сипосгузорӣ</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>Бахшида</translation>
+    </message>
+    <message>
+        <source>Colophon</source>
+        <translation>Колофон</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>Бо чорчӯба</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>Барҷаста</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Нав шуд</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Ном иваз шуд</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Оммавӣ</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Дохилӣ</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Махфӣ</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Комилан махфӣ</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>Тақсим бо фосила</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Одӣ</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Кашида</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>Ду</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>Се</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>Чор</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>Панҷ</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>Шаш</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Баробар</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>Аввал васеътар</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>Охир васеътар</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>Сохтаи зеҳни сунъӣ</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>Бо ёрии зеҳни сунъӣ</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>Санҷидаи инсон</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>Танг</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Идома дар</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Идома аз</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Баландии экран</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Зери ҳам</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Паҳлӯ ба паҳлӯ</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>Хеле калон</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>Азим</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>Хати бурида</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>Хати нуқтадор</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Дукарата</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>Ғафс</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Кӯҳнашуда</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>Ромб</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>Нуқтаи логотип</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Асосан дурӯғ</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>Моликияти умумӣ</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>Бо ҳуқуқи муаллиф ҳифзшуда</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>Андозаи аслӣ</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Чап</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Рост</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Паҳнои пурра</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Аудио</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Видео</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Бе сериф</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>Бо сериф</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Паҳнои якхела</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Шрифти сарлавҳа</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>Ранги сатҳ</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Ҷузвдони Google Drive</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>Як</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Бикунед</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>Накунед</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Эҳтиёт шавед</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>Гитара</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>Бас-гитара</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>Укулеле</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Аломати дуруст</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>Барқ</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>Дил</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Сипар</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>Глобус</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Соат</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>Барг</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>Уфуқӣ</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>Амудӣ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Ҳама</translation>
+    </message>
+    <message>
+        <source>Justified</source>
+        <translation>Қаторҳои ҳамвор</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>Як калон, ду хурд</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>Ду хурд, як калон</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>Як калон, се хурд</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>Чор баробар</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Нуқта</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Хати амудӣ</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>Хати моил</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>Аломати рӯйхат</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Тире</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Пахш кунед</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>Ду бор пахш кунед</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>Бо тугмаи рост пахш кунед</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Ламс кунед</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>Дароз пахш кунед</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Лағжонед</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Кашед</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Чарх занед</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Худкор</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>Аз чап ба рост</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>Аз рост ба чап</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>Танҳо бо ин забон</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>Тарҷумаи мошинӣ</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>Тарҷумаи кӯҳна</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>Бо мошин</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>Пиёда</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>Бо велосипед</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>Бо нақлиёти ҷамъиятӣ</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Салиб</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Тир</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Плюс</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>Минус</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Ҳуқуқӣ</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>На дар чоп</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>Танҳо дар веб</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>Танҳо дар почтаи электронӣ</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>Танҳо дар чоп</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>На дар почтаи электронӣ</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>Сатри аввал</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Бартарӣ</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>Камбудӣ</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Мувофиқи нақша</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Дар хатар</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Аз нақша берун</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Афзоишёбанда</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Коҳишёбанда</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>Ҳашт</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>Бояд</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>Тавсия мешавад</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>Мумкин аст</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>Танҳо экранҳои хурд</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>Танҳо экранҳои калон</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>Диққат</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>Браузер</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>Телефон</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Планшет</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Ноутбук</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>Оҳиста пайдо шудан</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>Боло баромадан</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>Се ситорача</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>Се ситорача дар шакли секунҷа</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>Нақши гулу барг</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>Вергул</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Мавҷ</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>Майл</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Хати каҷ</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Зигзаг</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Номаълум</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Дар ҷояш нест</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>Банд</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Офлайн</translation>
+    </message>
+    <message>
+        <source>Justify</source>
+        <translation>Аз ду тараф ҳамвор</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>Воридшуда</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Нест карда шуд</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Ҳарфҳои калон</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Ҳарфҳои хурд</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>Паҳнои якхела</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>Бе сериф</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>Рақамҳои паҳнояшон якхела</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>Лемма</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Натиҷаи теорема</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Изҳорот</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Гипотеза</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>Тамғаи молӣ (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>Тамғаи молии ба қайд гирифташуда</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Канали Twitch</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>Тавсия намешавад</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Чорабинии Vimeo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Намуна</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Беэътибор</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>Шамол</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>Ҳарорат</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>Абрҳо</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>Рӯйхати пахши YouTube</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

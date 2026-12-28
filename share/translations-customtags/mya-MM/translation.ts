@@ -14743,6 +14743,662 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>စာကြောင်းအတွင်း</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>ကျယ်</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>စတုရန်း</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>ဒေါင်လိုက်ပုံ</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>ကြားနေ</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>အချက်အလက်</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>နူးညံ့</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>စာရေးသူ၏ အမှာစာ</translation>
+    </message>
+    <message>
+        <source>Foreword</source>
+        <translation>အမှာစာ</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>နိဒါန်း</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>နိဂုံး</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>နောက်ဆက်တွဲ</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>ကျေးဇူးတင်လွှာ</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>ဘောင်ပါ</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>မြှင့်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>အရောင်ဖျော့ပါ</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>မွမ်းမံပြီး</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>အမည်ပြောင်းပြီး</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>အများသုံး</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>အတွင်းရေး</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>လျှို့ဝှက်</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>အထူးလျှို့ဝှက်</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>ရိုးရိုး</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>ဆွဲဆန့်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>နှစ်</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>သုံး</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>လေး</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>ငါး</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>ခြောက်</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>ညီတူ</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>အစ ပိုကျယ်</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>အဆုံး ပိုကျယ်</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>AI ဖြင့် ဖန်တီးထားသည်</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>AI အကူအညီဖြင့်</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>လူက စစ်ဆေးပြီး</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>ကျဉ်း</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>ဤနေရာတွင် ဆက်ရန်</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>ဤနေရာမှ ဆက်လာသည်</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>မျက်နှာပြင် အမြင့်</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>အပေါ်အောက် စီထားသည်</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ဘေးချင်းကပ်</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>အလွန်ကြီး</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>ဧရာမ</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>မျဉ်းပြတ်</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>အစက်မျဉ်း</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>နှစ်ထပ်မျဉ်း</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>မျဉ်းထူ</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>ခေတ်မမီတော့</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>လိုဂို အစက်</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>အများအားဖြင့် မှားသည်</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>အများပိုင်ပစ္စည်း</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>မူပိုင်ခွင့်ဖြင့် ကာကွယ်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>မူရင်းအရွယ်</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>ဘယ်</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>ညာ</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>အကျယ်အပြည့်</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>အသံ</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>ဗီဒီယို</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>အကျယ်တူ</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>ခေါင်းစဉ် ဖောင့်</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>မျက်နှာပြင် အရောင်</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive ဖိုင်တွဲ</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>တစ်</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>လုပ်ပါ</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>မလုပ်ပါနှင့်</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>သတိထားပါ</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>ဂီတာ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>အမှန်ခြစ်</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>လျှပ်စီး</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>နှလုံး</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>ဒိုင်း</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>ကမ္ဘာလုံး</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>နာရီ</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>သစ်ရွက်</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ချတ်</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>အလျားလိုက်</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>ဒေါင်လိုက်</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>အားလုံး</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>အကြီးတစ်ခု၊ အသေးနှစ်ခု</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>အသေးနှစ်ခု၊ အကြီးတစ်ခု</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>အကြီးတစ်ခု၊ အသေးသုံးခု</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>ညီတူ လေးခု</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>အစက်</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>ဒေါင်လိုက်မျဉ်း</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>မျဉ်းစောင်း</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>ကလစ်</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>နှစ်ချက်ကလစ်</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>ညာကလစ်</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>ထိရန်</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>ကြာကြာဖိရန်</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>ပွတ်ဆွဲရန်</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>ဖိဆွဲရန်</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>စကရောလုပ်ရန်</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>အလိုအလျောက်</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>ဘယ်မှညာ</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>ညာမှဘယ်</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>ဤဘာသာစကားဖြင့်သာ</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>စက်ဖြင့် ဘာသာပြန်</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>ဘာသာပြန် ဟောင်း</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>ကားဖြင့်</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>လမ်းလျှောက်</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>စက်ဘီးဖြင့်</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>အများသုံးယာဉ်ဖြင့်</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>ကြက်ခြေခတ်</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>မြှား</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>အပေါင်း</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>အနုတ်</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>ဥပဒေဆိုင်ရာ</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>ပုံနှိပ်ရာတွင် မပါ</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>ဝဘ်တွင်သာ</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>အီးမေးလ်တွင်သာ</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>ပုံနှိပ်ရာတွင်သာ</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>အီးမေးလ်တွင် မပါ</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>ပထမစာကြောင်း</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>အားသာချက်</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>အားနည်းချက်</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>လမ်းမှန်ပေါ်ရှိသည်</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>အန္တရာယ်ရှိသည်</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>လမ်းချော်နေသည်</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>ငယ်စဉ်ကြီးလိုက်</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>ကြီးစဉ်ငယ်လိုက်</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>ရှစ်</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>ရမည်</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>သင့်သည်</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>နိုင်သည်</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>မျက်နှာပြင် အသေးများသာ</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>မျက်နှာပြင် အကြီးများသာ</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>အသိပေးချက်</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>ဘရောက်ဇာ</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>ဖုန်း</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>တက်ဘလက်</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>လက်ပ်တော့</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>တဖြည်းဖြည်း ပေါ်လာခြင်း</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>အပေါ်သို့ တက်လာခြင်း</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>ခရေပွင့် သုံးခု</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>တြိဂံပုံ ခရေပွင့် သုံးခု</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>ကော်မာ</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>လှိုင်း</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>မျဉ်းကွေး</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>မသိ</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>အပြင်ရောက်နေသည်</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>အလုပ်များနေသည်</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>အော့ဖ်လိုင်း</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>ထည့်သွင်းပြီး</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>ဖျက်ပြီး</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>စာလုံးကြီး</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>စာလုံးသေး</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>အကျယ်တူ</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>အကျယ်တူ ဂဏန်းများ</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>လီမာ</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>ကိုရိုလာရီ</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>အဆိုပြုချက်</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>ခန့်မှန်းဆိုချက်</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>ကုန်အမှတ်တံဆိပ် (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>မှတ်ပုံတင်ပြီး ကုန်အမှတ်တံဆိပ်</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch ချန်နယ်</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo ပွဲ</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>နမူနာ</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>ပယ်ဖျက်ပြီး</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>လေ</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>အပူချိန်</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>တိမ်များ</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube ဖွင့်စာရင်း</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

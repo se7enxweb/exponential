@@ -14743,6 +14743,682 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>ناو دێڕ</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>پان</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>چوارگۆشە</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>ستوونی</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>بێلایەن</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>زانیاری</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>نەرم</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>پێشگوتن</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>پێشەکی</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>پاشگوتن</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>ئەنجام</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>پاشکۆ</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>سوپاسنامە</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>پێشکەشکردن</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>بە چوارچێوە</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>بەرزکراوە</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>کەمێک ڕەنگکراو</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>نوێکراوە</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>ناوگۆڕدراو</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>گشتی</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>ناوخۆیی</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>نهێنی</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>زۆر نهێنی</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>دابەشکراو بە بۆشایی نێوان</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>سادە</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>کشاو</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>دوو</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>سێ</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>چوار</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>پێنج</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>شەش</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>یەکسان</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>سەرەتا پانتر</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>کۆتایی پانتر</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>دروستکراو بە AI</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>بە یارمەتیی AI</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>مرۆڤ پێداچوونەوەی کردووە</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>تەسک</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>بەردەوام دەبێت لە</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>بەردەوامە لە</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>بەرزیی شاشە</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>لەژێر یەک</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>تەنیشت یەک</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>زۆر گەورە</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>زەبەلاح</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>هێڵی پچڕپچڕ</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>هێڵی خاڵدار</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>دووانە</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>ئەستوور</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>کۆنبووە</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>خاڵی لۆگۆ</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>زۆربەی هەڵەیە</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>موڵکی گشتی</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>پارێزراو بە مافی لەبەرگرتنەوە</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>قەبارەی ڕەسەن</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>چەپ</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>ڕاست</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>پانیی تەواو</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>دەنگ</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>ڤیدیۆ</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>پانیی یەکسان</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>فۆنتی سەردێڕ</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>ڕەنگی ڕووکار</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>بوخچەی Google Drive</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>یەک</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>بیکە</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>مەیکە</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>ئاگاداربە</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>گیتار</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>باس</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>نیشانەی ڕاست</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>بروسکە</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>دڵ</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>قەڵغان</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>گۆی زەوی</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>کاتژمێر</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>گەڵا</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>چات</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>ئاسۆیی</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>ستوونی</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>هەموو</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>یەک گەورە، دوو بچووک</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>دوو بچووک، یەک گەورە</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>یەک گەورە، سێ بچووک</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>چواری یەکسان</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>خاڵ</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>هێڵی ستوونی</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>هێڵی لار</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>کرتەکردن</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>دووجار کرتەکردن</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>کرتەی ڕاست</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>دەستلێدان</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>پەنجەلێدانی درێژ</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>ڕاماڵین</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>ڕاکێشان</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>خلیسکاندن</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>خۆکار</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>لە چەپەوە بۆ ڕاست</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>لە ڕاستەوە بۆ چەپ</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>تەنها بەم زمانە</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>وەرگێڕانی ئامێر</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>وەرگێڕانی کۆن</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>بە ئۆتۆمبێل</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>بە پێ</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>بە پاسکیل</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>بە گواستنەوەی گشتی</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>نیشانەی خاچ</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>تیر</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>کۆ</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>کەم</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>یاسایی</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>لە چاپدا نا</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>تەنها وێب</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>تەنها ئیمەیل</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>تەنها چاپ</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>لە ئیمەیلدا نا</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>یەکەم دێڕ</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>باشی</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>خراپی</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>لەسەر ڕێگایە</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>لە مەترسیدایە</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>لە ڕێگا لایداوە</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>بەرەو سەرەوە</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>بەرەو خوارەوە</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>هەشت</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>دەبێت</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>دەبوو</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>دەکرێت</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>تەنها شاشەی بچووک</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>تەنها شاشەی گەورە</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>تێبینی</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>وێبگەڕ</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>مۆبایل</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>تابلێت</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>لاپتۆپ</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>دەرکەوتنی هێواش</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>بەرزبوونەوە</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>سێ ئەستێرە</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>سێ ئەستێرە بە شێوەی سێگۆشە</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>کۆما</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>شەپۆل</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>لاری</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>چەماوە</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>زیگزاگ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نەناسراو</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>لێرە نییە</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>سەرقاڵ</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>دەرهێڵ</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>زیادکراو</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>سڕاوەتەوە</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>پیتی گەورە</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>پیتی بچووک</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>پانیی یەکسان</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>ژمارەی پانیی یەکسان</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>لیمە</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>دەرئەنجام</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>پێشنیار</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>گریمانە</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>نیشانەی بازرگانی (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>نیشانەی بازرگانیی تۆمارکراو</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>کەناڵی Twitch</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>بۆنەی Vimeo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>نموونە</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>بەتاڵکراوە</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>با</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>پلەی گەرمی</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>هەور</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>لیستی لێدانی YouTube</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

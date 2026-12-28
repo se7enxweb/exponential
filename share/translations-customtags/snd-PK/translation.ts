@@ -14743,6 +14743,662 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>سٽ اندر</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>ويڪرو</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>چورس</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>پورٽريٽ</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>غير جانبدار</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>معلومات</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>نرم</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>پيش لفظ</translation>
+    </message>
+    <message>
+        <source>Foreword</source>
+        <translation>مهاڳ</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>تعارف</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>نتيجو</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>ضميمو</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>شڪرگذاري</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>انتساب</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>ڪناري سان</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>اڀريل</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>هلڪي رنگ وارو</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>تازو ٿيل</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>نالو بدليل</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>عوامي</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>اندروني</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>ڳجهو</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>سخت ڳجهو</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>وچ ۾ برابر مفاصلو</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>سادو</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>ڇڪيل</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>ٻه</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>ٽي</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>چار</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>پنج</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>ڇهه</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>برابر</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>شروعات وڌيڪ ويڪري</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>پڇاڙي وڌيڪ ويڪري</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>AI ذريعي ٺهيل</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>AI جي مدد سان</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>انسان جو جاچيل</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>سوڙهو</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>تي جاري</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>کان جاري</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>اسڪرين جي اوچائي</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>هڪ ٻئي هيٺان</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ڀرسان ڀرسان</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>تمام وڏو</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>نقطن واري</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>ٻٽي</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>ٿلهي</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>پراڻو</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>لوگو جو نقطو</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>گهڻو ڪري ڪوڙ</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>پبلڪ ڊومين</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>ڪاپي رائيٽ سان محفوظ</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>اصل سائيز</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>کاٻو</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>ساڄو</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>پوري ويڪر</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>آڊيو</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>وڊيو</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>هڪجيتري ويڪر</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>عنوان جو فونٽ</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>مٿاڇري جو رنگ</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive فولڊر</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>هڪ</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>ڪريو</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>نه ڪريو</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>احتياط</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>گٽار</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>صحيح جو نشان</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>وڄ</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>دل</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>ڍال</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>گلوب</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>گھڙي</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>پن</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>چيٽ</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>افقي</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>عمودي</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>سڀ</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>هڪ وڏي، ٻه ننڍيون</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>ٻه ننڍيون، هڪ وڏي</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>هڪ وڏي، ٽي ننڍيون</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>چار برابر</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>نقطو</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>عمودي ليڪ</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>ترڇي ليڪ</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>ڪلڪ ڪريو</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>ڊبل ڪلڪ ڪريو</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>ساڄو ڪلڪ ڪريو</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>ٽيپ ڪريو</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>دير تائين دٻايو</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>سوائپ ڪريو</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>ڇڪيو</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>اسڪرول ڪريو</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>پاڻمرادو</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>کاٻي کان ساڄي</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>ساڄي کان کاٻي</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>صرف هن ٻوليءَ ۾</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>مشيني ترجمو</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>پراڻو ترجمو</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>گاڏيءَ ۾</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>پنڌ</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>سائيڪل تي</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>عوامي ٽرانسپورٽ</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>ڪراس</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>تير</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>جوڙ</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>ڪٽ</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>قانوني</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>ڇپائيءَ ۾ نه</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>صرف ويب</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>صرف اي ميل</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>صرف ڇپائي</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>اي ميل ۾ نه</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>پهرين سٽ</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>فائدو</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>نقصان</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>رستي تي</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>خطري ۾</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>رستي کان هٽيل</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>وڌندڙ</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>گهٽندڙ</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>اٺ</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>لازمي</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>گهرجي</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>ڪري سگهي ٿو</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>صرف ننڍيون اسڪرينون</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>صرف وڏيون اسڪرينون</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>اطلاع</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>براؤزر</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>فون</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>ٽيبلٽ</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>ليپ ٽاپ</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>آهستي آهستي ظاهر ٿيڻ</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>مٿي اڀرڻ</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>ٽي تارا</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>ٽڪنڊي ۾ ٽي تارا</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>ڪاما</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>لهر</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>موڙ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>اڻڄاتل</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>پري</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>مصروف</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>آف لائن</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>شامل ڪيل</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>ختم ڪيل</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>وڏا اکر</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>ننڍا اکر</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>هڪجيتري ويڪر</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>هڪجيتري ويڪر وارا انگ</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>ليما</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>ڪورولري</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>تجويز</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>اندازو</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>ٽريڊ مارڪ (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>رجسٽرڊ ٽريڊ مارڪ</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch چينل</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo تقريب</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>نمونو</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>رد ٿيل</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>هوا</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>گرمي پد</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>ڪڪر</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube پلي لسٽ</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

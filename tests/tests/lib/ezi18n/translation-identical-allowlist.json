@@ -3250,7 +3250,9 @@
         "Capo %n": "Capo is spelled the same in Kurdish",
         "Gluten": "Gluten is spelled the same in Kurdish",
         "Model": "Model is spelled the same in Kurdish",
-        "Lemma": "Lemma is spelled the same in Kurdish"
+        "Lemma": "Lemma is spelled the same in Kurdish",
+        "Ukulele": "spelled the same in Kurdish (an option of the custom tag library)",
+        "Laptop": "spelled the same in Kurdish (an option of the custom tag library)"
     },
     "lat-VA": {
         "Phases": "the Latin plural of phasis, spelled like the English",
@@ -13176,7 +13178,10 @@
         "vs.": "vs. is spelled the same in Sundanese",
         "pp": "pp is spelled the same in Sundanese",
         "%1 per %2 %3": "per is spelled the same in Sundanese",
-        "Uptime": "Uptime is spelled the same in Sundanese"
+        "Uptime": "Uptime is spelled the same in Sundanese",
+        "Audio": "spelled the same in Sundanese (an option of the custom tag library)",
+        "Laptop": "spelled the same in Sundanese (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Sundanese (an option of the custom tag library)"
     },
     "nep-NP": {
         "ID %id": "acronym with placeholder",
@@ -22732,7 +22737,9 @@
         "Proposition": "Proposition is spelled the same in Fula",
         "Definition": "Definition is spelled the same in Fula",
         "Conjecture": "Conjecture is spelled the same in Fula",
-        "pp": "pp is spelled the same in Fula"
+        "pp": "pp is spelled the same in Fula",
+        "Spring": "kept in English in Fulah: the draft gave several choices of one list the same text (custom tag library)",
+        "Summer": "kept in English in Fulah: the draft gave several choices of one list the same text (custom tag library)"
     },
     "orm-ET": {
         "ID %id": "acronym with placeholder",
@@ -24633,7 +24640,16 @@
         "Lemma": "Lemma is spelled the same in Cebuano",
         "pp": "pp is spelled the same in Cebuano",
         "Uptime": "Uptime is spelled the same in Cebuano",
-        "Sample": "Sample is spelled the same in Cebuano"
+        "Sample": "Sample is spelled the same in Cebuano",
+        "Audio": "spelled the same in Cebuano (an option of the custom tag library)",
+        "Video": "spelled the same in Cebuano (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Cebuano (an option of the custom tag library)",
+        "Bullet": "spelled the same in Cebuano (an option of the custom tag library)",
+        "Plus": "spelled the same in Cebuano (an option of the custom tag library)",
+        "Minus": "spelled the same in Cebuano (an option of the custom tag library)",
+        "Legal": "spelled the same in Cebuano (an option of the custom tag library)",
+        "Laptop": "spelled the same in Cebuano (an option of the custom tag library)",
+        "Offline": "spelled the same in Cebuano (an option of the custom tag library)"
     },
     "ckb-IQ": {
         "ID %id": "acronym ID with placeholder",
@@ -25404,7 +25420,11 @@
         "Bestseller": "Bestseller is spelled the same in Turkmen",
         "Material: %1": "Material is spelled the same in Turkmen",
         "Lemma": "Lemma is spelled the same in Turkmen",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Audio": "spelled the same in Turkmen (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Turkmen (an option of the custom tag library)",
+        "Minus": "spelled the same in Turkmen (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Turkmen (an option of the custom tag library)"
     },
     "lug-UG": {
         "OK": "button label OK is kept as OK",
@@ -30762,7 +30782,11 @@
         "vs.": "vs. is spelled the same in N’Ko",
         "Hashtag": "Hashtag is spelled the same in N’Ko",
         "Platinum": "Platinum is spelled the same in N’Ko",
-        "pp": "pp is spelled the same in N’Ko"
+        "pp": "pp is spelled the same in N’Ko",
+        "per day": "kept in English in N'Ko: the draft gave several choices of one list the same text (custom tag library)",
+        "per week": "kept in English in N'Ko: the draft gave several choices of one list the same text (custom tag library)",
+        "per month": "kept in English in N'Ko: the draft gave several choices of one list the same text (custom tag library)",
+        "per year": "kept in English in N'Ko: the draft gave several choices of one list the same text (custom tag library)"
     },
     "que-PE": {
         "Cookie": "Quechua has no native term; the loanword cookie is used",

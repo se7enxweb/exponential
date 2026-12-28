@@ -845,19 +845,19 @@
     </message>
     <message>
         <source>per month</source>
-        <translation>ߞߊ߲ ߓߐ߫</translation>
+        <translation>per month</translation>
     </message>
     <message>
         <source>per year</source>
-        <translation>ߞߊ߲ ߓߐ߫</translation>
+        <translation>per year</translation>
     </message>
     <message>
         <source>per week</source>
-        <translation>ߞߊ߲ ߓߐ߫</translation>
+        <translation>per week</translation>
     </message>
     <message>
         <source>per day</source>
-        <translation>ߞߊ߲ ߓߐ߫</translation>
+        <translation>per day</translation>
     </message>
     <message>
         <source>one-time</source>
