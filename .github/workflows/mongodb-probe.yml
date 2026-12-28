@@ -1,0 +1,100 @@
+name: MongoDB probe
+on:
+  push:
+    branches: [ 'probe/mongodb-**' ]
+permissions:
+  contents: read
+concurrency:
+  group: mongodb-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    name: probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      CI_COMPOSER_FILE: composer.ci-probe.json
+      COMPOSER_ROOT_VERSION: dev-main
+    steps:
+      - uses: actions/checkout@v7
+      - name: MongoDB, standalone (27017) and as a replica set of one member (27018)
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:7
+          docker run -d --name my -p 33306:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql:8.0
+          docker run -d --name mongors -p 27018:27018 mongo:7 --replSet rs0 --port 27018 --bind_ip_all
+          for i in $(seq 1 60); do docker exec mongo mongosh --quiet --eval 'db.runCommand({ping:1}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27018"}]}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'if (!db.hello().isWritablePrimary) quit(1)' && break; sleep 1; done
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, mongodb, pdo, pdo_sqlite, sqlite3, zip, pcntl, posix, mysqli
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          COMPOSER="${CI_COMPOSER_FILE}" composer require --no-update --no-interaction "mongodb/mongodb:^1.21 || ^2.0" "phpunit/phpunit:^11.5" "symfony/yaml:^5.4 || ^6.4 || ^7.0"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -k
+          php bin/php/ezpgenerateautoloads.php -s -e
+      - name: Tools of the import
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install --quiet mysql-connector-python
+          mkdir -p "$RUNNER_TEMP/bin"
+          docker cp mongo:/usr/bin/mongoimport "$RUNNER_TEMP/bin/mongoimport"
+          "$RUNNER_TEMP/bin/mongoimport" --version
+          for i in $(seq 1 60); do docker exec my mysql -h127.0.0.1 -uroot -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
+      - name: Import from MySQL, with the scripts of main (must fail)
+        run: |
+          mkdir -p "$RUNNER_TEMP/new"; cp bin/mongodb/* "$RUNNER_TEMP/new/"
+          git fetch -q --depth=1 origin main
+          for f in fixup_ndjson.py mysql2ndjson.py create_indexes.js import_all.sh; do git show FETCH_HEAD:bin/mongodb/$f > bin/mongodb/$f; done
+          PATH="$RUNNER_TEMP/py/bin:$RUNNER_TEMP/bin:$PATH" EXP_TEST_IMPORT_MYSQL=mysql://root@127.0.0.1:33306 EXP_TEST_MONGOSH="docker exec mongo mongosh" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27017 \
+            php vendor/bin/phpunit --fail-on-skipped --testsuite mongodb-live --group mongodb-live --filter '^expMongoDBImportFromMySQLLiveTest' && echo UNEXPECTED_PASS || true
+          cp "$RUNNER_TEMP"/new/* bin/mongodb/; git status --short | head
+      - name: Import from MySQL
+        if: always()
+        run: |
+          PATH="$RUNNER_TEMP/py/bin:$RUNNER_TEMP/bin:$PATH" EXP_TEST_IMPORT_MYSQL=mysql://root@127.0.0.1:33306 EXP_TEST_MONGOSH="docker exec mongo mongosh" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27017 \
+            php vendor/bin/phpunit --fail-on-skipped --testsuite mongodb-live --group mongodb-live --filter '^expMongoDBImportFromMySQLLiveTest'
+      - name: Replica set
+        if: always()
+        run: |
+          EXP_TEST_MONGOSH="docker exec mongors mongosh" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27018 \
+            php vendor/bin/phpunit --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(StoredData|Transaction)LiveTest)'
+      - name: Without a server
+        if: always()
+        run: |
+          php vendor/bin/phpunit --testsuite mongodb,mongowire
+          php vendor/bin/phpunit tests/tests/kernel/classes/migration/expMigrationRunnerTest.php
+      - name: Install a site on the replica set
+        id: install
+        if: always()
+        run: |
+          mkdir -p settings/override
+          printf '<?php /* #?ini charset="utf-8"?\n[ManualSettings]\nBuildOnInstall=disabled\n*/ ?>\n' > settings/override/exphelp.ini.append.php
+          php bin/php/install.php --db=mongodb --db-host=127.0.0.1 --db-port=27018 --db-name=exponential --db-user='' --apply --password=Ci-MongoWire-2026 --no-crontab
+          php -S 127.0.0.1:8080 -t . index.php >var/log/php-server.log 2>&1 &
+          sleep 2
+          curl -s -o front.html -w 'front page %{http_code}\n' http://127.0.0.1:8080/
+          curl -s -o admin.html -w 'admin login %{http_code}\n' http://127.0.0.1:8080/admin/user/login
+      - name: Publish at once
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          pids=()
+          for editor in a b c d; do
+            php tests/tests/lib/ezdb/mongodb/tools/publish-at-once.php --allow-root-user publish "$editor" 10 & pids+=($!)
+          done
+          failed=0; for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+          php tests/tests/lib/ezdb/mongodb/tools/publish-at-once.php --allow-root-user check 40
+          test "$failed" = 0
+      - name: Logs
+        if: always()
+        run: tail -n 40 var/log/error.log var/log/setup.log 2>/dev/null || true
