@@ -87,6 +87,9 @@ class eZSQLite3DB extends eZDBInterface
                 $pragmas[$name] = $value;
             }
         }
+        // The driver always works in WAL mode (useWAL()). Setting another mode first changed the file at every
+        // connection, back and forth, and waited for every other connection to it.
+        unset( $pragmas['journal_mode'] );
         // The busy timeout before the rest, so they wait for a lock as well. An explicit
         // SQLitePragmas[]=busy_timeout=<ms> still wins over SQLiteBusyTimeout, as it did before that setting.
         $this->StatementWaitMs = max( 0, (int)$pragmas['busy_timeout'] );
@@ -234,10 +237,11 @@ class eZSQLite3DB extends eZDBInterface
      * setting names a key that is not there, PHP's SQLite is not SQLCipher, or the key is wrong; true without a key.
      *
      * @param SQLite3 $connection
-     * @return bool
+     * @return bool false with ErrorNumber and ErrorMessage set: SQLite's busy code when another process held the lock
      */
     protected function applyEncryptionKey( $connection )
     {
+        $this->ErrorNumber = 26;   // SQLITE_NOTADB, unless the database only was busy
         $setting = '';
         if ( class_exists( 'eZINI' ) )
         {
@@ -245,7 +249,10 @@ class eZSQLite3DB extends eZDBInterface
             $setting = $ini->hasVariable( 'DatabaseSettings', 'SQLiteEncryptionKey' ) ? trim( (string)$ini->variable( 'DatabaseSettings', 'SQLiteEncryptionKey' ) ) : '';
         }
         if ( $setting === '' )
+        {
+            $this->ErrorNumber = 0;
             return true;
+        }
         $key = self::resolveEncryptionKey( $setting );
         if ( $key === '' )
         {
@@ -259,12 +266,22 @@ class eZSQLite3DB extends eZDBInterface
             $this->ErrorMessage = 'SQLiteEncryptionKey is set, but PHP\'s sqlite3 is not SQLCipher (PRAGMA cipher_version answers nothing): the database is not opened';
             return false;
         }
+        // the first read of the file: it waits for a lock like every statement after it
+        $connection->busyTimeout( self::configuredStatementWaitMs() );
         if ( @$connection->querySingle( 'SELECT count(*) FROM sqlite_master' ) === false )
         {
+            $code = $connection->lastErrorCode();
+            if ( self::isBusyCode( $code ) )
+            {
+                $this->ErrorNumber = $code;
+                $this->ErrorMessage = 'database is busy: another process kept the encrypted database locked while it was opened (' . $connection->lastErrorMsg() . ')';
+                return false;
+            }
             $this->ErrorMessage = 'SQLCipher could not open the database with the key of SQLiteEncryptionKey (a wrong key, or a file that is not encrypted)';
             return false;
         }
         $this->CipherVersion = $cipher;
+        $this->ErrorNumber = 0;
         return true;
     }
 
@@ -442,7 +459,7 @@ class eZSQLite3DB extends eZDBInterface
                     $openError = $this->ErrorMessage;
                     $connection->close();
                     $connection = false;
-                    $error = 26;   // SQLITE_NOTADB
+                    $error = $this->ErrorNumber;
                     break;
                 }
                 if ( $error !== 0 && $this->OutputSQL )
@@ -1114,7 +1131,7 @@ class eZSQLite3DB extends eZDBInterface
             }
 
             $i = 0;
-            while ( $row = $results->fetchArray( SQLITE3_ASSOC ) )
+            while ( $row = @$results->fetchArray( SQLITE3_ASSOC ) )
             {
                 eZDebug::accumulatorStart( 'sqlite3_loop', 'sqlite3_total', 'Looping result' );
 
@@ -1139,6 +1156,19 @@ class eZSQLite3DB extends eZDBInterface
                 $retArray[$i + $offset] = is_string( $column ) ? $transformedRow[$column] : $transformedRow;
                 $i++;
                 eZDebug::accumulatorStop( 'sqlite3_loop' );
+            }
+
+            // The rows are read one by one: a read that fails after the first ones (a damaged page, an overflow in an
+            // expression) ends the loop like the last row does. 100 is SQLITE_ROW, 101 SQLITE_DONE.
+            if ( $this->DBConnection instanceof SQLite3
+                 && !in_array( $this->DBConnection->lastErrorCode(), array( 0, 100, 101 ), true ) )
+            {
+                $this->setError();
+                $this->ErrorMessage = self::reasonWithoutValues( $this->ErrorMessage );
+                $results->finalize();
+                eZDebug::writeError( self::failedQueryMessage( $this->ErrorMessage, $sql, 2000, $this->readsBackslashEscapes() ), "eZSQLite3DB" );
+                $this->reportError();
+                return false;
             }
 
             $results->finalize();
@@ -1908,6 +1938,7 @@ class eZSQLite3DB extends eZDBInterface
             return $order[$left['type']] - $order[$right['type']];
         } );
 
+        $foreignKeys = (int)$this->DBConnection->querySingle( 'PRAGMA foreign_keys' );
         $this->DBConnection->exec( 'PRAGMA foreign_keys = OFF' );
 
         $removed = 0;
@@ -1925,7 +1956,9 @@ class eZSQLite3DB extends eZDBInterface
             }
         }
 
-        $this->DBConnection->exec( 'PRAGMA foreign_keys = ON' );
+        // as it was before: off, unless the installation switched it on with SQLitePragmas[]
+        if ( $foreignKeys === 1 )
+            $this->DBConnection->exec( 'PRAGMA foreign_keys = ON' );
         $this->DBConnection->exec( 'VACUUM' );
 
         eZDebug::writeNotice( "Emptied SQLite database '$dbName': dropped $removed object(s)",
