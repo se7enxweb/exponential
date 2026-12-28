@@ -40,9 +40,12 @@ insert, upsert and delete operations on collections named like the kernel's tabl
 Exponential saves content in many steps between `begin()` and `commit()`. Since 6.0.15 these are real MongoDB
 transactions where the server has them: a publication that is interrupted or refused leaves nothing behind.
 
+**You get transactions only on a replica set (one member is enough), from MongoDB 4.4.**
+
 | Server | Transactions |
 |---|---|
-| Replica set, one of a single member is enough; sharded cluster (MongoDB 4.4 or later) | yes |
+| Replica set, one member is enough (MongoDB 4.4 or later) | yes |
+| Sharded cluster (MongoDB 4.4 or later) | yes, not tested |
 | Standalone server | no: every change is stored at once, as before 6.0.15. The site works; Setup > System information and `./console exp:system:info` say "The database runs without transactions" |
 | FerretDB, Amazon DocumentDB, Azure Cosmos DB | no; `[MongoWireSettings] Transactions=enabled` uses them where the server offers them, which is not tested |
 

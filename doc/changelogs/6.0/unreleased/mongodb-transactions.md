@@ -2,9 +2,9 @@
 
 ### Added
 
-- Added: On a MongoDB replica set (one of a single member is enough) or a sharded cluster, MongoDB 4.4 or later, `begin()`,
-  `commit()` and `rollback()` are real transactions. They did nothing before, so an interrupted publication left half saved
-  content. A standalone server keeps storing every change at once; the setup, Setup > System information and
+- Added: **Transactions on MongoDB, only on a replica set (one member is enough) and from MongoDB 4.4.** `begin()`,
+  `commit()` and `rollback()` are real there. They did nothing before, so an interrupted publication left half saved
+  content. A sharded cluster uses them too, which is not tested. A standalone server keeps storing every change at once; the setup, Setup > System information and
   `./console exp:system:info` say so. `[MongoWireSettings] Transactions` in `site.ini` switches them off. FerretDB, Amazon
   DocumentDB and Azure Cosmos DB do not use them.
 - Added: How an administrator changes a standalone server into a replica set of one member: take a backup, set

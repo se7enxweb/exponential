@@ -40,9 +40,12 @@ umzieht. Quellen: [MongoDB als Datenbank](../../funktionen/6.0/mongodb-datenbank
 Exponential speichert Inhalte in vielen Schritten zwischen `begin()` und `commit()`. Seit 6.0.15 sind das echte
 MongoDB-Transaktionen, wo der Server sie hat: Eine unterbrochene oder abgelehnte Veröffentlichung hinterlässt nichts.
 
+**Transaktionen gibt es nur auf einem Replica Set (ein Mitglied genügt) und ab MongoDB 4.4.**
+
 | Server | Transaktionen |
 |---|---|
-| Replica Set, eines mit einem einzigen Mitglied genügt; Sharded Cluster (MongoDB 4.4 oder neuer) | ja |
+| Replica Set, ein Mitglied genügt (MongoDB 4.4 oder neuer) | ja |
+| Sharded Cluster (MongoDB 4.4 oder neuer) | ja, nicht getestet |
 | Einzelner Server (standalone) | nein: Jede Änderung wird sofort gespeichert, wie vor 6.0.15. Die Website funktioniert; Setup > Systeminformationen und `./console exp:system:info` melden, dass die Datenbank ohne Transaktionen läuft |
 | FerretDB, Amazon DocumentDB, Azure Cosmos DB | nein; `[MongoWireSettings] Transactions=enabled` nutzt sie, wo der Server sie anbietet, was nicht getestet ist |
 
