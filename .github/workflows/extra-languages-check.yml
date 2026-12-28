@@ -10,6 +10,8 @@ permissions:
 
 env:
   CI_COMPOSER_FILE: composer.ci.json
+  # Composer takes the version of the root package from the branch; the extensions ask for main
+  COMPOSER_ROOT_VERSION: dev-main
 
 jobs:
   phpstan:
@@ -93,6 +95,7 @@ jobs:
           coverage: none
           tools: composer:v2
       - name: Install dependencies
+        id: install
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
           php -r '$f = getenv("CI_COMPOSER_FILE"); $d = json_decode(file_get_contents($f), true); $d["require-dev"]["phpunit/phpunit"] = "^11.5"; $d["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; $d["require"]["symfony/yaml"] = "^5.4 || ^6.4 || ^7.0"; file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'
@@ -124,5 +127,9 @@ jobs:
           done
           exit $failed
       - name: Speed and query plans
-        if: always() && matrix.db != 'mongodb'
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && matrix.db != 'mongodb' }}
+        shell: bash # with pipefail
         run: php -d memory_limit=2G .github/languages_measure_run.php tests/bootstrap.php "$PWD" 50000 500 2>&1 | grep -v 'PHP Warning'
+      - name: What the old column of a workflow event holds
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: php .github/languages_event_probe.php
