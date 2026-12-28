@@ -5194,7 +5194,12 @@
         "Parking": "Parking is spelled the same in Bosnian",
         "RSS feed": "RSS feed is spelled the same in Bosnian",
         "Gluten": "Gluten is spelled the same in Bosnian",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Video": "spelled the same in Bosnian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Bosnian (an option of the custom tag library)",
+        "Plus": "spelled the same in Bosnian (an option of the custom tag library)",
+        "Minus": "spelled the same in Bosnian (an option of the custom tag library)",
+        "Laptop": "spelled the same in Bosnian (an option of the custom tag library)"
     },
     "dsb-DE": {
         "Cookie": "Lower Sorbian uses the loanword Cookie for a browser cookie (Mozilla dsb terminology)",
@@ -5528,7 +5533,9 @@
         "Risk": "Risk is spelled the same in Estonian",
         "Lemma": "Lemma is spelled the same in Estonian",
         "%minutes min": "min is the unit symbol",
-        "pp": "pp is spelled the same in Estonian"
+        "pp": "pp is spelled the same in Estonian",
+        "Video": "spelled the same in Estonian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Estonian (an option of the custom tag library)"
     },
     "gle-IE": {
         "GitHub Actions workflow": "the name of the GitHub product, kept in English",
@@ -6025,7 +6032,10 @@
         "VK video": "VK video is spelled the same in Latvian",
         "Wistia video": "Wistia video is spelled the same in Latvian",
         "Lemma": "Lemma is spelled the same in Latvian",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Audio": "spelled the same in Latvian (an option of the custom tag library)",
+        "Video": "spelled the same in Latvian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Latvian (an option of the custom tag library)"
     },
     "hun-HU": {
         "#levelIndex1:#levelIndex2": "format placeholders only",
@@ -6129,7 +6139,10 @@
         "Vimeo showcase": "Vimeo showcase is spelled the same in Hungarian",
         "vs.": "vs. is spelled the same in Hungarian",
         "Lemma": "Lemma is spelled the same in Hungarian",
-        "pp": "pp is spelled the same in Hungarian"
+        "pp": "pp is spelled the same in Hungarian",
+        "Ukulele": "spelled the same in Hungarian (an option of the custom tag library)",
+        "Laptop": "spelled the same in Hungarian (an option of the custom tag library)",
+        "Offline": "spelled the same in Hungarian (an option of the custom tag library)"
     },
     "mlt-MT": {
         "Cookie": "Maltese uses the English loanword \"cookie\" as the standard web term",
@@ -6586,7 +6599,17 @@
         "vs.": "vs. is spelled the same in Romanian",
         "Contact": "Contact is spelled the same in Romanian",
         "Material: %1": "Material is spelled the same in Romanian",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Audio": "spelled the same in Romanian (an option of the custom tag library)",
+        "Video": "spelled the same in Romanian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Romanian (an option of the custom tag library)",
+        "Vertical": "spelled the same in Romanian (an option of the custom tag library)",
+        "Plus": "spelled the same in Romanian (an option of the custom tag library)",
+        "Minus": "spelled the same in Romanian (an option of the custom tag library)",
+        "Pro": "spelled the same in Romanian (an option of the custom tag library)",
+        "Laptop": "spelled the same in Romanian (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Romanian (an option of the custom tag library)",
+        "Offline": "spelled the same in Romanian (an option of the custom tag library)"
     },
     "sqi-AL": {
         "#level1 - #level2": "format placeholders only",
@@ -6704,7 +6727,16 @@
         "Street View": "product name",
         "Microsoft Sway": "product name",
         "%minutes min": "min is the unit symbol",
-        "pp": "pp is spelled the same in Albanian"
+        "pp": "pp is spelled the same in Albanian",
+        "Neutral": "spelled the same in Albanian (an option of the custom tag library)",
+        "Audio": "spelled the same in Albanian (an option of the custom tag library)",
+        "Video": "spelled the same in Albanian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Albanian (an option of the custom tag library)",
+        "Horizontal": "spelled the same in Albanian (an option of the custom tag library)",
+        "Plus": "spelled the same in Albanian (an option of the custom tag library)",
+        "Minus": "spelled the same in Albanian (an option of the custom tag library)",
+        "Laptop": "spelled the same in Albanian (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Albanian (an option of the custom tag library)"
     },
     "slk-SK": {
         "#levelIndex1:#levelIndex2": "format placeholders only",
@@ -6860,7 +6892,11 @@
         "Hybrid": "Hybrid is spelled the same in Slovak",
         "Register": "Register is spelled the same in Slovak",
         "vs.": "vs. is spelled the same in Slovak",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Video": "spelled the same in Slovak (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Slovak (an option of the custom tag library)",
+        "Plus": "spelled the same in Slovak (an option of the custom tag library)",
+        "Offline": "spelled the same in Slovak (an option of the custom tag library)"
     },
     "slv-SI": {
         "Minify": "technical term kept in English",
@@ -6984,7 +7020,11 @@
         "Gluten": "Gluten is spelled the same in Slovenian",
         "Register": "Register is spelled the same in Slovenian",
         "Material: %1": "Material is spelled the same in Slovenian",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Video": "spelled the same in Slovenian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Slovenian (an option of the custom tag library)",
+        "Plus": "spelled the same in Slovenian (an option of the custom tag library)",
+        "Minus": "spelled the same in Slovenian (an option of the custom tag library)"
     },
     "jpn-JP": {
         "#level1 - #level2": "format placeholders only",
@@ -7639,7 +7679,9 @@
         "Material: %1": "Material is spelled the same in Catalan",
         "%minutes min": "min is the unit symbol",
         "pp": "pp is spelled the same in Catalan",
-        "%1 per %2 %3": "per is spelled the same in Catalan"
+        "%1 per %2 %3": "per is spelled the same in Catalan",
+        "Ukulele": "spelled the same in Catalan (an option of the custom tag library)",
+        "Vertical": "spelled the same in Catalan (an option of the custom tag library)"
     },
     "srp-RS": {
         "GitHub Actions workflow": "product name kept",
@@ -7967,7 +8009,12 @@
         "VK video": "VK video is spelled the same in Serbian",
         "Wistia video": "Wistia video is spelled the same in Serbian",
         "Gluten": "Gluten is spelled the same in Serbian",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Video": "spelled the same in Serbian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Serbian (an option of the custom tag library)",
+        "Plus": "spelled the same in Serbian (an option of the custom tag library)",
+        "Minus": "spelled the same in Serbian (an option of the custom tag library)",
+        "Laptop": "spelled the same in Serbian (an option of the custom tag library)"
     },
     "bul-BG": {
         "#level1 - #level2": "placeholders only",
@@ -11636,7 +11683,8 @@
         "Podcast": "Podcast is spelled the same in Vietnamese",
         "Microsoft Sway": "product name",
         "Capo %n": "Capo is spelled the same in Vietnamese",
-        "Gluten": "Gluten is spelled the same in Vietnamese"
+        "Gluten": "Gluten is spelled the same in Vietnamese",
+        "Video": "spelled the same in Vietnamese (an option of the custom tag library)"
     },
     "ind-ID": {
         "Cookie": "Indonesian uses the loanword cookie for browser cookies (Nama cookie)",
@@ -11856,7 +11904,15 @@
         "vs.": "vs. is spelled the same in Indonesian",
         "Deposit": "Deposit is spelled the same in Indonesian",
         "Median": "Median is spelled the same in Indonesian",
-        "%1 per %2 %3": "per is spelled the same in Indonesian"
+        "%1 per %2 %3": "per is spelled the same in Indonesian",
+        "Audio": "spelled the same in Indonesian (an option of the custom tag library)",
+        "Video": "spelled the same in Indonesian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Indonesian (an option of the custom tag library)",
+        "Horizontal": "spelled the same in Indonesian (an option of the custom tag library)",
+        "Plus": "spelled the same in Indonesian (an option of the custom tag library)",
+        "Minus": "spelled the same in Indonesian (an option of the custom tag library)",
+        "Laptop": "spelled the same in Indonesian (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Indonesian (an option of the custom tag library)"
     },
     "tha-TH": {
         "Minify": "technical term kept in English",
@@ -12685,7 +12741,13 @@
         "Lupin": "Lupin is spelled the same in Malay",
         "Gluten": "Gluten is spelled the same in Malay",
         "Median": "Median is spelled the same in Malay",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Neutral": "spelled the same in Malay (an option of the custom tag library)",
+        "Audio": "spelled the same in Malay (an option of the custom tag library)",
+        "Video": "spelled the same in Malay (an option of the custom tag library)",
+        "Serif": "spelled the same in Malay (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Malay (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Malay (an option of the custom tag library)"
     },
     "jav-ID": {
         "OK": "kept as in the guide (allowlisted)",
@@ -25908,7 +25970,11 @@
         "Circular": "Circular is spelled the same in Galician",
         "Material: %1": "Material is spelled the same in Galician",
         "%minutes min": "min is the unit symbol",
-        "pp": "pp is spelled the same in Galician"
+        "pp": "pp is spelled the same in Galician",
+        "Audio": "spelled the same in Galician (an option of the custom tag library)",
+        "Horizontal": "spelled the same in Galician (an option of the custom tag library)",
+        "Vertical": "spelled the same in Galician (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Galician (an option of the custom tag library)"
     },
     "eus-ES": {
         "iPhone": "product name",
@@ -26010,7 +26076,9 @@
         "Street View": "product name",
         "Microsoft Sway": "product name",
         "vs.": "vs. is spelled the same in Basque",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Plus": "spelled the same in Basque (an option of the custom tag library)",
+        "Minus": "spelled the same in Basque (an option of the custom tag library)"
     },
     "cym-GB": {
         "ID %id": "acronym and placeholder",

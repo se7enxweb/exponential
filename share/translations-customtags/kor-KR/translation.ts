@@ -13947,6 +13947,1550 @@
         <source>Rest</source>
         <translation>휴식</translation>
     </message>
+    <message>
+        <source>Acast</source>
+        <translation>Acast</translation>
+    </message>
+    <message>
+        <source>Alltrails</source>
+        <translation>AllTrails</translation>
+    </message>
+    <message>
+        <source>Api video</source>
+        <translation>api.video</translation>
+    </message>
+    <message>
+        <source>Apple music</source>
+        <translation>Apple Music</translation>
+    </message>
+    <message>
+        <source>Apple podcasts</source>
+        <translation>Apple Podcasts</translation>
+    </message>
+    <message>
+        <source>Arcgis</source>
+        <translation>ArcGIS</translation>
+    </message>
+    <message>
+        <source>Storymaps</source>
+        <translation>ArcGIS StoryMaps</translation>
+    </message>
+    <message>
+        <source>Art19</source>
+        <translation>ART19</translation>
+    </message>
+    <message>
+        <source>Asciinema</source>
+        <translation>asciinema</translation>
+    </message>
+    <message>
+        <source>Inline</source>
+        <translation>인라인</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>넓게</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>정사각형</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>세로 방향</translation>
+    </message>
+    <message>
+        <source>Audioboom</source>
+        <translation>Audioboom</translation>
+    </message>
+    <message>
+        <source>Audiomack</source>
+        <translation>Audiomack</translation>
+    </message>
+    <message>
+        <source>Audius</source>
+        <translation>Audius</translation>
+    </message>
+    <message>
+        <source>Ausha</source>
+        <translation>Ausha</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>중립</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>정보</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>은은하게</translation>
+    </message>
+    <message>
+        <source>Bandcamp</source>
+        <translation>Bandcamp</translation>
+    </message>
+    <message>
+        <source>Behance</source>
+        <translation>Behance</translation>
+    </message>
+    <message>
+        <source>Bilibili</source>
+        <translation>Bilibili</translation>
+    </message>
+    <message>
+        <source>Bluesky</source>
+        <translation>Bluesky</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>머리말</translation>
+    </message>
+    <message>
+        <source>Foreword</source>
+        <translation>추천사</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>서론</translation>
+    </message>
+    <message>
+        <source>Prologue</source>
+        <translation>프롤로그</translation>
+    </message>
+    <message>
+        <source>Epilogue</source>
+        <translation>에필로그</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>후기</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>결론</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>부록</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>감사의 말</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>헌사</translation>
+    </message>
+    <message>
+        <source>Colophon</source>
+        <translation>판권 페이지</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Box</translation>
+    </message>
+    <message>
+        <source>Brightcove</source>
+        <translation>Brightcove</translation>
+    </message>
+    <message>
+        <source>Bunny stream</source>
+        <translation>Bunny Stream</translation>
+    </message>
+    <message>
+        <source>Buzzsprout</source>
+        <translation>Buzzsprout</translation>
+    </message>
+    <message>
+        <source>Calameo</source>
+        <translation>Calameo</translation>
+    </message>
+    <message>
+        <source>Canva</source>
+        <translation>Canva</translation>
+    </message>
+    <message>
+        <source>Captivate</source>
+        <translation>Captivate</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>테두리 있음</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>입체감 있음</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>옅은 배경색</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>업데이트됨</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>이름 변경됨</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>공개</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>내부용</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>대외비</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>극비 사항</translation>
+    </message>
+    <message>
+        <source>Cloudflare stream</source>
+        <translation>Cloudflare Stream</translation>
+    </message>
+    <message>
+        <source>Cloudpano</source>
+        <translation>CloudPano</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>사이 간격을 두고 분산</translation>
+    </message>
+    <message>
+        <source>Coda</source>
+        <translation>Coda</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>단순</translation>
+    </message>
+    <message>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <source>Shell</source>
+        <translation>Shell</translation>
+    </message>
+    <message>
+        <source>Powershell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <source>Php</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Javascript</source>
+        <translation>JavaScript</translation>
+    </message>
+    <message>
+        <source>Typescript</source>
+        <translation>TypeScript</translation>
+    </message>
+    <message>
+        <source>Json</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Yaml</source>
+        <translation>YAML</translation>
+    </message>
+    <message>
+        <source>Ini</source>
+        <translation>INI</translation>
+    </message>
+    <message>
+        <source>Xml</source>
+        <translation>XML</translation>
+    </message>
+    <message>
+        <source>Html</source>
+        <translation>HTML</translation>
+    </message>
+    <message>
+        <source>Css</source>
+        <translation>CSS</translation>
+    </message>
+    <message>
+        <source>Sql</source>
+        <translation>SQL</translation>
+    </message>
+    <message>
+        <source>Python</source>
+        <translation>Python</translation>
+    </message>
+    <message>
+        <source>Ruby</source>
+        <translation>Ruby</translation>
+    </message>
+    <message>
+        <source>Go</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <source>Rust</source>
+        <translation>Rust</translation>
+    </message>
+    <message>
+        <source>Java</source>
+        <translation>Java</translation>
+    </message>
+    <message>
+        <source>Kotlin</source>
+        <translation>Kotlin</translation>
+    </message>
+    <message>
+        <source>Csharp</source>
+        <translation>C#</translation>
+    </message>
+    <message>
+        <source>Cpp</source>
+        <translation>C++</translation>
+    </message>
+    <message>
+        <source>Swift</source>
+        <translation>Swift</translation>
+    </message>
+    <message>
+        <source>Dockerfile</source>
+        <translation>Dockerfile</translation>
+    </message>
+    <message>
+        <source>Nginx</source>
+        <translation>nginx</translation>
+    </message>
+    <message>
+        <source>Apache</source>
+        <translation>Apache</translation>
+    </message>
+    <message>
+        <source>Diff</source>
+        <translation>Diff</translation>
+    </message>
+    <message>
+        <source>Markdown</source>
+        <translation>Markdown</translation>
+    </message>
+    <message>
+        <source>Twig</source>
+        <translation>Twig</translation>
+    </message>
+    <message>
+        <source>Smarty</source>
+        <translation>Smarty</translation>
+    </message>
+    <message>
+        <source>Codepen</source>
+        <translation>CodePen</translation>
+    </message>
+    <message>
+        <source>Codesandbox</source>
+        <translation>CodeSandbox</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>늘이기</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>둘</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>셋</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>넷</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>다섯</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>여섯</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>같게</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>시작 쪽 넓게</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>끝 쪽 넓게</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>4</source>
+        <translation>4</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>AI 생성</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>AI 지원</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>사람이 검토함</translation>
+    </message>
+    <message>
+        <source>H2</source>
+        <translation>H2</translation>
+    </message>
+    <message>
+        <source>H3</source>
+        <translation>H3</translation>
+    </message>
+    <message>
+        <source>H4</source>
+        <translation>H4</translation>
+    </message>
+    <message>
+        <source>H5</source>
+        <translation>H5</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>좁게</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>다음 위치</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>이전 위치</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>화면 높이</translation>
+    </message>
+    <message>
+        <source>Dailymotion</source>
+        <translation>Dailymotion</translation>
+    </message>
+    <message>
+        <source>Deezer</source>
+        <translation>Deezer</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>위아래로 배치</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>나란히</translation>
+    </message>
+    <message>
+        <source>Descript</source>
+        <translation>Descript</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>아주 크게</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>초대형</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>파선</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>점선</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>이중선</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>굵은 선</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>폐기됨</translation>
+    </message>
+    <message>
+        <source>Documentcloud</source>
+        <translation>DocumentCloud</translation>
+    </message>
+    <message>
+        <source>Diagrams net</source>
+        <translation>diagrams.net (draw.io)</translation>
+    </message>
+    <message>
+        <source>Edpuzzle</source>
+        <translation>Edpuzzle</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>마름모</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>로고 점</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>대체로 거짓</translation>
+    </message>
+    <message>
+        <source>Felt</source>
+        <translation>Felt</translation>
+    </message>
+    <message>
+        <source>Figma</source>
+        <translation>Figma</translation>
+    </message>
+    <message>
+        <source>Cc0</source>
+        <translation>CC0</translation>
+    </message>
+    <message>
+        <source>Cc by</source>
+        <translation>CC BY</translation>
+    </message>
+    <message>
+        <source>Cc by sa</source>
+        <translation>CC BY-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nd</source>
+        <translation>CC BY-ND</translation>
+    </message>
+    <message>
+        <source>Cc by nc</source>
+        <translation>CC BY-NC</translation>
+    </message>
+    <message>
+        <source>Cc by nc sa</source>
+        <translation>CC BY-NC-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nc nd</source>
+        <translation>CC BY-NC-ND</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>퍼블릭 도메인</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>저작권 보호</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>원본 크기</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>왼쪽</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>오른쪽</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>전체 너비</translation>
+    </message>
+    <message>
+        <source>Pdf</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>오디오</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>동영상</translation>
+    </message>
+    <message>
+        <source>Flickr</source>
+        <translation>Flickr</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>산세리프</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>세리프</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>고정폭</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>제목용 서체</translation>
+    </message>
+    <message>
+        <source>Freesound</source>
+        <translation>Freesound</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>표면색</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Genially</source>
+        <translation>Genially</translation>
+    </message>
+    <message>
+        <source>Geogebra</source>
+        <translation>GeoGebra</translation>
+    </message>
+    <message>
+        <source>Getty images</source>
+        <translation>Getty Images</translation>
+    </message>
+    <message>
+        <source>Giphy</source>
+        <translation>GIPHY</translation>
+    </message>
+    <message>
+        <source>Google docs</source>
+        <translation>Google Docs</translation>
+    </message>
+    <message>
+        <source>Google drive</source>
+        <translation>Google Drive</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive 폴더</translation>
+    </message>
+    <message>
+        <source>Google my maps</source>
+        <translation>Google My Maps</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>하나</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>권장</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>금지</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>주의</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>기타</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>베이스</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>우쿨렐레</translation>
+    </message>
+    <message>
+        <source>Gumlet</source>
+        <translation>Gumlet</translation>
+    </message>
+    <message>
+        <source>H5p</source>
+        <translation>H5P</translation>
+    </message>
+    <message>
+        <source>Heyzine</source>
+        <translation>Heyzine</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>체크 표시</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>번개</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>하트</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>방패</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>지구본</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>시계</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>나뭇잎</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>채팅</translation>
+    </message>
+    <message>
+        <source>Iheart</source>
+        <translation>iHeart</translation>
+    </message>
+    <message>
+        <source>Iiif</source>
+        <translation>IIIF</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>가로</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>세로</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>모두</translation>
+    </message>
+    <message>
+        <source>5</source>
+        <translation>5</translation>
+    </message>
+    <message>
+        <source>6</source>
+        <translation>6</translation>
+    </message>
+    <message>
+        <source>Masonry</source>
+        <translation>메이슨리</translation>
+    </message>
+    <message>
+        <source>Justified</source>
+        <translation>양쪽 맞춤 행</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>큰 것 하나, 작은 것 둘</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>작은 것 둘, 큰 것 하나</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>큰 것 하나, 작은 것 셋</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>같은 크기 넷</translation>
+    </message>
+    <message>
+        <source>Imgur</source>
+        <translation>Imgur</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>점</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>세로줄</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>빗금</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>글머리 기호</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>줄표</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>클릭</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>두 번 클릭</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>오른쪽 클릭</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>탭</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>길게 누르기</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>밀기</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>끌기</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>스크롤</translation>
+    </message>
+    <message>
+        <source>Instagram</source>
+        <translation>Instagram</translation>
+    </message>
+    <message>
+        <source>Internet archive</source>
+        <translation>Internet Archive</translation>
+    </message>
+    <message>
+        <source>Issuu</source>
+        <translation>Issuu</translation>
+    </message>
+    <message>
+        <source>Jsbin</source>
+        <translation>JS Bin</translation>
+    </message>
+    <message>
+        <source>Jsfiddle</source>
+        <translation>JSFiddle</translation>
+    </message>
+    <message>
+        <source>Jwplayer</source>
+        <translation>JW Player</translation>
+    </message>
+    <message>
+        <source>Kaltura</source>
+        <translation>Kaltura</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kick</translation>
+    </message>
+    <message>
+        <source>Kinescope</source>
+        <translation>Kinescope</translation>
+    </message>
+    <message>
+        <source>Komoot</source>
+        <translation>komoot</translation>
+    </message>
+    <message>
+        <source>Kuula</source>
+        <translation>Kuula</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>자동</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>왼쪽에서 오른쪽</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>오른쪽에서 왼쪽</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>이 언어로만 제공</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>기계 번역됨</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>오래된 번역</translation>
+    </message>
+    <message>
+        <source>Learningapps</source>
+        <translation>LearningApps</translation>
+    </message>
+    <message>
+        <source>Libsyn</source>
+        <translation>Libsyn</translation>
+    </message>
+    <message>
+        <source>Linkedin</source>
+        <translation>LinkedIn</translation>
+    </message>
+    <message>
+        <source>8</source>
+        <translation>8</translation>
+    </message>
+    <message>
+        <source>Loom</source>
+        <translation>Loom</translation>
+    </message>
+    <message>
+        <source>Lucid</source>
+        <translation>Lucid</translation>
+    </message>
+    <message>
+        <source>Luma</source>
+        <translation>Luma</translation>
+    </message>
+    <message>
+        <source>Openstreetmap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Google maps</source>
+        <translation>Google Maps</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>자동차</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>도보</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>자전거</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>대중교통</translation>
+    </message>
+    <message>
+        <source>Mapillary</source>
+        <translation>Mapillary</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>엑스 표시</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>화살표</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>더하기</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>빼기</translation>
+    </message>
+    <message>
+        <source>Mastodon</source>
+        <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>Matterport</source>
+        <translation>Matterport</translation>
+    </message>
+    <message>
+        <source>Megaphone</source>
+        <translation>Megaphone</translation>
+    </message>
+    <message>
+        <source>Miro</source>
+        <translation>Miro</translation>
+    </message>
+    <message>
+        <source>Mixcloud</source>
+        <translation>Mixcloud</translation>
+    </message>
+    <message>
+        <source>Momento360</source>
+        <translation>Momento360</translation>
+    </message>
+    <message>
+        <source>Mux</source>
+        <translation>Mux</translation>
+    </message>
+    <message>
+        <source>Niconico</source>
+        <translation>Niconico</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>법률 문서식</translation>
+    </message>
+    <message>
+        <source>Odysee</source>
+        <translation>Odysee</translation>
+    </message>
+    <message>
+        <source>Ok ru</source>
+        <translation>OK.ru</translation>
+    </message>
+    <message>
+        <source>Omny</source>
+        <translation>Omny Studio</translation>
+    </message>
+    <message>
+        <source>Onedrive</source>
+        <translation>OneDrive</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>인쇄 제외</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>웹 전용</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>이메일 전용</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>인쇄 전용</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>이메일 제외</translation>
+    </message>
+    <message>
+        <source>P3d</source>
+        <translation>p3d.in</translation>
+    </message>
+    <message>
+        <source>P5js</source>
+        <translation>p5.js</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>첫 줄 들여쓰기</translation>
+    </message>
+    <message>
+        <source>Hanging</source>
+        <translation>내어쓰기</translation>
+    </message>
+    <message>
+        <source>Peertube</source>
+        <translation>PeerTube</translation>
+    </message>
+    <message>
+        <source>Phet</source>
+        <translation>PhET</translation>
+    </message>
+    <message>
+        <source>Piktochart</source>
+        <translation>Piktochart</translation>
+    </message>
+    <message>
+        <source>Pinterest</source>
+        <translation>Pinterest</translation>
+    </message>
+    <message>
+        <source>Pitch</source>
+        <translation>Pitch</translation>
+    </message>
+    <message>
+        <source>Pixelfed</source>
+        <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Podbean</source>
+        <translation>Podbean</translation>
+    </message>
+    <message>
+        <source>Polycam</source>
+        <translation>Polycam</translation>
+    </message>
+    <message>
+        <source>Prezi</source>
+        <translation>Prezi</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>장점</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>단점</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>순조로움</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>위험</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>차질</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>오름차순</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>내림차순</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>여덟</translation>
+    </message>
+    <message>
+        <source>Redcircle</source>
+        <translation>RedCircle</translation>
+    </message>
+    <message>
+        <source>Reddit</source>
+        <translation>Reddit</translation>
+    </message>
+    <message>
+        <source>Replit</source>
+        <translation>Replit</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>필수</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>권장</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>선택</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>작은 화면만</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>큰 화면만</translation>
+    </message>
+    <message>
+        <source>Ridewithgps</source>
+        <translation>Ride with GPS</translation>
+    </message>
+    <message>
+        <source>Roundme</source>
+        <translation>Roundme</translation>
+    </message>
+    <message>
+        <source>Rss com</source>
+        <translation>RSS.com</translation>
+    </message>
+    <message>
+        <source>Rumble</source>
+        <translation>Rumble</translation>
+    </message>
+    <message>
+        <source>Rutube</source>
+        <translation>Rutube</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>알림</translation>
+    </message>
+    <message>
+        <source>Scratch</source>
+        <translation>Scratch</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>브라우저</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>휴대폰</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>태블릿</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>노트북</translation>
+    </message>
+    <message>
+        <source>Scribd</source>
+        <translation>Scribd</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>서서히 나타나기</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>떠오르기</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>별표 세 개</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>삼각형으로 놓은 별표 세 개</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>꽃잎 장식</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>쉼표</translation>
+    </message>
+    <message>
+        <source>Shadertoy</source>
+        <translation>Shadertoy</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>물결</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>경사</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>곡선</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>지그재그</translation>
+    </message>
+    <message>
+        <source>Simplecast</source>
+        <translation>Simplecast</translation>
+    </message>
+    <message>
+        <source>Sketchfab</source>
+        <translation>Sketchfab</translation>
+    </message>
+    <message>
+        <source>Slideshare</source>
+        <translation>SlideShare</translation>
+    </message>
+    <message>
+        <source>Soundcloud</source>
+        <translation>SoundCloud</translation>
+    </message>
+    <message>
+        <source>Speakerdeck</source>
+        <translation>Speaker Deck</translation>
+    </message>
+    <message>
+        <source>Spline</source>
+        <translation>Spline</translation>
+    </message>
+    <message>
+        <source>Spotify</source>
+        <translation>Spotify</translation>
+    </message>
+    <message>
+        <source>Spreaker</source>
+        <translation>Spreaker</translation>
+    </message>
+    <message>
+        <source>Sproutvideo</source>
+        <translation>SproutVideo</translation>
+    </message>
+    <message>
+        <source>Stackblitz</source>
+        <translation>StackBlitz</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>알 수 없음</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>자리 비움</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>다른 용무 중</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>오프라인</translation>
+    </message>
+    <message>
+        <source>Streamable</source>
+        <translation>Streamable</translation>
+    </message>
+    <message>
+        <source>Streamyard</source>
+        <translation>StreamYard</translation>
+    </message>
+    <message>
+        <source>Sway</source>
+        <translation>Sway</translation>
+    </message>
+    <message>
+        <source>Synthesia</source>
+        <translation>Synthesia</translation>
+    </message>
+    <message>
+        <source>Ted</source>
+        <translation>TED</translation>
+    </message>
+    <message>
+        <source>Tella</source>
+        <translation>Tella</translation>
+    </message>
+    <message>
+        <source>Tenor</source>
+        <translation>Tenor</translation>
+    </message>
+    <message>
+        <source>Justify</source>
+        <translation>양쪽 맞춤</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>삽입됨</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>삭제됨</translation>
+    </message>
+    <message>
+        <source>Small caps</source>
+        <translation>작은 대문자</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>대문자</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>소문자</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>고정폭</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>산세리프</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>고정폭 숫자</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>보조 정리</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>따름정리</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>명제</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>추측</translation>
+    </message>
+    <message>
+        <source>Thinglink</source>
+        <translation>ThingLink</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation>Threads</translation>
+    </message>
+    <message>
+        <source>Tidal</source>
+        <translation>TIDAL</translation>
+    </message>
+    <message>
+        <source>Tiktok</source>
+        <translation>TikTok</translation>
+    </message>
+    <message>
+        <source>Tinkercad</source>
+        <translation>Tinkercad</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>상표(TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>등록 상표</translation>
+    </message>
+    <message>
+        <source>Transistor</source>
+        <translation>Transistor</translation>
+    </message>
+    <message>
+        <source>Trinket</source>
+        <translation>Trinket</translation>
+    </message>
+    <message>
+        <source>Tunein</source>
+        <translation>TuneIn</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch 채널</translation>
+    </message>
+    <message>
+        <source>Umap</source>
+        <translation>uMap</translation>
+    </message>
+    <message>
+        <source>Vectary</source>
+        <translation>Vectary</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>사용 중단 예정</translation>
+    </message>
+    <message>
+        <source>Videopress</source>
+        <translation>VideoPress</translation>
+    </message>
+    <message>
+        <source>Vidyard</source>
+        <translation>Vidyard</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo 이벤트</translation>
+    </message>
+    <message>
+        <source>7</source>
+        <translation>7</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>12</source>
+        <translation>12</translation>
+    </message>
+    <message>
+        <source>33</source>
+        <translation>33</translation>
+    </message>
+    <message>
+        <source>45</source>
+        <translation>45</translation>
+    </message>
+    <message>
+        <source>78</source>
+        <translation>78</translation>
+    </message>
+    <message>
+        <source>Visme</source>
+        <translation>Visme</translation>
+    </message>
+    <message>
+        <source>Vk video</source>
+        <translation>VK Video</translation>
+    </message>
+    <message>
+        <source>Vocaroo</source>
+        <translation>Vocaroo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>견본</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>무효</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>바람</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>기온</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>구름</translation>
+    </message>
+    <message>
+        <source>Whimsical</source>
+        <translation>Whimsical</translation>
+    </message>
+    <message>
+        <source>Wikiloc</source>
+        <translation>Wikiloc</translation>
+    </message>
+    <message>
+        <source>Wikimedia commons</source>
+        <translation>Wikimedia Commons</translation>
+    </message>
+    <message>
+        <source>Wistia</source>
+        <translation>Wistia</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube 재생목록</translation>
+    </message>
+    <message>
+        <source>Yumpu</source>
+        <translation>Yumpu</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

@@ -13947,6 +13947,1546 @@
         <source>Rest</source>
         <translation>Poilsis</translation>
     </message>
+    <message>
+        <source>Acast</source>
+        <translation>Acast</translation>
+    </message>
+    <message>
+        <source>Alltrails</source>
+        <translation>AllTrails</translation>
+    </message>
+    <message>
+        <source>Api video</source>
+        <translation>api.video</translation>
+    </message>
+    <message>
+        <source>Apple music</source>
+        <translation>Apple Music</translation>
+    </message>
+    <message>
+        <source>Apple podcasts</source>
+        <translation>Apple Podcasts</translation>
+    </message>
+    <message>
+        <source>Arcgis</source>
+        <translation>ArcGIS</translation>
+    </message>
+    <message>
+        <source>Storymaps</source>
+        <translation>ArcGIS StoryMaps</translation>
+    </message>
+    <message>
+        <source>Art19</source>
+        <translation>ART19</translation>
+    </message>
+    <message>
+        <source>Asciinema</source>
+        <translation>asciinema</translation>
+    </message>
+    <message>
+        <source>Inline</source>
+        <translation>Eilutėje</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Platus</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Kvadratas</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Stačias</translation>
+    </message>
+    <message>
+        <source>Audioboom</source>
+        <translation>Audioboom</translation>
+    </message>
+    <message>
+        <source>Audiomack</source>
+        <translation>Audiomack</translation>
+    </message>
+    <message>
+        <source>Audius</source>
+        <translation>Audius</translation>
+    </message>
+    <message>
+        <source>Ausha</source>
+        <translation>Ausha</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>Neutralus</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Informacija</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Švelnus</translation>
+    </message>
+    <message>
+        <source>Bandcamp</source>
+        <translation>Bandcamp</translation>
+    </message>
+    <message>
+        <source>Behance</source>
+        <translation>Behance</translation>
+    </message>
+    <message>
+        <source>Bilibili</source>
+        <translation>Bilibili</translation>
+    </message>
+    <message>
+        <source>Bluesky</source>
+        <translation>Bluesky</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>Pratarmė</translation>
+    </message>
+    <message>
+        <source>Foreword</source>
+        <translation>Įžanginis žodis</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>Įvadas</translation>
+    </message>
+    <message>
+        <source>Prologue</source>
+        <translation>Prologas</translation>
+    </message>
+    <message>
+        <source>Epilogue</source>
+        <translation>Epilogas</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>Baigiamasis žodis</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>Išvados</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>Priedas</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>Padėka</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>Dedikacija</translation>
+    </message>
+    <message>
+        <source>Colophon</source>
+        <translation>Kolofonas</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Box</translation>
+    </message>
+    <message>
+        <source>Brightcove</source>
+        <translation>Brightcove</translation>
+    </message>
+    <message>
+        <source>Bunny stream</source>
+        <translation>Bunny Stream</translation>
+    </message>
+    <message>
+        <source>Buzzsprout</source>
+        <translation>Buzzsprout</translation>
+    </message>
+    <message>
+        <source>Calameo</source>
+        <translation>Calameo</translation>
+    </message>
+    <message>
+        <source>Canva</source>
+        <translation>Canva</translation>
+    </message>
+    <message>
+        <source>Captivate</source>
+        <translation>Captivate</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>Su rėmeliu</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>Iškeltas</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>Tonuotas</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Atnaujinta</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Pervadinta</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Vieša</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Vidinė</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Konfidencialu</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Visiškai konfidencialu</translation>
+    </message>
+    <message>
+        <source>Cloudflare stream</source>
+        <translation>Cloudflare Stream</translation>
+    </message>
+    <message>
+        <source>Cloudpano</source>
+        <translation>CloudPano</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>Paskirstyta su tarpais</translation>
+    </message>
+    <message>
+        <source>Coda</source>
+        <translation>Coda</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Paprastas</translation>
+    </message>
+    <message>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <source>Shell</source>
+        <translation>Shell</translation>
+    </message>
+    <message>
+        <source>Powershell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <source>Php</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Javascript</source>
+        <translation>JavaScript</translation>
+    </message>
+    <message>
+        <source>Typescript</source>
+        <translation>TypeScript</translation>
+    </message>
+    <message>
+        <source>Json</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Yaml</source>
+        <translation>YAML</translation>
+    </message>
+    <message>
+        <source>Ini</source>
+        <translation>INI</translation>
+    </message>
+    <message>
+        <source>Xml</source>
+        <translation>XML</translation>
+    </message>
+    <message>
+        <source>Html</source>
+        <translation>HTML</translation>
+    </message>
+    <message>
+        <source>Css</source>
+        <translation>CSS</translation>
+    </message>
+    <message>
+        <source>Sql</source>
+        <translation>SQL</translation>
+    </message>
+    <message>
+        <source>Python</source>
+        <translation>Python</translation>
+    </message>
+    <message>
+        <source>Ruby</source>
+        <translation>Ruby</translation>
+    </message>
+    <message>
+        <source>Go</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <source>Rust</source>
+        <translation>Rust</translation>
+    </message>
+    <message>
+        <source>Java</source>
+        <translation>Java</translation>
+    </message>
+    <message>
+        <source>Kotlin</source>
+        <translation>Kotlin</translation>
+    </message>
+    <message>
+        <source>Csharp</source>
+        <translation>C#</translation>
+    </message>
+    <message>
+        <source>Cpp</source>
+        <translation>C++</translation>
+    </message>
+    <message>
+        <source>Swift</source>
+        <translation>Swift</translation>
+    </message>
+    <message>
+        <source>Dockerfile</source>
+        <translation>Dockerfile</translation>
+    </message>
+    <message>
+        <source>Nginx</source>
+        <translation>nginx</translation>
+    </message>
+    <message>
+        <source>Apache</source>
+        <translation>Apache</translation>
+    </message>
+    <message>
+        <source>Diff</source>
+        <translation>Diff</translation>
+    </message>
+    <message>
+        <source>Markdown</source>
+        <translation>Markdown</translation>
+    </message>
+    <message>
+        <source>Twig</source>
+        <translation>Twig</translation>
+    </message>
+    <message>
+        <source>Smarty</source>
+        <translation>Smarty</translation>
+    </message>
+    <message>
+        <source>Codepen</source>
+        <translation>CodePen</translation>
+    </message>
+    <message>
+        <source>Codesandbox</source>
+        <translation>CodeSandbox</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Ištempta</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>Du</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>Trys</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>Keturi</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>Penki</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>Šeši</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Vienodai</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>Platesnė pradžia</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>Platesnė pabaiga</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>4</source>
+        <translation>4</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>Sukurta DI</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>Sukurta padedant DI</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>Patikrinta žmogaus</translation>
+    </message>
+    <message>
+        <source>H2</source>
+        <translation>H2</translation>
+    </message>
+    <message>
+        <source>H3</source>
+        <translation>H3</translation>
+    </message>
+    <message>
+        <source>H4</source>
+        <translation>H4</translation>
+    </message>
+    <message>
+        <source>H5</source>
+        <translation>H5</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>Siauras</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Tęsinys</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Tęsinys iš</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Ekrano aukštis</translation>
+    </message>
+    <message>
+        <source>Dailymotion</source>
+        <translation>Dailymotion</translation>
+    </message>
+    <message>
+        <source>Deezer</source>
+        <translation>Deezer</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Vienas po kitu</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Greta</translation>
+    </message>
+    <message>
+        <source>Descript</source>
+        <translation>Descript</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>Labai didelis</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>Milžiniškas</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>Brūkšninė</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>Taškinė</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Dviguba</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>Stora</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Pasenęs</translation>
+    </message>
+    <message>
+        <source>Documentcloud</source>
+        <translation>DocumentCloud</translation>
+    </message>
+    <message>
+        <source>Diagrams net</source>
+        <translation>diagrams.net (draw.io)</translation>
+    </message>
+    <message>
+        <source>Edpuzzle</source>
+        <translation>Edpuzzle</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>Rombas</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>Logotipo taškas</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Daugiausia netiesa</translation>
+    </message>
+    <message>
+        <source>Felt</source>
+        <translation>Felt</translation>
+    </message>
+    <message>
+        <source>Figma</source>
+        <translation>Figma</translation>
+    </message>
+    <message>
+        <source>Cc0</source>
+        <translation>CC0</translation>
+    </message>
+    <message>
+        <source>Cc by</source>
+        <translation>CC BY</translation>
+    </message>
+    <message>
+        <source>Cc by sa</source>
+        <translation>CC BY-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nd</source>
+        <translation>CC BY-ND</translation>
+    </message>
+    <message>
+        <source>Cc by nc</source>
+        <translation>CC BY-NC</translation>
+    </message>
+    <message>
+        <source>Cc by nc sa</source>
+        <translation>CC BY-NC-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nc nd</source>
+        <translation>CC BY-NC-ND</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>Viešasis turtas</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>Saugoma autorių teisių</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>Originalus dydis</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Kairėje</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Dešinėje</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Visas plotis</translation>
+    </message>
+    <message>
+        <source>Pdf</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Garsas</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Vaizdo įrašas</translation>
+    </message>
+    <message>
+        <source>Flickr</source>
+        <translation>Flickr</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Be užkarpų</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>Su užkarpomis</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Vienodo pločio</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Antraščių šriftas</translation>
+    </message>
+    <message>
+        <source>Freesound</source>
+        <translation>Freesound</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>Paviršiaus spalva</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Genially</source>
+        <translation>Genially</translation>
+    </message>
+    <message>
+        <source>Geogebra</source>
+        <translation>GeoGebra</translation>
+    </message>
+    <message>
+        <source>Getty images</source>
+        <translation>Getty Images</translation>
+    </message>
+    <message>
+        <source>Giphy</source>
+        <translation>GIPHY</translation>
+    </message>
+    <message>
+        <source>Google docs</source>
+        <translation>Google Docs</translation>
+    </message>
+    <message>
+        <source>Google drive</source>
+        <translation>Google Drive</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive aplankas</translation>
+    </message>
+    <message>
+        <source>Google my maps</source>
+        <translation>Google My Maps</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>Vienas</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Darykite</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>Nedarykite</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Atsargiai</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>Gitara</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>Bosinė gitara</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>Ukulelė</translation>
+    </message>
+    <message>
+        <source>Gumlet</source>
+        <translation>Gumlet</translation>
+    </message>
+    <message>
+        <source>H5p</source>
+        <translation>H5P</translation>
+    </message>
+    <message>
+        <source>Heyzine</source>
+        <translation>Heyzine</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Varnelė</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>Žaibas</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>Širdis</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Skydas</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>Gaublys</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Laikrodis</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>Lapas</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Pokalbis</translation>
+    </message>
+    <message>
+        <source>Iheart</source>
+        <translation>iHeart</translation>
+    </message>
+    <message>
+        <source>Iiif</source>
+        <translation>IIIF</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>Horizontaliai</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>Vertikaliai</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Visi</translation>
+    </message>
+    <message>
+        <source>5</source>
+        <translation>5</translation>
+    </message>
+    <message>
+        <source>6</source>
+        <translation>6</translation>
+    </message>
+    <message>
+        <source>Masonry</source>
+        <translation>Mūras</translation>
+    </message>
+    <message>
+        <source>Justified</source>
+        <translation>Išlygintos eilutės</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>Vienas didelis, du maži</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>Du maži, vienas didelis</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>Vienas didelis, trys maži</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>Keturi vienodi</translation>
+    </message>
+    <message>
+        <source>Imgur</source>
+        <translation>Imgur</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Taškas</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Vertikalus brūkšnys</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>Pasvirasis brūkšnys</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>Sąrašo ženklelis</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Brūkšnys</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Spustelėkite</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>Dukart spustelėkite</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>Spustelėkite dešiniuoju mygtuku</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Bakstelėkite</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>Palaikykite paspaudę</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Perbraukite</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Vilkite</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Slinkite</translation>
+    </message>
+    <message>
+        <source>Instagram</source>
+        <translation>Instagram</translation>
+    </message>
+    <message>
+        <source>Internet archive</source>
+        <translation>Internet Archive</translation>
+    </message>
+    <message>
+        <source>Issuu</source>
+        <translation>Issuu</translation>
+    </message>
+    <message>
+        <source>Jsbin</source>
+        <translation>JS Bin</translation>
+    </message>
+    <message>
+        <source>Jsfiddle</source>
+        <translation>JSFiddle</translation>
+    </message>
+    <message>
+        <source>Jwplayer</source>
+        <translation>JW Player</translation>
+    </message>
+    <message>
+        <source>Kaltura</source>
+        <translation>Kaltura</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kick</translation>
+    </message>
+    <message>
+        <source>Kinescope</source>
+        <translation>Kinescope</translation>
+    </message>
+    <message>
+        <source>Komoot</source>
+        <translation>komoot</translation>
+    </message>
+    <message>
+        <source>Kuula</source>
+        <translation>Kuula</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Automatiškai</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>Iš kairės į dešinę</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>Iš dešinės į kairę</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>Tik šia kalba</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>Išversta automatiškai</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>Pasenęs vertimas</translation>
+    </message>
+    <message>
+        <source>Learningapps</source>
+        <translation>LearningApps</translation>
+    </message>
+    <message>
+        <source>Libsyn</source>
+        <translation>Libsyn</translation>
+    </message>
+    <message>
+        <source>Linkedin</source>
+        <translation>LinkedIn</translation>
+    </message>
+    <message>
+        <source>8</source>
+        <translation>8</translation>
+    </message>
+    <message>
+        <source>Loom</source>
+        <translation>Loom</translation>
+    </message>
+    <message>
+        <source>Lucid</source>
+        <translation>Lucid</translation>
+    </message>
+    <message>
+        <source>Luma</source>
+        <translation>Luma</translation>
+    </message>
+    <message>
+        <source>Openstreetmap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Google maps</source>
+        <translation>Google Maps</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>Automobiliu</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>Pėsčiomis</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>Dviračiu</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>Viešuoju transportu</translation>
+    </message>
+    <message>
+        <source>Mapillary</source>
+        <translation>Mapillary</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Kryželis</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Rodyklė</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Pliusas</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>Minusas</translation>
+    </message>
+    <message>
+        <source>Mastodon</source>
+        <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>Matterport</source>
+        <translation>Matterport</translation>
+    </message>
+    <message>
+        <source>Megaphone</source>
+        <translation>Megaphone</translation>
+    </message>
+    <message>
+        <source>Miro</source>
+        <translation>Miro</translation>
+    </message>
+    <message>
+        <source>Mixcloud</source>
+        <translation>Mixcloud</translation>
+    </message>
+    <message>
+        <source>Momento360</source>
+        <translation>Momento360</translation>
+    </message>
+    <message>
+        <source>Mux</source>
+        <translation>Mux</translation>
+    </message>
+    <message>
+        <source>Niconico</source>
+        <translation>Niconico</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Teisinis</translation>
+    </message>
+    <message>
+        <source>Odysee</source>
+        <translation>Odysee</translation>
+    </message>
+    <message>
+        <source>Ok ru</source>
+        <translation>OK.ru</translation>
+    </message>
+    <message>
+        <source>Omny</source>
+        <translation>Omny Studio</translation>
+    </message>
+    <message>
+        <source>Onedrive</source>
+        <translation>OneDrive</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>Ne spausdinant</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>Tik žiniatinklyje</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>Tik el. laiške</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>Tik spausdinant</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>Ne el. laiške</translation>
+    </message>
+    <message>
+        <source>P3d</source>
+        <translation>p3d.in</translation>
+    </message>
+    <message>
+        <source>P5js</source>
+        <translation>p5.js</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>Pirmoji eilutė</translation>
+    </message>
+    <message>
+        <source>Peertube</source>
+        <translation>PeerTube</translation>
+    </message>
+    <message>
+        <source>Phet</source>
+        <translation>PhET</translation>
+    </message>
+    <message>
+        <source>Piktochart</source>
+        <translation>Piktochart</translation>
+    </message>
+    <message>
+        <source>Pinterest</source>
+        <translation>Pinterest</translation>
+    </message>
+    <message>
+        <source>Pitch</source>
+        <translation>Pitch</translation>
+    </message>
+    <message>
+        <source>Pixelfed</source>
+        <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Podbean</source>
+        <translation>Podbean</translation>
+    </message>
+    <message>
+        <source>Polycam</source>
+        <translation>Polycam</translation>
+    </message>
+    <message>
+        <source>Prezi</source>
+        <translation>Prezi</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Privalumas</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>Trūkumas</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Pagal planą</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Gresia rizika</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Nukrypta nuo plano</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Didėjimo tvarka</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Mažėjimo tvarka</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>Aštuoni</translation>
+    </message>
+    <message>
+        <source>Redcircle</source>
+        <translation>RedCircle</translation>
+    </message>
+    <message>
+        <source>Reddit</source>
+        <translation>Reddit</translation>
+    </message>
+    <message>
+        <source>Replit</source>
+        <translation>Replit</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>Privalo</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>Turėtų</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>Gali</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>Tik mažuose ekranuose</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>Tik dideliuose ekranuose</translation>
+    </message>
+    <message>
+        <source>Ridewithgps</source>
+        <translation>Ride with GPS</translation>
+    </message>
+    <message>
+        <source>Roundme</source>
+        <translation>Roundme</translation>
+    </message>
+    <message>
+        <source>Rss com</source>
+        <translation>RSS.com</translation>
+    </message>
+    <message>
+        <source>Rumble</source>
+        <translation>Rumble</translation>
+    </message>
+    <message>
+        <source>Rutube</source>
+        <translation>Rutube</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>Dėmesio</translation>
+    </message>
+    <message>
+        <source>Scratch</source>
+        <translation>Scratch</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>Naršyklė</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>Telefonas</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Planšetė</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Nešiojamasis kompiuteris</translation>
+    </message>
+    <message>
+        <source>Scribd</source>
+        <translation>Scribd</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>Laipsniškas atsiradimas</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>Kilimas</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>Trys žvaigždutės</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>Trys žvaigždutės trikampiu</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>Augalinis ornamentas</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>Kablelis</translation>
+    </message>
+    <message>
+        <source>Shadertoy</source>
+        <translation>Shadertoy</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Banga</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>Nuolydis</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Kreivė</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Zigzagas</translation>
+    </message>
+    <message>
+        <source>Simplecast</source>
+        <translation>Simplecast</translation>
+    </message>
+    <message>
+        <source>Sketchfab</source>
+        <translation>Sketchfab</translation>
+    </message>
+    <message>
+        <source>Slideshare</source>
+        <translation>SlideShare</translation>
+    </message>
+    <message>
+        <source>Soundcloud</source>
+        <translation>SoundCloud</translation>
+    </message>
+    <message>
+        <source>Speakerdeck</source>
+        <translation>Speaker Deck</translation>
+    </message>
+    <message>
+        <source>Spline</source>
+        <translation>Spline</translation>
+    </message>
+    <message>
+        <source>Spotify</source>
+        <translation>Spotify</translation>
+    </message>
+    <message>
+        <source>Spreaker</source>
+        <translation>Spreaker</translation>
+    </message>
+    <message>
+        <source>Sproutvideo</source>
+        <translation>SproutVideo</translation>
+    </message>
+    <message>
+        <source>Stackblitz</source>
+        <translation>StackBlitz</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nežinoma</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Pasitraukęs</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>Užsiėmęs</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Neprisijungęs</translation>
+    </message>
+    <message>
+        <source>Streamable</source>
+        <translation>Streamable</translation>
+    </message>
+    <message>
+        <source>Streamyard</source>
+        <translation>StreamYard</translation>
+    </message>
+    <message>
+        <source>Sway</source>
+        <translation>Sway</translation>
+    </message>
+    <message>
+        <source>Synthesia</source>
+        <translation>Synthesia</translation>
+    </message>
+    <message>
+        <source>Ted</source>
+        <translation>TED</translation>
+    </message>
+    <message>
+        <source>Tella</source>
+        <translation>Tella</translation>
+    </message>
+    <message>
+        <source>Tenor</source>
+        <translation>Tenor</translation>
+    </message>
+    <message>
+        <source>Justify</source>
+        <translation>Abipusė lygiuotė</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>Įterpta</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Ištrinta</translation>
+    </message>
+    <message>
+        <source>Small caps</source>
+        <translation>Kapitelis</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Didžiosios raidės</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Mažosios raidės</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>Vienodo pločio</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>Be užkarpų</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>Vienodo pločio skaitmenys</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>Lema</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Išvada</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Teiginys</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Hipotezė</translation>
+    </message>
+    <message>
+        <source>Thinglink</source>
+        <translation>ThingLink</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation>Threads</translation>
+    </message>
+    <message>
+        <source>Tidal</source>
+        <translation>TIDAL</translation>
+    </message>
+    <message>
+        <source>Tiktok</source>
+        <translation>TikTok</translation>
+    </message>
+    <message>
+        <source>Tinkercad</source>
+        <translation>Tinkercad</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>Prekės ženklas (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>Registruotasis prekės ženklas</translation>
+    </message>
+    <message>
+        <source>Transistor</source>
+        <translation>Transistor</translation>
+    </message>
+    <message>
+        <source>Trinket</source>
+        <translation>Trinket</translation>
+    </message>
+    <message>
+        <source>Tunein</source>
+        <translation>TuneIn</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch kanalas</translation>
+    </message>
+    <message>
+        <source>Umap</source>
+        <translation>uMap</translation>
+    </message>
+    <message>
+        <source>Vectary</source>
+        <translation>Vectary</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>Nebenaudotinas</translation>
+    </message>
+    <message>
+        <source>Videopress</source>
+        <translation>VideoPress</translation>
+    </message>
+    <message>
+        <source>Vidyard</source>
+        <translation>Vidyard</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo renginys</translation>
+    </message>
+    <message>
+        <source>7</source>
+        <translation>7</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>12</source>
+        <translation>12</translation>
+    </message>
+    <message>
+        <source>33</source>
+        <translation>33</translation>
+    </message>
+    <message>
+        <source>45</source>
+        <translation>45</translation>
+    </message>
+    <message>
+        <source>78</source>
+        <translation>78</translation>
+    </message>
+    <message>
+        <source>Visme</source>
+        <translation>Visme</translation>
+    </message>
+    <message>
+        <source>Vk video</source>
+        <translation>VK Video</translation>
+    </message>
+    <message>
+        <source>Vocaroo</source>
+        <translation>Vocaroo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Pavyzdys</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Negalioja</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>Vėjas</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>Temperatūra</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>Debesys</translation>
+    </message>
+    <message>
+        <source>Whimsical</source>
+        <translation>Whimsical</translation>
+    </message>
+    <message>
+        <source>Wikiloc</source>
+        <translation>Wikiloc</translation>
+    </message>
+    <message>
+        <source>Wikimedia commons</source>
+        <translation>Wikimedia Commons</translation>
+    </message>
+    <message>
+        <source>Wistia</source>
+        <translation>Wistia</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube grojaraštis</translation>
+    </message>
+    <message>
+        <source>Yumpu</source>
+        <translation>Yumpu</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>
