@@ -15,7 +15,7 @@ was die Bibliothek ist: [Die Custom-Tag-Bibliothek](../funktionen/6.0/custom-tag
 | [Raster](grid.md) (`grid`) | layout | Ein responsives Raster, das so viele Zellen in eine Reihe setzt, wie die Breite erlaubt. |
 | [Rasterzelle](grid_cell.md) (`grid_cell`) | layout | Eine Zelle eines Rasters, die mehrere Spalten oder Zeilen überspannen kann. |
 | [Stapel](stack.md) (`stack`) | layout | Blöcke untereinander mit gleichmäßigem Abstand. |
-| [Gruppe](cluster.md) (`cluster`) | layout | Kleine Elemente in einer Reihe, die bei Platzmangel in die nächste Zeile umbrechen. |
+| [Reihe mit Umbruch](cluster.md) (`cluster`) | layout | Kleine Elemente in einer Reihe, die bei Platzmangel in die nächste Zeile umbrechen. |
 | [Umschalter-Reihe](switcher.md) (`switcher`) | layout | Gleich breite Teile in einer Reihe, die unter einer gewählten Breite in eine Spalte wechseln. |
 | [Layout mit Seitenleiste](sidebar_layout.md) (`sidebar_layout`) | layout | Ein schmaler Seitenteil neben einem breiten Hauptteil; der erste Block darin ist der Seitenteil. |
 | [Medienobjekt](media_object.md) (`media_object`) | layout | Ein Bild oder Symbol neben einem Textblock; der erste Block darin ist der Medienteil. |

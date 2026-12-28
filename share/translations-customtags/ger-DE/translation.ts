@@ -6127,7 +6127,7 @@
     </message>
     <message>
         <source>Cluster</source>
-        <translation>Gruppe</translation>
+        <translation>Reihe mit Umbruch</translation>
     </message>
     <message>
         <source>Small items in a row that wrap onto the next line when space runs out.</source>
