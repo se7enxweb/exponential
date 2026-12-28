@@ -2909,11 +2909,13 @@
     "share/db_schema.dba": [
       "tests/tests/kernel/classes/migration/expMigrationRecordTest.php",
       "tests/tests/kernel/classes/updatesql/KernelSchemaParityUpdateSqlTest.php",
-      "tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php"
+      "tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php",
+      "tests/tests/lib/ezdbschema/expGeneratedSchemaFilesTest.php"
     ],
     "kernel/sql/*/*schema.sql": [
       "tests/tests/kernel/classes/migration/expMigrationRecordTest.php",
-      "tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php"
+      "tests/tests/kernel/classes/upgrade/expUpgradeRegistryTest.php",
+      "tests/tests/lib/ezdbschema/expGeneratedSchemaFilesTest.php"
     ],
     "update/database/*/6.0/dbupdate-6.0.0-6.0.15.sql": [
       "tests/tests/kernel/classes/migration/expMigrationRecordTest.php",
