@@ -1094,6 +1094,51 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'gsw-CH' => array( 'present', false ), 'eng-US' => array( 'main', false ), 'ger-DE' => array( 'missing', false ), 'ita-IT' => array( 'missing', false ) ), $states );
     }
 
+    /** XC-30 the database copied with the schema commands (ezsqldumpschema, ezsqlinsertschema): nothing of these languages is lost */
+    public function testACopyOfTheDatabase()
+    {
+        $id = $this->create();
+        $this->translate( $id, 'gsw-CH', 'Grüezi' );
+        $swiss = (int)eZContentLanguage::fetchByLocale( 'gsw-CH' )->attribute( 'id' );
+        $this->insert( 'exp_class_translation', array( 'contentclass_id' => 90, 'contentclass_version' => 0, 'language_id' => $swiss, 'name' => 'Sytä' ) );
+        $this->insert( 'exp_state_translation', array( 'owner_type' => 1, 'owner_id' => 7, 'language_id' => $swiss, 'name' => 'Offe', 'description' => "Zwo\nZyyle" ) );
+        $this->insert( 'exp_urlalias', array( 'id' => 5, 'link' => 5, 'parent' => 0, 'text' => 'Lüüt', 'text_md5' => md5( 'lüüt' ), 'action' => 'eznode:9', 'action_type' => 'eznode',
+                                              'is_original' => 1, 'is_alias' => 0, 'alias_redirects' => 1, 'language_id' => $swiss ) );
+        $read = function ( $db ) {
+            $out = array();
+            foreach ( array_merge( array( 'exp_language', 'ezsite_data', 'ezcontentobject_name', 'ezcontentobject_attribute' ), expExtraLanguage::TABLES ) as $table )
+            {
+                $rows = array_map( function ( $row ) { ksort( $row ); return array_map( 'strval', $row ); }, $db->arrayQuery( "SELECT * FROM $table" ) );
+                sort( $rows );
+                $out[$table] = $rows;
+            }
+            return $out;
+        };
+        $file = 'var/tmp/expExtraLanguageContentTest-' . getmypid() . '.dba';
+        @mkdir( 'var/tmp', 0777, true );
+        try
+        {
+            $this->assertTrue( (bool)eZDbSchema::instance( $this->db )->writeArraySchemaFile( $file, array( 'schema' => true, 'data' => true ) ) );
+            $copied = eZDbSchema::read( $file, true );
+        }
+        finally
+        {
+            @unlink( $file );
+        }
+        $before = $read( $this->db );
+        foreach ( expExtraLanguage::TABLES as $table )
+            $this->assertNotEmpty( $before[$table], $table );
+
+        $target = new expExtraLanguageContentTestDB( array(
+            'server' => '', 'port' => '', 'user' => '', 'password' => '', 'database' => ':memory:',
+            'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
+            'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
+            'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
+        $schema = eZDbSchema::instance( array( 'type' => 'sqlite', 'instance' => $target, 'schema' => $copied['schema'], 'data' => $copied['data'] ) );
+        $this->assertTrue( $schema->insertSchema( array( 'schema' => true, 'data' => true ) ) );
+        $this->assertSame( $before, $read( $target ) );
+    }
+
     /** XC-10 */
     public function testWithoutExtraLanguagesTheTablesAreNotAsked()
     {
