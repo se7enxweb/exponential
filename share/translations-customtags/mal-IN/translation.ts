@@ -13947,6 +13947,1506 @@
         <source>Rest</source>
         <translation>വിശ്രമം</translation>
     </message>
+    <message>
+        <source>Acast</source>
+        <translation>Acast</translation>
+    </message>
+    <message>
+        <source>Alltrails</source>
+        <translation>AllTrails</translation>
+    </message>
+    <message>
+        <source>Api video</source>
+        <translation>api.video</translation>
+    </message>
+    <message>
+        <source>Apple music</source>
+        <translation>Apple Music</translation>
+    </message>
+    <message>
+        <source>Apple podcasts</source>
+        <translation>Apple Podcasts</translation>
+    </message>
+    <message>
+        <source>Arcgis</source>
+        <translation>ArcGIS</translation>
+    </message>
+    <message>
+        <source>Storymaps</source>
+        <translation>ArcGIS StoryMaps</translation>
+    </message>
+    <message>
+        <source>Art19</source>
+        <translation>ART19</translation>
+    </message>
+    <message>
+        <source>Asciinema</source>
+        <translation>asciinema</translation>
+    </message>
+    <message>
+        <source>Inline</source>
+        <translation>വരിക്കുള്ളിൽ</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>വീതിയുള്ളത്</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>ചതുരം</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>പോർട്രെയ്റ്റ്</translation>
+    </message>
+    <message>
+        <source>Audioboom</source>
+        <translation>Audioboom</translation>
+    </message>
+    <message>
+        <source>Audiomack</source>
+        <translation>Audiomack</translation>
+    </message>
+    <message>
+        <source>Audius</source>
+        <translation>Audius</translation>
+    </message>
+    <message>
+        <source>Ausha</source>
+        <translation>Ausha</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>നിഷ്പക്ഷം</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>വിവരം</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>മൃദു</translation>
+    </message>
+    <message>
+        <source>Bandcamp</source>
+        <translation>Bandcamp</translation>
+    </message>
+    <message>
+        <source>Behance</source>
+        <translation>Behance</translation>
+    </message>
+    <message>
+        <source>Bilibili</source>
+        <translation>Bilibili</translation>
+    </message>
+    <message>
+        <source>Bluesky</source>
+        <translation>Bluesky</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>മുഖവുര</translation>
+    </message>
+    <message>
+        <source>Foreword</source>
+        <translation>അവതാരിക</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>ആമുഖം</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>പിൻകുറിപ്പ്</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>ഉപസംഹാരം</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>അനുബന്ധം</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>കൃതജ്ഞത</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>സമർപ്പണം</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Box</translation>
+    </message>
+    <message>
+        <source>Brightcove</source>
+        <translation>Brightcove</translation>
+    </message>
+    <message>
+        <source>Bunny stream</source>
+        <translation>Bunny Stream</translation>
+    </message>
+    <message>
+        <source>Buzzsprout</source>
+        <translation>Buzzsprout</translation>
+    </message>
+    <message>
+        <source>Calameo</source>
+        <translation>Calameo</translation>
+    </message>
+    <message>
+        <source>Canva</source>
+        <translation>Canva</translation>
+    </message>
+    <message>
+        <source>Captivate</source>
+        <translation>Captivate</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>അതിരുള്ളത്</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>ഉയർന്നത്</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>നേരിയ നിറമുള്ളത്</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>അപ്ഡേറ്റ് ചെയ്തത്</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>പേരുമാറ്റിയത്</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>പൊതുവായത്</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>ആന്തരികം</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>രഹസ്യം</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>അതീവ രഹസ്യം</translation>
+    </message>
+    <message>
+        <source>Cloudflare stream</source>
+        <translation>Cloudflare Stream</translation>
+    </message>
+    <message>
+        <source>Cloudpano</source>
+        <translation>CloudPano</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>ഇടയിൽ തുല്യ അകലം</translation>
+    </message>
+    <message>
+        <source>Coda</source>
+        <translation>Coda</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>ലളിതം</translation>
+    </message>
+    <message>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <source>Shell</source>
+        <translation>Shell</translation>
+    </message>
+    <message>
+        <source>Powershell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <source>Php</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Javascript</source>
+        <translation>JavaScript</translation>
+    </message>
+    <message>
+        <source>Typescript</source>
+        <translation>TypeScript</translation>
+    </message>
+    <message>
+        <source>Json</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Yaml</source>
+        <translation>YAML</translation>
+    </message>
+    <message>
+        <source>Ini</source>
+        <translation>INI</translation>
+    </message>
+    <message>
+        <source>Xml</source>
+        <translation>XML</translation>
+    </message>
+    <message>
+        <source>Html</source>
+        <translation>HTML</translation>
+    </message>
+    <message>
+        <source>Css</source>
+        <translation>CSS</translation>
+    </message>
+    <message>
+        <source>Sql</source>
+        <translation>SQL</translation>
+    </message>
+    <message>
+        <source>Python</source>
+        <translation>Python</translation>
+    </message>
+    <message>
+        <source>Ruby</source>
+        <translation>Ruby</translation>
+    </message>
+    <message>
+        <source>Go</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <source>Rust</source>
+        <translation>Rust</translation>
+    </message>
+    <message>
+        <source>Java</source>
+        <translation>Java</translation>
+    </message>
+    <message>
+        <source>Kotlin</source>
+        <translation>Kotlin</translation>
+    </message>
+    <message>
+        <source>Csharp</source>
+        <translation>C#</translation>
+    </message>
+    <message>
+        <source>Cpp</source>
+        <translation>C++</translation>
+    </message>
+    <message>
+        <source>Swift</source>
+        <translation>Swift</translation>
+    </message>
+    <message>
+        <source>Dockerfile</source>
+        <translation>Dockerfile</translation>
+    </message>
+    <message>
+        <source>Nginx</source>
+        <translation>nginx</translation>
+    </message>
+    <message>
+        <source>Apache</source>
+        <translation>Apache</translation>
+    </message>
+    <message>
+        <source>Diff</source>
+        <translation>Diff</translation>
+    </message>
+    <message>
+        <source>Markdown</source>
+        <translation>Markdown</translation>
+    </message>
+    <message>
+        <source>Twig</source>
+        <translation>Twig</translation>
+    </message>
+    <message>
+        <source>Smarty</source>
+        <translation>Smarty</translation>
+    </message>
+    <message>
+        <source>Codepen</source>
+        <translation>CodePen</translation>
+    </message>
+    <message>
+        <source>Codesandbox</source>
+        <translation>CodeSandbox</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>വലിച്ചുനീട്ടിയത്</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>രണ്ട്</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>മൂന്ന്</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>നാല്</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>അഞ്ച്</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>ആറ്</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>തുല്യം</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>തുടക്കത്തിന് കൂടുതൽ വീതി</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>അവസാനത്തിന് കൂടുതൽ വീതി</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>4</source>
+        <translation>4</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>AI സൃഷ്ടിച്ചത്</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>AI സഹായത്തോടെ</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>മനുഷ്യർ പരിശോധിച്ചത്</translation>
+    </message>
+    <message>
+        <source>H2</source>
+        <translation>H2</translation>
+    </message>
+    <message>
+        <source>H3</source>
+        <translation>H3</translation>
+    </message>
+    <message>
+        <source>H4</source>
+        <translation>H4</translation>
+    </message>
+    <message>
+        <source>H5</source>
+        <translation>H5</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>ഇടുങ്ങിയത്</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>ഇവിടെ തുടരുന്നു</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>ഇവിടെ നിന്ന് തുടരുന്നു</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>സ്ക്രീനിന്റെ ഉയരം</translation>
+    </message>
+    <message>
+        <source>Dailymotion</source>
+        <translation>Dailymotion</translation>
+    </message>
+    <message>
+        <source>Deezer</source>
+        <translation>Deezer</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>ഒന്നിനു താഴെ ഒന്ന്</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>അടുത്തടുത്ത്</translation>
+    </message>
+    <message>
+        <source>Descript</source>
+        <translation>Descript</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>വളരെ വലുത്</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>ഭീമം</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>മുറിഞ്ഞ വര</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>കുത്തുകളുള്ള വര</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>ഇരട്ട വര</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>കട്ടിയുള്ള വര</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>കാലഹരണപ്പെട്ടത്</translation>
+    </message>
+    <message>
+        <source>Documentcloud</source>
+        <translation>DocumentCloud</translation>
+    </message>
+    <message>
+        <source>Diagrams net</source>
+        <translation>diagrams.net (draw.io)</translation>
+    </message>
+    <message>
+        <source>Edpuzzle</source>
+        <translation>Edpuzzle</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>ലോഗോയിലെ കുത്ത്</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>ഏറെക്കുറെ തെറ്റ്</translation>
+    </message>
+    <message>
+        <source>Felt</source>
+        <translation>Felt</translation>
+    </message>
+    <message>
+        <source>Figma</source>
+        <translation>Figma</translation>
+    </message>
+    <message>
+        <source>Cc0</source>
+        <translation>CC0</translation>
+    </message>
+    <message>
+        <source>Cc by</source>
+        <translation>CC BY</translation>
+    </message>
+    <message>
+        <source>Cc by sa</source>
+        <translation>CC BY-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nd</source>
+        <translation>CC BY-ND</translation>
+    </message>
+    <message>
+        <source>Cc by nc</source>
+        <translation>CC BY-NC</translation>
+    </message>
+    <message>
+        <source>Cc by nc sa</source>
+        <translation>CC BY-NC-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nc nd</source>
+        <translation>CC BY-NC-ND</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>പബ്ലിക് ഡൊമെയ്ൻ</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>പകർപ്പവകാശമുള്ളത്</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>യഥാർത്ഥ വലുപ്പം</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>ഇടത്</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>വലത്</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>പൂർണ്ണ വീതി</translation>
+    </message>
+    <message>
+        <source>Pdf</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>ഓഡിയോ</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>വീഡിയോ</translation>
+    </message>
+    <message>
+        <source>Flickr</source>
+        <translation>Flickr</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>സെരിഫ് ഇല്ലാത്തത്</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>സെരിഫ്</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>തുല്യ വീതി</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>തലക്കെട്ട് ഫോണ്ട്</translation>
+    </message>
+    <message>
+        <source>Freesound</source>
+        <translation>Freesound</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>പ്രതലത്തിന്റെ നിറം</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Genially</source>
+        <translation>Genially</translation>
+    </message>
+    <message>
+        <source>Geogebra</source>
+        <translation>GeoGebra</translation>
+    </message>
+    <message>
+        <source>Getty images</source>
+        <translation>Getty Images</translation>
+    </message>
+    <message>
+        <source>Giphy</source>
+        <translation>GIPHY</translation>
+    </message>
+    <message>
+        <source>Google docs</source>
+        <translation>Google Docs</translation>
+    </message>
+    <message>
+        <source>Google drive</source>
+        <translation>Google Drive</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive ഫോൾഡർ</translation>
+    </message>
+    <message>
+        <source>Google my maps</source>
+        <translation>Google My Maps</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>ഒന്ന്</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>ചെയ്യരുത്</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>ശ്രദ്ധിക്കുക</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>ഗിറ്റാർ</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>ബാസ്</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>യുകുലേലി</translation>
+    </message>
+    <message>
+        <source>Gumlet</source>
+        <translation>Gumlet</translation>
+    </message>
+    <message>
+        <source>H5p</source>
+        <translation>H5P</translation>
+    </message>
+    <message>
+        <source>Heyzine</source>
+        <translation>Heyzine</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ശരി അടയാളം</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>മിന്നൽ</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>ഹൃദയം</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>പരിച</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>ഭൂഗോളം</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>ഘടികാരം</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>ഇല</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ചാറ്റ്</translation>
+    </message>
+    <message>
+        <source>Iheart</source>
+        <translation>iHeart</translation>
+    </message>
+    <message>
+        <source>Iiif</source>
+        <translation>IIIF</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>തിരശ്ചീനം</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>ലംബം</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>എല്ലാം</translation>
+    </message>
+    <message>
+        <source>5</source>
+        <translation>5</translation>
+    </message>
+    <message>
+        <source>6</source>
+        <translation>6</translation>
+    </message>
+    <message>
+        <source>Masonry</source>
+        <translation>മേസൺറി</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>ഒന്ന് വലുത്, രണ്ട് ചെറുത്</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>രണ്ട് ചെറുത്, ഒന്ന് വലുത്</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>ഒന്ന് വലുത്, മൂന്ന് ചെറുത്</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>നാല് തുല്യം</translation>
+    </message>
+    <message>
+        <source>Imgur</source>
+        <translation>Imgur</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>കുത്ത്</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>ലംബ വര</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>ചരിഞ്ഞ വര</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>ബുള്ളറ്റ്</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>ഡാഷ്</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>ക്ലിക്ക് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>ഇരട്ട ക്ലിക്ക് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>വലത് ക്ലിക്ക് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>ടാപ്പ്</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>അമർത്തിപ്പിടിക്കുക</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>സ്വൈപ്പ് ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>വലിച്ചിടുക</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>സ്ക്രോൾ ചെയ്യുക</translation>
+    </message>
+    <message>
+        <source>Instagram</source>
+        <translation>Instagram</translation>
+    </message>
+    <message>
+        <source>Internet archive</source>
+        <translation>Internet Archive</translation>
+    </message>
+    <message>
+        <source>Issuu</source>
+        <translation>Issuu</translation>
+    </message>
+    <message>
+        <source>Jsbin</source>
+        <translation>JS Bin</translation>
+    </message>
+    <message>
+        <source>Jsfiddle</source>
+        <translation>JSFiddle</translation>
+    </message>
+    <message>
+        <source>Jwplayer</source>
+        <translation>JW Player</translation>
+    </message>
+    <message>
+        <source>Kaltura</source>
+        <translation>Kaltura</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kick</translation>
+    </message>
+    <message>
+        <source>Kinescope</source>
+        <translation>Kinescope</translation>
+    </message>
+    <message>
+        <source>Komoot</source>
+        <translation>komoot</translation>
+    </message>
+    <message>
+        <source>Kuula</source>
+        <translation>Kuula</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>സ്വയം</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>ഇടത്തുനിന്ന് വലത്തോട്ട്</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>വലത്തുനിന്ന് ഇടത്തോട്ട്</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>ഈ ഭാഷയിൽ മാത്രം</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>യന്ത്രവിവർത്തനം</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>പഴയ വിവർത്തനം</translation>
+    </message>
+    <message>
+        <source>Learningapps</source>
+        <translation>LearningApps</translation>
+    </message>
+    <message>
+        <source>Libsyn</source>
+        <translation>Libsyn</translation>
+    </message>
+    <message>
+        <source>Linkedin</source>
+        <translation>LinkedIn</translation>
+    </message>
+    <message>
+        <source>8</source>
+        <translation>8</translation>
+    </message>
+    <message>
+        <source>Loom</source>
+        <translation>Loom</translation>
+    </message>
+    <message>
+        <source>Lucid</source>
+        <translation>Lucid</translation>
+    </message>
+    <message>
+        <source>Luma</source>
+        <translation>Luma</translation>
+    </message>
+    <message>
+        <source>Openstreetmap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Google maps</source>
+        <translation>Google Maps</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>കാറിൽ</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>നടന്ന്</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>സൈക്കിളിൽ</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>പൊതുഗതാഗതം</translation>
+    </message>
+    <message>
+        <source>Mapillary</source>
+        <translation>Mapillary</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>ഗുണന ചിഹ്നം</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>അമ്പടയാളം</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>പ്ലസ്</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>മൈനസ്</translation>
+    </message>
+    <message>
+        <source>Mastodon</source>
+        <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>Matterport</source>
+        <translation>Matterport</translation>
+    </message>
+    <message>
+        <source>Megaphone</source>
+        <translation>Megaphone</translation>
+    </message>
+    <message>
+        <source>Miro</source>
+        <translation>Miro</translation>
+    </message>
+    <message>
+        <source>Mixcloud</source>
+        <translation>Mixcloud</translation>
+    </message>
+    <message>
+        <source>Momento360</source>
+        <translation>Momento360</translation>
+    </message>
+    <message>
+        <source>Mux</source>
+        <translation>Mux</translation>
+    </message>
+    <message>
+        <source>Niconico</source>
+        <translation>Niconico</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>നിയമപരം</translation>
+    </message>
+    <message>
+        <source>Odysee</source>
+        <translation>Odysee</translation>
+    </message>
+    <message>
+        <source>Ok ru</source>
+        <translation>OK.ru</translation>
+    </message>
+    <message>
+        <source>Omny</source>
+        <translation>Omny Studio</translation>
+    </message>
+    <message>
+        <source>Onedrive</source>
+        <translation>OneDrive</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>അച്ചടിയിൽ ഇല്ല</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>വെബിൽ മാത്രം</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>ഇമെയിലിൽ മാത്രം</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>അച്ചടിയിൽ മാത്രം</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>ഇമെയിലിൽ ഇല്ല</translation>
+    </message>
+    <message>
+        <source>P3d</source>
+        <translation>p3d.in</translation>
+    </message>
+    <message>
+        <source>P5js</source>
+        <translation>p5.js</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>ആദ്യ വരി</translation>
+    </message>
+    <message>
+        <source>Peertube</source>
+        <translation>PeerTube</translation>
+    </message>
+    <message>
+        <source>Phet</source>
+        <translation>PhET</translation>
+    </message>
+    <message>
+        <source>Piktochart</source>
+        <translation>Piktochart</translation>
+    </message>
+    <message>
+        <source>Pinterest</source>
+        <translation>Pinterest</translation>
+    </message>
+    <message>
+        <source>Pitch</source>
+        <translation>Pitch</translation>
+    </message>
+    <message>
+        <source>Pixelfed</source>
+        <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Podbean</source>
+        <translation>Podbean</translation>
+    </message>
+    <message>
+        <source>Polycam</source>
+        <translation>Polycam</translation>
+    </message>
+    <message>
+        <source>Prezi</source>
+        <translation>Prezi</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>ഗുണം</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>ദോഷം</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>ശരിയായ പാതയിൽ</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>അപകടസാധ്യതയിൽ</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>പാതതെറ്റി</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>ആരോഹണം</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>അവരോഹണം</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>എട്ട്</translation>
+    </message>
+    <message>
+        <source>Redcircle</source>
+        <translation>RedCircle</translation>
+    </message>
+    <message>
+        <source>Reddit</source>
+        <translation>Reddit</translation>
+    </message>
+    <message>
+        <source>Replit</source>
+        <translation>Replit</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>നിർബന്ധം</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>വേണം</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>ആകാം</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>ചെറിയ സ്ക്രീനുകൾ മാത്രം</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>വലിയ സ്ക്രീനുകൾ മാത്രം</translation>
+    </message>
+    <message>
+        <source>Ridewithgps</source>
+        <translation>Ride with GPS</translation>
+    </message>
+    <message>
+        <source>Roundme</source>
+        <translation>Roundme</translation>
+    </message>
+    <message>
+        <source>Rss com</source>
+        <translation>RSS.com</translation>
+    </message>
+    <message>
+        <source>Rumble</source>
+        <translation>Rumble</translation>
+    </message>
+    <message>
+        <source>Rutube</source>
+        <translation>Rutube</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>അറിയിപ്പ്</translation>
+    </message>
+    <message>
+        <source>Scratch</source>
+        <translation>Scratch</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>ബ്രൗസർ</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>ഫോൺ</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>ടാബ്‌ലെറ്റ്</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>ലാപ്ടോപ്പ്</translation>
+    </message>
+    <message>
+        <source>Scribd</source>
+        <translation>Scribd</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>പതുക്കെ തെളിയുക</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>മുകളിലേക്ക് ഉയരുക</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>മൂന്ന് നക്ഷത്രചിഹ്നങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>ത്രികോണാകൃതിയിൽ മൂന്ന് നക്ഷത്രചിഹ്നങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>കോമ</translation>
+    </message>
+    <message>
+        <source>Shadertoy</source>
+        <translation>Shadertoy</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>തരംഗം</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>ചരിവ്</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>വളവ്</translation>
+    </message>
+    <message>
+        <source>Simplecast</source>
+        <translation>Simplecast</translation>
+    </message>
+    <message>
+        <source>Sketchfab</source>
+        <translation>Sketchfab</translation>
+    </message>
+    <message>
+        <source>Slideshare</source>
+        <translation>SlideShare</translation>
+    </message>
+    <message>
+        <source>Soundcloud</source>
+        <translation>SoundCloud</translation>
+    </message>
+    <message>
+        <source>Speakerdeck</source>
+        <translation>Speaker Deck</translation>
+    </message>
+    <message>
+        <source>Spline</source>
+        <translation>Spline</translation>
+    </message>
+    <message>
+        <source>Spotify</source>
+        <translation>Spotify</translation>
+    </message>
+    <message>
+        <source>Spreaker</source>
+        <translation>Spreaker</translation>
+    </message>
+    <message>
+        <source>Sproutvideo</source>
+        <translation>SproutVideo</translation>
+    </message>
+    <message>
+        <source>Stackblitz</source>
+        <translation>StackBlitz</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>അജ്ഞാതം</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>സ്ഥലത്തില്ല</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>തിരക്കിലാണ്</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>ഓഫ്‌ലൈൻ</translation>
+    </message>
+    <message>
+        <source>Streamable</source>
+        <translation>Streamable</translation>
+    </message>
+    <message>
+        <source>Streamyard</source>
+        <translation>StreamYard</translation>
+    </message>
+    <message>
+        <source>Sway</source>
+        <translation>Sway</translation>
+    </message>
+    <message>
+        <source>Synthesia</source>
+        <translation>Synthesia</translation>
+    </message>
+    <message>
+        <source>Ted</source>
+        <translation>TED</translation>
+    </message>
+    <message>
+        <source>Tella</source>
+        <translation>Tella</translation>
+    </message>
+    <message>
+        <source>Tenor</source>
+        <translation>Tenor</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>ചേർത്തത്</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>ഇല്ലാതാക്കിയത്</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>വലിയക്ഷരം</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>ചെറിയക്ഷരം</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>തുല്യ വീതി</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>സെരിഫ് ഇല്ലാത്തത്</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>തുല്യ വീതിയുള്ള അക്കങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>ലെമ്മ</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>കൊറോളറി</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>പ്രൊപ്പോസിഷൻ</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>അനുമാനം</translation>
+    </message>
+    <message>
+        <source>Thinglink</source>
+        <translation>ThingLink</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation>Threads</translation>
+    </message>
+    <message>
+        <source>Tidal</source>
+        <translation>TIDAL</translation>
+    </message>
+    <message>
+        <source>Tiktok</source>
+        <translation>TikTok</translation>
+    </message>
+    <message>
+        <source>Tinkercad</source>
+        <translation>Tinkercad</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>വ്യാപാരമുദ്ര (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>രജിസ്റ്റർ ചെയ്ത വ്യാപാരമുദ്ര</translation>
+    </message>
+    <message>
+        <source>Transistor</source>
+        <translation>Transistor</translation>
+    </message>
+    <message>
+        <source>Trinket</source>
+        <translation>Trinket</translation>
+    </message>
+    <message>
+        <source>Tunein</source>
+        <translation>TuneIn</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch ചാനൽ</translation>
+    </message>
+    <message>
+        <source>Umap</source>
+        <translation>uMap</translation>
+    </message>
+    <message>
+        <source>Vectary</source>
+        <translation>Vectary</translation>
+    </message>
+    <message>
+        <source>Videopress</source>
+        <translation>VideoPress</translation>
+    </message>
+    <message>
+        <source>Vidyard</source>
+        <translation>Vidyard</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo പരിപാടി</translation>
+    </message>
+    <message>
+        <source>7</source>
+        <translation>7</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>12</source>
+        <translation>12</translation>
+    </message>
+    <message>
+        <source>33</source>
+        <translation>33</translation>
+    </message>
+    <message>
+        <source>45</source>
+        <translation>45</translation>
+    </message>
+    <message>
+        <source>78</source>
+        <translation>78</translation>
+    </message>
+    <message>
+        <source>Visme</source>
+        <translation>Visme</translation>
+    </message>
+    <message>
+        <source>Vk video</source>
+        <translation>VK Video</translation>
+    </message>
+    <message>
+        <source>Vocaroo</source>
+        <translation>Vocaroo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>സാമ്പിൾ</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>അസാധു</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>കാറ്റ്</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>താപനില</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>മേഘങ്ങൾ</translation>
+    </message>
+    <message>
+        <source>Whimsical</source>
+        <translation>Whimsical</translation>
+    </message>
+    <message>
+        <source>Wikiloc</source>
+        <translation>Wikiloc</translation>
+    </message>
+    <message>
+        <source>Wikimedia commons</source>
+        <translation>Wikimedia Commons</translation>
+    </message>
+    <message>
+        <source>Wistia</source>
+        <translation>Wistia</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube പ്ലേലിസ്റ്റ്</translation>
+    </message>
+    <message>
+        <source>Yumpu</source>
+        <translation>Yumpu</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

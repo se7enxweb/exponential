@@ -13947,6 +13947,1510 @@
         <source>Rest</source>
         <translation>ವಿಶ್ರಾಂತಿ</translation>
     </message>
+    <message>
+        <source>Acast</source>
+        <translation>Acast</translation>
+    </message>
+    <message>
+        <source>Alltrails</source>
+        <translation>AllTrails</translation>
+    </message>
+    <message>
+        <source>Api video</source>
+        <translation>api.video</translation>
+    </message>
+    <message>
+        <source>Apple music</source>
+        <translation>Apple Music</translation>
+    </message>
+    <message>
+        <source>Apple podcasts</source>
+        <translation>Apple Podcasts</translation>
+    </message>
+    <message>
+        <source>Arcgis</source>
+        <translation>ArcGIS</translation>
+    </message>
+    <message>
+        <source>Storymaps</source>
+        <translation>ArcGIS StoryMaps</translation>
+    </message>
+    <message>
+        <source>Art19</source>
+        <translation>ART19</translation>
+    </message>
+    <message>
+        <source>Asciinema</source>
+        <translation>asciinema</translation>
+    </message>
+    <message>
+        <source>Inline</source>
+        <translation>ಸಾಲಿನೊಳಗೆ</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>ಅಗಲ</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>ಚೌಕ</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>ಪೋರ್ಟ್ರೇಟ್</translation>
+    </message>
+    <message>
+        <source>Audioboom</source>
+        <translation>Audioboom</translation>
+    </message>
+    <message>
+        <source>Audiomack</source>
+        <translation>Audiomack</translation>
+    </message>
+    <message>
+        <source>Audius</source>
+        <translation>Audius</translation>
+    </message>
+    <message>
+        <source>Ausha</source>
+        <translation>Ausha</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>ತಟಸ್ಥ</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>ಮಾಹಿತಿ</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>ಮೃದು</translation>
+    </message>
+    <message>
+        <source>Bandcamp</source>
+        <translation>Bandcamp</translation>
+    </message>
+    <message>
+        <source>Behance</source>
+        <translation>Behance</translation>
+    </message>
+    <message>
+        <source>Bilibili</source>
+        <translation>Bilibili</translation>
+    </message>
+    <message>
+        <source>Bluesky</source>
+        <translation>Bluesky</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>ಮುನ್ನುಡಿ</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>ಪರಿಚಯ</translation>
+    </message>
+    <message>
+        <source>Afterword</source>
+        <translation>ಹಿನ್ನುಡಿ</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>ಉಪಸಂಹಾರ</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>ಅನುಬಂಧ</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>ಕೃತಜ್ಞತೆಗಳು</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>ಅರ್ಪಣೆ</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Box</translation>
+    </message>
+    <message>
+        <source>Brightcove</source>
+        <translation>Brightcove</translation>
+    </message>
+    <message>
+        <source>Bunny stream</source>
+        <translation>Bunny Stream</translation>
+    </message>
+    <message>
+        <source>Buzzsprout</source>
+        <translation>Buzzsprout</translation>
+    </message>
+    <message>
+        <source>Calameo</source>
+        <translation>Calameo</translation>
+    </message>
+    <message>
+        <source>Canva</source>
+        <translation>Canva</translation>
+    </message>
+    <message>
+        <source>Captivate</source>
+        <translation>Captivate</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>ಅಂಚಿನೊಂದಿಗೆ</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>ಎತ್ತರಿಸಿದ</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>ತಿಳಿ ಬಣ್ಣದ</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>ನವೀಕರಿಸಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>ಮರುಹೆಸರಿಸಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>ಸಾರ್ವಜನಿಕ</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>ಆಂತರಿಕ</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>ಗೌಪ್ಯ</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>ಅತ್ಯಂತ ಗೌಪ್ಯ</translation>
+    </message>
+    <message>
+        <source>Cloudflare stream</source>
+        <translation>Cloudflare Stream</translation>
+    </message>
+    <message>
+        <source>Cloudpano</source>
+        <translation>CloudPano</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>ನಡುವೆ ಸಮಾನ ಅಂತರ</translation>
+    </message>
+    <message>
+        <source>Coda</source>
+        <translation>Coda</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>ಸರಳ</translation>
+    </message>
+    <message>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <source>Shell</source>
+        <translation>Shell</translation>
+    </message>
+    <message>
+        <source>Powershell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <source>Php</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Javascript</source>
+        <translation>JavaScript</translation>
+    </message>
+    <message>
+        <source>Typescript</source>
+        <translation>TypeScript</translation>
+    </message>
+    <message>
+        <source>Json</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Yaml</source>
+        <translation>YAML</translation>
+    </message>
+    <message>
+        <source>Ini</source>
+        <translation>INI</translation>
+    </message>
+    <message>
+        <source>Xml</source>
+        <translation>XML</translation>
+    </message>
+    <message>
+        <source>Html</source>
+        <translation>HTML</translation>
+    </message>
+    <message>
+        <source>Css</source>
+        <translation>CSS</translation>
+    </message>
+    <message>
+        <source>Sql</source>
+        <translation>SQL</translation>
+    </message>
+    <message>
+        <source>Python</source>
+        <translation>Python</translation>
+    </message>
+    <message>
+        <source>Ruby</source>
+        <translation>Ruby</translation>
+    </message>
+    <message>
+        <source>Go</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <source>Rust</source>
+        <translation>Rust</translation>
+    </message>
+    <message>
+        <source>Java</source>
+        <translation>Java</translation>
+    </message>
+    <message>
+        <source>Kotlin</source>
+        <translation>Kotlin</translation>
+    </message>
+    <message>
+        <source>Csharp</source>
+        <translation>C#</translation>
+    </message>
+    <message>
+        <source>Cpp</source>
+        <translation>C++</translation>
+    </message>
+    <message>
+        <source>Swift</source>
+        <translation>Swift</translation>
+    </message>
+    <message>
+        <source>Dockerfile</source>
+        <translation>Dockerfile</translation>
+    </message>
+    <message>
+        <source>Nginx</source>
+        <translation>nginx</translation>
+    </message>
+    <message>
+        <source>Apache</source>
+        <translation>Apache</translation>
+    </message>
+    <message>
+        <source>Diff</source>
+        <translation>Diff</translation>
+    </message>
+    <message>
+        <source>Markdown</source>
+        <translation>Markdown</translation>
+    </message>
+    <message>
+        <source>Twig</source>
+        <translation>Twig</translation>
+    </message>
+    <message>
+        <source>Smarty</source>
+        <translation>Smarty</translation>
+    </message>
+    <message>
+        <source>Codepen</source>
+        <translation>CodePen</translation>
+    </message>
+    <message>
+        <source>Codesandbox</source>
+        <translation>CodeSandbox</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>ಹಿಗ್ಗಿಸಿದ</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>ಎರಡು</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>ಮೂರು</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>ನಾಲ್ಕು</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>ಐದು</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>ಆರು</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>ಸಮಾನ</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>ಆರಂಭ ಹೆಚ್ಚು ಅಗಲ</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>ಅಂತ್ಯ ಹೆಚ್ಚು ಅಗಲ</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>4</source>
+        <translation>4</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>AI ರಚಿಸಿದ್ದು</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>AI ಸಹಾಯದಿಂದ</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>ಮಾನವರು ಪರಿಶೀಲಿಸಿದ್ದು</translation>
+    </message>
+    <message>
+        <source>H2</source>
+        <translation>H2</translation>
+    </message>
+    <message>
+        <source>H3</source>
+        <translation>H3</translation>
+    </message>
+    <message>
+        <source>H4</source>
+        <translation>H4</translation>
+    </message>
+    <message>
+        <source>H5</source>
+        <translation>H5</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>ಕಿರಿದು</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>ಇಲ್ಲಿ ಮುಂದುವರಿಯುತ್ತದೆ</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>ಇಲ್ಲಿಂದ ಮುಂದುವರಿದಿದೆ</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>ಪರದೆಯ ಎತ್ತರ</translation>
+    </message>
+    <message>
+        <source>Dailymotion</source>
+        <translation>Dailymotion</translation>
+    </message>
+    <message>
+        <source>Deezer</source>
+        <translation>Deezer</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>ಒಂದರ ಕೆಳಗೆ ಒಂದು</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ಅಕ್ಕಪಕ್ಕ</translation>
+    </message>
+    <message>
+        <source>Descript</source>
+        <translation>Descript</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>ಬಹಳ ದೊಡ್ಡದು</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>ಬೃಹತ್</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>ತುಂಡು ಗೆರೆ</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>ಚುಕ್ಕೆ ಗೆರೆ</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>ಜೋಡಿ ಗೆರೆ</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>ದಪ್ಪ ಗೆರೆ</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>ಬಳಕೆಯಲ್ಲಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>Documentcloud</source>
+        <translation>DocumentCloud</translation>
+    </message>
+    <message>
+        <source>Diagrams net</source>
+        <translation>diagrams.net (draw.io)</translation>
+    </message>
+    <message>
+        <source>Edpuzzle</source>
+        <translation>Edpuzzle</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>ವಜ್ರಾಕೃತಿ</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>ಲೋಗೋ ಚುಕ್ಕೆ</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>ಬಹುತೇಕ ಸುಳ್ಳು</translation>
+    </message>
+    <message>
+        <source>Felt</source>
+        <translation>Felt</translation>
+    </message>
+    <message>
+        <source>Figma</source>
+        <translation>Figma</translation>
+    </message>
+    <message>
+        <source>Cc0</source>
+        <translation>CC0</translation>
+    </message>
+    <message>
+        <source>Cc by</source>
+        <translation>CC BY</translation>
+    </message>
+    <message>
+        <source>Cc by sa</source>
+        <translation>CC BY-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nd</source>
+        <translation>CC BY-ND</translation>
+    </message>
+    <message>
+        <source>Cc by nc</source>
+        <translation>CC BY-NC</translation>
+    </message>
+    <message>
+        <source>Cc by nc sa</source>
+        <translation>CC BY-NC-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nc nd</source>
+        <translation>CC BY-NC-ND</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>ಸಾರ್ವಜನಿಕ ಡೊಮೇನ್</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>ಕೃತಿಸ್ವಾಮ್ಯದಿಂದ ರಕ್ಷಿತ</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>ಮೂಲ ಗಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>ಎಡ</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>ಬಲ</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>ಪೂರ್ಣ ಅಗಲ</translation>
+    </message>
+    <message>
+        <source>Pdf</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>ಆಡಿಯೊ</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>ವೀಡಿಯೊ</translation>
+    </message>
+    <message>
+        <source>Flickr</source>
+        <translation>Flickr</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>ಸೆರಿಫ್ ರಹಿತ</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>ಸೆರಿಫ್</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>ಸಮಾನ ಅಗಲ</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>ಶೀರ್ಷಿಕೆ ಫಾಂಟ್</translation>
+    </message>
+    <message>
+        <source>Freesound</source>
+        <translation>Freesound</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>ಮೇಲ್ಮೈ ಬಣ್ಣ</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Genially</source>
+        <translation>Genially</translation>
+    </message>
+    <message>
+        <source>Geogebra</source>
+        <translation>GeoGebra</translation>
+    </message>
+    <message>
+        <source>Getty images</source>
+        <translation>Getty Images</translation>
+    </message>
+    <message>
+        <source>Giphy</source>
+        <translation>GIPHY</translation>
+    </message>
+    <message>
+        <source>Google docs</source>
+        <translation>Google Docs</translation>
+    </message>
+    <message>
+        <source>Google drive</source>
+        <translation>Google Drive</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive ಫೋಲ್ಡರ್</translation>
+    </message>
+    <message>
+        <source>Google my maps</source>
+        <translation>Google My Maps</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>ಒಂದು</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>ಮಾಡಿ</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>ಮಾಡಬೇಡಿ</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>ಜಾಗ್ರತೆ</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>ಗಿಟಾರ್</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>ಬಾಸ್</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>ಯುಕುಲೇಲೆ</translation>
+    </message>
+    <message>
+        <source>Gumlet</source>
+        <translation>Gumlet</translation>
+    </message>
+    <message>
+        <source>H5p</source>
+        <translation>H5P</translation>
+    </message>
+    <message>
+        <source>Heyzine</source>
+        <translation>Heyzine</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ಸರಿ ಗುರುತು</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>ಮಿಂಚು</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>ಹೃದಯ</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>ಗುರಾಣಿ</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>ಭೂಗೋಳ</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>ಗಡಿಯಾರ</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>ಎಲೆ</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ಚಾಟ್</translation>
+    </message>
+    <message>
+        <source>Iheart</source>
+        <translation>iHeart</translation>
+    </message>
+    <message>
+        <source>Iiif</source>
+        <translation>IIIF</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>ಅಡ್ಡ</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>ಲಂಬ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ಎಲ್ಲಾ</translation>
+    </message>
+    <message>
+        <source>5</source>
+        <translation>5</translation>
+    </message>
+    <message>
+        <source>6</source>
+        <translation>6</translation>
+    </message>
+    <message>
+        <source>Masonry</source>
+        <translation>ಮೇಸನ್ರಿ</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>ಒಂದು ದೊಡ್ಡದು, ಎರಡು ಚಿಕ್ಕವು</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>ಎರಡು ಚಿಕ್ಕವು, ಒಂದು ದೊಡ್ಡದು</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>ಒಂದು ದೊಡ್ಡದು, ಮೂರು ಚಿಕ್ಕವು</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>ನಾಲ್ಕು ಸಮಾನ</translation>
+    </message>
+    <message>
+        <source>Imgur</source>
+        <translation>Imgur</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>ಚುಕ್ಕೆ</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>ಲಂಬ ಗೆರೆ</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>ಓರೆ ಗೆರೆ</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>ಬುಲೆಟ್</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>ಡ್ಯಾಶ್</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>ಕ್ಲಿಕ್</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>ಡಬಲ್ ಕ್ಲಿಕ್</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>ಬಲ ಕ್ಲಿಕ್</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>ಟ್ಯಾಪ್</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>ದೀರ್ಘವಾಗಿ ಒತ್ತಿ</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>ಸ್ವೈಪ್</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>ಎಳೆಯಿರಿ</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>ಸ್ಕ್ರಾಲ್</translation>
+    </message>
+    <message>
+        <source>Instagram</source>
+        <translation>Instagram</translation>
+    </message>
+    <message>
+        <source>Internet archive</source>
+        <translation>Internet Archive</translation>
+    </message>
+    <message>
+        <source>Issuu</source>
+        <translation>Issuu</translation>
+    </message>
+    <message>
+        <source>Jsbin</source>
+        <translation>JS Bin</translation>
+    </message>
+    <message>
+        <source>Jsfiddle</source>
+        <translation>JSFiddle</translation>
+    </message>
+    <message>
+        <source>Jwplayer</source>
+        <translation>JW Player</translation>
+    </message>
+    <message>
+        <source>Kaltura</source>
+        <translation>Kaltura</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kick</translation>
+    </message>
+    <message>
+        <source>Kinescope</source>
+        <translation>Kinescope</translation>
+    </message>
+    <message>
+        <source>Komoot</source>
+        <translation>komoot</translation>
+    </message>
+    <message>
+        <source>Kuula</source>
+        <translation>Kuula</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>ಸ್ವಯಂ</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>ಎಡದಿಂದ ಬಲಕ್ಕೆ</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>ಬಲದಿಂದ ಎಡಕ್ಕೆ</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>ಈ ಭಾಷೆಯಲ್ಲಿ ಮಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>ಯಂತ್ರಾನುವಾದ</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>ಹಳೆಯ ಅನುವಾದ</translation>
+    </message>
+    <message>
+        <source>Learningapps</source>
+        <translation>LearningApps</translation>
+    </message>
+    <message>
+        <source>Libsyn</source>
+        <translation>Libsyn</translation>
+    </message>
+    <message>
+        <source>Linkedin</source>
+        <translation>LinkedIn</translation>
+    </message>
+    <message>
+        <source>8</source>
+        <translation>8</translation>
+    </message>
+    <message>
+        <source>Loom</source>
+        <translation>Loom</translation>
+    </message>
+    <message>
+        <source>Lucid</source>
+        <translation>Lucid</translation>
+    </message>
+    <message>
+        <source>Luma</source>
+        <translation>Luma</translation>
+    </message>
+    <message>
+        <source>Openstreetmap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Google maps</source>
+        <translation>Google Maps</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>ಕಾರಿನಲ್ಲಿ</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>ಕಾಲ್ನಡಿಗೆ</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>ಸೈಕಲ್‌ನಲ್ಲಿ</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>ಸಾರ್ವಜನಿಕ ಸಾರಿಗೆ</translation>
+    </message>
+    <message>
+        <source>Mapillary</source>
+        <translation>Mapillary</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>ತಪ್ಪು ಗುರುತು</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>ಬಾಣ</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>ಪ್ಲಸ್</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>ಮೈನಸ್</translation>
+    </message>
+    <message>
+        <source>Mastodon</source>
+        <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>Matterport</source>
+        <translation>Matterport</translation>
+    </message>
+    <message>
+        <source>Megaphone</source>
+        <translation>Megaphone</translation>
+    </message>
+    <message>
+        <source>Miro</source>
+        <translation>Miro</translation>
+    </message>
+    <message>
+        <source>Mixcloud</source>
+        <translation>Mixcloud</translation>
+    </message>
+    <message>
+        <source>Momento360</source>
+        <translation>Momento360</translation>
+    </message>
+    <message>
+        <source>Mux</source>
+        <translation>Mux</translation>
+    </message>
+    <message>
+        <source>Niconico</source>
+        <translation>Niconico</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>ಕಾನೂನು</translation>
+    </message>
+    <message>
+        <source>Odysee</source>
+        <translation>Odysee</translation>
+    </message>
+    <message>
+        <source>Ok ru</source>
+        <translation>OK.ru</translation>
+    </message>
+    <message>
+        <source>Omny</source>
+        <translation>Omny Studio</translation>
+    </message>
+    <message>
+        <source>Onedrive</source>
+        <translation>OneDrive</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>ಮುದ್ರಣದಲ್ಲಿ ಇಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>ವೆಬ್ ಮಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>ಇಮೇಲ್ ಮಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>ಮುದ್ರಣ ಮಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>ಇಮೇಲ್‌ನಲ್ಲಿ ಇಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>P3d</source>
+        <translation>p3d.in</translation>
+    </message>
+    <message>
+        <source>P5js</source>
+        <translation>p5.js</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>ಮೊದಲ ಸಾಲು</translation>
+    </message>
+    <message>
+        <source>Peertube</source>
+        <translation>PeerTube</translation>
+    </message>
+    <message>
+        <source>Phet</source>
+        <translation>PhET</translation>
+    </message>
+    <message>
+        <source>Piktochart</source>
+        <translation>Piktochart</translation>
+    </message>
+    <message>
+        <source>Pinterest</source>
+        <translation>Pinterest</translation>
+    </message>
+    <message>
+        <source>Pitch</source>
+        <translation>Pitch</translation>
+    </message>
+    <message>
+        <source>Pixelfed</source>
+        <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Podbean</source>
+        <translation>Podbean</translation>
+    </message>
+    <message>
+        <source>Polycam</source>
+        <translation>Polycam</translation>
+    </message>
+    <message>
+        <source>Prezi</source>
+        <translation>Prezi</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>ಅನುಕೂಲ</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>ಅನಾನುಕೂಲ</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>ಸರಿಯಾದ ಹಾದಿಯಲ್ಲಿದೆ</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>ಅಪಾಯದಲ್ಲಿದೆ</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>ಹಾದಿ ತಪ್ಪಿದೆ</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>ಏರಿಕೆ ಕ್ರಮ</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>ಇಳಿಕೆ ಕ್ರಮ</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>ಎಂಟು</translation>
+    </message>
+    <message>
+        <source>Redcircle</source>
+        <translation>RedCircle</translation>
+    </message>
+    <message>
+        <source>Reddit</source>
+        <translation>Reddit</translation>
+    </message>
+    <message>
+        <source>Replit</source>
+        <translation>Replit</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>ಮಾಡಲೇಬೇಕು</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>ಮಾಡುವುದು ಸೂಕ್ತ</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>ಮಾಡಬಹುದು</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>ಚಿಕ್ಕ ಪರದೆಗಳು ಮಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>ದೊಡ್ಡ ಪರದೆಗಳು ಮಾತ್ರ</translation>
+    </message>
+    <message>
+        <source>Ridewithgps</source>
+        <translation>Ride with GPS</translation>
+    </message>
+    <message>
+        <source>Roundme</source>
+        <translation>Roundme</translation>
+    </message>
+    <message>
+        <source>Rss com</source>
+        <translation>RSS.com</translation>
+    </message>
+    <message>
+        <source>Rumble</source>
+        <translation>Rumble</translation>
+    </message>
+    <message>
+        <source>Rutube</source>
+        <translation>Rutube</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>ಸೂಚನೆ</translation>
+    </message>
+    <message>
+        <source>Scratch</source>
+        <translation>Scratch</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>ಬ್ರೌಸರ್</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>ಫೋನ್</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>ಟ್ಯಾಬ್ಲೆಟ್</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>ಲ್ಯಾಪ್‌ಟಾಪ್</translation>
+    </message>
+    <message>
+        <source>Scribd</source>
+        <translation>Scribd</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>ನಿಧಾನವಾಗಿ ಕಾಣಿಸಿಕೊಳ್ಳುವುದು</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>ಮೇಲೇರುವುದು</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>ಮೂರು ನಕ್ಷತ್ರ ಚಿಹ್ನೆಗಳು</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>ತ್ರಿಕೋನದಲ್ಲಿ ಮೂರು ನಕ್ಷತ್ರ ಚಿಹ್ನೆಗಳು</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>ಅಲ್ಪವಿರಾಮ</translation>
+    </message>
+    <message>
+        <source>Shadertoy</source>
+        <translation>Shadertoy</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>ಅಲೆ</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>ಓರೆ</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>ವಕ್ರರೇಖೆ</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>ಅಂಕುಡೊಂಕು</translation>
+    </message>
+    <message>
+        <source>Simplecast</source>
+        <translation>Simplecast</translation>
+    </message>
+    <message>
+        <source>Sketchfab</source>
+        <translation>Sketchfab</translation>
+    </message>
+    <message>
+        <source>Slideshare</source>
+        <translation>SlideShare</translation>
+    </message>
+    <message>
+        <source>Soundcloud</source>
+        <translation>SoundCloud</translation>
+    </message>
+    <message>
+        <source>Speakerdeck</source>
+        <translation>Speaker Deck</translation>
+    </message>
+    <message>
+        <source>Spline</source>
+        <translation>Spline</translation>
+    </message>
+    <message>
+        <source>Spotify</source>
+        <translation>Spotify</translation>
+    </message>
+    <message>
+        <source>Spreaker</source>
+        <translation>Spreaker</translation>
+    </message>
+    <message>
+        <source>Sproutvideo</source>
+        <translation>SproutVideo</translation>
+    </message>
+    <message>
+        <source>Stackblitz</source>
+        <translation>StackBlitz</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ಅಜ್ಞಾತ</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>ದೂರದಲ್ಲಿದ್ದಾರೆ</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>ಕಾರ್ಯನಿರತ</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>ಆಫ್‌ಲೈನ್</translation>
+    </message>
+    <message>
+        <source>Streamable</source>
+        <translation>Streamable</translation>
+    </message>
+    <message>
+        <source>Streamyard</source>
+        <translation>StreamYard</translation>
+    </message>
+    <message>
+        <source>Sway</source>
+        <translation>Sway</translation>
+    </message>
+    <message>
+        <source>Synthesia</source>
+        <translation>Synthesia</translation>
+    </message>
+    <message>
+        <source>Ted</source>
+        <translation>TED</translation>
+    </message>
+    <message>
+        <source>Tella</source>
+        <translation>Tella</translation>
+    </message>
+    <message>
+        <source>Tenor</source>
+        <translation>Tenor</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>ಸೇರಿಸಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>ಅಳಿಸಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>ದೊಡ್ಡಕ್ಷರಗಳು</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>ಸಣ್ಣಕ್ಷರಗಳು</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>ಸಮಾನ ಅಗಲ</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>ಸೆರಿಫ್ ರಹಿತ</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>ಸಮಾನ ಅಗಲದ ಅಂಕಿಗಳು</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>ಉಪಪ್ರಮೇಯ</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>ಅನುಪ್ರಮೇಯ</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>ಪ್ರತಿಪಾದನೆ</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>ಊಹೆ</translation>
+    </message>
+    <message>
+        <source>Thinglink</source>
+        <translation>ThingLink</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation>Threads</translation>
+    </message>
+    <message>
+        <source>Tidal</source>
+        <translation>TIDAL</translation>
+    </message>
+    <message>
+        <source>Tiktok</source>
+        <translation>TikTok</translation>
+    </message>
+    <message>
+        <source>Tinkercad</source>
+        <translation>Tinkercad</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>ಟ್ರೇಡ್‌ಮಾರ್ಕ್ (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>ನೋಂದಾಯಿತ ಟ್ರೇಡ್‌ಮಾರ್ಕ್</translation>
+    </message>
+    <message>
+        <source>Transistor</source>
+        <translation>Transistor</translation>
+    </message>
+    <message>
+        <source>Trinket</source>
+        <translation>Trinket</translation>
+    </message>
+    <message>
+        <source>Tunein</source>
+        <translation>TuneIn</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch ಚಾನಲ್</translation>
+    </message>
+    <message>
+        <source>Umap</source>
+        <translation>uMap</translation>
+    </message>
+    <message>
+        <source>Vectary</source>
+        <translation>Vectary</translation>
+    </message>
+    <message>
+        <source>Videopress</source>
+        <translation>VideoPress</translation>
+    </message>
+    <message>
+        <source>Vidyard</source>
+        <translation>Vidyard</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo ಕಾರ್ಯಕ್ರಮ</translation>
+    </message>
+    <message>
+        <source>7</source>
+        <translation>7</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>12</source>
+        <translation>12</translation>
+    </message>
+    <message>
+        <source>33</source>
+        <translation>33</translation>
+    </message>
+    <message>
+        <source>45</source>
+        <translation>45</translation>
+    </message>
+    <message>
+        <source>78</source>
+        <translation>78</translation>
+    </message>
+    <message>
+        <source>Visme</source>
+        <translation>Visme</translation>
+    </message>
+    <message>
+        <source>Vk video</source>
+        <translation>VK Video</translation>
+    </message>
+    <message>
+        <source>Vocaroo</source>
+        <translation>Vocaroo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>ಮಾದರಿ</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>ಅಮಾನ್ಯ</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>ಗಾಳಿ</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>ತಾಪಮಾನ</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>ಮೋಡಗಳು</translation>
+    </message>
+    <message>
+        <source>Whimsical</source>
+        <translation>Whimsical</translation>
+    </message>
+    <message>
+        <source>Wikiloc</source>
+        <translation>Wikiloc</translation>
+    </message>
+    <message>
+        <source>Wikimedia commons</source>
+        <translation>Wikimedia Commons</translation>
+    </message>
+    <message>
+        <source>Wistia</source>
+        <translation>Wistia</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube ಪ್ಲೇಪಟ್ಟಿ</translation>
+    </message>
+    <message>
+        <source>Yumpu</source>
+        <translation>Yumpu</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>
