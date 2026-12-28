@@ -33,48 +33,35 @@ jobs:
           cp composer.json "${CI_COMPOSER_FILE}"
           COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req='ext-*'
           php bin/php/ezpgenerateautoloads.php -s -e > /dev/null
-      - name: What is there
+      - name: GnuPG
         shell: bash
-        timeout-minutes: 2
+        timeout-minutes: 3
         run: |
-          type -a gpg gpgconf gpg-agent ssh-keygen openssl || true
-          choco search gnupg --exact --limit-output || true
-          choco search gpg4win --exact --limit-output || true
-      - name: Install gnupg, with its output
+          file="$RUNNER_TEMP/gnupg-w32.exe"
+          curl -sSfL --retry 3 --max-time 60 -o "$file" https://gnupg.org/ftp/gcrypt/binary/gnupg-w32-2.5.25_20261209.exe
+          echo "2924fd01ae92803a8bea9a0ee5ea3b04b92bf099666e8f40de326515872cdc04  $file" | sha256sum -c -
+          7z x -y -o"$(cygpath -w "$RUNNER_TEMP/gnupg")" "$(cygpath -w "$file")" | tail -n 5
+          find "$RUNNER_TEMP/gnupg" -maxdepth 2 | head -60
+          PATH="$RUNNER_TEMP/gnupg/bin:$PATH"; gpg --version | head -n 5; gpgconf --list-dirs
+      - name: The process runner
+        if: always()
         shell: bash
         continue-on-error: true
         timeout-minutes: 4
-        run: |
-          timeout 150 choco install gnupg --no-progress -y -v < /dev/null 2>&1 | tail -n 120 || echo "exit $?"
-      - name: What runs after the installation
-        if: always()
-        shell: pwsh
-        timeout-minutes: 2
-        run: |
-          Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'choco|gnupg|gpg|dirmngr|keybox|pinentry|setup|install|nsis|Au_' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | Format-List
-          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object Id,ProcessName,MainWindowTitle | Format-Table
-          Get-ChildItem 'C:\Program Files (x86)\GnuPG\bin','C:\Program Files\GnuPG\bin' -ErrorAction SilentlyContinue | Select-Object -First 40 FullName
-      - name: The version
+        run: php vendor/bin/phpunit --testdox --display-skipped tests/tests/kernel/classes/encryption/expEncryptionProcessTest.php
+      - name: The whole group
         if: always()
         shell: bash
-        continue-on-error: true
-        timeout-minutes: 2
-        run: |
-          export PATH="/c/Program Files (x86)/GnuPG/bin:/c/Program Files/GnuPG/bin:/c/Windows/System32/OpenSSH:$PATH"
-          type -a gpg gpgconf ssh-keygen openssl || true
-          timeout 30 gpg --version || echo "exit $?"
-      - name: Pipes and sockets
-        if: always()
-        shell: bash
-        continue-on-error: true
-        timeout-minutes: 8
-        run: |
-          for m in socket pipe; do for t in php cat gpg-git gpg-win openssl openssl-git ssh-keygen; do timeout 25 php try-pipes.php $m $t || echo "$m $t: exit $?"; done; done
-      - name: Why tests are skipped
-        if: always()
-        shell: bash
-        continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 12
         env:
+          CI: '1'
           EXP_TEST_ENCRYPTION_TOOLS: '1'
-        run: php vendor/bin/phpunit --display-skipped --filter 'expEncryption(Core|ContentSqlite|Browser)Test' tests/tests/kernel/classes/encryption | tail -n 90
+        run: |
+          export PATH="$RUNNER_TEMP/gnupg/bin:/c/Windows/System32/OpenSSH:$PATH"
+          type -a gpg openssl ssh-keygen cat node || true
+          php vendor/bin/phpunit --display-skipped --log-events-text "$RUNNER_TEMP/events.txt" --group encryption
+      - name: Events
+        if: always()
+        shell: bash
+        run: |
+          grep -c 'Test Finished' "$RUNNER_TEMP/events.txt"; tail -n 4 "$RUNNER_TEMP/events.txt" | cut -c1-600
