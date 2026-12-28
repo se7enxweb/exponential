@@ -149,6 +149,20 @@ final class expContentLanguageSet
     }
 
     /** @return eZContentLanguage|false */
+    /**
+     * The languages of the set the siteaccess shows, in its order.
+     *
+     * @return eZContentLanguage[] locale => language
+     */
+    public function prioritized()
+    {
+        $languages = array();
+        foreach ( eZContentLanguage::prioritizedLanguages() as $language )
+            if ( $this->has( $language ) )
+                $languages[$language->attribute( 'locale' )] = $language;
+        return $languages;
+    }
+
     private static function language( $language )
     {
         if ( $language instanceof eZContentLanguage )

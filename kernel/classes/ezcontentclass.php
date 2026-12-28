@@ -1776,7 +1776,12 @@ You will need to change the class of the node by using the swap functionality.' 
     {
         if ( is_array( $this->CanInstantiateLanguages ) )
         {
-            return array_intersect( eZContentLanguage::prioritizedLanguageCodes(), $this->CanInstantiateLanguages );
+            $codes = array_intersect( eZContentLanguage::prioritizedLanguageCodes(), $this->CanInstantiateLanguages );
+            // Content is created in a language with a bit, and translated into the others
+            return eZContentLanguage::extraIDs() ? array_filter( $codes, function ( $code ) {
+                $language = eZContentLanguage::fetchByLocale( $code );
+                return $language && !$language->isExtra();
+            } ) : $codes;
         }
         return array();
     }

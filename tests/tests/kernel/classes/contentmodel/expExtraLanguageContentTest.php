@@ -1,0 +1,594 @@
+<?php
+/**
+ * Content in languages beyond the 62 that have a bit (expExtraLanguage): created, translated, published, copied and
+ * removed through the kernel's classes, in SQLite in memory with the tables of kernel/sql/sqlite/schema.sql.
+ *
+ *  XC-01  a draft in an extra language: its attributes have the code and language_id 0, the version keeps the main
+ *         language of the object and says which language it was made for
+ *  XC-02  published: name, attributes and list of languages of the object, in the order of the siteaccess
+ *  XC-03  two drafts of two languages, published one after the other: none loses the other's translation
+ *  XC-04  a new version in the main language, a version with all languages and a copied object keep every language
+ *  XC-05  the versions and drafts of a language are found, the ones of the main language without those of extra ones
+ *  XC-06  removing a translation, a version and an object leaves nothing of it, and touches no other language
+ *  XC-07  a translation cannot be the main language, nor always available, and content is not created in it
+ *  XC-08  policies limited to languages
+ *  XC-09  no id of an extra language is in any language column of the old tables
+ *  XC-10  without extra languages none of their tables is asked, and the same is stored
+ *  XC-11  a value that is not translatable is the same in every language after publishing
+ *  XC-12  a translation that cannot be saved stops the saving
+ *  XC-13  the table on MongoDB: numbers stay numbers, a failed read or write is noticed
+ *
+ * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package tests
+ */
+
+/** SQLite that records its statements; one with the text $fails fails */
+class expExtraLanguageContentTestDB extends eZSQLite3DB
+{
+    public $log = array();
+    public $fails = '';
+
+    function query( $sql, $server = false )
+    {
+        $this->log[] = $sql;
+        return parent::query( $this->fails !== '' && strpos( $sql, $this->fails ) !== false ? 'DELETE FROM no_such_table' : $sql, $server );
+    }
+
+    function arrayQuery( $sql, $params = array(), $server = false )
+    {
+        $this->log[] = $sql;
+        return parent::arrayQuery( $this->fails !== '' && strpos( $sql, $this->fails ) !== false ? 'SELECT * FROM no_such_table' : $sql, $params, $server );
+    }
+}
+
+/** may do everything, or what the test says */
+class expExtraLanguageContentTestUser extends eZUser
+{
+    public static $access = array( 'accessWord' => 'yes' );
+
+    function hasAccessTo( $module, $function = false )
+    {
+        return self::$access;
+    }
+
+    function isAnonymous()
+    {
+        return true;
+    }
+}
+
+/** MongoDB with one table in memory, as eZMongoDB answers: [] and an ErrorMessage where a read fails */
+class expExtraLanguageContentTestMongo extends eZNullDB
+{
+    public $rows = array();
+    public $fails = false;
+
+    function __construct()
+    {
+        $this->ErrorMessage = '';
+    }
+
+    function databaseName()
+    {
+        return 'mongo';
+    }
+
+    function setError()
+    {
+        $this->ErrorMessage = '';
+    }
+
+    private static function matches( array $row, array $where )
+    {
+        return array_intersect_key( $row, $where ) == $where;
+    }
+
+    function aggregate( $table, $pipeline )
+    {
+        if ( $this->fails )
+        {
+            $this->ErrorMessage = 'not reachable';
+            return array();
+        }
+        return array_values( array_filter( $this->rows, function ( $row ) use ( $pipeline ) { return self::matches( $row, $pipeline[0]['$match'] ); } ) );
+    }
+
+    function upsert( $table, $key, $row )
+    {
+        if ( $this->fails )
+            return false;
+        $this->deleteWhere( $table, $key );
+        $this->rows[] = $row;
+        return true;
+    }
+
+    function deleteWhere( $table, $where )
+    {
+        if ( $this->fails )
+            return false;
+        $this->rows = array_values( array_filter( $this->rows, function ( $row ) use ( $where ) { return !self::matches( $row, $where ); } ) );
+        return true;
+    }
+}
+
+#[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
+#[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
+class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
+{
+    /** @var expExtraLanguageContentTestDB */
+    private $db;
+
+    protected function setUp(): void
+    {
+        chdir( dirname( __DIR__, 5 ) );
+        if ( !extension_loaded( 'sqlite3' ) )
+            $this->markTestSkipped( 'SQLite3 extension is not loaded' );
+        $GLOBALS['eZCurrentAccess'] = array( 'name' => 'test', 'type' => 1 );
+        $this->database();
+        $this->switchOn();
+    }
+
+    private function database()
+    {
+        $this->db = new expExtraLanguageContentTestDB( array(
+            'server' => '', 'port' => '', 'user' => '', 'password' => '', 'database' => ':memory:',
+            'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
+            'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
+            'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
+        foreach ( explode( ";\n", (string)file_get_contents( 'kernel/sql/sqlite/schema.sql' ) ) as $sql )
+            if ( preg_match( '/^\s*CREATE /im', $sql ) )
+                $this->db->query( $sql );
+        $this->db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
+        eZDB::setInstance( $this->db );
+        foreach ( array( 2 => 'eng-US', 4 => 'ger-DE' ) as $id => $code )
+            $this->insert( 'ezcontent_language', array( 'id' => $id, 'locale' => $code, 'name' => $code, 'disabled' => 0 ) );
+        $this->insert( 'ezcontentclass', array( 'id' => 90, 'version' => 0, 'identifier' => 'page', 'contentobject_name' => '<title>', 'initial_language_id' => 2, 'language_mask' => 3,
+                                                'serialized_name_list' => serialize( array( 'eng-US' => 'Page', 'always-available' => 'eng-US' ) ) ) );
+        foreach ( array( 501 => array( 'title', 1 ), 502 => array( 'code', 0 ) ) as $id => $attribute )
+            $this->insert( 'ezcontentclass_attribute', array( 'id' => $id, 'version' => 0, 'contentclass_id' => 90, 'identifier' => $attribute[0], 'data_type_string' => 'ezstring', 'placement' => $id,
+                                                              'can_translate' => $attribute[1], 'serialized_name_list' => serialize( array( 'eng-US' => $attribute[0], 'always-available' => 'eng-US' ) ) ) );
+        eZContentLanguage::expireCache();
+        $this->newRequest();
+    }
+
+    private function switchOn()
+    {
+        $this->insert( 'ezsite_data', array( 'name' => expExtraLanguageState::NAME, 'value' => expExtraLanguageState::ENABLED ) );
+        eZContentLanguage::expireCache();
+        foreach ( array( 'gsw-CH', 'ita-IT' ) as $code )
+            $this->assertInstanceOf( 'expExtraLanguage', eZContentLanguage::addLanguage( $code, $code, true ), $code . ': ' . eZContentLanguage::addLanguageError() );
+        $this->site( array( 'gsw-CH', 'eng-US', 'ger-DE', 'ita-IT' ) );
+    }
+
+    private function insert( $table, array $row )
+    {
+        $values = array();
+        foreach ( $row as $value )
+            $values[] = is_int( $value ) ? $value : "'" . $this->db->escapeString( $value ) . "'";
+        $this->assertNotFalse( $this->db->query( "INSERT INTO $table ( " . implode( ', ', array_keys( $row ) ) . ' ) VALUES ( ' . implode( ', ', $values ) . ' )' ), $table );
+    }
+
+    private function site( array $codes )
+    {
+        eZContentLanguage::setPrioritizedLanguages( $codes );
+        unset( $GLOBALS['eZContentObjectDefaultLanguage'] );
+        $this->newRequest();
+    }
+
+    private function newRequest()
+    {
+        eZContentObject::clearCache();
+        foreach ( array( 'eZContentObjectVersionCache', 'eZContentObjectContentObjectCache', 'eZContentObjectDataMapCache' ) as $name )
+            unset( $GLOBALS[$name] );
+    }
+
+    /** @return eZContentObject read again */
+    private function object( $id )
+    {
+        $this->newRequest();
+        return eZContentObject::fetch( $id );
+    }
+
+    private function write( eZContentObjectVersion $version, array $values )
+    {
+        foreach ( $version->contentObjectAttributes() as $attribute )
+        {
+            $identifier = $attribute->attribute( 'contentclass_attribute_identifier' );
+            if ( isset( $values[$identifier] ) )
+            {
+                $attribute->setAttribute( 'data_text', $values[$identifier] );
+                $attribute->store();
+            }
+        }
+    }
+
+    /** The steps of the operation content/publish that write languages, in its order */
+    private function publish( $id, $version )
+    {
+        $this->newRequest();
+        eZContentOperationCollection::copyTranslations( $id, $version );
+        eZContentOperationCollection::setVersionStatus( $id, $version, eZContentObjectVersion::STATUS_PUBLISHED );
+        eZContentOperationCollection::updateNontranslatableAttributes( $id, $version );
+        eZContentOperationCollection::setObjectStatusPublished( $id, $version );
+        $this->newRequest();
+    }
+
+    private function create( $title = 'Hello', $code = 'A1' )
+    {
+        $object = eZContentClass::fetch( 90 )->instantiateIn( 'eng-US', 14, 1 );
+        $id = (int)$object->attribute( 'id' );
+        $this->write( $object->version( 1 ), array( 'title' => $title, 'code' => $code ) );
+        $this->publish( $id, 1 );
+        return $id;
+    }
+
+    /** @return int the number of the draft */
+    private function draft( $id, $language, $title, $from = 'eng-US' )
+    {
+        $version = $this->object( $id )->createNewVersionIn( $language, $from );
+        $this->assertSame( $language, $version->initialLanguageCode() );
+        $this->write( $version, array( 'title' => $title ) );
+        return (int)$version->attribute( 'version' );
+    }
+
+    private function translate( $id, $language, $title )
+    {
+        $version = $this->draft( $id, $language, $title );
+        $this->publish( $id, $version );
+        return $version;
+    }
+
+    private function titles( $id, $version = false )
+    {
+        $object = $this->object( $id );
+        $titles = array();
+        foreach ( $object->version( $version ?: $object->attribute( 'current_version' ) )->translationList( false, false ) as $code )
+        {
+            $map = $object->fetchDataMap( $version, $code );
+            $titles[$code] = $map['title']->attribute( 'data_text' );
+        }
+        return $titles;
+    }
+
+    private function rows( $id )
+    {
+        $rows = array();
+        foreach ( $this->db->arrayQuery( "SELECT version, language_id, is_edited FROM exp_content_translation WHERE contentobject_id = $id ORDER BY version, language_id" ) as $row )
+            $rows[] = $row['version'] . ':' . eZContentLanguage::fetch( $row['language_id'] )->attribute( 'locale' ) . ( $row['is_edited'] ? '*' : '' );
+        return $rows;
+    }
+
+    /** XC-09 */
+    protected function assertPostConditions(): void
+    {
+        foreach ( array( 'ezcontentobject' => array( 'language_mask', 'initial_language_id' ), 'ezcontentobject_version' => array( 'language_mask', 'initial_language_id' ),
+                         'ezcontentobject_attribute' => array( 'language_id' ), 'ezcontentobject_name' => array( 'language_id' ) ) as $table => $columns )
+            foreach ( $columns as $column )
+                $this->assertSame( array(), $this->db->arrayQuery( "SELECT * FROM $table WHERE $column > 7 OR $column < 0" ), "$table.$column" );
+    }
+
+    /** XC-01, XC-02 */
+    public function testTranslatingAndPublishing()
+    {
+        $id = $this->create();
+        $version = $this->object( $id )->createNewVersionIn( 'gsw-CH', 'eng-US' );
+        $this->assertSame( 2, (int)$version->attribute( 'initial_language_id' ) );
+        $this->assertSame( 'gsw-CH', $version->attribute( 'initial_language' )->attribute( 'locale' ) );
+        $this->assertSame( array( '2:gsw-CH*' ), $this->rows( $id ) );
+        $attributes = $version->contentObjectAttributes();
+        $this->assertCount( 2, $attributes );
+        foreach ( $attributes as $attribute )
+        {
+            $this->assertSame( 'gsw-CH', $attribute->attribute( 'language_code' ) );
+            $this->assertSame( 0, (int)$attribute->attribute( 'language_id' ) );
+        }
+        $this->assertSame( 'Hello', $attributes[0]->attribute( 'data_text' ), 'copied from English' );
+        $this->write( $version, array( 'title' => 'Hoi' ) );
+        $this->assertSame( array( 'eng-US' ), $this->object( $id )->availableLanguages(), 'the draft changes nothing' );
+
+        $this->publish( $id, 2 );
+        $object = $this->object( $id );
+        $this->assertSame( array( 'gsw-CH', 'eng-US' ), $object->availableLanguages() );
+        $this->assertSame( array( 'gsw-CH', 'eng-US' ), array_column( json_decode( $object->availableLanguagesJsArray(), true ), 'locale' ) );
+        $this->assertSame( array( 'eng-US', 'gsw-CH' ), array_keys( $object->allLanguages() ) );
+        $this->assertSame( 'gsw-CH', $object->currentLanguage() );
+        $this->assertSame( 'Hoi', $object->attribute( 'name' ) );
+        $this->assertSame( 'Hello', $object->name( false, 'eng-US' ) );
+        $this->assertSame( 'Hello', $object->name( false, 'ita-IT' ), 'the main language where there is no translation' );
+        $map = $object->dataMap();
+        $this->assertSame( 'Hoi', $map['title']->attribute( 'data_text' ) );
+        $this->assertSame( array( 'eng-US' => 'Hello', 'gsw-CH' => 'Hoi' ), $this->titles( $id ) );
+        $this->assertSame( array( 'eng-US' => 'Hello' ), $this->titles( $id, 1 ) );
+
+        $this->site( array( 'ger-DE', 'eng-US' ) );
+        $object = $this->object( $id );
+        $this->assertSame( array( 'eng-US' ), $object->availableLanguages() );
+        $this->assertSame( 'Hello', $object->attribute( 'name' ) );
+    }
+
+    /** XC-03 */
+    public function testTwoDraftsKeepEachOther()
+    {
+        $id = $this->create();
+        $swiss = $this->draft( $id, 'gsw-CH', 'Hoi' );
+        $german = $this->draft( $id, 'ger-DE', 'Hallo' );
+        $italian = $this->draft( $id, 'ita-IT', 'Ciao' );
+        $this->publish( $id, $german );
+        $this->publish( $id, $swiss );
+        $this->publish( $id, $italian );
+        $this->assertSame( array( 'eng-US' => 'Hello', 'ger-DE' => 'Hallo', 'gsw-CH' => 'Hoi', 'ita-IT' => 'Ciao' ), $this->titles( $id ) );
+        $this->assertSame( 'ita-IT', $this->object( $id )->version( $italian )->initialLanguageCode() );
+        $names = array();
+        foreach ( array( 'eng-US', 'ger-DE', 'gsw-CH', 'ita-IT' ) as $code )
+            $names[] = $this->object( $id )->name( false, $code );
+        $this->assertSame( array( 'Hello', 'Hallo', 'Hoi', 'Ciao' ), $names );
+    }
+
+    /** XC-04 */
+    public function testNewVersionsAndCopiesKeepEveryLanguage()
+    {
+        $id = $this->create();
+        $this->translate( $id, 'gsw-CH', 'Hoi' );
+        $this->translate( $id, 'eng-US', 'Hello again' );
+        $all = array( 'eng-US' => 'Hello again', 'gsw-CH' => 'Hoi' );
+        $this->assertSame( $all, $this->titles( $id ) );
+        $this->assertSame( array( '2:gsw-CH*', '3:gsw-CH' ), $this->rows( $id ) );
+
+        // a version with every language, as a copy of the object makes it
+        $source = $this->object( $id );
+        $copy = $source->copy( false );
+        $this->assertSame( $all, $this->titles( (int)$copy->attribute( 'id' ) ) );
+        $this->assertSame( array( 'gsw-CH', 'eng-US' ), $this->object( (int)$copy->attribute( 'id' ) )->availableLanguages() );
+        $history = $this->object( $id )->copy( true );
+        $this->assertSame( array( '2:gsw-CH*', '3:gsw-CH' ), $this->rows( (int)$history->attribute( 'id' ) ) );
+        $this->assertSame( $all, $this->titles( $id ), 'the source is as it was' );
+    }
+
+    /** XC-05 */
+    public function testTheVersionsOfALanguage()
+    {
+        $id = $this->create();
+        $swiss = $this->draft( $id, 'gsw-CH', 'Hoi' );
+        $english = $this->draft( $id, 'eng-US', 'Hello 2' );
+        $versions = function ( $code ) use ( $id ) {
+            $numbers = array();
+            foreach ( $this->object( $id )->versions( true, array( 'conditions' => array( 'language_code' => $code ) ) ) as $version )
+                $numbers[] = (int)$version->attribute( 'version' );
+            sort( $numbers );
+            return $numbers;
+        };
+        $this->assertSame( array( $swiss ), $versions( 'gsw-CH' ) );
+        $this->assertSame( array( 1, $english ), $versions( 'eng-US' ) );
+        $this->assertSame( array(), $versions( 'ita-IT' ) );
+        $user = (int)$this->object( $id )->version( $swiss )->attribute( 'creator_id' );
+        foreach ( array( 'gsw-CH' => $swiss, 'eng-US' => $english ) as $code => $number )
+            $this->assertSame( $number, (int)eZContentObjectVersion::fetchLatestUserDraft( $id, $user, eZContentLanguage::idByLocale( $code ) )->attribute( 'version' ), $code );
+        $this->assertNull( eZContentObjectVersion::fetchLatestUserDraft( $id, $user, eZContentLanguage::idByLocale( 'ita-IT' ) ) );
+    }
+
+    /** XC-06 */
+    public function testRemoving()
+    {
+        $id = $this->create();
+        $other = $this->create( 'Other' );
+        foreach ( array( $id, $other ) as $object )
+        {
+            $this->translate( $object, 'gsw-CH', 'Hoi' );
+            $this->translate( $object, 'ita-IT', 'Ciao' );
+        }
+        $draft = $this->draft( $id, 'gsw-CH', 'Hoi 2' );
+        $swiss = eZContentLanguage::fetchByLocale( 'gsw-CH' );
+        $this->assertFalse( $swiss->removeThis(), 'in use' );
+
+        $this->assertTrue( $this->object( $id )->languageSet()->has( 'gsw-CH' ) );
+        $object = $this->object( $id );
+        $this->assertTrue( $this->withAccess( function () use ( $object, $swiss ) { return $object->removeTranslation( $swiss->attribute( 'id' ) ); } ) );
+        $this->assertEmpty( $this->object( $id )->version( $draft ), 'a draft in the language goes' );
+        $this->assertSame( array( 'eng-US' => 'Hello', 'ita-IT' => 'Ciao' ), $this->titles( $id ) );
+        $this->assertSame( array( '3:ita-IT*' ), $this->rows( $id ) );
+        foreach ( array( 'ezcontentobject_attribute' => 'language_code', 'ezcontentobject_name' => 'content_translation' ) as $table => $column )
+            $this->assertSame( array(), $this->db->arrayQuery( "SELECT * FROM $table WHERE contentobject_id = $id AND $column = 'gsw-CH'" ), $table );
+        $this->assertSame( array( 'eng-US' => 'Other', 'gsw-CH' => 'Hoi', 'ita-IT' => 'Ciao' ), $this->titles( $other ) );
+
+        $draft = $this->draft( $id, 'ita-IT', 'Ciao 2' );
+        $this->object( $id )->version( $draft )->removeThis();
+        $this->assertSame( array( '3:ita-IT*' ), $this->rows( $id ) );
+        $this->object( $id )->purge();
+        $this->assertSame( array(), $this->rows( $id ) );
+        $this->object( $other )->purge();
+        $this->assertTrue( $swiss->removeThis() );
+    }
+
+    /** as a user who may do everything */
+    private function withAccess( callable $do )
+    {
+        $user = new expExtraLanguageContentTestUser( array( 'contentobject_id' => 14, 'login' => 'admin' ) );
+        $before = array_key_exists( 'eZUserGlobalInstance_', $GLOBALS ) ? $GLOBALS['eZUserGlobalInstance_'] : null;
+        $GLOBALS['eZUserGlobalInstance_'] = $user;
+        try
+        {
+            return $do();
+        }
+        finally
+        {
+            $GLOBALS['eZUserGlobalInstance_'] = $before;
+            if ( $before === null )
+                unset( $GLOBALS['eZUserGlobalInstance_'] );
+        }
+    }
+
+    /** XC-07 */
+    public function testAnExtraLanguageIsNeverTheMainOne()
+    {
+        $this->assertSame( 'eng-US', eZContentObject::defaultLanguage() );
+        $count = $this->db->arrayQuery( 'SELECT COUNT(*) AS count FROM ezcontentobject' );
+        try
+        {
+            eZContentClass::fetch( 90 )->instantiateIn( 'gsw-CH', 14, 1 );
+            $this->fail( 'an object was created in an extra language' );
+        }
+        catch ( InvalidArgumentException $e )
+        {
+            $this->assertStringContainsString( 'gsw-CH', $e->getMessage() );
+        }
+        $this->assertSame( $count, $this->db->arrayQuery( 'SELECT COUNT(*) AS count FROM ezcontentobject' ) );
+        $class = eZContentClass::fetch( 90 );
+        $class->setCanInstantiateLanguages( array( 'gsw-CH', 'eng-US', 'ger-DE' ) );
+        $this->assertSame( array( 'eng-US', 'ger-DE' ), array_values( $class->canInstantiateLanguages() ) );
+
+        $id = $this->create();
+        $this->translate( $id, 'gsw-CH', 'Hoi' );
+        $swiss = (int)eZContentLanguage::idByLocale( 'gsw-CH' );
+        eZContentOperationCollection::updateInitialLanguage( $id, $swiss );
+        $this->object( $id )->setAlwaysAvailableLanguageID( $swiss );
+        $object = $this->object( $id );
+        $this->assertSame( 'eng-US', $object->initialLanguageCode() );
+        $this->assertFalse( (bool)$object->isAlwaysAvailable() );
+        $object->setAlwaysAvailableLanguageID( 2 );
+        $this->assertSame( array( 'gsw-CH', 'eng-US' ), $this->object( $id )->availableLanguages() );
+        $this->translate( $id, 'ger-DE', 'Hallo' );
+        $this->assertSame( array( 'eng-US' => 'Hello', 'ger-DE' => 'Hallo', 'gsw-CH' => 'Hoi' ), $this->titles( $id ) );
+    }
+
+    /** XC-08 */
+    public function testPoliciesLimitedToLanguages()
+    {
+        $swiss = (int)eZContentLanguage::idByLocale( 'gsw-CH' );
+        $this->assertTrue( expExtraLanguage::isAllowedBy( $swiss, array( 'ger-DE', 'gsw-CH' ) ) );
+        $this->assertFalse( expExtraLanguage::isAllowedBy( $swiss, array( 'ger-DE', 'ita-IT' ) ) );
+        $this->assertTrue( expExtraLanguage::isAllowedBy( false, array( 'gsw-CH' ) ) );
+        $this->assertNull( expExtraLanguage::isAllowedBy( false, array( 'ger-DE' ) ), 'the bits say it' );
+        $this->assertNull( expExtraLanguage::isAllowedBy( 4, array( 'gsw-CH' ) ), 'the bits say it' );
+
+        $id = $this->create();
+        $this->translate( $id, 'gsw-CH', 'Hoi' );
+        $drafts = array( 'gsw-CH' => $this->draft( $id, 'gsw-CH', 'Hoi 2' ), 'eng-US' => $this->draft( $id, 'eng-US', 'Hello 2' ) );
+        foreach ( array( 'gsw-CH', 'eng-US', 'ita-IT' ) as $allowed )
+        {
+            expExtraLanguageContentTestUser::$access = array( 'accessWord' => 'limited', 'policies' => array( array( 'Language' => array( $allowed ) ) ) );
+            $this->withAccess( function () use ( $id, $drafts, $allowed ) {
+                $object = $this->object( $id );
+                foreach ( array( 'gsw-CH', 'eng-US', 'ita-IT', 'ger-DE' ) as $code )
+                    $this->assertSame( $code === $allowed, (bool)$object->checkAccess( 'edit', false, false, false, $code ), "object, $code with $allowed" );
+                $this->assertTrue( (bool)$object->checkAccess( 'edit' ), $allowed );
+                foreach ( $drafts as $code => $number )
+                {
+                    $version = $object->version( $number );
+                    $this->assertSame( $code === $allowed, (bool)$version->checkAccess( 'versionread' ), "draft in $code with $allowed" );
+                    $this->assertSame( $code === $allowed, (bool)$version->checkAccess( 'versionread', false, false, false, $code ), "draft in $code with $allowed" );
+                }
+            } );
+        }
+    }
+
+    /** XC-13 */
+    public function testTheTableOnMongoDB()
+    {
+        $swiss = (int)eZContentLanguage::idByLocale( 'gsw-CH' );
+        $italian = (int)eZContentLanguage::idByLocale( 'ita-IT' );
+        $mongo = new expExtraLanguageContentTestMongo();
+        eZDB::setInstance( $mongo );
+        try
+        {
+            expContentTranslation::store( 7, 2, array( $swiss, $italian ), $italian );
+            expContentTranslation::store( 8, 2, array( $swiss ) );
+            $this->assertSame( array( $swiss, $italian ), expContentTranslation::ids( '7', '2' ), 'numbers, also where a caller has text' );
+            $this->assertSame( $italian, expContentTranslation::editedID( 7, 2 ) );
+            expContentTranslation::copy( 7, 2, 7, 3 );
+            expContentTranslation::add( 7, 1, $swiss );
+            $this->assertSame( array( 2, 3 ), expContentTranslation::versionsMadeFor( 7, $italian ) );
+            expContentTranslation::store( 7, 3, array( $swiss ) );
+            $this->assertSame( 0, expContentTranslation::editedID( 7, 3 ) );
+            foreach ( $mongo->rows as $row )
+                $this->assertSame( array( 'integer' ), array_values( array_unique( array_map( 'gettype', $row ) ) ) );
+            $before = $mongo->rows;
+            $mongo->fails = true;
+            foreach ( array( function () { expContentTranslation::ids( 7, 2 ); }, function () { expContentTranslation::removeObject( 7 ); },
+                             function () use ( $swiss ) { expContentTranslation::store( 7, 9, array( $swiss ) ); } ) as $do )
+            {
+                try
+                {
+                    $do();
+                    $this->fail( 'the failure was not noticed' );
+                }
+                catch ( RuntimeException $e )
+                {
+                    $this->assertNotInstanceOf( 'PHPUnit\\Framework\\Exception', $e );
+                }
+            }
+            $mongo->fails = false;
+            $this->assertSame( $before, $mongo->rows );
+            expContentTranslation::removeLanguage( 7, $swiss );
+            expContentTranslation::removeVersion( 8, 2 );
+            $this->assertCount( 1, $mongo->rows );
+            expContentTranslation::removeObject( 7 );
+            $this->assertSame( array(), $mongo->rows );
+        }
+        finally
+        {
+            eZDB::setInstance( $this->db );
+        }
+    }
+
+    /** XC-10 */
+    public function testWithoutExtraLanguagesTheTablesAreNotAsked()
+    {
+        $this->database();
+        $this->site( array( 'ger-DE', 'eng-US' ) );
+        eZContentLanguage::fetchList();
+        $this->db->log = array();
+        $id = $this->create();
+        $this->translate( $id, 'ger-DE', 'Hallo' );
+        $this->object( $id )->copy( true );
+        $object = $this->object( $id );
+        $this->assertSame( array( 'ger-DE', 'eng-US' ), $object->availableLanguages() );
+        $this->assertSame( 'Hallo', $object->attribute( 'name' ) );
+        $german = eZContentLanguage::fetchByLocale( 'ger-DE' );
+        $this->assertTrue( $this->withAccess( function () use ( $object, $german ) { return $object->removeTranslation( $german->attribute( 'id' ) ); } ) );
+        $this->object( $id )->purge();
+        $this->assertSame( array(), array_values( preg_grep( '/exp_(language|content_translation|class_translation|state_translation|urlalias)|exp-extra/', $this->db->log ) ) );
+    }
+
+    /** XC-11 */
+    public function testANotTranslatableValueIsTheSameEverywhere()
+    {
+        $id = $this->create();
+        $this->translate( $id, 'gsw-CH', 'Hoi' );
+        $version = $this->object( $id )->createNewVersionIn( 'eng-US' );
+        $this->write( $version, array( 'title' => 'Hello', 'code' => 'B2' ) );
+        $this->publish( $id, (int)$version->attribute( 'version' ) );
+        $object = $this->object( $id );
+        foreach ( array( 'eng-US', 'gsw-CH' ) as $code )
+        {
+            $map = $object->fetchDataMap( false, $code );
+            $this->assertSame( 'B2', $map['code']->attribute( 'data_text' ), $code );
+        }
+    }
+
+    /** XC-12 */
+    public function testATranslationThatCannotBeSavedStopsTheSaving()
+    {
+        $id = $this->create();
+        $versions = $this->db->arrayQuery( "SELECT * FROM ezcontentobject_version WHERE contentobject_id = $id" );
+        foreach ( array( 'INSERT INTO exp_content_translation', 'FROM exp_content_translation' ) as $fails )
+        {
+            $object = $this->object( $id );
+            $this->db->fails = $fails;
+            try
+            {
+                $object->createNewVersionIn( 'gsw-CH', 'eng-US' );
+                $this->fail( 'saved without its language' );
+            }
+            catch ( Exception $e )
+            {
+                $this->assertNotInstanceOf( 'PHPUnit\Framework\Exception', $e );
+            }
+            $this->db->fails = '';
+            $this->assertSame( $versions, $this->db->arrayQuery( "SELECT * FROM ezcontentobject_version WHERE contentobject_id = $id" ), $fails );
+            $this->assertSame( array(), $this->rows( $id ) );
+        }
+    }
+}

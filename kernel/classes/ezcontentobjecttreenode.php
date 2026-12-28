@@ -5502,6 +5502,9 @@ class eZContentObjectTreeNode extends eZPersistentObject
         $pathIdentificationName = false;
         foreach ( $languages as $language )
         {
+            // The rows of ezurlalias_ml need a bit: until exp_urlalias is written, the address of the main language serves
+            if ( $language->isExtra() )
+                continue;
             $nodeName = '';
             if ( $nodeID != $contentRootID )
             {
@@ -6955,7 +6958,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
                             }
                             // Fetch limit mask for limitation list
                             $limitMask = eZContentLanguage::maskByLocale( $valueList );
-                            if ( ( $languageMask & $limitMask ) != 0 )
+                            $extraAccess = eZContentLanguage::extraIDs() ? expExtraLanguage::isAllowedBy( $language, $valueList ) : null;
+                            if ( $extraAccess !== null ? $extraAccess : ( $languageMask & $limitMask ) != 0 )
                             {
                                 $access = 'allowed';
                             }

@@ -149,13 +149,12 @@ class eZXMLTextType extends eZDataType
     function onPublish( $contentObjectAttribute, $object, $publishedNodes )
     {
         $currentVersion = $object->currentVersion();
-        $langMask = $currentVersion->attribute( 'language_mask' );
 
         // We find all translations present in the current version. We calculate
         // this from the language mask already present in the fetched version,
-        // so no further round-trip to the DB is required.
-        $languageList = eZContentLanguage::decodeLanguageMask( $langMask, true );
-        $languageList = $languageList['language_list'];
+        // so no further round-trip to the DB is required (one for the languages
+        // without a bit, where there are any).
+        $languageList = $currentVersion->languageSet()->codes();
 
         // We want to have the class attribute identifier of the attribute
         // containing the current ezxmltext, as we then can use the more efficient

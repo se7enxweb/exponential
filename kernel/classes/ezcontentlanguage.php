@@ -430,6 +430,19 @@ class eZContentLanguage extends eZPersistentObject
     }
 
     /**
+     * An object, and the row of each of its versions, has a main language with a bit.
+     *
+     * @param string $locale
+     * @throws InvalidArgumentException when the language cannot be the main one
+     */
+    static function requireMainLanguage( $locale )
+    {
+        $language = self::extraIDs() ? self::fetchByLocale( $locale ) : false;
+        if ( $language && $language->isExtra() )
+            throw new InvalidArgumentException( "Content cannot be created in $locale, only translated into it: it is one of the languages beyond the " . self::maxCount() . ' that can be a main language' );
+    }
+
+    /**
      * Called before content is saved: with languages missing from the list, translations would be lost.
      *
      * @throws RuntimeException when the database did not answer while the list was read

@@ -27,6 +27,7 @@ return array(
       'expClickHouseDialect'                                         => 'lib/ezdb/classes/expclickhousedialect.php',
       'expClickHouseHttp'                                            => 'lib/ezdb/classes/expclickhousehttp.php',
       'expClickHouseSchema'                                          => 'lib/ezdbschema/classes/expclickhouseschema.php',
+      'expContentTranslation'                                        => 'kernel/classes/expcontenttranslation.php',
       'expExtraLanguage'                                             => 'kernel/classes/expextralanguage.php',
       'expExtraLanguageFilter'                                       => 'kernel/classes/expextralanguagefilter.php',
       'expExtraLanguageState'                                        => 'kernel/classes/expextralanguagestate.php',

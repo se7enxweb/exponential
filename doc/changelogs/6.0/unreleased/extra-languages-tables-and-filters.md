@@ -10,9 +10,16 @@ Nothing changes on a site: the new tables are empty, and there is no way yet to 
 - Added: `expExtraLanguage`, a language of `exp_language`; `eZContentLanguage::mask()` and `isExtra()`, also as the
   attributes `mask` and `is_extra`. Code that makes a language mask uses `mask()` and not the id.
 - Added: `expContentLanguageSet`, a set of content languages of both kinds.
+- Added: `expContentTranslation`, the languages of `exp_language` a version of an object has. Drafts, publishing, copies,
+  the removal of translations, versions and objects, and policies limited to languages know them.
+- Added: `eZContentObject::languageSet()` and `eZContentObjectVersion::languageSet()`. Code that asks which languages
+  content has uses them and not `language_mask`.
 
 ### Changed
 
 - Changed: `eZContentLanguage::languagesSQLFilter()` and `sqlFilter()` take what the table holds as a new last parameter.
   A query that gives its table an alias names it (`expExtraLanguageFilter::NAME`, `ATTRIBUTE`, `OBJECT`, `VERSION`).
   The SQL is the same as before unless the siteaccess has a language of `exp_language`.
+- Changed: Content is always created in a language with a bit: `eZContentObject::create()` and
+  `eZContentObjectVersion::create()` throw an `InvalidArgumentException` for one of `exp_language`, which content can only
+  be translated into.

@@ -653,12 +653,13 @@ class expAuditHook
      * The languages of a language mask, as locale codes.
      *
      * @param int $mask
+     * @param int[] $extraIDs the languages without a bit
      * @return string[]
      */
-    public static function languages( $mask )
+    public static function languages( $mask, array $extraIDs = array() )
     {
         $list = array();
-        foreach ( (array)eZContentLanguage::languagesByMask( (int)$mask ) as $language )
+        foreach ( expContentLanguageSet::fromMask( (int)$mask, $extraIDs )->languages() as $language )
             $list[] = (string)$language->attribute( 'locale' );
         sort( $list );
         return $list;

@@ -107,6 +107,31 @@ class expExtraLanguage extends eZContentLanguage
         return $id;
     }
 
+    /**
+     * Whether a policy limited to languages allows one, where the bits cannot tell.
+     *
+     * @param int|false $languageID false: any language
+     * @param string[] $codes the languages of the limitation
+     * @return bool|null null: compare the bits
+     */
+    public static function isAllowedBy( $languageID, array $codes )
+    {
+        if ( $languageID === false )
+        {
+            foreach ( $codes as $code )
+            {
+                $language = eZContentLanguage::fetchByLocale( $code );
+                if ( $language && $language->isExtra() )
+                    return true;
+            }
+            return null;
+        }
+        if ( !self::isExtraID( $languageID ) )
+            return null;
+        $language = eZContentLanguage::fetch( $languageID );
+        return $language && in_array( $language->attribute( 'locale' ), $codes, true );
+    }
+
     function mask()
     {
         return 0;
@@ -185,10 +210,11 @@ class expExtraLanguage extends eZContentLanguage
      * @param string $table
      * @param string $sql
      * @param array $pipeline
+     * @param int|false $server
      * @throws RuntimeException when the table cannot be read
      * @return array
      */
-    public static function rows( $table, $sql, array $pipeline )
+    public static function rows( $table, $sql, array $pipeline, $server = eZDBInterface::SERVER_MASTER )
     {
         $db = eZDB::instance();
         $error = '';
@@ -206,7 +232,7 @@ class expExtraLanguage extends eZContentLanguage
                 }
             }
             else
-                $rows = $db->arrayQuery( $sql, array(), eZDBInterface::SERVER_MASTER );
+                $rows = $db->arrayQuery( $sql, array(), $server );
         }
         catch ( eZDBException $e )
         {
