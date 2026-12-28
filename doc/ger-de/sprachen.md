@@ -1970,7 +1970,9 @@ Eine Sprache, die hinzugefügt und nie verwendet wurde, belegt trotzdem ihr Bit.
 **Einen Platz freimachen.** Entfernen Sie eine Inhaltssprache, in der kein Objekt und keine Klasse eine Übersetzung
 hat (Setup > Sprachen, die Seite der Sprache; [Abschnitt 9 von Inhaltssprachen](anleitungen/inhaltssprachen.md)
 erklärt, was ein Entfernen verhindert und wie Sie Inhalte zuerst aus einer Sprache herausverschieben). Ihr Bit wird
-frei, und die nächste hinzugefügte Sprache erhält das niedrigste freie.
+frei, und die nächste hinzugefügte Sprache erhält das niedrigste, das keine Zeile der Datenbank verwendet. Entwürfe, alte
+Versionen, URL-Aliase, Zustände und Tags können das Bit einer entfernten Sprache noch verwenden:
+`./console exp:language:purge-leftovers` zeigt sie und entfernt sie mit `--apply`.
 
 **Warum die Grenze nicht angehoben wird.** Mehr als 62 Sprachen bräuchten eine andere Speicherung der Sprachmenge:
 eine Verknüpfungstabelle (Objekt, Version, Sprache) oder zusätzliche Maskenspalten (`language_mask_2` ...) in jeder

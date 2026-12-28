@@ -11,6 +11,9 @@
 
 class eZContentLanguage extends eZPersistentObject
 {
+    /** @var string see addLanguageError() */
+    private static $addLanguageError = '';
+
     /**
      * Persistent object's definition.
      */
@@ -47,16 +50,17 @@ class eZContentLanguage extends eZPersistentObject
      * \param name Optional. Name of the language. If not specified, the international language name for the $locale locale
      *             will be used.
      * \return eZContentLanguage object of the added language (or the existing one if specified language has been already used)
-     *         or false in case of any error (invalid locale code or already reached eZContentLanguage::maxCount() languages).
+     *         or false in case of any error (invalid locale code, already reached eZContentLanguage::maxCount() languages, or
+     *         the places left carry content of removed languages); addLanguageError() says why.
      * \static
      */
     static function addLanguage( $locale, $name = null )
     {
+        self::$addLanguageError = '';
         $localeObject = eZLocale::instance( $locale );
         if ( !$localeObject )
         {
-            eZDebug::writeError( "No such locale $locale!", __METHOD__ );
-            return false;
+            return self::refuseLanguage( "No such locale $locale!" );
         }
 
         if ( $name === null )
@@ -76,33 +80,59 @@ class eZContentLanguage extends eZPersistentObject
 
         if ( count( $languages ) >= self::maxCount() )
         {
-            eZDebug::writeError( 'Too many languages, cannot add more!', __METHOD__ );
-            return false;
+            return self::refuseLanguage( 'Too many languages, cannot add more!' );
+        }
+
+        // The places nobody uses: not the one of a removed language that drafts, old versions, URL aliases ... still
+        // carry, or they would turn up in the new language. Read before the lock, which holds ezcontent_language only.
+        $places = new expContentLanguagePlaces( $db );
+        try
+        {
+            $freeIDs = $places->free( array_keys( $languages ) );
+            if ( !$freeIDs )
+                return self::refuseLanguage( $places->refusal( array_keys( $languages ) ) );
+        }
+        catch ( RuntimeException $e )
+        {
+            return self::refuseLanguage( 'The free places of the content languages could not be read: ' . $e->getMessage() );
         }
 
         $db->lock( 'ezcontent_language' );
 
-        $idSum = 0;
-        foreach( $languages as $language )
+        // What another request added in the meantime
+        $takenIDs = array();
+        $existingID = false;
+        foreach ( (array)$db->arrayQuery( 'SELECT id, locale FROM ezcontent_language', array(), eZDBInterface::SERVER_MASTER ) as $row )
         {
-            $idSum += $language->attribute( 'id' );
+            $takenIDs[] = (int)$row['id'];
+            if ( $row['locale'] === $locale )
+                $existingID = (int)$row['id'];
         }
-
-        // ID 1 is reserved
-        $candidateId = 2;
-        while ( $idSum & $candidateId )
+        $freeIDs = array_values( array_diff( $freeIDs, $takenIDs ) );
+        $added = false;
+        $newLanguage = false;
+        if ( $existingID === false && $freeIDs )
         {
-            $candidateId *= 2;
+            $newLanguage = new eZContentLanguage( array(
+                                                      'id' => $freeIDs[0],
+                                                      'locale' => $locale,
+                                                      'name' => $name,
+                                                      'disabled' => 0 ) );
+            $added = self::insertLanguage( $db, $newLanguage );
         }
-
-        $newLanguage = new eZContentLanguage( array(
-                                                  'id' => $candidateId,
-                                                  'locale' => $locale,
-                                                  'name' => $name,
-                                                  'disabled' => 0 ) );
-        $newLanguage->store();
 
         $db->unlock();
+
+        if ( $existingID !== false )
+        {
+            $languages = eZContentLanguage::fetchList( true );
+            return isset( $languages[$existingID] ) ? $languages[$existingID] : false;
+        }
+        if ( !$added )
+        {
+            eZContentLanguage::fetchList( true );
+            return self::refuseLanguage( 'Another language was added at the same time. Please try again.' );
+        }
 
         eZContentLanguage::fetchList( true );
 
@@ -110,6 +140,56 @@ class eZContentLanguage extends eZPersistentObject
         eZContentCacheManager::clearAllContentCache();
 
         return $newLanguage;
+    }
+
+    /**
+     * Inserts the row of a new language. An INSERT, not store(), which would change the row of a language that got the
+     * same id a moment earlier: the primary key lets only one of them in, also on a database without table locks.
+     *
+     * @param eZDBInterface $db
+     * @param eZContentLanguage $language
+     * @return bool
+     */
+    private static function insertLanguage( $db, eZContentLanguage $language )
+    {
+        try
+        {
+            if ( $db->databaseName() === 'mongo' )
+                return (bool)$db->insert( 'ezcontent_language', array( 'id' => (int)$language->attribute( 'id' ),
+                                                                       'locale' => (string)$language->attribute( 'locale' ),
+                                                                       'name' => (string)$language->attribute( 'name' ),
+                                                                       'disabled' => 0 ) );
+            return $db->query( 'INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( ' . (int)$language->attribute( 'id' ) . ", '" .
+                               $db->escapeString( $language->attribute( 'locale' ) ) . "', '" .
+                               $db->escapeString( $db->truncateString( (string)$language->attribute( 'name' ), 255, 'name' ) ) . "', 0 )" ) !== false;
+        }
+        catch ( eZDBException $e )
+        {
+            return false;
+        }
+    }
+
+    /**
+     * Notes why addLanguage() adds nothing.
+     *
+     * @param string $reason
+     * @return bool false
+     */
+    private static function refuseLanguage( $reason )
+    {
+        self::$addLanguageError = $reason;
+        eZDebug::writeError( $reason, 'eZContentLanguage::addLanguage' );
+        return false;
+    }
+
+    /**
+     * Why the last addLanguage() returned false, '' when it added the language.
+     *
+     * @return string
+     */
+    static function addLanguageError()
+    {
+        return self::$addLanguageError;
     }
 
     /**

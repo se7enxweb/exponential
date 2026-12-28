@@ -268,7 +268,7 @@ class expTranslationServices extends expContentServiceBase
         $name = self::post( 'name', 'string', null );
         $l = eZContentLanguage::addLanguage( $locale, $name );
         if ( !$l )
-            throw new expServiceException( 'The language could not be added', 422 );
+            throw new expServiceException( rtrim( 'The language could not be added. ' . eZContentLanguage::addLanguageError() ), 422 );
         eZContentLanguage::expireCache();
         return self::ok( self::exportLanguage( $l ) );
     }

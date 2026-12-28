@@ -120,9 +120,12 @@ class Translations extends \Exponential\Runnable\ModuleView
                     }
                     else
                     {
-                        // addLanguage() refuses when every bit of the language mask is taken.
+                        // addLanguage() refuses when every bit of the language mask is taken, or when the free ones
+                        // still carry content of removed languages.
+                        $full = count( \eZContentLanguage::fetchList() ) >= \eZContentLanguage::maxCount();
                         $feedback[] = array( 'ok' => false,
-                                             'message' => \ezpI18n::tr( self::I18N, 'No language was added: this installation already has the most content languages it can hold (%max). Remove a language that no object or class uses to free a place.', null,
+                                             'message' => !$full ? \ezpI18n::tr( self::I18N, 'No language was added: %reason', null, array( '%reason' => \eZContentLanguage::addLanguageError() ) )
+                                                        : \ezpI18n::tr( self::I18N, 'No language was added: this installation already has the most content languages it can hold (%max). Remove a language that no object or class uses to free a place.', null,
                                                                         array( '%max' => \eZContentLanguage::maxCount() ) ) );
                     }
                 }
