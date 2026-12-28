@@ -14743,6 +14743,674 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>በመስመር ውስጥ</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>ሰፊ</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>ካሬ</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>ቁመታዊ</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>ገለልተኛ</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>መረጃ</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>ለስላሳ</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>መቅድም</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>መግቢያ</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>ማጠቃለያ</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>አባሪ</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>ምስጋና</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>መታሰቢያ</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>ከድንበር ጋር</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>ከፍ ያለ</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>ቀላል ቀለም ያለው</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>የተዘመነ</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>ስሙ የተቀየረ</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>ይፋዊ</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>ውስጣዊ</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>ምስጢራዊ</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>ጥብቅ ምስጢር</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>በመካከል እኩል ክፍተት</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>ቀላል</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>የተዘረጋ</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>ሁለት</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>ሦስት</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>አራት</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>አምስት</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>ስድስት</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>እኩል</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>መጀመሪያው ይበልጥ ሰፊ</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>መጨረሻው ይበልጥ ሰፊ</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>በAI የተፈጠረ</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>በAI እገዛ</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>በሰው የተገመገመ</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>ጠባብ</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>ቀጣዩ የሚገኘው</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>የቀጠለው ከ</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>የማያ ገጽ ቁመት</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>አንዱ ከሌላው በታች</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ጎን ለጎን</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>በጣም ትልቅ</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>ግዙፍ</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>የተቆራረጠ መስመር</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>ባለ ነጥብ መስመር</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>ድርብ</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>ወፍራም</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>ጊዜ ያለፈበት</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>የአርማ ነጥብ</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>በአብዛኛው ሐሰት</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>የህዝብ ጎራ</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>በቅጂ መብት የተጠበቀ</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>የመጀመሪያው መጠን</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>ግራ</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>ቀኝ</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>ሙሉ ስፋት</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>ድምፅ</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>ቪዲዮ</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>እኩል ስፋት</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>የርዕስ ቅርጸ-ቁምፊ</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>የገጽታ ቀለም</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>የGoogle Drive አቃፊ</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>አንድ</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>አድርግ</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>አታድርግ</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>ጥንቃቄ</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>ጊታር</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>ቤዝ</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>የትክክል ምልክት</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>መብረቅ</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>ልብ</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>ጋሻ</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>ሉል</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>ሰዓት</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>ቅጠል</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ውይይት</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>አግድም</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>ቁልቁል</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ሁሉም</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>አንድ ትልቅ፣ ሁለት ትንሽ</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>ሁለት ትንሽ፣ አንድ ትልቅ</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>አንድ ትልቅ፣ ሦስት ትንሽ</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>አራት እኩል</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>ነጥብ</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>ቁልቁል መስመር</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>ያዘመመ መስመር</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>ሰረዝ</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>ጠቅ አድርግ</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>ሁለት ጊዜ ጠቅ አድርግ</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>በቀኝ ጠቅ አድርግ</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>መታ ያድርጉ</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>በረጅሙ ይጫኑ</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>ያንሸራትቱ</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>ጎትት</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>ያሸብልሉ</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>ራስ-ሰር</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>ከግራ ወደ ቀኝ</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>ከቀኝ ወደ ግራ</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>በዚህ ቋንቋ ብቻ</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>የማሽን ትርጉም</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>ጊዜ ያለፈበት ትርጉም</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>በመኪና</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>በእግር</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>በብስክሌት</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>በሕዝብ ትራንስፖርት</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>የመስቀል ምልክት</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>ቀስት</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>መደመሪያ</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>መቀነሻ</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>ሕጋዊ</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>በህትመት ላይ አይታይም</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>ድር ብቻ</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>ኢሜይል ብቻ</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>ህትመት ብቻ</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>በኢሜይል ላይ አይታይም</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>የመጀመሪያው መስመር</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>ጥቅም</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>ጉዳት</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>በዕቅዱ መሠረት</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>አደጋ ላይ</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>ከዕቅድ ውጭ</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>ወደ ላይ የሚወጣ</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>ወደ ታች የሚወርድ</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>ስምንት</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>ግዴታ</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>ይገባል</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>ይችላል</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>ትንሽ ማያ ገጾች ብቻ</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>ትልቅ ማያ ገጾች ብቻ</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>ማሳሰቢያ</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>አሳሽ</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>ስልክ</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>ታብሌት</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>ላፕቶፕ</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>ቀስ በቀስ መታየት</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>ወደ ላይ መነሳት</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>ሦስት ኮከቦች</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>ሦስት ኮከቦች በሦስት ማዕዘን ቅርጽ</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>ኮማ</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>ማዕበል</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>ያዘመመ</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>ጥምዝ</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>ዚግዛግ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ያልታወቀ</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>ቦታው ላይ የለም</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>ሥራ ላይ</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>ከመስመር ውጭ</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>የገባ</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>የተሰረዘ</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>እኩል ስፋት</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>እኩል ስፋት ያላቸው ቁጥሮች</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>ለማ</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>ኮሮላሪ</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>ፕሮፖዚሽን</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>ግምታዊ ሐሳብ</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>የንግድ ምልክት (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>የተመዘገበ የንግድ ምልክት</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>የTwitch ቻናል</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>የVimeo ዝግጅት</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>ናሙና</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>ዋጋ የለውም</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>ነፋስ</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>የሙቀት መጠን</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>ደመናዎች</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>የYouTube አጫዋች ዝርዝር</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

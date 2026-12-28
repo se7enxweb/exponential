@@ -4790,7 +4790,7 @@
     </message>
     <message>
         <source>Fair</source>
-        <translation>Mittel</translation>
+        <translation>Akzeptabel</translation>
     </message>
     <message>
         <source>Poor</source>

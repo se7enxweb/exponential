@@ -2581,11 +2581,11 @@
     </message>
     <message>
         <source>Spring</source>
-        <translation>Ceedu</translation>
+        <translation>Spring</translation>
     </message>
     <message>
         <source>Summer</source>
-        <translation>Ceedu</translation>
+        <translation>Summer</translation>
     </message>
     <message>
         <source>Autumn</source>

@@ -14743,6 +14743,634 @@
         <source>Yumpu</source>
         <translation>Yumpu</translation>
     </message>
+    <message>
+        <source>Inline</source>
+        <translation>ଧାଡ଼ି ଭିତରେ</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>ଚଉଡ଼ା</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>ବର୍ଗାକାର</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>ପୋର୍ଟ୍ରେଟ୍</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>ନିରପେକ୍ଷ</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>ସୂଚନା</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>କୋମଳ</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>ମୁଖବନ୍ଧ</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>ପରିଚୟ</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>ଉପସଂହାର</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>ପରିଶିଷ୍ଟ</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>କୃତଜ୍ଞତା</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>ଉତ୍ସର୍ଗ</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>ଧାର ସହିତ</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>ଉପରକୁ ଉଠିଥିବା</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>ହାଲୁକା ରଙ୍ଗର</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>ଅପଡେଟ୍ ହେଲା</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>ନାମ ବଦଳିଲା</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>ସାର୍ବଜନୀନ</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>ଆଭ୍ୟନ୍ତରୀଣ</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>ଗୋପନୀୟ</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>ଅତ୍ୟନ୍ତ ଗୋପନୀୟ</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>ମଝିରେ ସମାନ ବ୍ୟବଧାନ</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>ସାଦା</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>ଦୁଇ</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>ତିନି</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>ଚାରି</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>ପାଞ୍ଚ</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>ଛଅ</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>ସମାନ</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>ଆରମ୍ଭ ଅଧିକ ଚଉଡ଼ା</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>ଶେଷ ଅଧିକ ଚଉଡ଼ା</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>AI ଦ୍ୱାରା ପ୍ରସ୍ତୁତ</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>AI ସହାୟତାରେ</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>ମଣିଷ ଦ୍ୱାରା ଯାଞ୍ଚ ହୋଇଛି</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>ସଂକୀର୍ଣ୍ଣ</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>ପରବର୍ତ୍ତୀ ଅଂଶ</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>ପୂର୍ବ ଅଂଶ</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>ସ୍କ୍ରିନର ଉଚ୍ଚତା</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>ଗୋଟିକ ତଳେ ଗୋଟିଏ</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>ପାଖାପାଖି</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>ବହୁତ ବଡ଼</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>ବିଶାଳ</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>ଦୁଇଗୁଣ</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>ମୋଟା</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>ଅପ୍ରଚଳିତ</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>ଲୋଗୋର ବିନ୍ଦୁ</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>ଅଧିକାଂଶ ମିଥ୍ୟା</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>ସର୍ବସାଧାରଣ ଡୋମେନ୍</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>କପିରାଇଟ୍ ଦ୍ୱାରା ସୁରକ୍ଷିତ</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>ମୂଳ ଆକାର</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>ବାମ</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>ଡାହାଣ</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>ପୂରା ଚଉଡ଼ା</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>ଅଡିଓ</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>ଭିଡିଓ</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>ଶୀର୍ଷକ ଫଣ୍ଟ</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive ଫୋଲ୍ଡର୍</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>ଏକ</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>କରନ୍ତୁ ନାହିଁ</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>ସାବଧାନ</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>ଗିଟାର</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>ଠିକ୍ ଚିହ୍ନ</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>ବିଜୁଳି</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>ହୃଦୟ</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>ଢାଲ</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>ଗ୍ଲୋବ</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>ଘଣ୍ଟା</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>ପତ୍ର</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>ଚାଟ</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>ଭୂସମାନ୍ତର</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>ଭୂଲମ୍ବ</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>ସମସ୍ତ</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>ଗୋଟିଏ ବଡ଼, ଦୁଇଟି ଛୋଟ</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>ଦୁଇଟି ଛୋଟ, ଗୋଟିଏ ବଡ଼</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>ଗୋଟିଏ ବଡ଼, ତିନୋଟି ଛୋଟ</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>ଚାରୋଟି ସମାନ</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>ବିନ୍ଦୁ</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>ଭୂଲମ୍ବ ରେଖା</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>କ୍ଲିକ୍ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>ଦୁଇଥର କ୍ଲିକ୍ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>ଡାହାଣ କ୍ଲିକ୍ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>ଟ୍ୟାପ୍</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>ଦୀର୍ଘ ସମୟ ଦବାନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>ସ୍ୱାଇପ୍ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>ଟାଣନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>ସ୍କ୍ରୋଲ୍ କରନ୍ତୁ</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>ସ୍ୱୟଂଚାଳିତ</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>ବାମରୁ ଡାହାଣକୁ</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>ଡାହାଣରୁ ବାମକୁ</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>କେବଳ ଏହି ଭାଷାରେ</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>ଯାନ୍ତ୍ରିକ ଅନୁବାଦ</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>ପୁରୁଣା ଅନୁବାଦ</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>କାରରେ</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>ପାଦରେ ଚାଲି</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>ସାଇକେଲରେ</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>ସାଧାରଣ ପରିବହନରେ</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>କ୍ରସ୍ ଚିହ୍ନ</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>ତୀର</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>ଯୁକ୍ତ ଚିହ୍ନ</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>ବିଯୁକ୍ତ ଚିହ୍ନ</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>ଆଇନଗତ</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>ମୁଦ୍ରଣରେ ନୁହେଁ</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>କେବଳ ୱେବ୍</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>କେବଳ ଇମେଲ୍</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>କେବଳ ମୁଦ୍ରଣ</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>ଇମେଲରେ ନୁହେଁ</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>ପ୍ରଥମ ଧାଡ଼ି</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>ସୁବିଧା</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>ଅସୁବିଧା</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>ଠିକ୍ ପଥରେ</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>ବିପଦରେ</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>ପଥଚ୍ୟୁତ</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>ଆରୋହୀ</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>ଅବରୋହୀ</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>ଆଠ</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>ଅବଶ୍ୟ</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>ଉଚିତ</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>କରିପାରେ</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>କେବଳ ଛୋଟ ସ୍କ୍ରିନ</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>କେବଳ ବଡ଼ ସ୍କ୍ରିନ</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>ବିଜ୍ଞପ୍ତି</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>ବ୍ରାଉଜର୍</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>ଫୋନ୍</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>ଟାବଲେଟ୍</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>ଲାପଟପ୍</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>ଧୀରେ ଧୀରେ ଦେଖାଯିବା</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>ଉପରକୁ ଉଠିବା</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>ତିନୋଟି ତାରକା ଚିହ୍ନ</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>ତ୍ରିଭୁଜ ଆକାରରେ ତିନୋଟି ତାରକା ଚିହ୍ନ</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>କମା</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>ଢେଉ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ଅଜଣା</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>ଦୂରରେ</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>ବ୍ୟସ୍ତ</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>ଅଫଲାଇନ୍</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>ଯୋଡ଼ାଯାଇଛି</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>ବିଲୋପିତ</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>ବଡ଼ ଅକ୍ଷର</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>ଛୋଟ ଅକ୍ଷର</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>ସମାନ ଚଉଡ଼ାର ସଂଖ୍ୟା</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>ଲେମା</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>ଅନୁସିଦ୍ଧାନ୍ତ</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>ପ୍ରସ୍ତାବନା</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>ଅନୁମାନ</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>ଟ୍ରେଡମାର୍କ (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>ପଞ୍ଜୀକୃତ ଟ୍ରେଡମାର୍କ</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch ଚ୍ୟାନେଲ୍</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo କାର୍ଯ୍ୟକ୍ରମ</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>ନମୁନା</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>ବାତିଲ</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>ପବନ</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>ତାପମାତ୍ରା</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>ମେଘ</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube ପ୍ଲେଲିଷ୍ଟ</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

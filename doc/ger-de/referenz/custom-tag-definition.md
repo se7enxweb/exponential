@@ -291,6 +291,11 @@ Die Texte gehören nie nach `share/translations/`: Ein Test schlägt fehl, wenn 
 Sprachen der Administration unvollständig machen. Vor dem Merge braucht ein Text Englisch (`eng-US`, `untranslated`) und
 Deutsch (`ger-DE`) im Tag-Katalog; die anderen Sprachen dürfen folgen und zeigen bis dahin den englischen Text.
 
+Die Namen von Optionen ohne `AttributeOptionLabel[]` sind in 101 Sprachen übersetzt; in den anderen 54, darunter
+Obersorbisch, Yoruba, Zulu und Tibetisch, bleiben sie bis auf Namen von Diensten und Formaten englisch, und eine
+Übersetzung von jemandem, der die Sprache spricht, ist als Pull Request willkommen (die Arbeitslisten von `export`
+weiter unten sind der Anfang).
+
 **Übersetzungen neuer Tags hinzufügen.** `exp:customtag:strings` sammelt alle Texte der Bibliothekstags aus
 `content.ini` und alle Texte ihrer Templates, jeden mit seinem Kontext; `exp:i18n:draft` übersetzt sie in jeden Katalog und prüft jede Übersetzung mit den Regeln der
 ausgelieferten Kataloge:

@@ -283,6 +283,10 @@ belong in `share/translations/`: a test fails when one is there, because each wo
 administration incomplete. A text needs English (`eng-US`, `untranslated`) and German (`ger-DE`) in the tag catalogue
 before it is merged; the other languages may follow, and show the English text until then.
 
+The names of options without an `AttributeOptionLabel[]` are translated in 101 languages; in the other 54, among them
+Upper Sorbian, Yoruba, Zulu and Tibetan, they stay in English apart from service and format names, and a translation by
+someone who speaks the language is welcome as a pull request (the worklists of `export` below are the start).
+
 **Adding the translations of new tags.** `exp:customtag:strings` collects every string of the library tags from
 `content.ini` and every text of their templates, each with its context; `exp:i18n:draft` translates them into every catalogue and checks each translation with the rules of
 the shipped catalogues:
