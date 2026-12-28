@@ -271,6 +271,19 @@ class expMongoDBSqlFallbackTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'SELECT a FROM t JOIN u ON 1', expMongoDB::fallbackDialect( 'SELECT a FROM t STRAIGHT_JOIN u ON 1 FOR UPDATE' ) );
     }
 
+    /** A text value that reads like SQL is compared as it is */
+    public function testDialectLeavesTextValuesAlone()
+    {
+        foreach ( array( 'IF (then) else', 'a binary tree', 'LCASE( x ) COLLATE utf8', 'substring( a from 1 for 2 )', 'USE INDEX (a)', "it''s IF(1)", '0', '' ) as $text )
+        {
+            $this->assertSame( "SELECT iif( a = '$text', 1, 0 ) FROM t WHERE b = '$text' AND lower( c ) = '1'",
+                               expMongoDB::fallbackDialect( "SELECT IF( a = '$text', 1, 0 ) FROM t WHERE b = '$text' AND LCASE( c ) = '1'" ) );
+        }
+        $this->assertSame( "SELECT group_concat( a, 'IF (' ) FROM t WHERE 'x' = b",
+                           expMongoDB::fallbackDialect( "SELECT GROUP_CONCAT( a SEPARATOR 'IF (' ) FROM t WHERE BINARY 'x' = b" ) );
+        $this->assertSame( "SELECT 'it''s \\ IF ('", expMongoDB::fallbackDialect( "SELECT 'it\\'s \\\\ IF ('" ) );
+    }
+
     public function testTableNames()
     {
         $names = expMongoDB::fallbackTableNames(
