@@ -17,7 +17,7 @@ INDIR="${1:-./json_fixed}"
 
 # Ordered list — dependencies (referenced collections) must come before dependents
 TABLES=(
-    ezcontentlanguage
+    ezcontent_language
     ezsection
     ezcontentclass
     ezcontentclass_attribute

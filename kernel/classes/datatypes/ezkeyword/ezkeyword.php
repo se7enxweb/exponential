@@ -157,7 +157,7 @@ class eZKeyword
             foreach ( $newWordArray as $keyword )
             {
                 $keyword   = trim( $keyword );
-                $keywordID = $db->nextAtomicID( 'ezkeyword' );
+                $keywordID = $db->nextAtomicID( 'ezkeyword', 'ezkeyword', 'id' );
                 $db->insert( 'ezkeyword', [ 'id' => $keywordID, 'keyword' => $keyword, 'class_id' => $classID ] );
                 $addRelationWordArray[] = [ 'keyword' => $keyword, 'id' => $keywordID ];
             }

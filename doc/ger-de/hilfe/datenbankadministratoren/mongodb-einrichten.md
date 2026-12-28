@@ -91,17 +91,20 @@ EXP_INSTALL_DB_PASSWORD='<the password>' php bin/php/console exp:install --apply
 
 ## Die Indizes anlegen
 
-Die Abfragen des Kernels verlassen sich auf Indizes, die die Installation nicht anlegt. Ohne sie durchsuchen
-Teilbaumabfragen und URL-Alias-Suchen ganze Collections:
+Die Installation legt die Indizes des Schemas an. Das Skript ergänzt die, die nur die Abfragen für MongoDB brauchen, und
+legt in einer importierten Datenbank die wichtigen an. Ohne sie durchsuchen Teilbaumabfragen und URL-Alias-Suchen ganze
+Collections:
 
 ```bash
 mongosh "mongodb://exponential@localhost:27017/exponential" --file bin/mongodb/create_indexes.js
 ```
 
-`mongosh` fragt nach dem Passwort. Das Skript enthält 45 Aufrufe von `createIndex` auf den Collections für Inhalte, Baum,
-URL-Aliase und andere, mehrere davon eindeutig (zum Beispiel `ezcontentobject.id`, `ezcontentobject.remote_id`,
-`ezcontentobject_tree.node_id`). Führen Sie es nach einem Upgrade, das Collections hinzufügt, erneut aus; bestehende
-Indizes lässt MongoDB, wie sie sind.
+`mongosh` fragt nach dem Passwort. Das Skript lässt einen Index auf denselben Feldern, wie er ist, gleich wie er heißt.
+Sie können es also jederzeit ausführen, und nach einem Upgrade erneut. Am Ende nennt es, wie viele Indizes es angelegt
+hat, wie viele vorhanden waren und wie viele fehlgeschlagen sind; nach einem Fehlschlag endet es mit einem Fehler.
+
+Einen Index korrigiert es: Vor 6.0.15 machte das Skript `ezurlalias_ml.id` eindeutig, und ein Objekt konnte keine Adresse
+in einer zweiten Sprache haben, weil die Adressen eines Objekts die ID teilen.
 
 ## Den Suchindex aufbauen
 

@@ -187,6 +187,59 @@ go
 CREATE UNIQUE INDEX expmail_suppression_hash ON expmail_suppression (email_hash)
 go
 
+CREATE TABLE expusernotif (
+  browser_pending INT DEFAULT 0 NOT NULL,
+  contentobject_id INT DEFAULT 0 NOT NULL,
+  created INT DEFAULT 0 NOT NULL,
+  data UNITEXT NULL,
+  event_key UNIVARCHAR(64) DEFAULT '' NOT NULL,
+  id INT IDENTITY NOT NULL,
+  is_pending INT DEFAULT 0 NOT NULL,
+  listed INT DEFAULT 0 NOT NULL,
+  owner_id INT DEFAULT 0 NOT NULL,
+  read_at INT DEFAULT 0 NOT NULL,
+  reference UNIVARCHAR(100) DEFAULT '' NOT NULL,
+  source UNIVARCHAR(50) DEFAULT '' NOT NULL,
+  type UNIVARCHAR(100) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE expusernotif ADD CONSTRAINT PK_expusernotif PRIMARY KEY (id)
+go
+CREATE INDEX expusernotif_created ON expusernotif (created)
+go
+CREATE INDEX expusernotif_event ON expusernotif (owner_id, type, event_key)
+go
+CREATE INDEX expusernotif_object ON expusernotif (contentobject_id)
+go
+CREATE INDEX expusernotif_owner ON expusernotif (owner_id, listed, is_pending, created)
+go
+CREATE INDEX expusernotif_ref ON expusernotif (source, reference)
+go
+
+CREATE TABLE expusernotif_delivery (
+  attempts INT DEFAULT 0 NOT NULL,
+  channel UNIVARCHAR(20) DEFAULT '' NOT NULL,
+  created INT DEFAULT 0 NOT NULL,
+  id INT IDENTITY NOT NULL,
+  modified INT DEFAULT 0 NOT NULL,
+  notification_id INT DEFAULT 0 NOT NULL,
+  payload UNITEXT NULL,
+  reason UNIVARCHAR(100) DEFAULT '' NOT NULL,
+  reference UNIVARCHAR(100) DEFAULT '' NOT NULL,
+  siteaccess UNIVARCHAR(100) DEFAULT '' NOT NULL,
+  source UNIVARCHAR(50) DEFAULT '' NOT NULL,
+  state UNIVARCHAR(20) DEFAULT '' NOT NULL,
+  transport UNIVARCHAR(50) DEFAULT '' NOT NULL,
+  type UNIVARCHAR(100) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE expusernotif_delivery ADD CONSTRAINT PK_expusernotif_delivery PRIMARY KEY (id)
+go
+CREATE INDEX expusernotif_dlv_notif ON expusernotif_delivery (notification_id)
+go
+CREATE INDEX expusernotif_dlv_state ON expusernotif_delivery (state, siteaccess, created)
+go
+
 CREATE TABLE ezapprove_items (
   collaboration_id INT DEFAULT 0 NOT NULL,
   id INT IDENTITY NOT NULL,
@@ -1532,6 +1585,40 @@ go
 CREATE INDEX exp_secret_scope ON exp_secret (scope)
 go
 
+CREATE TABLE exp_webhook_endpoint (
+  created INT DEFAULT 0 NOT NULL,
+  creator_id INT DEFAULT 0 NOT NULL,
+  enabled INT DEFAULT 1 NOT NULL,
+  id INT IDENTITY NOT NULL,
+  modified INT DEFAULT 0 NOT NULL,
+  modifier_id INT DEFAULT 0 NOT NULL,
+  name UNIVARCHAR(40) DEFAULT '' NOT NULL,
+  secret UNIVARCHAR(128) DEFAULT '' NOT NULL,
+  settings UNITEXT NULL,
+  url UNIVARCHAR(1000) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE exp_webhook_endpoint ADD CONSTRAINT PK_exp_webhook_endpoint PRIMARY KEY (id)
+go
+CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint (name)
+go
+
+CREATE TABLE ezcontentobject_lock (
+  acquired INT DEFAULT 0 NOT NULL,
+  broken_by INT DEFAULT 0 NOT NULL,
+  contentobject_id INT DEFAULT 0 NOT NULL,
+  expires INT DEFAULT 0 NOT NULL,
+  language_code UNIVARCHAR(20) DEFAULT '' NOT NULL,
+  user_id INT DEFAULT 0 NOT NULL
+)
+go
+ALTER TABLE ezcontentobject_lock ADD CONSTRAINT PK_ezcontentobject_lock PRIMARY KEY (contentobject_id, language_code)
+go
+CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock (expires)
+go
+CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock (user_id)
+go
+
 CREATE TABLE exp_data_sync (
   class_name UNIVARCHAR(128) DEFAULT '' NOT NULL,
   conflict_rule UNIVARCHAR(16) DEFAULT '' NOT NULL,
@@ -2574,6 +2661,80 @@ go
 CREATE INDEX exp_urlmap_batch_item_batch ON exp_urlmap_batch_item (batch_id, seq)
 go
 
+CREATE TABLE exp_language (
+  disabled INT DEFAULT 0 NOT NULL,
+  id BIGINT DEFAULT 0 NOT NULL,
+  locale UNIVARCHAR(20) DEFAULT '' NOT NULL,
+  name UNIVARCHAR(255) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE exp_language ADD CONSTRAINT PK_exp_language PRIMARY KEY (id)
+go
+CREATE UNIQUE INDEX exp_language_locale ON exp_language (locale)
+go
+
+CREATE TABLE exp_content_translation (
+  contentobject_id INT DEFAULT 0 NOT NULL,
+  is_edited INT DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  version INT DEFAULT 0 NOT NULL
+)
+go
+ALTER TABLE exp_content_translation ADD CONSTRAINT PK_exp_content_translation PRIMARY KEY (contentobject_id, version, language_id)
+go
+CREATE INDEX exp_content_translation_lang ON exp_content_translation (language_id, contentobject_id)
+go
+
+CREATE TABLE exp_class_translation (
+  contentclass_id INT DEFAULT 0 NOT NULL,
+  contentclass_version INT DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name UNIVARCHAR(255) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE exp_class_translation ADD CONSTRAINT PK_exp_class_translation PRIMARY KEY (contentclass_id, contentclass_version, language_id)
+go
+CREATE INDEX exp_class_translation_lang ON exp_class_translation (language_id)
+go
+
+CREATE TABLE exp_state_translation (
+  description UNITEXT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name UNIVARCHAR(45) DEFAULT '' NOT NULL,
+  owner_id INT DEFAULT 0 NOT NULL,
+  owner_type INT DEFAULT 0 NOT NULL
+)
+go
+ALTER TABLE exp_state_translation ADD CONSTRAINT PK_exp_state_translation PRIMARY KEY (owner_type, owner_id, language_id)
+go
+CREATE INDEX exp_state_translation_lang ON exp_state_translation (language_id)
+go
+
+CREATE TABLE exp_urlalias (
+  action UNIVARCHAR(255) DEFAULT '' NOT NULL,
+  action_type UNIVARCHAR(32) DEFAULT '' NOT NULL,
+  alias_redirects INT DEFAULT 1 NOT NULL,
+  id INT DEFAULT 0 NOT NULL,
+  is_alias INT DEFAULT 0 NOT NULL,
+  is_original INT DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  link INT DEFAULT 0 NOT NULL,
+  parent INT DEFAULT 0 NOT NULL,
+  text UNIVARCHAR(1000) NOT NULL,
+  text_md5 UNIVARCHAR(32) DEFAULT '' NOT NULL
+)
+go
+ALTER TABLE exp_urlalias ADD CONSTRAINT PK_exp_urlalias PRIMARY KEY (parent, text_md5, language_id)
+go
+CREATE INDEX exp_urlalias_action ON exp_urlalias (action, is_original)
+go
+CREATE INDEX exp_urlalias_id ON exp_urlalias (id)
+go
+CREATE INDEX exp_urlalias_lang ON exp_urlalias (language_id)
+go
+CREATE INDEX exp_urlalias_text ON exp_urlalias (text, id, link)
+go
+
 CREATE TABLE exp_encryption_key (
   algorithm UNIVARCHAR(48) DEFAULT '' NOT NULL,
   created INT DEFAULT 0 NOT NULL,
@@ -2634,74 +2795,4 @@ go
 CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit (created)
 go
 CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit (operation, created)
-go
--- Languages beyond the 62 of ezcontent_language (exp_language), and what exists in them. Empty until they are switched on.
-CREATE TABLE exp_language (
-  disabled INT DEFAULT 0 NOT NULL,
-  id BIGINT DEFAULT 0 NOT NULL,
-  locale UNIVARCHAR(20) DEFAULT '' NOT NULL,
-  name UNIVARCHAR(255) DEFAULT '' NOT NULL
-)
-go
-ALTER TABLE exp_language ADD CONSTRAINT PK_exp_language PRIMARY KEY (id)
-go
-CREATE UNIQUE INDEX exp_language_locale ON exp_language (locale)
-go
-CREATE TABLE exp_content_translation (
-  contentobject_id INT DEFAULT 0 NOT NULL,
-  is_edited INT DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  version INT DEFAULT 0 NOT NULL
-)
-go
-ALTER TABLE exp_content_translation ADD CONSTRAINT PK_exp_content_translation PRIMARY KEY (contentobject_id, version, language_id)
-go
-CREATE INDEX exp_content_translation_lang ON exp_content_translation (language_id, contentobject_id)
-go
-CREATE TABLE exp_class_translation (
-  contentclass_id INT DEFAULT 0 NOT NULL,
-  contentclass_version INT DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  name UNIVARCHAR(255) DEFAULT '' NOT NULL
-)
-go
-ALTER TABLE exp_class_translation ADD CONSTRAINT PK_exp_class_translation PRIMARY KEY (contentclass_id, contentclass_version, language_id)
-go
-CREATE INDEX exp_class_translation_lang ON exp_class_translation (language_id)
-go
-CREATE TABLE exp_state_translation (
-  description UNITEXT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  name UNIVARCHAR(45) DEFAULT '' NOT NULL,
-  owner_id INT DEFAULT 0 NOT NULL,
-  owner_type INT DEFAULT 0 NOT NULL
-)
-go
-ALTER TABLE exp_state_translation ADD CONSTRAINT PK_exp_state_translation PRIMARY KEY (owner_type, owner_id, language_id)
-go
-CREATE INDEX exp_state_translation_lang ON exp_state_translation (language_id)
-go
-CREATE TABLE exp_urlalias (
-  action UNIVARCHAR(255) DEFAULT '' NOT NULL,
-  action_type UNIVARCHAR(32) DEFAULT '' NOT NULL,
-  alias_redirects INT DEFAULT 1 NOT NULL,
-  id INT DEFAULT 0 NOT NULL,
-  is_alias INT DEFAULT 0 NOT NULL,
-  is_original INT DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  link INT DEFAULT 0 NOT NULL,
-  parent INT DEFAULT 0 NOT NULL,
-  text UNIVARCHAR(1000) NOT NULL,
-  text_md5 UNIVARCHAR(32) DEFAULT '' NOT NULL
-)
-go
-ALTER TABLE exp_urlalias ADD CONSTRAINT PK_exp_urlalias PRIMARY KEY (parent, text_md5, language_id)
-go
-CREATE INDEX exp_urlalias_action ON exp_urlalias (action, is_original)
-go
-CREATE INDEX exp_urlalias_id ON exp_urlalias (id)
-go
-CREATE INDEX exp_urlalias_lang ON exp_urlalias (language_id)
-go
-CREATE INDEX exp_urlalias_text ON exp_urlalias (text, id, link)
 go

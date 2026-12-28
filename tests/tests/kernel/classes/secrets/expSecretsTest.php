@@ -170,7 +170,9 @@ class expSecretsTest extends PHPUnit\Framework\TestCase
         $key = expSecretKey::current();
         $this->assertSame( 32, strlen( $key ) );
         $this->assertFileExists( $file );
-        $this->assertSame( '0600', substr( sprintf( '%o', fileperms( $file ) ), -4 ) );
+        // Windows has no file modes: there the folder's own access rights count
+        if ( DIRECTORY_SEPARATOR === '/' )
+            $this->assertSame( '0600', substr( sprintf( '%o', fileperms( $file ) ), -4 ) );
         $this->assertStringContainsString( 'Require all denied', file_get_contents( $this->dir . '/.htaccess' ) );
         expSecretKey::reset();
         $this->assertSame( $key, expSecretKey::current(), 'the file is kept' );

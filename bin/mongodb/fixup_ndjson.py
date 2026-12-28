@@ -21,7 +21,7 @@ INT_FIELDS = {
     'language_id', 'published', 'modified', 'created', 'section_id',
     'current_version', 'creator_id', 'modifier_id', 'depth', 'sort_field',
     'sort_order', 'priority', 'is_hidden', 'is_invisible',
-    'path_identification_string', 'content_version', 'contentclassattribute_id',
+    'content_version', 'contentclassattribute_id',
     'role_id', 'policy_id', 'group_id', 'remote_id_hash',
 }
 

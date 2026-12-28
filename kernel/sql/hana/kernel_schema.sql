@@ -232,6 +232,80 @@ BEGIN
 END
 ;
 
+CREATE COLUMN TABLE expusernotif (
+  browser_pending INTEGER DEFAULT 0 NOT NULL,
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  data NCLOB DEFAULT NULL,
+  event_key NVARCHAR(64) DEFAULT '' NOT NULL,
+  id INTEGER NOT NULL,
+  is_pending INTEGER DEFAULT 0 NOT NULL,
+  listed INTEGER DEFAULT 0 NOT NULL,
+  owner_id INTEGER DEFAULT 0 NOT NULL,
+  read_at INTEGER DEFAULT 0 NOT NULL,
+  reference NVARCHAR(100) DEFAULT '' NOT NULL,
+  source NVARCHAR(50) DEFAULT '' NOT NULL,
+  type NVARCHAR(100) DEFAULT '' NOT NULL
+);
+ALTER TABLE expusernotif ADD CONSTRAINT PK_EXPUSERNOTIF PRIMARY KEY (id);
+CREATE INDEX "EXPUSERNOTIF$EXPUSERNOTIF_CREATED" ON expusernotif (created);
+CREATE INDEX "EXPUSERNOTIF$EXPUSERNOTIF_EVENT" ON expusernotif (owner_id, type, event_key);
+CREATE INDEX "EXPUSERNOTIF$EXPUSERNOTIF_OBJECT" ON expusernotif (contentobject_id);
+CREATE INDEX "EXPUSERNOTIF$EXPUSERNOTIF_OWNER" ON expusernotif (owner_id, listed, is_pending, created);
+CREATE INDEX "EXPUSERNOTIF$EXPUSERNOTIF_REF" ON expusernotif (source, reference);
+CREATE SEQUENCE S_EXPUSERNOTIF START WITH 1 INCREMENT BY 1 NO CYCLE;
+COMMENT ON COLUMN expusernotif.id IS 'exp:auto_increment';
+CREATE TRIGGER T_EXPUSERNOTIF_BI BEFORE INSERT ON expusernotif REFERENCING NEW ROW new_row FOR EACH ROW
+BEGIN
+  DECLARE next_id BIGINT;
+  IF :new_row.id IS NULL OR :new_row.id = 0 THEN
+    SELECT S_EXPUSERNOTIF.NEXTVAL INTO next_id FROM DUMMY;
+    new_row.id = :next_id;
+  ELSE
+    SELECT S_EXPUSERNOTIF.NEXTVAL INTO next_id FROM DUMMY;
+    WHILE :next_id < :new_row.id DO
+      SELECT S_EXPUSERNOTIF.NEXTVAL INTO next_id FROM DUMMY;
+    END WHILE;
+  END IF;
+END
+;
+
+CREATE COLUMN TABLE expusernotif_delivery (
+  attempts INTEGER DEFAULT 0 NOT NULL,
+  channel NVARCHAR(20) DEFAULT '' NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  id INTEGER NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  notification_id INTEGER DEFAULT 0 NOT NULL,
+  payload NCLOB DEFAULT NULL,
+  reason NVARCHAR(100) DEFAULT '' NOT NULL,
+  reference NVARCHAR(100) DEFAULT '' NOT NULL,
+  siteaccess NVARCHAR(100) DEFAULT '' NOT NULL,
+  source NVARCHAR(50) DEFAULT '' NOT NULL,
+  state NVARCHAR(20) DEFAULT '' NOT NULL,
+  transport NVARCHAR(50) DEFAULT '' NOT NULL,
+  type NVARCHAR(100) DEFAULT '' NOT NULL
+);
+ALTER TABLE expusernotif_delivery ADD CONSTRAINT PK_EXPUSERNOTIF_DELIVERY PRIMARY KEY (id);
+CREATE INDEX "EXPUSERNOTIF_DELIVERY$EXPUSERNOTIF_DLV_NOTIF" ON expusernotif_delivery (notification_id);
+CREATE INDEX "EXPUSERNOTIF_DELIVERY$EXPUSERNOTIF_DLV_STATE" ON expusernotif_delivery (state, siteaccess, created);
+CREATE SEQUENCE S_EXPUSERNOTIF_DELIVERY START WITH 1 INCREMENT BY 1 NO CYCLE;
+COMMENT ON COLUMN expusernotif_delivery.id IS 'exp:auto_increment';
+CREATE TRIGGER T_EXPUSERNOTIF_DELIVERY_BI BEFORE INSERT ON expusernotif_delivery REFERENCING NEW ROW new_row FOR EACH ROW
+BEGIN
+  DECLARE next_id BIGINT;
+  IF :new_row.id IS NULL OR :new_row.id = 0 THEN
+    SELECT S_EXPUSERNOTIF_DELIVERY.NEXTVAL INTO next_id FROM DUMMY;
+    new_row.id = :next_id;
+  ELSE
+    SELECT S_EXPUSERNOTIF_DELIVERY.NEXTVAL INTO next_id FROM DUMMY;
+    WHILE :next_id < :new_row.id DO
+      SELECT S_EXPUSERNOTIF_DELIVERY.NEXTVAL INTO next_id FROM DUMMY;
+    END WHILE;
+  END IF;
+END
+;
+
 CREATE COLUMN TABLE ezapprove_items (
   collaboration_id INTEGER DEFAULT 0 NOT NULL,
   id INTEGER NOT NULL,
@@ -2313,6 +2387,49 @@ BEGIN
 END
 ;
 
+CREATE COLUMN TABLE exp_webhook_endpoint (
+  created INTEGER DEFAULT 0 NOT NULL,
+  creator_id INTEGER DEFAULT 0 NOT NULL,
+  enabled INTEGER DEFAULT 1 NOT NULL,
+  id INTEGER NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  modifier_id INTEGER DEFAULT 0 NOT NULL,
+  name NVARCHAR(40) DEFAULT '' NOT NULL,
+  secret NVARCHAR(128) DEFAULT '' NOT NULL,
+  settings NCLOB,
+  url NVARCHAR(1000) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_webhook_endpoint ADD CONSTRAINT PK_EXP_WEBHOOK_ENDPOINT PRIMARY KEY (id);
+CREATE UNIQUE INDEX "EXP_WEBHOOK_ENDPOINT$EXP_WEBHOOK_ENDPOINT_NAME" ON exp_webhook_endpoint (name);
+CREATE SEQUENCE S_EXP_WEBHOOK_ENDPOINT START WITH 1 INCREMENT BY 1 NO CYCLE;
+COMMENT ON COLUMN exp_webhook_endpoint.id IS 'exp:auto_increment';
+CREATE TRIGGER T_EXP_WEBHOOK_ENDPOINT_BI BEFORE INSERT ON exp_webhook_endpoint REFERENCING NEW ROW new_row FOR EACH ROW
+BEGIN
+  DECLARE next_id BIGINT;
+  IF :new_row.id IS NULL OR :new_row.id = 0 THEN
+    SELECT S_EXP_WEBHOOK_ENDPOINT.NEXTVAL INTO next_id FROM DUMMY;
+    new_row.id = :next_id;
+  ELSE
+    SELECT S_EXP_WEBHOOK_ENDPOINT.NEXTVAL INTO next_id FROM DUMMY;
+    WHILE :next_id < :new_row.id DO
+      SELECT S_EXP_WEBHOOK_ENDPOINT.NEXTVAL INTO next_id FROM DUMMY;
+    END WHILE;
+  END IF;
+END
+;
+
+CREATE COLUMN TABLE ezcontentobject_lock (
+  acquired INTEGER DEFAULT 0 NOT NULL,
+  broken_by INTEGER DEFAULT 0 NOT NULL,
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  expires INTEGER DEFAULT 0 NOT NULL,
+  language_code NVARCHAR(20) DEFAULT '' NOT NULL,
+  user_id INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezcontentobject_lock ADD CONSTRAINT PK_EZCONTENTOBJECT_LOCK PRIMARY KEY (contentobject_id, language_code);
+CREATE INDEX "EZCONTENTOBJECT_LOCK$EZCONTENTOBJECT_LOCK_EXPIRES" ON ezcontentobject_lock (expires);
+CREATE INDEX "EZCONTENTOBJECT_LOCK$EZCONTENTOBJECT_LOCK_USER" ON ezcontentobject_lock (user_id);
+
 CREATE COLUMN TABLE exp_data_sync (
   class_name NVARCHAR(128) DEFAULT '' NOT NULL,
   conflict_rule NVARCHAR(16) DEFAULT '' NOT NULL,
@@ -3818,6 +3935,63 @@ BEGIN
 END
 ;
 
+CREATE COLUMN TABLE exp_language (
+  disabled INTEGER DEFAULT 0 NOT NULL,
+  id BIGINT DEFAULT 0 NOT NULL,
+  locale NVARCHAR(20) DEFAULT '' NOT NULL,
+  name NVARCHAR(255) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_language ADD CONSTRAINT PK_EXP_LANGUAGE PRIMARY KEY (id);
+CREATE UNIQUE INDEX "EXP_LANGUAGE$EXP_LANGUAGE_LOCALE" ON exp_language (locale);
+
+CREATE COLUMN TABLE exp_content_translation (
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  is_edited INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  version INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_content_translation ADD CONSTRAINT PK_EXP_CONTENT_TRANSLATION PRIMARY KEY (contentobject_id, version, language_id);
+CREATE INDEX "EXP_CONTENT_TRANSLATION$EXP_CONTENT_TRANSLATION_LANG" ON exp_content_translation (language_id, contentobject_id);
+
+CREATE COLUMN TABLE exp_class_translation (
+  contentclass_id INTEGER DEFAULT 0 NOT NULL,
+  contentclass_version INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name NVARCHAR(255) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_class_translation ADD CONSTRAINT PK_EXP_CLASS_TRANSLATION PRIMARY KEY (contentclass_id, contentclass_version, language_id);
+CREATE INDEX "EXP_CLASS_TRANSLATION$EXP_CLASS_TRANSLATION_LANG" ON exp_class_translation (language_id);
+
+CREATE COLUMN TABLE exp_state_translation (
+  description NCLOB,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name NVARCHAR(45) DEFAULT '' NOT NULL,
+  owner_id INTEGER DEFAULT 0 NOT NULL,
+  owner_type INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_state_translation ADD CONSTRAINT PK_EXP_STATE_TRANSLATION PRIMARY KEY (owner_type, owner_id, language_id);
+CREATE INDEX "EXP_STATE_TRANSLATION$EXP_STATE_TRANSLATION_LANG" ON exp_state_translation (language_id);
+
+CREATE COLUMN TABLE exp_urlalias (
+  action NVARCHAR(255) DEFAULT '' NOT NULL,
+  action_type NVARCHAR(32) DEFAULT '' NOT NULL,
+  alias_redirects INTEGER DEFAULT 1 NOT NULL,
+  id INTEGER DEFAULT 0 NOT NULL,
+  is_alias INTEGER DEFAULT 0 NOT NULL,
+  is_original INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  link INTEGER DEFAULT 0 NOT NULL,
+  parent INTEGER DEFAULT 0 NOT NULL,
+  text NVARCHAR(5000) NOT NULL,
+  text_md5 NVARCHAR(32) DEFAULT '' NOT NULL
+);
+COMMENT ON COLUMN exp_urlalias.text IS 'exp:longtext';
+ALTER TABLE exp_urlalias ADD CONSTRAINT PK_EXP_URLALIAS PRIMARY KEY (parent, text_md5, language_id);
+CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ACTION" ON exp_urlalias (action, is_original);
+CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ID" ON exp_urlalias (id);
+CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_LANG" ON exp_urlalias (language_id);
+CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_TEXT" ON exp_urlalias (text, id, link);
+
 CREATE COLUMN TABLE exp_encryption_key (
   algorithm NVARCHAR(48) DEFAULT '' NOT NULL,
   created INTEGER DEFAULT 0 NOT NULL,
@@ -3916,56 +4090,3 @@ BEGIN
   END IF;
 END
 ;
--- Languages beyond the 62 of ezcontent_language (exp_language), and what exists in them. Empty until they are switched on.
-CREATE COLUMN TABLE exp_language (
-  disabled INTEGER DEFAULT 0 NOT NULL,
-  id BIGINT DEFAULT 0 NOT NULL,
-  locale NVARCHAR(20) DEFAULT '' NOT NULL,
-  name NVARCHAR(255) DEFAULT '' NOT NULL
-);
-ALTER TABLE exp_language ADD CONSTRAINT PK_EXP_LANGUAGE PRIMARY KEY (id);
-CREATE UNIQUE INDEX "EXP_LANGUAGE$EXP_LANGUAGE_LOCALE" ON exp_language (locale);
-CREATE COLUMN TABLE exp_content_translation (
-  contentobject_id INTEGER DEFAULT 0 NOT NULL,
-  is_edited INTEGER DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  version INTEGER DEFAULT 0 NOT NULL
-);
-ALTER TABLE exp_content_translation ADD CONSTRAINT PK_EXP_CONTENT_TRANSLATION PRIMARY KEY (contentobject_id, version, language_id);
-CREATE INDEX "EXP_CONTENT_TRANSLATION$EXP_CONTENT_TRANSLATION_LANG" ON exp_content_translation (language_id, contentobject_id);
-CREATE COLUMN TABLE exp_class_translation (
-  contentclass_id INTEGER DEFAULT 0 NOT NULL,
-  contentclass_version INTEGER DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  name NVARCHAR(255) DEFAULT '' NOT NULL
-);
-ALTER TABLE exp_class_translation ADD CONSTRAINT PK_EXP_CLASS_TRANSLATION PRIMARY KEY (contentclass_id, contentclass_version, language_id);
-CREATE INDEX "EXP_CLASS_TRANSLATION$EXP_CLASS_TRANSLATION_LANG" ON exp_class_translation (language_id);
-CREATE COLUMN TABLE exp_state_translation (
-  description NCLOB,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  name NVARCHAR(45) DEFAULT '' NOT NULL,
-  owner_id INTEGER DEFAULT 0 NOT NULL,
-  owner_type INTEGER DEFAULT 0 NOT NULL
-);
-ALTER TABLE exp_state_translation ADD CONSTRAINT PK_EXP_STATE_TRANSLATION PRIMARY KEY (owner_type, owner_id, language_id);
-CREATE INDEX "EXP_STATE_TRANSLATION$EXP_STATE_TRANSLATION_LANG" ON exp_state_translation (language_id);
-CREATE COLUMN TABLE exp_urlalias (
-  action NVARCHAR(255) DEFAULT '' NOT NULL,
-  action_type NVARCHAR(32) DEFAULT '' NOT NULL,
-  alias_redirects INTEGER DEFAULT 1 NOT NULL,
-  id INTEGER DEFAULT 0 NOT NULL,
-  is_alias INTEGER DEFAULT 0 NOT NULL,
-  is_original INTEGER DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  link INTEGER DEFAULT 0 NOT NULL,
-  parent INTEGER DEFAULT 0 NOT NULL,
-  text NVARCHAR(5000) NOT NULL,
-  text_md5 NVARCHAR(32) DEFAULT '' NOT NULL
-);
-COMMENT ON COLUMN exp_urlalias.text IS 'exp:longtext';
-ALTER TABLE exp_urlalias ADD CONSTRAINT PK_EXP_URLALIAS PRIMARY KEY (parent, text_md5, language_id);
-CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ACTION" ON exp_urlalias (action, is_original);
-CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ID" ON exp_urlalias (id);
-CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_LANG" ON exp_urlalias (language_id);
-CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_TEXT" ON exp_urlalias (text, id, link);

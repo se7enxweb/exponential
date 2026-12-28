@@ -43,6 +43,9 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
     /** @var array|null the signed-in user before the test ([ value ]), null: none */
     private $savedUser;
 
+    /** @var array|null eZOrder's kept answer of hasSiteaccessColumn() before the test ([ value ]) */
+    private $savedColumn;
+
     /** @var callable|null */
     private $exceptionHandler = null;
 
@@ -87,6 +90,9 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
                                                                  'ezorder', 'ezproductcollection_item', 'ezproductcollection_item_opt', 'ezuser', 'ezuser_setting', 'ezuservisit', 'ezbasket', 'ezcontentobject', 'ezcontentclass',
                                                                  'ezcontent_language', 'ezuser_role', 'ezrole', 'ezpolicy', 'ezpolicy_limitation',
                                                                  'ezpolicy_limitation_value' ), $this->db, $schema, $messages ), implode( '; ', $messages ) );
+        // a test before may have asked a database without the column: eZOrder keeps that answer
+        $this->savedColumn = array( ( new ReflectionProperty( 'eZOrder', 'siteaccessColumn' ) )->getValue() );
+        $this->assertTrue( eZOrder::hasSiteaccessColumn( true ) );
         expEncryption::setInstance( null );
         expEncryption::$settingsForTest = null;
         expEncryption::resetRequest();
@@ -117,6 +123,8 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
             unset( $GLOBALS['eZUserGlobalInstance_'] );
         else
             $GLOBALS['eZUserGlobalInstance_'] = $this->savedUser[0];
+        if ( $this->savedColumn !== null )
+            ( new ReflectionProperty( 'eZOrder', 'siteaccessColumn' ) )->setValue( null, $this->savedColumn[0] );
         expKernelTableSchema::reset();
         if ( $this->dir && is_dir( $this->dir ) )
         {
@@ -232,7 +240,7 @@ class expEncryptionShopSqliteTest extends PHPUnit\Framework\TestCase
         {
             $this->markTestSkipped( 'This PHP cannot make certificates' );
         }
-        if ( expEncryptionProcess::onPath( 'openssl' ) === '' || DIRECTORY_SEPARATOR === '\\' )
+        if ( expEncryptionProcess::onPath( 'openssl' ) === '' || ( DIRECTORY_SEPARATOR === '\\' && getenv( 'EXP_TEST_ENCRYPTION_TOOLS' ) !== '1' ) )
             $this->markTestSkipped( 'S/MIME needs the openssl binary' );
         expEncryption::instance()->keyStore()->add( $cert );
         expEncryption::$settingsForTest = array( 'MailSettings' => array( 'Format' => 'smime', 'RecipientKeys' => array( 'admin@example.com' => $cert->id ) ) );
