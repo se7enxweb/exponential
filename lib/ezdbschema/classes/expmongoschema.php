@@ -228,21 +228,23 @@ class expMongoSchema extends eZDBSchemaInterface
                 continue;
 
             $fieldNames = $tableData['fields'];
+            // the declaration of the columns; with data alone (no schema given) the one the driver has read
+            $columns = isset( $schema[$tableName]['fields'] ) ? $schema[$tableName]['fields'] : expMongoDB::declaredColumns( $tableName );
             $collection = $client->selectCollection( $dbName, $tableName );
 
             // Determine which field is auto_increment so we can feed the sequence.
             $autoIncrField = false;
-            if ( isset( $schema[$tableName]['fields'] ) )
+            foreach ( $columns as $fname => $fdef )
             {
-                foreach ( $schema[$tableName]['fields'] as $fname => $fdef )
+                if ( isset( $fdef['type'] ) && $fdef['type'] === 'auto_increment' )
                 {
-                    if ( isset( $fdef['type'] ) && $fdef['type'] === 'auto_increment' )
-                    {
-                        $autoIncrField = $fname;
-                        break;
-                    }
+                    $autoIncrField = $fname;
+                    break;
                 }
             }
+            // its ids come from a counter too, without being the table's key
+            if ( $tableName === 'ezurlalias_ml' )
+                $autoIncrField = 'id';
 
             // The fields of the primary key, so a row already present is
             // replaced rather than stored a second time. Two extensions ship
@@ -272,16 +274,10 @@ class expMongoSchema extends eZDBSchemaInterface
                 if ( $doc === false )
                     continue;
 
-                // Cast numeric string values to their proper PHP types so that
-                // queries using integer literals (e.g. version=0) match correctly.
-                // DBA files store all values as strings; MongoDB does no type coercion.
+                // DBA files store all values as strings; MongoDB does no type coercion, so each value gets the
+                // type its column is declared with.
                 foreach ( $doc as $k => $v )
-                {
-                    if ( is_string( $v ) && is_numeric( $v ) )
-                    {
-                        $doc[$k] = strpos( $v, '.' ) === false ? (int)$v : (float)$v;
-                    }
-                }
+                    $doc[$k] = self::typedValue( $v, isset( $columns[$k]['type'] ) ? $columns[$k]['type'] : null, $k );
 
                 // Track the max value for the auto_increment field so the
                 // sequence can be initialised to the correct next value.
@@ -307,8 +303,10 @@ class expMongoSchema extends eZDBSchemaInterface
 
                 try
                 {
+                    // $set, not a replacement: a field this schema does not know (one the Exponential Platform
+                    // keeps in the same document) stays
                     if ( $keyFilter )
-                        $collection->replaceOne( $keyFilter, $doc, array( 'upsert' => true ) );
+                        $collection->updateOne( $keyFilter, array( '$set' => $doc ), array( 'upsert' => true ) );
                     else
                         $collection->insertOne( $doc );
                 }
@@ -331,6 +329,37 @@ class expMongoSchema extends eZDBSchemaInterface
         }
 
         return true;
+    }
+
+    /**
+     * A value of a .dba file as the document holds it: a number in a column declared as a number, text in a column
+     * declared as text. Every text that looked like a number used to become one, so a name "2024" was not found and
+     * "007" lost its zeros.
+     *
+     * A column nobody declares gets a number only where the text is written exactly as the number is.
+     *
+     * @param mixed $value
+     * @param string|null $type the declared type, null when the column is not declared
+     * @param string $column
+     * @return mixed
+     */
+    static function typedValue( $value, $type, $column = '' )
+    {
+        if ( !is_string( $value ) && !is_int( $value ) && !is_float( $value ) )
+            return $value;
+        $type = strtolower( (string)$type );
+        if ( in_array( $type, array( 'char', 'varchar', 'text', 'tinytext', 'mediumtext', 'longtext' ), true )
+          && !expMongoDB::textColumnMayHoldNumbers( $column ) )
+            return (string)$value;
+        if ( !is_string( $value ) || !is_numeric( $value ) )
+            return $value;
+        if ( in_array( $type, array( 'float', 'double', 'decimal', 'numeric' ), true ) )
+            return (float)$value;
+        if ( in_array( $type, array( 'int', 'integer', 'bigint', 'smallint', 'tinyint', 'mediumint', 'auto_increment' ), true ) )
+            return (int)$value;
+        if ( (string)(int)$value === $value )
+            return (int)$value;
+        return strpos( $value, '.' ) !== false && (string)(float)$value === $value ? (float)$value : $value;
     }
 
     /**

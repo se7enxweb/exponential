@@ -94,7 +94,7 @@ class eZPreferences
                 }
                 else
                 {
-                    $newID = $db->nextAtomicID( 'ezpreferences' );
+                    $newID = $db->nextAtomicID( 'ezpreferences', 'ezpreferences', 'id' );
                     $db->insert( 'ezpreferences', [
                         'id'      => $newID,
                         'user_id' => (int)$userID,

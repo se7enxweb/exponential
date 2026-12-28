@@ -299,7 +299,8 @@ jobs:
         # kernel supports 13 to 19: the oldest, the one the suites ran on alone before, and the two newest.
         # Full run: MySQL, PostgreSQL 13, 15, 18 and 19, and MongoDB (the migration engine's checks of every step
         # family, the expMigration* classes of the testsuite mongodb-live, and the adapter's SQL translation,
-        # expMongoDBQueryTranslationLiveTest), plus MySQL and PostgreSQL 18 on PHP 8.6. Core run (a pull request): one
+        # expMongoDBQueryTranslationLiveTest, and what it stores, expMongoDBStoredDataLiveTest), plus MySQL and
+        # PostgreSQL 18 on PHP 8.6. Core run (a pull request): one
         # leg per engine, MySQL and MongoDB on PHP 8.3, PostgreSQL 18 on PHP 8.6 (PHP 7.4, the other end of the range,
         # cannot run PHPUnit 10+).
         include: '${{ fromJSON((github.event_name != ''pull_request'') && ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "13", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "15", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "postgresql", "pg": "19", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}, {"php": "8.6", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.6", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}]'' || ''[{"php": "8.3", "db": "mysql", "pg": "18", "dsn": "mysql://root@127.0.0.1/testdb"}, {"php": "8.6", "db": "postgresql", "pg": "18", "dsn": "postgresql://postgres@127.0.0.1/testdb"}, {"php": "8.3", "db": "mongodb", "pg": "18", "dsn": "mongodb://127.0.0.1:27017"}]'') }}'
@@ -449,8 +450,10 @@ jobs:
           # Every suite of phpunit.xml, with its excludes (a directory named here would run the files
           # phpunit.xml leaves out). runtests.php exits with PHPUnit's code, so a failure fails the job.
           if [ "${{ matrix.db }}" = mongodb ]; then
-            EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
-              --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDBQueryTranslationLiveTest)'
+            # the shell of the service container, for the test of bin/mongodb/create_indexes.js
+            EXP_TEST_MONGOSH="docker exec ${{ job.services.mongodb.id }} mongosh" \
+              EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
+              --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(QueryTranslation|StoredData)LiveTest)'
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
           fi

@@ -2399,6 +2399,7 @@ return array(
       'expUpgradeStepMigrationRecordingTables'                       => 'kernel/classes/upgrade/steps/expupgradestepmigrationrecordingtables.php',
       'expUpgradeStepMigrationTables'                                => 'kernel/classes/upgrade/steps/expupgradestepmigrationtables.php',
       'expUpgradeStepMissingUserSettings'                            => 'kernel/classes/upgrade/steps/expupgradestepmissingusersettings.php',
+      'expUpgradeStepMongoDBCorrections'                             => 'kernel/classes/upgrade/steps/expupgradestepmongodbcorrections.php',
       'expUpgradeStepOAuthAuthorizePolicy'                           => 'kernel/classes/upgrade/steps/expupgradestepoauthauthorizepolicy.php',
       'expUpgradeStepOAuthPkceColumns'                               => 'kernel/classes/upgrade/steps/expupgradestepoauthpkcecolumns.php',
       'expUpgradeStepOAuthPublicClients'                             => 'kernel/classes/upgrade/steps/expupgradestepoauthpublicclients.php',

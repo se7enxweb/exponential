@@ -9,22 +9,29 @@ Usage:
 Install dependency:
     pip install mysql-connector-python
 """
-import argparse, json, os, mysql.connector
+import argparse, json, os
 
-PK_MAP = {
-    'ezcontentobject':          'id',
-    'ezcontentobject_version':  None,   # composite: contentobject_id + version
-    'ezcontentobject_attribute':'id',
-    'ezcontentobject_tree':     'node_id',
-    'ezcontentclass':           'id',
-    'ezcontentclass_attribute': 'id',
-    'ezsection':                'id',
-    'ezcontentobject_name':     None,
-    'ezurlalias_ml':            'id',
-    'ezuser':                   'contentobject_id',
-}
+def document_id(row, key):
+    """The _id of a row: its primary key, so that a second import replaces the row and no other.
 
-def cast_row(row, pk_field):
+    A key of one number is that number, a key of several columns is their values joined with "-". The id alone is not
+    the key of ezcontentobject_attribute, ezcontentclass (id and version) or ezurlalias_ml (parent and text_md5): with
+    it, import_all.sh kept one version of a field and one language of an address.
+    """
+    if not key or any(row.get(column) is None for column in key):
+        return None
+    if len(key) == 1:
+        value = row[key[0]]
+        return value if isinstance(value, int) else str(value)
+    return '-'.join(str(row[column]) for column in key)
+
+def primary_key(cur, table):
+    cur.execute(f"SHOW KEYS FROM `{table}` WHERE Key_name = 'PRIMARY'")
+    names = [d[0] for d in cur.description]
+    rows = [dict(zip(names, row)) for row in cur]
+    return [row['Column_name'] for row in sorted(rows, key=lambda row: int(row['Seq_in_index']))]
+
+def cast_row(row, key):
     doc = {}
     for k, v in row.items():
         if isinstance(v, (bytes, bytearray)):
@@ -32,11 +39,12 @@ def cast_row(row, pk_field):
         elif v is None:
             continue   # omit null fields — keeps documents lean
         doc[k] = v
-    if pk_field and pk_field in doc:
-        doc['_id'] = int(doc[pk_field])
+    _id = document_id(doc, key)
+    if _id is not None:
+        doc['_id'] = _id
     return doc
 
-def export_table(cur, table, pk_field, outdir):
+def export_table(cur, table, key, outdir):
     cur.execute(f"SELECT * FROM `{table}`")
     cols = [d[0] for d in cur.description]
     path = os.path.join(outdir, f"{table}.ndjson")
@@ -44,12 +52,14 @@ def export_table(cur, table, pk_field, outdir):
     with open(path, 'w') as f:
         for row_tuple in cur:
             row = dict(zip(cols, row_tuple))
-            doc = cast_row(row, pk_field)
+            doc = cast_row(row, key)
             f.write(json.dumps(doc) + '\n')
             count += 1
     print(f"  {table}: {count} rows → {path}")
 
 def main():
+    import mysql.connector   # here, so that the functions above can be tested without it
+
     ap = argparse.ArgumentParser(description='Export MySQL/MariaDB Exponential tables to NDJSON')
     ap.add_argument('--host', default='localhost')
     ap.add_argument('--user', required=True)
@@ -78,8 +88,7 @@ def main():
         tables = [r[0] for r in cur]
 
     for table in tables:
-        pk = PK_MAP.get(table, 'id')
-        export_table(cur, table, pk, args.outdir)
+        export_table(cur, table, primary_key(cur, table), args.outdir)
 
     cur.close()
     conn.close()
