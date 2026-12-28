@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-076c84aa0c647ba9c4d6d8133ec42433  doc/changelogs/6.0/6.0.15.md
+443eedfd26c3ad3bf37d93d80aef5844  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9261,7 +9261,7 @@ e890299f9120909171f1f5c8cdbf9fc7  doc/eng-us/features/6.0/image-aliases-on-deman
 905bc7ae5fe91108707194f5e9b5d063  doc/eng-us/features/6.0/kickstarter-cli.md
 b8f620efae3b813e94de8a08d7fb75fd  doc/eng-us/features/6.0/legacy-bridge.md
 dc5174c6c6658955b28fe63f7b7a8047  doc/eng-us/features/6.0/legacy-fork-fixes.md
-f7a90ca5d2ffe11ad1fc239c4c54bbb9  doc/eng-us/features/6.0/libsql-database-driver.md
+64e2587b6f5013ec09006d8cdfb0674d  doc/eng-us/features/6.0/libsql-database-driver.md
 4363ad61fc0af57c4a88abd40393b9f6  doc/eng-us/features/6.0/log-rotation.md
 d414d9097bf0adb6849eb00157e19f19  doc/eng-us/features/6.0/log-stream-output.md
 636c8c263571ab562af1d79e9412bf9b  doc/eng-us/features/6.0/log-viewer.md
@@ -16815,7 +16815,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-95e25279301d0267e74d85ecbab5a9f9  doc/eng-us/translation-waves.md
+d893a3373c07b0df47639b27884be972  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -21217,7 +21217,7 @@ c9de4471d5c29a61f80d16650e22b29a  doc/ger-de/funktionen/6.0/ladereihenfolge-der-
 3325650e6db107a628a9401be62b2adb  doc/ger-de/funktionen/6.0/legacy-bridge.md
 1367a47ed5090fc9b6f4d69d7cc870f8  doc/ger-de/funktionen/6.0/lesezeichen-fuer-systemseiten.md
 da67a1fdef82c7239c71bbff311eeb76  doc/ger-de/funktionen/6.0/lesezeichenordner.md
-bac514c83c9c21e508d03ae1ec30976a  doc/ger-de/funktionen/6.0/libsql-datenbanktreiber.md
+642b09de144dfe3128c2741deb37926d  doc/ger-de/funktionen/6.0/libsql-datenbanktreiber.md
 624d05010894d447da028cc1de54c066  doc/ger-de/funktionen/6.0/log-betrachter.md
 d1adeb16d48df541b3a2c073b9495150  doc/ger-de/funktionen/6.0/log-rotation.md
 2125bbbd491723e8d19582e8a7da16a7  doc/ger-de/funktionen/6.0/log-und-cache-pfade-fuer-mehrere-websites.md
@@ -28473,7 +28473,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-ad509380817efcf539a97b4b21b9d8e3  doc/ger-de/uebersetzungswellen.md
+88955f72fd0769069bc2df0622b3fca5  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -32774,15 +32774,15 @@ b3b8903d9422debfef67565d2725ea8b  lib/ezdb/classes/expdorisdb.php
 7b9edb4b16ee6e032ce79a14fbcdbea1  lib/ezdb/classes/expgraphdb.php
 b934eb7ab30228368394771a2f9ffa5e  lib/ezdb/classes/expgraphdocumentstore.php
 57755f264fe724324cde954eef949bb1  lib/ezdb/classes/expgraphhttp.php
-b4feca53c1a1550f85b69bfaa8caeab6  lib/ezdb/classes/explibsqlconnection.php
-0747141d026e17b38627a0b68cafac69  lib/ezdb/classes/explibsqldb.php
+b3f667ead171d40eddf1fa621cdba02f  lib/ezdb/classes/explibsqlconnection.php
+33bf07fbe31655050ef693d3bc8b7499  lib/ezdb/classes/explibsqldb.php
 4a617a0dfa85427ecd1f59da7a3a0944  lib/ezdb/classes/explibsqlprofile.php
 7da76532d1bbe4ab8b3e99e942c7a1bc  lib/ezdb/classes/explibsqlresult.php
 c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
 9dd757e69f13e13c3ae45e2d352009ab  lib/ezdb/classes/expmonetdbdb.php
 8c1a98614a9e5de21c067c91877e2053  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
-dc2e896da50f5efca007e7dccd956061  lib/ezdb/classes/expmongodb.php
+91388f3b798a4f2a8f0e94f0d36ac633  lib/ezdb/classes/expmongodb.php
 9953ea9c3e9064c4ad61bfb235d1560b  lib/ezdb/classes/expmongowireprofile.php
 82dacdc47ff2d6c14cd326158ac73770  lib/ezdb/classes/expmsaccessdb.php
 7e8e2e2f30b13e39f219e575eebb29f5  lib/ezdb/classes/expmsaccessdialect.php
@@ -32821,7 +32821,7 @@ f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 8006c69c6c177b75117d239a3e7aa4a7  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
 633a2840304e459067abb6287ade1f7c  lib/ezdb/classes/ezpostgresqldb.php
-c722c43a1cf305176eaaa1cee27310d9  lib/ezdb/classes/ezsqlite3db.php
+b473adebc5b7fafbbbb027a8ff1c4545  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 9561fc6ac0e0eed841ab406e0b80ac4e  lib/ezdbschema/classes/expmongoschema.php
@@ -37017,6 +37017,7 @@ ec6975d166e93c71e5c6961ce14bc2fa  tests/tests/lib/ezdb/eZSQLite3BackgroundWriter
 ad3418dd641a079e096f7aef2fedd9b9  tests/tests/lib/ezdb/eZSQLite3DBQueryCountTest.php
 d476e3cadea167ea3e579f7d7430c611  tests/tests/lib/ezdb/eZSQLite3FailedQueryLogTest.php
 da8770030ee9584b34606faacac33136  tests/tests/lib/ezdb/eZSQLite3InsertOrReplaceTest.php
+ead60e78c1e2820bc8a3eba00ce5fc70  tests/tests/lib/ezdb/eZSQLite3JoinedUpdateTest.php
 e7c428ffa18e115fd9afa3ac417d175c  tests/tests/lib/ezdb/eZSQLite3MirrorTest.php
 58ec40b2bde041b651214ecf88f94fd5  tests/tests/lib/ezdb/eZSQLite3ModFunctionTest.php
 4fa559a034caccc32eb71ed6c1b64e78  tests/tests/lib/ezdb/eZSQLite3SerialIDTest.php
@@ -37036,10 +37037,10 @@ c5e3fa1d22a211604b6a324aa993767e  tests/tests/lib/ezdb/graph/live/expArangoDBLiv
 40e42003a11b01046b0949adfdf8dbdf  tests/tests/lib/ezdb/graph/live/expGraphLiveCase.php
 d8a5f4d811128abbce36f92c294749a0  tests/tests/lib/ezdb/graph/live/expNeo4jLiveTest.php
 55e59180443a9cbe5b6f7f33effa831a  tests/tests/lib/ezdb/graph/live/expSurrealDBLiveTest.php
-16431805e9edf9df4b63eee124570b31  tests/tests/lib/ezdb/libsql/expLibSQLConnectionTest.php
-e6b8a398c42e38a945b726722f4c7419  tests/tests/lib/ezdb/libsql/expLibSQLDBTest.php
+91718dda4f2a718ed16221519ea6ba14  tests/tests/lib/ezdb/libsql/expLibSQLConnectionTest.php
+1d101afabd866497ca11f6874720f07d  tests/tests/lib/ezdb/libsql/expLibSQLDBTest.php
 e8ffa49ce92a50b46517ffc2cb1c5773  tests/tests/lib/ezdb/libsql/expLibSQLTestKit.php
-e4e04a940b9efc607289ba250d3880fc  tests/tests/lib/ezdb/libsql/live/expLibSQLLiveTest.php
+f6301d24408669492b3f754433726934  tests/tests/lib/ezdb/libsql/live/expLibSQLLiveTest.php
 c798a933db9cd87ee9fd572505387311  tests/tests/lib/ezdb/mongodb/expMigrationCacheSearchAutoloadStepsMongoDBTest.php
 1ca013ad6752b265f279362c838ffe7d  tests/tests/lib/ezdb/mongodb/expMigrationCaptionMongoDBTest.php
 6fb20a4e49ebc72a40b9081cab17ab54  tests/tests/lib/ezdb/mongodb/expMigrationCommandMongoDBTest.php
@@ -37062,7 +37063,7 @@ e42771f7caf0b2d0c616f2164ac332bc  tests/tests/lib/ezdb/mongodb/expMongoDBColumnA
 33d7172758c69752504ca3d86f769396  tests/tests/lib/ezdb/mongodb/expMongoDBDeclaredDefaultTest.php
 ffb2e96684d7f3e0f4fb2a262d6ccb38  tests/tests/lib/ezdb/mongodb/expMongoDBEscapeStringTest.php
 5653ca7f0fab780a9b6a48dd07b1d3f7  tests/tests/lib/ezdb/mongodb/expMongoDBIntegrationTest.php
-1776cd72caa8b19c78b95626fe791f43  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
+13cfe787b8dad2b9dcb43e3664f54ea6  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
 5d1c51e9506b26185fe6696cb48ed7da  tests/tests/lib/ezdb/mongodb/expMongoDBWhereTextTest.php
 9a4e008fa2d99603d2f0fd1805c9bd0e  tests/tests/lib/ezdb/mongodb/expStaticStatusMongoDBTest.php
 9f0de1d8ffad17d1c48d5f1a403cff83  tests/tests/lib/ezdb/mongodb/sevenxMongoDBAdapterTest.php
@@ -37800,9 +37801,9 @@ bbaba10dcc3b430a7c107111580e2190  tests/tests/lib/ezdb/pgwire/live/expMaterializ
 c9efde76e4f697038577ed194cafa52c  tests/tests/lib/ezdb/pgwire/live/expQuestDBLiveTest.php
 ad95c96008782c6cbbcb648f01e2a716  tests/tests/lib/ezdb/pgwire/live/expRisingWaveLiveTest.php
 e5570b157981b5730f611cbaa0610965  tests/tests/lib/ezdb/pgwire/live/expTimescaleDBLiveTest.php
-3f20881cf9a7dace2c0d1ce018851abc  lib/ezdb/classes/expd1connection.php
+772a0c1c145c828b46536459b7fd7cc5  lib/ezdb/classes/expd1connection.php
 9d08b3162a90e69d2ad8f6024d0dce3c  lib/ezdb/classes/expd1db.php
-b9d08b351eba6310eb7a68d1fa0f8914  lib/ezdb/classes/exprqliteconnection.php
+69d412b4e87a025064fa9108984510a6  lib/ezdb/classes/exprqliteconnection.php
 5a6cb678dba79fcc2581d536acebe71f  lib/ezdb/classes/exprqlitedb.php
 fbc17dc7d07fc25980dcdf63a8eada60  tests/tests/kernel/classes/contentmodel/eZContentObjectTreeNodeLikeFilterLiveTest.php
 79a45767c495b6c887e93f66554445be  tests/tests/kernel/classes/eZContentObjectTreeNodeLikeFilterPatternTest.php
