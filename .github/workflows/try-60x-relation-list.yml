@@ -1,0 +1,69 @@
+name: Try the relation list checks on 6.0.14
+on:
+  push:
+    branches: [ try-60x-relation-list ]
+permissions:
+  contents: read
+concurrency:
+  group: try-60x-relation-list
+  cancel-in-progress: true
+env:
+  COMPOSER_NO_INTERACTION: '1'
+  COMPOSER_ROOT_VERSION: 6.0.14
+  COMPOSER: composer.ci-try.json
+jobs:
+  try:
+    name: Relation list (${{ matrix.db }}, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.1', '8.5' ]
+        db: [ mysql, postgresql ]
+        include:
+          - { db: mysql, image: 'mysql:8.0', port: '3306:3306', health: 'mysqladmin ping -h 127.0.0.1 -uroot' }
+          - { db: postgresql, image: 'postgres:18', port: '5432:5432', health: 'pg_isready -h 127.0.0.1 -U postgres -d testdb' }
+    services:
+      server:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: testdb
+          POSTGRES_USER: postgres
+          POSTGRES_DB: testdb
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - ${{ matrix.port }}
+        options: >-
+          --health-cmd="${{ matrix.health }}"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mysqli, pgsql, sqlite3
+          coverage: none
+          tools: composer:v2
+      - name: Install the libraries
+        run: |
+          php -r '$d = json_decode(file_get_contents("composer.json"), true); foreach (array_keys($d["require"]) as $p) if (strpos($p, "se7enxweb/") === 0) unset($d["require"][$p]); $d["require-dev"] = ["phpunit/phpunit" => "^10.5"]; unset($d["scripts"]); file_put_contents("composer.ci-try.json", json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'
+          composer update --prefer-dist --no-progress 2>&1 | tail -n 5
+          test -x vendor/bin/phpunit
+      - name: Extension of the database
+        if: matrix.db == 'postgresql'
+        run: psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d testdb -c "CREATE EXTENSION IF NOT EXISTS pgcrypto;"
+      - name: The checks
+        env:
+          RELATION_LIST_DB: ${{ matrix.db }}
+        run: |
+          php -v | head -n 1
+          vendor/bin/phpunit --no-configuration --bootstrap tests/bootstrap.php --testdox --display-skipped --log-junit ran.xml \
+            tests/tests/kernel/datatypes/ezobjectrelationlist/expRelationListServersTest.php
+      - name: What ran
+        if: always()
+        run: |
+          php -r '$x = simplexml_load_file("ran.xml"); $n = $ok = 0; foreach ($x->xpath("//testcase") as $t) { $n++; $s = isset($t->failure) ? "FAILED" : (isset($t->error) ? "ERROR" : (isset($t->skipped) ? "SKIPPED" : "passed")); $ok += (int)($s === "passed"); echo $t["class"], "::", $t["name"], " assertions=", $t["assertions"], " $s\n"; } echo "$n tests, $ok passed\n"; exit($n === 5 && $ok === 5 ? 0 : 1);'

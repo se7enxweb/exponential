@@ -109,7 +109,13 @@ class eZObjectRelationListType extends eZDataType
 
         foreach ( $content['relation_list'] as $relationItem )
         {
-            if ( !$relationItem['is_modified'] )
+            if ( empty( $relationItem['is_modified'] ) )
+            {
+                continue;
+            }
+
+            // Without a version there is no draft the input belongs to
+            if ( self::itemVersion( $relationItem ) === 0 )
             {
                 continue;
             }
@@ -468,11 +474,11 @@ class eZObjectRelationListType extends eZDataType
                 continue;
 
             $subObjectID = $relationItem['contentobject_id'];
-            $subObjectVersion = $relationItem['contentobject_version'];
+            $subObjectVersion = self::itemVersion( $relationItem );
 
             eZContentObject::fetch( $contentObjectID )->addContentObjectRelation( $subObjectID, $contentObjectVersion, $contentClassAttributeID, eZContentObject::RELATION_ATTRIBUTE );
 
-            if ( $relationItem['is_modified'] && isset( $content['temp'][$subObjectID]['object' ] ) )
+            if ( $subObjectVersion > 0 && !empty( $relationItem['is_modified'] ) && isset( $content['temp'][$subObjectID]['object'], $content['temp'][$subObjectID]['attribute-input-map'] ) )
             {
                 // handling sub-objects
                 $object = $content['temp'][$subObjectID]['object'];
@@ -505,7 +511,10 @@ class eZObjectRelationListType extends eZDataType
             if ( $relationItem['is_modified'] )
             {
                 $subObjectID = $relationItem['contentobject_id'];
-                $subObjectVersion = $relationItem['contentobject_version'];
+                $subObjectVersion = self::itemVersion( $relationItem );
+                // An item without a version names no draft to publish
+                if ( $subObjectVersion === 0 )
+                    continue;
                 $object = eZContentObject::fetch( $subObjectID );
 
                 $time = time();
@@ -1166,10 +1175,10 @@ class eZObjectRelationListType extends eZDataType
         $content = $contentObjectAttribute->content();
         foreach( $content['relation_list'] as $relationItem )
         {
-            if ( $relationItem['is_modified'] )
+            $subObjectVersion = self::itemVersion( $relationItem );
+            if ( $relationItem['is_modified'] && $subObjectVersion > 0 )
             {
                 $subObjectID = $relationItem['contentobject_id'];
-                $subObjectVersion = $relationItem['contentobject_version'];
 
                 $attributeBase = $attributeDataBaseName . '_ezorl_edit_object_' . $subObjectID;
                 if ( eZContentObject::recursionProtect( $subObjectID ) )
@@ -1194,13 +1203,46 @@ class eZObjectRelationListType extends eZDataType
     */
     static function isItemPublished( $relationItem )
     {
-        return is_numeric( $relationItem['node_id'] ) and $relationItem['node_id'] > 0;
+        return isset( $relationItem['node_id'] ) and is_numeric( $relationItem['node_id'] ) and $relationItem['node_id'] > 0;
+    }
+
+    /**
+     * The version a relation item names, 0 if it names none. Lists written by other systems may hold only the
+     * object id and the priority; 0 must not reach eZContentObjectVersion::fetchVersion(), which reads it as
+     * the current version.
+     *
+     * @param array $relationItem
+     * @return int
+     */
+    static function itemVersion( $relationItem )
+    {
+        $version = isset( $relationItem['contentobject_version'] ) ? $relationItem['contentobject_version'] : 0;
+        return is_numeric( $version ) && (int)$version > 0 ? (int)$version : 0;
+    }
+
+    /**
+     * True if the object is a draft that was never published: its status in the database is draft, it has no
+     * location and it is not in the trash. Asks the database, not the relation item, whose values are those of
+     * the time the relation was made.
+     *
+     * @param int $objectID
+     * @return bool
+     */
+    static function isUnfinishedDraft( $objectID )
+    {
+        $condition = array( 'contentobject_id' => (int)$objectID );
+        $row = eZPersistentObject::fetchObject( eZContentObject::definition(), array( 'id', 'status' ), array( 'id' => (int)$objectID ), false );
+        return is_array( $row )
+            && (int)$row['status'] === eZContentObject::STATUS_DRAFT
+            && (int)eZPersistentObject::count( eZContentObjectTreeNode::definition(), $condition ) === 0
+            && (int)eZPersistentObject::count( eZContentObjectTrashNode::definition(), $condition ) === 0;
     }
 
     /*!
      \private
-     Removes the relation object \a $deletionItem if the item is owned solely by this
-     version and is not published in the content tree.
+     Removes the relation object \a $deletionItem if it is an unfinished draft made in
+     the list and owned solely by this version. Content that is or was published, also
+     content in the trash, is never removed, nor is anything for an item without a version.
     */
     static function removeRelationObject( $contentObjectAttribute, $deletionItem )
     {
@@ -1211,6 +1253,10 @@ class eZObjectRelationListType extends eZDataType
 
         $hostObject = $contentObjectAttribute->attribute( 'object' );
         $hostObjectID = $hostObject->attribute( 'id' );
+
+        $deletionVersion = self::itemVersion( $deletionItem );
+        if ( $deletionVersion === 0 || !self::isUnfinishedDraft( $deletionItem['contentobject_id'] ) )
+            return;
 
         // Do not try removing the object if present in trash
         // Only objects being really orphaned (not even being in trash) should be removed by this method.
@@ -1249,7 +1295,7 @@ class eZObjectRelationListType extends eZDataType
                         foreach( $relationContent['relation_list'] as $relationItem )
                         {
                             if ( $deletionItem['contentobject_id'] == $relationItem['contentobject_id'] &&
-                                 $deletionItem['contentobject_version'] == $relationItem['contentobject_version'] )
+                                 in_array( self::itemVersion( $relationItem ), array( 0, $deletionVersion ), true ) )
                             {
                                 $isDeletionAllowed = false;
                                 break 2;
@@ -1262,7 +1308,7 @@ class eZObjectRelationListType extends eZDataType
 
         if ( $isDeletionAllowed )
         {
-            $subObjectVersion = eZContentObjectVersion::fetchVersion( $deletionItem['contentobject_version'],
+            $subObjectVersion = eZContentObjectVersion::fetchVersion( $deletionVersion,
                                                                       $deletionItem['contentobject_id'] );
             if ( $subObjectVersion instanceof eZContentObjectVersion )
             {
@@ -1272,7 +1318,7 @@ class eZObjectRelationListType extends eZDataType
             {
                 eZDebug::writeError( 'Cleanup of subobject-version failed. Could not fetch object from relation list.\n' .
                                      'Requested subobject id: ' . $deletionItem['contentobject_id'] . '\n' .
-                                     'Requested Subobject version: ' . $deletionItem['contentobject_version'],
+                                     'Requested Subobject version: ' . $deletionVersion,
                                      __METHOD__ );
             }
         }
