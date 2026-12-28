@@ -72,10 +72,14 @@ class eZURLAliasMLMongoStorePathTest extends PHPUnit\Framework\TestCase
         $this->previousDB = $GLOBALS['eZDBGlobalInstance'] ?? null;
         $this->db = new eZURLAliasMLMongoStorePathTestDB();
         eZDB::setInstance( $this->db );
+        // a site has read its languages before it saves an address
+        eZContentLanguage::expireCache();
+        $GLOBALS['eZContentLanguageList'] = array( 2 => new eZContentLanguage( array( 'id' => 2, 'locale' => 'eng-GB', 'name' => 'English', 'disabled' => 0 ) ) );
     }
 
     protected function tearDown(): void
     {
+        eZContentLanguage::expireCache();
         $GLOBALS['eZDBGlobalInstance'] = $this->previousDB;
         $GLOBALS['eZTextCodecInternalCharsetReal'] = $this->charset;
         ezpINIHelper::restoreINISettings();

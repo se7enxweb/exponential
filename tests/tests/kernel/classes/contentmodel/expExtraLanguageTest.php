@@ -78,6 +78,12 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
         eZContentLanguage::expireCache();
     }
 
+    protected function tearDown(): void
+    {
+        // the list of languages is in a file too, which the next test would read
+        eZContentLanguage::expireCache();
+    }
+
     private static function root()
     {
         return dirname( __DIR__, 5 );

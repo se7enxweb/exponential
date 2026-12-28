@@ -104,6 +104,12 @@ class expContentStatementCountTest extends PHPUnit\Framework\TestCase
         eZContentLanguage::fetchList();
     }
 
+    protected function tearDown(): void
+    {
+        // the list of languages is in a file too, which the next test would read
+        eZContentLanguage::expireCache();
+    }
+
     /** One step as in a request of its own: no object is in memory */
     private function step( $name, callable $do )
     {

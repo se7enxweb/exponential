@@ -15,6 +15,10 @@ Nothing changes on a site: the new tables are empty, and there is no way yet to 
 - Added: `expClassTranslation`, the names of classes in these languages, for lists the database sorts by name.
 - Added: `expStateTranslation`, the names and descriptions of object states and their groups in these languages. The main
   language of a state is always one with a bit. The comparison of `exp:migration:generate` covers them.
+- Added: `expExtraLanguageURLAlias`, the addresses in these languages. An address of a node in one of them has the element
+  id of its other addresses, so that pages below it are found in every mix of languages; former addresses redirect, and
+  custom aliases can be in these languages. Finding an address, making it unique, moving and removing it know them, and so
+  do the lists of aliases, which show these after the others.
 - Added: `expWorkflowEventLanguages`: the approval and multiplexer events can be limited to these languages, and to those
   from bit 31 on, which their column could not hold. A draft in a language without a bit counts as one in that language
   and not as one in the main language of its object. The languages are stored by their code in `data_text5`.

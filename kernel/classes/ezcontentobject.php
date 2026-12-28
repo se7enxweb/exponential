@@ -8254,6 +8254,11 @@ class eZContentObject extends eZPersistentObject
 
                 foreach ( $nodes as $node )
                 {
+                    if ( $language->isExtra() )
+                    {
+                        expExtraLanguageURLAlias::removeAction( 'eznode:' . $node->attribute( 'node_id' ), (int)$language->attribute( 'id' ) );
+                        continue;
+                    }
                     $parent = null;
                     $textMD5 = null;
 

@@ -34,6 +34,8 @@ class eZPathElement extends eZPersistentObject
     public $IsAlias;
     public $IsOriginal;
     public $AliasRedirects;
+    /** The language of an entry in an extra language (exp_urlalias), 0 for one with a bit in the mask */
+    public $LanguageID = 0;
 
     public function __construct( $row )
     {
@@ -44,6 +46,8 @@ class eZPathElement extends eZPersistentObject
             $this->AlwaysAvailable = $row['always_available'];
         }
         parent::__construct( $row );
+        if ( isset( $row['language_id'] ) )
+            $this->LanguageID = (int)$row['language_id'];
     }
 
     static public function definition()
@@ -126,7 +130,7 @@ class eZPathElement extends eZPersistentObject
      */
     function getLanguage()
     {
-        return eZContentLanguage::fetch( $this->LangMask );
+        return eZContentLanguage::fetch( $this->LanguageID ?: $this->LangMask );
     }
 
     /*!
@@ -169,7 +173,7 @@ class eZPathElement extends eZPersistentObject
         while ( $id != 0 )
         {
             $query = "SELECT parent, lang_mask, text FROM ezurlalias_ml WHERE id={$id}";
-            $rows = $db->arrayQuery( $query );
+            $rows = expExtraLanguageURLAlias::withRowsOfID( $db->arrayQuery( $query ), $id );
             if ( count( $rows ) == 0 )
             {
                 break;
@@ -198,7 +202,7 @@ class eZPathElement extends eZPersistentObject
         while ( $id != 0 )
         {
             $query = "SELECT * FROM ezurlalias_ml WHERE id={$id}";
-            $rows = $db->arrayQuery( $query );
+            $rows = expExtraLanguageURLAlias::withRowsOfID( $db->arrayQuery( $query ), $id );
             if ( count( $rows ) == 0 )
             {
                 break;

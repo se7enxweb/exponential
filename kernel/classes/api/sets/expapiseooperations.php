@@ -245,7 +245,7 @@ class expApiSeoOperations implements expApiOperationProvider
         $object = $node->object();
         $translations = array();
         foreach ( (array)$object->languages() as $locale => $language )
-            $translations[(string)$locale] = (int)$language->attribute( 'id' );
+            $translations[(string)$locale] = $language;
         $elements = array();
         foreach ( (array)eZURLAliasML::fetchByAction( 'eznode', (int)$node->attribute( 'node_id' ) ) as $element )
         {
@@ -254,11 +254,11 @@ class expApiSeoOperations implements expApiOperationProvider
         }
         $prefix = (string)eZURLAliasML::getPathPrefix();
         $alternates = array();
-        foreach ( $translations as $locale => $languageId )
+        foreach ( $translations as $locale => $language )
         {
             foreach ( $elements as $element )
             {
-                if ( ( (int)$element->attribute( 'lang_mask' ) & $languageId ) === 0 )
+                if ( !$element->isInLanguage( $language ) )
                     continue;
                 $copy = clone $element;
                 $alternates[] = array( 'locale' => $locale, 'path' => self::withoutPrefix( (string)$copy->getPath( $locale, array( $locale ) ), $prefix ) );

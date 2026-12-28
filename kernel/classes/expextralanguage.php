@@ -32,6 +32,9 @@ class expExtraLanguage extends eZContentLanguage
     /** The tables that list what exists in extra languages */
     const TABLES = array( 'exp_content_translation', 'exp_class_translation', 'exp_state_translation', 'exp_urlalias' );
 
+    /** The columns of their keys that hold a text, the others hold a number */
+    const TEXT_COLUMNS = array( 'action', 'action_type', 'text_md5' );
+
     static function definition()
     {
         static $definition = null;
@@ -299,7 +302,7 @@ class expExtraLanguage extends eZContentLanguage
      * Removes the rows of one thing from its table of translations.
      *
      * @param string $table one of TABLES
-     * @param int[] $where column => value
+     * @param array $where column => value
      * @throws RuntimeException when they cannot be removed
      */
     public static function removeRows( $table, array $where )
@@ -321,7 +324,7 @@ class expExtraLanguage extends eZContentLanguage
     {
         $terms = array();
         foreach ( $where as $column => $value )
-            $terms[] = "$column = " . (int)$value;
+            $terms[] = "$column = " . ( in_array( $column, self::TEXT_COLUMNS, true ) ? "'" . eZDB::instance()->escapeString( $value ) . "'" : (int)$value );
         return implode( ' AND ', $terms );
     }
 }

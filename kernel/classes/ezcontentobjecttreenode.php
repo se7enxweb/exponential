@@ -5500,11 +5500,10 @@ class eZContentObjectTreeNode extends eZPersistentObject
 
         $initialLanguageID      = $obj->attribute( 'initial_language_id' );
         $pathIdentificationName = false;
+        // The main language is not an extra one: they use the element its address has
+        usort( $languages, function ( $a, $b ) { return (int)$a->isExtra() - (int)$b->isExtra(); } );
         foreach ( $languages as $language )
         {
-            // The rows of ezurlalias_ml need a bit: until exp_urlalias is written, the address of the main language serves
-            if ( $language->isExtra() )
-                continue;
             $nodeName = '';
             if ( $nodeID != $contentRootID )
             {

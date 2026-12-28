@@ -324,10 +324,12 @@ class eZURLAliasML extends eZPersistentObject
         if ( $db->databaseName() === 'mongo' )
         {
             $db->deleteWhere( 'ezurlalias_ml', [ 'action' => $action ] );
+            expExtraLanguageURLAlias::removeAction( $action );
             return;
         }
         $query = "DELETE FROM ezurlalias_ml WHERE action = '{$actionStr}'";
         $db->query( $query );
+        expExtraLanguageURLAlias::removeAction( $action );
     }
 
     /*!
@@ -351,6 +353,8 @@ class eZURLAliasML extends eZPersistentObject
         // A locale the site does not have has no entry to remove.
         if ( !$language instanceof eZContentLanguage )
             return false;
+        if ( $language->isExtra() )
+            return expExtraLanguageURLAlias::removeEntry( $parentID, $textMD5, (int)$language->attribute( 'id' ) );
         $languageID = (int)$language->attribute( 'id' );
         $db = eZDB::instance();
 
@@ -373,7 +377,7 @@ class eZURLAliasML extends eZPersistentObject
                 // whether there are entries below it is not known
                 if ( $db->ErrorMessage !== '' )
                     return false;
-                if ( count( $childRows ) > 0 )
+                if ( count( $childRows ) > 0 || expExtraLanguageURLAlias::hasChildren( $id ) )
                 {
                     $element = new eZURLAliasML( $rows[0] );
                     $element->LangMask = 1;
@@ -415,7 +419,7 @@ class eZURLAliasML extends eZPersistentObject
         {
             // No more languages for this entry so we need to check for children
             $childRows = $db->arrayQuery( "SELECT * FROM ezurlalias_ml WHERE parent = {$id}" );
-            if ( count( $childRows ) > 0 )
+            if ( count( $childRows ) > 0 || expExtraLanguageURLAlias::hasChildren( $id ) )
             {
                 // Turn entry into a nop: to disable it
                 $element = new eZURLAliasML( $rows[0] );
@@ -486,6 +490,7 @@ class eZURLAliasML extends eZPersistentObject
             }
             $rows = $db->arrayQuery( $query );
             } // end else (SQL)
+            $rows = expExtraLanguageURLAlias::withRowsOfID( $rows, $id );
 
             if ( count( $rows ) == 0 )
             {
@@ -542,7 +547,7 @@ class eZURLAliasML extends eZPersistentObject
         $path = $pathOfURL !== '' ? $pathOfURL : eZURLAliasML::cleanURL( $path );
         if ( $languageName === false )
         {
-            $languageName = eZContentLanguage::topPriorityLanguage();
+            $languageName = eZContentLanguage::topPriorityMainLanguage();
         }
         if ( is_object( $languageName ) )
         {
@@ -555,6 +560,9 @@ class eZURLAliasML extends eZPersistentObject
             $languageObj = eZContentLanguage::fetchByLocale( $languageName );
             $languageID  = (int)$languageObj->attribute( 'id' );
         }
+        if ( $languageObj->isExtra() )
+            return expExtraLanguageURLAlias::storeIn( $path, $action, $languageObj, array( 'linkID' => $linkID, 'rootID' => $rootID, 'cleanup' => $cleanupElements,
+                                                                                           'adjust' => $autoAdjustName, 'report' => $reportErrors, 'redirects' => $aliasRedirects ) );
         $languageMask = $languageID;
         if ( $alwaysAvailable )
             $languageMask |= 1;
@@ -594,6 +602,8 @@ class eZURLAliasML extends eZPersistentObject
                 $existingRows = $db->aggregate( 'ezurlalias_ml', [
                     [ '$match' => [ 'text_md5' => $elementMD5, 'parent' => (int)$parentID ] ],
                 ] );
+                if ( count( $existingRows ) == 0 )
+                    $existingRows = expExtraLanguageURLAlias::at( $parentID, $element );
                 if ( count( $existingRows ) == 0 )
                 {
                     $elementObj = eZURLAliasML::create( $element, 'nop:', $parentID, 1 );
@@ -636,6 +646,18 @@ class eZURLAliasML extends eZPersistentObject
                     $newText = $topElement;
                     if ( $uniqueCounter > 0 )
                         $newText .= ($uniqueCounter + 1);
+                    $taken = expExtraLanguageURLAlias::takenBy( $parentID, $newText, $action );
+                    if ( $taken !== false )
+                    {
+                        if ( !$autoAdjustName )
+                        {
+                            if ( $reportErrors )
+                                eZDebug::writeError( "Tried to store path '{$path}' but the path already exists with action '{$taken}', the new action was '{$action}'" );
+                            return array( 'status' => self::LINK_ALREADY_TAKEN, 'path' => $path, 'element' => null );
+                        }
+                        ++$uniqueCounter;
+                        continue;
+                    }
                     $newTextMD5 = md5( eZURLAliasML::strtolower( $newText ) );
 
                     $existingRows = $db->aggregate( 'ezurlalias_ml', [
@@ -767,6 +789,7 @@ class eZURLAliasML extends eZPersistentObject
                 // an existing row are resolved one by one; two live subtrees are not merged.
                 $res = self::moveChildEntries( $db, $action, $languageID, $newElementID );
                 if ( $res !== true ) return $res;
+                expExtraLanguageURLAlias::follow( $action, $parentID, $newElementID );
             }
             else
             {
@@ -805,6 +828,18 @@ class eZURLAliasML extends eZPersistentObject
                     $newText = $topElement;
                     if ( $uniqueCounter > 0 )
                         $newText .= ($uniqueCounter + 1);
+                    $taken = expExtraLanguageURLAlias::takenBy( $parentID, $newText, $action );
+                    if ( $taken !== false )
+                    {
+                        if ( !$autoAdjustName )
+                        {
+                            if ( $reportErrors )
+                                eZDebug::writeError( "Tried to store path '{$path}' but the path already exists with action '{$taken}', the new action was '{$action}'" );
+                            return array( 'status' => self::LINK_ALREADY_TAKEN, 'path' => $path, 'element' => null );
+                        }
+                        ++$uniqueCounter;
+                        continue;
+                    }
                     $newTextMD5 = md5( eZURLAliasML::strtolower( $newText ) );
 
                     $existingRows = $db->aggregate( 'ezurlalias_ml', [
@@ -899,6 +934,8 @@ class eZURLAliasML extends eZPersistentObject
             $query = "SELECT * FROM ezurlalias_ml WHERE text_md5 = " . eZURLAliasML::md5( $db, $elementStr, false ) . " AND parent = {$parentID}";
             $rows = $db->arrayQuery( $query );
             if ( count( $rows ) == 0 )
+                $rows = expExtraLanguageURLAlias::at( $parentID, $element );
+            if ( count( $rows ) == 0 )
             {
                 // Create a fake element to ensure we have a parent
                 $elementObj = eZURLAliasML::create( $element, "nop:", $parentID, 1 );
@@ -965,6 +1002,18 @@ class eZURLAliasML extends eZPersistentObject
                 $newText = $topElement;
                 if ( $uniqueCounter > 0 )
                     $newText .= ($uniqueCounter + 1);
+                $taken = expExtraLanguageURLAlias::takenBy( $parentID, $newText, $action );
+                if ( $taken !== false )
+                {
+                    if ( !$autoAdjustName )
+                    {
+                        if ( $reportErrors )
+                            eZDebug::writeError( "Tried to store path '{$path}' but the path already exists with action '{$taken}', the new action was '{$action}'" );
+                        return array( 'status' => self::LINK_ALREADY_TAKEN, 'path' => $path, 'element' => null );
+                    }
+                    ++$uniqueCounter;
+                    continue;
+                }
                 $textMD5 = eZURLAliasML::md5( $db, $newText );
 
                 $query = "SELECT * FROM ezurlalias_ml WHERE parent = $parentID AND text_md5 = {$textMD5}";
@@ -1239,6 +1288,7 @@ class eZURLAliasML extends eZPersistentObject
             // an existing row are resolved one by one; two live subtrees are not merged.
             $res = self::moveChildEntries( $db, $action, $languageID, $newElementID );
             if ( $res !== true ) return $res;
+            expExtraLanguageURLAlias::follow( $action, $parentID, $newElementID );
             } // end else (SQL)
         }
         else
@@ -1294,6 +1344,18 @@ class eZURLAliasML extends eZPersistentObject
                 $newText = $topElement;
                 if ( $uniqueCounter > 0 )
                     $newText .= ($uniqueCounter + 1);
+                $taken = expExtraLanguageURLAlias::takenBy( $parentID, $newText, $action );
+                if ( $taken !== false )
+                {
+                    if ( !$autoAdjustName )
+                    {
+                        if ( $reportErrors )
+                            eZDebug::writeError( "Tried to store path '{$path}' but the path already exists with action '{$taken}', the new action was '{$action}'" );
+                        return array( 'status' => self::LINK_ALREADY_TAKEN, 'path' => $path, 'element' => null );
+                    }
+                    ++$uniqueCounter;
+                    continue;
+                }
                 $textMD5 = eZURLAliasML::md5( $db, $newText );
 
                 $query = "SELECT * FROM ezurlalias_ml WHERE parent = $parentID AND text_md5 = {$textMD5}";
@@ -1479,6 +1541,9 @@ class eZURLAliasML extends eZPersistentObject
         $fromID = (int)$fromID;
         $toID = (int)$toID;
         $mongo = $db->databaseName() === 'mongo';
+        // a move in one language is that of a node, which expExtraLanguageURLAlias::follow() completes
+        if ( $languageID === false )
+            expExtraLanguageURLAlias::moveBelow( $fromID, $toID );
 
         // The texts of the rows that move, and of the rows at the target (the key ignores the language)
         $moving = self::childTextHashes( $db, $fromID, $languageID );
@@ -1713,7 +1778,7 @@ class eZURLAliasML extends eZPersistentObject
             $rows = $db->arrayQuery( "SELECT id FROM ezurlalias_ml WHERE {$where}", array( 'limit' => 1 ) );
         }
         if ( !is_array( $rows ) ) return null;
-        return count( $rows ) > 0;
+        return count( $rows ) > 0 || expExtraLanguageURLAlias::hasChildren( $id );
     }
 
     /*!
@@ -1769,6 +1834,11 @@ class eZURLAliasML extends eZPersistentObject
         $db = eZDB::instance();
         $actionStr = $db->escapeString( $action );
         $langMask = '';
+        // the extra languages whose rows are asked for too
+        if ( !$maskLanguages )
+            $extra = eZContentLanguage::extraIDs();
+        else
+            $extra = expExtraLanguageURLAlias::languageIDs( is_string( $maskLanguages ) || is_array( $maskLanguages ) ? (array)$maskLanguages : null );
         if ( $maskLanguages === true )
         {
             $langMask = "(" . trim( eZContentLanguage::languagesSQLFilter( 'ezurlalias_ml', 'lang_mask' ) ) . ") AND ";
@@ -1800,7 +1870,7 @@ class eZURLAliasML extends eZPersistentObject
                 $activeLangs = eZContentLanguage::fetchList();
                 $mask = 0;
                 foreach ( $activeLangs as $lang )
-                    $mask |= (int)$lang->attribute( 'id' );
+                    $mask |= $lang->mask();
                 if ( $mask )
                     $mongoFilter['lang_mask'] = [ '$bitsAnySet' => $mask ];
             }
@@ -1810,17 +1880,18 @@ class eZURLAliasML extends eZPersistentObject
                 if ( $mask )
                     $mongoFilter['lang_mask'] = [ '$bitsAnySet' => (int)$mask ];
             }
-            $rows = $db->aggregate( 'ezurlalias_ml', [ [ '$match' => $mongoFilter ] ] );
+            // only extra languages are asked for: no row here has one
+            $rows = $extra && isset( $mask ) && !$mask ? array() : $db->aggregate( 'ezurlalias_ml', [ [ '$match' => $mongoFilter ] ] );
         }
         else
         {
             $rows = $db->arrayQuery( $query );
         }
+        if ( $extra )
+            $rows = array_merge( $rows, expExtraLanguageURLAlias::find( array( 'action' => $action, 'language_id' => $extra ) + ( $includeRedirections ? array() : array( 'is_original' => 1, 'is_alias' => 0 ) ) ) );
         if ( count( $rows ) == 0 )
             return array();
-        $rows = eZURLAliasML::filterRows( $rows, $onlyPrioritized );
-        $objectList = eZPersistentObject::handleRows( $rows, 'eZURLAliasML', true );
-        return $objectList;
+        return self::objects( eZURLAliasML::filterRows( $rows, $onlyPrioritized ) );
     }
 
     /*!
@@ -1898,19 +1969,56 @@ class eZURLAliasML extends eZPersistentObject
             {
                 $activeLangs = eZContentLanguage::fetchList();
                 $mask = 0;
-                foreach ( $activeLangs as $lang ) $mask |= (int)$lang->attribute( 'id' );
+                foreach ( $activeLangs as $lang ) $mask |= $lang->mask();
                 if ( $mask ) $filter['lang_mask'] = [ '$bitsAnySet' => $mask ];
             }
             $rows = $db->aggregate( 'ezurlalias_ml', [
                 [ '$match' => $filter ],
             ] );
-            $rows = eZURLAliasML::filterRows( $rows, $onlyPrioritized );
-            return eZPersistentObject::handleRows( $rows, 'eZURLAliasML', true );
         }
+        else
+            $rows = $db->arrayQuery( $query );
+        $extra = $maskLanguages ? expExtraLanguageURLAlias::languageIDs() : eZContentLanguage::extraIDs();
+        if ( $extra )
+            $rows = array_merge( $rows, expExtraLanguageURLAlias::find( array( 'parent' => $id, 'language_id' => $extra ) + ( $includeRedirections ? array() : array( 'is_original' => 1 ) ) ) );
+        return self::objects( eZURLAliasML::filterRows( $rows, $onlyPrioritized ) );
+    }
 
-        $rows = $db->arrayQuery( $query );
-        $rows = eZURLAliasML::filterRows( $rows, $onlyPrioritized );
-        return eZPersistentObject::handleRows( $rows, 'eZURLAliasML', true );
+    /**
+     * The objects of rows of ezurlalias_ml, and of rows of exp_urlalias (they have a language_id) among them.
+     *
+     * @param array $rows
+     * @return eZURLAliasML[]
+     */
+    static public function objects( $rows )
+    {
+        $objects = array();
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+            foreach ( eZPersistentObject::handleRows( array( $row ), isset( $row['language_id'] ) ? 'expExtraLanguageURLAlias' : 'eZURLAliasML', true ) as $object )
+                $objects[] = $object;
+        return $objects;
+    }
+
+    /**
+     * Whether this is an address in the language; not only because it is always available.
+     *
+     * @param eZContentLanguage $language
+     * @return bool
+     */
+    public function isInLanguage( $language )
+    {
+        return self::rowHasLanguage( array( 'lang_mask' => $this->LangMask, 'language_id' => $this instanceof expExtraLanguageURLAlias ? $this->LanguageID : 0 ), $language );
+    }
+
+    /**
+     * @param array $row with lang_mask, or with language_id for an extra language
+     * @param eZContentLanguage $language
+     * @return bool
+     */
+    static public function rowHasLanguage( $row, $language )
+    {
+        return $language->isExtra() ? (int)( $row['language_id'] ?? 0 ) === (int)$language->attribute( 'id' )
+                                    : ( (int)$row['lang_mask'] & $language->mask() ) > 0;
     }
 
     /*!
@@ -2073,7 +2181,7 @@ class eZURLAliasML extends eZPersistentObject
             // null from breaking the comparison.
             $languageMask = 1; // 1 - always available objects
             foreach ( eZContentLanguage::prioritizedLanguages() as $language )
-                $languageMask += (int) $language->attribute( 'id' );
+                $languageMask += $language->mask();
 
             $rows = $db->aggregate( 'ezurlalias_ml', [
                 [ '$match' => [
@@ -2094,6 +2202,13 @@ class eZURLAliasML extends eZPersistentObject
         else
         {
             $rows = $db->arrayQuery( $query );
+        }
+        if ( $extra = expExtraLanguageURLAlias::languageIDs() )
+        {
+            $actions = array();
+            foreach ( $actionValues as $value )
+                $actions[] = $actionName . ':' . $value;
+            $rows = array_merge( $rows, expExtraLanguageURLAlias::find( array( 'action' => $actions, 'language_id' => $extra, 'is_original' => 1, 'is_alias' => 0 ) ) );
         }
         $objects = eZContentObject::fetchByNodeID( $actionValues );
         $actionMap = array();
@@ -2198,8 +2313,7 @@ class eZURLAliasML extends eZPersistentObject
                 foreach ( $actionRows as $row )
                 {
                     $langMask   = (int)$row['lang_mask'];
-                    $wantedMask = (int)$language->attribute( 'id' );
-                    if ( ( $wantedMask & $langMask ) > 0 )
+                    if ( self::rowHasLanguage( $row, $language ) )
                     {
                         $defaultRow = $row;
                         break 2;
@@ -2295,17 +2409,26 @@ class eZURLAliasML extends eZPersistentObject
      * The rows fetchByPath()'s join returns (e0_id, e0_link, e0_text ..., and for the last element e<n>_parent,
      * e<n>_lang_mask, e<n>_action), read with single-table queries, one element at a time: each element under the
      * link of the one before it, in the prioritised languages, compared by text_md5 as the join compares. For an
-     * engine that translates no join (MongoDB). At most 100 rows.
+     * engine that translates no join (MongoDB), and for a siteaccess with an extra language, whose rows are in
+     * exp_urlalias: with it an address in use comes before a former one and the better language before the other,
+     * and the rows have what translate() needs too. At most 100 rows.
      *
      * @param eZDBInterface $db
      * @param string[] $elements
+     * @param string|false $glob one more element, which begins with this text
      * @return array
      */
-    static protected function fetchPathRowsElementByElement( $db, array $elements )
+    static protected function fetchPathRowsElementByElement( $db, array $elements, $glob = false )
     {
+        $extra = expExtraLanguageURLAlias::languageIDs();
+        if ( $glob !== false )
+            $elements[] = $glob;
         $mask = 1;
         foreach ( eZContentLanguage::prioritizedLanguages() as $language )
-            $mask += (int)$language->attribute( 'id' );
+            $mask += $language->mask();
+        $inMask = 'lang_mask & ' . (int)$mask . ' > 0';
+        if ( $extra && $db->databaseName() !== 'mongo' )
+            $inMask = '( ' . trim( eZContentLanguage::languagesSQLFilter( 'ezurlalias_ml', 'lang_mask' ) ) . ' )';
         $partials = array( array( 'row' => array(), 'parent' => 0 ) );
         $last = count( $elements ) - 1;
         foreach ( $elements as $i => $element )
@@ -2314,8 +2437,18 @@ class eZURLAliasML extends eZPersistentObject
             $next = array();
             foreach ( $partials as $partial )
             {
-                $rows = $db->arrayQuery( 'SELECT id, parent, lang_mask, text, action, link FROM ezurlalias_ml WHERE parent = ' . (int)$partial['parent']
-                                         . " AND text_md5 = '" . $db->escapeString( $md5 ) . "' AND lang_mask & " . (int)$mask . ' > 0' );
+                $isGlob = $glob !== false && $i === $last;
+                $rows = $db->arrayQuery( 'SELECT id, parent, lang_mask, text, action, link' . ( $extra ? ', text_md5, is_alias, is_original, alias_redirects' : '' ) . ' FROM ezurlalias_ml WHERE parent = ' . (int)$partial['parent']
+                                         . ( $isGlob ? " AND text LIKE '" . $db->escapeString( $glob ) . "%'" : " AND text_md5 = '" . $db->escapeString( $md5 ) . "'" ) . " AND $inMask" );
+                if ( $extra && is_array( $rows ) )
+                {
+                    $where = array( 'parent' => (int)$partial['parent'], 'language_id' => $extra );
+                    $rows = array_merge( $rows, expExtraLanguageURLAlias::find( $isGlob ? $where : $where + array( 'text_md5' => $md5 ), $isGlob ? (string)$glob : '' ) );
+                    $rank = function ( $row ) {
+                        return array( (int)$row['is_original'], (int)( $row['action'] !== 'nop:' ), self::languageScore( $row ) );
+                    };
+                    usort( $rows, function ( $a, $b ) use ( $rank ) { return $rank( $b ) <=> $rank( $a ); } );
+                }
                 foreach ( is_array( $rows ) ? $rows : array() as $row )
                 {
                     $pathRow = $partial['row'];
@@ -2323,8 +2456,16 @@ class eZURLAliasML extends eZPersistentObject
                     $pathRow[$table . '_id'] = $row['id'];
                     $pathRow[$table . '_link'] = $row['link'];
                     $pathRow[$table . '_text'] = $row['text'];
+                    if ( $extra )
+                    {
+                        $pathRow[$table . '_text_md5'] = $row['text_md5'];
+                        $pathRow[$table . '_is_alias'] = $row['is_alias'];
+                        $pathRow[$table . '_alias_redirects'] = $row['alias_redirects'];
+                    }
                     if ( $i === $last )
                     {
+                        if ( isset( $row['language_id'] ) )
+                            $pathRow[$table . '_language_id'] = $row['language_id'];
                         $pathRow[$table . '_parent'] = $row['parent'];
                         $pathRow[$table . '_lang_mask'] = $row['lang_mask'];
                         $pathRow[$table . '_action'] = $row['action'];
@@ -2362,7 +2503,9 @@ class eZURLAliasML extends eZPersistentObject
         $tables  = array();
         $conds   = array();
         $prevTable = false;
-        foreach ( $elements as $element )
+        $extra = expExtraLanguageURLAlias::languageIDs();
+        $pathElements = $elements;
+        foreach ( $extra ? array() : $elements as $element )
         {
             $table     = "e" . $i;
             $langMask  = trim( eZContentLanguage::languagesSQLFilter( $table, 'lang_mask' ) );
@@ -2376,7 +2519,9 @@ class eZURLAliasML extends eZPersistentObject
             $prevTable = $table;
             ++$i;
         }
-        if ( $glob !== false )
+        if ( $extra )
+            $i = $glob !== false ? ++$len : $len;
+        else if ( $glob !== false )
         {
             ++$len;
             $table     = "e" . $i;
@@ -2389,10 +2534,10 @@ class eZURLAliasML extends eZPersistentObject
             ++$i;
         }
         $elementOffset = $i - 1;
-        if ( $db->databaseName() === 'mongo' && $glob === false )
+        if ( $extra || $db->databaseName() === 'mongo' && $glob === false )
         {
             // the MongoDB driver translates no join: the same rows, one element at a time
-            $pathRows = self::fetchPathRowsElementByElement( $db, $elements );
+            $pathRows = self::fetchPathRowsElementByElement( $db, $pathElements, $glob );
         }
         else
         {
@@ -2414,6 +2559,8 @@ class eZURLAliasML extends eZPersistentObject
                                   'text'      => $pathRow[$table . "_text"],
                                   'action'    => $pathRow[$table . "_action"],
                                   'link'      => $pathRow[$table . "_link"] );
+                if ( isset( $pathRow[$table . '_language_id'] ) )
+                    $element['language_id'] = $pathRow[$table . '_language_id'];
                 $path = array();
                 $lastID = false;
                 for ( $i = 0; $i < $len; ++$i )
@@ -2454,7 +2601,7 @@ class eZURLAliasML extends eZPersistentObject
                     while ( $id != 0 )
                     {
                         $query = "SELECT parent, lang_mask, text FROM ezurlalias_ml WHERE id={$id}";
-                        $rows = $db->arrayQuery( $query );
+                        $rows = expExtraLanguageURLAlias::withRowsOfID( $db->arrayQuery( $query ), $id );
                         if ( count( $rows ) == 0 )
                         {
                             break;
@@ -2489,8 +2636,7 @@ class eZURLAliasML extends eZPersistentObject
             $ids[$id] = true;
             $rows[] = $element;
         }
-        $objectList = eZPersistentObject::handleRows( $rows, 'eZURLAliasML', true );
-        return $objectList;
+        return self::objects( $rows );
     }
 
     /*!
@@ -2666,7 +2812,14 @@ class eZURLAliasML extends eZPersistentObject
 
         $db = eZDB::instance();
 
-        if ( $db->databaseName() !== 'mongo' )
+        if ( expExtraLanguageURLAlias::languageIDs() )
+        {
+            $elements = explode( '/', $internalURIString );
+            $len      = count( $elements );
+            $return   = false;
+            $urlAliasArray = self::fetchPathRowsElementByElement( $db, $elements );
+        }
+        else if ( $db->databaseName() !== 'mongo' )
         {
 
             $elements = explode( '/', $internalURIString );
@@ -2892,6 +3045,7 @@ class eZURLAliasML extends eZPersistentObject
                             $query = "SELECT parent, lang_mask, text FROM ezurlalias_ml WHERE id={$id}";
                             $rows = $db->arrayQuery( $query );
                         }
+                        $rows = expExtraLanguageURLAlias::withRowsOfID( $rows, $id );
                         if ( count( $rows ) == 0 )
                         {
                             break;
@@ -2967,12 +3121,13 @@ class eZURLAliasML extends eZPersistentObject
                 // Fetch the action entry
                 $activeLangs = eZContentLanguage::fetchList();
                 $mask = 0;
-                foreach ( $activeLangs as $lang ) $mask |= (int)$lang->attribute( 'id' );
+                foreach ( $activeLangs as $lang ) $mask |= $lang->mask();
                 $filter = [ 'action' => $action, 'is_original' => 1, 'is_alias' => 0 ];
                 if ( $mask ) $filter['lang_mask'] = [ '$bitsAnySet' => $mask ];
                 $rows = $db->aggregate( 'ezurlalias_ml', [
                     [ '$match' => $filter ],
                 ] );
+                $rows = self::withOriginals( $rows, array( 'action' => $action ) );
                 $path = [];
                 if ( count( $rows ) != 0 )
                 {
@@ -2984,7 +3139,7 @@ class eZURLAliasML extends eZPersistentObject
                     {
                         $pFilter = [ 'id' => $paren, 'is_original' => 1, 'is_alias' => 0 ];
                         if ( $mask ) $pFilter['lang_mask'] = [ '$bitsAnySet' => $mask ];
-                        $rows = $db->aggregate( 'ezurlalias_ml', [ [ '$match' => $pFilter ] ] );
+                        $rows = self::withOriginals( $db->aggregate( 'ezurlalias_ml', [ [ '$match' => $pFilter ] ] ), array( 'id' => $paren ) );
                         if ( count( $rows ) != 0 )
                         {
                             $row = eZURLAliasML::choosePrioritizedRow( $rows );
@@ -3005,7 +3160,7 @@ class eZURLAliasML extends eZPersistentObject
 
             $langMask = trim( eZContentLanguage::languagesSQLFilter( 'ezurlalias_ml', 'lang_mask' ) );
             $query = "SELECT id, parent, lang_mask, text, action FROM ezurlalias_ml WHERE ($langMask) AND action='{$actionStr}' AND is_original = 1 AND is_alias = 0";
-            $rows = $db->arrayQuery( $query );
+            $rows = self::withOriginals( $db->arrayQuery( $query ), array( 'action' => $action ) );
             $path = array();
             $count = count( $rows );
             if ( $count != 0 )
@@ -3021,7 +3176,7 @@ class eZURLAliasML extends eZPersistentObject
                 while ( $paren != 0 )
                 {
                     $query = "SELECT id, parent, lang_mask, text FROM ezurlalias_ml WHERE ($langMask) AND id=$paren AND is_original = 1 AND is_alias = 0";
-                    $rows = $db->arrayQuery( $query );
+                    $rows = self::withOriginals( $db->arrayQuery( $query ), array( 'id' => $paren ) );
                     $count = count( $rows );
                     if ( $count != 0 )
                     {
@@ -3057,6 +3212,13 @@ class eZURLAliasML extends eZPersistentObject
             }
         }
         return false;
+    }
+
+    /** $rows and the addresses in the extra languages of the siteaccess that meet the condition. */
+    static private function withOriginals( $rows, array $where )
+    {
+        $extra = expExtraLanguageURLAlias::languageIDs();
+        return $extra ? array_merge( $rows, expExtraLanguageURLAlias::find( $where + array( 'language_id' => $extra, 'is_original' => 1, 'is_alias' => 0 ) ) ) : $rows;
     }
 
     /*!
@@ -3207,7 +3369,7 @@ class eZURLAliasML extends eZPersistentObject
             {
                 $rows = $db->arrayQuery( $query );
             }
-            if ( count( $rows ) == 0 )
+            if ( count( $rows ) == 0 && expExtraLanguageURLAlias::takenBy( $parentElementID, $text . $suffix, $action, $linkCheck ) === false )
             {
                 return $text . $suffix;
             }
@@ -3282,7 +3444,7 @@ class eZURLAliasML extends eZPersistentObject
         {
             if ( $result )
             {
-                $newScore = eZURLAliasML::languageScore( $row['lang_mask'] );
+                $newScore = eZURLAliasML::languageScore( $row );
                 if ( $newScore > $score )
                 {
                     $result = $row;
@@ -3292,7 +3454,7 @@ class eZURLAliasML extends eZPersistentObject
             else
             {
                 $result = $row;
-                $score = eZURLAliasML::languageScore( $row['lang_mask'] );
+                $score = eZURLAliasML::languageScore( $row );
             }
         }
 
@@ -3343,21 +3505,19 @@ class eZURLAliasML extends eZPersistentObject
     /*!
      \static
      \private
-     Calculates the score of the language mask $mask based upon the currently
+     Calculates the score of the languages of the row $row based upon the currently
      prioritized languages and returns it.
      \note The higher the value the more the language is prioritized.
      */
-    static private function languageScore( $mask )
+    static private function languageScore( $row )
     {
         $prioritizedLanguages = eZContentLanguage::prioritizedLanguages();
         $scores = array();
         $score = 1;
-        $mask   = (int)$mask;
         krsort( $prioritizedLanguages );
         foreach ( $prioritizedLanguages as $prioritizedLanguage )
         {
-            $id = (int)$prioritizedLanguage->attribute( 'id' );
-            if ( $id & $mask )
+            if ( self::rowHasLanguage( $row, $prioritizedLanguage ) )
             {
                 $scores[] = $score;
             }

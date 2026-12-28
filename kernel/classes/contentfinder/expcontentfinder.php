@@ -466,6 +466,20 @@ class expContentFinder
     protected $notice = '';
 
     /**
+     * Rows of the URL aliases, those in extra languages last.
+     *
+     * @param string $columns
+     * @param string $where
+     * @param int $limit for each of the two tables
+     * @return array
+     */
+    protected function aliasRows( $columns, $where, $limit )
+    {
+        $rows = $this->rows( "SELECT $columns FROM ezurlalias_ml WHERE $where", $limit );
+        return expExtraLanguageURLAlias::isOn() ? array_merge( $rows, $this->rows( "SELECT $columns FROM exp_urlalias WHERE $where", $limit ) ) : $rows;
+    }
+
+    /**
      * The very last resort for a URL alias, when the exact, siteaccess, prefix and last-part lookups found nothing:
      * the alias elements that CONTAIN the text (the last element of the path; "test product" also finds
      * test-product). contentfinder.ini PartialAliasSearch=enabled, at least MinimumPartLength characters (3).
@@ -494,12 +508,12 @@ class expContentFinder
         $wanted = $this->resultLimit + 1;
         foreach ( array( true, false ) as $currentOnly )
         {
-            $sql = 'SELECT id, parent, text, action, is_original, is_alias FROM ezurlalias_ml WHERE ' . $like
+            $where = $like
                  . ( $currentOnly ? ' AND is_original = 1' : ' AND is_original = 0' );
             // up to PartRowLimit rows, the closest matches first (partRank()); an alias row can outlive its node, so
             // only the nodes that exist count towards the cap
             $candidates = array();
-            foreach ( $this->rows( $sql, self::bounded( self::setting( 'PartRowLimit', 2000 ), 1, 100000, 2000 ) ) as $row )
+            foreach ( $this->aliasRows( 'id, parent, text, action, is_original, is_alias', $where, self::bounded( self::setting( 'PartRowLimit', 2000 ), 1, 100000, 2000 ) ) as $row )
             {
                 $rank = self::partRank( (string)$row['text'], $words );
                 if ( $rank !== null && preg_match( '/^eznode:([0-9]+)$/', (string)$row['action'] ) )
@@ -552,11 +566,11 @@ class expContentFinder
         $last = (string)end( $elements );
         $lower = eZURLAliasML::strtolower( $last );
         $columns = 'id, parent, text, action, is_original, is_alias';
-        $rows = $this->rows( "SELECT $columns FROM ezurlalias_ml WHERE text = '" . $db->escapeString( $last ) . "'", $this->rowLimit );
+        $rows = $this->aliasRows( $columns, "text = '" . $db->escapeString( $last ) . "'", $this->rowLimit );
         if ( !$rows && $lower !== $last )
-            $rows = $this->rows( "SELECT $columns FROM ezurlalias_ml WHERE text = '" . $db->escapeString( $lower ) . "'", $this->rowLimit );
+            $rows = $this->aliasRows( $columns, "text = '" . $db->escapeString( $lower ) . "'", $this->rowLimit );
         if ( !$rows )
-            $rows = $this->rows( "SELECT $columns FROM ezurlalias_ml WHERE text_md5 = '" . $db->escapeString( md5( $lower ) ) . "'", $this->rowLimit );
+            $rows = $this->aliasRows( $columns, "text_md5 = '" . $db->escapeString( md5( $lower ) ) . "'", $this->rowLimit );
 
         $current = array();
         $history = array();
@@ -600,7 +614,7 @@ class expContentFinder
         {
             if ( $depth >= 64 )
                 return null;
-            $rows = $this->rows( 'SELECT parent, text, is_original FROM ezurlalias_ml WHERE id = ' . (int)$parentID, 20 );
+            $rows = $this->aliasRows( 'parent, text, is_original', 'id = ' . (int)$parentID, 20 );
             if ( !$rows )
                 return null;
             // the original entry of the element; any of its languages otherwise

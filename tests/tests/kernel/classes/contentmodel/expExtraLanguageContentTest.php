@@ -25,6 +25,7 @@
  *  XC-19  object states and their groups: names in extra languages, stored, shown, changed and removed
  *  XC-20  their main language has a bit
  *  XC-21  without extra languages their table is not asked
+ *  XC-22  the addresses of nodes: made when they are published, renamed, and gone with the translation
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -151,6 +152,12 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->switchOn();
     }
 
+    protected function tearDown(): void
+    {
+        // the list of languages is in a file too, which the next test would read
+        eZContentLanguage::expireCache();
+    }
+
     private function database()
     {
         $this->db = new expExtraLanguageContentTestDB( array(
@@ -201,6 +208,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
     private function newRequest()
     {
         eZContentObject::clearCache();
+        eZURLAliasML::$PathByActionListCache = array();
         foreach ( array( 'eZContentObjectVersionCache', 'eZContentObjectContentObjectCache', 'eZContentObjectDataMapCache' ) as $name )
             unset( $GLOBALS[$name] );
     }
@@ -874,6 +882,70 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         }
         $group->store();
         $this->assertSame( 2, (int)$group->attribute( 'default_language_id' ) );
+    }
+
+    /** a node of the object below another one */
+    private function node( $nodeID, $objectID, $parentID, $path )
+    {
+        $this->insert( 'ezcontentobject_tree', array( 'node_id' => $nodeID, 'main_node_id' => $nodeID, 'parent_node_id' => $parentID, 'contentobject_id' => $objectID,
+                                                      'contentobject_version' => 1, 'contentobject_is_published' => 1, 'depth' => substr_count( $path, '/' ) - 1,
+                                                      'path_string' => $path, 'remote_id' => "node$nodeID" ) );
+    }
+
+    /** the address of a node, and the node this address leads to, on a site in these languages */
+    private function address( $nodeID, array $codes )
+    {
+        $this->site( $codes );
+        $path = eZContentObjectTreeNode::fetch( $nodeID )->pathWithNames();
+        $uri = $path;
+        eZURLAliasML::translate( $uri );
+        $this->assertSame( "content/view/full/$nodeID", $uri, $path );
+        return $path;
+    }
+
+    /** XC-22 */
+    public function testTheAddressesOfNodes()
+    {
+        ezpINIHelper::setINISetting( 'site.ini', 'URLTranslator', 'WordSeparator', 'dash' );
+        ezpINIHelper::setINISetting( 'site.ini', 'URLTranslator', 'TransformationGroup', 'urlalias' );
+        $swiss = array( 'gsw-CH', 'eng-US' );
+        $english = array( 'eng-US' );
+        $news = $this->create( 'News' );
+        $team = $this->create( 'Team' );
+        $this->node( 60, $news, 1, '/1/60/' );
+        $this->node( 61, $team, 60, '/1/60/61/' );
+        $update = function ( $nodeID ) {
+            $this->newRequest();
+            $this->assertNotFalse( eZContentObjectTreeNode::fetch( $nodeID )->updateSubTreePath() );
+        };
+        $update( 61 );
+        $this->assertSame( 'news/team', $this->address( 61, $swiss ) );
+
+        $this->translate( $news, 'gsw-CH', 'Neuigkeite' );
+        $update( 60 );
+        $this->translate( $team, 'gsw-CH', 'Mannschaft' );
+        $update( 61 );
+        $old = $this->db->arrayQuery( 'SELECT * FROM ezurlalias_ml ORDER BY parent, text_md5' );
+        $this->assertCount( 2, $old, 'the old table has no row for the extra language' );
+        $this->assertSame( 'neuigkeite/mannschaft', $this->address( 61, $swiss ) );
+        $this->assertSame( 'news/team', $this->address( 61, $english ) );
+
+        $this->translate( $team, 'gsw-CH', 'Lüüt' );
+        $update( 61 );
+        $renamed = $this->address( 61, $swiss );
+        $this->assertNotSame( 'neuigkeite/mannschaft', $renamed );
+        $this->assertStringStartsWith( 'neuigkeite/', $renamed );
+        $this->assertSame( 'news/team', $this->address( 61, $english ) );
+
+        $this->site( $swiss );
+        $language = eZContentLanguage::fetchByLocale( 'gsw-CH' );
+        $object = $this->object( $team );
+        $this->assertTrue( $this->withAccess( function () use ( $object, $language ) { return $object->removeTranslation( $language->attribute( 'id' ) ); } ) );
+        $this->assertSame( array(), $this->db->arrayQuery( "SELECT * FROM exp_urlalias WHERE action = 'eznode:61'" ) );
+        $this->assertCount( 1, $this->db->arrayQuery( "SELECT * FROM exp_urlalias WHERE action = 'eznode:60'" ), 'the other node keeps its address' );
+        $this->assertSame( 'neuigkeite/team', $this->address( 61, $swiss ) );
+        $this->assertSame( $old, $this->db->arrayQuery( 'SELECT * FROM ezurlalias_ml ORDER BY parent, text_md5' ), 'the old table is untouched' );
+        ezpINIHelper::restoreINISettings();
     }
 
     /** XC-10 */
