@@ -450,7 +450,7 @@ jobs:
           # phpunit.xml leaves out). runtests.php exits with PHPUnit's code, so a failure fails the job.
           if [ "${{ matrix.db }}" = mongodb ]; then
             EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
-              --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDBQueryTranslationLiveTest)'
+              --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(QueryTranslation|Login)LiveTest)'
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
           fi
