@@ -1,0 +1,130 @@
+name: Languages without a bit on every engine
+
+# Only on the check branch; not merged.
+on:
+  push:
+    branches: [ 'check/extra-languages' ]
+
+permissions:
+  contents: read
+
+env:
+  CI_COMPOSER_FILE: composer.ci.json
+
+jobs:
+  phpstan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mysqli, pdo_sqlite, sqlite3, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache development tools
+        uses: actions/cache@v6
+        with:
+          path: .devtools/vendor
+          key: ${{ runner.os }}-devtools-${{ hashFiles('composer.dev.lock') }}
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-phpstan-${{ hashFiles('composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      # Retried: a Packagist or GitHub hiccup is not a finding
+      - name: Install dependencies and development tools
+        run: |
+          retry() {
+            for attempt in 1 2 3; do
+              "$@" && return 0
+              echo "::warning::$1 $2 failed (attempt $attempt of 3)"
+              sleep $((attempt * 15))
+            done
+            return 1
+          }
+          retry composer update --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb
+          # Velocity is only suggested (it needs PHP 8.1), but the kernel's Velocity
+          # integration (kernel/classes/expvelocity.php) is analysed too, so install it
+          # here as a site on PHP 8.1 or later would
+          retry composer require --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb se7enxweb/exponential-velocity:~0.0.4.42
+          # the S3 file backend (kernel/private/classes/clusterfilehandlers/dfsbackends/s3.php) is analysed with the AWS
+          # SDK for PHP it uses, which composer.json only suggests
+          retry composer require --dev --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb "aws/aws-sdk-php:^3.300"
+          COMPOSER=composer.dev.json retry composer install --no-interaction --no-progress
+
+      - name: Generate autoloads
+        run: php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: PHPStan (only findings missing from phpstan-baseline.neon fail)
+        run: .devtools/vendor/bin/phpstan analyse -c phpstan.neon.dist --memory-limit=4G --no-progress
+  engine:
+    name: ${{ matrix.db }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { db: sqlite, image: '', port: '', env: '', dsn: '' }
+          - { db: mysql, image: 'mysql:8.0', port: '3306', env: '-e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=lang_test', dsn: 'mysql://root@127.0.0.1:3306/lang_test' }
+          - { db: postgresql, image: 'postgres:18', port: '5432', env: '-e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=lang_test', dsn: 'postgresql://postgres@127.0.0.1:5432/lang_test' }
+          - { db: mongodb, image: 'mongo:7', port: '27017', env: '', dsn: 'mongodb://127.0.0.1:27017/lang_test' }
+          - { db: oracle, image: 'gvenzl/oracle-xe:18-slim-faststart', port: '1521', env: '-e ORACLE_PASSWORD=ci-oracle-system -e APP_USER=lang_test -e APP_USER_PASSWORD=ci-langtest', dsn: 'oracle://lang_test:ci-langtest@127.0.0.1:1521/XEPDB1' }
+    env:
+      EXP_LANGUAGE_TEST_DSN: ${{ matrix.dsn }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start the database
+        if: matrix.image != ''
+        run: docker run -d --name db -p 127.0.0.1:${{ matrix.port }}:${{ matrix.port }} ${{ matrix.env }} ${{ matrix.image }}
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, mbstring, gd, intl, sqlite3, mysqli, pgsql, mongodb, pcntl, posix, zip${{ matrix.db == 'oracle' && ', oci8' || '' }}
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          php -r '$f = getenv("CI_COMPOSER_FILE"); $d = json_decode(file_get_contents($f), true); $d["require-dev"]["phpunit/phpunit"] = "^11.5"; $d["require-dev"]["mongodb/mongodb"] = "^1.21 || ^2.0"; $d["require"]["symfony/yaml"] = "^5.4 || ^6.4 || ^7.0"; file_put_contents($f, json_encode($d, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -e
+      - name: Wait for the database
+        if: matrix.image != ''
+        run: |
+          for i in $(seq 1 90); do
+            case "${{ matrix.db }}" in
+              mysql) docker exec db mysql -h127.0.0.1 -uroot -e 'SELECT 1' lang_test >/dev/null 2>&1 && exit 0 ;;
+              postgresql) docker exec db pg_isready -h 127.0.0.1 -U postgres -d lang_test >/dev/null 2>&1 && exit 0 ;;
+              mongodb) docker exec db mongosh --quiet --eval 'db.runCommand({ ping: 1 })' >/dev/null 2>&1 && exit 0 ;;
+              oracle) docker exec db healthcheck.sh >/dev/null 2>&1 && docker logs db 2>&1 | grep -q 'DATABASE IS READY TO USE' && exit 0 ;;
+            esac
+            sleep 5
+          done
+          docker logs --tail 50 db
+          exit 1
+      - name: The tests of the languages on this engine
+        run: |
+          failed=0
+          for test in contentmodel/expExtraLanguageTest contentmodel/expExtraLanguageContentTest urlalias/expExtraLanguageURLAliasTest; do
+            php vendor/bin/phpunit --testdox "tests/tests/kernel/classes/$test.php" || failed=1
+          done
+          exit $failed
+      - name: Speed and query plans
+        if: always() && matrix.db != 'mongodb'
+        run: php -d memory_limit=2G .github/languages_measure_run.php tests/bootstrap.php "$PWD" 50000 500 2>&1 | grep -v 'PHP Warning'
