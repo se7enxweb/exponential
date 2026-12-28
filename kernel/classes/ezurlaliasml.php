@@ -1956,7 +1956,7 @@ class eZURLAliasML extends eZPersistentObject
         $memoKey = null;
         if ( is_array( $actionValues ) && $actionValues )
         {
-            $memoKey = $actionName . '|' . (string) $locale . '|' . implode( ',', $actionValues );
+            $memoKey = self::pathMemoKey( $actionName, $actionValues, $locale );
             if ( array_key_exists( $memoKey, self::$PathByActionListCache ) )
                 return self::$PathByActionListCache[$memoKey];
         }
@@ -1971,6 +1971,20 @@ class eZURLAliasML extends eZPersistentObject
 
     /** Per-request memo for fetchPathByActionList(); cleared by expireCache(). */
     static public $PathByActionListCache = array();
+
+    /**
+     * The key of a path in the memo. A path depends on the site languages too, and code can change them within a
+     * request (eZContentLanguage::setPrioritizedLanguages()).
+     *
+     * @param string $actionName
+     * @param array $actionValues
+     * @param string|null $locale
+     * @return string
+     */
+    private static function pathMemoKey( $actionName, array $actionValues, $locale )
+    {
+        return $actionName . '|' . (string)$locale . '|' . implode( ',', eZContentLanguage::prioritizedLanguageCodes() ) . '|' . implode( ',', $actionValues );
+    }
 
     static protected function computePathByActionList( $actionName, $actionValues, $locale = null )
     {
@@ -2025,7 +2039,7 @@ class eZURLAliasML extends eZPersistentObject
             if ( !is_array( $request ) || empty( $request[0] ) || !is_array( $request[0] ) )
                 continue;
             list( $pathArray, $locale ) = array( $request[0], isset( $request[1] ) ? $request[1] : null );
-            $memoKey = 'eznode|' . (string)$locale . '|' . implode( ',', $pathArray );
+            $memoKey = self::pathMemoKey( 'eznode', $pathArray, $locale );
             if ( array_key_exists( $memoKey, self::$PathByActionListCache ) || isset( $lists[$memoKey] ) )
                 continue;
             $lists[$memoKey] = array( $pathArray, $locale );

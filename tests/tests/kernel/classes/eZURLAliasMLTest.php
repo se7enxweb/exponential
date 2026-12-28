@@ -505,6 +505,36 @@ class eZURLAliasMLTest extends ezpDatabaseTestCase
         self::assertEquals( false, eZURLAliasML::nodeIDFromAction( $action4 ) );
         self::assertEquals( (int) 2, eZURLAliasML::nodeIDFromAction( $action5 ) );
     }
-}
 
-?>
+    /** The path of a node follows the site languages, also when they change within a request */
+    public function testPathFollowsTheSiteLanguagesWithinARequest()
+    {
+        $first = eZContentLanguage::topPriorityLanguage()->attribute( 'locale' );
+        $folder = new ezpObject( 'folder', 2, 14, 1, $first );
+        $folder->name = 'first language';
+        $folder->publish();
+        $folder->addTranslation( 'nor-NO', array( 'name' => 'second language' ) );
+        $folder->publish();
+        $node = array( $folder->mainNode->node_id );
+        try
+        {
+            foreach ( array( 'fetched', 'primed' ) as $way )
+            {
+                eZURLAliasML::$PathByActionListCache = array();
+                foreach ( array( array( array( $first, 'nor-NO' ), 'first-language' ), array( array( 'nor-NO', $first ), 'second-language' ),
+                                 array( array( $first, 'nor-NO' ), 'first-language' ) ) as $case )
+                {
+                    eZContentLanguage::setPrioritizedLanguages( $case[0] );
+                    if ( $way === 'primed' )
+                        eZURLAliasML::primePathLists( array( array( $node, null ) ) );
+                    self::assertSame( $case[1], strtolower( eZURLAliasML::fetchPathByActionList( 'eznode', $node ) ), "$way, " . implode( ' ', $case[0] ) );
+                    eZContentLanguage::clearPrioritizedLanguages();
+                }
+            }
+        }
+        finally
+        {
+            $folder->remove();
+        }
+    }
+}
