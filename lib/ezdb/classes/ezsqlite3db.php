@@ -504,6 +504,10 @@ class eZSQLite3DB extends eZDBInterface
         if ( !preg_match( '/^\s*UPDATE\s+(\w+)\s+(\w+)\s+INNER\s+JOIN\s*\(/is', $sql, $head ) )
             return $sql;
 
+        // Clauses and brackets are looked for in $blank only, where the text values are blank: a text that reads
+        // like SQL ("... a WHERE b ...", ", t.name", an odd bracket) is stored as it is
+        $blank = self::blankLiterals( $sql );
+
         $table = $head[1];
         $alias = $head[2];
 
@@ -517,9 +521,9 @@ class eZSQLite3DB extends eZDBInterface
         $close = false;
         for ( $i = $open, $length = strlen( $sql ); $i < $length; $i++ )
         {
-            if ( $sql[$i] === '(' )
+            if ( $blank[$i] === '(' )
                 $depth++;
-            elseif ( $sql[$i] === ')' )
+            elseif ( $blank[$i] === ')' )
             {
                 $depth--;
                 if ( $depth === 0 )
@@ -536,18 +540,23 @@ class eZSQLite3DB extends eZDBInterface
         $rest = substr( $sql, $close + 1 );
 
         if ( !preg_match( '/^\s*(\w+)\s+ON\s+(.+?)\s+SET\s+(.+?)(?:\s+WHERE\s+(.+))?\s*;?\s*$/is',
-            $rest, $tail ) )
+            substr( $blank, $close + 1 ), $tail, PREG_OFFSET_CAPTURE ) )
         {
             return $sql;
         }
 
-        $subAlias = $tail[1];
-        $onClause = trim( $tail[2] );
-        $setClause = trim( $tail[3] );
-        $whereClause = isset( $tail[4] ) ? trim( $tail[4] ) : '';
+        $subAlias = $tail[1][0];
+        $onClause = trim( substr( $rest, $tail[2][1], strlen( $tail[2][0] ) ) );
+        $setClause = substr( $rest, $tail[3][1], strlen( $tail[3][0] ) );
+        $whereClause = isset( $tail[4] ) ? trim( substr( $rest, $tail[4][1], strlen( $tail[4][0] ) ) ) : '';
 
         // SQLite wants a bare column on the left of each assignment.
-        $setClause = preg_replace( '/(^|,)(\s*)' . preg_quote( $alias, '/' ) . '\./', '$1$2', $setClause );
+        if ( preg_match_all( '/(?:^|,)\s*(' . preg_quote( $alias, '/' ) . '\.)/', $tail[3][0], $prefixes, PREG_OFFSET_CAPTURE ) )
+        {
+            foreach ( array_reverse( $prefixes[1] ) as $prefix )
+                $setClause = substr_replace( $setClause, '', $prefix[1], strlen( $prefix[0] ) );
+        }
+        $setClause = trim( $setClause );
 
         $rewritten = 'UPDATE ' . $table . ' AS ' . $alias
             . ' SET ' . $setClause
@@ -556,6 +565,66 @@ class eZSQLite3DB extends eZDBInterface
             . ( $whereClause !== '' ? ' AND ( ' . $whereClause . ' )' : '' );
 
         return $rewritten;
+    }
+
+    /**
+     * The statement with every text value, quoted name and comment replaced by as many spaces (the quotes stay), so
+     * that what looks like SQL can be searched for without finding it inside a text, at the same offsets (pure).
+     * A backslash is an ordinary character, as in SQLite. A quote that is never closed blanks the rest.
+     *
+     * @param string $sql
+     * @return string
+     * @since 6.0.15
+     */
+    public static function blankLiterals( $sql )
+    {
+        $sql = (string)$sql;
+        $out = '';
+        for ( $i = 0, $n = strlen( $sql ); $i < $n; )
+        {
+            $plain = strcspn( $sql, "'\"`[-/", $i );
+            $out .= substr( $sql, $i, $plain );
+            $i += $plain;
+            if ( $i >= $n )
+                break;
+            $c = $sql[$i];
+            $next = $i + 1 < $n ? $sql[$i + 1] : '';
+            if ( $c === "'" || $c === '"' || $c === '`' )
+            {
+                $end = $i + 1;
+                while ( ( $end = strpos( $sql, $c, min( $end, $n ) ) ) !== false && $end + 1 < $n && $sql[$end + 1] === $c )
+                    $end += 2;
+                if ( $end === false )
+                    return $out . $c . str_repeat( ' ', $n - $i - 1 );
+                $out .= $c . str_repeat( ' ', $end - $i - 1 ) . $c;
+                $i = $end + 1;
+                continue;
+            }
+            if ( $c === '[' )
+            {
+                $end = strpos( $sql, ']', $i );
+                $end = $end === false ? $n : $end + 1;
+            }
+            elseif ( $c === '-' && $next === '-' )
+            {
+                $end = strpos( $sql, "\n", $i );
+                $end = $end === false ? $n : $end;
+            }
+            elseif ( $c === '/' && $next === '*' )
+            {
+                $end = strpos( $sql, '*/', $i + 2 );
+                $end = $end === false ? $n : $end + 2;
+            }
+            else
+            {
+                $out .= $c;
+                $i++;
+                continue;
+            }
+            $out .= str_repeat( ' ', $end - $i );
+            $i = $end;
+        }
+        return $out;
     }
 
     function query( $sql, $server = false )

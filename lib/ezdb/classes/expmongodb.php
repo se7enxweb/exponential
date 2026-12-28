@@ -3021,6 +3021,14 @@ class expMongoDB extends eZDBInterface
                 return "'" . $inner . "'";
             }, $sql );
         }
+        // The text values out of the way of the rewrites below, as '0', '1' ...: a name like "IF (then)" or "binary
+        // tree" that a condition compares with was rewritten too, and its rows were not found
+        $texts = array();
+        $sql = preg_replace_callback( '/\'[^\']*+(?:\'\'[^\']*+)*+\'|"[^"]*+(?:""[^"]*+)*+"/', function ( $m ) use ( &$texts )
+        {
+            $texts[] = $m[0];
+            return "'" . ( count( $texts ) - 1 ) . "'";
+        }, $sql );
         $sql = preg_replace( '/\bsubstring\s*\(\s*([^()]+?)\s+from\s+([^()]+?)\s+for\s+([^()]+?)\s*\)/i', 'substr( $1, $2, $3 )', $sql );
         $sql = preg_replace( '/\bsubstring\s*\(\s*([^()]+?)\s+from\s+([^()]+?)\s*\)/i', 'substr( $1, $2 )', $sql );
         $sql = preg_replace( '/\bcast\s*\(\s*(.+?)\s+AS\s+(?:UNSIGNED|SIGNED)(?:\s+INTEGER)?\s*\)/i', 'CAST( $1 AS INTEGER )', $sql );
@@ -3035,7 +3043,7 @@ class expMongoDB extends eZDBInterface
         $sql = preg_replace( '/\bCHAR_LENGTH\s*\(/i', 'length(', $sql );
         $sql = preg_replace( '/\bRAND\s*\(\s*\)/i', 'random()', $sql );
         $sql = preg_replace( '/\bGROUP_CONCAT\s*\(\s*(.+?)\s+SEPARATOR\s+(\'[^\']*\')\s*\)/i', 'group_concat( $1, $2 )', $sql );
-        return $sql;
+        return preg_replace_callback( "/'(\\d+)'/", function ( $m ) use ( $texts ) { return $texts[(int)$m[1]]; }, $sql );
     }
 
     /**
