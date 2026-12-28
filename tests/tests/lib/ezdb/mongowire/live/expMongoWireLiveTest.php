@@ -154,6 +154,9 @@ class expMongoWireLiveTest extends PHPUnit\Framework\TestCase
                                  'user' => isset( $uri['user'] ) ? rawurldecode( $uri['user'] ) : '',
                                  'password' => isset( $uri['pass'] ) ? rawurldecode( $uri['pass'] ) : '',
                                  'database' => self::$database, 'charset' => 'utf-8', 'socket' => false,
+                                 'use_slave_server' => false, 'slave_server' => '', 'slave_port' => false, 'slave_user' => '',
+                                 'slave_password' => '', 'slave_database' => '', 'is_internal_charset' => false,
+                                 'builtin_encoding' => false, 'connect_retries' => 1,
                                  'use_persistent_connection' => false, 'show_errors' => false ) );
         $this->assertTrue( $db->isConnected(), 'the driver connects (' . $db->clientUri() . ')' );
         $this->assertSame( 'mongo', $db->databaseName() );
