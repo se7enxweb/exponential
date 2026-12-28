@@ -282,6 +282,7 @@ class eZURLAliasML extends eZPersistentObject
     {
         // Any change to the alias rows makes the memo stale.
         self::$PathByActionListCache = array();
+        self::$mongoSegmentCache = array();
 
         if ( $this->ID === null )
         {
@@ -344,6 +345,7 @@ class eZURLAliasML extends eZPersistentObject
     public static function removeSingleEntry( $parentID, $textMD5, $language )
     {
         self::$PathByActionListCache = array();
+        self::$mongoSegmentCache = array();
 
         $parentID = (int)$parentID;
         if ( !is_object( $language ) )
@@ -584,6 +586,10 @@ class eZURLAliasML extends eZPersistentObject
         // ---- MONGODB BRANCH ----
         if ( $db->databaseName() === 'mongo' )
         {
+            // the updates below do not go through store()
+            self::$PathByActionListCache = array();
+            self::$mongoSegmentCache = array();
+
             // Walk intermediate path elements to resolve correct parentID
             foreach ( $elements as $element )
             {
@@ -714,7 +720,8 @@ class eZURLAliasML extends eZPersistentObject
                         [ 'parent' => (int)$parentID, 'text_md5' => $textMD5str ],
                         [ '$set' => [
                             'link'        => $curElementID,
-                            'lang_mask'   => (int)$languageMask,
+                            // the other languages that have this address keep it
+                            'lang_mask'   => ( (int)$existingRows[0]['lang_mask'] & ~1 ) | (int)$languageMask,
                             'text'        => $newText,
                             'action'      => $action,
                             'action_type' => $actionName,
@@ -742,6 +749,21 @@ class eZURLAliasML extends eZPersistentObject
 
                 $createdPath[] = $newText;
 
+                $elsewhere = [ [ 'parent' => [ '$ne' => (int)$parentID ] ], [ 'text_md5' => [ '$ne' => $textMD5str ] ] ];
+
+                // An old entry that other languages have too stays theirs and loses only this language
+                $sharedRows = $db->aggregate( 'ezurlalias_ml', [
+                    [ '$match' => [ 'action' => $action, 'lang_mask' => [ '$bitsAnySet' => (int)$languageID ], 'is_original' => 1, 'is_alias' => 0, '$or' => $elsewhere ] ],
+                ] );
+                foreach ( $sharedRows as $row )
+                {
+                    if ( ( (int)$row['lang_mask'] & ~( $languageID | 1 ) ) === 0 )
+                        continue;
+                    $res = $db->mongoUpdateOne( 'ezurlalias_ml', [ 'parent' => (int)$row['parent'], 'text_md5' => $row['text_md5'] ],
+                                                [ '$set' => [ 'lang_mask' => (int)$row['lang_mask'] & ~$languageID ] ] );
+                    if ( $res === false ) return eZURLAliasML::dbError( $db );
+                }
+
                 // Mark old aliases for this action as history (is_original = 0)
                 $db->mongoUpdateMany( 'ezurlalias_ml',
                     [ 'action'      => $action,
@@ -752,6 +774,18 @@ class eZURLAliasML extends eZPersistentObject
                     ],
                     [ '$set' => [ 'is_original' => 0 ] ]
                 );
+
+                // An old entry below the same parent has the ID of the new one. It gets one of its own: an entry that
+                // links to another one is a former address and redirects, one that links to itself is an address
+                $formerRows = $db->aggregate( 'ezurlalias_ml', [
+                    [ '$match' => [ 'action' => $action, 'lang_mask' => [ '$bitsAnySet' => (int)$languageID ], 'is_original' => 0, 'id' => (int)$newElementID, '$or' => $elsewhere ] ],
+                ] );
+                foreach ( $formerRows as $row )
+                {
+                    $res = $db->mongoUpdateOne( 'ezurlalias_ml', [ 'parent' => (int)$row['parent'], 'text_md5' => $row['text_md5'] ],
+                                                [ '$set' => [ 'id' => (int)self::getNewID() ] ] );
+                    if ( $res === false ) return eZURLAliasML::dbError( $db );
+                }
 
                 // Update history entries to link to the new element
                 $db->mongoUpdateMany( 'ezurlalias_ml',
@@ -771,7 +805,8 @@ class eZURLAliasML extends eZPersistentObject
             else
             {
                 // ---- Creating a link/alias entry ($linkID !== false) ----
-                $resolvedLinkID = null;
+                // The link is only checked: an alias links to itself, on every database. One that links to another entry
+                // is a former address, and would redirect also where the editor chose that it does not
                 if ( $linkID !== true )
                 {
                     $linkID = (int)$linkID;
@@ -790,7 +825,6 @@ class eZURLAliasML extends eZPersistentObject
                             eZDebug::writeError( "The link ID $linkID uses a different action ({$linkRows[0]['action']}) than the requested action ({$action}) for the link, cannot create the link", __METHOD__ );
                         return array( 'status' => eZURLAliasML::LINK_ID_WRONG_ACTION );
                     }
-                    $resolvedLinkID = ( $linkRows[0]['link'] != $linkRows[0]['id'] ) ? (int)$linkRows[0]['link'] : $linkID;
                 }
 
                 if ( $cleanupElements )
@@ -831,6 +865,11 @@ class eZURLAliasML extends eZPersistentObject
                             break;
                         }
                     }
+                    else if ( $curAction == 'nop:' || $row['is_original'] == 0 )
+                    {
+                        $curElementID = $curID;
+                        break;
+                    }
                     if ( !$autoAdjustName )
                     {
                         if ( $reportErrors )
@@ -848,8 +887,8 @@ class eZURLAliasML extends eZPersistentObject
                     $db->mongoUpdateOne( 'ezurlalias_ml',
                         [ 'parent' => (int)$parentID, 'text_md5' => $textMD5str ],
                         [ '$set' => [
-                            'link'        => $resolvedLinkID,
-                            'lang_mask'   => (int)$languageMask,
+                            'link'        => $curElementID,
+                            'lang_mask'   => (int)$existingRows[0]['lang_mask'] | (int)$languageMask,
                             'text'        => $newText,
                             'action'      => $action,
                             'action_type' => $actionName,
@@ -865,7 +904,7 @@ class eZURLAliasML extends eZPersistentObject
                 {
                     $element = new eZURLAliasML( array(
                         'id'        => null,
-                        'link'      => $resolvedLinkID,
+                        'link'      => null,
                         'parent'    => $parentID,
                         'text'      => $newText,
                         'lang_mask' => $languageID | $alwaysMask,
@@ -2717,6 +2756,10 @@ class eZURLAliasML extends eZPersistentObject
             // self::$mongoSegmentCache avoids repeated MongoDB round-trips for the
             // same (parent, text_md5) pair within one request (e.g. admin nav links).
             $mongoSegmentCache =& self::$mongoSegmentCache;
+            // the languages of the site, and what is always available, as in the query of the other databases
+            $languageMask = 1;
+            foreach ( eZContentLanguage::prioritizedLanguages() as $language )
+                $languageMask |= (int)$language->attribute( 'id' );
 
             $elements = explode( '/', $internalURIString );
             $len      = count( $elements );
@@ -2728,7 +2771,7 @@ class eZURLAliasML extends eZPersistentObject
             {
                 $element   = $elements[$i];
                 $hash      = md5( eZURLAliasML::strtolower( $element ) );
-                $cacheKey  = $parent . ':' . $hash;
+                $cacheKey  = $languageMask . ':' . $parent . ':' . $hash;
                 if ( array_key_exists( $cacheKey, $mongoSegmentCache ) )
                 {
                     $cached = $mongoSegmentCache[$cacheKey];
@@ -2745,6 +2788,7 @@ class eZURLAliasML extends eZPersistentObject
                     [ '$match' => [
                         'parent'   => $parent,
                         'text_md5' => $hash,
+                        'lang_mask' => [ '$bitsAnySet' => $languageMask ],
                     ] ],
                     [ '$sort'    => [ 'lang_mask' => -1 ] ],
                     [ '$limit'   => 1 ],
