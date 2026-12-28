@@ -23,7 +23,7 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.5'
-          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, pdo_sqlite, sqlite3, zip, opcache
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, pdo_sqlite, sqlite3, zip, opcache, sodium
           ini-values: memory_limit=1G
           coverage: none
           tools: composer:v2
@@ -38,7 +38,6 @@ jobs:
         timeout-minutes: 2
         run: |
           type -a gpg gpgconf gpg-agent ssh-keygen openssl || true
-          ls "/c/Program Files (x86)/GnuPG/bin" "/c/Program Files/GnuPG/bin" 2>&1 | head -40
           choco search gnupg --exact --limit-output || true
           choco search gpg4win --exact --limit-output || true
       - name: Install gnupg, with its output
@@ -46,7 +45,7 @@ jobs:
         continue-on-error: true
         timeout-minutes: 4
         run: |
-          timeout 150 choco install gnupg --no-progress -y -v < /dev/null || echo "exit $?"
+          timeout 150 choco install gnupg --no-progress -y -v < /dev/null 2>&1 | tail -n 120 || echo "exit $?"
       - name: What runs after the installation
         if: always()
         shell: pwsh
@@ -64,24 +63,18 @@ jobs:
           export PATH="/c/Program Files (x86)/GnuPG/bin:/c/Program Files/GnuPG/bin:/c/Windows/System32/OpenSSH:$PATH"
           type -a gpg gpgconf ssh-keygen openssl || true
           timeout 30 gpg --version || echo "exit $?"
-      - name: The tests
+      - name: Pipes and sockets
         if: always()
         shell: bash
         continue-on-error: true
         timeout-minutes: 8
-        env:
-          CI: '1'
-          EXP_TEST_ENCRYPTION_TOOLS: '1'
         run: |
-          export PATH="/c/Program Files (x86)/GnuPG/bin:/c/Program Files/GnuPG/bin:/c/Windows/System32/OpenSSH:$PATH"
-          php vendor/bin/phpunit --log-events-text "$RUNNER_TEMP/events-encryption.txt" --display-skipped --group encryption
-      - name: Events
+          for m in socket pipe; do for t in php cat gpg-git gpg-win openssl openssl-git ssh-keygen; do timeout 25 php try-pipes.php $m $t || echo "$m $t: exit $?"; done; done
+      - name: Why tests are skipped
         if: always()
         shell: bash
-        run: |
-          grep -E 'Test (Failed|Errored|Skipped)' "$RUNNER_TEMP/events-encryption.txt" | cut -c1-500 | head -80 || true
-          tail -n 12 "$RUNNER_TEMP/events-encryption.txt" | cut -c1-500 || true
-      - name: What runs after the tests
-        if: always()
-        shell: pwsh
-        run: Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'gpg|dirmngr|keybox|pinentry|php|ssh|openssl' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | Format-List
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          EXP_TEST_ENCRYPTION_TOOLS: '1'
+        run: php vendor/bin/phpunit --display-skipped --filter 'expEncryption(Core|ContentSqlite|Browser)Test' tests/tests/kernel/classes/encryption | tail -n 90
