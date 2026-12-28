@@ -78,13 +78,22 @@ class eZApproveCollaborationHandler extends eZCollaborationItemHandler
             return false;
     }
 
-    /*!
-     \return the content object version object for the collaboration item \a $collaborationItem
-    */
+    /**
+     * The version an approval is about, false when it is gone (or the item is). An item that names no version gives
+     * false as well: eZContentObjectVersion::fetchVersion() reads 0 as the current version, which is not the one that
+     * waits for approval.
+     *
+     * @param eZCollaborationItem|null $collaborationItem
+     * @return eZContentObjectVersion|false
+     */
     static function contentObjectVersion( $collaborationItem )
     {
+        if ( !$collaborationItem instanceof eZCollaborationItem )
+            return false;
         $contentObjectID = $collaborationItem->contentAttribute( 'content_object_id' );
-        $contentObjectVersion = $collaborationItem->contentAttribute( 'content_object_version' );
+        $contentObjectVersion = (int)$collaborationItem->contentAttribute( 'content_object_version' );
+        if ( $contentObjectVersion < 1 )
+            return false;
         return eZContentObjectVersion::fetchVersion( $contentObjectVersion, $contentObjectID );
     }
 

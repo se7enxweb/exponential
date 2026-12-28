@@ -46,7 +46,11 @@ class Removenode extends \Exponential\Runnable\ModuleView
         if ( !$object->attribute( 'can_remove' ) )
             return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_ACCESS_DENIED, 'kernel' ) );
 
-        $version = $object->version( $EditVersion );
+        // The version being edited. Without one (0 stands for the current version) the assignment would go from the
+        // published version
+        $version = (int)$EditVersion > 0 ? $object->version( (int)$EditVersion ) : null;
+        if ( !$version instanceof \eZContentObjectVersion )
+            return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
         $node = \eZContentObjectTreeNode::fetchNode( $ObjectID, $NodeID );
         if ( $node !== null )
             $ChildObjectsCount = $node->subTreeCount();
@@ -65,8 +69,7 @@ class Removenode extends \Exponential\Runnable\ModuleView
         if ( $Module->isCurrentAction( 'ConfirmAssignmentRemove' ) )
         {
             $nodeID = $http->postVariable( 'RemoveNodeID' ) ;
-            if ( $version !== null )
-                $version->removeAssignment( $nodeID );
+            $version->removeAssignment( $nodeID );
             $Module->redirectToView( "edit", array( $ObjectID, $EditVersion ) );
         }
         elseif ( $Module->isCurrentAction( 'CancelAssignmentRemove' ) )
