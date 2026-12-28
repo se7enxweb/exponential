@@ -1465,7 +1465,7 @@ class eZContentObject extends eZPersistentObject
              JOIN ezcontentobject_name con ON co.id = con.contentobject_id AND co.current_version = con.content_version
              WHERE " .
                 $db->generateSQLINStatement( $nodeID, 'cot.node_id', false, true, 'int' ) . " AND " .
-                eZContentLanguage::sqlFilter( 'con', 'co' )
+                eZContentLanguage::sqlFilter( 'con', 'co', 'language_id', 'language_mask', false, expExtraLanguageFilter::NAME )
         );
 
         if ( $resArray === false || empty( $resArray ) )

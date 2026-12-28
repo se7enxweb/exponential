@@ -33,7 +33,9 @@ class eZContentLanguage extends eZPersistentObject
                                                               'default' => 0,
                                                               'required' => false ) ),
                       'keys' => array( 'id' ),
-                      'function_attributes' => array( 'translation' => 'translation',
+                      'function_attributes' => array( 'mask' => 'mask',
+                                                      'is_extra' => 'isExtra',
+                                                      'translation' => 'translation',
                                                       'locale_object' => 'localeObject',
                                                       'class_count' => 'classCount',
                                                       'object_count' => 'objectCount' ),
@@ -49,12 +51,14 @@ class eZContentLanguage extends eZPersistentObject
      * \param locale Locale code (e.g. 'slk-SK') of language to add.
      * \param name Optional. Name of the language. If not specified, the international language name for the $locale locale
      *             will be used.
+     * \param extra Optional. True for a language without a bit (expExtraLanguage) although a bit is free. Without it such
+     *              a language is made when no bit is free. Both only where these languages are switched on.
      * \return eZContentLanguage object of the added language (or the existing one if specified language has been already used)
      *         or false in case of any error (invalid locale code, already reached eZContentLanguage::maxCount() languages, or
      *         the places left carry content of removed languages); addLanguageError() says why.
      * \static
      */
-    static function addLanguage( $locale, $name = null )
+    static function addLanguage( $locale, $name = null, $extra = false )
     {
         self::$addLanguageError = '';
         $localeObject = eZLocale::instance( $locale );
@@ -78,45 +82,64 @@ class eZContentLanguage extends eZPersistentObject
             return $existingLanguage;
         }
 
-        if ( count( $languages ) >= self::maxCount() )
+        $extraEnabled = expExtraLanguageState::isEnabled();
+        if ( $extra && !$extraEnabled )
         {
-            return self::refuseLanguage( 'Too many languages, cannot add more!' );
+            return self::refuseLanguage( 'More than ' . self::maxCount() . ' languages are not switched on.' );
+        }
+        $bitIDs = self::bitIDs( $languages );
+        if ( !$extra && count( $bitIDs ) >= self::maxCount() )
+        {
+            if ( !$extraEnabled )
+                return self::refuseLanguage( 'Too many languages, cannot add more!' );
+            $extra = true;
         }
 
         // The places nobody uses: not the one of a removed language that drafts, old versions, URL aliases ... still
         // carry, or they would turn up in the new language. Read before the lock, which holds ezcontent_language only.
-        $places = new expContentLanguagePlaces( $db );
-        try
+        $freeIDs = array();
+        if ( !$extra )
         {
-            $freeIDs = $places->free( array_keys( $languages ) );
-            if ( !$freeIDs )
-                return self::refuseLanguage( $places->refusal( array_keys( $languages ) ) );
-        }
-        catch ( RuntimeException $e )
-        {
-            return self::refuseLanguage( 'The free places of the content languages could not be read: ' . $e->getMessage() );
+            $places = new expContentLanguagePlaces( $db );
+            try
+            {
+                $freeIDs = $places->free( $bitIDs );
+                if ( !$freeIDs && !$extraEnabled )
+                    return self::refuseLanguage( $places->refusal( $bitIDs ) );
+                $extra = !$freeIDs;
+            }
+            catch ( RuntimeException $e )
+            {
+                return self::refuseLanguage( 'The free places of the content languages could not be read: ' . $e->getMessage() );
+            }
         }
 
-        $db->lock( 'ezcontent_language' );
+        $db->lock( $extraEnabled ? array( array( 'table' => 'ezcontent_language' ), array( 'table' => 'exp_language' ) ) : 'ezcontent_language' );
 
         // What another request added in the meantime
         $takenIDs = array();
         $existingID = false;
-        foreach ( (array)$db->arrayQuery( 'SELECT id, locale FROM ezcontent_language', array(), eZDBInterface::SERVER_MASTER ) as $row )
+        foreach ( $extraEnabled ? array( 'ezcontent_language', 'exp_language' ) : array( 'ezcontent_language' ) as $table )
         {
-            $takenIDs[] = (int)$row['id'];
-            if ( $row['locale'] === $locale )
-                $existingID = (int)$row['id'];
+            foreach ( (array)$db->arrayQuery( "SELECT id, locale FROM $table", array(), eZDBInterface::SERVER_MASTER ) as $row )
+            {
+                $takenIDs[$table][] = (int)$row['id'];
+                if ( $row['locale'] === $locale )
+                    $existingID = (int)$row['id'];
+            }
         }
-        $freeIDs = array_values( array_diff( $freeIDs, $takenIDs ) );
+        if ( $extra )
+            $freeIDs = array( expExtraLanguage::nextID( isset( $takenIDs['exp_language'] ) ? $takenIDs['exp_language'] : array() ) );
+        else if ( isset( $takenIDs['ezcontent_language'] ) )
+            $freeIDs = array_values( array_diff( $freeIDs, $takenIDs['ezcontent_language'] ) );
         $added = false;
         if ( $existingID === false && $freeIDs )
         {
-            $newLanguage = new eZContentLanguage( array(
-                                                      'id' => $freeIDs[0],
-                                                      'locale' => $locale,
-                                                      'name' => $name,
-                                                      'disabled' => 0 ) );
+            $row = array( 'id' => $freeIDs[0],
+                          'locale' => $locale,
+                          'name' => $name,
+                          'disabled' => 0 );
+            $newLanguage = $extra ? new expExtraLanguage( $row ) : new eZContentLanguage( $row );
             $added = self::insertLanguage( $db, $newLanguage );
         }
 
@@ -151,14 +174,15 @@ class eZContentLanguage extends eZPersistentObject
      */
     private static function insertLanguage( $db, eZContentLanguage $language )
     {
+        $table = $language->isExtra() ? 'exp_language' : 'ezcontent_language';
         try
         {
             if ( $db->databaseName() === 'mongo' )
-                return (bool)$db->insert( 'ezcontent_language', array( 'id' => (int)$language->attribute( 'id' ),
-                                                                       'locale' => (string)$language->attribute( 'locale' ),
-                                                                       'name' => (string)$language->attribute( 'name' ),
-                                                                       'disabled' => 0 ) );
-            return $db->query( 'INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( ' . (int)$language->attribute( 'id' ) . ", '" .
+                return (bool)$db->insert( $table, array( 'id' => (int)$language->attribute( 'id' ),
+                                                         'locale' => (string)$language->attribute( 'locale' ),
+                                                         'name' => (string)$language->attribute( 'name' ),
+                                                         'disabled' => 0 ) );
+            return $db->query( "INSERT INTO $table ( id, locale, name, disabled ) VALUES ( " . (int)$language->attribute( 'id' ) . ", '" .
                                $db->escapeString( $language->attribute( 'locale' ) ) . "', '" .
                                $db->escapeString( $db->truncateString( (string)$language->attribute( 'name' ), 255, 'name' ) ) . "', 0 )" ) !== false;
         }
@@ -218,7 +242,7 @@ class eZContentLanguage extends eZPersistentObject
      */
     function removeThis()
     {
-        if ( ($this->objectCount() > 0) or ($this->classCount() > 0) )
+        if ( $this->isInUse() )
         {
             return false;
         }
@@ -233,7 +257,53 @@ class eZContentLanguage extends eZPersistentObject
     }
 
     /**
-     * Fetches the list of the languages used on the site.
+     * Whether the language must stay.
+     *
+     * @return bool
+     */
+    protected function isInUse()
+    {
+        return $this->objectCount() > 0 || $this->classCount() > 0;
+    }
+
+    /**
+     * The bit of the language in the language masks; 0 for one that has none (expExtraLanguage). Use this and not the
+     * id wherever a mask is made or read.
+     *
+     * @return int
+     */
+    function mask()
+    {
+        return (int)$this->ID;
+    }
+
+    /**
+     * Whether this is a language without a bit (expExtraLanguage).
+     *
+     * @return bool
+     */
+    function isExtra()
+    {
+        return false;
+    }
+
+    /**
+     * The ids of the languages that have a bit.
+     *
+     * @param eZContentLanguage[] $languages
+     * @return int[]
+     */
+    private static function bitIDs( array $languages )
+    {
+        $ids = array();
+        foreach ( $languages as $language )
+            if ( !$language->isExtra() )
+                $ids[] = (int)$language->attribute( 'id' );
+        return $ids;
+    }
+
+    /**
+     * Fetches the list of the languages used on the site. Extra languages (expExtraLanguage) come after the others.
      *
      * \param forceReloading Optional. If true, the list will be fetched from database even if it is cached in memory.
      *                       Default value is false.
@@ -254,7 +324,11 @@ class eZContentLanguage extends eZPersistentObject
             // An installation always has a language: an empty list is a failed read (no database, tables not there
             // yet). It is not stored, or every page would miss its content until the cache is cleared.
             if ( is_array( $languages ) && $languages !== array() )
+            {
+                if ( expExtraLanguageState::isEnabled() )
+                    $languages = array_merge( $languages, (array)eZPersistentObject::fetchObjectList( expExtraLanguage::definition() ) );
                 $clusterFileHandler->fileStoreContents( $cachePath, serialize( $languages ), 'content', 'php' );
+            }
             else
             {
                 $languages = array();
@@ -287,7 +361,7 @@ class eZContentLanguage extends eZPersistentObject
         foreach ( $languages as $language )
         {
             $GLOBALS['eZContentLanguageList'][$language->attribute( 'id' )] = $language;
-            $mask += $language->attribute( 'id' );
+            $mask += $language->mask();
         }
 
         $GLOBALS['eZContentLanguageMask'] = $mask;
@@ -545,9 +619,9 @@ class eZContentLanguage extends eZPersistentObject
         $result = array();
 
         $languages = eZContentLanguage::fetchList();
-        foreach ( $languages as $key => $language )
+        foreach ( $languages as $language )
         {
-            if ( (int) $key & (int) $mask )
+            if ( $language->mask() & (int) $mask )
             {
                 $result[$language->attribute( 'locale' )] = $language;
             }
@@ -569,7 +643,7 @@ class eZContentLanguage extends eZPersistentObject
         $languages = eZContentLanguage::prioritizedLanguages();
         foreach ( $languages as $language )
         {
-            if ( ( (int) $language->attribute( 'id' ) & (int) $mask ) > 0 )
+            if ( ( $language->mask() & (int) $mask ) > 0 )
             {
                 $result[$language->attribute( 'locale' )] = $language;
             }
@@ -615,7 +689,7 @@ class eZContentLanguage extends eZPersistentObject
         $languages = eZContentLanguage::prioritizedLanguages();
         foreach ( $languages as $language )
         {
-            if ( ( (int) $language->attribute( 'id' ) & (int) $mask ) > 0 )
+            if ( ( $language->mask() & (int) $mask ) > 0 )
             {
                 return $language;
             }
@@ -648,7 +722,8 @@ class eZContentLanguage extends eZPersistentObject
     }
 
     /**
-     * Returns bitmap mask for the specified languages.
+     * Returns bitmap mask for the specified languages. An extra language (expExtraLanguage) has no bit and is not in it;
+     * expContentLanguageSet holds both kinds.
      *
      * \param locales Array of strings or a string specifying locale codes of the languages, e. g. 'slk-SK' or array( 'eng-GB', 'nor-NO' )
      * \param setZerothBit Optional. Specifies if the 0-th bit of mask should be set. False by default.
@@ -677,7 +752,7 @@ class eZContentLanguage extends eZPersistentObject
             $language = eZContentLanguage::fetchByLocale( $locale );
             if ( $language )
             {
-                $mask |= $language->attribute( 'id' );
+                $mask |= $language->mask();
             }
         }
 
@@ -707,8 +782,15 @@ class eZContentLanguage extends eZPersistentObject
         if ( $langMask < 0 or $langMask > PHP_INT_MAX or $langMask == 1 )
         {
             // We use the default language if the situation above occurs
-            $defaultLanguage = eZContentLanguage::topPriorityLanguage();
-            $langMask = $defaultLanguage->attribute( 'id' );
+            $langMask = 0;
+            foreach ( eZContentLanguage::prioritizedLanguages() as $defaultLanguage )
+            {
+                if ( !$defaultLanguage->isExtra() )
+                {
+                    $langMask = $defaultLanguage->mask();
+                    break;
+                }
+            }
         }
 
         $alwaysAvailable = $langMask % 2;
@@ -767,27 +849,38 @@ class eZContentLanguage extends eZPersistentObject
      *
      * \param languageListTable Name of the table
      * \param languageListAttributeName Optional. Name of the attribute in the table which contains the bitmap mask. 'language_mask' by default.
+     * \param kind Optional. What the table holds, one of the constants of expExtraLanguageFilter. Needed when \a languageListTable
+     *             is an alias, for siteaccesses with an extra language; the kernel's tables are known by name.
      * \return SQL where-condition described above.
      * \static
      */
-    static function languagesSQLFilter( $languageListTable, $languageListAttributeName = 'language_mask' )
+    static function languagesSQLFilter( $languageListTable, $languageListAttributeName = 'language_mask', $kind = null )
     {
         $prioritizedLanguages = eZContentLanguage::prioritizedLanguages();
         $mask = 1; // 1 - always available objects
         foreach( $prioritizedLanguages as $language )
         {
-            $mask += $language->attribute( 'id' );
+            $mask += $language->mask();
         }
 
         $db = eZDB::instance();
         if ( $db->databaseName() == 'oracle' )
         {
-            return "\n bitand( $languageListTable.$languageListAttributeName, $mask ) > 0 \n";
+            $sql = "\n bitand( $languageListTable.$languageListAttributeName, $mask ) > 0 \n";
         }
         else
         {
-            return "\n $languageListTable.$languageListAttributeName & $mask > 0 \n";
+            $sql = "\n $languageListTable.$languageListAttributeName & $mask > 0 \n";
         }
+
+        if ( expExtraLanguageFilter::isNeeded( $prioritizedLanguages ) )
+        {
+            $filter = new expExtraLanguageFilter( $db, $prioritizedLanguages );
+            $exists = $filter->existsSQL( $languageListTable, expExtraLanguageFilter::kind( $languageListTable, $kind ) );
+            if ( $exists !== false )
+                return "\n ($sql OR $exists ) \n";
+        }
+        return $sql;
     }
 
     /**
@@ -801,9 +894,11 @@ class eZContentLanguage extends eZPersistentObject
      * @param string $languageListAttributeName Optional. Name of the attribute in $languageListTable which contains
      *                                  the bitmap mask. 'language_mask' by default.
      * @param string $lang Language code of the most prioritized language
+     * @param string|null $kind Optional. What $languageTable holds, one of the constants of expExtraLanguageFilter. Needed when
+     *                          it is an alias, for siteaccesses with an extra language; the kernel's tables are known by name.
      * @return string
      */
-    static function sqlFilter( $languageTable, $languageListTable = null, $languageAttributeName = 'language_id', $languageListAttributeName = 'language_mask', $lang = false )
+    static function sqlFilter( $languageTable, $languageListTable = null, $languageAttributeName = 'language_id', $languageListAttributeName = 'language_mask', $lang = false, $kind = null )
     {
         $db = eZDB::instance();
 
@@ -825,6 +920,18 @@ class eZContentLanguage extends eZPersistentObject
                 return (int)$language->attribute( 'id' ) !== $langID;
             } ) );
             array_unshift( $prioritizedLanguages, $lang );
+        }
+
+        if ( expExtraLanguageFilter::isNeeded( $prioritizedLanguages ) )
+        {
+            $filter = new expExtraLanguageFilter( $db, $prioritizedLanguages );
+            $sql = $filter->rankSQL( $languageTable, expExtraLanguageFilter::kind( $languageTable, $kind ), $languageListTable, $languageListAttributeName );
+            if ( $sql !== false )
+                return $sql;
+            $prioritizedLanguages = array_values( array_filter( $prioritizedLanguages, static function ( $language )
+            {
+                return !$language->isExtra();
+            } ) );
         }
 
         if ( $db->databaseName() == 'oracle' )

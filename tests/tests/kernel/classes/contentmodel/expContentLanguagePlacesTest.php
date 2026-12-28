@@ -201,7 +201,8 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
                 foreach ( $columns as $column )
                     $known[] = "$table.$column";
         $found = array();
-        foreach ( $schema as $table => $definition )
+        // the tables of the languages without a bit have ids that are no places
+        foreach ( array_diff_key( $schema, array_flip( expExtraLanguage::TABLES ) ) as $table => $definition )
             foreach ( isset( $definition['fields'] ) ? $definition['fields'] : array() as $column => $field )
                 if ( preg_match( '/^(lang_mask|language_mask|\w*language_id)$/', $column ) && in_array( $field['type'], array( 'int', 'bigint' ), true ) )
                     $found[] = "$table.$column";
