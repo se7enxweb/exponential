@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-9955ae32ee31679fb6cc6f9fc6cc6221  doc/changelogs/6.0/6.0.15.md
+898d6001eb792220977fa3d578cb6967  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -5288,7 +5288,7 @@ e5ddec945ced482265814feda9e001c6  doc/eng-us/bc/6.0/setup-wizard-telemetry.md
 fb079d25e9f453e35fa16aba655bf77b  doc/eng-us/bc/6.0/site-packages-no-extension-packages.md
 5f1c9c3a6336ab26c4e689aded37ac4c  doc/eng-us/bc/6.0/siteaccess-switch-and-matching.md
 1bb2ec9b10e67e5c692f4140f388681a  doc/eng-us/bc/6.0/soap-entry-script-index-soap.md
-ff2104b4a14e6dc3f78268ea078dd798  doc/eng-us/bc/6.0/sql-query-cache.md
+d8961d91b6fa741bbfc7b114ddcdec74  doc/eng-us/bc/6.0/sql-query-cache.md
 33f1902bcac07203131e1f03c785db85  doc/eng-us/bc/6.0/sqlite-transactions.md
 04e2b3effc91ccae524c980b807607a9  doc/eng-us/bc/6.0/static-cache-defaults.md
 6a059f73dc479c2c0b901465f5930e48  doc/eng-us/bc/6.0/static-publishing.md
@@ -10951,8 +10951,8 @@ f8810734b779057cc77056ca700affa3  doc/eng-us/help/database-administrators/schema
 dd859924cccf87cceedaed1607653e7f  doc/eng-us/help/database-administrators/securing-the-database.md
 b145f2ce96c2ca437d2f380c63167a64  doc/eng-us/help/database-administrators/sessions-in-the-database.md
 c61bf834423e847c20f0dcae2fa2c0fa  doc/eng-us/help/database-administrators/sql-query-cache.md
-f0e35bba33be182ae1fe914ebbf3fe93  doc/eng-us/help/database-administrators/sqlite-files-ownership-and-permissions.md
-7df30163dce387c09608d8f8f36eb24f  doc/eng-us/help/database-administrators/sqlite-for-database-administrators.md
+b548fe31defb821e6d631ddbfd016458  doc/eng-us/help/database-administrators/sqlite-files-ownership-and-permissions.md
+7b4c4490e5e58eeaa51ee6504fc05a7c  doc/eng-us/help/database-administrators/sqlite-for-database-administrators.md
 2b2f3aac251b7d211500ce6dcb6275b9  doc/eng-us/help/database-administrators/sqlite-maintenance.md
 34747be22e0bca2fdfe3e0af47f661a4  doc/eng-us/help/database-administrators/sqlite-write-queue-and-locking.md
 db75f962d5181ace0ac04277f203d357  doc/eng-us/help/database-administrators/supported-engines-and-versions.md
@@ -15739,7 +15739,7 @@ a355f7d58618e87ad1c90728a99e26ab  doc/eng-us/install/01-introduction.md
 83261f15db4694059d061715d1d33f37  doc/eng-us/install/06-kickstarter.md
 30a60276588094cb8294a6beacf00f46  doc/eng-us/install/07-console-install.md
 07aad3b63fb725e2ca3a48aa954e39f6  doc/eng-us/install/08-serving-the-site.md
-bf0438c6315d0381ef0d4dcf2651694e  doc/eng-us/install/09-databases.md
+5fcae9a7ee153efb9700f4062f69cf7b  doc/eng-us/install/09-databases.md
 ef08584b9c815c40dcb7b26b0eef6587  doc/eng-us/install/10-after-installing.md
 35dca9ad17a830379fc810538f41727d  doc/eng-us/install/11-upgrading.md
 6f68131b32580cf7dfbe75091af365cf  doc/eng-us/install/12-troubleshooting.md
@@ -16815,7 +16815,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-aab27dae7738fcd7c232e4936fd6c26d  doc/eng-us/translation-waves.md
+22cb69b9028c96ac3676fd0cb0632dc2  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -17253,7 +17253,7 @@ d1cf560d1b942596beff989679e73cdc  doc/ger-de/bc/6.0/seitenweise-anzeige-von-roll
 b8c6635746a56bda4315d93d3df53edf  doc/ger-de/bc/6.0/sicherheit-von-content-view-full.md
 863cfe8bca0e77a40f4c4096312617fb  doc/ger-de/bc/6.0/siteaccess-wechsel-und-erkennung.md
 f16c71aee0885dfb239e5224c8791a7f  doc/ger-de/bc/6.0/soap-einstiegsskript-index-soap.md
-2413fb501c41bcfda1bf312c0707c4c6  doc/ger-de/bc/6.0/sql-abfrage-cache.md
+0ff4daadbfa099ae92a96029a304b2e0  doc/ger-de/bc/6.0/sql-abfrage-cache.md
 4a4b4792dcc92f008b25924ea3ad8aea  doc/ger-de/bc/6.0/sqlite-transaktionen.md
 ed99f303639d301e1bf5ddb4e8c4facc  doc/ger-de/bc/6.0/standardwerte-des-statischen-caches.md
 f16f5e23b0a3ebfd383e1385efc1d390  doc/ger-de/bc/6.0/statisches-veroeffentlichen.md
@@ -22611,8 +22611,8 @@ b5ad2c3d067406c04d4aee0c15eaf895  doc/ger-de/hilfe/datenbankadministratoren/sche
 fbd27ea7fe351cff7ceae6b71c6105b6  doc/ger-de/hilfe/datenbankadministratoren/sessions-in-der-datenbank.md
 5aa613458c11f49b3420725dc9902f28  doc/ger-de/hilfe/datenbankadministratoren/sicherungen-je-engine.md
 11dd4cb96cbe830affe7b3ceb38f2261  doc/ger-de/hilfe/datenbankadministratoren/sql-abfrage-cache.md
-6f471132c12bbc001a088b2d3f2cac85  doc/ger-de/hilfe/datenbankadministratoren/sqlite-dateien-eigentuemer-und-rechte.md
-3786e378aafcb121b07694f6b86e0ef8  doc/ger-de/hilfe/datenbankadministratoren/sqlite-fuer-datenbankadministratoren.md
+141cb298b102f7ba4cf47bfa6d1a76a9  doc/ger-de/hilfe/datenbankadministratoren/sqlite-dateien-eigentuemer-und-rechte.md
+9830dd5db73a6f9b94603d93bcf11a62  doc/ger-de/hilfe/datenbankadministratoren/sqlite-fuer-datenbankadministratoren.md
 2eacf6f9989bb4636ab151bfeeb98c51  doc/ger-de/hilfe/datenbankadministratoren/sqlite-schreibwarteschlange-und-sperren.md
 5661419b14a7f4becb4e730fd72534bb  doc/ger-de/hilfe/datenbankadministratoren/sqlite-wartung.md
 1eac2adc038c8bb553d1abb1a7c76373  doc/ger-de/hilfe/datenbankadministratoren/stand-von-microsoft-sql-server.md
@@ -27419,7 +27419,7 @@ cfe3c0ddac06259a443c5fd2af8b40ec  doc/ger-de/installation/04-installationsweg-wa
 00ff5b63c49005d825b5c7d213ba05ea  doc/ger-de/installation/06-kickstarter.md
 87924983e64d1f528304f1568f407e67  doc/ger-de/installation/07-installation-ueber-die-konsole.md
 49d3969dc5eb57efeccff41886e3a9a0  doc/ger-de/installation/08-die-website-ausliefern.md
-c69ea5c0ff6e876011243b6b2b681004  doc/ger-de/installation/09-datenbanken.md
+5838489b46f189efe360f05c5fce72cd  doc/ger-de/installation/09-datenbanken.md
 baac6b31cbe9a7dd7f80c44020a6ea5e  doc/ger-de/installation/10-nach-der-installation.md
 ea786dc373b2e26896e6470a78f7e3db  doc/ger-de/installation/11-aktualisieren.md
 b94326801cfcc17b9677a347a6bdb416  doc/ger-de/installation/12-fehlerbehebung.md
@@ -28473,7 +28473,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-16dcab21a7e1f751b7b74a46e4b789a5  doc/ger-de/uebersetzungswellen.md
+879d0f4dafc152b4f0b6060f27c08d95  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30590,7 +30590,7 @@ b65694da3655c15b9163466f8d814452  kernel/classes/ezcontentclassname.php
 31cbf0e9f726f3c86c01bb7fc0168cdc  kernel/classes/ezcontentclassnamelist.php
 39a0500a696009d0cb46471a8640500a  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
-21bdffede7bc411ceb2e9df5be2379d8  kernel/classes/ezcontentlanguage.php
+5d9a766ad3c5cd08981ef0a12c7cd163  kernel/classes/ezcontentlanguage.php
 e1b5a430bb122e0862f0be728b7acc70  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 1fbae886e7bb18c8e799810bc1bec287  kernel/classes/ezcontentobjectattribute.php
@@ -30675,7 +30675,7 @@ b9e9539994357e5af600405fdb5a31be  kernel/classes/ezsearch.php
 120a03de89dc752c77d4630045b72269  kernel/classes/eztrigger.php
 fb6c48137c77492dedffbaf33e707dac  kernel/classes/ezurlaliasfilter.php
 4695a819212dfb9eaf5bac260fd7fac0  kernel/classes/ezurlaliasml.php
-408bb190541f72441e6f01c57dd2c82c  kernel/classes/ezurlaliasquery.php
+3a9f811f8c409d56326c617875cbbcdc  kernel/classes/ezurlaliasquery.php
 984b95dfc703573a2ccf3f880b7f458a  kernel/classes/ezurlwildcard.php
 a863399cf55c95225c40cf725a69d604  kernel/classes/ezuserdiscountrule.php
 466267a84935f095083351e86299cfc1  kernel/classes/ezvatmanager.php
@@ -31189,7 +31189,7 @@ f15de844a6f48039d87fced91d51c2c3  kernel/classes/transfer/expkerneltransferrunsc
 f45e34d12ad6a7e1568acf45fa911975  kernel/classes/uiswitch/expuiswitchprovider.php
 4825d31b955a10f61cc0471d83819048  kernel/classes/uiswitch/expuiswitchproviderinterface.php
 fa431f9af1d2a289779a15bb310b5a38  kernel/classes/upgrade/expupgrade.php
-83a0f152dfdaddb1167fcf37a154e73d  kernel/classes/upgrade/expupgradebackup.php
+16026b9b2f7b7e29801b2a7ba46ec50a  kernel/classes/upgrade/expupgradebackup.php
 db01749d43797cb195a44fad8511aea4  kernel/classes/upgrade/expupgradebasestep.php
 94bb0a92580e87e39256145b525166bd  kernel/classes/upgrade/expupgradecaption.php
 4a5e064a94f4fc93dc157da9b90bc151  kernel/classes/upgrade/expupgradecatalog.php
@@ -32669,7 +32669,7 @@ f867022af48e3a4fd25cfe3e1dc0f332  kernel/sql/oracle/cluster_dfs_schema.sql
 29afd8df73eba555fd45c5094ddc396f  kernel/sql/oracle/cluster_dfs_schema_upgrade.sql
 1f160cf1375120d222db0f71f45ad2ea  kernel/sql/postgresql/cluster_dfs_schema.sql
 3476a249dab9f67fa94485ecf830ef20  kernel/sql/postgresql/cluster_dfs_schema_upgrade.sql
-7887f6bf1016d1d48aed589f1759a021  kernel/sql/postgresql/kernel_schema.sql
+7edab3a31f9c67f9eb30a54abd855e52  kernel/sql/postgresql/kernel_schema.sql
 7478f0e551bfbfdb8d977c3477dafd86  kernel/sql/postgresql/sequence.sql.template
 cac86e179d2625f533ab401aea40bd14  kernel/sql/postgresql/setval.sql
 5c9d5cac680c60494aeaf6a45c72979a  kernel/sql/sqlite/cleandata.sql
@@ -32783,7 +32783,7 @@ c9bc962a2135164dcdec2ba64adcd226  lib/ezdb/classes/expmanticoredb.php
 9dd757e69f13e13c3ae45e2d352009ab  lib/ezdb/classes/expmonetdbdb.php
 8c1a98614a9e5de21c067c91877e2053  lib/ezdb/classes/expmonetdbdialect.php
 19d3e7c858fde68d35caf56c5130efbf  lib/ezdb/classes/expmonetdbmapi.php
-91388f3b798a4f2a8f0e94f0d36ac633  lib/ezdb/classes/expmongodb.php
+efdee2965d1d704f19c08886c9ea1b61  lib/ezdb/classes/expmongodb.php
 9953ea9c3e9064c4ad61bfb235d1560b  lib/ezdb/classes/expmongowireprofile.php
 82dacdc47ff2d6c14cd326158ac73770  lib/ezdb/classes/expmsaccessdb.php
 7e8e2e2f30b13e39f219e575eebb29f5  lib/ezdb/classes/expmsaccessdialect.php
@@ -32822,7 +32822,7 @@ f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 8006c69c6c177b75117d239a3e7aa4a7  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
 633a2840304e459067abb6287ade1f7c  lib/ezdb/classes/ezpostgresqldb.php
-c04b9de510678bdaf3f19043a338b22a  lib/ezdb/classes/ezsqlite3db.php
+d8777969f365247306e216d6a3499a20  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 9561fc6ac0e0eed841ab406e0b80ac4e  lib/ezdbschema/classes/expmongoschema.php
@@ -35595,6 +35595,7 @@ a04b137b18b3e9e443447824fed1b65f  tests/tests/kernel/classes/contentmodel/eZSeri
 be60639f26f353c955a39d9763a1c2ff  tests/tests/kernel/classes/contentmodel/eZSerializedObjectNameListTest.php
 19a30f92736194bde0d40da7f4330e4c  tests/tests/kernel/classes/contentmodel/eZTemplateRoleOperatorLiveTest.php
 0c3e5eb5563703f81e0f593edf4319df  tests/tests/kernel/classes/contentmodel/eZUserAndRoleLiveTest.php
+d1fd31ebf186e12f466dde0b52e7a965  tests/tests/kernel/classes/contentmodel/expContentLanguageAllPlacesTest.php
 eb2c636e280d79b5d62f0e8d7921dddd  tests/tests/kernel/classes/contentmodel/expContentModelLiveTestCase.php
 c3d2d62204d86bfb196b30b0e041268d  tests/tests/kernel/classes/contentwriter/expContentWriterTest.php
 c65f711e3f02a4f83db3e1e8b6a1f907  tests/tests/kernel/classes/customtags/expCustomTagAdminTest.php
@@ -36442,13 +36443,14 @@ eefb436cccaf9cc200f8f516ac01e954  tests/tests/kernel/classes/uiswitch/expUISwitc
 a3c76d93104f3029db64d37470e30d9c  tests/tests/kernel/classes/uiswitch/expUISwitchTest.php
 dcf9f5f48075276b6b606c7f0b333719  tests/tests/kernel/classes/uiswitch/expUISwitchTestLanguageTest.php
 578f0c2da4dad48ad498d304d3bfab2b  tests/tests/kernel/classes/updatesql/CheckDbFilesVersionListTest.php
-aa564d223071883dcb07125c7b1133c4  tests/tests/kernel/classes/updatesql/KernelSchemaParityUpdateSqlTest.php
+4f63012283059b07ee106f9a84065188  tests/tests/kernel/classes/updatesql/KernelSchemaParityUpdateSqlTest.php
 b443457ea0c55aff9252b4c47b1614a1  tests/tests/kernel/classes/updatesql/PasswordHashWideningUpdateSqlTest.php
 b78f30c542438fe4894167ffd0e9e9ca  tests/tests/kernel/classes/updatesql/SixZeroPathSchemaUpdateSqlTest.php
 545bca455dbcd25517864554667cff29  tests/tests/kernel/classes/updatesql/UpdateSqlStorageEngineTest.php
 a5071ba15e0125de3db0798ef7e444ea  tests/tests/kernel/classes/upgrade/expAutoloadOwnVendorFirstTest.php
 01d22171590d540b9ab561500fcc0037  tests/tests/kernel/classes/upgrade/expUpgradeActiveExtensionTablesTest.php
 45af94ebd995ddb3435b382aab9ebf6f  tests/tests/kernel/classes/upgrade/expUpgradeApplyResultTest.php
+f1b3a5d469a4da8ab0575f282a792332  tests/tests/kernel/classes/upgrade/expUpgradeBackupSQLiteTest.php
 7c60f00ddbc80e4b62b1d89f32941336  tests/tests/kernel/classes/upgrade/expUpgradeCaptionTest.php
 e0dec99dd4944eec1ad6c2b83a0453b4  tests/tests/kernel/classes/upgrade/expUpgradeCommandContractTest.php
 6cb8de81e320beb570bd2ab0c5b8c1ff  tests/tests/kernel/classes/upgrade/expUpgradeKernelTablesTest.php
@@ -37019,6 +37021,7 @@ e813e4ea19131ec4026b6088cbc606fa  tests/tests/lib/ezdb/eZPostgreSQLDBReconnectOn
 ec6975d166e93c71e5c6961ce14bc2fa  tests/tests/lib/ezdb/eZSQLite3BackgroundWriterHandoffTest.php
 3ae660be97d7e33a079390cb937e8362  tests/tests/lib/ezdb/eZSQLite3BusyWaitTest.php
 ad3418dd641a079e096f7aef2fedd9b9  tests/tests/lib/ezdb/eZSQLite3DBQueryCountTest.php
+f3fd143c162a7968d8648d9ac2b13482  tests/tests/lib/ezdb/eZSQLite3DriverCorrectionsTest.php
 d476e3cadea167ea3e579f7d7430c611  tests/tests/lib/ezdb/eZSQLite3FailedQueryLogTest.php
 da8770030ee9584b34606faacac33136  tests/tests/lib/ezdb/eZSQLite3InsertOrReplaceTest.php
 ead60e78c1e2820bc8a3eba00ce5fc70  tests/tests/lib/ezdb/eZSQLite3JoinedUpdateTest.php
@@ -37068,7 +37071,7 @@ e42771f7caf0b2d0c616f2164ac332bc  tests/tests/lib/ezdb/mongodb/expMongoDBColumnA
 33d7172758c69752504ca3d86f769396  tests/tests/lib/ezdb/mongodb/expMongoDBDeclaredDefaultTest.php
 ffb2e96684d7f3e0f4fb2a262d6ccb38  tests/tests/lib/ezdb/mongodb/expMongoDBEscapeStringTest.php
 5653ca7f0fab780a9b6a48dd07b1d3f7  tests/tests/lib/ezdb/mongodb/expMongoDBIntegrationTest.php
-13cfe787b8dad2b9dcb43e3664f54ea6  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
+86eb9282c663309131f1f788f6e47066  tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php
 5d1c51e9506b26185fe6696cb48ed7da  tests/tests/lib/ezdb/mongodb/expMongoDBWhereTextTest.php
 9a4e008fa2d99603d2f0fd1805c9bd0e  tests/tests/lib/ezdb/mongodb/expStaticStatusMongoDBTest.php
 9f0de1d8ffad17d1c48d5f1a403cff83  tests/tests/lib/ezdb/mongodb/sevenxMongoDBAdapterTest.php
