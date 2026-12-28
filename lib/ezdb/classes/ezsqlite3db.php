@@ -2150,7 +2150,7 @@ class eZSQLite3DB extends eZDBInterface
         if ( $this->IsConnected )
         {
             $sql = "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name";
-            $results = $this->arrayQuery( $sql );
+            $results = $this->arrayQuery( $sql ) ?: array();
 
             foreach ( $results as $entry )
             {

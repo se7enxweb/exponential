@@ -8,10 +8,13 @@
   the database uses. Without leftovers it is the same place as before. When a language can be removed has not changed.
 - Fixed: Two administrators who add a language at the same moment never get the same place, on any database. The one who
   comes second gets the next place, or the message to try again.
+- Fixed: Removing a version never removes the whole object because the database did not answer the question how many
+  versions are left.
 
 ### Added
 
 - Added: `./console exp:language:purge-leftovers` lists what removed content languages left behind, by table; with
   `--apply` it makes a backup and removes it. When only places with leftovers are free, no language is added, and Setup > Languages, the
-  translation service and the migrations say why, with the tables, the number of rows and this command.
+  translation service and the migrations say why, with the tables, the number of rows and this command. The command ends
+  at the first read or write that fails and says what was done until then.
 - Added: `eZContentLanguage::addLanguageError()`, the reason why the last `addLanguage()` returned false.

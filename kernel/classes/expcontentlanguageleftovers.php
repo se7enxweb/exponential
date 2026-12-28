@@ -17,6 +17,10 @@
  *   masks are removed. A main language that is gone becomes a language the entry has.
  * - What exists in removed languages only (an object, class, state, state group or tag) stays as it is and is reported:
  *   it needs a decision, and nothing here deletes content.
+ * - A version whose object does not exist any more, in removed languages only, is removed and counted apart: nothing can
+ *   show or translate it.
+ *
+ * What is to stay is found out by reading, so a read or write that fails ends the run (the entry 'error' of the result).
  *
  * Without $apply nothing is written; the result is the same list.
  *
@@ -55,41 +59,63 @@ class expContentLanguageLeftovers
      * @param bool $apply false: only list
      * @param eZDBInterface|null $db
      * @return array array( 'leftovers' => bit => table => rows (before), 'changes' => text => number, 'kept' => string[],
-     *                      'objects' => object id => number of versions and drafts it loses )
+     *                      'objects' => object id => number of versions and drafts it loses,
+     *                      'error' => null, or why the run ended early; the others then say what was done until then )
      */
     public static function purge( $apply, $db = null )
     {
         $db = $db ?: eZDB::instance();
-        $languageIDs = array_keys( eZContentLanguage::fetchList( true ) );
-        if ( !$languageIDs )
-            throw new RuntimeException( 'the content languages could not be read' );
-        $places = new expContentLanguagePlaces( $db );
-        $leftovers = $places->leftovers( $languageIDs );
         $purge = new self( $db, $apply );
-        foreach ( array_keys( $leftovers ) as $bit )
-            $purge->gone |= $bit;
-        if ( $leftovers )
+        $leftovers = array();
+        $error = null;
+        // An error in a transaction ends the script otherwise, and nobody learns what was done until then
+        $handling = $db instanceof eZDBInterface ? expAuditIndexSchema::errorHandling( $db ) : null;
+        if ( $handling !== null )
+            $db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
+        try
         {
-            $purge->versions();
-            $purge->attributes();
-            $purge->names( 'ezcontentobject_name', 'language_id', array( 'contentobject_id', 'content_version', 'content_translation' ), 'contentobject_id', $purge->keptObjects, 'names of objects removed' );
-            $purge->entries( 'ezcontentobject', 'language_mask', 'initial_language_id', 'object', array(), array_keys( $purge->keptObjects ) );
-            $purge->entries( 'ezcontentclass', 'language_mask', 'initial_language_id', 'class', array( 'ezcontentclass_name' => array( 'language_id', 'contentclass_id' ) ) );
-            $purge->entries( 'ezcobj_state_group', 'language_mask', 'default_language_id', 'state group', array( 'ezcobj_state_group_language' => array( 'real_language_id', 'contentobject_state_group_id' ) ) );
-            $purge->entries( 'ezcobj_state', 'language_mask', 'default_language_id', 'state', array( 'ezcobj_state_language' => array( 'language_id', 'contentobject_state_id' ) ) );
-            $tables = $places->tables();
-            if ( in_array( 'eztags', $tables, true ) && in_array( 'eztags_keyword', $tables, true ) )
-                $purge->entries( 'eztags', 'language_mask', 'main_language_id', 'tag', array( 'eztags_keyword' => array( 'language_id', 'keyword_id' ) ) );
-            if ( in_array( 'ezcontentclass_attribute_ml', $tables, true ) )
-                $purge->names( 'ezcontentclass_attribute_ml', 'language_id', array( 'contentclass_attribute_id', 'version', 'language_id' ), 'contentclass_attribute_id', array(), 'names of class attributes removed' );
-            $purge->aliases();
-            if ( $apply )
-            {
-                eZContentObject::clearCache();
-                eZContentCacheManager::clearAllContentCache();
-            }
+            $languageIDs = array_keys( eZContentLanguage::fetchList( true ) );
+            if ( !$languageIDs )
+                throw new RuntimeException( 'the content languages could not be read' );
+            $places = new expContentLanguagePlaces( $db );
+            $leftovers = $places->leftovers( $languageIDs );
+            foreach ( array_keys( $leftovers ) as $bit )
+                $purge->gone |= $bit;
+            if ( $leftovers )
+                $purge->all( $places->tables() );
         }
-        return array( 'leftovers' => $leftovers, 'changes' => $purge->changes, 'kept' => $purge->kept, 'objects' => $purge->objects );
+        catch ( Throwable $e )
+        {
+            $error = $e->getMessage() !== '' ? $e->getMessage() : get_class( $e );
+        }
+        finally
+        {
+            if ( $handling !== null )
+                $db->setErrorHandling( $handling );
+        }
+        if ( $apply && $purge->changes )
+        {
+            eZContentObject::clearCache();
+            eZContentCacheManager::clearAllContentCache();
+        }
+        return array( 'leftovers' => $leftovers, 'changes' => $purge->changes, 'kept' => $purge->kept, 'objects' => $purge->objects, 'error' => $error );
+    }
+
+    /** @param string[] $tables the tables with languages this database has */
+    private function all( array $tables )
+    {
+        $this->versions();
+        $this->attributes();
+        $this->names( 'ezcontentobject_name', 'language_id', array( 'contentobject_id', 'content_version', 'content_translation' ), 'contentobject_id', $this->keptObjects, 'names of objects removed' );
+        $this->entries( 'ezcontentobject', 'language_mask', 'initial_language_id', 'object', array(), array_keys( $this->keptObjects ) );
+        $this->entries( 'ezcontentclass', 'language_mask', 'initial_language_id', 'class', array( 'ezcontentclass_name' => array( 'language_id', 'contentclass_id' ) ) );
+        $this->entries( 'ezcobj_state_group', 'language_mask', 'default_language_id', 'state group', array( 'ezcobj_state_group_language' => array( 'real_language_id', 'contentobject_state_group_id' ) ) );
+        $this->entries( 'ezcobj_state', 'language_mask', 'default_language_id', 'state', array( 'ezcobj_state_language' => array( 'language_id', 'contentobject_state_id' ) ) );
+        if ( in_array( 'eztags', $tables, true ) && in_array( 'eztags_keyword', $tables, true ) )
+            $this->entries( 'eztags', 'language_mask', 'main_language_id', 'tag', array( 'eztags_keyword' => array( 'language_id', 'keyword_id' ) ) );
+        if ( in_array( 'ezcontentclass_attribute_ml', $tables, true ) )
+            $this->names( 'ezcontentclass_attribute_ml', 'language_id', array( 'contentclass_attribute_id', 'version', 'language_id' ), 'contentclass_attribute_id', array(), 'names of class attributes removed' );
+        $this->aliases();
     }
 
     /** Versions: removed when they have no other language, else without the translation. */
@@ -104,7 +130,12 @@ class expContentLanguageLeftovers
             $version = (int)$row['version'];
             $keep = (int)$row['language_mask'] & ~$this->gone;
             $object = $this->row( 'ezcontentobject', array( 'id' => $objectID ), array( 'id', 'current_version', 'initial_language_id' ) );
-            if ( ( $keep & ~1 ) === 0 && $object )
+            if ( ( $keep & ~1 ) === 0 && $object === null )
+            {
+                $this->change( 'versions without an object removed', function () use ( $row ) { $this->removeVersion( $row ); } );
+                continue;
+            }
+            if ( ( $keep & ~1 ) === 0 )
             {
                 if ( !isset( $remaining[$objectID] ) )
                     $remaining[$objectID] = count( $this->rows( 'ezcontentobject_version', array( 'contentobject_id' => $objectID ), array( 'id' ) ) );
@@ -114,13 +145,9 @@ class expContentLanguageLeftovers
                     $this->kept[] = "object $objectID, version $version, exists in a removed language only";
                     continue;
                 }
+                $this->change( 'versions and drafts removed', function () use ( $row ) { $this->removeVersion( $row ); } );
                 $remaining[$objectID]--;
                 $this->objects[$objectID] = ( isset( $this->objects[$objectID] ) ? $this->objects[$objectID] : 0 ) + 1;
-                $this->change( 'versions and drafts removed', function () use ( $objectID, $version ) {
-                    $object = eZContentObjectVersion::fetchVersion( $version, $objectID );
-                    if ( $object )
-                        $object->removeThis();
-                } );
                 continue;
             }
             $set = array( 'language_mask' => $keep );
@@ -130,6 +157,16 @@ class expContentLanguageLeftovers
                 $this->update( 'ezcontentobject_version', $set, array( 'id' => (int)$row['id'] ) );
             } );
         }
+    }
+
+    /** Removes a version with all that belongs to it, and looks whether it is gone. */
+    private function removeVersion( array $row )
+    {
+        $version = eZContentObjectVersion::fetchVersion( (int)$row['version'], (int)$row['contentobject_id'] );
+        if ( $version )
+            $version->removeThis();
+        if ( $this->row( 'ezcontentobject_version', array( 'id' => (int)$row['id'] ), array( 'id' ) ) )
+            throw new RuntimeException( 'version ' . (int)$row['version'] . ' of object ' . (int)$row['contentobject_id'] . ' could not be removed' );
     }
 
     /** The attributes of the removed languages, through their datatypes (files and images go with them). */
@@ -144,6 +181,9 @@ class expContentLanguageLeftovers
                 $attribute = eZPersistentObject::fetchObject( eZContentObjectAttribute::definition(), null, $key );
                 if ( $attribute )
                     $attribute->removeThis( $key['id'], $key['version'] );
+                // its files would stay behind
+                else if ( $this->row( 'ezcontentobject_attribute', $key, array( 'id' ) ) )
+                    throw new RuntimeException( "attribute {$key['id']}, version {$key['version']}, could not be read" );
                 // of a datatype that is not installed any more
                 $this->delete( 'ezcontentobject_attribute', $key );
             } );
@@ -215,36 +255,42 @@ class expContentLanguageLeftovers
         return $mask & -$mask;
     }
 
-    /** Counts a change, and makes it with --apply, each in a transaction of its own. */
+    /**
+     * Counts a change; with --apply after it is made, each in a transaction of its own.
+     *
+     * @throws RuntimeException when it could not be written
+     */
     private function change( $text, callable $write )
     {
+        if ( $this->apply )
+        {
+            $mongo = $this->db->databaseName() === 'mongo';
+            if ( $mongo )
+                $this->db->setError();
+            $this->db->begin();
+            try
+            {
+                $write();
+                // MongoDB has no transaction that a failed statement makes invalid; what the kernel calls did leaves its error
+                if ( $mongo && $this->db->ErrorMessage !== '' )
+                    throw new RuntimeException( $this->db->ErrorMessage );
+            }
+            catch ( Throwable $e )
+            {
+                if ( $this->db->transactionCounter() > 0 )
+                    $this->db->rollback();
+                throw $e;
+            }
+            if ( $this->db->commit() === false )
+                throw new RuntimeException( "a change could not be written ($text)" );
+        }
         $this->changes[$text] = ( isset( $this->changes[$text] ) ? $this->changes[$text] : 0 ) + 1;
-        if ( !$this->apply )
-            return;
-        $this->db->begin();
-        try
-        {
-            $write();
-        }
-        catch ( Throwable $e )
-        {
-            if ( $this->db->transactionCounter() > 0 )
-                $this->db->rollback();
-            throw $e;
-        }
-        $this->db->commit();
     }
 
     /** The rows whose column has the bit of a removed language, by their values. */
     private function find( $table, $column, array $fields )
     {
-        if ( $this->db->databaseName() === 'mongo' )
-            $rows = $this->db->aggregate( $table, array( array( '$match' => array( $column => array( '$bitsAnySet' => $this->gone ) ) ),
-                                                         array( '$project' => array( '_id' => 0 ) + array_fill_keys( $fields, 1 ) ) ) );
-        else
-            $rows = $this->db->arrayQuery( 'SELECT ' . implode( ', ', $fields ) . " FROM $table WHERE " . $this->db->bitAnd( $column, $this->gone ) . ' > 0', array(), eZDBInterface::SERVER_MASTER );
-        if ( !is_array( $rows ) )
-            throw new RuntimeException( "$table.$column could not be read" );
+        $rows = $this->read( $table, $fields, $this->db->bitAnd( $column, $this->gone ) . ' > 0', array( $column => array( '$bitsAnySet' => $this->gone ) ) );
         $found = array();
         foreach ( $rows as $row )
         {
@@ -256,13 +302,42 @@ class expContentLanguageLeftovers
         return $found;
     }
 
-    private function rows( $table, array $where, array $fields )
+    /**
+     * The one way this class reads. A failed read is never an empty result.
+     *
+     * @param string $table
+     * @param string[] $fields
+     * @param string $where for SQL
+     * @param array $match for MongoDB
+     * @throws RuntimeException when the table cannot be read
+     * @return array
+     */
+    private function read( $table, array $fields, $where, array $match )
     {
+        $error = '';
         if ( $this->db->databaseName() === 'mongo' )
-            return (array)$this->db->aggregate( $table, array( array( '$match' => $where ), array( '$project' => array( '_id' => 0 ) + array_fill_keys( $fields, 1 ) ) ) );
-        return (array)$this->db->arrayQuery( 'SELECT ' . implode( ', ', $fields ) . " FROM $table WHERE " . $this->where( $where ), array(), eZDBInterface::SERVER_MASTER );
+        {
+            // aggregate() gives an empty array for an error, and leaves its message
+            $before = $this->db->ErrorMessage;
+            $this->db->setError();
+            $rows = $this->db->aggregate( $table, array( array( '$match' => $match ), array( '$project' => array( '_id' => 0 ) + array_fill_keys( $fields, 1 ) ) ) );
+            $error = $this->db->ErrorMessage;
+            if ( $error === '' )
+                $this->db->ErrorMessage = $before;
+        }
+        else
+            $rows = $this->db->arrayQuery( 'SELECT ' . implode( ', ', $fields ) . " FROM $table WHERE $where", array(), eZDBInterface::SERVER_MASTER );
+        if ( !is_array( $rows ) || $error !== '' )
+            throw new RuntimeException( "$table could not be read" . ( $error !== '' ? ": $error" : '' ) );
+        return $rows;
     }
 
+    private function rows( $table, array $where, array $fields )
+    {
+        return $this->read( $table, $fields, $this->where( $where ), self::typed( $where ) );
+    }
+
+    /** @return array|null null: there is no such row */
     private function row( $table, array $where, array $fields )
     {
         $rows = $this->rows( $table, $where, $fields );
@@ -271,19 +346,21 @@ class expContentLanguageLeftovers
 
     private function update( $table, array $set, array $where )
     {
-        if ( $this->db->databaseName() === 'mongo' )
-            return $this->db->mongoUpdateMany( $table, self::typed( $where ), array( '$set' => $set ) );
         $columns = array();
         foreach ( $set as $column => $value )
             $columns[] = $column . ' = ' . (int)$value;
-        return $this->db->query( "UPDATE $table SET " . implode( ', ', $columns ) . ' WHERE ' . $this->where( $where ) );
+        $done = $this->db->databaseName() === 'mongo' ? $this->db->mongoUpdateMany( $table, self::typed( $where ), array( '$set' => $set ) )
+                                                      : $this->db->query( "UPDATE $table SET " . implode( ', ', $columns ) . ' WHERE ' . $this->where( $where ) );
+        if ( $done === false )
+            throw new RuntimeException( "$table could not be changed" );
     }
 
     private function delete( $table, array $where )
     {
-        if ( $this->db->databaseName() === 'mongo' )
-            return $this->db->deleteWhere( $table, self::typed( $where ) );
-        return $this->db->query( "DELETE FROM $table WHERE " . $this->where( $where ) );
+        $done = $this->db->databaseName() === 'mongo' ? $this->db->deleteWhere( $table, self::typed( $where ) )
+                                                      : $this->db->query( "DELETE FROM $table WHERE " . $this->where( $where ) );
+        if ( $done === false )
+            throw new RuntimeException( "rows of $table could not be removed" );
     }
 
     private static function isText( $column )
