@@ -11,7 +11,7 @@
  * The backup exp:upgrade makes before its first write, and exp:upgrade:backup makes on its own: one directory
  * var/backup/upgrade/<YYYYmmdd-HHMMSS>/ with
  *
- *   database.sqlite   SQLite: VACUUM INTO (a consistent copy while the site runs), the file copied as a fallback
+ *   database.sqlite   SQLite: VACUUM INTO (a consistent copy while the site runs), SQLite's backup function as a fallback
  *   database.sql      MySQL/MariaDB (mysqldump --single-transaction) and PostgreSQL (pg_dump)
  *   mongodb/          MongoDB (mongodump)
  *   settings/override a copy of the installation's settings overrides
@@ -127,29 +127,81 @@ class expUpgradeBackup
     {
         $file = $target . '/database.sqlite';
         $quoted = "'" . str_replace( "'", "''", $file ) . "'";
+        if ( file_exists( $file ) )
+        {
+            $result['messages'][] = "cannot copy the SQLite database: $file exists already";
+            return false;
+        }
         $before = expAuditIndexSchema::errorHandling( $db );
         $db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
         try
         {
-            $db->query( "VACUUM INTO $quoted" );
+            // outside a transaction a failed statement is false, inside one it is an exception
+            $reason = $db->query( "VACUUM INTO $quoted" ) ? '' : (string)$db->errorMessage();
+            $done = $reason === '' && is_file( $file );
         }
         catch ( Throwable $e )
         {
+            $done = false;
+            $reason = $e->getMessage();
+        }
+        $db->setErrorHandling( $before );
+        if ( !$done )
+        {
+            if ( is_file( $file ) )   // what a full disk left of it
+                unlink( $file );
             $source = eZSQLite3DB::filePath( (string)$db->DB );
             if ( !eZDir::isAbsolutePath( $source ) )
                 $source = rtrim( eZSys::rootDir(), '/' ) . '/' . $source;
-            if ( !is_file( $source ) || !copy( $source, $file ) )
+            $failed = self::sqliteCopy( $source, $file );
+            if ( $failed !== '' )
             {
-                $result['messages'][] = 'cannot copy the SQLite database: ' . $e->getMessage();
-                $db->setErrorHandling( $before );
+                if ( is_file( $file ) )
+                    unlink( $file );
+                $result['messages'][] = "cannot copy the SQLite database: $reason; $failed";
                 return false;
             }
-            $result['messages'][] = 'VACUUM INTO is not supported by this SQLite; the file was copied';
+            $result['messages'][] = "VACUUM INTO did not work ($reason); the database was copied with SQLite's backup function";
         }
-        $db->setErrorHandling( $before );
         @chmod( $file, eZFile::fileMode( 0600 ) );
         $result['files'][] = 'database.sqlite';
         return is_file( $file ) && filesize( $file ) > 0;
+    }
+
+    /**
+     * Copies a SQLite database with SQLite's own backup function and checks the copy. A copy of the file alone would
+     * miss every transaction that is still in <file>-wal.
+     *
+     * @param string $source
+     * @param string $target a file that is not there yet
+     * @return string '' or why it did not work
+     */
+    protected static function sqliteCopy( $source, $target )
+    {
+        if ( !is_file( $source ) )
+            return 'the database file was not found';
+        $from = $to = null;
+        try
+        {
+            $from = new SQLite3( $source, SQLITE3_OPEN_READWRITE );
+            $from->busyTimeout( 30000 );
+            $to = new SQLite3( $target );
+            if ( !@$from->backup( $to ) )
+                return 'backup: ' . ( $to->lastErrorCode() ? $to->lastErrorMsg() : $from->lastErrorMsg() );
+            $check = @$to->querySingle( 'PRAGMA quick_check(1)' );
+            return $check === 'ok' ? '' : 'the copy is damaged: ' . ( is_string( $check ) ? $check : $to->lastErrorMsg() );
+        }
+        catch ( Throwable $e )
+        {
+            return $e->getMessage();
+        }
+        finally
+        {
+            if ( $to )
+                $to->close();
+            if ( $from )
+                $from->close();
+        }
     }
 
     protected static function mysql( $db, $target, array &$result )
