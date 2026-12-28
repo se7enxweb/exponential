@@ -243,4 +243,85 @@ class expExtraLanguage extends eZContentLanguage
             throw new RuntimeException( "$table could not be read$error" );
         return $rows;
     }
+
+    /**
+     * Makes these the rows of one thing in its table of translations; only what differs is written. Belongs into the
+     * transaction of the caller.
+     *
+     * @param string $table one of TABLES
+     * @param int[] $where column => value, the key without the language
+     * @param array $rows id of the language => column => text, each row with the same columns
+     * @throws RuntimeException when the table cannot be read or written
+     */
+    public static function replaceRows( $table, array $where, array $rows )
+    {
+        eZContentLanguage::requireCompleteList();
+        if ( !eZContentLanguage::extraIDs() )
+            return;
+        $db = eZDB::instance();
+        $old = array();
+        foreach ( self::rows( $table, "SELECT * FROM $table WHERE " . self::whereSQL( $where ),
+                              array( array( '$match' => $where ), array( '$project' => array( '_id' => 0 ) ) ) ) as $row )
+            $old[(int)$row['language_id']] = $row;
+        foreach ( array_keys( array_diff_key( $old, $rows ) ) as $languageID )
+            self::deleteRows( $table, $where + array( 'language_id' => $languageID ) );
+        foreach ( $rows as $languageID => $row )
+        {
+            $row = array_map( 'strval', $row );
+            if ( isset( $old[$languageID] ) && !array_diff_assoc( $row, array_map( 'strval', $old[$languageID] ) ) )
+                continue;
+            $key = $where + array( 'language_id' => (int)$languageID );
+            if ( $db->databaseName() === 'mongo' )
+                $done = $db->upsert( $table, $key, $key + $row );
+            else
+            {
+                $values = array();
+                foreach ( $row as $column => $text )
+                    // a long text is a parameter where a statement cannot hold it (Oracle)
+                    $values[$column] = $db->bindingType() != eZDBInterface::BINDING_NO && strlen( $text ) > 2000
+                        ? $db->bindVariable( $text, array( 'name' => $column, 'datatype' => 'text' ) ) : "'" . $db->escapeString( $text ) . "'";
+                if ( isset( $old[$languageID] ) )
+                {
+                    $set = array();
+                    foreach ( $values as $column => $value )
+                        $set[] = "$column = $value";
+                    $done = $db->query( "UPDATE $table SET " . implode( ', ', $set ) . ' WHERE ' . self::whereSQL( $key ) );
+                }
+                else
+                    $done = $db->query( "INSERT INTO $table ( " . implode( ', ', array_keys( $key + $values ) ) . ' ) VALUES ( ' . implode( ', ', $key + $values ) . ' )' );
+            }
+            if ( $done === false )
+                throw new RuntimeException( "$table: the language $languageID of " . self::whereSQL( $where ) . ' could not be saved' );
+        }
+    }
+
+    /**
+     * Removes the rows of one thing from its table of translations.
+     *
+     * @param string $table one of TABLES
+     * @param int[] $where column => value
+     * @throws RuntimeException when they cannot be removed
+     */
+    public static function removeRows( $table, array $where )
+    {
+        eZContentLanguage::requireCompleteList();
+        if ( eZContentLanguage::extraIDs() )
+            self::deleteRows( $table, $where );
+    }
+
+    private static function deleteRows( $table, array $where )
+    {
+        $db = eZDB::instance();
+        $done = $db->databaseName() === 'mongo' ? $db->deleteWhere( $table, $where ) : $db->query( "DELETE FROM $table WHERE " . self::whereSQL( $where ) );
+        if ( $done === false )
+            throw new RuntimeException( "$table: " . self::whereSQL( $where ) . ' could not be removed' );
+    }
+
+    private static function whereSQL( array $where )
+    {
+        $terms = array();
+        foreach ( $where as $column => $value )
+            $terms[] = "$column = " . (int)$value;
+        return implode( ' AND ', $terms );
+    }
 }

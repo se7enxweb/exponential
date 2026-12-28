@@ -2576,6 +2576,7 @@ return array(
       'expWebDAVEntryScript'                                         => 'kernel/private/classes/webdav/expwebdaventryscript.php',
       'expWebDAVPathFactory'                                         => 'kernel/private/classes/webdav/expwebdavpathfactory.php',
       'expWebsiteSidebarMigration'                                   => 'kernel/classes/expwebsitesidebarmigration.php',
+      'expStateTranslation'                                          => 'kernel/classes/expstatetranslation.php',
       'expWorkflowEventLanguages'                                    => 'kernel/classes/expworkfloweventlanguages.php',
       'expWorkflowEventWizard'                                       => 'kernel/setup/expworkfloweventwizard.php',
       'expXpandDB'                                                   => 'lib/ezdb/classes/expxpanddb.php',

@@ -84,7 +84,7 @@ class expWorkflowStateSync
         }
 
         $result = array( 'group' => $groupIdentifier, 'created_group' => false, 'created_states' => array() );
-        $language = eZContentLanguage::topPriorityLanguage();
+        $language = eZContentLanguage::topPriorityMainLanguage();
         $locale = $language instanceof eZContentLanguage ? $language->attribute( 'locale' ) : 'eng-GB';
 
         // A named group that does not exist yet is created like wf_<identifier>.

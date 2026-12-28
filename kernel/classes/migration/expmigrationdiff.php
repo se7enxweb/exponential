@@ -292,6 +292,10 @@ class expMigrationDiff
         foreach ( $query( 'SELECT contentobject_state_group_id, name, description FROM ezcobj_state_group_language' ) as $row )
             if ( isset( $groups[(int)$row['contentobject_state_group_id']] ) )
                 $groups[(int)$row['contentobject_state_group_id']]['names'][] = $row['name'] . "\n" . $row['description'];
+        $extra = self::extraLanguageRows( $query, 'SELECT owner_type, owner_id, name, description FROM exp_state_translation' );
+        foreach ( $extra as $row )
+            if ( (int)$row['owner_type'] === expStateTranslation::GROUP && isset( $groups[(int)$row['owner_id']] ) )
+                $groups[(int)$row['owner_id']]['names'][] = $row['name'] . "\n" . $row['description'];
         $states = array();
         foreach ( $query( 'SELECT id, group_id, identifier, priority FROM ezcobj_state' ) as $row )
             if ( isset( $groups[(int)$row['group_id']] ) )
@@ -299,6 +303,9 @@ class expMigrationDiff
         foreach ( $query( 'SELECT contentobject_state_id, name, description FROM ezcobj_state_language' ) as $row )
             if ( isset( $states[(int)$row['contentobject_state_id']] ) )
                 $states[(int)$row['contentobject_state_id']]['names'][] = $row['name'] . "\n" . $row['description'];
+        foreach ( $extra as $row )
+            if ( (int)$row['owner_type'] === expStateTranslation::STATE && isset( $states[(int)$row['owner_id']] ) )
+                $states[(int)$row['owner_id']]['names'][] = $row['name'] . "\n" . $row['description'];
         foreach ( $states as $state )
         {
             sort( $state['names'] );
@@ -318,10 +325,16 @@ class expMigrationDiff
     protected static function languages( $query )
     {
         $out = array();
-        foreach ( $query( 'SELECT locale, name FROM ezcontent_language' ) as $row )
+        foreach ( array_merge( $query( 'SELECT locale, name FROM ezcontent_language' ), self::extraLanguageRows( $query, 'SELECT locale, name FROM exp_language' ) ) as $row )
             $out[(string)$row['locale']] = self::hash( (string)$row['name'] );
         ksort( $out );
         return $out;
+    }
+
+    /** The rows of a table of the languages without a bit (expExtraLanguage); a database that does not use them may lack it. */
+    protected static function extraLanguageRows( $query, $sql )
+    {
+        return $query( "SELECT value FROM ezsite_data WHERE name = 'exp-extra-languages'" ) ? $query( $sql ) : array();
     }
 
     /**

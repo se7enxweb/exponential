@@ -22,6 +22,9 @@
  *  XC-16  approval limited to languages: a draft in an extra language is one in that language, not in the main one
  *  XC-17  the same for the multiplexer, whose event has classes and languages in one column
  *  XC-18  the form of both events: what is chosen is stored, shown again and kept
+ *  XC-19  object states and their groups: names in extra languages, stored, shown, changed and removed
+ *  XC-20  their main language has a bit
+ *  XC-21  without extra languages their table is not asked
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -739,6 +742,140 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 2, array( 'por-PT', 'gsw-CH' ) ), expWorkflowEventLanguages::split( array( '2', '2147483648', (string)$swiss ) ) );
     }
 
+    /** @return eZContentObjectStateGroup|eZContentObjectState as it is after reading it again */
+    private function named( $item, array $names, $main = 'eng-US' )
+    {
+        $item->setAttribute( 'default_language_id', (int)eZContentLanguage::idByLocale( $main ) );
+        $item->allTranslations();
+        foreach ( $names as $code => $name )
+        {
+            $item->translationByLocale( $code )->setAttribute( 'name', $name );
+            $item->translationByLocale( $code )->setAttribute( 'description', $name === '' ? '' : "About $name" );
+        }
+        $messages = array();
+        $this->assertTrue( $item->isValid( $messages ), implode( ' ', $messages ) );
+        $item->store();
+        return $item instanceof eZContentObjectState ? eZContentObjectState::fetchById( $item->attribute( 'id' ) ) : eZContentObjectStateGroup::fetchById( $item->attribute( 'id' ) );
+    }
+
+    private function names( $item )
+    {
+        $names = array();
+        foreach ( $item->allTranslations() as $translation )
+            if ( $translation->hasData() )
+                $names[$translation->language()->attribute( 'locale' )] = $translation->attribute( 'name' );
+        ksort( $names );
+        return $names;
+    }
+
+    /** XC-19 */
+    public function testObjectStates()
+    {
+        $this->site( array( 'gsw-CH', 'ger-DE', 'eng-US' ) );
+        $swiss = (int)eZContentLanguage::idByLocale( 'gsw-CH' );
+        $group = $this->named( new eZContentObjectStateGroup( array( 'identifier' => 'review' ) ), array( 'eng-US' => 'Review', 'gsw-CH' => 'Prüefig', 'ita-IT' => 'Revisione' ) );
+        $first = $this->named( $group->newState( 'open' ), array( 'eng-US' => 'Open', 'ger-DE' => 'Offen' ) );
+        $second = $this->named( $group->newState( 'done' ), array( 'eng-US' => 'Done', 'ger-DE' => 'Fertig', 'gsw-CH' => "Fertig 'gsw'" ) );
+
+        $this->assertSame( 'Prüefig', $group->currentTranslation()->attribute( 'name' ) );
+        $this->assertSame( $swiss, (int)$group->currentTranslation()->realLanguageID() );
+        $this->assertSame( 'gsw-CH', $group->currentTranslation()->language()->attribute( 'locale' ) );
+        $this->assertSame( 'About Prüefig', $group->currentTranslation()->attribute( 'description' ) );
+        $this->assertSame( array( 'gsw-CH', 'eng-US' ), $group->availableLanguages() );
+        $this->assertSame( array( 'eng-US' => 'Review', 'gsw-CH' => 'Prüefig', 'ita-IT' => 'Revisione' ), $this->names( $group ) );
+        $this->assertSame( 3, (int)$group->attribute( 'language_mask' ) );
+        $names = function () use ( $group ) {
+            $names = array();
+            foreach ( $group->states( true ) as $state )
+                $names[$state->attribute( 'identifier' )] = $state->currentTranslation()->attribute( 'name' );
+            return $names;
+        };
+        $this->assertSame( array( 'open' => 'Offen', 'done' => "Fertig 'gsw'" ), $names() );
+        $this->assertSame( array( 'gsw-CH', 'ger-DE', 'eng-US' ), $second->availableLanguages() );
+        $this->assertTrue( $second->setCurrentLanguage( 'gsw-CH' ) );
+        $this->assertCount( count( eZContentLanguage::fetchList() ), $second->allTranslations() );
+
+        // the order of the siteaccess decides, and one without extra languages sees none
+        $this->site( array( 'ita-IT', 'ger-DE', 'gsw-CH', 'eng-US' ) );
+        $this->assertSame( array( 'open' => 'Offen', 'done' => 'Fertig' ), $names() );
+        $this->assertSame( 'Revisione', eZContentObjectStateGroup::fetchByIdentifier( 'review' )->currentTranslation()->attribute( 'name' ) );
+        $this->site( array( 'fre-FR' ) );
+        $this->assertSame( array( 'open' => 'Open', 'done' => 'Done' ), $names() );
+        $this->site( array( 'gsw-CH', 'eng-US' ) );
+        $this->assertSame( array( 'open' => 'Open', 'done' => "Fertig 'gsw'" ), $names() );
+
+        // changed and emptied
+        $second = $this->named( $second, array( 'gsw-CH' => 'Gmacht' ) );
+        $this->assertSame( array( 'eng-US' => 'Done', 'ger-DE' => 'Fertig', 'gsw-CH' => 'Gmacht' ), $this->names( $second ) );
+        $this->db->log = array();
+        $this->named( $second, array() );
+        $this->assertSame( array(), array_values( preg_grep( '/(INSERT|UPDATE|DELETE).*exp_state_translation/s', $this->db->log ) ), 'nothing changed, nothing is written' );
+        $second = $this->named( $second, array( 'gsw-CH' => '' ) );
+        $this->assertSame( array( 'eng-US' => 'Done', 'ger-DE' => 'Fertig' ), $this->names( $second ) );
+        $this->assertSame( array(), $this->db->arrayQuery( 'SELECT * FROM ezcobj_state_language WHERE language_id > 1000000000' ) );
+        $this->assertSame( array(), $this->db->arrayQuery( 'SELECT * FROM ezcobj_state_group_language WHERE real_language_id > 1000000000' ) );
+
+        // a failed read or write is no empty result
+        $this->db->fails = 'FROM exp_state_translation';
+        try
+        {
+            eZContentObjectStateGroup::fetchByIdentifier( 'review' );
+            $this->fail( 'a failed read went unnoticed' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->assertStringContainsString( 'exp_state_translation', $e->getMessage() );
+        }
+        $this->db->fails = '';
+
+        $second = $this->named( $second, array( 'gsw-CH' => 'Gmacht' ) );
+        $snapshot = expMigrationDiff::snapshot( expMigrationDiff::queryOf( $this->db ), array( 'states', 'languages' ) );
+        $this->named( $second, array( 'gsw-CH' => 'Anders' ) );
+        $later = expMigrationDiff::snapshot( expMigrationDiff::queryOf( $this->db ), array( 'states', 'languages' ) );
+        $this->assertNotSame( $snapshot['kinds']['states'], $later['kinds']['states'] );
+        $this->assertArrayHasKey( 'gsw-CH', $snapshot['kinds']['languages'] );
+
+        $group->removeStatesByID( array( $second->attribute( 'id' ) ) );
+        $this->assertSame( array( 2 ), array_map( 'intval', array_column( $this->db->arrayQuery( 'SELECT DISTINCT owner_type FROM exp_state_translation' ), 'owner_type' ) ) );
+        eZContentObjectStateGroup::removeByID( $group->attribute( 'id' ) );
+        $this->assertSame( array(), $this->db->arrayQuery( 'SELECT * FROM exp_state_translation' ) );
+    }
+
+    /** XC-20 */
+    public function testTheMainLanguageOfAStateHasABit()
+    {
+        $swiss = (int)eZContentLanguage::idByLocale( 'gsw-CH' );
+        foreach ( array( 'chosen' => array( $swiss, array( 'eng-US' => 'Review', 'gsw-CH' => 'Prüefig' ) ), 'the only one' => array( 0, array( 'gsw-CH' => 'Prüefig' ) ) ) as $case => $given )
+        {
+            $group = new eZContentObjectStateGroup( array( 'identifier' => 'review', 'default_language_id' => $given[0] ) );
+            foreach ( $given[1] as $code => $name )
+                $group->translationByLocale( $code )->setAttribute( 'name', $name );
+            $messages = array();
+            $this->assertFalse( $group->isValid( $messages ), $case );
+            $this->assertStringContainsString( 'main language', implode( ' ', $messages ), $case );
+            try
+            {
+                $group->store();
+                $this->fail( "$case: stored" );
+            }
+            catch ( InvalidArgumentException $e )
+            {
+                $this->assertStringContainsString( 'gsw-CH', $e->getMessage() );
+            }
+        }
+        $this->assertSame( array(), $this->db->arrayQuery( 'SELECT * FROM ezcobj_state_group' ) );
+        $this->assertSame( 0, $this->db->transactionCounter() );
+        // without a choice it is the first with a bit
+        $group = new eZContentObjectStateGroup( array( 'identifier' => 'review' ) );
+        foreach ( array( 'eng-US' => 'Review', 'gsw-CH' => 'Prüefig' ) as $code => $name )
+        {
+            $group->translationByLocale( $code )->setAttribute( 'name', $name );
+            $group->translationByLocale( $code )->setAttribute( 'description', '' );
+        }
+        $group->store();
+        $this->assertSame( 2, (int)$group->attribute( 'default_language_id' ) );
+    }
+
     /** XC-10 */
     public function testWithoutExtraLanguagesTheTablesAreNotAsked()
     {
@@ -755,6 +892,12 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $german = eZContentLanguage::fetchByLocale( 'ger-DE' );
         $this->assertTrue( $this->withAccess( function () use ( $object, $german ) { return $object->removeTranslation( $german->attribute( 'id' ) ); } ) );
         $this->object( $id )->purge();
+        // XC-21
+        $group = $this->named( new eZContentObjectStateGroup( array( 'identifier' => 'review' ) ), array( 'eng-US' => 'Review', 'ger-DE' => 'Prüfung' ) );
+        $state = $this->named( $group->newState( 'open' ), array( 'eng-US' => 'Open' ) );
+        $this->assertSame( array( 'Prüfung', 'Open' ), array( $group->currentTranslation()->attribute( 'name' ), $state->currentTranslation()->attribute( 'name' ) ) );
+        $this->assertSame( array( 'ger-DE', 'eng-US' ), $group->availableLanguages() );
+        eZContentObjectStateGroup::removeByID( $group->attribute( 'id' ) );
         $this->assertSame( array(), array_values( preg_grep( '/exp_(language|content_translation|class_translation|state_translation|urlalias)|exp-extra/', $this->db->log ) ) );
     }
 

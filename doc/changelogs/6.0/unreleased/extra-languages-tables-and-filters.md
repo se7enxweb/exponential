@@ -13,6 +13,8 @@ Nothing changes on a site: the new tables are empty, and there is no way yet to 
 - Added: `expContentTranslation`, the languages of `exp_language` a version of an object has. Drafts, publishing, copies,
   the removal of translations, versions and objects, and policies limited to languages know them.
 - Added: `expClassTranslation`, the names of classes in these languages, for lists the database sorts by name.
+- Added: `expStateTranslation`, the names and descriptions of object states and their groups in these languages. The main
+  language of a state is always one with a bit. The comparison of `exp:migration:generate` covers them.
 - Added: `expWorkflowEventLanguages`: the approval and multiplexer events can be limited to these languages, and to those
   from bit 31 on, which their column could not hold. A draft in a language without a bit counts as one in that language
   and not as one in the main language of its object. The languages are stored by their code in `data_text5`.
