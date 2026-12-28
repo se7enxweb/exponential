@@ -629,6 +629,22 @@ Einschalten spricht; nur der Befehl zählt die Dateien.
 20 Feldern in 100 Sprachen hat 2.000 Zeilen in jeder Version; behalten Sie weniger Versionen, wenn Inhalte sehr viele
 Sprachen haben.
 
+Gemessen mit 50.000 Objekten auf MariaDB 11.4 und PostgreSQL 16, auf einem ausgelasteten Server mit 4 Prozessorkernen:
+
+| | MariaDB | PostgreSQL |
+|---|---|---|
+| Ein Ordner mit 500 Objekten nach Namen sortiert, Siteaccess mit 2 Sprachen mit Platz | 7 ms | 14 ms |
+| Dasselbe mit 5 weiteren Sprachen ohne Platz | 13 ms | 11 ms |
+| Dasselbe mit 500 weiteren | 55 ms | 73 ms |
+| Alle 50.000 Objekte nach Namen sortiert, 2 Sprachen mit Platz | 0,7 s | 0,09 s |
+| Dasselbe mit 5 weiteren Sprachen ohne Platz | 1,5 s | unter 0,01 s |
+| Dasselbe mit 500 weiteren | 8,1 s | 0,04 s |
+| Ein Objekt mit 500 Übersetzungen öffnen | 3 ms | 8 ms |
+| Ein Objekt mit 500 Übersetzungen und 5 Feldern veröffentlichen | 3,5 s | 5,8 s |
+
+Nennen Sie in `SiteLanguageList` also nur die Sprachen, die ein Siteaccess zeigt; wie viele die Installation hat, spielt
+für seine Listen keine Rolle.
+
 ## Quellen
 
 - [Sprachen](../sprachen.md): jede Locale und jede Übersetzung der Administration, Unterstützungsgrade, Hinzufügen

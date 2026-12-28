@@ -58,3 +58,5 @@ Nothing changes on a site until `./console exp:language:extra enable` switches t
 
 - Fixed: The standard design's forms of the approval and multiplexer events sent the languages under a name nobody read, so
   that a choice there was lost.
+- Fixed: A copy of a PostgreSQL database made with `ezsqldumpschema.php` and `ezsqlinsertschema.php` failed at the first
+  `bigint` column: its default was read as `'0'` with the quotes and written as `DEFAULT ''0''`.
