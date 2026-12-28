@@ -11,6 +11,7 @@
  *        corrects the unique index of an earlier run, runs on an installed database, and can run again
  *  SD-L5 the upgrade step 6.0.15-mongodb-corrections: the index, the counters and the texts of an existing site
  *  SD-L6 an INSERT without an id gets one also where the collection has no index named PRIMARY
+ *  SD-L7 DELETE FROM a table without a WHERE empties it (the cleanup() of the kernel's classes)
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). SD-L4 also needs the MongoDB shell:
  * EXP_TEST_MONGOSH, the command that starts it ("mongosh", "docker exec <container> mongosh"). Everything is written
@@ -116,6 +117,18 @@ class expMongoDBStoredDataLiveTest extends PHPUnit\Framework\TestCase
         $this->assertCount( count( $tables ), $schema );
         $handler = new expMongoSchema( array( 'instance' => $this->db, 'schema' => $schema, 'data' => $data ) );
         $this->assertTrue( $handler->insertSchema( array( 'schema' => true, 'data' => (bool)$data ) ) );
+    }
+
+    /** SD-L7 */
+    public function testADeleteWithoutAWhereEmptiesTheTable()
+    {
+        $this->collection( 'ezsearch_word' )->insertMany( array( array( 'id' => 1, 'word' => 'one' ), array( 'id' => 2, 'word' => 'two' ) ) );
+        $this->assertTrue( $this->db->query( 'DELETE FROM ezsearch_word' ) );
+        $this->assertSame( 0, $this->collection( 'ezsearch_word' )->countDocuments() );
+        // a WHERE that cannot be read still deletes nothing
+        $this->collection( 'ezsearch_word' )->insertOne( array( 'id' => 1, 'word' => 'one' ) );
+        $this->assertFalse( $this->db->query( 'DELETE FROM ezsearch_word WHERE' ) );
+        $this->assertSame( 1, $this->collection( 'ezsearch_word' )->countDocuments() );
     }
 
     /** SD-L1 */

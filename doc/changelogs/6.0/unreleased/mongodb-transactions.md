@@ -28,6 +28,8 @@
 
 ### Fixed
 
+- Fixed: `DELETE FROM` a table without a `WHERE` was logged as unhandled SQL and deleted nothing on MongoDB, so emptying the
+  search index, the search log or the notification events there did nothing.
 - Fixed: The import from MySQL (`bin/mongodb/`) stopped at the first price or currency rate, and stored a text such as the
   package version `1.10` as the number `1`. A text that is exactly `NULL` was left out.
 - Fixed: `expMongoDB::close()` did not release the client of a connection with URI options.

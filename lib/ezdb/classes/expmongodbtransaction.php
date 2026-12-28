@@ -134,7 +134,7 @@ class expMongoDBTransaction
      */
     public function write( $collection, $method, array $arguments )
     {
-        $write = array( 'collection' => $collection, 'method' => $method, 'arguments' => $arguments, 'before' => null );
+        $write = array( 'collection' => $collection, 'method' => $method, 'arguments' => self::withDocumentId( $method, $arguments ), 'before' => null );
         $first = true;
         $result = $this->attempt( function () use ( &$write, &$first )
         {
@@ -259,6 +259,34 @@ class expMongoDBTransaction
         $update = self::updateForRepeat( $collection, $update );
         unset( $update['$inc'], $update['$max'], $update['$setOnInsert'] );
         return (bool)$update;
+    }
+
+    /**
+     * The arguments of a write with the _id of the documents it inserts. Without it every repetition would insert them under
+     * a new _id, and the rows this transaction inserted and changed would look changed by someone else.
+     *
+     * @param string $method
+     * @param array $arguments the options last
+     * @return array
+     */
+    public static function withDocumentId( $method, array $arguments )
+    {
+        $identified = function ( $document )
+        {
+            if ( is_array( $document ) && !array_key_exists( '_id', $document ) )
+                return array( '_id' => new MongoDB\BSON\ObjectId() ) + $document;
+            if ( $document instanceof ArrayObject && !$document->offsetExists( '_id' ) )
+                $document['_id'] = new MongoDB\BSON\ObjectId();
+            return $document;
+        };
+        if ( $method === 'insertOne' )
+            $arguments[0] = $identified( $arguments[0] );
+        elseif ( $method === 'insertMany' )
+            $arguments[0] = array_map( $identified, $arguments[0] );
+        elseif ( strncmp( $method, 'update', 6 ) === 0 && !empty( $arguments[2]['upsert'] )
+                 && !isset( $arguments[0]['_id'] ) && !isset( $arguments[1]['$setOnInsert']['_id'] ) )
+            $arguments[1]['$setOnInsert']['_id'] = new MongoDB\BSON\ObjectId();
+        return $arguments;
     }
 
     /**

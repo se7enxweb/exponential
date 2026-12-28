@@ -12,6 +12,7 @@
  *  TX-L8  a new collection inside a transaction; an index definition stores what was written before it
  *  TX-L9  a transaction the server ended for its age is made again
  *  TX-L10 several savers at once lose nothing
+ *  TX-L12 a row inserted and changed in one transaction is not taken for a change of someone else when it is repeated
  *  TX-L11 a standalone server works as before and says that it has no transactions
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string); all but TX-L11 a replica set (one member is
@@ -338,6 +339,25 @@ class expMongoDBTransactionLiveTest extends PHPUnit\Framework\TestCase
         $this->assertCount( $savers * $saves, $this->stored( 'exp_tx_attribute' ) );
         $this->assertSame( $savers * $saves, $this->stored( 'exp_tx_word' )[0]['object_count'] );
         $this->assertSame( 1000 + $savers * $saves, $this->stored( 'ezcontentobject_tree' )[0]['modified_subnode'] );
+    }
+
+    /** TX-L12: what a publication does with its workflow process */
+    public function testARowInsertedAndChangedInTheTransactionIsRepeated()
+    {
+        $this->needsReplicaSet();
+        $this->db->insert( 'ezcontentobject_tree', array( 'node_id' => 2, 'name' => 'root', 'modified_subnode' => 100 ) );
+        $this->db->begin();
+        $this->db->insert( 'exp_tx_a', array( 'id' => 1, 'name' => 'new' ) );
+        $this->db->query( "INSERT INTO exp_tx_a ( id, name ) VALUES ( 2, 'new' ), ( 3, 'new' )" );
+        $this->db->upsert( 'exp_tx_b', array( 'id' => 1 ), array( 'id' => 1, 'name' => 'new' ) );
+        $this->db->query( "UPDATE exp_tx_a SET name = 'changed' WHERE id IN ( 1, 2, 3 )" );
+        $this->db->query( "UPDATE exp_tx_b SET name = 'changed' WHERE id = 1" );
+        $this->elsewhere( 'ezcontentobject_tree', array( 'node_id' => 2 ), array( 'modified_subnode' => 300 ) );
+        $this->db->query( 'UPDATE ezcontentobject_tree SET modified_subnode = 200 WHERE node_id IN ( 2 )' );
+        $this->db->commit();
+        $this->assertSame( array( 'changed', 'changed', 'changed' ), array_column( $this->stored( 'exp_tx_a' ), 'name' ) );
+        $this->assertSame( array( 'changed' ), array_column( $this->stored( 'exp_tx_b' ), 'name' ) );
+        $this->assertSame( 300, $this->stored( 'ezcontentobject_tree' )[0]['modified_subnode'] );
     }
 
     /** TX-L11 */

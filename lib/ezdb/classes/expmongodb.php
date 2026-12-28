@@ -2153,13 +2153,14 @@ class expMongoDB extends eZDBInterface
             return true;
         }
 
-        // --- DELETE FROM table WHERE conditions ---
-        if ( preg_match( '/^\s*DELETE\s+FROM\s+([\w]+)\s+WHERE\s+(.+)$/is', $sql, $m ) )
+        // --- DELETE FROM table WHERE conditions, and DELETE FROM table (the cleanup() of the kernel's classes) ---
+        if ( preg_match( '/^\s*DELETE\s+FROM\s+(\w+)\s*;?\s*$/i', $sql, $m )
+             || preg_match( '/^\s*DELETE\s+FROM\s+([\w]+)\s+WHERE\s+(.+)$/is', $sql, $m ) )
         {
-            $table    = trim( $m[1] );
-            $whereSql = trim( $m[2] );
-            $filter = $this->parseWhereClause( $whereSql, $table );
-            if ( $filter === false || empty( $filter ) )
+            $table = trim( $m[1] );
+            $all = !isset( $m[2] );
+            $filter = $all ? array() : $this->parseWhereClause( trim( $m[2] ), $table );
+            if ( $filter === false || ( !$all && empty( $filter ) ) )
             {
                 $this->logError( 'expMongoDB::query DELETE refused, its WHERE could not be translated: '
                     . substr( $sql, 0, 200 ) );
