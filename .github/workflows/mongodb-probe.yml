@@ -19,6 +19,7 @@ jobs:
           - { topology: standalone, mongo: '7' }
     env:
       CI_COMPOSER_FILE: composer.ci-probe.json
+      COMPOSER_ROOT_VERSION: dev-main
     steps:
       - uses: actions/checkout@v7
       - name: MongoDB
@@ -35,9 +36,9 @@ jobs:
       - name: Install dependencies
         run: |
           cp composer.json "${CI_COMPOSER_FILE}"
-          COMPOSER="${CI_COMPOSER_FILE}" composer require --no-update --no-interaction "mongodb/mongodb:^1.21 || ^2.0"
+          COMPOSER="${CI_COMPOSER_FILE}" composer require --no-update --no-interaction "mongodb/mongodb:^1.21 || ^2.0" "phpunit/phpunit:^11.5" "symfony/yaml:^5.4 || ^6.4 || ^7.0"
           for attempt in 1 2 3; do
-            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php && break
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
             [ "$attempt" = 3 ] && exit 1
             sleep $((attempt * 15))
           done
