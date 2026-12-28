@@ -654,7 +654,7 @@ Non-fatal: copy gets name "Copy of Folder" without sequence number. See backlog 
 
 | View | Status |
 |---|---|
-| `login` | ✅ Works |
+| `login` | ✅ Works; a login is found in any case, as on the other databases |
 | `logout` | ✅ Works |
 | `preferences` | ✅ Works |
 | `password` | ✅ Works |
