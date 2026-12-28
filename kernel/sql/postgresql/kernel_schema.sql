@@ -1346,11 +1346,11 @@ CREATE TABLE ezbinaryfile (
 
 
 CREATE TABLE ezcobj_state (
-    default_language_id integer DEFAULT 0 NOT NULL,
+    default_language_id bigint DEFAULT 0 NOT NULL,
     group_id integer DEFAULT 0 NOT NULL,
     id integer DEFAULT nextval('ezcobj_state_id_seq'::text) NOT NULL,
     identifier character varying(45) DEFAULT ''::character varying NOT NULL,
-    language_mask integer DEFAULT 0 NOT NULL,
+    language_mask bigint DEFAULT 0 NOT NULL,
     priority integer DEFAULT 0 NOT NULL
 );
 
@@ -1361,10 +1361,10 @@ CREATE TABLE ezcobj_state (
 
 
 CREATE TABLE ezcobj_state_group (
-    default_language_id integer DEFAULT 0 NOT NULL,
+    default_language_id bigint DEFAULT 0 NOT NULL,
     id integer DEFAULT nextval('ezcobj_state_group_id_seq'::text) NOT NULL,
     identifier character varying(45) DEFAULT ''::character varying NOT NULL,
-    language_mask integer DEFAULT 0 NOT NULL
+    language_mask bigint DEFAULT 0 NOT NULL
 );
 
 
@@ -1376,8 +1376,8 @@ CREATE TABLE ezcobj_state_group (
 CREATE TABLE ezcobj_state_group_language (
     contentobject_state_group_id integer DEFAULT 0 NOT NULL,
     description text NOT NULL,
-    language_id integer DEFAULT 0 NOT NULL,
-    real_language_id integer DEFAULT 0 NOT NULL,
+    language_id bigint DEFAULT 0 NOT NULL,
+    real_language_id bigint DEFAULT 0 NOT NULL,
     name character varying(45) DEFAULT ''::character varying NOT NULL
 );
 
@@ -1390,7 +1390,7 @@ CREATE TABLE ezcobj_state_group_language (
 CREATE TABLE ezcobj_state_language (
     contentobject_state_id integer DEFAULT 0 NOT NULL,
     description text NOT NULL,
-    language_id integer DEFAULT 0 NOT NULL,
+    language_id bigint DEFAULT 0 NOT NULL,
     name character varying(45) DEFAULT ''::character varying NOT NULL
 );
 
@@ -1571,7 +1571,7 @@ CREATE TABLE ezcollab_simple_message (
 
 CREATE TABLE ezcontent_language (
     disabled integer DEFAULT 0 NOT NULL,
-    id integer DEFAULT 0 NOT NULL,
+    id bigint DEFAULT 0 NOT NULL,
     locale character varying(20) DEFAULT ''::character varying NOT NULL,
     name character varying(255) DEFAULT ''::character varying NOT NULL
 );
@@ -1645,9 +1645,9 @@ CREATE TABLE ezcontentclass (
     creator_id integer DEFAULT 0 NOT NULL,
     id integer DEFAULT nextval('ezcontentclass_id_seq'::text) NOT NULL,
     identifier character varying(50) DEFAULT ''::character varying NOT NULL,
-    initial_language_id integer DEFAULT 0 NOT NULL,
+    initial_language_id bigint DEFAULT 0 NOT NULL,
     is_container integer DEFAULT 0 NOT NULL,
-    language_mask integer DEFAULT 0 NOT NULL,
+    language_mask bigint DEFAULT 0 NOT NULL,
     modified integer DEFAULT 0 NOT NULL,
     modifier_id integer DEFAULT 0 NOT NULL,
     remote_id character varying(100) DEFAULT ''::character varying NOT NULL,
@@ -1717,7 +1717,7 @@ CREATE TABLE ezcontentclass_classgroup (
 CREATE TABLE ezcontentclass_name (
     contentclass_id integer DEFAULT 0 NOT NULL,
     contentclass_version integer DEFAULT 0 NOT NULL,
-    language_id integer DEFAULT 0 NOT NULL,
+    language_id bigint DEFAULT 0 NOT NULL,
     language_locale character varying(20) DEFAULT ''::character varying NOT NULL,
     name character varying(255) DEFAULT ''::character varying NOT NULL
 );
@@ -1747,8 +1747,8 @@ CREATE TABLE ezcontentobject (
     contentclass_id integer DEFAULT 0 NOT NULL,
     current_version integer,
     id integer DEFAULT nextval('ezcontentobject_id_seq'::text) NOT NULL,
-    initial_language_id integer DEFAULT 0 NOT NULL,
-    language_mask integer DEFAULT 0 NOT NULL,
+    initial_language_id bigint DEFAULT 0 NOT NULL,
+    language_mask bigint DEFAULT 0 NOT NULL,
     modified integer DEFAULT 0 NOT NULL,
     name character varying(255),
     owner_id integer DEFAULT 0 NOT NULL,
@@ -1774,7 +1774,7 @@ CREATE TABLE ezcontentobject_attribute (
     data_type_string character varying(50) DEFAULT ''::character varying,
     id integer DEFAULT nextval('ezcontentobject_attribute_id_seq'::text) NOT NULL,
     language_code character varying(20) DEFAULT ''::character varying NOT NULL,
-    language_id integer DEFAULT 0 NOT NULL,
+    language_id bigint DEFAULT 0 NOT NULL,
     sort_key_int integer DEFAULT 0 NOT NULL,
     sort_key_string character varying(255) DEFAULT ''::character varying NOT NULL,
     "version" integer DEFAULT 0 NOT NULL
@@ -1805,7 +1805,7 @@ CREATE TABLE ezcontentobject_name (
     content_translation character varying(20) DEFAULT ''::character varying NOT NULL,
     content_version integer DEFAULT 0 NOT NULL,
     contentobject_id integer DEFAULT 0 NOT NULL,
-    language_id integer DEFAULT 0 NOT NULL,
+    language_id bigint DEFAULT 0 NOT NULL,
     name character varying(255),
     real_translation character varying(20)
 );
@@ -1873,8 +1873,8 @@ CREATE TABLE ezcontentobject_version (
     created integer DEFAULT 0 NOT NULL,
     creator_id integer DEFAULT 0 NOT NULL,
     id integer DEFAULT nextval('ezcontentobject_version_id_seq'::text) NOT NULL,
-    initial_language_id integer DEFAULT 0 NOT NULL,
-    language_mask integer DEFAULT 0 NOT NULL,
+    initial_language_id bigint DEFAULT 0 NOT NULL,
+    language_mask bigint DEFAULT 0 NOT NULL,
     modified integer DEFAULT 0 NOT NULL,
     status integer DEFAULT 0 NOT NULL,
     user_id integer DEFAULT 0 NOT NULL,
@@ -3386,7 +3386,7 @@ CREATE TABLE ezurlalias_ml (
     id integer DEFAULT 0 NOT NULL,
     is_alias integer DEFAULT 0 NOT NULL,
     is_original integer DEFAULT 0 NOT NULL,
-    lang_mask integer DEFAULT 0 NOT NULL,
+    lang_mask bigint DEFAULT 0 NOT NULL,
     link integer DEFAULT 0 NOT NULL,
     parent integer DEFAULT 0 NOT NULL,
     text text NOT NULL,
