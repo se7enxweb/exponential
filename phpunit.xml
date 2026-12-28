@@ -171,6 +171,8 @@
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBColumnAliasAndCollectionsTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBEscapeStringTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expMongoDBTypedValuesTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expMongoDBWhereTextTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBQualifiedColumnAndSubqueryTest.php</file>
         </testsuite>
 
