@@ -146,10 +146,7 @@ class eZContentObjectStateGroup extends eZPersistentObject
                 ] ],
                 [ '$project' => [ '_id' => 0, '_lang' => 0 ] ],
             ] );
-            if ( $offset > 0 ) $pipeline[] = [ '$skip'  => (int)$offset ];
-            if ( $limit > 0  ) $pipeline[] = [ '$limit' => (int)$limit  ];
-            $rows = $db->aggregate( 'ezcobj_state_group', $pipeline );
-            if ( $rows === false ) $rows = [];
+            $rows = self::inSiteLanguages( $db->aggregate( 'ezcobj_state_group', $pipeline ), $limit, $offset );
         }
         else
         {
@@ -173,6 +170,44 @@ class eZContentObjectStateGroup extends eZPersistentObject
         }
 
         return $stateGroups;
+    }
+
+    /**
+     * What the language conditions of the SQL query do, for the rows of the MongoDB pipelines of this class and of
+     * eZContentObjectState (one for each translation): each group or state once, in the first language of the site it
+     * has, else in its main language when it is always available. One in none of them is left out; one without any
+     * translation stays. Pure, but for the languages of the site.
+     *
+     * @param array[]|false $rows with id, language_mask and language_id
+     * @param int|false $limit
+     * @param int|false $offset
+     * @return array[]
+     */
+    public static function inSiteLanguages( $rows, $limit, $offset )
+    {
+        $order = array();
+        foreach ( eZContentLanguage::prioritizedLanguages() as $language )
+            $order[] = (int)$language->attribute( 'id' );
+        $best = array();
+        $ranks = array();
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+        {
+            $id = (int)$row['id'];
+            $languageID = isset( $row['language_id'] ) ? (int)$row['language_id'] : 0;
+            $rank = array_search( $languageID & ~1, $order, true );
+            if ( $rank === false )
+            {
+                if ( $languageID !== 0 && !( $languageID & 1 ) )
+                    continue;
+                $rank = count( $order );
+            }
+            if ( isset( $ranks[$id] ) && $ranks[$id] <= $rank )
+                continue;
+            $ranks[$id] = $rank;
+            // at the place of its first row: the order of the rows is that of the query
+            $best[$id] = $row;
+        }
+        return array_slice( array_values( $best ), (int)$offset, $limit > 0 ? (int)$limit : null );
     }
 
     /**
