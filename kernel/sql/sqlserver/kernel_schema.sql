@@ -149,6 +149,48 @@ CREATE TABLE expmail_suppression (
 ALTER TABLE expmail_suppression ADD CONSTRAINT [PK_expmail_suppression] PRIMARY KEY (id);
 CREATE UNIQUE INDEX [expmail_suppression_hash] ON expmail_suppression (email_hash);
 
+CREATE TABLE expusernotif (
+  browser_pending INT CONSTRAINT [DF_expusernotif_browser_pending] DEFAULT 0 NOT NULL,
+  contentobject_id INT CONSTRAINT [DF_expusernotif_contentobject_id] DEFAULT 0 NOT NULL,
+  created INT CONSTRAINT [DF_expusernotif_created] DEFAULT 0 NOT NULL,
+  data NVARCHAR(MAX) CONSTRAINT [DF_expusernotif_data] DEFAULT NULL NULL,
+  event_key NVARCHAR(64) CONSTRAINT [DF_expusernotif_event_key] DEFAULT N'' NOT NULL,
+  id INT IDENTITY(1,1) NOT NULL,
+  is_pending INT CONSTRAINT [DF_expusernotif_is_pending] DEFAULT 0 NOT NULL,
+  listed INT CONSTRAINT [DF_expusernotif_listed] DEFAULT 0 NOT NULL,
+  owner_id INT CONSTRAINT [DF_expusernotif_owner_id] DEFAULT 0 NOT NULL,
+  read_at INT CONSTRAINT [DF_expusernotif_read_at] DEFAULT 0 NOT NULL,
+  reference NVARCHAR(100) CONSTRAINT [DF_expusernotif_reference] DEFAULT N'' NOT NULL,
+  source NVARCHAR(50) CONSTRAINT [DF_expusernotif_source] DEFAULT N'' NOT NULL,
+  type NVARCHAR(100) CONSTRAINT [DF_expusernotif_type] DEFAULT N'' NOT NULL
+);
+ALTER TABLE expusernotif ADD CONSTRAINT [PK_expusernotif] PRIMARY KEY (id);
+CREATE INDEX [expusernotif_created] ON expusernotif (created);
+CREATE INDEX [expusernotif_event] ON expusernotif (owner_id, type, event_key);
+CREATE INDEX [expusernotif_object] ON expusernotif (contentobject_id);
+CREATE INDEX [expusernotif_owner] ON expusernotif (owner_id, listed, is_pending, created);
+CREATE INDEX [expusernotif_ref] ON expusernotif (source, reference);
+
+CREATE TABLE expusernotif_delivery (
+  attempts INT CONSTRAINT [DF_expusernotif_delivery_attempts] DEFAULT 0 NOT NULL,
+  channel NVARCHAR(20) CONSTRAINT [DF_expusernotif_delivery_channel] DEFAULT N'' NOT NULL,
+  created INT CONSTRAINT [DF_expusernotif_delivery_created] DEFAULT 0 NOT NULL,
+  id INT IDENTITY(1,1) NOT NULL,
+  modified INT CONSTRAINT [DF_expusernotif_delivery_modified] DEFAULT 0 NOT NULL,
+  notification_id INT CONSTRAINT [DF_expusernotif_delivery_notification_id] DEFAULT 0 NOT NULL,
+  payload NVARCHAR(MAX) CONSTRAINT [DF_expusernotif_delivery_payload] DEFAULT NULL NULL,
+  reason NVARCHAR(100) CONSTRAINT [DF_expusernotif_delivery_reason] DEFAULT N'' NOT NULL,
+  reference NVARCHAR(100) CONSTRAINT [DF_expusernotif_delivery_reference] DEFAULT N'' NOT NULL,
+  siteaccess NVARCHAR(100) CONSTRAINT [DF_expusernotif_delivery_siteaccess] DEFAULT N'' NOT NULL,
+  source NVARCHAR(50) CONSTRAINT [DF_expusernotif_delivery_source] DEFAULT N'' NOT NULL,
+  state NVARCHAR(20) CONSTRAINT [DF_expusernotif_delivery_state] DEFAULT N'' NOT NULL,
+  transport NVARCHAR(50) CONSTRAINT [DF_expusernotif_delivery_transport] DEFAULT N'' NOT NULL,
+  type NVARCHAR(100) CONSTRAINT [DF_expusernotif_delivery_type] DEFAULT N'' NOT NULL
+);
+ALTER TABLE expusernotif_delivery ADD CONSTRAINT [PK_expusernotif_delivery] PRIMARY KEY (id);
+CREATE INDEX [expusernotif_dlv_notif] ON expusernotif_delivery (notification_id);
+CREATE INDEX [expusernotif_dlv_state] ON expusernotif_delivery (state, siteaccess, created);
+
 CREATE TABLE ezapprove_items (
   collaboration_id INT CONSTRAINT [DF_ezapprove_items_collaboration_id] DEFAULT 0 NOT NULL,
   id INT IDENTITY(1,1) NOT NULL,
@@ -1218,6 +1260,33 @@ ALTER TABLE exp_secret ADD CONSTRAINT [PK_exp_secret] PRIMARY KEY (id);
 CREATE UNIQUE INDEX [exp_secret_name] ON exp_secret (name);
 CREATE INDEX [exp_secret_scope] ON exp_secret (scope);
 
+CREATE TABLE exp_webhook_endpoint (
+  created INT CONSTRAINT [DF_exp_webhook_endpoint_created] DEFAULT 0 NOT NULL,
+  creator_id INT CONSTRAINT [DF_exp_webhook_endpoint_creator_id] DEFAULT 0 NOT NULL,
+  enabled INT CONSTRAINT [DF_exp_webhook_endpoint_enabled] DEFAULT 1 NOT NULL,
+  id INT IDENTITY(1,1) NOT NULL,
+  modified INT CONSTRAINT [DF_exp_webhook_endpoint_modified] DEFAULT 0 NOT NULL,
+  modifier_id INT CONSTRAINT [DF_exp_webhook_endpoint_modifier_id] DEFAULT 0 NOT NULL,
+  name NVARCHAR(40) CONSTRAINT [DF_exp_webhook_endpoint_name] DEFAULT N'' NOT NULL,
+  secret NVARCHAR(128) CONSTRAINT [DF_exp_webhook_endpoint_secret] DEFAULT N'' NOT NULL,
+  settings NVARCHAR(MAX) NULL,
+  url NVARCHAR(1000) CONSTRAINT [DF_exp_webhook_endpoint_url] DEFAULT N'' NOT NULL
+);
+ALTER TABLE exp_webhook_endpoint ADD CONSTRAINT [PK_exp_webhook_endpoint] PRIMARY KEY (id);
+CREATE UNIQUE INDEX [exp_webhook_endpoint_name] ON exp_webhook_endpoint (name);
+
+CREATE TABLE ezcontentobject_lock (
+  acquired INT CONSTRAINT [DF_ezcontentobject_lock_acquired] DEFAULT 0 NOT NULL,
+  broken_by INT CONSTRAINT [DF_ezcontentobject_lock_broken_by] DEFAULT 0 NOT NULL,
+  contentobject_id INT CONSTRAINT [DF_ezcontentobject_lock_contentobject_id] DEFAULT 0 NOT NULL,
+  expires INT CONSTRAINT [DF_ezcontentobject_lock_expires] DEFAULT 0 NOT NULL,
+  language_code NVARCHAR(20) CONSTRAINT [DF_ezcontentobject_lock_language_code] DEFAULT N'' NOT NULL,
+  user_id INT CONSTRAINT [DF_ezcontentobject_lock_user_id] DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezcontentobject_lock ADD CONSTRAINT [PK_ezcontentobject_lock] PRIMARY KEY (contentobject_id, language_code);
+CREATE INDEX [ezcontentobject_lock_expires] ON ezcontentobject_lock (expires);
+CREATE INDEX [ezcontentobject_lock_user] ON ezcontentobject_lock (user_id);
+
 CREATE TABLE exp_data_sync (
   class_name NVARCHAR(128) CONSTRAINT [DF_exp_data_sync_class_name] DEFAULT N'' NOT NULL,
   conflict_rule NVARCHAR(16) CONSTRAINT [DF_exp_data_sync_conflict_rule] DEFAULT N'' NOT NULL,
@@ -2060,6 +2129,62 @@ CREATE TABLE exp_urlmap_batch_item (
 ALTER TABLE exp_urlmap_batch_item ADD CONSTRAINT [PK_exp_urlmap_batch_item] PRIMARY KEY (id);
 CREATE INDEX [exp_urlmap_batch_item_batch] ON exp_urlmap_batch_item (batch_id, seq);
 
+CREATE TABLE exp_language (
+  disabled INT CONSTRAINT [DF_exp_language_disabled] DEFAULT 0 NOT NULL,
+  id BIGINT CONSTRAINT [DF_exp_language_id] DEFAULT 0 NOT NULL,
+  locale NVARCHAR(20) CONSTRAINT [DF_exp_language_locale] DEFAULT N'' NOT NULL,
+  name NVARCHAR(255) CONSTRAINT [DF_exp_language_name] DEFAULT N'' NOT NULL
+);
+ALTER TABLE exp_language ADD CONSTRAINT [PK_exp_language] PRIMARY KEY (id);
+CREATE UNIQUE INDEX [exp_language_locale] ON exp_language (locale);
+
+CREATE TABLE exp_content_translation (
+  contentobject_id INT CONSTRAINT [DF_exp_content_translation_contentobject_id] DEFAULT 0 NOT NULL,
+  is_edited INT CONSTRAINT [DF_exp_content_translation_is_edited] DEFAULT 0 NOT NULL,
+  language_id BIGINT CONSTRAINT [DF_exp_content_translation_language_id] DEFAULT 0 NOT NULL,
+  version INT CONSTRAINT [DF_exp_content_translation_version] DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_content_translation ADD CONSTRAINT [PK_exp_content_translation] PRIMARY KEY (contentobject_id, version, language_id);
+CREATE INDEX [exp_content_translation_lang] ON exp_content_translation (language_id, contentobject_id);
+
+CREATE TABLE exp_class_translation (
+  contentclass_id INT CONSTRAINT [DF_exp_class_translation_contentclass_id] DEFAULT 0 NOT NULL,
+  contentclass_version INT CONSTRAINT [DF_exp_class_translation_contentclass_version] DEFAULT 0 NOT NULL,
+  language_id BIGINT CONSTRAINT [DF_exp_class_translation_language_id] DEFAULT 0 NOT NULL,
+  name NVARCHAR(255) CONSTRAINT [DF_exp_class_translation_name] DEFAULT N'' NOT NULL
+);
+ALTER TABLE exp_class_translation ADD CONSTRAINT [PK_exp_class_translation] PRIMARY KEY (contentclass_id, contentclass_version, language_id);
+CREATE INDEX [exp_class_translation_lang] ON exp_class_translation (language_id);
+
+CREATE TABLE exp_state_translation (
+  description NVARCHAR(MAX) NULL,
+  language_id BIGINT CONSTRAINT [DF_exp_state_translation_language_id] DEFAULT 0 NOT NULL,
+  name NVARCHAR(45) CONSTRAINT [DF_exp_state_translation_name] DEFAULT N'' NOT NULL,
+  owner_id INT CONSTRAINT [DF_exp_state_translation_owner_id] DEFAULT 0 NOT NULL,
+  owner_type INT CONSTRAINT [DF_exp_state_translation_owner_type] DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_state_translation ADD CONSTRAINT [PK_exp_state_translation] PRIMARY KEY (owner_type, owner_id, language_id);
+CREATE INDEX [exp_state_translation_lang] ON exp_state_translation (language_id);
+
+CREATE TABLE exp_urlalias (
+  action NVARCHAR(255) CONSTRAINT [DF_exp_urlalias_action] DEFAULT N'' NOT NULL,
+  action_type NVARCHAR(32) CONSTRAINT [DF_exp_urlalias_action_type] DEFAULT N'' NOT NULL,
+  alias_redirects INT CONSTRAINT [DF_exp_urlalias_alias_redirects] DEFAULT 1 NOT NULL,
+  id INT CONSTRAINT [DF_exp_urlalias_id] DEFAULT 0 NOT NULL,
+  is_alias INT CONSTRAINT [DF_exp_urlalias_is_alias] DEFAULT 0 NOT NULL,
+  is_original INT CONSTRAINT [DF_exp_urlalias_is_original] DEFAULT 0 NOT NULL,
+  language_id BIGINT CONSTRAINT [DF_exp_urlalias_language_id] DEFAULT 0 NOT NULL,
+  link INT CONSTRAINT [DF_exp_urlalias_link] DEFAULT 0 NOT NULL,
+  parent INT CONSTRAINT [DF_exp_urlalias_parent] DEFAULT 0 NOT NULL,
+  text NVARCHAR(840) NOT NULL,
+  text_md5 NVARCHAR(32) CONSTRAINT [DF_exp_urlalias_text_md5] DEFAULT N'' NOT NULL
+);
+ALTER TABLE exp_urlalias ADD CONSTRAINT [PK_exp_urlalias] PRIMARY KEY (parent, text_md5, language_id);
+CREATE INDEX [exp_urlalias_action] ON exp_urlalias (action, is_original);
+CREATE INDEX [exp_urlalias_id] ON exp_urlalias (id);
+CREATE INDEX [exp_urlalias_lang] ON exp_urlalias (language_id);
+CREATE INDEX [exp_urlalias_text] ON exp_urlalias (text, id, link);
+
 CREATE TABLE exp_encryption_key (
   algorithm NVARCHAR(48) CONSTRAINT [DF_exp_encryption_key_algorithm] DEFAULT N'' NOT NULL,
   created INT CONSTRAINT [DF_exp_encryption_key_created] DEFAULT 0 NOT NULL,
@@ -2110,55 +2235,3 @@ CREATE TABLE exp_encryption_audit (
 ALTER TABLE exp_encryption_audit ADD CONSTRAINT [PK_exp_encryption_audit] PRIMARY KEY (id);
 CREATE INDEX [exp_encryption_audit_created] ON exp_encryption_audit (created);
 CREATE INDEX [exp_encryption_audit_op] ON exp_encryption_audit (operation, created);
--- Languages beyond the 62 of ezcontent_language (exp_language), and what exists in them. Empty until they are switched on.
-CREATE TABLE exp_language (
-  disabled INT CONSTRAINT [DF_exp_language_disabled] DEFAULT 0 NOT NULL,
-  id BIGINT CONSTRAINT [DF_exp_language_id] DEFAULT 0 NOT NULL,
-  locale NVARCHAR(20) CONSTRAINT [DF_exp_language_locale] DEFAULT N'' NOT NULL,
-  name NVARCHAR(255) CONSTRAINT [DF_exp_language_name] DEFAULT N'' NOT NULL
-);
-ALTER TABLE exp_language ADD CONSTRAINT [PK_exp_language] PRIMARY KEY (id);
-CREATE UNIQUE INDEX [exp_language_locale] ON exp_language (locale);
-CREATE TABLE exp_content_translation (
-  contentobject_id INT CONSTRAINT [DF_exp_content_translation_contentobject_id] DEFAULT 0 NOT NULL,
-  is_edited INT CONSTRAINT [DF_exp_content_translation_is_edited] DEFAULT 0 NOT NULL,
-  language_id BIGINT CONSTRAINT [DF_exp_content_translation_language_id] DEFAULT 0 NOT NULL,
-  version INT CONSTRAINT [DF_exp_content_translation_version] DEFAULT 0 NOT NULL
-);
-ALTER TABLE exp_content_translation ADD CONSTRAINT [PK_exp_content_translation] PRIMARY KEY (contentobject_id, version, language_id);
-CREATE INDEX [exp_content_translation_lang] ON exp_content_translation (language_id, contentobject_id);
-CREATE TABLE exp_class_translation (
-  contentclass_id INT CONSTRAINT [DF_exp_class_translation_contentclass_id] DEFAULT 0 NOT NULL,
-  contentclass_version INT CONSTRAINT [DF_exp_class_translation_contentclass_version] DEFAULT 0 NOT NULL,
-  language_id BIGINT CONSTRAINT [DF_exp_class_translation_language_id] DEFAULT 0 NOT NULL,
-  name NVARCHAR(255) CONSTRAINT [DF_exp_class_translation_name] DEFAULT N'' NOT NULL
-);
-ALTER TABLE exp_class_translation ADD CONSTRAINT [PK_exp_class_translation] PRIMARY KEY (contentclass_id, contentclass_version, language_id);
-CREATE INDEX [exp_class_translation_lang] ON exp_class_translation (language_id);
-CREATE TABLE exp_state_translation (
-  description NVARCHAR(MAX) NULL,
-  language_id BIGINT CONSTRAINT [DF_exp_state_translation_language_id] DEFAULT 0 NOT NULL,
-  name NVARCHAR(45) CONSTRAINT [DF_exp_state_translation_name] DEFAULT N'' NOT NULL,
-  owner_id INT CONSTRAINT [DF_exp_state_translation_owner_id] DEFAULT 0 NOT NULL,
-  owner_type INT CONSTRAINT [DF_exp_state_translation_owner_type] DEFAULT 0 NOT NULL
-);
-ALTER TABLE exp_state_translation ADD CONSTRAINT [PK_exp_state_translation] PRIMARY KEY (owner_type, owner_id, language_id);
-CREATE INDEX [exp_state_translation_lang] ON exp_state_translation (language_id);
-CREATE TABLE exp_urlalias (
-  action NVARCHAR(255) CONSTRAINT [DF_exp_urlalias_action] DEFAULT N'' NOT NULL,
-  action_type NVARCHAR(32) CONSTRAINT [DF_exp_urlalias_action_type] DEFAULT N'' NOT NULL,
-  alias_redirects INT CONSTRAINT [DF_exp_urlalias_alias_redirects] DEFAULT 1 NOT NULL,
-  id INT CONSTRAINT [DF_exp_urlalias_id] DEFAULT 0 NOT NULL,
-  is_alias INT CONSTRAINT [DF_exp_urlalias_is_alias] DEFAULT 0 NOT NULL,
-  is_original INT CONSTRAINT [DF_exp_urlalias_is_original] DEFAULT 0 NOT NULL,
-  language_id BIGINT CONSTRAINT [DF_exp_urlalias_language_id] DEFAULT 0 NOT NULL,
-  link INT CONSTRAINT [DF_exp_urlalias_link] DEFAULT 0 NOT NULL,
-  parent INT CONSTRAINT [DF_exp_urlalias_parent] DEFAULT 0 NOT NULL,
-  text NVARCHAR(840) NOT NULL,
-  text_md5 NVARCHAR(32) CONSTRAINT [DF_exp_urlalias_text_md5] DEFAULT N'' NOT NULL
-);
-ALTER TABLE exp_urlalias ADD CONSTRAINT [PK_exp_urlalias] PRIMARY KEY (parent, text_md5, language_id);
-CREATE INDEX [exp_urlalias_action] ON exp_urlalias (action, is_original);
-CREATE INDEX [exp_urlalias_id] ON exp_urlalias (id);
-CREATE INDEX [exp_urlalias_lang] ON exp_urlalias (language_id);
-CREATE INDEX [exp_urlalias_text] ON exp_urlalias (text, id, link);

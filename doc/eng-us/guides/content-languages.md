@@ -576,6 +576,22 @@ only the command counts the files.
 **What it costs.** Each language an object has is a row for each of its fields, in every version. An object with 20
 fields in 100 languages has 2,000 rows in each version; keep fewer versions when content has very many languages.
 
+Measured with 50,000 objects on MariaDB 11.4 and PostgreSQL 16, on a busy server with 4 processor cores:
+
+| | MariaDB | PostgreSQL |
+|---|---|---|
+| A folder of 500 objects sorted by name, siteaccess with 2 languages with a place | 7 ms | 14 ms |
+| The same with 5 more languages without a place | 13 ms | 11 ms |
+| The same with 500 more | 55 ms | 73 ms |
+| All 50,000 objects sorted by name, 2 languages with a place | 0.7 s | 0.09 s |
+| The same with 5 more languages without a place | 1.5 s | less than 0.01 s |
+| The same with 500 more | 8.1 s | 0.04 s |
+| Open an object with 500 translations | 3 ms | 8 ms |
+| Publish an object with 500 translations and 5 fields | 3.5 s | 5.8 s |
+
+So list in `SiteLanguageList` only the languages a siteaccess shows; how many the installation has does not matter for
+its lists.
+
 ## References
 
 - [Languages](../languages.md): every locale and administration translation, support levels, adding a locale or a

@@ -1,8 +1,8 @@
 <?php
 /**
  * The checks of what a relation list (ezobjectrelationlist) removes together with its items. They run on every engine
- * the same way: SQLite in process (expRelationListRemovalSqliteTest), MySQL/MariaDB and PostgreSQL in the database job
- * (expRelationListRemovalDatabaseTest).
+ * the same way: SQLite in process (expRelationListRemovalSqliteTest), MySQL and PostgreSQL in a step of
+ * its own of the database job (expRelationListRemovalDatabaseTest).
  *
  *  RL-1 related content that is published, in the trash, or published without a location keeps every version, for items
  *       with and without a version, when the item is removed, the draft of the host is discarded, and the host is

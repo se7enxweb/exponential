@@ -91,17 +91,20 @@ EXP_INSTALL_DB_PASSWORD='<the password>' php bin/php/console exp:install --apply
 
 ## Create the indexes
 
-The kernel's queries rely on indexes that the install does not create. Without them subtree queries and URL alias
-lookups scan whole collections:
+The setup creates the indexes of the schema. The script adds the ones that only MongoDB's queries need, and creates the
+important ones in a database that was imported. Without them subtree queries and URL alias lookups scan whole
+collections:
 
 ```bash
 mongosh "mongodb://exponential@localhost:27017/exponential" --file bin/mongodb/create_indexes.js
 ```
 
-`mongosh` asks for the password. The script holds 45 `createIndex` calls on the content, tree, URL alias and other
-collections, several of them unique (for example `ezcontentobject.id`, `ezcontentobject.remote_id`,
-`ezcontentobject_tree.node_id`). Run it again after an upgrade that adds collections; existing indexes are left as
-they are by MongoDB.
+`mongosh` asks for the password. The script leaves an index on the same fields as it is, whatever its name, so you can
+run it at any time, and run it again after an upgrade. At its end it prints how many indexes it created, how many were
+there and how many failed; with a failure it ends with an error.
+
+It corrects one index: before 6.0.15 the script made `ezurlalias_ml.id` unique, and an object could not have an address
+in a second language, because the addresses of one object share the id.
 
 ## Build the search index
 

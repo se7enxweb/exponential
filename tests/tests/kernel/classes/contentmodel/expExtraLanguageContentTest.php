@@ -1326,6 +1326,36 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertContains( "$number:gsw-CH", $this->rows( $id ) );
     }
 
+    /** XC-32 publishing copies the other translations in one transaction: all of them or none */
+    public function testTheOtherTranslationsAreCopiedTogether()
+    {
+        if ( $this->db->databaseName() === 'mongodb' )
+            $this->markTestSkipped( 'The driver of MongoDB has no transactions' );
+        $id = $this->create();
+        $this->translate( $id, 'gsw-CH', 'Hoi' );
+        $this->translate( $id, 'ita-IT', 'Ciao' );
+        $version = $this->draft( $id, 'eng-US', 'Hello 2' );
+        $read = "SELECT id, language_code FROM ezcontentobject_attribute WHERE contentobject_id = $id AND version = $version ORDER BY id, language_code";
+        $before = $this->db->arrayQuery( $read );
+        $this->newRequest();
+        $this->db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
+        $this->db->log = array();
+        $this->db->fails = 'Ciao';
+        try
+        {
+            eZContentOperationCollection::copyTranslations( $id, $version );
+            $this->fail( 'copied without a translation' );
+        }
+        catch ( eZDBException $e )
+        {
+            $this->assertNotEmpty( preg_grep( '/INSERT INTO ezcontentobject_attribute.*Hoi/s', $this->db->log ), 'one was copied before' );
+        }
+        $this->db->fails = '';
+        $this->assertSame( $before, $this->db->arrayQuery( $read ) );
+        $this->publish( $id, $version );
+        $this->assertSame( array( 'eng-US' => 'Hello 2', 'gsw-CH' => 'Hoi', 'ita-IT' => 'Ciao' ), $this->titles( $id ) );
+    }
+
     /** XC-12 */
     public function testATranslationThatCannotBeSavedStopsTheSaving()
     {

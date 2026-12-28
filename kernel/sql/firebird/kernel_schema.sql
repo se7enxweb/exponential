@@ -220,6 +220,78 @@ BEGIN
 END^
 SET TERM ; ^
 
+CREATE TABLE expusernotif (
+  browser_pending INTEGER DEFAULT 0 NOT NULL,
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  data BLOB SUB_TYPE TEXT DEFAULT NULL,
+  event_key VARCHAR(64) DEFAULT '' NOT NULL,
+  id INTEGER NOT NULL,
+  is_pending INTEGER DEFAULT 0 NOT NULL,
+  listed INTEGER DEFAULT 0 NOT NULL,
+  owner_id INTEGER DEFAULT 0 NOT NULL,
+  read_at INTEGER DEFAULT 0 NOT NULL,
+  reference VARCHAR(100) DEFAULT '' NOT NULL,
+  source VARCHAR(50) DEFAULT '' NOT NULL,
+  type VARCHAR(100) DEFAULT '' NOT NULL
+);
+ALTER TABLE expusernotif ADD CONSTRAINT PK_EXPUSERNOTIF PRIMARY KEY (id);
+CREATE INDEX expusernotif_created ON expusernotif (created);
+CREATE INDEX expusernotif_event ON expusernotif (owner_id, type, event_key);
+CREATE INDEX expusernotif_object ON expusernotif (contentobject_id);
+CREATE INDEX expusernotif_owner ON expusernotif (owner_id, listed, is_pending, created);
+CREATE INDEX expusernotif_ref ON expusernotif (source, reference);
+CREATE SEQUENCE S_EXPUSERNOTIF;
+COMMENT ON SEQUENCE S_EXPUSERNOTIF IS 'id';
+SET TERM ^ ;
+CREATE TRIGGER T_EXPUSERNOTIF_BI FOR expusernotif ACTIVE BEFORE INSERT POSITION 0 AS
+DECLARE VARIABLE moved BIGINT;
+BEGIN
+  IF (NEW.id IS NULL OR NEW.id = 0) THEN
+    NEW.id = NEXT VALUE FOR S_EXPUSERNOTIF;
+  ELSE IF (NEW.id > GEN_ID(S_EXPUSERNOTIF, 0)) THEN
+    moved = GEN_ID(S_EXPUSERNOTIF, NEW.id - GEN_ID(S_EXPUSERNOTIF, 0));
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID.EXPUSERNOTIF', NEW.id);
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID', NEW.id);
+END^
+SET TERM ; ^
+
+CREATE TABLE expusernotif_delivery (
+  attempts INTEGER DEFAULT 0 NOT NULL,
+  channel VARCHAR(20) DEFAULT '' NOT NULL,
+  created INTEGER DEFAULT 0 NOT NULL,
+  id INTEGER NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  notification_id INTEGER DEFAULT 0 NOT NULL,
+  payload BLOB SUB_TYPE TEXT DEFAULT NULL,
+  reason VARCHAR(100) DEFAULT '' NOT NULL,
+  reference VARCHAR(100) DEFAULT '' NOT NULL,
+  siteaccess VARCHAR(100) DEFAULT '' NOT NULL,
+  source VARCHAR(50) DEFAULT '' NOT NULL,
+  state VARCHAR(20) DEFAULT '' NOT NULL,
+  transport VARCHAR(50) DEFAULT '' NOT NULL,
+  type VARCHAR(100) DEFAULT '' NOT NULL
+);
+ALTER TABLE expusernotif_delivery ADD CONSTRAINT PK_EXPUSERNOTIF_DELIVERY PRIMARY KEY (id);
+CREATE INDEX expusernotif_delivery_expusernotif_dlv_notif ON expusernotif_delivery (notification_id);
+COMMENT ON INDEX expusernotif_delivery_expusernotif_dlv_notif IS 'exp:index:expusernotif_dlv_notif';
+CREATE INDEX expusernotif_delivery_expusernotif_dlv_state ON expusernotif_delivery (state, siteaccess, created);
+COMMENT ON INDEX expusernotif_delivery_expusernotif_dlv_state IS 'exp:index:expusernotif_dlv_state';
+CREATE SEQUENCE S_EXPUSERNOTIF_DELIVERY;
+COMMENT ON SEQUENCE S_EXPUSERNOTIF_DELIVERY IS 'id';
+SET TERM ^ ;
+CREATE TRIGGER T_EXPUSERNOTIF_DELIVERY_BI FOR expusernotif_delivery ACTIVE BEFORE INSERT POSITION 0 AS
+DECLARE VARIABLE moved BIGINT;
+BEGIN
+  IF (NEW.id IS NULL OR NEW.id = 0) THEN
+    NEW.id = NEXT VALUE FOR S_EXPUSERNOTIF_DELIVERY;
+  ELSE IF (NEW.id > GEN_ID(S_EXPUSERNOTIF_DELIVERY, 0)) THEN
+    moved = GEN_ID(S_EXPUSERNOTIF_DELIVERY, NEW.id - GEN_ID(S_EXPUSERNOTIF_DELIVERY, 0));
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID.EXPUSERNOTIF_DELIVERY', NEW.id);
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID', NEW.id);
+END^
+SET TERM ; ^
+
 CREATE TABLE ezapprove_items (
   collaboration_id INTEGER DEFAULT 0 NOT NULL,
   id INTEGER NOT NULL,
@@ -2206,6 +2278,47 @@ BEGIN
 END^
 SET TERM ; ^
 
+CREATE TABLE exp_webhook_endpoint (
+  created INTEGER DEFAULT 0 NOT NULL,
+  creator_id INTEGER DEFAULT 0 NOT NULL,
+  enabled INTEGER DEFAULT 1 NOT NULL,
+  id INTEGER NOT NULL,
+  modified INTEGER DEFAULT 0 NOT NULL,
+  modifier_id INTEGER DEFAULT 0 NOT NULL,
+  name VARCHAR(40) DEFAULT '' NOT NULL,
+  secret VARCHAR(128) DEFAULT '' NOT NULL,
+  settings BLOB SUB_TYPE TEXT,
+  url VARCHAR(1000) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_webhook_endpoint ADD CONSTRAINT PK_EXP_WEBHOOK_ENDPOINT PRIMARY KEY (id);
+CREATE UNIQUE INDEX exp_webhook_endpoint_name ON exp_webhook_endpoint (name);
+CREATE SEQUENCE S_EXP_WEBHOOK_ENDPOINT;
+COMMENT ON SEQUENCE S_EXP_WEBHOOK_ENDPOINT IS 'id';
+SET TERM ^ ;
+CREATE TRIGGER T_EXP_WEBHOOK_ENDPOINT_BI FOR exp_webhook_endpoint ACTIVE BEFORE INSERT POSITION 0 AS
+DECLARE VARIABLE moved BIGINT;
+BEGIN
+  IF (NEW.id IS NULL OR NEW.id = 0) THEN
+    NEW.id = NEXT VALUE FOR S_EXP_WEBHOOK_ENDPOINT;
+  ELSE IF (NEW.id > GEN_ID(S_EXP_WEBHOOK_ENDPOINT, 0)) THEN
+    moved = GEN_ID(S_EXP_WEBHOOK_ENDPOINT, NEW.id - GEN_ID(S_EXP_WEBHOOK_ENDPOINT, 0));
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID.EXP_WEBHOOK_ENDPOINT', NEW.id);
+  RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID', NEW.id);
+END^
+SET TERM ; ^
+
+CREATE TABLE ezcontentobject_lock (
+  acquired INTEGER DEFAULT 0 NOT NULL,
+  broken_by INTEGER DEFAULT 0 NOT NULL,
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  expires INTEGER DEFAULT 0 NOT NULL,
+  language_code VARCHAR(20) DEFAULT '' NOT NULL,
+  user_id INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE ezcontentobject_lock ADD CONSTRAINT PK_EZCONTENTOBJECT_LOCK PRIMARY KEY (contentobject_id, language_code);
+CREATE INDEX ezcontentobject_lock_expires ON ezcontentobject_lock (expires);
+CREATE INDEX ezcontentobject_lock_user ON ezcontentobject_lock (user_id);
+
 CREATE TABLE exp_data_sync (
   class_name VARCHAR(128) DEFAULT '' NOT NULL,
   conflict_rule VARCHAR(16) DEFAULT '' NOT NULL,
@@ -3636,6 +3749,63 @@ BEGIN
 END^
 SET TERM ; ^
 
+CREATE TABLE exp_language (
+  disabled INTEGER DEFAULT 0 NOT NULL,
+  id BIGINT DEFAULT 0 NOT NULL,
+  locale VARCHAR(20) DEFAULT '' NOT NULL,
+  name VARCHAR(255) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_language ADD CONSTRAINT PK_EXP_LANGUAGE PRIMARY KEY (id);
+CREATE UNIQUE INDEX exp_language_locale ON exp_language (locale);
+
+CREATE TABLE exp_content_translation (
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  is_edited INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  version INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_content_translation ADD CONSTRAINT PK_EXP_CONTENT_TRANSLATION PRIMARY KEY (contentobject_id, version, language_id);
+CREATE INDEX exp_content_translation_lang ON exp_content_translation (language_id, contentobject_id);
+
+CREATE TABLE exp_class_translation (
+  contentclass_id INTEGER DEFAULT 0 NOT NULL,
+  contentclass_version INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name VARCHAR(255) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_class_translation ADD CONSTRAINT PK_EXP_CLASS_TRANSLATION PRIMARY KEY (contentclass_id, contentclass_version, language_id);
+CREATE INDEX exp_class_translation_lang ON exp_class_translation (language_id);
+
+CREATE TABLE exp_state_translation (
+  description BLOB SUB_TYPE TEXT,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name VARCHAR(45) DEFAULT '' NOT NULL,
+  owner_id INTEGER DEFAULT 0 NOT NULL,
+  owner_type INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_state_translation ADD CONSTRAINT PK_EXP_STATE_TRANSLATION PRIMARY KEY (owner_type, owner_id, language_id);
+CREATE INDEX exp_state_translation_lang ON exp_state_translation (language_id);
+
+CREATE TABLE exp_urlalias (
+  action VARCHAR(255) DEFAULT '' NOT NULL,
+  action_type VARCHAR(32) DEFAULT '' NOT NULL,
+  alias_redirects INTEGER DEFAULT 1 NOT NULL,
+  id INTEGER DEFAULT 0 NOT NULL,
+  is_alias INTEGER DEFAULT 0 NOT NULL,
+  is_original INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  link INTEGER DEFAULT 0 NOT NULL,
+  parent INTEGER DEFAULT 0 NOT NULL,
+  text VARCHAR(813) NOT NULL,
+  text_md5 VARCHAR(32) DEFAULT '' NOT NULL
+);
+COMMENT ON COLUMN exp_urlalias.text IS 'exp:longtext';
+ALTER TABLE exp_urlalias ADD CONSTRAINT PK_EXP_URLALIAS PRIMARY KEY (parent, text_md5, language_id);
+CREATE INDEX exp_urlalias_action ON exp_urlalias (action, is_original);
+CREATE INDEX exp_urlalias_id ON exp_urlalias (id);
+CREATE INDEX exp_urlalias_lang ON exp_urlalias (language_id);
+CREATE INDEX exp_urlalias_text ON exp_urlalias (text, id, link);
+
 CREATE TABLE exp_encryption_key (
   algorithm VARCHAR(48) DEFAULT '' NOT NULL,
   created INTEGER DEFAULT 0 NOT NULL,
@@ -3728,56 +3898,3 @@ BEGIN
   RDB$SET_CONTEXT('USER_SESSION', 'EXP_ID', NEW.id);
 END^
 SET TERM ; ^
--- Languages beyond the 62 of ezcontent_language (exp_language), and what exists in them. Empty until they are switched on.
-CREATE TABLE exp_language (
-  disabled INTEGER DEFAULT 0 NOT NULL,
-  id BIGINT DEFAULT 0 NOT NULL,
-  locale VARCHAR(20) DEFAULT '' NOT NULL,
-  name VARCHAR(255) DEFAULT '' NOT NULL
-);
-ALTER TABLE exp_language ADD CONSTRAINT PK_EXP_LANGUAGE PRIMARY KEY (id);
-CREATE UNIQUE INDEX exp_language_locale ON exp_language (locale);
-CREATE TABLE exp_content_translation (
-  contentobject_id INTEGER DEFAULT 0 NOT NULL,
-  is_edited INTEGER DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  version INTEGER DEFAULT 0 NOT NULL
-);
-ALTER TABLE exp_content_translation ADD CONSTRAINT PK_EXP_CONTENT_TRANSLATION PRIMARY KEY (contentobject_id, version, language_id);
-CREATE INDEX exp_content_translation_lang ON exp_content_translation (language_id, contentobject_id);
-CREATE TABLE exp_class_translation (
-  contentclass_id INTEGER DEFAULT 0 NOT NULL,
-  contentclass_version INTEGER DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  name VARCHAR(255) DEFAULT '' NOT NULL
-);
-ALTER TABLE exp_class_translation ADD CONSTRAINT PK_EXP_CLASS_TRANSLATION PRIMARY KEY (contentclass_id, contentclass_version, language_id);
-CREATE INDEX exp_class_translation_lang ON exp_class_translation (language_id);
-CREATE TABLE exp_state_translation (
-  description BLOB SUB_TYPE TEXT,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  name VARCHAR(45) DEFAULT '' NOT NULL,
-  owner_id INTEGER DEFAULT 0 NOT NULL,
-  owner_type INTEGER DEFAULT 0 NOT NULL
-);
-ALTER TABLE exp_state_translation ADD CONSTRAINT PK_EXP_STATE_TRANSLATION PRIMARY KEY (owner_type, owner_id, language_id);
-CREATE INDEX exp_state_translation_lang ON exp_state_translation (language_id);
-CREATE TABLE exp_urlalias (
-  action VARCHAR(255) DEFAULT '' NOT NULL,
-  action_type VARCHAR(32) DEFAULT '' NOT NULL,
-  alias_redirects INTEGER DEFAULT 1 NOT NULL,
-  id INTEGER DEFAULT 0 NOT NULL,
-  is_alias INTEGER DEFAULT 0 NOT NULL,
-  is_original INTEGER DEFAULT 0 NOT NULL,
-  language_id BIGINT DEFAULT 0 NOT NULL,
-  link INTEGER DEFAULT 0 NOT NULL,
-  parent INTEGER DEFAULT 0 NOT NULL,
-  text VARCHAR(813) NOT NULL,
-  text_md5 VARCHAR(32) DEFAULT '' NOT NULL
-);
-COMMENT ON COLUMN exp_urlalias.text IS 'exp:longtext';
-ALTER TABLE exp_urlalias ADD CONSTRAINT PK_EXP_URLALIAS PRIMARY KEY (parent, text_md5, language_id);
-CREATE INDEX exp_urlalias_action ON exp_urlalias (action, is_original);
-CREATE INDEX exp_urlalias_id ON exp_urlalias (id);
-CREATE INDEX exp_urlalias_lang ON exp_urlalias (language_id);
-CREATE INDEX exp_urlalias_text ON exp_urlalias (text, id, link);
