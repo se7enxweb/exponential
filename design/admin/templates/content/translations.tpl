@@ -195,7 +195,7 @@
         <h2 class="a4-h2">{'More than %max languages'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</h2>
         <span class="a4-meta">{if $language_extra.state|eq( 'enabled' )}{'Switched on'|i18n( 'design/admin/content/translations' )}{elseif $language_extra.state|eq( 'pending' )}{'Being switched on'|i18n( 'design/admin/content/translations' )}{elseif $language_extra.state|eq( '' )}{'Switched off'|i18n( 'design/admin/content/translations' )}{else}{'Unknown'|i18n( 'design/admin/content/translations' )}{/if}</span>
     </summary>
-    <div class="a4-fold-body">
+    <div class="a4-fold-body a4-stack">
         <p>{'Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</p>
         {if $language_extra.state|eq( 'pending' )}
         <p>{'The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:'|i18n( 'design/admin/content/translations' )} <code>php bin/console cache:pool:clear cache.global_clearer</code></p>
