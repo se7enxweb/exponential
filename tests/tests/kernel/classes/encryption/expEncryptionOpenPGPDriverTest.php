@@ -90,7 +90,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
 
     private function gpgCli( $home, array $args, $stdin = '' )
     {
-        return expEncryptionProcess::run( array_merge( array( expEncryptionProcess::onPath( 'gpg' ), '--batch', '--no-tty', '--homedir', $home ), $args ), $stdin );
+        return expEncryptionProcess::run( array_merge( array( expEncryptionProcess::onPath( 'gpg', true ), '--batch', '--no-tty', '--homedir', $home ), $args ), $stdin );
     }
 
     /** PG-01 */
