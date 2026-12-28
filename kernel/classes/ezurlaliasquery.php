@@ -514,7 +514,7 @@ class eZURLAliasQuery
         {
             $row['always_available'] = $row['lang_mask'] % 2;
             $mask = $row['lang_mask'] & ~1;
-            for ( $i = 1; $i < $maxNumberOfLanguages; ++$i )
+            for ( $i = 1; $i <= $maxNumberOfLanguages; ++$i )
             {
                 $newMask = (1 << $i);
                 if ( ($newMask & $mask) > 0 )

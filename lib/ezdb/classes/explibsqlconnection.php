@@ -34,7 +34,11 @@ if ( !defined( 'SQLITE3_BOTH' ) )
  * No library: PHP's curl extension, or its HTTP stream wrapper (allow_url_fopen) without curl. Keep-alive is used
  * where curl is there. A request that fails on the way (the connection lost, a stream the server has let expire)
  * is sent again once on a new stream, outside a transaction only: inside one the transaction is lost, and the
- * statement fails with the reason.
+ * statement fails with the reason. A write is sent again only when the server cannot have run it (no connection, an
+ * expired stream): after a timeout or a lost answer it may have, and a second time would write it twice.
+ *
+ * Requests are JSON, which holds UTF-8 only: a text value with other bytes is sent as a blob literal (X'...') and read
+ * back as the same bytes; such bytes elsewhere in a statement fail it. Nothing is replaced without a message.
  *
  * @since 6.0.15
  */
@@ -94,6 +98,12 @@ class expLibSQLConnection
 
     /** @var string the CA file that checks the server's certificate over https ('' for the system's), setCAFile() */
     protected $CAFile = '';
+
+    /** @var bool whether the server may have run the last request although it failed (statement()) */
+    protected $MaybeRun = false;
+
+    /** Curl's errors before a request leaves: name, connection, TLS */
+    const CURL_UNSENT = array( 5, 6, 7, 35, 51, 53, 54, 58, 59, 60, 66, 77, 83 );
 
     /** @var resource|object|null the curl handle, per process */
     protected $Curl = null;
@@ -349,6 +359,9 @@ class expLibSQLConnection
     protected function execute( $sql )
     {
         $this->Statements++;
+        $sql = $this->sendable( $sql );
+        if ( $sql === false )
+            return false;
         $response = $this->statement( array( 'type' => 'execute', 'stmt' => array( 'sql' => (string)$sql, 'want_rows' => true ) ), $sql );
         if ( $response === false )
             return false;
@@ -378,13 +391,81 @@ class expLibSQLConnection
      */
     protected function sequence( $sql )
     {
-        return $this->statement( array( 'type' => 'sequence', 'sql' => (string)$sql ), $sql ) !== false;
+        $sql = $this->sendable( $sql );
+        return $sql !== false && $this->statement( array( 'type' => 'sequence', 'sql' => $sql ), $sql ) !== false;
+    }
+
+    /**
+     * The statement as JSON can carry it (binaryAsBlobs()), or false with the error set.
+     *
+     * @param string $sql
+     * @return string|false
+     */
+    protected function sendable( $sql )
+    {
+        $sql = self::binaryAsBlobs( $sql );
+        if ( $sql === null )
+        {
+            $this->setError( 1, '', 'the statement holds bytes that are not UTF-8 outside its text values; it was not sent' );
+            return false;
+        }
+        return $sql;
+    }
+
+    /**
+     * A statement in UTF-8: a text value with bytes that are not UTF-8 becomes a blob literal of the same bytes. Null
+     * when such bytes are anywhere else (a name, a comment). A statement in UTF-8 is returned as it is (pure).
+     *
+     * @param string $sql
+     * @return string|null
+     */
+    public static function binaryAsBlobs( $sql )
+    {
+        $sql = (string)$sql;
+        if ( self::isUtf8( $sql ) )
+            return $sql;
+        $out = '';
+        $offset = 0;
+        // in the blanked statement a text value is two quotes with spaces between them
+        preg_match_all( "/' *+'/", eZSQLite3DB::blankLiterals( $sql ), $literals, PREG_OFFSET_CAPTURE );
+        foreach ( $literals[0] as $literal )
+        {
+            $text = substr( $sql, $literal[1], strlen( $literal[0] ) );
+            if ( self::isUtf8( $text ) )
+                continue;
+            $out .= substr( $sql, $offset, $literal[1] - $offset ) . "X'" . bin2hex( str_replace( "''", "'", substr( $text, 1, -1 ) ) ) . "'";
+            $offset = $literal[1] + strlen( $text );
+        }
+        $out .= substr( $sql, $offset );
+        return self::isUtf8( $out ) ? $out : null;
+    }
+
+    /** Whether $text is valid UTF-8, as json_encode() takes it (pure) */
+    protected static function isUtf8( $text )
+    {
+        return function_exists( 'mb_check_encoding' ) ? mb_check_encoding( $text, 'UTF-8' ) : json_encode( $text ) !== false;
+    }
+
+    /**
+     * Whether a statement only reads, so that running it twice changes nothing: SELECT, EXPLAIN, a PRAGMA that asks,
+     * transaction control, and a WITH without INSERT, UPDATE, DELETE or REPLACE (pure).
+     *
+     * @param string $sql
+     * @return bool
+     */
+    public static function isRepeatable( $sql )
+    {
+        if ( !eZSQLite3DB::isWriteStatement( $sql ) )
+            return strpos( rtrim( eZSQLite3DB::blankLiterals( $sql ), "; \t\r\n" ), ';' ) === false;
+        $blank = eZSQLite3DB::blankLiterals( $sql );
+        return preg_match( '/^\s*WITH\b/i', $blank ) === 1 && !preg_match( '/\b(?:INSERT|UPDATE|DELETE|REPLACE)\b|;\s*\S/i', $blank );
     }
 
     /**
      * Sends one statement request on the stream: the stream stays open when a transaction is (or may be about to be)
-     * open, and is closed by the same request otherwise. Sent again once on a new stream when the stream had expired
-     * or the request did not reach the server, outside a transaction.
+     * open, and is closed by the same request otherwise. Sent again once on a new stream, outside a transaction, when
+     * the stream had expired or the request did not reach the server; when the server may have run it (a timeout, a
+     * lost or unreadable answer), only a statement that reads (isRepeatable()).
      *
      * @param array $request
      * @param string $sql
@@ -407,6 +488,7 @@ class expLibSQLConnection
             // The stream stays open for the next statement: a new stream is a new connection of the server to the
             // database, which cost sqld 18 ms of a 20 ms read and 70 of a 76 ms write (measured, sqld 0.24 on
             // loopback). close() closes it; one the server let expire while idle is replaced (below).
+            $this->MaybeRun = false;
             $keepOpen = $this->KeepStreamOpen || $this->InTransaction || self::opensTransaction( $sql );
             $requests = array( $request );
             if ( $this->Version >= 3 )
@@ -416,8 +498,10 @@ class expLibSQLConnection
             $results = $this->pipeline( $requests, !$keepOpen );
             if ( $results === false )
             {
-                $retry = !$wasInTransaction && $try === 0
-                         && ( $this->ErrorCode === self::TRANSPORT_ERROR || in_array( $this->HranaCode, array( 'STREAM_EXPIRED', 'INVALID_BATON' ), true ) );
+                $expired = in_array( $this->HranaCode, array( 'STREAM_EXPIRED', 'INVALID_BATON' ), true );
+                $unsafe = $this->MaybeRun && !$expired && !self::isRepeatable( $sql );
+                $retry = !$wasInTransaction && $try === 0 && !$unsafe
+                         && ( $this->ErrorCode === self::TRANSPORT_ERROR || $expired );
                 if ( $retry )
                 {
                     $this->Retries++;
@@ -426,8 +510,12 @@ class expLibSQLConnection
                 if ( $wasInTransaction )
                 {
                     $this->InTransaction = false;
-                    $this->ErrorMessage .= '; the transaction on the libSQL server is lost';
+                    $this->ErrorMessage .= $this->MaybeRun && !$expired && preg_match( '/^\s*(?:COMMIT|END)\b/i', (string)$sql )
+                        ? '; the answer to the COMMIT is missing, so the transaction may have been stored or not'
+                        : '; the transaction on the libSQL server is lost';
                 }
+                elseif ( $unsafe )
+                    $this->ErrorMessage .= '; the server may have carried out the statement all the same, so it was not sent a second time';
                 return false;
             }
             if ( $this->Version >= 3 && isset( $results[1]['type'] ) && $results[1]['type'] === 'ok' )
@@ -464,13 +552,13 @@ class expLibSQLConnection
     {
         $body = array( 'baton' => $this->Baton, 'requests' => $requests );
         $url = ( $this->StreamUrl !== null ? $this->StreamUrl : $this->Url ) . '/v' . $this->Version . '/pipeline';
-        $answer = $this->send( 'POST', $url, json_encode( $body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE ) );
+        $answer = $this->send( 'POST', $url, json_encode( $body, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
         if ( $answer['status'] === 404 && $this->Version >= 3 && $this->Baton === null )
         {
             // a server of Hrana 2 only (sqld before 0.22)
             $this->Version = 2;
             $requests = array_values( array_filter( $requests, function ( $r ) { return $r['type'] !== 'get_autocommit'; } ) );
-            $answer = $this->send( 'POST', $this->Url . '/v2/pipeline', json_encode( array( 'baton' => null, 'requests' => $requests ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE ) );
+            $answer = $this->send( 'POST', $this->Url . '/v2/pipeline', json_encode( array( 'baton' => null, 'requests' => $requests ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) );
             if ( $answer['status'] === 200 )
             {
                 $decoded = json_decode( (string)$answer['body'], true );
@@ -486,6 +574,9 @@ class expLibSQLConnection
         {
             $this->Baton = null;
             $this->StreamUrl = null;
+            // no answer, or an error of the server or a proxy before it (502, 504); a 4xx was refused before it ran
+            $this->MaybeRun = ( $answer['status'] === 0 && empty( $answer['unsent'] ) ) || $answer['status'] < 400 && $answer['status'] > 0
+                              || $answer['status'] >= 500;
             if ( $answer['status'] === 0 )
             {
                 $this->setError( self::TRANSPORT_ERROR, '', 'the libSQL server at ' . $this->Url . ' could not be reached: ' . $answer['error'] );
@@ -507,6 +598,7 @@ class expLibSQLConnection
         {
             $this->Baton = null;
             $this->StreamUrl = null;
+            $this->MaybeRun = true;
             $this->setError( self::TRANSPORT_ERROR, '', 'the libSQL server sent an answer that is not Hrana JSON: ' . self::shorten( (string)$answer['body'] ) );
             return false;
         }
@@ -534,7 +626,8 @@ class expLibSQLConnection
      * @param string $method GET or POST
      * @param string $url
      * @param string|null $body JSON
-     * @return array array( 'status' => int (0: no answer), 'body' => string, 'error' => string )
+     * @return array array( 'status' => int (0: no answer), 'body' => string, 'error' => string ); 'unsent' => true when
+     *               the request certainly did not reach the server
      */
     protected function send( $method, $url, $body )
     {
@@ -565,7 +658,12 @@ class expLibSQLConnection
             $response = curl_exec( $curl );
             $this->NetworkTime += microtime( true ) - $start;
             if ( $response === false )
-                return array( 'status' => 0, 'body' => '', 'error' => curl_error( $curl ) );
+            {
+                // a timeout (28) before the request was started is one of the connection
+                $unsent = in_array( curl_errno( $curl ), self::CURL_UNSENT, true )
+                          || ( curl_errno( $curl ) === 28 && (float)curl_getinfo( $curl, CURLINFO_PRETRANSFER_TIME ) === 0.0 );
+                return array( 'status' => 0, 'body' => '', 'error' => curl_error( $curl ), 'unsent' => $unsent );
+            }
             return array( 'status' => (int)curl_getinfo( $curl, CURLINFO_RESPONSE_CODE ), 'body' => (string)$response, 'error' => '' );
         }
         $context = stream_context_create( array( 'http' => array( 'method' => $method, 'header' => implode( "\r\n", $headers ),
@@ -583,7 +681,8 @@ class expLibSQLConnection
         restore_error_handler();
         $this->NetworkTime += microtime( true ) - $start;
         if ( $response === false )
-            return array( 'status' => 0, 'body' => '', 'error' => $error !== '' ? $error : 'no answer' );
+            return array( 'status' => 0, 'body' => '', 'error' => $error !== '' ? $error : 'no answer',
+                          'unsent' => preg_match( '/getaddrinfo|php_network_getaddresses|Connection refused|No route to host|Network is unreachable/i', $error ) === 1 );
         $status = 0;
         foreach ( isset( $meta['wrapper_data'] ) ? (array)$meta['wrapper_data'] : array() as $line )
         {

@@ -66,6 +66,9 @@ class expGraphQLPublicKeySqliteTest extends TestCase
 
     protected function tearDown(): void
     {
+        // what the test published is noted for the end of the process, when its database is gone: the kernel would open
+        // the default connection of settings/site.ini to complete the notes
+        expGraphQLEventListener::reset();
         if ( $this->saved !== null )
         {
             if ( $this->saved['access'] === null )

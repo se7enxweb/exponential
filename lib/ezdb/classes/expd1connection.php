@@ -66,6 +66,8 @@ class expD1Connection extends expRqliteConnection
      */
     protected function request( array $statements, $path = '' )
     {
+        if ( !$this->isSendable( $statements ) )
+            return false;
         $answer = $this->send( 'POST', $this->Url . '/raw', json_encode( array( 'sql' => (string)$statements[0] ) ) );
         if ( $answer['status'] === 0 )
         {

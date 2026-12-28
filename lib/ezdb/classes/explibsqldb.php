@@ -262,133 +262,124 @@ class expLibSQLDB extends eZSQLite3DB
     /**
      * MySQL's BIT_OR() and BIT_AND(), which the SQLite driver registers in PHP, written in SQL the server runs: the
      * bits 0 to 62 one by one, MAX() of each for BIT_OR, MIN() for BIT_AND, 0 for no rows as on a local file (pure).
-     * Other SQL is returned as it is.
+     * Other SQL is returned as it is, and so is every text value: "BIT_OR( x )" in an article stays what it says.
      *
      * @param string $sql
      * @return string
      */
     public static function rewriteFunctions( $sql )
     {
-        $sql = self::rewriteMod( (string)$sql );
-        if ( stripos( $sql, 'BIT_' ) === false || !preg_match( '/\bBIT_(?:OR|AND)\s*\(/i', $sql ) )
-            return $sql;
-        $out = '';
-        $offset = 0;
-        while ( preg_match( '/\bBIT_(OR|AND)\s*\(/i', $sql, $m, PREG_OFFSET_CAPTURE, $offset ) )
+        return self::rewriteCalls( self::rewriteMod( (string)$sql ), '/\bBIT_(OR|AND)\s*\(/i', function ( $name, $argument )
         {
-            $start = $m[0][1];
-            $open = $start + strlen( $m[0][0] );
-            $close = self::closingParenthesis( $sql, $open );
-            if ( $close === null )
-                break;
-            $argument = self::rewriteFunctions( substr( $sql, $open, $close - $open ) );
-            $aggregate = strtoupper( $m[1][0] ) === 'OR' ? 'MAX' : 'MIN';
+            $argument = self::rewriteFunctions( $argument );
+            $aggregate = strtoupper( $name ) === 'OR' ? 'MAX' : 'MIN';
             $terms = array();
             for ( $bit = 0; $bit < 63; $bit++ )
                 $terms[] = "$aggregate(($argument)&" . ( 1 << $bit ) . ')';
-            $out .= substr( $sql, $offset, $start - $offset ) . 'COALESCE((' . implode( '|', $terms ) . '),0)';
-            $offset = $close + 1;
-        }
-        return $out . substr( $sql, $offset );
+            return 'COALESCE((' . implode( '|', $terms ) . '),0)';
+        } );
     }
 
     /**
      * MySQL's MOD( a, b ), which the SQLite driver registers in PHP and a server built without SQLite's math functions
      * (rqlite) does not know, as SQLite's operator: ((a) % (b)), NULL for a zero divisor as MySQL answers (pure).
+     * Text values stay as they are.
      *
      * @param string $sql
      * @return string
      */
     public static function rewriteMod( $sql )
     {
-        $sql = (string)$sql;
-        if ( stripos( $sql, 'MOD' ) === false || !preg_match( '/(?<![\w.])MOD\s*\(/i', $sql ) )
+        return self::rewriteCalls( (string)$sql, '/(?<![\w.])(MOD)\s*\(/i', function ( $name, $inside )
+        {
+            $arguments = self::splitArguments( $inside );
+            if ( count( $arguments ) !== 2 )
+                return null;
+            return '((' . self::rewriteMod( $arguments[0] ) . ') % (' . self::rewriteMod( $arguments[1] ) . '))';
+        } );
+    }
+
+    /**
+     * Replaces the calls of a function in a statement. The calls and their closing parentheses are looked for with
+     * the text values, quoted names and comments blanked (eZSQLite3DB::blankLiterals()), so none of those changes.
+     *
+     * @param string $sql
+     * @param string $pattern finds the name and the opening parenthesis; group 1 is handed to $replace
+     * @param callable $replace gets group 1 and the text between the parentheses; returns the SQL that takes the
+     *                          call's place, or null to leave the name and go on inside the parentheses
+     * @return string
+     */
+    private static function rewriteCalls( $sql, $pattern, $replace )
+    {
+        if ( !preg_match( $pattern, $sql ) )
             return $sql;
+        $blank = self::blankLiterals( $sql );
         $out = '';
         $offset = 0;
-        while ( preg_match( '/(?<![\w.])MOD\s*\(/i', $sql, $m, PREG_OFFSET_CAPTURE, $offset ) )
+        while ( preg_match( $pattern, $blank, $m, PREG_OFFSET_CAPTURE, $offset ) )
         {
             $start = $m[0][1];
             $open = $start + strlen( $m[0][0] );
-            $close = self::closingParenthesis( $sql, $open );
+            $close = self::closingParenthesis( $blank, $open );
             if ( $close === null )
                 break;
-            $arguments = self::splitArguments( substr( $sql, $open, $close - $open ) );
-            if ( count( $arguments ) !== 2 )
+            $replacement = $replace( $m[1][0], substr( $sql, $open, $close - $open ) );
+            if ( $replacement === null )
             {
                 $out .= substr( $sql, $offset, $open - $offset );
                 $offset = $open;
                 continue;
             }
-            $out .= substr( $sql, $offset, $start - $offset ) . '((' . self::rewriteMod( $arguments[0] ) . ') % (' . self::rewriteMod( $arguments[1] ) . '))';
+            $out .= substr( $sql, $offset, $start - $offset ) . $replacement;
             $offset = $close + 1;
         }
         return $out . substr( $sql, $offset );
     }
 
     /**
-     * The arguments of a function call, split at the commas outside parentheses and quotes (pure).
+     * The arguments of a function call, split at the commas outside parentheses, text values and comments (pure).
      *
      * @param string $text
      * @return array
      */
     protected static function splitArguments( $text )
     {
+        $blank = self::blankLiterals( $text );
         $parts = array();
         $depth = 0;
-        $quote = null;
-        $current = '';
-        for ( $i = 0, $n = strlen( $text ); $i < $n; $i++ )
+        $from = 0;
+        for ( $i = 0, $n = strlen( $blank ); $i < $n; $i++ )
         {
-            $c = $text[$i];
-            if ( $quote !== null )
-            {
-                if ( $c === $quote )
-                    $quote = null;
-            }
-            elseif ( $c === "'" || $c === '"' )
-                $quote = $c;
-            elseif ( $c === '(' )
+            $c = $blank[$i];
+            if ( $c === '(' )
                 $depth++;
             elseif ( $c === ')' )
                 $depth--;
             elseif ( $c === ',' && $depth === 0 )
             {
-                $parts[] = trim( $current );
-                $current = '';
-                continue;
+                $parts[] = trim( substr( $text, $from, $i - $from ) );
+                $from = $i + 1;
             }
-            $current .= $c;
         }
-        $parts[] = trim( $current );
+        $parts[] = trim( substr( $text, $from ) );
         return $parts;
     }
 
     /**
-     * The position of the parenthesis that closes the one opened before $position, outside quotes; null when none.
+     * The position of the parenthesis that closes the one opened before $position; null when none.
      *
-     * @param string $sql
+     * @param string $blank the statement as blankLiterals() gives it
      * @param int $position
      * @return int|null
      */
-    protected static function closingParenthesis( $sql, $position )
+    protected static function closingParenthesis( $blank, $position )
     {
         $depth = 1;
-        $quote = null;
-        for ( $i = $position, $n = strlen( $sql ); $i < $n; $i++ )
+        for ( $i = $position, $n = strlen( $blank ); $i < $n; $i++ )
         {
-            $c = $sql[$i];
-            if ( $quote !== null )
-            {
-                if ( $c === $quote )
-                    $quote = null;
-                continue;
-            }
-            if ( $c === "'" || $c === '"' )
-                $quote = $c;
-            elseif ( $c === '(' )
+            if ( $blank[$i] === '(' )
                 $depth++;
-            elseif ( $c === ')' && --$depth === 0 )
+            elseif ( $blank[$i] === ')' && --$depth === 0 )
                 return $i;
         }
         return null;

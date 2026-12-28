@@ -147,6 +147,25 @@ class expRqliteConnection extends expLibSQLConnection
     }
 
     /**
+     * Whether the statements are UTF-8, which their JSON needs; the error is set when not. A blob literal, as libSQL
+     * gets one, is no way out here: rqlite answers it as base64 text, by the column's declared type.
+     *
+     * @param array $statements
+     * @return bool
+     */
+    protected function isSendable( array $statements )
+    {
+        foreach ( $statements as $sql )
+        {
+            if ( self::isUtf8( (string)$sql ) )
+                continue;
+            $this->setError( 1, '', 'the statement holds bytes that are not UTF-8; it was not sent' );
+            return false;
+        }
+        return true;
+    }
+
+    /**
      * Sends statements and reads the first result.
      *
      * @param array $statements
@@ -155,6 +174,8 @@ class expRqliteConnection extends expLibSQLConnection
      */
     protected function request( array $statements, $path = '/db/request' )
     {
+        if ( !$this->isSendable( $statements ) )
+            return false;
         $url = $this->Url . $path . '?level=' . $this->Level . '&timings=false';
         $answer = $this->send( 'POST', $url, json_encode( $statements ) );
         if ( $answer['status'] === 0 )

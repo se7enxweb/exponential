@@ -123,7 +123,11 @@ so a transaction the server ended (an error, its transaction timeout) is known a
 
 The server lets an idle stream go after 10 seconds. A statement outside a transaction that finds its stream gone (HTTP
 400 "invalid baton"), or whose request did not reach the server, is sent once more on a new stream; inside a
-transaction the transaction is lost, and the statement fails with that reason. `close()`, at the end of every request,
+transaction the transaction is lost, and the statement fails with that reason. When the server may have run the
+statement although no answer came (a timeout, a lost connection, HTTP 502 or 504), only a statement that reads is sent
+again: a write fails with "the server may have carried out the statement all the same, so it was not sent a second
+time", because a second try could write it twice. After a `COMMIT` without an answer the message says that the
+transaction may have been stored or not. `close()`, at the end of every request,
 closes the stream.
 
 ## What differs from SQLite
@@ -132,7 +136,8 @@ closes the stream.
 |---|---|---|
 | Who waits for the write lock | the writer gate (a lock file next to the database) and SQLite's busy handler | the server; no lock file |
 | A long write transaction while another writer waits | the other waits (up to `SQLiteTransactionWait`) | **sqld ends the first after its transaction timeout (about 5 s)**: its next statement fails with "the libSQL server ended the transaction", and the kernel rolls it back |
-| `md5()`, `BIT_OR()`, `BIT_AND()`, `MOD()` | functions registered in PHP | `md5()` of a literal is worked out in PHP, of a column it is the server's `md5()` as hex; `BIT_OR()` and `BIT_AND()` are written as `MAX()`/`MIN()` of each bit; `MOD()` is the server's own (math functions built in) |
+| `md5()`, `BIT_OR()`, `BIT_AND()`, `MOD()` | functions registered in PHP | `md5()` of a literal is worked out in PHP, of a column it is the server's `md5()` as hex; `BIT_OR()` and `BIT_AND()` are written as `MAX()`/`MIN()` of each bit; `MOD( a, b )` as `((a) % (b))`. Text values, quoted names and comments are never rewritten |
+| Text with bytes that are not UTF-8 | stored as they are | the value is sent as a blob literal and comes back with the same bytes; the server keeps it as a BLOB, so `length()` counts bytes and it is not equal to a text. Such bytes outside a text value fail the statement |
 | Temporary tables | `CREATE TEMPORARY TABLE` | refused by the server: `createTempTable()` makes an ordinary table of the caller's unique name, dropped by `dropTempTable()` or at the end of the connection |
 | PRAGMAs (WAL, cache, mmap) | set per connection | the server's own; none sent |
 | Several web servers | no (one machine's file) | yes: one database for all |
@@ -163,7 +168,7 @@ site installed with `exp:install --db=libsql`.
 | Migrations after the install | works | 4 migrations applied, 0 failed (the installer's run) |
 | Upgrade captions (the dump before an upgrade) | **does not** | "no built-in dump for a libSQL server": back the server up with its own tools and run with `--no-backup`; a rollback says the same |
 | Migration captions (the marker of the database's state) | works | the rows of every table, hashed |
-| Stream expired, connection lost, outside a transaction | works | sent again once |
+| Stream expired, connection lost, outside a transaction | works | sent again once; a write only when the server cannot have run it |
 | Without curl (`allow_url_fopen`) | works | the live tests run once over PHP's stream wrapper |
 | A token the server refuses | works | the connection fails with "HTTP 401", the token never in the message |
 | Turso's cloud | **not tested** | the same protocol over HTTPS with a token; no account was used. `expTursoDB` refuses to connect without a token |
@@ -215,7 +220,8 @@ the schema planner, the describer and the table lists treat them as SQLite. Both
 
 Two more SQLite services use the same driver code with their own transport. The SQL, the schema and `databaseName()`
 (`sqlite`) are the SQLite driver's; md5 of a literal and `BIT_OR`/`BIT_AND` are rewritten as for libSQL, and MySQL's
-`MOD( a, b )` is written as `((a) % (b))`.
+`MOD( a, b )` is written as `((a) % (b))`, never inside a text value. A statement with bytes that are not UTF-8 is
+refused with that reason.
 
 - **rqlite** (`DatabaseImplementation=rqlite`, `expRqliteDB`): distributed SQLite over Raft. `Server` and `Port` (4001)
   name any node of the cluster (a follower forwards writes to the leader), `User` and `Password` its basic auth,

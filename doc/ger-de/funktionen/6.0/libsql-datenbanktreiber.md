@@ -130,7 +130,11 @@ sofort bekannt.
 Der Server gibt einen untätigen Stream nach 10 Sekunden auf. Eine Anweisung außerhalb einer Transaktion, die ihren
 Stream nicht mehr vorfindet (HTTP 400 "invalid baton"), oder deren Anfrage den Server nicht erreichte, wird einmal auf
 einem neuen Stream wiederholt; in einer Transaktion ist die Transaktion verloren, und die Anweisung scheitert mit
-diesem Grund. `close()` am Ende jeder Anfrage schließt den Stream.
+diesem Grund. Kann der Server die Anweisung ausgeführt haben, obwohl keine Antwort kam (Zeitüberschreitung, verlorene
+Verbindung, HTTP 502 oder 504), wird nur eine lesende Anweisung wiederholt: Ein Schreibzugriff scheitert mit "the
+server may have carried out the statement all the same, so it was not sent a second time", denn ein zweiter Versuch
+könnte ihn doppelt ausführen. Nach einem `COMMIT` ohne Antwort sagt die Meldung, dass die Transaktion gespeichert sein
+kann oder nicht. `close()` am Ende jeder Anfrage schließt den Stream.
 
 ## Was anders ist als bei SQLite
 
@@ -138,7 +142,8 @@ diesem Grund. `close()` am Ende jeder Anfrage schließt den Stream.
 |---|---|---|
 | Wer auf die Schreibsperre wartet | das Schreibtor (eine Sperrdatei neben der Datenbank) und SQLite's Busy-Handler | der Server; keine Sperrdatei |
 | Eine lange Schreibtransaktion, während ein anderer schreiben will | der andere wartet (bis `SQLiteTransactionWait`) | **sqld beendet die erste nach seinem Transaktions-Timeout (etwa 5 s)**: ihre nächste Anweisung scheitert mit "the libSQL server ended the transaction", und der Kernel rollt sie zurück |
-| `md5()`, `BIT_OR()`, `BIT_AND()`, `MOD()` | in PHP registrierte Funktionen | `md5()` eines Literals rechnet PHP, einer Spalte ist es das `md5()` des Servers als Hex; `BIT_OR()` und `BIT_AND()` werden als `MAX()`/`MIN()` jedes Bits geschrieben; `MOD()` ist das des Servers (mathematische Funktionen eingebaut) |
+| `md5()`, `BIT_OR()`, `BIT_AND()`, `MOD()` | in PHP registrierte Funktionen | `md5()` eines Literals rechnet PHP, einer Spalte ist es das `md5()` des Servers als Hex; `BIT_OR()` und `BIT_AND()` werden als `MAX()`/`MIN()` jedes Bits geschrieben; `MOD( a, b )` als `((a) % (b))`. Textwerte, Namen in Anführungszeichen und Kommentare werden nie umgeschrieben |
+| Text mit Bytes, die kein UTF-8 sind | unverändert gespeichert | der Wert wird als Blob-Literal gesendet und kommt mit denselben Bytes zurück; der Server hält ihn als BLOB, `length()` zählt also Bytes, und er ist keinem Text gleich. Solche Bytes außerhalb eines Textwerts lassen die Anweisung scheitern |
 | Temporäre Tabellen | `CREATE TEMPORARY TABLE` | vom Server abgelehnt: `createTempTable()` legt eine gewöhnliche Tabelle unter dem eindeutigen Namen des Aufrufers an, die `dropTempTable()` oder das Ende der Verbindung löscht |
 | PRAGMAs (WAL, Cache, mmap) | pro Verbindung gesetzt | die des Servers; keine gesendet |
 | Mehrere Webserver | nein (die Datei einer Maschine) | ja: eine Datenbank für alle |
@@ -169,7 +174,7 @@ ganze Site mit `exp:install --db=libsql` installiert.
 | Migrationen nach der Installation | funktioniert | 4 Migrationen angewendet, 0 gescheitert (der Lauf des Installers) |
 | Upgrade-Sicherungspunkte (der Dump vor einem Upgrade) | **nein** | "no built-in dump for a libSQL server": den Server mit seinen eigenen Werkzeugen sichern und mit `--no-backup` laufen lassen; ein Rollback sagt dasselbe |
 | Migrations-Sicherungspunkte (die Markierung des Datenbankzustands) | funktioniert | die Zeilen jeder Tabelle, gehasht |
-| Abgelaufener Stream, verlorene Verbindung, außerhalb einer Transaktion | funktioniert | einmal wiederholt |
+| Abgelaufener Stream, verlorene Verbindung, außerhalb einer Transaktion | funktioniert | einmal wiederholt; ein Schreibzugriff nur, wenn der Server ihn nicht ausgeführt haben kann |
 | Ohne curl (`allow_url_fopen`) | funktioniert | die Live-Tests laufen einmal über PHPs Stream-Wrapper |
 | Ein Token, das der Server ablehnt | funktioniert | die Verbindung scheitert mit "HTTP 401", das Token nie in der Meldung |
 | Turso's Cloud | **nicht getestet** | dasselbe Protokoll über HTTPS mit einem Token; kein Konto wurde benutzt. `expTursoDB` verbindet sich ohne Token nicht |
@@ -223,7 +228,8 @@ Beide Engines stehen standardmäßig in `Engines[]`; `turso` ist als ungetestet 
 
 Zwei weitere SQLite-Dienste verwenden denselben Treibercode mit eigenem Transport. SQL, Schema und `databaseName()`
 (`sqlite`) sind die des SQLite-Treibers; md5 eines Literals und `BIT_OR`/`BIT_AND` werden wie bei libSQL umgeschrieben,
-MySQLs `MOD( a, b )` wird zu `((a) % (b))`.
+MySQLs `MOD( a, b )` wird zu `((a) % (b))`, nie innerhalb eines Textwerts. Eine Anweisung mit Bytes, die kein UTF-8
+sind, wird mit dieser Begründung abgelehnt.
 
 - **rqlite** (`DatabaseImplementation=rqlite`, `expRqliteDB`): verteiltes SQLite über Raft. `Server` und `Port` (4001)
   nennen einen beliebigen Knoten des Clusters (ein Follower leitet Schreibzugriffe an den Leader weiter), `User` und

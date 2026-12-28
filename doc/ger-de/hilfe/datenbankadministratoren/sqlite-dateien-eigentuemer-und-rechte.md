@@ -36,10 +36,11 @@ und wie Sie prüfen, dass sich die Datenbank nicht herunterladen lässt. Quelle:
 1. [Die vier Dateien](#die-vier-dateien)
 2. [Wer die Datenbank verwendet](#wer-die-datenbank-verwendet)
 3. [Einmal einrichten](#einmal-einrichten)
-4. [Nach einem Tag prüfen](#nach-einem-tag-prüfen)
-5. [Was Sie nicht tun sollten](#was-sie-nicht-tun-sollten)
-6. [Die Datenbank nie über HTTP ausliefern](#die-datenbank-nie-über-http-ausliefern)
-7. [Checkliste](#checkliste)
+4. [Eine Sperrdatei reparieren](#eine-sperrdatei-reparieren)
+5. [Nach einem Tag prüfen](#nach-einem-tag-prüfen)
+6. [Was Sie nicht tun sollten](#was-sie-nicht-tun-sollten)
+7. [Die Datenbank nie über HTTP ausliefern](#die-datenbank-nie-über-http-ausliefern)
+8. [Checkliste](#checkliste)
 
 ## Die vier Dateien
 
@@ -51,8 +52,10 @@ und wie Sie prüfen, dass sich die Datenbank nicht herunterladen lässt. Quelle:
 | `exponential.db.writer-lock` | die Schreibwarteschlange des Treibers | jeder Prozess (nur lesend genügt für `flock()`) |
 
 SQLite legt `-wal` und `-shm` selbst an und entfernt sie, deshalb muss auch das **Verzeichnis** von jedem Prozess
-schreibbar sein. Der Treiber legt `var/storage/sqlite3/` mit Modus `0775` an, setzt aber weder Modus noch Eigentümer der
-Dateien: Sie erhalten den Eigentümer und die Umask des Prozesses, der sie zuerst angelegt hat.
+schreibbar sein. Der Treiber legt `var/storage/sqlite3/` mit Modus `0775` an. Die Datenbank erhält den Eigentümer und die
+Umask des Prozesses, der sie zuerst angelegt hat. SQLite gibt `-wal` und `-shm` den Modus der Datenbank, und der Treiber
+gibt einer neuen Sperrdatei deren Lese- und Schreibrechte, aber nie mehr, als `EZP_FILE_MODE_MAX` in `config.php`
+erlaubt; legt `root` sie an, erhalten sie auch Eigentümer und Gruppe der Datenbank.
 
 ## Wer die Datenbank verwendet
 
@@ -83,6 +86,22 @@ Geben Sie dann jedem Prozess eine Umask von `0002`, damit neue Dateien für die 
 [Kapitel 8](../../installation/08-die-website-ausliefern.md#87-dateiberechtigungen-und-eigentümer) behandelt die Benutzer, unter denen
 die Server laufen; [Schreibbare Verzeichnisse und Rechte](../hosting/grundlagen/beschreibbare-verzeichnisse-und-berechtigungen.md)
 dasselbe für Hosting-Unternehmen.
+
+## Eine Sperrdatei reparieren
+
+Eine vorhandene Sperrdatei wird nie geändert. Hat eine frühere Version sie als `root` mit Modus `600` angelegt, bleibt sie
+für den Webserver verschlossen. Speichern funktioniert weiterhin, reiht sich aber nicht in die Warteschlange ein, und
+einmal am Tag steht in `var/log/warning.log` "The SQLite lock file ... cannot be opened by this process". Geben Sie beiden
+Dateien Eigentümer, Gruppe und Modus der Datenbank (als `root`; die Website kann online bleiben):
+
+```bash
+cd var/storage/sqlite3
+chown --reference=exponential.db exponential.db.writer-lock exponential.db.writer-queue
+chmod --reference=exponential.db exponential.db.writer-lock exponential.db.writer-queue
+```
+
+Löschen Sie die Sperrdateien nicht, solange ein Prozess die Datenbank geöffnet hat: Die Prozesse würden sich sonst an zwei
+verschiedenen Dateien anstellen.
 
 ## Nach einem Tag prüfen
 

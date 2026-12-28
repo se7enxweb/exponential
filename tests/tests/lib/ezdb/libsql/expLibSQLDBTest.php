@@ -12,6 +12,7 @@
  *  LD-08 - Temporary tables as ordinary tables, dropped by dropTempTable() or close()
  *  LD-09 - No writer gate file; removeDatabase() empties the server's database; versions; statistics
  *  LD-10 - Data table connections: the engines libsql and turso, the options url and tls, a url refused
+ *  LD-12 - Text values that read like MOD(), BIT_OR() or a joined UPDATE are stored as they are
  *  LD-11 - The embedded file mode (Mode=file): the SQLite driver itself on a local file, no transport; Turso never
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -223,6 +224,28 @@ class expLibSQLDBTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( array( 'g' => 1, 'o' => 7, 'a' => 4 ), array( 'g' => 2, 'o' => 7, 'a' => 3 ),
                                   array( 'g' => 3, 'o' => 1 << 40, 'a' => 1 << 40 ) ), $rows );
         $this->assertSame( array( array( 'o' => 0, 'a' => 0 ) ), $db->arrayQuery( 'SELECT BIT_OR( mask ) AS o, BIT_AND( mask ) AS a FROM ezm WHERE g = 9' ) );
+    }
+
+    /** LD-12 */
+    public function testTextValuesThatReadLikeSqlAreStoredAsTheyAre()
+    {
+        $texts = array( 'Use MOD(a, b) here', 'BIT_OR(x) and BIT_AND( y )', "it's MOD(1, 2), isn't it", 'MOD( BIT_OR(a), "b" ) (', ') MOD(3,2',
+                        '-- MOD(1,2)', '/* BIT_OR(z)', 'a `MOD(1,2)` \\', '' );
+        $db = expLibSQLTestKit::driver();
+        $db->query( 'CREATE TABLE ezx ( id INTEGER PRIMARY KEY, n INTEGER, data TEXT )' );
+        foreach ( $texts as $i => $text )
+        {
+            // the same call as code before the value, after it, and not at all
+            $value = "'" . $db->escapeString( $text ) . "'";
+            $db->query( "INSERT INTO ezx ( id, n, data ) VALUES ( $i, MOD( 17, 5 ), $value )" );
+            $this->assertSame( array( array( 'n' => 2, 'data' => $text ) ), $db->arrayQuery( "SELECT n, data FROM ezx WHERE data = $value AND MOD( n, 2 ) = 0" ) );
+            $db->query( "UPDATE ezx SET data = $value, n = MOD( n, 2 ) WHERE id = $i" );
+            $this->assertSame( array( array( 'n' => 0, 'data' => $text ) ), $db->arrayQuery( "SELECT n, data FROM ezx WHERE id = $i" ) );
+        }
+        // calls in calls, a text as an argument, a comment, a name in quotes
+        $this->assertSame( "SELECT ((((a) % (2))) % (length( 'MOD(1,2)' ))), \"MOD(1,2)\" /* MOD(1,2) */ FROM t",
+                           expLibSQLDB::rewriteMod( "SELECT MOD( MOD( a, 2 ), length( 'MOD(1,2)' ) ), \"MOD(1,2)\" /* MOD(1,2) */ FROM t" ) );
+        $this->assertSame( "SELECT x.MOD( 1, 2 ), MOD( 1 ), 'MOD(1,2)'", expLibSQLDB::rewriteFunctions( "SELECT x.MOD( 1, 2 ), MOD( 1 ), 'MOD(1,2)'" ) );
     }
 
     /** LD-07 */
