@@ -69,13 +69,19 @@ class expContentLanguagePlaces
         return $places;
     }
 
-    /** @return string[] the tables of COLUMNS this database has */
+    /**
+     * @throws RuntimeException when the tables cannot be listed
+     * @return string[] the tables of COLUMNS this database has
+     */
     public function tables()
     {
         // MongoDB answers for a collection that does not exist as for an empty one
         if ( $this->db->databaseName() === 'mongo' )
             return array_keys( self::COLUMNS );
         $found = $this->db->eZTableList( eZDBInterface::SERVER_MASTER );
+        // a failed read: the optional tables would be left out, and what they still use would look free
+        if ( !$found )
+            throw new RuntimeException( 'the list of the tables could not be read' );
         $tables = array();
         foreach ( array_keys( self::COLUMNS ) as $table )
             if ( isset( $found[$table] ) || !in_array( $table, self::OPTIONAL_TABLES, true ) )

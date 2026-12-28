@@ -24,7 +24,9 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
                              "language, or they would turn up in that one. This command shows them by table and removes them:\n" .
                              "a draft or old version that exists in no other language, else only the translation. An object,\n" .
                              "class, state or tag that exists in a removed language only stays and is listed (exit 1 with\n" .
-                             "--apply). Without --apply nothing is removed, and the list says how many objects lose a version.\n" .
+                             "--apply). A version whose object is gone is removed. Without --apply nothing is removed, and the\n" .
+                             "list says how many objects lose a version. A read or write that fails ends the run (exit 1); the\n" .
+                             "output then says what was done and where the backup is.\n" .
                              "Removed drafts and versions cannot be restored, so --apply first makes the backup of\n" .
                              "exp:upgrade:backup (var/backup/upgrade/<time>/) and stops when that fails.\n" .
                              "\n" .
@@ -50,7 +52,7 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
         }
 
         $report = \expContentLanguageLeftovers::purge( false );
-        if ( $apply && $report['changes'] )
+        if ( $apply && $report['changes'] && $report['error'] === null )
         {
             $backup = null;
             if ( empty( $options['no-backup'] ) )
@@ -65,7 +67,10 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
             $report = \expContentLanguageLeftovers::purge( true );
             $report['backup'] = $backup ? $backup['dir'] : null;
         }
-        $exit = $apply && $report['kept'] ? 1 : 0;
+        else if ( $apply && $report['error'] !== null )
+            // the list could not be finished: nothing was begun
+            $report = array( 'changes' => array(), 'objects' => array() ) + $report;
+        $exit = $report['error'] !== null || ( $apply && $report['kept'] ) ? 1 : 0;
         if ( $format === 'json' )
             $this->output( json_encode( array( 'schema' => 'exp-language-leftovers/1', 'dry_run' => !$apply ) + $report + array( 'exit' => $exit ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
         else
@@ -83,6 +88,9 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
      */
     public static function lines( array $report, $apply )
     {
+        $error = isset( $report['error'] ) ? 'FAIL: stopped, ' . $report['error'] : null;
+        if ( $error !== null && !$report['leftovers'] )
+            return array( $error . '; nothing was changed' );
         if ( !$report['leftovers'] )
             return array( 'No removed content language left anything behind.', 'PASS' );
         $lines = array( 'Left behind by removed content languages, by the id of the language:' );
@@ -90,7 +98,7 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
             $lines[] = "  $bit: " . \expContentLanguagePlaces::describe( array( $counts ) );
         if ( !empty( $report['backup'] ) )
             $lines[] = 'Backup: ' . $report['backup'];
-        $lines[] = $apply ? 'Changed:' : 'Would change (dry run, nothing changed; --apply makes the change):';
+        $lines[] = $apply ? ( $error !== null ? 'Changed until the error:' : 'Changed:' ) : 'Would change (dry run, nothing changed; --apply makes the change):';
         foreach ( $report['changes'] as $text => $number )
             $lines[] = "  $text: $number";
         if ( !$report['changes'] )
@@ -100,7 +108,11 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
                                 count( $report['objects'] ), array_sum( $report['objects'] ) );
         foreach ( $report['kept'] as $text )
             $lines[] = 'WARN stays: ' . $text . '; translate it into a content language or remove it, then run the command again';
-        $lines[] = $apply && $report['kept'] ? 'FAIL (exit 1)' : 'PASS';
+        if ( $error !== null )
+            $lines[] = $error . ( $apply ? '; the change it happened in was not counted, run the command again' : '; the list is not complete' ) .
+                       ( !empty( $report['backup'] ) ? '. The state before is in the backup ' . $report['backup'] : '' );
+        else
+            $lines[] = $apply && $report['kept'] ? 'FAIL (exit 1)' : 'PASS';
         return $lines;
     }
 }

@@ -30,7 +30,9 @@ versions, URL aliases, states or tags still have it; its place is then not given
 language, or they would turn up in that one. This command shows them by table and removes them:
 a draft or old version that exists in no other language, else only the translation. An object,
 class, state or tag that exists in a removed language only stays and is listed (exit 1 with
---apply). Without --apply nothing is removed, and the list says how many objects lose a version.
+--apply). A version whose object is gone is removed. Without --apply nothing is removed, and the
+list says how many objects lose a version. A read or write that fails ends the run (exit 1); the
+output then says what was done and where the backup is.
 Removed drafts and versions cannot be restored, so --apply first makes the backup of
 exp:upgrade:backup (var/backup/upgrade/<time>/) and stops when that fails.
 

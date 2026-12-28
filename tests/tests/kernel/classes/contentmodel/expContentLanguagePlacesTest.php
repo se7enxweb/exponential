@@ -16,6 +16,9 @@
  *         translation, names, aliases and state names, keeps what exists in a removed language only, frees the place,
  *         and finds nothing the second time
  *  LP-08  a failed read on MongoDB frees no place
+ *  LP-09  whichever read or write fails while the leftovers are removed: the run ends and says so, what exists in a
+ *         removed language only is still there, and the next run finishes; the same on MongoDB
+ *  LP-10  a version whose object is gone is removed and counted apart
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expContentLanguagePlacesTest.php
  *
@@ -30,6 +33,10 @@ class expContentLanguagePlacesTestDB extends eZSQLite3DB
     public $log = array();
     public $onLock = null;
     public $failInsert = false;
+
+    /** The n-th read or write from now on fails, as the driver fails; 0: none */
+    public $failRead = 0;
+    public $failWrite = 0;
 
     function lock( $table )
     {
@@ -48,13 +55,107 @@ class expContentLanguagePlacesTestDB extends eZSQLite3DB
         $this->log[] = $sql;
         if ( $this->failInsert && strpos( $sql, 'INSERT INTO ezcontent_language' ) === 0 )
             return false;
+        if ( $this->failWrite > 0 && preg_match( '/^\s*(UPDATE|DELETE|INSERT|COMMIT)\b/i', $sql ) && --$this->failWrite === 0 )
+        {
+            $this->log[] = 'FAILED';
+            $sql = 'DELETE FROM no_such_table';
+        }
         return parent::query( $sql, $server );
     }
 
     function arrayQuery( $sql, $params = array(), $server = false )
     {
         $this->log[] = $sql;
+        if ( $this->failRead > 0 && --$this->failRead === 0 )
+        {
+            $this->log[] = 'FAILED';
+            $sql = 'SELECT * FROM no_such_table';
+        }
         return parent::arrayQuery( $sql, $params, $server );
+    }
+}
+
+/** Answers the pipelines of the two classes from the SQLite tables, as the MongoDB driver does it; the n-th read fails */
+class expContentLanguagePlacesTestMongo
+{
+    public $ErrorMessage = '';
+    public $reads = 0;
+    public $writes = array();
+    private $rows;
+    private $fails;
+
+    public function __construct( $rows, $fails )
+    {
+        $this->rows = $rows;
+        $this->fails = $fails;
+    }
+
+    function databaseName()
+    {
+        return 'mongo';
+    }
+
+    function setError()
+    {
+        $this->ErrorMessage = '';
+    }
+
+    function escapeString( $text )
+    {
+        return $text;
+    }
+
+    function bitAnd( $a, $b )
+    {
+        return "( $a & $b )";
+    }
+
+    function aggregate( $table, $pipeline )
+    {
+        if ( ++$this->reads === $this->fails )
+        {
+            $this->ErrorMessage = 'not primary';
+            return array();
+        }
+        if ( strpos( $table, 'eztags' ) === 0 )
+            return array();
+        if ( isset( $pipeline[0]['$group'] ) )
+        {
+            $column = substr( $pipeline[0]['$group']['_id'], 1 );
+            return $this->rows->arrayQuery( "SELECT $column, COUNT(*) AS row_count FROM $table GROUP BY $column" ) ?: array();
+        }
+        $where = array();
+        foreach ( $pipeline[0]['$match'] as $column => $value )
+            $where[] = is_array( $value ) ? "( $column & {$value['$bitsAnySet']} ) > 0" : "$column = '$value'";
+        unset( $pipeline[1]['$project']['_id'] );
+        // a collection that does not exist is empty
+        return $this->rows->arrayQuery( 'SELECT ' . implode( ', ', array_keys( $pipeline[1]['$project'] ) ) . " FROM $table WHERE " . implode( ' AND ', $where ) ) ?: array();
+    }
+
+    function begin()
+    {
+    }
+
+    function commit()
+    {
+        return true;
+    }
+
+    function transactionCounter()
+    {
+        return 0;
+    }
+
+    function deleteWhere( $table, $filter )
+    {
+        $this->writes[] = "delete $table";
+        return true;
+    }
+
+    function mongoUpdateMany( $table, $filter, $update )
+    {
+        $this->writes[] = "update $table";
+        return true;
     }
 }
 
@@ -69,6 +170,11 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
     {
         if ( !extension_loaded( 'sqlite3' ) )
             $this->markTestSkipped( 'SQLite3 extension is not loaded' );
+        $this->database();
+    }
+
+    private function database()
+    {
         $this->db = new expContentLanguagePlacesTestDB( array(
             'server' => '', 'port' => '', 'user' => '', 'password' => '', 'database' => ':memory:',
             'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
@@ -329,7 +435,7 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
 
         $this->db->query( 'DELETE FROM eztags WHERE id=2' );
         $this->db->query( 'DELETE FROM eztags_keyword WHERE keyword_id=2' );
-        $this->assertSame( array( 'leftovers' => array(), 'changes' => array(), 'kept' => array(), 'objects' => array() ), expContentLanguageLeftovers::purge( true, $this->db ) );
+        $this->assertSame( array( 'leftovers' => array(), 'changes' => array(), 'kept' => array(), 'objects' => array(), 'error' => null ), expContentLanguageLeftovers::purge( true, $this->db ) );
         $this->assertSame( 4, (int)eZContentLanguage::addLanguage( 'fre-FR', 'French' )->attribute( 'id' ) );
     }
 
@@ -383,5 +489,123 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
         $this->expectException( RuntimeException::class );
         $this->expectExceptionMessage( 'could not be read: connection refused' );
         ( new expContentLanguagePlaces( $db ) )->free( array( 2 ) );
+    }
+
+    /** Object 10 with drafts, names, aliases and a state to clean; object 11 in the removed language only; a version without an object */
+    private function leftovers()
+    {
+        $this->database();
+        $this->germanDraft();
+        $this->insert( 'ezcontentobject_version', array( 'id' => 23, 'contentobject_id' => 10, 'version' => 3, 'initial_language_id' => 4, 'language_mask' => 4, 'status' => 0 ) );
+        $this->attribute( 32, 3, 'ger-DE', 4 );
+        $this->insert( 'ezcontentobject_name', array( 'contentobject_id' => 10, 'content_version' => 1, 'content_translation' => 'eng-US', 'real_translation' => 'eng-US', 'language_id' => 3, 'name' => 'Page' ) );
+        $this->insert( 'ezcontentobject_name', array( 'contentobject_id' => 10, 'content_version' => 2, 'content_translation' => 'ger-DE', 'real_translation' => 'ger-DE', 'language_id' => 4, 'name' => 'Seite' ) );
+        $this->insert( 'ezcobj_state', array( 'id' => 1, 'group_id' => 1, 'identifier' => 'draft', 'language_mask' => 6, 'default_language_id' => 4 ) );
+        $this->insert( 'ezurlalias_ml', array( 'id' => 5, 'parent' => 0, 'text' => 'seite', 'text_md5' => md5( 'seite' ), 'lang_mask' => 4, 'action' => 'eznode:9', 'action_type' => 'eznode', 'link' => 5 ) );
+        $this->germanObject();
+        $this->insert( 'ezcontentobject_version', array( 'id' => 29, 'contentobject_id' => 99, 'version' => 1, 'initial_language_id' => 4, 'language_mask' => 4, 'status' => 0 ) );
+        $this->db->query( 'DELETE FROM ezcontent_language WHERE id=4' );
+        eZContentLanguage::expireCache();
+        eZContentObject::clearCache();
+        $this->db->log = array();
+    }
+
+    private function germanObject()
+    {
+        $this->insert( 'ezcontentobject', array( 'id' => 11, 'contentclass_id' => 1, 'current_version' => 1, 'initial_language_id' => 4, 'language_mask' => 4, 'status' => 1, 'name' => 'Seite' ) );
+        $this->insert( 'ezcontentobject_version', array( 'id' => 24, 'contentobject_id' => 11, 'version' => 1, 'initial_language_id' => 4, 'language_mask' => 4, 'status' => 1 ) );
+        $this->insert( 'ezcontentobject_attribute', array( 'id' => 41, 'contentobject_id' => 11, 'version' => 1, 'contentclassattribute_id' => 1, 'data_type_string' => 'ezstring', 'data_text' => 'Seite', 'language_code' => 'ger-DE', 'language_id' => 4 ) );
+        $this->insert( 'ezcontentobject_name', array( 'contentobject_id' => 11, 'content_version' => 1, 'content_translation' => 'ger-DE', 'real_translation' => 'ger-DE', 'language_id' => 4, 'name' => 'Seite' ) );
+    }
+
+    /** What must be there after every run: object 11, and the English page */
+    private function mustStay()
+    {
+        $rows = array( $this->db->arrayQuery( 'SELECT * FROM ezcontentobject WHERE id = 11' ), $this->value( 'SELECT COUNT(*) FROM ezcontentobject WHERE id = 10' ) );
+        foreach ( array( 'ezcontentobject_version' => 'version', 'ezcontentobject_attribute' => 'id', 'ezcontentobject_name' => 'content_version' ) as $table => $order )
+            $rows[] = $this->db->arrayQuery( "SELECT * FROM $table WHERE contentobject_id = 11 ORDER BY $order" );
+        $rows[] = $this->db->arrayQuery( "SELECT * FROM ezcontentobject_attribute WHERE language_code = 'eng-US' ORDER BY id, version" );
+        $rows[] = $this->db->arrayQuery( "SELECT * FROM ezcontentobject_name WHERE content_translation = 'eng-US'" );
+        return $rows;
+    }
+
+    public static function failing()
+    {
+        return array( 'reads' => array( 'failRead' ), 'writes' => array( 'failWrite' ) );
+    }
+
+    /**
+     * LP-09
+     *
+     * @dataProvider failing
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('failing')]
+    public function testAFailureNeverCostsWhatIsToStay( $which )
+    {
+        $this->leftovers();
+        $before = $this->mustStay();
+        $done = expContentLanguageLeftovers::purge( true, $this->db );
+        $this->assertNull( $done['error'] );
+        $this->assertSame( array( 'object 11, version 1, exists in a removed language only' ), $done['kept'] );
+        $this->assertSame( $before, $this->mustStay() );
+        $complete = $this->state();
+
+        for ( $n = 1; $n < 500; $n++ )
+        {
+            $this->leftovers();
+            $this->db->$which = $n;
+            $done = expContentLanguageLeftovers::purge( true, $this->db );
+            $left = $this->db->$which;
+            $this->db->$which = 0;
+            if ( $left > 0 )
+                break;
+            $this->assertSame( $before, $this->mustStay(), "$which $n" );
+            if ( $done['error'] === null )
+                $this->assertSame( $complete, $this->state(), "$which $n is not reported" );
+            else
+            {
+                $after = array_slice( $this->db->log, array_search( 'FAILED', $this->db->log, true ) + 1 );
+                if ( $which === 'failRead' )
+                    $this->assertSame( array(), preg_grep( '/^\s*COMMIT\b/i', $after ), "$which $n: something is written after the error" );
+                $lines = implode( "\n", Exponential\Command\Kernel\Explanguagepurgeleftovers::lines( $done + array( 'backup' => 'var/backup/upgrade/1' ), true ) );
+                $this->assertStringContainsString( 'FAIL: stopped, ', $lines );
+                if ( $done['leftovers'] )
+                    $this->assertStringContainsString( 'The state before is in the backup var/backup/upgrade/1', $lines );
+            }
+            $this->assertNull( expContentLanguageLeftovers::purge( true, $this->db )['error'] );
+            $this->assertSame( $complete, $this->state(), "$which $n: the next run finishes" );
+        }
+        $this->assertGreaterThan( $which === 'failRead' ? 30 : 10, $n, 'every one was made to fail' );
+        $this->assertLessThan( 500, $n );
+    }
+
+    /** LP-09: MongoDB answers a failed read with an empty array */
+    public function testAFailedReadOnMongoDBRemovesNothing()
+    {
+        $this->germanObject();
+        $this->db->query( 'DELETE FROM ezcontent_language WHERE id=4' );
+        eZContentLanguage::expireCache();
+        for ( $n = 0; $n < 200; $n++ )
+        {
+            $mongo = new expContentLanguagePlacesTestMongo( $this->db, $n );
+            $done = expContentLanguageLeftovers::purge( true, $mongo );
+            $this->assertSame( array(), $mongo->writes, "read $n" );
+            if ( $n > 0 && $mongo->reads < $n )
+                break;
+            $this->assertSame( $n > 0, $done['error'] !== null, "read $n" );
+        }
+        $this->assertGreaterThan( 30, $n );
+    }
+
+    /** LP-10 */
+    public function testAVersionWithoutAnObjectIsRemoved()
+    {
+        $this->leftovers();
+        $dry = expContentLanguageLeftovers::purge( false, $this->db );
+        $this->assertSame( 1, $dry['changes']['versions without an object removed'] );
+        $this->assertSame( array( 10 => 1 ), $dry['objects'] );
+        $this->assertSame( 1, $this->value( 'SELECT COUNT(*) FROM ezcontentobject_version WHERE contentobject_id = 99' ) );
+        $this->assertSame( $dry, expContentLanguageLeftovers::purge( true, $this->db ) );
+        $this->assertSame( 0, $this->value( 'SELECT COUNT(*) FROM ezcontentobject_version WHERE contentobject_id = 99' ) );
     }
 }
