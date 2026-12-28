@@ -156,10 +156,10 @@ trait expMigrationYamlEngineChecks
         $entry = $report['migrations'][0];
         $this->assertSame( 'failed', $entry['action'] );
         $this->assertContains( 'steps[1] (assert): failed on purpose after the note', $entry['messages'] );
-        $this->assertSame( expMigrationContext::transactionModeOf( $engine ), $entry['transaction'] );
+        $this->assertSame( expMigrationContext::transactionModeOf( $engine, $db ), $entry['transaction'] );
         $this->assertSame( 'failed', expMigrationRecord::get( $db, 'site', '20261101100200_wp9_fail' )['state'] );
         $notes = self::yamlNotes( $db );
-        if ( expMigrationContext::transactionModeOf( $engine ) === expMigrationContext::TRANSACTION_NONE )
+        if ( expMigrationContext::transactionModeOf( $engine, $db ) === expMigrationContext::TRANSACTION_NONE )
             $this->assertSame( array( 1 => 'kept only without transactions' ), $notes, "$engine: no transaction, the note stays" );
         else
             $this->assertSame( array(), $notes, "$engine: the note was rolled back" );

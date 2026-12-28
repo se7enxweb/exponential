@@ -67,8 +67,11 @@ fragen. Die Daten und die Einstellungen der Website bleiben, wie sie sind.
 - MongoDB beendet eine Transaktion nach 60 Sekunden (`transactionLifetimeLimitSeconds`). Der Treiber führt die Änderungen
   noch einmal aus; nur eine Transaktion, deren Änderungen allein länger dauern, schlägt fehl. Erhöhen Sie den Wert für
   sehr große Importe.
-- Lehnt der Server in einer Transaktion einen Schreibvorgang ab (doppelter Schlüssel), wird sie zurückgerollt und die
-  Anfrage beendet, wie bei MySQL.
+- **Ein abgelehnter Schreibvorgang beendet jetzt die Anfrage.** Lehnt der Server in einer Transaktion einen
+  Schreibvorgang ab (doppelter Schlüssel), wird alles seit `begin()` zurückgerollt, und der Besucher sieht die Fehlerseite,
+  wie bei MySQL. Früher, und auf einem einzelnen Server (standalone) weiterhin, schreibt der Treiber einen
+  Protokolleintrag und gibt `false` zurück, und der Rest wird gespeichert. Testen Sie Ihre Erweiterungen auf einer
+  Kopie, bevor Sie einen einzelnen Server in ein Replica Set ändern.
 - IDs (`ezsequence`) werden außerhalb der Transaktion vergeben: Ein Zurückrollen hinterlässt eine Lücke, nie ein Duplikat.
 - Das Anlegen oder Löschen eines Index oder einer Collection speichert vorher die offene Transaktion, wie bei MySQL.
 - `[MongoWireSettings] Transactions=disabled` in `site.ini` kehrt dazu zurück, jede Änderung sofort zu speichern.

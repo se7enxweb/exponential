@@ -7,16 +7,25 @@
   content. A standalone server keeps storing every change at once; the setup, Setup > System information and
   `./console exp:system:info` say so. `[MongoWireSettings] Transactions` in `site.ini` switches them off. FerretDB, Amazon
   DocumentDB and Azure Cosmos DB do not use them.
+- Added: How an administrator changes a standalone server into a replica set of one member: take a backup, set
+  `replication.replSetName: rs0` in `mongod.conf` (with `security.authorization` also a `security.keyFile`), restart
+  `mongod`, run `rs.initiate()` once in `mongosh`, then restart PHP-FPM or Velocity. The data and the settings of the site
+  stay as they are (*MongoDB: limits and operations*, "Transactions").
 - Added: Two editors who publish at the same time do not stop each other: a transaction that the server ends because of
   another one is made again while the documents it changes are unchanged.
 
 ### Updated
 
-- Updated: Inside such a transaction, a write that MongoDB refuses (a duplicate key) rolls everything back and ends the
-  request, as on MySQL. It only returned `false` before.
+- Updated: **On a replica set or sharded cluster a refused write now ends the request.** When MongoDB refuses a write inside
+  a transaction (a duplicate key), everything since `begin()` is rolled back and the error page is shown, as on MySQL.
+  Before, and still on a standalone server, the driver returned `false` and the rest was stored. Test your own
+  extensions before you upgrade a site on a replica set.
+- Updated: A migration that fails on a replica set or sharded cluster is rolled back; the collections it made stay.
 - Updated: Migration steps and the command for unique logins store an open transaction before they make an index or a
   collection on MongoDB, as MySQL does.
 
 ### Fixed
 
+- Fixed: The import from MySQL (`bin/mongodb/`) stopped at the first price or currency rate, and stored a text such as the
+  package version `1.10` as the number `1`.
 - Fixed: `expMongoDB::close()` did not release the client of a connection with URI options.

@@ -65,7 +65,10 @@ the settings of the site stay as they are.
   and the editor gets the error page and saves again.
 - MongoDB ends a transaction after 60 seconds (`transactionLifetimeLimitSeconds`). The driver makes the changes again;
   only a transaction whose changes alone take longer than the limit fails. Raise the limit for very large imports.
-- A write the server refuses (a duplicate key) inside a transaction rolls it back and ends the request, as on MySQL.
+- **A refused write now ends the request.** When the server refuses a write inside a transaction (a duplicate key),
+  everything since `begin()` is rolled back and the visitor gets the error page, as on MySQL. Before, and still on a
+  standalone server, the driver logs it and returns `false`, and the rest is stored. Test your extensions on a staging copy
+  before you change a standalone server into a replica set.
 - Ids (`ezsequence`) are given out outside the transaction: a rollback leaves a gap, never a duplicate.
 - Making or dropping an index or a collection stores the open transaction first, as on MySQL.
 - `[MongoWireSettings] Transactions=disabled` in `site.ini` returns to storing every change at once.

@@ -327,7 +327,7 @@ YAML
         $this->assertSame( 1, $report['exit'] );
         $this->assertSame( 'failed', $report['migrations'][0]['action'] );
         eZContentObject::clearCache();
-        if ( expMigrationContext::transactionModeOf( $engine ) === expMigrationContext::TRANSACTION_NONE )
+        if ( expMigrationContext::transactionModeOf( $engine, $db ) === expMigrationContext::TRANSACTION_NONE )
             $this->assertNotNull( self::contentObject( 'wp10a-fail' ), "$engine: no transaction, the folder stays" );
         else
             $this->assertNull( self::contentObject( 'wp10a-fail' ), "$engine: the folder was rolled back" );

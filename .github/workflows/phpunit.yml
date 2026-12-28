@@ -460,6 +460,15 @@ jobs:
             for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'if (!db.hello().isWritablePrimary) quit(1)' && break; sleep 1; done
             EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27018 php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --testsuite mongodb-live --group mongodb-live --filter '^(expMigrationContentSteps|expMongoDBTransactionLiveTest)'
+            # a site moved from the MySQL service with the scripts of bin/mongodb/
+            python3 -m venv "$RUNNER_TEMP/py"
+            "$RUNNER_TEMP/py/bin/pip" install --quiet mysql-connector-python
+            mkdir -p "$RUNNER_TEMP/bin"
+            docker cp ${{ job.services.mongodb.id }}:/usr/bin/mongoimport "$RUNNER_TEMP/bin/mongoimport"
+            PATH="$RUNNER_TEMP/py/bin:$RUNNER_TEMP/bin:$PATH" EXP_TEST_IMPORT_MYSQL=mysql://root@127.0.0.1:3306 \
+              EXP_TEST_MONGOSH="docker exec ${{ job.services.mongodb.id }} mongosh" EXP_TEST_MONGO_URI="${{ matrix.dsn }}" \
+              php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always --fail-on-skipped \
+              --testsuite mongodb-live --group mongodb-live --filter '^expMongoDBImportFromMySQLLiveTest'
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
           fi

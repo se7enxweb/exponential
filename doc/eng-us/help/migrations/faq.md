@@ -189,7 +189,8 @@ With **Transfer only** the files are sent and verified; to run them there too, s
 
 **Do migrations work on every database?**
 Yes, with differences: PostgreSQL and SQLite undo a failed migration completely, MySQL/MariaDB and Oracle undo its
-data but not its schema changes, MongoDB has no transactions; the caption covers the rest (Oracle by hand).
+data but not its schema changes, and so does MongoDB on a replica set; a standalone MongoDB server has no transactions;
+the caption covers the rest (Oracle by hand).
 [Engine notes](recipes/engine-notes.md).
 
 **How do I add a column on every engine?**

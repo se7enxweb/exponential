@@ -9,7 +9,7 @@ Usage:
 Install dependency:
     pip install mysql-connector-python
 """
-import argparse, json, os
+import argparse, datetime, decimal, json, os
 
 def document_id(row, key):
     """The _id of a row: its primary key, so that a second import replaces the row and no other.
@@ -36,6 +36,10 @@ def cast_row(row, key):
     for k, v in row.items():
         if isinstance(v, (bytes, bytearray)):
             v = v.decode('utf-8', errors='replace')
+        elif isinstance(v, decimal.Decimal):
+            v = float(v)   # as the driver stores a decimal column (prices, currency rates)
+        elif isinstance(v, (datetime.date, datetime.timedelta)):
+            v = str(v)     # date columns of extensions
         elif v is None:
             continue   # omit null fields — keeps documents lean
         doc[k] = v

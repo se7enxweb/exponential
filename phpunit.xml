@@ -424,6 +424,7 @@
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBQueryTranslationLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBStoredDataLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBTransactionLiveTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expMongoDBImportFromMySQLLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/eZContentObjectTreeNodeDistinctMongoDBTest.php</file>
         </testsuite>
 
