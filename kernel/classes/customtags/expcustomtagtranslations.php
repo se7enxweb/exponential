@@ -255,7 +255,8 @@ class expCustomTagTranslations
 
     /**
      * Every string of the library tags, as the input of ./console exp:i18n:draft: the label and description of each
-     * tag, the labels of its attributes and of their options. Each string once.
+     * tag, the labels of its attributes and the names of their options, also of an option without
+     * AttributeOptionLabel[] (its value in words, expCustomTagAttribute::optionSource()). Each string once.
      *
      * @param expCustomTagRegistry $registry
      * @param string|null $family only the tags of this family
@@ -274,6 +275,11 @@ class expCustomTagTranslations
                 $texts[] = $attribute->label;
                 foreach ( $attribute->optionLabels as $label )
                     $texts[] = $label;
+                // the options without a label of their own and the color tokens: the dialog shows them in words
+                foreach ( $attribute->type === 'select' ? $attribute->options : array() as $option )
+                    $texts[] = $attribute->optionSource( $option );
+                foreach ( $attribute->type === 'color' ? expCustomTagAttribute::colorTokens() : array() as $token )
+                    $texts[] = expCustomTagAttribute::inWords( $token );
             }
             foreach ( $texts as $text )
             {

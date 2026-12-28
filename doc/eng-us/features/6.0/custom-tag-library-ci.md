@@ -101,6 +101,10 @@ write themselves are in the same file, in the context `design/standard/content/d
 which is neither empty nor marked unfinished or obsolete and which keeps the source's placeholders (`%1`, `%name`);
 a locale without a catalogue counts every string as missing.
 
+The name of an option without `AttributeOptionLabel[]` (its value in words, `not_print`: "Not print") is a string of the
+library too. The check counts these names on their own: German must have every one of them, the other locales that lack
+some are counted in one warning, and their dialogs show the English name until the names are drafted.
+
 Every admin locale is required (decision: a tag counts as done only with its labels and help in all of them). The
 machine-drafted translation pipeline fills the catalogues: `./console exp:customtag:strings --family=<family>` writes
 the strings, `./console exp:i18n:draft translate --catalogue=share/translations-customtags` drafts them into every

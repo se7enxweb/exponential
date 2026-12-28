@@ -1,4 +1,4 @@
-# Gruppe (`cluster`)
+# Reihe mit Umbruch (`cluster`)
 
 Ein Block-Custom-Tag der Familie layout, seit 6.0.15, eingeschaltet mit `[CustomTagSettings] EnabledLibraryTags[]`. Kleine Elemente in einer Reihe, die bei Platzmangel in die nächste Zeile umbrechen.
 
@@ -58,7 +58,7 @@ ergibt (in der Sprache der Oberfläche)
 ## Mit dem Online-Editor einfügen
 
 1. Setzen Sie den Cursor an die Stelle, an die der Tag kommt.
-2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Gruppe**.
+2. Wählen Sie in der Werkzeugleiste die Custom-Tag-Schaltfläche, dann **Reihe mit Umbruch**.
 3. Füllen Sie den Dialog aus und wählen Sie **Einfügen**. Ein Doppelklick auf den Tag öffnet den Dialog erneut.
 
 | Attribut | Typ | Feld im Dialog | Pflicht |
@@ -70,7 +70,7 @@ ergibt (in der Sprache der Oberfläche)
 
 Der Dialog zeigt diese Felder in dieser Reihenfolge:
 
-![Der Dialog von „Gruppe“](images/cluster-dialog.png)
+![Der Dialog von „Reihe mit Umbruch“](images/cluster-dialog.png)
 
 ## Ausgaben
 

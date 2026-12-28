@@ -122,6 +122,29 @@ class expCustomTagAttribute
         return expCustomTagTranslations::tr( $this->optionLabels[$option], $this->translationComment( $option ) );
     }
 
+    /**
+     * The English name of a select option, the source of its translation: AttributeOptionLabel[<name>/<value>], else the
+     * value in words (left_aligned => Left aligned), as the editor's dialog shows it.
+     *
+     * @param string $option
+     * @return string
+     */
+    public function optionSource( $option )
+    {
+        return isset( $this->optionLabels[$option] ) && $this->optionLabels[$option] !== '' ? $this->optionLabels[$option] : self::inWords( $option );
+    }
+
+    /**
+     * A value or a color token in words: left_aligned => Left aligned (as expCustomTagEditorCatalog::humanize()).
+     *
+     * @param string $value
+     * @return string
+     */
+    public static function inWords( $value )
+    {
+        return ucfirst( strtolower( trim( str_replace( array( '_', '-' ), ' ', (string)$value ) ) ) );
+    }
+
     /** @return string the label in the current language (expCustomTagTranslations) */
     public function translatedLabel()
     {

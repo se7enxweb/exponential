@@ -237,7 +237,8 @@ database connection (the render test has none).
 The same text in many tags (`Title`, `Heading`) is one message, translated once.
 
 An option without `AttributeOptionLabel[]` is shown as its value in words (`not_print`: `Not print`), and that text is
-looked up in the same context.
+looked up in the same context. `exp:customtag:strings` collects it like a label. A name that reads badly in words
+(`rss_com`: `Rss com`) is better given an `AttributeOptionLabel[]`.
 
 **One text, two meanings.** `To` ends a date range in one tag and names the reader of a memo in another. A language
 that needs two words for it adds a second message with a `<comment>` that names the place: `<tag>` for a tag's label,

@@ -244,7 +244,8 @@ können: kurz, wörtlich, ohne Redewendungen. Derselbe Text in vielen Tags (`Tit
 einmal übersetzt.
 
 Eine Option ohne `AttributeOptionLabel[]` erscheint als ihr Wert in Worten (`not_print`: `Not print`), und dieser Text
-wird im selben Kontext nachgeschlagen.
+wird im selben Kontext nachgeschlagen. `exp:customtag:strings` sammelt ihn wie eine Beschriftung. Ein Name, der in
+Worten schlecht lesbar ist (`rss_com`: `Rss com`), bekommt besser ein `AttributeOptionLabel[]`.
 
 **Ein Text, zwei Bedeutungen.** `To` beendet in einem Tag einen Zeitraum und nennt in einem anderen, an wen ein Memo
 geht. Eine Sprache, die dafür zwei Wörter braucht, fügt eine zweite Meldung mit einem `<comment>` hinzu, der die Stelle
