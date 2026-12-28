@@ -57,6 +57,8 @@ final class expLanguageTestDatabase
      */
     public static function create( $class )
     {
+        // nobody signed in: without its row the anonymous user has no number, which PostgreSQL refuses as ''
+        $GLOBALS['eZUserGlobalInstance_'] = new eZUser( array( 'contentobject_id' => eZUser::anonymousId(), 'login' => 'anonymous' ) );
         $server = self::server();
         if ( !$server )
         {
@@ -84,13 +86,38 @@ final class expLanguageTestDatabase
         return $db;
     }
 
+    /**
+     * A database without tables: another one in memory, or the one of the server after its tables are removed.
+     *
+     * @param string $class
+     * @param eZDBInterface $db the connection to the server
+     * @return eZDBInterface
+     */
+    public static function withoutTables( $class, $db )
+    {
+        $server = self::server();
+        if ( !$server )
+            return new $class( self::parameters( array( 'database' => ':memory:' ) ) );
+        if ( $server['scheme'] === 'mongodb' )
+            $db->getClient()->dropDatabase( $server['name'] );
+        else
+            foreach ( array( eZDBInterface::RELATION_TABLE => 'TABLE', eZDBInterface::RELATION_SEQUENCE => 'SEQUENCE' ) as $type => $name )
+                foreach ( $db->supportedRelationTypes() !== array() && in_array( $type, $db->supportedRelationTypes(), true ) ? $db->relationList( $type ) : array() as $relation )
+                    $db->query( "DROP $name $relation" );
+        return $db;
+    }
+
     /** Makes the tables that are missing, removes all rows and starts the numbers at 1 again */
     private static function emptyTables( $db, $engine )
     {
+        if ( $engine === 'postgresql' )
+            $db->query( 'CREATE EXTENSION IF NOT EXISTS pgcrypto' ); // digest(), which md5() of the driver uses
         $kernel = eZDbSchema::read( dirname( __DIR__, 6 ) . '/share/db_schema.dba', true );
         $there = array_map( 'strtolower', $db->relationList() );
         $tables = array_diff( array_keys( $kernel['schema'] ), array( '_info' ) );
         $missing = array_flip( array_diff( $tables, $there ) );
+        foreach ( array_diff( $there, $tables ) as $other ) // of a test that makes its own
+            $db->query( "DROP TABLE $other" );
         if ( $missing )
         {
             $part = array( '_info' => $kernel['schema']['_info'] ?? array() ) + array_intersect_key( $kernel['schema'], $missing );
@@ -116,6 +143,59 @@ final class expLanguageTestDatabase
                              'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
                              'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
                              'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled', 'show_errors' => false );
+    }
+}
+
+/** A connection that records each statement once, and lets one with the text $fails fail */
+trait expLanguageTestLog
+{
+    public $log = array();
+    public $fails = '';
+    private $asked = false;
+
+    function query( $sql, $server = false )
+    {
+        // the drivers of the servers send a SELECT of arrayQuery() with query()
+        if ( $this->asked )
+            return parent::query( $sql, $server );
+        $this->log[] = $sql;
+        return $this->refused( $sql ) ? false : parent::query( $this->withFailure( $sql, 'DELETE FROM no_such_table' ), $server );
+    }
+
+    function arrayQuery( $sql, $params = array(), $server = false )
+    {
+        $this->log[] = $sql;
+        if ( $this->refused( $sql ) )
+            return false;
+        $asked = $this->asked;
+        $this->asked = true;
+        try
+        {
+            return parent::arrayQuery( $this->withFailure( $sql, 'SELECT * FROM no_such_table' ), $params, $server );
+        }
+        finally
+        {
+            $this->asked = $asked;
+        }
+    }
+
+    private function withFailure( $sql, $failing )
+    {
+        return $this->fails !== '' && strpos( $sql, $this->fails ) !== false ? $failing : $sql;
+    }
+
+    /** MongoDB knows no missing table; its driver says a failure by its return value and its message */
+    protected function failsWithFalse()
+    {
+        return $this->databaseName() === 'mongodb';
+    }
+
+    private function refused( $sql )
+    {
+        if ( $this->fails === '' || strpos( $sql, $this->fails ) === false || !$this->failsWithFalse() )
+            return false;
+        $this->ErrorMessage = 'refused by the test';
+        return true;
     }
 }
 

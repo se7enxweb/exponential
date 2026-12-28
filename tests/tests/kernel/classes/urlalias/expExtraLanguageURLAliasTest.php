@@ -27,20 +27,7 @@ require_once __DIR__ . '/../contentmodel/fixtures/language_test_database.php';
 /** The database of the test, which records its statements; one with the text $fails fails */
 class expExtraLanguageURLAliasTestDB extends expLanguageTestDriver
 {
-    public $log = array();
-    public $fails = '';
-
-    function query( $sql, $server = false )
-    {
-        $this->log[] = $sql;
-        return parent::query( $this->fails !== '' && strpos( $sql, $this->fails ) !== false ? 'DELETE FROM no_such_table' : $sql, $server );
-    }
-
-    function arrayQuery( $sql, $params = array(), $server = false )
-    {
-        $this->log[] = $sql;
-        return parent::arrayQuery( $sql, $params, $server );
-    }
+    use expLanguageTestLog;
 }
 
 #[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]

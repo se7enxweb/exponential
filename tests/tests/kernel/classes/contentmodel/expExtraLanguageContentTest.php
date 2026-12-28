@@ -43,38 +43,7 @@ require_once __DIR__ . '/fixtures/language_test_database.php';
 /** The database of the test, which records its statements; one with the text $fails fails */
 class expExtraLanguageContentTestDB extends expLanguageTestDriver
 {
-    public $log = array();
-    public $fails = '';
-
-    function query( $sql, $server = false )
-    {
-        $this->log[] = $sql;
-        if ( $this->fails !== '' && strpos( $sql, $this->fails ) !== false )
-        {
-            if ( $this->databaseName() === 'mongodb' ) // knows no missing table; it says a failure by its return value
-            {
-                $this->ErrorMessage = 'refused by the test';
-                return false;
-            }
-            $sql = 'DELETE FROM no_such_table';
-        }
-        return parent::query( $sql, $server );
-    }
-
-    function arrayQuery( $sql, $params = array(), $server = false )
-    {
-        $this->log[] = $sql;
-        if ( $this->fails !== '' && strpos( $sql, $this->fails ) !== false )
-        {
-            if ( $this->databaseName() === 'mongodb' ) // knows no missing table; it says a failure by its return value
-            {
-                $this->ErrorMessage = 'refused by the test';
-                return false;
-            }
-            $sql = 'SELECT * FROM no_such_table';
-        }
-        return parent::arrayQuery( $sql, $params, $server );
-    }
+    use expLanguageTestLog;
 }
 
 /** may do everything, or what the test says */
@@ -1170,12 +1139,9 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         foreach ( expExtraLanguage::TABLES as $table )
             $this->assertNotEmpty( $before[$table], $table );
 
-        $target = new expExtraLanguageContentTestDB( array(
-            'server' => '', 'port' => '', 'user' => '', 'password' => '', 'database' => ':memory:',
-            'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
-            'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
-            'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
-        $schema = eZDbSchema::instance( array( 'type' => 'sqlite', 'instance' => $target, 'schema' => $copied['schema'], 'data' => $copied['data'] ) );
+        // another database in memory, or the emptied one of the server
+        $target = expLanguageTestDatabase::withoutTables( 'expExtraLanguageContentTestDB', $this->db );
+        $schema = eZDbSchema::instance( array( 'type' => $target->databaseName(), 'instance' => $target, 'schema' => $copied['schema'], 'data' => $copied['data'] ) );
         $this->assertTrue( $schema->insertSchema( array( 'schema' => true, 'data' => true ) ) );
         $this->assertSame( $before, $read( $target ) );
     }

@@ -33,23 +33,12 @@ require_once __DIR__ . '/fixtures/language_test_database.php';
 /** The database of the test, which records its statements */
 class expExtraLanguageTestDB extends expLanguageTestDriver
 {
-    public $log = array();
+    use expLanguageTestLog;
 
-    /** A statement with this text fails */
-    public $fails = '';
-
-    function query( $sql, $server = false )
+    /** also below a lock, where MySQL and PostgreSQL would end the transaction at a missing table */
+    protected function failsWithFalse()
     {
-        $this->log[] = $sql;
-        return parent::query( $sql, $server );
-    }
-
-    function arrayQuery( $sql, $params = array(), $server = false )
-    {
-        $this->log[] = $sql;
-        if ( $this->fails !== '' && strpos( $sql, $this->fails ) !== false )
-            return false;
-        return parent::arrayQuery( $sql, $params, $server );
+        return true;
     }
 }
 
