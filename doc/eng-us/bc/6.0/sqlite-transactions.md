@@ -41,6 +41,25 @@ MongoDB installations are not affected.
   5 s, [DatabaseSettings] SQLiteBusyTimeout) and was not run; nothing was written".
 - `SQLitePragmas[]=busy_timeout=<ms>`, where an installation set it, still wins over the two new settings.
 
+## Failed commits, lock files and forked processes (28 December 2026)
+
+- **A `COMMIT` that fails is a failed transaction.** SQLite can refuse a `COMMIT` (a full disk, a deferred foreign
+  key, a reader that kept the lock in rollback-journal mode). Before, `eZDB::commit()` returned `true`, nothing was
+  stored, and the connection kept its transaction and the write lock. Now the transaction is rolled back, the lock is
+  given back, and the failure is reported as any failed transaction is: an error page, or an `eZDBException` where the
+  caller asked for exceptions. On every other driver `commit()` returns `false` when the database refused the `COMMIT`.
+- **One lock file for one database.** With `[DatabaseSettings] SQLiteLockDirectory` set, the name of the lock file is
+  made from the resolved path of the database, so two installations that name the same file differently (a relative
+  path, an absolute one, a link) queue together. On Windows backslashes and slashes, and capital and small letters,
+  make no difference either. Without the setting nothing changes, except for a database that is
+  itself a link: its lock files are next to the file the link points to. Processes started before the upgrade may use
+  another lock file for as long as they run; SQLite's own write lock keeps them apart, only the order of the queue is
+  not kept.
+- **A forked process no longer releases the lock of its parent** when it closes its copy of the connection.
+- **A lock file that cannot be locked is no queue.** Before, a transaction waited its whole time for it.
+- **A transaction started while a `SELECT` of the same connection is still being read**, after another process has
+  written, fails at once with that reason. Before, it waited its whole time although waiting cannot end it.
+
 ## How to check
 
 1. Confirm the setting is present:

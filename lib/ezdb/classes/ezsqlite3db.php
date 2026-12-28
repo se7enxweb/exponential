@@ -294,6 +294,12 @@ class eZSQLite3DB extends eZDBInterface
      * [DatabaseSettings] SQLiteLockDirectory when set. A database in a LiteFS mount gets var/sqlite-locks without the
      * setting: the mount holds databases only, and one other file created there stops LiteFS creating journals.
      *
+     * The name is made from the resolved path (resolvedPath()): every process that has the database open uses the same
+     * lock file, whether its settings name the file with a relative path, an absolute one or through a link. The
+     * SQLite driver of the Exponential Platform names its lock files by the same rule. A relative lock directory is
+     * relative to the installation root. On Windows the name is made from lockKey() of the resolved path, and the path
+     * of a lock file next to the database is written with "/": one file has one name there too.
+     *
      * @param string $path the database file
      * @param string $suffix writer-lock or writer-queue
      * @return string
@@ -309,13 +315,72 @@ class eZSQLite3DB extends eZDBInterface
         }
         // A LiteFS mount (its .lag file is in every mount) holds databases only: creating any other file there fails
         // with EIO, and LiteFS then refuses to create the database's own journal until it is mounted again
-        if ( $dir === '' && is_file( dirname( $path ) . '/.lag' ) )
+        $file = self::resolvedPath( $path );
+        if ( $dir === '' && is_file( dirname( $file ) . '/.lag' ) )
             $dir = self::LITEFS_LOCK_DIRECTORY;
-        if ( $dir === '' )
-            return $path . '.' . $suffix;
+        if ( $dir === '' )   // next to the file itself; through a linked directory that is the same place
+        {
+            $beside = is_link( $path ) ? $file : (string)$path;
+            return ( DIRECTORY_SEPARATOR === '\\' ? str_replace( '\\', '/', $beside ) : $beside ) . '.' . $suffix;
+        }
+        if ( !eZDir::isAbsolutePath( $dir ) && class_exists( 'eZSys', false ) )
+        {
+            $root = rtrim( (string)eZSys::rootDir(), '/' );
+            if ( $root !== '' && $root !== getcwd() )
+                $dir = $root . '/' . $dir;
+        }
         if ( !is_dir( $dir ) )
             @mkdir( $dir, eZDir::dirMode( 0775 ), true );
-        return rtrim( $dir, '/' ) . '/' . basename( $path ) . '-' . substr( md5( $path ), 0, 8 ) . '.' . $suffix;
+        return rtrim( $dir, '/' ) . '/' . basename( $file ) . '-' . substr( md5( self::lockKey( $file ) ), 0, 8 ) . '.' . $suffix;
+    }
+
+    /**
+     * The absolute path of a database file without links. A file that is not there yet is resolved by its directory;
+     * a path that cannot be resolved, and ":memory:", are returned as they are.
+     *
+     * @param string $path
+     * @return string
+     * @since 6.0.15
+     */
+    public static function resolvedPath( $path )
+    {
+        $path = (string)$path;
+        if ( $path === '' || $path === ':memory:' )
+            return $path;
+        $file = realpath( $path );
+        if ( $file !== false )
+            return $file;
+        $directory = realpath( dirname( $path ) );
+        return $directory !== false ? rtrim( $directory, '/' . DIRECTORY_SEPARATOR ) . '/' . basename( $path ) : $path;
+    }
+
+    /**
+     * A resolved path in the one spelling that stands for its file: on Windows, where "\" and "/" separate alike and
+     * names ignore case, with "/" and the letters A to Z in lower case; elsewhere the path as it is.
+     *
+     * @param string $path a path of resolvedPath()
+     * @param bool $windows whether the rule of Windows applies
+     * @return string
+     * @since 6.0.15
+     */
+    public static function lockKey( $path, $windows = DIRECTORY_SEPARATOR === '\\' )
+    {
+        return $windows ? strtr( (string)$path, '\\ABCDEFGHIJKLMNOPQRSTUVWXYZ', '/abcdefghijklmnopqrstuvwxyz' ) : (string)$path;
+    }
+
+    /**
+     * Whether this connection is in a transaction on the SQLite file $file, and so holds its write lock: another
+     * connection of the same process that writes to the file would wait for itself (the cluster's SQLite backend asks).
+     *
+     * @param string $file
+     * @return bool
+     * @since 6.0.15
+     */
+    public function isInTransactionOn( $file )
+    {
+        return $this->InSQLTransaction && $this->IsConnected && $this->DBConnection instanceof SQLite3
+               && (string)$file !== '' && (string)$file !== ':memory:'
+               && self::lockKey( self::resolvedPath( self::filePath( $this->DB ) ) ) === self::lockKey( self::resolvedPath( $file ) );
     }
 
     /*!
@@ -712,7 +777,7 @@ class eZSQLite3DB extends eZDBInterface
         $start = microtime( true );
         $deadline = $start + $this->StatementWaitMs / 1000;
         $gated = false;
-        if ( !$this->InSQLTransaction && !$this->HoldsWriterGate && self::isWriteStatement( $sql ) )
+        if ( !$this->InSQLTransaction && !$this->holdsGate() && self::isWriteStatement( $sql ) )
         {
             if ( !$this->acquireWriterGate( $start, $deadline ) )
             {
@@ -734,6 +799,8 @@ class eZSQLite3DB extends eZDBInterface
             if ( $result )
                 break;
             $code = $this->DBConnection->lastErrorCode();
+            if ( $this->isStaleSnapshot() )
+                break;
             // SQLITE_LOCKED inside a transaction is a conflict of this connection with itself; waiting cannot end it
             if ( !self::isBusyCode( $code ) || ( $this->InSQLTransaction && ( $code & 0xff ) == 6 )
                  || microtime( true ) >= $deadline )
@@ -746,7 +813,8 @@ class eZSQLite3DB extends eZDBInterface
         {
             $this->setError();
             if ( self::isBusyCode( $this->ErrorNumber ) )
-                $this->ErrorMessage = $this->busyMessage( 'statement', microtime( true ) - $start );
+                $this->ErrorMessage = $this->isStaleSnapshot() ? self::STALE_SNAPSHOT
+                    : $this->busyMessage( 'statement', microtime( true ) - $start );
         }
         if ( $gated )
             $this->releaseWriterGate();
@@ -784,6 +852,20 @@ class eZSQLite3DB extends eZDBInterface
     {
         $primary = (int)$code & 0xff;
         return $primary === 5 || $primary === 6;
+    }
+
+    /** The reason of SQLITE_BUSY_SNAPSHOT, see isStaleSnapshot() */
+    const STALE_SNAPSHOT = 'database is busy: a SELECT of this connection is still being read and shows the database before another write; nothing was written';
+
+    /**
+     * Whether the last statement failed with SQLITE_BUSY_SNAPSHOT (517): a result of this very connection is still
+     * open, and another connection has written since it was read. Waiting never ends that, so it is not tried again.
+     *
+     * @return bool
+     */
+    protected function isStaleSnapshot()
+    {
+        return $this->DBConnection instanceof SQLite3 && $this->DBConnection->lastExtendedErrorCode() === 517;
     }
 
     /**
@@ -1172,7 +1254,7 @@ class eZSQLite3DB extends eZDBInterface
         {
             $this->DBConnection->busyTimeout( (int)max( 1, ( $deadline - microtime( true ) ) * 1000 ) );
             $ok = @$this->DBConnection->exec( "BEGIN IMMEDIATE" );
-            if ( $ok || !self::isBusyCode( $this->DBConnection->lastErrorCode() ) || microtime( true ) >= $deadline )
+            if ( $ok || !self::isBusyCode( $this->DBConnection->lastErrorCode() ) || $this->isStaleSnapshot() || microtime( true ) >= $deadline )
                 break;
             self::backoff( $tries++, $deadline );
         }
@@ -1183,6 +1265,8 @@ class eZSQLite3DB extends eZDBInterface
             return true;
         }
         $this->setError();
+        if ( $this->isStaleSnapshot() )
+            $this->ErrorMessage = self::STALE_SNAPSHOT;
         $this->releaseWriterGate();
         $this->BeginFailed = true;
         return false;
@@ -1191,8 +1275,8 @@ class eZSQLite3DB extends eZDBInterface
     /**
      * Takes the writer gate (<database>.writer-lock) for a transaction's start or a single write, waiting in
      * line until $deadline (see beginQuery()). True when this connection holds it, or when there is no gate
-     * (an in-memory database, a lock file that cannot be opened: SQLite's own wait queues then); false when the
-     * wait ran out.
+     * (an in-memory database, a lock file that cannot be opened, a file system that refuses the lock: SQLite's own
+     * wait queues then); false when the wait ran out.
      *
      * @param float $start microtime( true ) when the wait began
      * @param float $deadline microtime( true ) when it ends
@@ -1200,7 +1284,7 @@ class eZSQLite3DB extends eZDBInterface
      */
     protected function acquireWriterGate( $start, $deadline )
     {
-        if ( $this->HoldsWriterGate && $this->WriterGatePid === getmypid() )
+        if ( $this->holdsGate() )
             return true;
         $gate = $this->writerGate();
         if ( $gate )
@@ -1211,7 +1295,7 @@ class eZSQLite3DB extends eZDBInterface
             // its 25 s. A writer that finds others waiting gives them HANDOFF_MS before its first try.
             $queue = $this->writerQueue();
             $handoffUntil = 0;
-            if ( flock( $gate, LOCK_EX | LOCK_NB ) )
+            if ( flock( $gate, LOCK_EX | LOCK_NB, $held ) )
             {
                 // Free: take it, unless other writers have been waiting for it (held: wait like them, below)
                 if ( $queue && $this->writersWaiting( $queue ) )
@@ -1221,6 +1305,13 @@ class eZSQLite3DB extends eZDBInterface
                 }
                 else
                     $this->HoldsWriterGate = true;
+            }
+            elseif ( !$held )
+            {
+                // Not held by another writer: this handle cannot be locked at all (an exclusive lock on a file that
+                // is open for reading only, over NFS). Waiting would never end; SQLite's own wait does the queueing.
+                $this->WriterGate = false;
+                return true;
             }
             if ( !$this->HoldsWriterGate )
             {
@@ -1303,18 +1394,30 @@ class eZSQLite3DB extends eZDBInterface
     /// Whether another writer is waiting for the write lock (holds its shared lock on the queue file)
     protected function writersWaiting( $queue )
     {
-        if ( flock( $queue, LOCK_EX | LOCK_NB ) )
+        if ( flock( $queue, LOCK_EX | LOCK_NB, $held ) )
         {
             flock( $queue, LOCK_UN );
             return false;
         }
-        return true;
+        return (bool)$held;   // a file that cannot be locked at all says nothing about others
     }
 
-    /// Gives the queue's lock back (after COMMIT or ROLLBACK, or a failed start)
+    /**
+     * Whether this connection holds the writer gate, in this process: a forked child has a copy of its parent's state,
+     * but the lock is the parent's.
+     *
+     * @return bool
+     */
+    protected function holdsGate()
+    {
+        return $this->HoldsWriterGate && $this->WriterGatePid === getmypid();
+    }
+
+    /// Gives the queue's lock back (after COMMIT or ROLLBACK, or a failed start). Never the one of the process this one
+    /// was forked from: the lock belongs to the open file both share, and LOCK_UN here would end it for the parent.
     protected function releaseWriterGate()
     {
-        if ( $this->HoldsWriterGate && $this->WriterGate )
+        if ( $this->holdsGate() && $this->WriterGate )
             flock( $this->WriterGate, LOCK_UN );
         $this->HoldsWriterGate = false;
     }
@@ -1363,10 +1466,13 @@ class eZSQLite3DB extends eZDBInterface
         if ( $this->BeginFailed )
         {
             $this->BeginFailed = false;
-            if ( self::isBusyCode( $this->ErrorNumber ) )   // SQLITE_BUSY, SQLITE_LOCKED: out of time, say so
-                $this->ErrorMessage = $this->busyMessage( 'transaction', microtime( true ) - $start );
-            else
-                $this->ErrorMessage = 'the transaction could not start: ' . $this->ErrorMessage . '; nothing was written';
+            if ( $this->ErrorMessage !== self::STALE_SNAPSHOT )   // there no wait ran out, and the message says all
+            {
+                if ( self::isBusyCode( $this->ErrorNumber ) )   // SQLITE_BUSY, SQLITE_LOCKED: out of time, say so
+                    $this->ErrorMessage = $this->busyMessage( 'transaction', microtime( true ) - $start );
+                else
+                    $this->ErrorMessage = 'the transaction could not start: ' . $this->ErrorMessage . '; nothing was written';
+            }
             eZDebug::writeError( $this->ErrorMessage, 'eZSQLite3DB' );
             $this->reportError();
         }
@@ -1375,17 +1481,48 @@ class eZSQLite3DB extends eZDBInterface
 
     /*!
      \reimp
-     The query to commit the transaction.
+     The query to commit the transaction. A COMMIT that fails (a full disk, a reader that kept the lock in
+     rollback-journal mode, a deferred foreign key) leaves the transaction open in SQLite: it is rolled back, and the
+     write lock given back, so that neither the next transaction nor another process meets it. commit() reports it.
     */
     function commitQuery()
     {
         $ok = $this->query( "COMMIT" );
-        if ( $ok )
+        if ( !$ok )
         {
-            $this->InSQLTransaction = false;
-            $this->releaseWriterGate();
+            $number = $this->ErrorNumber;
+            $reason = $this->ErrorMessage;
+            @$this->DBConnection->exec( 'ROLLBACK' );
+            $this->ErrorNumber = $number;
+            // Certain for a file only (SQLite may have rolled it back itself, then the ROLLBACK does nothing). A server
+            // reached over HTTP that did not answer the COMMIT may have carried it out; its own message says so.
+            $this->ErrorMessage = $reason . ( $this->DBConnection instanceof SQLite3 ? '; the transaction was rolled back' : '' );
+            $this->CommitFailed = true;
         }
+        $this->InSQLTransaction = false;
+        $this->releaseWriterGate();
         return $ok;
+    }
+
+    /*!
+     \reimp
+     A COMMIT that failed is reported as the failed transaction it is (error page, or eZDBException when asked for), as
+     a start that failed is (begin()). The generic commit() left it at a line in error.log, and the code after it went
+     on as if the content was stored.
+    */
+    function commit()
+    {
+        $this->CommitFailed = false;
+        $result = parent::commit();
+        if ( $this->CommitFailed )
+        {
+            $this->CommitFailed = false;
+            $this->ErrorMessage = 'the transaction could not be committed: ' . $this->ErrorMessage;
+            eZDebug::writeError( $this->ErrorMessage, 'eZSQLite3DB' );
+            ++$this->TransactionCounter;   // reportError() ends a transaction that is counted
+            $this->reportError();
+        }
+        return $result;
     }
 
     /*!
@@ -1960,6 +2097,8 @@ class eZSQLite3DB extends eZDBInterface
     protected $SerialIDNeedsValue = array();
     /// Set by beginQuery() when the start did not get the write lock in time
     protected $BeginFailed = false;
+    /// Set by commitQuery() when the COMMIT failed, see commit()
+    protected $CommitFailed = false;
     /// The open <database>.writer-lock file (null: not opened yet, false: none), and whether this connection holds it
     protected $WriterGate = null;
     protected $HoldsWriterGate = false;

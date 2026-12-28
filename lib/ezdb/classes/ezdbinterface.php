@@ -1275,6 +1275,7 @@ class eZDBInterface
      */
     function commit()
     {
+        $committed = true;
         $ini = eZINI::instance();
         if ($ini->variable( "DatabaseSettings", "Transactions" ) == "enabled")
         {
@@ -1311,7 +1312,8 @@ class eZDBInterface
                         $oldRecordError = $this->RecordError;
                         // Turn off error handling while we commit
                         $this->RecordError = false;
-                        $this->commitQuery();
+                        // false: the database refused the COMMIT, so nothing of the transaction is stored
+                        $committed = $this->commitQuery() !== false;
                         $this->RecordError = $oldRecordError;
                         // What the transaction wrote is visible now: stale in the query cache.
                         eZDBQueryCache::afterCommit();
@@ -1335,7 +1337,7 @@ class eZDBInterface
                 }
             }
         }
-        return true;
+        return $committed;
     }
 
     /**
