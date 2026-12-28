@@ -5,6 +5,8 @@
  *
  *   mysql://user:password@host:port/name, postgresql://..., oracle://user:password@host:port/service, mongodb://host:port/name
  *
+ * mysql and postgresql: ?socket=<file, or the directory of PostgreSQL's> at the end asks a server without a network port.
+ *
  * Everything in that database is removed. Its name (Oracle: its user) must have "test" as a word, or the tests refuse it.
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -24,6 +26,8 @@ final class expLanguageTestDatabase
         $parts = parse_url( $dsn );
         if ( !isset( $parts['scheme'], $parts['host'], $parts['path'], self::DRIVERS[$parts['scheme']] ) )
             throw new RuntimeException( 'EXP_LANGUAGE_TEST_DSN is not <engine>://<user>:<password>@<host>:<port>/<name>' );
+        parse_str( $parts['query'] ?? '', $more );
+        $parts['socket'] = (string)( $more['socket'] ?? '' );
         $parts['name'] = trim( $parts['path'], '/' );
         $owned = $parts['scheme'] === 'oracle' ? $parts['user'] ?? '' : $parts['name'];
         if ( !preg_match( '/(^|_)test(_|$)/iD', $owned ) )
@@ -65,7 +69,8 @@ final class expLanguageTestDatabase
         $oracle = $server['scheme'] === 'oracle';
         if ( $oracle )
             ezpExtensionHelper::load( 'ezoracle' ); // its settings: the schema handler and the names of columns
-        $db = new $class( self::parameters( array( 'server' => $oracle ? '' : $server['host'], 'port' => $server['port'] ?? '',
+        $db = new $class( self::parameters( array( 'server' => $oracle ? '' : ( $server['scheme'] === 'postgresql' && $server['socket'] !== '' ? $server['socket'] : $server['host'] ),
+                                                   'socket' => $server['scheme'] === 'mysql' && $server['socket'] !== '' ? $server['socket'] : false, 'port' => $server['port'] ?? '',
                                                    'user' => rawurldecode( $server['user'] ?? '' ), 'password' => rawurldecode( $server['pass'] ?? '' ),
                                                    'database' => $oracle ? $server['host'] . ':' . ( $server['port'] ?? 1521 ) . '/' . $server['name'] : $server['name'] ) ) );
         if ( !$db->isConnected() )

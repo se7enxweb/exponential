@@ -180,7 +180,7 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
                 $this->switchOn( $state );
             $this->db->log = array();
             $this->assertSame( array( 2, 8, 4 ), array_keys( eZContentLanguage::fetchList( true ) ) );
-            $this->assertCount( 2, $this->db->log, 'the languages and the state' );
+            $this->assertCount( 2, $this->db->log, "the languages and the state:\n" . implode( "\n", $this->db->log ) );
             $this->assertFalse( eZContentLanguage::addLanguage( 'ita-IT', 'Italian', true ) );
             $this->assertSame( 'More than 62 languages are not switched on.', eZContentLanguage::addLanguageError() );
             $this->assertStringNotContainsString( 'exp_language', implode( "\n", $this->db->log ) );
