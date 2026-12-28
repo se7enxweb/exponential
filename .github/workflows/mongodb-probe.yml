@@ -1,0 +1,110 @@
+name: MongoDB probe
+on:
+  push:
+    branches: [ 'probe/mongodb-**' ]
+permissions:
+  contents: read
+concurrency:
+  group: mongodb-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    name: probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      CI_COMPOSER_FILE: composer.ci-probe.json
+      COMPOSER_ROOT_VERSION: dev-main
+    steps:
+      - uses: actions/checkout@v7
+      - name: MongoDB, standalone (27017) and as a replica set of one member (27018)
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:7
+          docker run -d --name mongors -p 27018:27018 mongo:7 --replSet rs0 --port 27018 --bind_ip_all
+          for i in $(seq 1 60); do docker exec mongo mongosh --quiet --eval 'db.runCommand({ping:1}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27018"}]}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'if (!db.hello().isWritablePrimary) quit(1)' && break; sleep 1; done
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, mongodb, pdo, pdo_sqlite, sqlite3, zip, pcntl, posix, mysqli
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          COMPOSER="${CI_COMPOSER_FILE}" composer require --no-update --no-interaction "mongodb/mongodb:^1.21 || ^2.0" "phpunit/phpunit:^11.5" "symfony/yaml:^5.4 || ^6.4 || ^7.0"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -k
+          php bin/php/ezpgenerateautoloads.php -s -e
+      - name: Tools
+        run: |
+          mkdir -p "$RUNNER_TEMP/bin"
+          for t in mongodump mongorestore; do docker cp mongo:/usr/bin/$t "$RUNNER_TEMP/bin/$t"; "$RUNNER_TEMP/bin/$t" --version | head -1; done
+          docker run -d --name mongo44 -p 27019:27019 mongo:4.4 --replSet rs0 --port 27019 --bind_ip_all
+          for i in $(seq 1 30); do docker exec mongo44 mongo --quiet --port 27019 --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27019"}]}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongo44 mongo --quiet --port 27019 --eval 'if (!db.isMaster().ismaster) quit(1)' && break; sleep 1; done
+          docker exec mongo44 mongo --quiet --port 27019 --eval 'db.version()'
+          cp -a . ../standalone
+      - name: Standalone server, transactions and stored data
+        if: always()
+        run: |
+          EXP_TEST_MONGOSH="docker exec mongo mongosh" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27017 \
+            php vendor/bin/phpunit --display-skipped --testsuite mongodb-live --group mongodb-live --filter '^expMongoDB(StoredData|Transaction)LiveTest'
+      - name: Captions on the replica set (mongodump)
+        if: always()
+        run: |
+          PATH="$RUNNER_TEMP/bin:$PATH" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27018 \
+            php vendor/bin/phpunit --fail-on-skipped --testsuite mongodb-live --group mongodb-live --filter '^expMigrationCaptionMongoDBTest'
+      - name: Replica set of MongoDB 4.4
+        if: always()
+        run: |
+          EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27019 \
+            php vendor/bin/phpunit --display-skipped --testsuite mongodb-live --group mongodb-live --filter '^expMongoDBTransactionLiveTest'
+      - name: Install a site on the replica set and one on the standalone server
+        id: install
+        if: always()
+        run: |
+          for d in .:27018 ../standalone:27017; do
+            ( cd "${d%:*}"
+              mkdir -p settings/override
+              printf '<?php /* #?ini charset="utf-8"?\n[ManualSettings]\nBuildOnInstall=disabled\n*/ ?>\n' > settings/override/exphelp.ini.append.php
+              php bin/php/install.php --db=mongodb --db-host=127.0.0.1 --db-port="${d#*:}" --db-name=exponential --db-user='' --apply --password=Ci-MongoWire-2026 --no-crontab > "$RUNNER_TEMP/install-${d#*:}.log" 2>&1 || { tail -40 "$RUNNER_TEMP/install-${d#*:}.log"; exit 1; }
+              grep RESULT "$RUNNER_TEMP/install-${d#*:}.log" | tail -1 )
+          done
+      - name: Publish at once, repeated
+        if: always() && steps.install.outcome == 'success'
+        run: |
+          tool=tests/tests/lib/ezdb/mongodb/tools/publish-at-once.php
+          bad=0
+          # round <label> <editors> <expected in all>
+          round() {
+            local label=$1 editors=$2 all=$3 pids=() stopped=0 started=$(date +%s%N) e
+            mkdir -p "$RUNNER_TEMP/$label"
+            for e in $(seq 1 "$editors"); do php $tool --allow-root-user publish "$label-$e" 10 > "$RUNNER_TEMP/$label/$e.txt" 2>&1 & pids+=($!); done
+            for e in "${pids[@]}"; do wait "$e" || stopped=$((stopped+1)); done
+            local ms=$(( ($(date +%s%N) - started) / 1000000 ))
+            local published=$(cat "$RUNNER_TEMP/$label"/*.txt | grep -c ' published ')
+            local answer; answer=$(php $tool --allow-root-user check "$all" 2>&1) || bad=1
+            [ "$stopped" = 0 ] || { bad=1; cat "$RUNNER_TEMP/$label"/*.txt | grep -v ' published ' | head -8; }
+            echo "ROUND $label: $editors processes, $published of $((editors*10)) published, $stopped processes stopped, $ms ms, in all: $(echo "$answer" | grep objects | head -1)"
+            echo "$answer" | grep transactions || true
+          }
+          for n in 1 2 3 4 5 6 7 8 9 10; do round "rs$n" 4 $((n*40)); done
+          round rs-eight 8 480
+          replica=$bad; bad=0
+          echo "REPLICA SET bad=$replica"
+          cd ../standalone
+          round alone1 4 40
+          round alone2 4 80
+          echo "STANDALONE bad=$bad (as before, no transactions)"
+          test "$replica" = 0
+      - name: Logs
+        if: always()
+        run: |
+          for d in . ../standalone; do echo "== $d"; grep -h -A1 publish-at-once $d/var/log/error.log $d/var/log/warning.log 2>/dev/null | sed -E 's/^(\[[^]]*\] ?)+//; s/[0-9]+/N/g' | cut -c1-240 | sort | uniq -c | sort -rn | head -20; done
