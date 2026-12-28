@@ -1,0 +1,101 @@
+name: MongoDB probe
+on:
+  push:
+    branches: [ 'probe/mongodb-**' ]
+permissions:
+  contents: read
+concurrency:
+  group: mongodb-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    name: probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      CI_COMPOSER_FILE: composer.ci-probe.json
+      COMPOSER_ROOT_VERSION: dev-main
+    steps:
+      - uses: actions/checkout@v7
+      - name: MongoDB, standalone (27017) and as a replica set of one member (27018)
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:7
+          docker run -d --name my -p 3306:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes mysql:8.0
+          docker run -d --name mongors -p 27018:27018 mongo:7 --replSet rs0 --port 27018 --bind_ip_all
+          for i in $(seq 1 60); do docker exec mongo mongosh --quiet --eval 'db.runCommand({ping:1}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27018"}]}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'if (!db.hello().isWritablePrimary) quit(1)' && break; sleep 1; done
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, mongodb, pdo, pdo_sqlite, sqlite3, zip, pcntl, posix, mysqli
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          COMPOSER="${CI_COMPOSER_FILE}" composer require --no-update --no-interaction "mongodb/mongodb:^1.21 || ^2.0" "phpunit/phpunit:^11.5" "symfony/yaml:^5.4 || ^6.4 || ^7.0"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -k
+          php bin/php/ezpgenerateautoloads.php -s -e
+      - name: Tools of the import
+        run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          "$RUNNER_TEMP/py/bin/pip" install --quiet mysql-connector-python
+          mkdir -p "$RUNNER_TEMP/bin"
+          docker cp mongo:/usr/bin/mongoimport "$RUNNER_TEMP/bin/mongoimport"
+          "$RUNNER_TEMP/bin/mongoimport" --version
+          docker run -d --name mongo44 -p 27019:27019 mongo:4.4 --port 27019 --bind_ip_all
+          docker network create mw
+          docker run -d --name pg --network mw -e POSTGRES_USER=exp -e POSTGRES_PASSWORD=exp-ferret-2026 -e POSTGRES_DB=postgres ghcr.io/ferretdb/postgres-documentdb:17
+          docker run -d --name ferretdb --network mw -p 27020:27017 -e FERRETDB_AUTH=false -e FERRETDB_POSTGRESQL_URL=postgres://exp:exp-ferret-2026@pg:5432/postgres ghcr.io/ferretdb/ferretdb:2
+          for i in $(seq 1 60); do docker exec my mysql -h127.0.0.1 -uroot -e 'SELECT 1' >/dev/null 2>&1 && break; sleep 2; done
+      - name: Stored data, with the indexes of the commit before (must fail)
+        run: |
+          mkdir -p "$RUNNER_TEMP/new"
+          F="lib/ezdb/classes/expmongodb.php lib/ezdbschema/classes/expmongoschema.php bin/mongodb/create_indexes.js kernel/classes/upgrade/steps/expupgradestepmongodbcorrections.php"
+          cp --parents $F "$RUNNER_TEMP/new/"
+          git fetch -q --depth=4 origin "$GITHUB_SHA"
+          for f in $F; do git show HEAD~2:$f > $f; done
+          EXP_TEST_MONGOSH="docker exec mongo mongosh" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27017 \
+            php vendor/bin/phpunit --testsuite mongodb-live --group mongodb-live --filter '^expMongoDBStoredDataLiveTest' && echo UNEXPECTED_PASS || true
+          cp -r "$RUNNER_TEMP"/new/. .; git status --short | head
+      - name: Stored data, standalone
+        if: always()
+        run: |
+          EXP_TEST_MONGOSH="docker exec mongo mongosh" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27017 \
+            php vendor/bin/phpunit --testsuite mongodb-live --group mongodb-live --filter '^expMongoDBStoredDataLiveTest'
+      - name: Stored data, transactions and migrations, replica set
+        if: always()
+        run: |
+          PATH="$RUNNER_TEMP/bin:$PATH" EXP_TEST_MONGOSH="docker exec mongors mongosh" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27018 \
+            php vendor/bin/phpunit --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(StoredData|Transaction)LiveTest)'
+      - name: Stored data, MongoDB 4.4 (without the index script, its image has no mongosh)
+        if: always()
+        run: |
+          EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27019 \
+            php vendor/bin/phpunit --testsuite mongodb-live --group mongodb-live --filter '^expMongoDBStoredDataLiveTest'
+      - name: Import from MySQL
+        if: always()
+        run: |
+          PATH="$RUNNER_TEMP/py/bin:$RUNNER_TEMP/bin:$PATH" EXP_TEST_IMPORT_MYSQL=mysql://root@127.0.0.1:3306 EXP_TEST_MONGOSH="docker exec mongo mongosh" EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27017 \
+            php vendor/bin/phpunit --fail-on-skipped --testsuite mongodb-live --group mongodb-live --filter '^expMongoDBImportFromMySQLLiveTest'
+      - name: Without a server
+        if: always()
+        run: php vendor/bin/phpunit --testsuite mongodb,mongowire
+      - name: A site on FerretDB
+        if: always()
+        run: |
+          EXP_MONGOWIRE_URI="mongodb://127.0.0.1:27020/exp_mongowire?retryWrites=false" EXP_MONGOWIRE_PROFILE=ferretdb EXP_MONGOWIRE_REPORT="$RUNNER_TEMP/probe.json" \
+            php vendor/bin/phpunit --testsuite mongowire-live || true
+          mkdir -p settings/override
+          printf '<?php /* #?ini charset="utf-8"?\n[ManualSettings]\nBuildOnInstall=disabled\n*/ ?>\n' > settings/override/exphelp.ini.append.php
+          php bin/php/install.php --db=ferretdb --db-host=127.0.0.1 --db-port=27020 --db-name=exponential --db-user='' --apply --password=Ci-MongoWire-2026 --no-crontab > "$RUNNER_TEMP/install.log" 2>&1 || { tail -40 "$RUNNER_TEMP/install.log"; exit 1; }
+          grep RESULT "$RUNNER_TEMP/install.log" | tail -1
+          docker exec mongo mongosh "mongodb://172.17.0.1:27020/exponential" --quiet --eval 'JSON.stringify(db.ezcontentobject.getIndexes())' || true
+          grep -h "createIndex" var/log/*.log | tail -5 || true
