@@ -1900,8 +1900,8 @@ language added and never used still takes its bit.
 **Freeing a place.** Remove a content language that no object and no class has a translation in (Setup >
 Languages, the language's page; [section 9 of Content languages](guides/content-languages.md) explains what
 blocks a removal and how to move content out of a language first). Its bit becomes free, and the next language
-added gets the lowest one that no row in the database uses. Drafts, old versions, URL aliases, states and tags may still
-use the bit of a removed language: `./console exp:language:purge-leftovers` shows and, with `--apply`, removes them.
+added gets the lowest one that no row in the database uses. Drafts, old versions, URL aliases, states, tags and
+workflow events may still use the bit of a removed language: `./console exp:language:purge-leftovers` shows and, with `--apply`, removes them.
 
 **Why it is not raised.** More than 62 languages would need another storage for the language set: a join table
 (object, version, language), or extra mask columns (`language_mask_2` ...) in every table that has one, with

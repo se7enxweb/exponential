@@ -17,6 +17,10 @@
  *   masks are removed. A main language that is gone becomes a language the entry has.
  * - What exists in removed languages only (an object, class, state, state group or tag) stays as it is and is reported:
  *   it needs a decision, and nothing here deletes content.
+ * - The bit is taken out of an approval or multiplexer event of a workflow. An event limited to removed languages only
+ *   stays as it is and is reported: without a language it would apply to every one.
+ * - Reported without a removed language too: an event whose languages its column could not store, see
+ *   expWorkflowEventLanguages::CUT_OFF. What was chosen cannot be read from it.
  * - A version whose object does not exist any more, in removed languages only, is removed and counted apart: nothing can
  *   show or translate it.
  *
@@ -83,6 +87,7 @@ class expContentLanguageLeftovers
                 $purge->gone |= $bit;
             if ( $leftovers )
                 $purge->all( $places->tables() );
+            $purge->cutOffEvents();
         }
         catch ( Throwable $e )
         {
@@ -116,6 +121,7 @@ class expContentLanguageLeftovers
         if ( in_array( 'ezcontentclass_attribute_ml', $tables, true ) )
             $this->names( 'ezcontentclass_attribute_ml', 'language_id', array( 'contentclass_attribute_id', 'version', 'language_id' ), 'contentclass_attribute_id', array(), 'names of class attributes removed' );
         $this->aliases();
+        $this->events();
     }
 
     /** Versions: removed when they have no other language, else without the translation. */
@@ -243,6 +249,44 @@ class expContentLanguageLeftovers
                     if ( $bit & $this->gone & (int)$row['lang_mask'] )
                         eZURLAliasML::removeSingleEntry( (int)$row['parent'], $row['text_md5'], new eZContentLanguage( array( 'id' => $bit, 'locale' => '', 'name' => '', 'disabled' => 0 ) ) );
             } );
+        }
+    }
+
+    /** Workflow events that are limited to languages. No language in the mask means every language. */
+    private function events()
+    {
+        $reported = array();
+        foreach ( $this->find( 'ezworkflow_event', 'data_int2', array( 'id', 'version', 'workflow_id', 'workflow_type_string', 'data_int2', 'data_text5' ) ) as $row )
+        {
+            if ( !in_array( $row['workflow_type_string'], expContentLanguagePlaces::ROWS['ezworkflow_event']['workflow_type_string'], true ) )
+                continue;
+            $id = (int)$row['id'];
+            $mask = (int)$row['data_int2'];
+            $keep = $mask & ~$this->gone;
+            if ( $mask === expWorkflowEventLanguages::CUT_OFF )
+                continue; // cutOffEvents()
+            if ( $keep === 0 && !expWorkflowEventLanguages::codes( $row['data_text5'] ) )
+            {
+                if ( !isset( $reported[$id] ) )
+                    $this->kept[] = "workflow event $id of workflow " . (int)$row['workflow_id'] . ' is limited to a removed language only';
+                $reported[$id] = true;
+                continue;
+            }
+            $where = array( 'id' => $id, 'version' => (int)$row['version'] );
+            $this->change( 'workflow events kept without the removed language', function () use ( $keep, $where ) { $this->update( 'ezworkflow_event', array( 'data_int2' => $keep ), $where ); } );
+        }
+    }
+
+    /** Workflow events whose languages were lost when they were stored */
+    private function cutOffEvents()
+    {
+        $reported = array();
+        foreach ( $this->rows( 'ezworkflow_event', array( 'data_int2' => expWorkflowEventLanguages::CUT_OFF ), array( 'id', 'workflow_id', 'workflow_type_string' ) ) as $row )
+        {
+            if ( isset( $reported[(int)$row['id']] ) || !in_array( $row['workflow_type_string'], expContentLanguagePlaces::ROWS['ezworkflow_event']['workflow_type_string'], true ) )
+                continue;
+            $reported[(int)$row['id']] = true;
+            $this->kept[] = 'workflow event ' . (int)$row['id'] . ' of workflow ' . (int)$row['workflow_id'] . ' has lost the languages chosen for it, its column could not store them';
         }
     }
 
