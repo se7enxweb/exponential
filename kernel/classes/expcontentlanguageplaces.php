@@ -99,9 +99,15 @@ class expContentLanguagePlaces
             foreach ( self::COLUMNS[$table] as $column )
             {
                 if ( $this->db->databaseName() === 'mongo' )
+                {
+                    // aggregate() gives an empty array for an error too, which would make every place look free
+                    $this->db->setError();
                     $rows = $this->db->aggregate( $table, array(
                         array( '$group' => array( '_id' => '$' . $column, 'row_count' => array( '$sum' => 1 ) ) ),
                         array( '$project' => array( '_id' => 0, $column => '$_id', 'row_count' => 1 ) ) ) );
+                    if ( $this->db->ErrorMessage !== '' )
+                        throw new RuntimeException( "$table.$column could not be read: " . $this->db->ErrorMessage );
+                }
                 else
                     $rows = $this->db->arrayQuery( "SELECT $column, COUNT(*) AS row_count FROM $table GROUP BY $column", array(), eZDBInterface::SERVER_MASTER );
                 if ( !is_array( $rows ) )

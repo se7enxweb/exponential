@@ -3239,6 +3239,7 @@ class expMongoDB extends eZDBInterface
         {
             $this->logError( 'expMongoDB::runFind ' . $e->getMessage()
                 . ' filter: ' . json_encode( $find['filter'] ) );
+            $this->recordDriverError( $e );
         }
 
         if ( $this->OutputSQL )
@@ -3289,6 +3290,7 @@ class expMongoDB extends eZDBInterface
             }
         } catch (Exception $e) {
             $this->logError('expMongoDB::aggregate ' . $e->getMessage());
+            $this->recordDriverError( $e );
         }
         if ( $this->OutputSQL )
         {
