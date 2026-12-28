@@ -1,0 +1,116 @@
+<?php
+/**
+ * The database of the tests of the languages without a bit: SQLite in memory, or with EXP_LANGUAGE_TEST_DSN a server, so
+ * that the same tests run on every engine:
+ *
+ *   mysql://user:password@host:port/name, postgresql://..., oracle://user:password@host:port/service, mongodb://host:port/name
+ *
+ * Everything in that database is removed. Its name (Oracle: its user) must have "test" as a word, or the tests refuse it.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package tests
+ */
+final class expLanguageTestDatabase
+{
+    const DRIVERS = array( 'mysql' => 'eZMySQLiDB', 'postgresql' => 'eZPostgreSQLDB', 'oracle' => 'eZOracleDB', 'mongodb' => 'expMongoDB' );
+
+    /** @return array|null the parts of EXP_LANGUAGE_TEST_DSN; null: SQLite in memory */
+    public static function server()
+    {
+        $dsn = trim( (string)getenv( 'EXP_LANGUAGE_TEST_DSN' ) );
+        if ( $dsn === '' )
+            return null;
+        $parts = parse_url( $dsn );
+        if ( !isset( $parts['scheme'], $parts['host'], $parts['path'], self::DRIVERS[$parts['scheme']] ) )
+            throw new RuntimeException( 'EXP_LANGUAGE_TEST_DSN is not <engine>://<user>:<password>@<host>:<port>/<name>' );
+        $parts['name'] = trim( $parts['path'], '/' );
+        $owned = $parts['scheme'] === 'oracle' ? $parts['user'] ?? '' : $parts['name'];
+        if ( !preg_match( '/(^|_)test(_|$)/iD', $owned ) )
+            throw new RuntimeException( "'$owned' is not the name of a test database; everything in it would be removed" );
+        return $parts;
+    }
+
+    /** @return string the class of the driver */
+    public static function driver()
+    {
+        $server = self::server();
+        return $server ? self::DRIVERS[$server['scheme']] : 'eZSQLite3DB';
+    }
+
+    /** @return string|null why these tests cannot run here */
+    public static function missing()
+    {
+        $extension = array( 'mysql' => 'mysqli', 'postgresql' => 'pgsql', 'oracle' => 'oci8', 'mongodb' => 'mongodb' )[self::server()['scheme'] ?? ''] ?? 'sqlite3';
+        return extension_loaded( $extension ) ? null : "The PHP extension $extension is not loaded";
+    }
+
+    /**
+     * The database with all tables of the kernel, empty.
+     *
+     * @param string $class of the connection, a child of expLanguageTestDriver
+     * @return eZDBInterface
+     */
+    public static function create( $class )
+    {
+        $server = self::server();
+        if ( !$server )
+        {
+            $db = new $class( self::parameters( array( 'database' => ':memory:' ) ) );
+            foreach ( explode( ";\n", (string)file_get_contents( dirname( __DIR__, 6 ) . '/kernel/sql/sqlite/schema.sql' ) ) as $sql )
+                if ( preg_match( '/^\s*CREATE /im', $sql ) )
+                    $db->query( $sql );
+            return $db;
+        }
+        $oracle = $server['scheme'] === 'oracle';
+        $db = new $class( self::parameters( array( 'server' => $oracle ? '' : $server['host'], 'port' => $server['port'] ?? '',
+                                                   'user' => rawurldecode( $server['user'] ?? '' ), 'password' => rawurldecode( $server['pass'] ?? '' ),
+                                                   'database' => $oracle ? $server['host'] . ':' . ( $server['port'] ?? 1521 ) . '/' . $server['name'] : $server['name'] ) ) );
+        if ( !$db->isConnected() )
+            throw new RuntimeException( 'The database of EXP_LANGUAGE_TEST_DSN cannot be reached' );
+        if ( $server['scheme'] === 'mongodb' )
+            $db->getClient()->dropDatabase( $server['name'] );
+        else
+            self::emptyTables( $db, $server['scheme'] );
+        expKernelTableSchema::reset();
+        $db->log = array();
+        return $db;
+    }
+
+    /** Makes the tables that are missing, removes all rows and starts the numbers at 1 again */
+    private static function emptyTables( $db, $engine )
+    {
+        $kernel = eZDbSchema::read( dirname( __DIR__, 6 ) . '/share/db_schema.dba', true );
+        $there = array_map( 'strtolower', $db->relationList() );
+        $tables = array_diff( array_keys( $kernel['schema'] ), array( '_info' ) );
+        $missing = array_flip( array_diff( $tables, $there ) );
+        if ( $missing )
+        {
+            $part = array( '_info' => $kernel['schema']['_info'] ?? array() ) + array_intersect_key( $kernel['schema'], $missing );
+            $schema = eZDbSchema::instance( array( 'instance' => $db, 'type' => $db->databaseName(), 'schema' => $part ) );
+            if ( !$schema || !$schema->insertSchema( array( 'schema' => true, 'data' => false ) ) )
+                throw new RuntimeException( 'The tables could not be made: ' . $db->errorMessage() );
+        }
+        if ( $engine === 'postgresql' )
+        {
+            $db->query( 'TRUNCATE TABLE ' . implode( ', ', array_diff( $tables, array_keys( $missing ) ) ?: $tables ) );
+            foreach ( $db->arrayQuery( "SELECT sequence_name AS name FROM information_schema.sequences WHERE sequence_schema = 'public'" ) as $row )
+                $db->query( 'ALTER SEQUENCE ' . $row['name'] . ' RESTART' );
+            return;
+        }
+        foreach ( array_diff( $tables, array_keys( $missing ) ) as $table )
+            if ( $db->arrayQuery( "SELECT COUNT(*) AS number FROM $table" )[0]['number'] > 0 )
+                $db->query( "TRUNCATE TABLE $table" );
+    }
+
+    private static function parameters( array $own )
+    {
+        return $own + array( 'server' => '', 'port' => '', 'user' => '', 'password' => '',
+                             'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
+                             'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
+                             'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled', 'show_errors' => false );
+    }
+}
+
+if ( !class_exists( 'expLanguageTestDriver', false ) )
+    class_alias( expLanguageTestDatabase::driver(), 'expLanguageTestDriver' );

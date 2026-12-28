@@ -1,7 +1,7 @@
 <?php
 /**
  * URL aliases in languages beyond the 62 that have a bit (expExtraLanguageURLAlias, table exp_urlalias), through the
- * functions of eZURLAliasML, in SQLite in memory with the tables of kernel/sql/sqlite/schema.sql.
+ * functions of eZURLAliasML, in the database of fixtures/language_test_database.php.
  *
  *  XU-01  the address of a node in an extra language: stored, found, translated to the node and back
  *  XU-02  a new name: the old address leads to the new one
@@ -22,8 +22,10 @@
  * @package tests
  */
 
-/** SQLite that records its statements; one with the text $fails fails */
-class expExtraLanguageURLAliasTestDB extends eZSQLite3DB
+require_once __DIR__ . '/../contentmodel/fixtures/language_test_database.php';
+
+/** The database of the test, which records its statements; one with the text $fails fails */
+class expExtraLanguageURLAliasTestDB extends expLanguageTestDriver
 {
     public $log = array();
     public $fails = '';
@@ -57,8 +59,8 @@ class expExtraLanguageURLAliasTest extends PHPUnit\Framework\TestCase
     protected function setUp(): void
     {
         chdir( dirname( __DIR__, 5 ) );
-        if ( !extension_loaded( 'sqlite3' ) )
-            $this->markTestSkipped( 'SQLite3 extension is not loaded' );
+        if ( expLanguageTestDatabase::missing() !== null )
+            $this->markTestSkipped( expLanguageTestDatabase::missing() );
         $GLOBALS['eZCurrentAccess'] = array( 'name' => 'test', 'type' => 1 );
         $this->database();
         $this->db->query( "INSERT INTO ezsite_data ( name, value ) VALUES ( '" . expExtraLanguageState::NAME . "', '" . expExtraLanguageState::ENABLED . "' )" );
@@ -84,15 +86,7 @@ class expExtraLanguageURLAliasTest extends PHPUnit\Framework\TestCase
 
     private function database()
     {
-        $class = static::DATABASE;
-        $this->db = new $class( array(
-            'server' => '', 'port' => '', 'user' => '', 'password' => '', 'database' => ':memory:',
-            'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
-            'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
-            'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
-        foreach ( explode( ";\n", (string)file_get_contents( 'kernel/sql/sqlite/schema.sql' ) ) as $sql )
-            if ( preg_match( '/^\s*CREATE /im', $sql ) )
-                $this->db->query( $sql );
+        $this->db = expLanguageTestDatabase::create( static::DATABASE );
         $this->db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
         eZDB::setInstance( $this->db );
         foreach ( array( 2 => 'eng-US', 4 => 'ger-DE' ) as $id => $code )

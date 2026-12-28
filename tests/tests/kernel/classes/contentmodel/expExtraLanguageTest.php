@@ -1,7 +1,7 @@
 <?php
 /**
  * Languages beyond the 62 that have a bit (expExtraLanguage): their tables, the list, the language set and the two
- * filters. In SQLite in memory, with the tables of kernel/sql/sqlite/schema.sql.
+ * filters. In the database of fixtures/language_test_database.php.
  *
  *  XL-01  the five tables are in share/db_schema.dba, in the schema of every engine, in the update files and in the
  *         upgrade step; names fit Oracle; the id column is 64 bits wide
@@ -28,9 +28,10 @@
  */
 
 require_once __DIR__ . '/fixtures/own_cache_directory.php';
+require_once __DIR__ . '/fixtures/language_test_database.php';
 
-/** SQLite that records its statements */
-class expExtraLanguageTestDB extends eZSQLite3DB
+/** The database of the test, which records its statements */
+class expExtraLanguageTestDB extends expLanguageTestDriver
 {
     public $log = array();
 
@@ -66,17 +67,10 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
     protected function setUp(): void
     {
         chdir( self::root() );
-        if ( !extension_loaded( 'sqlite3' ) )
-            $this->markTestSkipped( 'SQLite3 extension is not loaded' );
+        if ( expLanguageTestDatabase::missing() !== null )
+            $this->markTestSkipped( expLanguageTestDatabase::missing() );
         $this->useOwnCacheDirectory();
-        $this->db = new expExtraLanguageTestDB( array(
-            'server' => '', 'port' => '', 'user' => '', 'password' => '', 'database' => ':memory:',
-            'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
-            'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
-            'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
-        foreach ( explode( ";\n", self::read( 'kernel/sql/sqlite/schema.sql' ) ) as $sql )
-            if ( preg_match( '/CREATE (?:TABLE|(?:UNIQUE )?INDEX "?\w+"? ON) (?:IF NOT EXISTS )?["`]?(ezcont\w+|ezcobj_state\w*|ezurlalias_ml\w*|ezsite_data|exp_language|exp_\w+_translation|exp_urlalias)\b/i', $sql ) )
-                $this->assertNotFalse( $this->db->query( $sql ), $sql );
+        $this->db = expLanguageTestDatabase::create( 'expExtraLanguageTestDB' );
         eZDB::setInstance( $this->db );
         $this->insert( 'ezcontent_language', array( 'id' => 2, 'locale' => 'eng-US', 'name' => 'English', 'disabled' => 0 ) );
         $this->insert( 'ezcontent_language', array( 'id' => 4, 'locale' => 'ger-DE', 'name' => 'German', 'disabled' => 0 ) );
