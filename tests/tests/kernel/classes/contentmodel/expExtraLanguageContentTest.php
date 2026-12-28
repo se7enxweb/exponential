@@ -37,6 +37,8 @@
  * @package tests
  */
 
+require_once __DIR__ . '/fixtures/own_cache_directory.php';
+
 /** SQLite that records its statements; one with the text $fails fails */
 class expExtraLanguageContentTestDB extends eZSQLite3DB
 {
@@ -142,6 +144,8 @@ class expExtraLanguageContentTestApprove extends eZApproveType
 #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
 class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
 {
+    use expContentLanguageOwnCacheDirectory;
+
     /** @var expExtraLanguageContentTestDB */
     private $db;
 
@@ -150,6 +154,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         chdir( dirname( __DIR__, 5 ) );
         if ( !extension_loaded( 'sqlite3' ) )
             $this->markTestSkipped( 'SQLite3 extension is not loaded' );
+        $this->useOwnCacheDirectory();
         $GLOBALS['eZCurrentAccess'] = array( 'name' => 'test', 'type' => 1 );
         $this->database();
         $this->switchOn();
@@ -157,8 +162,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
 
     protected function tearDown(): void
     {
-        // the list of languages is in a file too, which the next test would read
-        eZContentLanguage::expireCache();
+        $this->removeOwnCacheDirectory();
     }
 
     private function database()
@@ -948,7 +952,6 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertCount( 1, $this->db->arrayQuery( "SELECT * FROM exp_urlalias WHERE action = 'eznode:60'" ), 'the other node keeps its address' );
         $this->assertSame( 'neuigkeite/team', $this->address( 61, $swiss ) );
         $this->assertSame( $old, $this->db->arrayQuery( 'SELECT * FROM ezurlalias_ml ORDER BY parent, text_md5' ), 'the old table is untouched' );
-        ezpINIHelper::restoreINISettings();
     }
 
     /** XC-26 an address map with these languages: the address of a page stays, an alias is imported, replaced and put back */
@@ -1011,7 +1014,6 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
 
         $urls = array_column( $start['exp_urlalias'], 'text' );
         $this->assertSame( array( 'neuigkeite' ), array_map( 'strtolower', $urls ) );
-        ezpINIHelper::restoreINISettings();
     }
 
     /** XC-27 switching on and off: what stands against it, the two steps with a Platform, not off while there is one */

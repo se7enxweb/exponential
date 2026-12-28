@@ -27,6 +27,8 @@
  * @package tests
  */
 
+require_once __DIR__ . '/fixtures/own_cache_directory.php';
+
 /** SQLite that records its statements */
 class expExtraLanguageTestDB extends eZSQLite3DB
 {
@@ -54,6 +56,8 @@ class expExtraLanguageTestDB extends eZSQLite3DB
 #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
 class expExtraLanguageTest extends PHPUnit\Framework\TestCase
 {
+    use expContentLanguageOwnCacheDirectory;
+
     const TABLES = array( 'exp_language', 'exp_content_translation', 'exp_class_translation', 'exp_state_translation', 'exp_urlalias' );
 
     /** @var expExtraLanguageTestDB */
@@ -64,6 +68,7 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
         chdir( self::root() );
         if ( !extension_loaded( 'sqlite3' ) )
             $this->markTestSkipped( 'SQLite3 extension is not loaded' );
+        $this->useOwnCacheDirectory();
         $this->db = new expExtraLanguageTestDB( array(
             'server' => '', 'port' => '', 'user' => '', 'password' => '', 'database' => ':memory:',
             'use_slave_server' => false, 'slave_server' => '', 'slave_port' => '', 'slave_user' => '', 'slave_password' => '',
@@ -81,8 +86,7 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
 
     protected function tearDown(): void
     {
-        // the list of languages is in a file too, which the next test would read
-        eZContentLanguage::expireCache();
+        $this->removeOwnCacheDirectory();
     }
 
     private static function root()
