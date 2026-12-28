@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-f1f7c6a016335577655e15ec600d0310  doc/changelogs/6.0/6.0.15.md
+28a1ca6af5a77504d102b83958c2825f  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -37141,7 +37141,7 @@ bb57993b1d110100fe1526d2b9a985de  tests/tests/lib/ezi18n/expChineseHongKongFallb
 497722a5fd5f8624049db3bea0d408b7  tests/tests/lib/ezi18n/expSpanishTuFormTest.php
 14eed42a0ea619cad59fa62d1fba8146  tests/tests/lib/ezi18n/expTranslationMeaningTest.php
 7141a8a790cca80a49d609168a123b40  tests/tests/lib/ezi18n/expTranslationQualityTest.php
-01bf6a677e64316a1fe25042143ed420  tests/tests/lib/ezi18n/translation-identical-allowlist.json
+8e5561e76528d6b7a2a97e1336a9a925  tests/tests/lib/ezi18n/translation-identical-allowlist.json
 99d562ea5691945a73f1649c6b7cc76b  tests/tests/lib/ezimage/data/andernach.jpg
 e20e34d1b6a2efc798e50ebbabee680d  tests/tests/lib/ezimage/data/svg/badge.svg
 b8c98ff2af8dc8e9def7bfe094faeb8b  tests/tests/lib/ezimage/data/svg/chart.svg
@@ -38405,7 +38405,7 @@ d87ef15463d61b298ecb70eb0ff70374  share/translations-customtags/bel-BY/translati
 677d2dd303e454bba34bb8e4ac82aaa3  share/translations-customtags/bod-CN/translation.ts
 f978c2bdbd39707369a8f04aafd7778d  share/translations-customtags/bos-BA/translation.ts
 cb151e33f6620db9e9fa98873ce14cf1  share/translations-customtags/bre-FR/translation.ts
-59d0d878f2e3b1d3860e1d7a1b7c5daf  share/translations-customtags/brx-IN/translation.ts
+23200f9ab93a4395c6b70b38ae67043a  share/translations-customtags/brx-IN/translation.ts
 f1ef0c96d3335df4d9d36733f1851ed2  share/translations-customtags/bul-BG/translation.ts
 8d591700396c655e9e79884c6e1087df  share/translations-customtags/cat-ES/translation.ts
 d310a0df302030a91b990d92924d7f6a  share/translations-customtags/ceb-PH/translation.ts
@@ -38438,8 +38438,8 @@ fb96a639f17eb4a5ebf2f0ce2e4c744b  share/translations-customtags/fil-PH/translati
 ddf0df3bc0309c48e9a5be3271f09984  share/translations-customtags/fin-FI/translation.ts
 4b3a0996254f6b1fb80f4e9cfbda8943  share/translations-customtags/fre-FR/translation.ts
 e772874972c6354237d4e3e9bc901d80  share/translations-customtags/fry-NL/translation.ts
-c6e0278ee78244b2d2fb5e127aae92c9  share/translations-customtags/ful-SN/translation.ts
-6ab7979312e076ed367631958231f6f6  share/translations-customtags/ger-DE/translation.ts
+a47cea70edf82763a5de28e609ebd8d7  share/translations-customtags/ful-SN/translation.ts
+c7a85b31bd8d7bc12aff2ac0b53ea994  share/translations-customtags/ger-DE/translation.ts
 893ebcb1c00d4a955d4d696515a9ed67  share/translations-customtags/gla-GB/translation.ts
 87eb88d39bc4343603c0be05cd960fd3  share/translations-customtags/gle-IE/translation.ts
 e4ea773ccdace6842452d300ba440b0c  share/translations-customtags/glg-ES/translation.ts
@@ -38459,7 +38459,7 @@ a08b2ea78f780a6ca5e82530d182f66a  share/translations-customtags/isl-IS/translati
 ba11db6e034aaef31560fd2e0f380dcd  share/translations-customtags/ita-IT/translation.ts
 b5077bd393ab7688ba0e57d77ac819e1  share/translations-customtags/jav-ID/translation.ts
 4a92c04196d00b3fe11c289ecc4cc500  share/translations-customtags/jpn-JP/translation.ts
-3927455e6e218dcf823f970d23a29bdc  share/translations-customtags/kab-DZ/translation.ts
+239cd27491782d07844cd4b30a42d111  share/translations-customtags/kab-DZ/translation.ts
 66088c1b4c1be61400c3791422f67363  share/translations-customtags/kal-GL/translation.ts
 69b7849fce7ce86db2648d83ad6a057e  share/translations-customtags/kan-IN/translation.ts
 819d8ff4d3936c15120bb5cb2b27436b  share/translations-customtags/kas-IN/translation.ts
@@ -38547,6 +38547,6 @@ ab37f8d3a050135c126029798772e5c9  share/translations-customtags/yid-US/translati
 eec099be8386e00f3ec73ce08b1ba0f3  share/translations-customtags/yor-NG/translation.ts
 535e7bbff1691b0e0190df9a418b343c  share/translations-customtags/zgh-MA/translation.ts
 bbc77d4e1ca118adf693176329ba6a7a  share/translations-customtags/zul-ZA/translation.ts
-4d15c72935ce210d6bdb7adde3922b18  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
+975545bce35a7db7a10f885cc0e938d2  tests/tests/kernel/classes/customtags/expCustomTagTranslationsTest.php
 a84a2874773f47ca6b5a2ca560c970b4  doc/eng-us/features/6.0/custom-tag-gallery.md
 1f5f1d70ff444cda5342d759911d8c10  doc/ger-de/funktionen/6.0/custom-tag-galerie.md
