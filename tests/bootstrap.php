@@ -349,6 +349,11 @@ if ( file_exists( __DIR__ . '/../kernel/private/classes/global_functions.php' ) 
     require_once __DIR__ . '/../kernel/private/classes/global_functions.php';
 }
 
+// ── 3b. No database server the run does not name ─────────────────────────────
+// Without --dsn or the EXP_TEST_DB_* variables, the kernel's default connection (MySQL on localhost) is refused.
+require_once __DIR__ . '/toolkit/exptestdatabaseguard.php';
+expTestDatabaseGuard::apply();
+
 // ── 4. The audit trail of the test run ───────────────────────────────────────
 // Tests that change content, run a content job or sign in a user write audit records. They go into a directory
 // of this run under var/tmp, removed when the run ends, never into the site's live, hash-chained audit files
