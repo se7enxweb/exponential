@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-bfdb720f50e8949f34945c2d11f92b3f  doc/changelogs/6.0/6.0.15.md
+35173a2230b1ee50df18da39071b12d8  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30590,7 +30590,7 @@ b65694da3655c15b9163466f8d814452  kernel/classes/ezcontentclassname.php
 31cbf0e9f726f3c86c01bb7fc0168cdc  kernel/classes/ezcontentclassnamelist.php
 39a0500a696009d0cb46471a8640500a  kernel/classes/ezcontentclassoperations.php
 c363421d42930e0f43208d87f8de7c3a  kernel/classes/ezcontentfunctions.php
-aa1e71691fee63cecbcf9a7a7e583698  kernel/classes/ezcontentlanguage.php
+21bdffede7bc411ceb2e9df5be2379d8  kernel/classes/ezcontentlanguage.php
 e1b5a430bb122e0862f0be728b7acc70  kernel/classes/ezcontentobject.php
 8d0b64560b90445ae64fdeda995fece9  kernel/classes/ezcontentobjectassignmenthandler.php
 1fbae886e7bb18c8e799810bc1bec287  kernel/classes/ezcontentobjectattribute.php
@@ -35676,6 +35676,7 @@ f335bfe75bd11a596bbee2a34429e099  tests/tests/kernel/classes/eZContentClassAttri
 2ca095938bb5a5c8311fde5bd7c58b90  tests/tests/kernel/classes/eZContentHistoryAccessLiveTest.php
 d75dc8667c3faa90d0a6eecd9990be28  tests/tests/kernel/classes/eZContentHistoryAccessTest.php
 d9f85937482c960c3e8c2b8064575cd4  tests/tests/kernel/classes/eZContentLanguageCronjobModeTest.php
+8939958272462b33403b93b7380829e4  tests/tests/kernel/classes/eZContentLanguageEmptyListCacheTest.php
 1cc7049ca7b2f48bd207cd1b5998cc59  tests/tests/kernel/classes/eZContentObjectAttributeListConditionsTest.php
 c060d57fc898203a3905d374038ff624  tests/tests/kernel/classes/eZContentObjectDefaultLanguageTest.php
 b2b06b3ed7c9e85b05865d7d17a2836c  tests/tests/kernel/classes/eZContentObjectDraftAccessLiveTest.php
