@@ -53,7 +53,8 @@ nicht betroffen.
   allen anderen Treibern gibt `commit()` `false` zurück, wenn die Datenbank den `COMMIT` abgelehnt hat.
 - **Eine Sperrdatei je Datenbank.** Mit `[DatabaseSettings] SQLiteLockDirectory` entsteht der Name der Sperrdatei aus
   dem aufgelösten Pfad der Datenbank, sodass zwei Installationen, die dieselbe Datei verschieden angeben (relativ,
-  absolut, über einen Link), sich gemeinsam einreihen. Ohne die Einstellung ändert sich nichts, außer bei einer
+  absolut, über einen Link), sich gemeinsam einreihen. Unter Windows machen auch umgekehrte und normale Schrägstriche
+  sowie Groß- und Kleinbuchstaben keinen Unterschied. Ohne die Einstellung ändert sich nichts, außer bei einer
   Datenbank, die selbst ein Link ist: Ihre Sperrdateien liegen neben der Datei, auf die der Link zeigt. Prozesse, die
   vor dem Update gestartet wurden, verwenden bis zu ihrem Ende womöglich eine andere Sperrdatei; die Schreibsperre von
   SQLite selbst hält sie auseinander, nur die Reihenfolge der Warteschlange gilt dann nicht.

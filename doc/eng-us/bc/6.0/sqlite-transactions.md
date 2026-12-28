@@ -50,7 +50,8 @@ MongoDB installations are not affected.
   caller asked for exceptions. On every other driver `commit()` returns `false` when the database refused the `COMMIT`.
 - **One lock file for one database.** With `[DatabaseSettings] SQLiteLockDirectory` set, the name of the lock file is
   made from the resolved path of the database, so two installations that name the same file differently (a relative
-  path, an absolute one, a link) queue together. Without the setting nothing changes, except for a database that is
+  path, an absolute one, a link) queue together. On Windows backslashes and slashes, and capital and small letters,
+  make no difference either. Without the setting nothing changes, except for a database that is
   itself a link: its lock files are next to the file the link points to. Processes started before the upgrade may use
   another lock file for as long as they run; SQLite's own write lock keeps them apart, only the order of the queue is
   not kept.

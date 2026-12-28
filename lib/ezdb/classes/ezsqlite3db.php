@@ -297,7 +297,8 @@ class eZSQLite3DB extends eZDBInterface
      * The name is made from the resolved path (resolvedPath()): every process that has the database open uses the same
      * lock file, whether its settings name the file with a relative path, an absolute one or through a link. The
      * SQLite driver of the Exponential Platform names its lock files by the same rule. A relative lock directory is
-     * relative to the installation root.
+     * relative to the installation root. On Windows the name is made from lockKey() of the resolved path, and the path
+     * of a lock file next to the database is written with "/": one file has one name there too.
      *
      * @param string $path the database file
      * @param string $suffix writer-lock or writer-queue
@@ -318,7 +319,10 @@ class eZSQLite3DB extends eZDBInterface
         if ( $dir === '' && is_file( dirname( $file ) . '/.lag' ) )
             $dir = self::LITEFS_LOCK_DIRECTORY;
         if ( $dir === '' )   // next to the file itself; through a linked directory that is the same place
-            return ( is_link( $path ) ? $file : $path ) . '.' . $suffix;
+        {
+            $beside = is_link( $path ) ? $file : (string)$path;
+            return ( DIRECTORY_SEPARATOR === '\\' ? str_replace( '\\', '/', $beside ) : $beside ) . '.' . $suffix;
+        }
         if ( !eZDir::isAbsolutePath( $dir ) && class_exists( 'eZSys', false ) )
         {
             $root = rtrim( (string)eZSys::rootDir(), '/' );
@@ -327,7 +331,7 @@ class eZSQLite3DB extends eZDBInterface
         }
         if ( !is_dir( $dir ) )
             @mkdir( $dir, eZDir::dirMode( 0775 ), true );
-        return rtrim( $dir, '/' ) . '/' . basename( $file ) . '-' . substr( md5( $file ), 0, 8 ) . '.' . $suffix;
+        return rtrim( $dir, '/' ) . '/' . basename( $file ) . '-' . substr( md5( self::lockKey( $file ) ), 0, 8 ) . '.' . $suffix;
     }
 
     /**
@@ -347,7 +351,21 @@ class eZSQLite3DB extends eZDBInterface
         if ( $file !== false )
             return $file;
         $directory = realpath( dirname( $path ) );
-        return $directory !== false ? rtrim( $directory, '/' ) . '/' . basename( $path ) : $path;
+        return $directory !== false ? rtrim( $directory, '/' . DIRECTORY_SEPARATOR ) . '/' . basename( $path ) : $path;
+    }
+
+    /**
+     * A resolved path in the one spelling that stands for its file: on Windows, where "\" and "/" separate alike and
+     * names ignore case, with "/" and the letters A to Z in lower case; elsewhere the path as it is.
+     *
+     * @param string $path a path of resolvedPath()
+     * @param bool $windows whether the rule of Windows applies
+     * @return string
+     * @since 6.0.15
+     */
+    public static function lockKey( $path, $windows = DIRECTORY_SEPARATOR === '\\' )
+    {
+        return $windows ? strtr( (string)$path, '\\ABCDEFGHIJKLMNOPQRSTUVWXYZ', '/abcdefghijklmnopqrstuvwxyz' ) : (string)$path;
     }
 
     /**
@@ -362,7 +380,7 @@ class eZSQLite3DB extends eZDBInterface
     {
         return $this->InSQLTransaction && $this->IsConnected && $this->DBConnection instanceof SQLite3
                && (string)$file !== '' && (string)$file !== ':memory:'
-               && self::resolvedPath( self::filePath( $this->DB ) ) === self::resolvedPath( $file );
+               && self::lockKey( self::resolvedPath( self::filePath( $this->DB ) ) ) === self::lockKey( self::resolvedPath( $file ) );
     }
 
     /*!

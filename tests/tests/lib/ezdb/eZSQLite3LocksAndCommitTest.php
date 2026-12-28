@@ -99,6 +99,9 @@ class eZSQLite3LocksAndCommitTest extends PHPUnit\Framework\TestCase
     {
         ezpINIHelper::setINISetting( 'site.ini', 'DatabaseSettings', 'SQLiteLockDirectory', $this->dir . '/locks' );
         $file = $this->dir . '/data/site.db';
+        // the rule in words of its own: on Windows "/" and lower case, elsewhere the path as it is
+        $windows = DIRECTORY_SEPARATOR === '\\';
+        $key = $windows ? strtolower( str_replace( '\\', '/', $file ) ) : $file;
         // before the file is there, and after
         foreach ( array( false, true ) as $made )
         {
@@ -109,17 +112,34 @@ class eZSQLite3LocksAndCommitTest extends PHPUnit\Framework\TestCase
             }
             else
                 symlink( $this->dir . '/data', $this->dir . '/linked' );
-            $name = $this->dir . '/locks/site.db-' . substr( md5( $file ), 0, 8 ) . '.writer-lock';
+            $name = $this->dir . '/locks/site.db-' . substr( md5( $key ), 0, 8 ) . '.writer-lock';
             $this->assertSame( $name, eZSQLite3DB::lockFilePath( $file, 'writer-lock' ), 'a plain absolute path has the name it had' );
             $this->assertSame( $name, eZSQLite3DB::lockFilePath( $this->dir . '/linked/site.db', 'writer-lock' ) );
             $this->assertSame( $name, eZSQLite3DB::lockFilePath( $this->dir . '/data/../data/site.db', 'writer-lock' ) );
+            if ( $windows )
+            {
+                $this->assertSame( $name, eZSQLite3DB::lockFilePath( str_replace( '/', '\\', $file ), 'writer-lock' ), 'backslashes only' );
+                $this->assertSame( $name, eZSQLite3DB::lockFilePath( str_replace( '\\', '/', $file ), 'writer-lock' ), 'slashes only' );
+                $this->assertSame( $name, eZSQLite3DB::lockFilePath( lcfirst( $file ), 'writer-lock' ), 'the drive in lower case' );
+                $this->assertSame( $name, eZSQLite3DB::lockFilePath( strtoupper( dirname( $file ) ) . '/site.db', 'writer-lock' ), 'directories in upper case' );
+            }
             chdir( $this->dir );
             $this->assertSame( $name, eZSQLite3DB::lockFilePath( 'data/site.db', 'writer-lock' ) );
             chdir( $this->cwd );
         }
         $this->assertSame( $name, eZSQLite3DB::lockFilePath( $this->dir . '/other-name.db', 'writer-lock' ) );
         $this->assertNotSame( $name, eZSQLite3DB::lockFilePath( $this->dir . '/data/second.db', 'writer-lock' ) );
-        unlink( $this->dir . '/linked' );
+        // Windows removes a link to a directory as a directory
+        $windows ? rmdir( $this->dir . '/linked' ) : unlink( $this->dir . '/linked' );
+    }
+
+    /** SLC-01 */
+    public function testTheKeyOfAPathOnWindowsAndElsewhere()
+    {
+        foreach ( array( 'D:\\Sites\\Data\\site.db', 'd:\\sites\\data\\site.db', 'D:/Sites/Data/site.db', 'D:\\Sites/Data\\SITE.DB' ) as $path )
+            $this->assertSame( 'd:/sites/data/site.db', eZSQLite3DB::lockKey( $path, true ) );
+        $this->assertNotSame( eZSQLite3DB::lockKey( 'D:\\a\\site.db', true ), eZSQLite3DB::lockKey( 'E:\\a\\site.db', true ) );
+        $this->assertSame( '/srv/Data/a\\b.db', eZSQLite3DB::lockKey( '/srv/Data/a\\b.db', false ), 'elsewhere both are part of the name' );
     }
 
     /** SLC-02 */
@@ -128,8 +148,9 @@ class eZSQLite3LocksAndCommitTest extends PHPUnit\Framework\TestCase
         $file = $this->dir . '/data/site.db';
         touch( $file );
         symlink( $file, $this->dir . '/link.db' );
-        $this->assertSame( $file . '.writer-queue', eZSQLite3DB::lockFilePath( $file, 'writer-queue' ) );
-        $this->assertSame( $file . '.writer-queue', eZSQLite3DB::lockFilePath( $this->dir . '/link.db', 'writer-queue' ) );
+        $name = ( DIRECTORY_SEPARATOR === '\\' ? str_replace( '\\', '/', $file ) : $file ) . '.writer-queue';
+        $this->assertSame( $name, eZSQLite3DB::lockFilePath( $file, 'writer-queue' ) );
+        $this->assertSame( $name, eZSQLite3DB::lockFilePath( $this->dir . '/link.db', 'writer-queue' ) );
         $this->assertSame( 'var/storage/sqlite3/none.db.writer-lock', eZSQLite3DB::lockFilePath( 'var/storage/sqlite3/none.db', 'writer-lock' ) );
     }
 
