@@ -2154,10 +2154,11 @@ CREATE TABLE exp_urlalias (
   language_id BIGINT CONSTRAINT [DF_exp_urlalias_language_id] DEFAULT 0 NOT NULL,
   link INT CONSTRAINT [DF_exp_urlalias_link] DEFAULT 0 NOT NULL,
   parent INT CONSTRAINT [DF_exp_urlalias_parent] DEFAULT 0 NOT NULL,
-  text NVARCHAR(MAX) NOT NULL,
+  text NVARCHAR(840) NOT NULL,
   text_md5 NVARCHAR(32) CONSTRAINT [DF_exp_urlalias_text_md5] DEFAULT N'' NOT NULL
 );
 ALTER TABLE exp_urlalias ADD CONSTRAINT [PK_exp_urlalias] PRIMARY KEY (parent, text_md5, language_id);
 CREATE INDEX [exp_urlalias_action] ON exp_urlalias (action, is_original);
 CREATE INDEX [exp_urlalias_id] ON exp_urlalias (id);
 CREATE INDEX [exp_urlalias_lang] ON exp_urlalias (language_id);
+CREATE INDEX [exp_urlalias_text] ON exp_urlalias (text, id, link);

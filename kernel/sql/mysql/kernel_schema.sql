@@ -2808,5 +2808,6 @@ CREATE TABLE exp_urlalias (
   PRIMARY KEY (parent,text_md5,language_id),
   KEY exp_urlalias_action (action,is_original),
   KEY exp_urlalias_id (id),
-  KEY exp_urlalias_lang (language_id)
+  KEY exp_urlalias_lang (language_id),
+  KEY exp_urlalias_text (text(32),id,link)
 ) ENGINE=InnoDB;

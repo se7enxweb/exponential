@@ -3960,10 +3960,12 @@ CREATE COLUMN TABLE exp_urlalias (
   language_id BIGINT DEFAULT 0 NOT NULL,
   link INTEGER DEFAULT 0 NOT NULL,
   parent INTEGER DEFAULT 0 NOT NULL,
-  text NCLOB NOT NULL,
+  text NVARCHAR(5000) NOT NULL,
   text_md5 NVARCHAR(32) DEFAULT '' NOT NULL
 );
+COMMENT ON COLUMN exp_urlalias.text IS 'exp:longtext';
 ALTER TABLE exp_urlalias ADD CONSTRAINT PK_EXP_URLALIAS PRIMARY KEY (parent, text_md5, language_id);
 CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ACTION" ON exp_urlalias (action, is_original);
 CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ID" ON exp_urlalias (id);
 CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_LANG" ON exp_urlalias (language_id);
+CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_TEXT" ON exp_urlalias (text, id, link);

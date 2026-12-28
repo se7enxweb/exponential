@@ -2691,7 +2691,7 @@ CREATE TABLE exp_urlalias (
   language_id BIGINT DEFAULT 0 NOT NULL,
   link INT DEFAULT 0 NOT NULL,
   parent INT DEFAULT 0 NOT NULL,
-  text UNITEXT NOT NULL,
+  text UNIVARCHAR(1000) NOT NULL,
   text_md5 UNIVARCHAR(32) DEFAULT '' NOT NULL
 )
 go
@@ -2702,4 +2702,6 @@ go
 CREATE INDEX exp_urlalias_id ON exp_urlalias (id)
 go
 CREATE INDEX exp_urlalias_lang ON exp_urlalias (language_id)
+go
+CREATE INDEX exp_urlalias_text ON exp_urlalias (text, id, link)
 go

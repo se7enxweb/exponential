@@ -6507,3 +6507,4 @@ ALTER TABLE ONLY exp_urlalias ADD CONSTRAINT exp_urlalias_pkey PRIMARY KEY (pare
 CREATE INDEX exp_urlalias_action ON exp_urlalias USING btree (action, is_original);
 CREATE INDEX exp_urlalias_id ON exp_urlalias USING btree (id);
 CREATE INDEX exp_urlalias_lang ON exp_urlalias USING btree (language_id);
+CREATE INDEX exp_urlalias_text ON exp_urlalias USING btree (text, id, link);
