@@ -15,6 +15,7 @@
  *  LP-07  exp:language:purge-leftovers lists without changing anything; with --apply it removes the draft or only the
  *         translation, names, aliases and state names, keeps what exists in a removed language only, frees the place,
  *         and finds nothing the second time
+ *  LP-08  a failed read on MongoDB frees no place
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expContentLanguagePlacesTest.php
  *
@@ -351,5 +352,36 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
         foreach ( ( new expContentLanguagePlaces( $this->db ) )->tables() as $table )
             $state[$table] = $this->db->arrayQuery( "SELECT * FROM $table" );
         return $state;
+    }
+
+    /** LP-08: MongoDB answers a failed read with an empty result, which is no proof that every place is free */
+    public function testAFailedReadOnMongoDBFreesNoPlace()
+    {
+        $db = new class()
+        {
+            public $ErrorMessage = '';
+            public $answer = '';
+
+            function databaseName()
+            {
+                return 'mongo';
+            }
+
+            function setError()
+            {
+                $this->ErrorMessage = '';
+            }
+
+            function aggregate( $table, $pipeline )
+            {
+                $this->ErrorMessage = $this->answer;
+                return array();
+            }
+        };
+        $this->assertCount( 61, ( new expContentLanguagePlaces( $db ) )->free( array( 2 ) ) );
+        $db->answer = 'connection refused';
+        $this->expectException( RuntimeException::class );
+        $this->expectExceptionMessage( 'could not be read: connection refused' );
+        ( new expContentLanguagePlaces( $db ) )->free( array( 2 ) );
     }
 }

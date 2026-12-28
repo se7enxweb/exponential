@@ -213,6 +213,9 @@ Die Wahl:
 - `MaxAge` begrenzt, was der Cache nicht sehen kann: einen Schreibvorgang außerhalb von Exponential (ein anderes
   Programm, ein SQL-Client, eine Wiederherstellung). Innerhalb von Exponential macht jeder Schreibvorgang sofort
   ungültig, egal wie groß `MaxAge` ist.
+- Auch eine Exponential Platform, die sich die Datenbank teilt, schreibt außerhalb von Exponential: Ist der Cache an,
+  zeigt Exponential ihre Änderungen spätestens nach `MaxAge`. Lassen Sie `Mode` dort aus, oder setzen Sie ein kurzes
+  `MaxAge`.
 - `ExcludeTables` sind Tabellen, deren Lesevorgänge nie gecacht werden — Tabellen pro Besucher oder ständig
   beschriebene Tabellen, bei denen eine gecachte Antwort nie wiederverwendet würde.
 
