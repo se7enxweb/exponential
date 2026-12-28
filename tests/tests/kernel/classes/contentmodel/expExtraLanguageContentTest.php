@@ -1078,6 +1078,22 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), array_filter( array_keys( $files ), function ( $file ) { return !preg_match( '/\.(php|tpl|twig|ini)$/', $file ); } ) );
     }
 
+    /** XC-29 what was edited last: a version for one of these languages is not one of the main language */
+    public function testWhenALanguageWasEditedLast()
+    {
+        $id = $this->create();
+        $this->translate( $id, 'gsw-CH', 'Grüezi' );
+        $this->db->query( 'UPDATE ezcontentobject_version SET modified = version * 100' );
+        $swiss = (int)eZContentLanguage::fetchByLocale( 'gsw-CH' )->attribute( 'id' );
+        $edited = expContentLanguageStates::lastEdited( array( $id ), null, expContentTranslation::editedVersions( array( $id ) ) );
+        $this->assertSame( array( 2, $swiss ), array_keys( $edited[$id] ) );
+        $this->assertGreaterThan( $edited[$id][2], $edited[$id][$swiss] );
+        $states = array();
+        foreach ( expContentLanguageStates::forObject( $this->object( $id ) ) as $state )
+            $states[$state['locale']] = array( $state['state'], $state['outdated'] );
+        $this->assertSame( array( 'gsw-CH' => array( 'present', false ), 'eng-US' => array( 'main', false ), 'ger-DE' => array( 'missing', false ), 'ita-IT' => array( 'missing', false ) ), $states );
+    }
+
     /** XC-10 */
     public function testWithoutExtraLanguagesTheTablesAreNotAsked()
     {

@@ -87,9 +87,11 @@ class expContentLanguageStates
      *
      * @param int[] $objectIDs
      * @param eZDBInterface|null $db
+     * @param array $madeFor expContentTranslation::editedVersions(): a version made for a language without a bit has the
+     *                       main language in initial_language_id
      * @return array object id => array( language id => timestamp )
      */
-    public static function lastEdited( array $objectIDs, $db = null )
+    public static function lastEdited( array $objectIDs, $db = null, array $madeFor = array() )
     {
         $objectIDs = array_values( array_unique( array_filter( array_map( 'intval', $objectIDs ) ) ) );
         if ( !$objectIDs )
@@ -102,7 +104,13 @@ class expContentLanguageStates
         {
             $rows = $db->find( 'ezcontentobject_version',
                                array( 'contentobject_id' => array( $objectIDs ), 'status' => array( $statuses ) ),
-                               array( 'contentobject_id' => 1, 'initial_language_id' => 1, 'modified' => 1, '_id' => 0 ) );
+                               array( 'contentobject_id' => 1, 'initial_language_id' => 1, 'modified' => 1, '_id' => 0 ) + ( $madeFor ? array( 'version' => 1 ) : array() ) );
+        }
+        else if ( $madeFor )
+        {
+            $rows = $db->arrayQuery( 'SELECT contentobject_id, version, initial_language_id, modified FROM ezcontentobject_version'
+                                   . ' WHERE ' . $db->generateSQLINStatement( $objectIDs, 'contentobject_id', false, true, 'int' )
+                                   . ' AND ' . $db->generateSQLINStatement( $statuses, 'status', false, true, 'int' ) );
         }
         else
         {
@@ -117,7 +125,7 @@ class expContentLanguageStates
         foreach ( is_array( $rows ) ? $rows : array() as $row )
         {
             $objectID = (int)$row['contentobject_id'];
-            $languageID = (int)$row['initial_language_id'];
+            $languageID = $madeFor && isset( $madeFor[$objectID][(int)$row['version']] ) ? $madeFor[$objectID][(int)$row['version']] : (int)$row['initial_language_id'];
             $modified = (int)$row['modified'];
             if ( !isset( $edited[$objectID][$languageID] ) || $edited[$objectID][$languageID] < $modified )
                 $edited[$objectID][$languageID] = $modified;
@@ -138,11 +146,12 @@ class expContentLanguageStates
             $site[$language->attribute( 'locale' )] = $language->attribute( 'name' );
 
         $own = array();
-        foreach ( eZContentLanguage::languagesByMask( $object->attribute( 'language_mask' ) ) as $language )
+        foreach ( $object->languageSet()->languages() as $language )
             $own[$language->attribute( 'locale' )] = $language->attribute( 'name' );
 
         $edited = array();
-        $lastEdited = self::lastEdited( array( $object->attribute( 'id' ) ) );
+        $objectIDs = array( $object->attribute( 'id' ) );
+        $lastEdited = self::lastEdited( $objectIDs, null, expContentTranslation::editedVersions( $objectIDs ) );
         foreach ( isset( $lastEdited[$object->attribute( 'id' )] ) ? $lastEdited[$object->attribute( 'id' )] : array() as $languageID => $time )
         {
             $language = eZContentLanguage::fetch( $languageID );

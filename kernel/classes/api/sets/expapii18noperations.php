@@ -19,9 +19,6 @@
 
 class expApiI18nOperations implements expApiOperationProvider
 {
-    /** The version states that count as an edit of a translation: published and archived. */
-    const EDIT_STATES = array( 1, 3 );
-
     public function set()
     {
         return 'i18n';
@@ -139,15 +136,15 @@ class expApiI18nOperations implements expApiOperationProvider
         if ( !$object instanceof eZContentObject || !$object->attribute( 'status' ) || !$object->canRead()
              || $catalogue->classByIdentifier( (string)$object->attribute( 'class_identifier' ) ) === null )
             throw new expApiProblem( 404, 'There is no content ' . (int)$input['contentId'] . ' this request may read.' );
-        $db = eZDB::instance();
         $edits = array();
-        foreach ( (array)$db->arrayQuery( 'SELECT initial_language_id, MAX(modified) AS modified FROM ezcontentobject_version WHERE contentobject_id = '
-                                          . (int)$object->attribute( 'id' ) . ' AND status IN (' . implode( ', ', self::EDIT_STATES ) . ') GROUP BY initial_language_id' ) as $row )
-        {
-            $language = eZContentLanguage::fetch( (int)$row['initial_language_id'] );
-            if ( $language instanceof eZContentLanguage )
-                $edits[(string)$language->attribute( 'locale' )] = (int)$row['modified'];
-        }
+        $objectIDs = array( $object->attribute( 'id' ) );
+        foreach ( expContentLanguageStates::lastEdited( $objectIDs, null, expContentTranslation::editedVersions( $objectIDs ) ) as $times )
+            foreach ( $times as $languageID => $time )
+            {
+                $language = eZContentLanguage::fetch( $languageID );
+                if ( $language instanceof eZContentLanguage )
+                    $edits[(string)$language->attribute( 'locale' )] = $time;
+            }
         $names = array();
         foreach ( (array)$object->languages() as $locale => $language )
             $names[(string)$locale] = (string)$object->name( false, (string)$locale );

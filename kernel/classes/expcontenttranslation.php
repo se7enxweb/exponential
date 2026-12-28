@@ -135,6 +135,25 @@ class expContentTranslation
     }
 
     /**
+     * The extra languages the versions of objects were made for.
+     *
+     * @param int[] $objectIDs
+     * @return array id of the object => version => id of the language
+     */
+    public static function editedVersions( array $objectIDs )
+    {
+        $edited = array();
+        if ( !eZContentLanguage::extraIDs() )
+            return $edited;
+        foreach ( array_chunk( array_map( 'intval', $objectIDs ), expExtraLanguageFilter::LIST_SIZE ) as $ids )
+            foreach ( expExtraLanguage::rows( self::TABLE, 'SELECT contentobject_id, version, language_id FROM ' . self::TABLE . ' WHERE is_edited = 1 AND contentobject_id IN ( ' . implode( ', ', $ids ) . ' )',
+                                              array( array( '$match' => array( 'contentobject_id' => array( '$in' => $ids ), 'is_edited' => 1 ) ),
+                                                     array( '$project' => array( '_id' => 0, 'contentobject_id' => 1, 'version' => 1, 'language_id' => 1 ) ) ), false ) as $row )
+                $edited[(int)$row['contentobject_id']][(int)$row['version']] = (int)$row['language_id'];
+        return $edited;
+    }
+
+    /**
      * @param int $objectID
      * @param int $version
      * @param int|false $server

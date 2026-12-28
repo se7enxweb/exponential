@@ -36,6 +36,8 @@ Nothing changes on a site until `./console exp:language:extra enable` switches t
   replaces the address of a page in one of them, and an alias it replaces comes back with the undo.
 - Updated: The script that copies MySQL to MongoDB keeps each row of `exp_urlalias`, where an id is there once for each
   language.
+- Updated: The language badges, the translation status of the API and the trash list on MongoDB know these languages. A
+  version made for one of them does not make the other translations look older than the main language.
 - Added: The two language filters know the keywords of the extension eztags: one in a language without a bit has its
   `locale` and `language_id` 0 and counts when it is published. A language that a tag has is in use and is not removed.
 - Added: `eZContentObject::languageSet()` and `eZContentObjectVersion::languageSet()`. Code that asks which languages

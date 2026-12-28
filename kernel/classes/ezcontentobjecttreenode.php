@@ -2883,18 +2883,19 @@ class eZContentObjectTreeNode extends eZPersistentObject
      * available, as languagesSQLFilter() ( language_mask & mask > 0 ).
      *
      * @param array $languageInfo from mongoLanguageInfo()
+     * @param string $object where the row of the object is, with a dot at the end; '' for a flattened one
      * @return array one $match stage, on the flattened language_mask; with extra languages the lookup of
      *               exp_content_translation before it, on the flattened id and current_version
      */
-    static function mongoLanguageStages( array $languageInfo )
+    static function mongoLanguageStages( array $languageInfo, $object = '' )
     {
-        $bits = array( 'language_mask' => array( '$bitsAnySet' => (int)$languageInfo['mask'] ) );
+        $bits = array( $object . 'language_mask' => array( '$bitsAnySet' => (int)$languageInfo['mask'] ) );
         if ( empty( $languageInfo['extra'] ) )
             return array( array( '$match' => $bits ) );
         return array(
             array( '$lookup' => array(
                 'from' => 'exp_content_translation',
-                'let' => array( 'oid' => '$id', 'ver' => '$current_version' ),
+                'let' => array( 'oid' => '$' . $object . 'id', 'ver' => '$' . $object . 'current_version' ),
                 'pipeline' => array(
                     array( '$match' => array( '$expr' => array( '$and' => array( array( '$eq' => array( '$contentobject_id', '$$oid' ) ),
                                                                                  array( '$eq' => array( '$version', '$$ver' ) ),
