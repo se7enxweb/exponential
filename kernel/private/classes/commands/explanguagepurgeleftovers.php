@@ -1,6 +1,6 @@
 <?php
 /**
- * @description Remove what removed content languages left behind (drafts and old versions, names, URL aliases, states, tags), so that their places are free for other languages; a dry run unless --apply
+ * @description Remove what removed content languages left behind (drafts and old versions, names, URL aliases, states, tags, workflow events), so that their places are free for other languages; a dry run unless --apply
  * @alias exp:language:purge-leftovers
  *
  * File containing the exp:language:purge-leftovers command.
@@ -20,13 +20,14 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
         $this->script( array(
             'description' => "Remove what removed content languages left behind\n" .
                              "An installation has 62 places for content languages. A language can be removed while drafts, old\n" .
-                             "versions, URL aliases, states or tags still have it; its place is then not given to another\n" .
-                             "language, or they would turn up in that one. This command shows them by table and removes them:\n" .
-                             "a draft or old version that exists in no other language, else only the translation. An object,\n" .
-                             "class, state or tag that exists in a removed language only stays and is listed (exit 1 with\n" .
-                             "--apply). A version whose object is gone is removed. Without --apply nothing is removed, and the\n" .
-                             "list says how many objects lose a version. A read or write that fails ends the run (exit 1); the\n" .
-                             "output then says what was done and where the backup is.\n" .
+                             "versions, URL aliases, states, tags or workflow events still have it; its place is then not given\n" .
+                             "to another language, or they would turn up in that one. This command shows them by table and\n" .
+                             "removes them: a draft or old version that exists in no other language, else only the translation.\n" .
+                             "An object, class, state or tag that exists in a removed language only, and a workflow event that\n" .
+                             "is limited to one, stays and is listed (exit 1 with --apply). A version whose object is gone is\n" .
+                             "removed. Without --apply nothing is removed, and the list says how many objects lose a version. A\n" .
+                             "read or write that fails ends the run (exit 1); the output then says what was done and where the\n" .
+                             "backup is.\n" .
                              "Removed drafts and versions cannot be restored, so --apply first makes the backup of\n" .
                              "exp:upgrade:backup (var/backup/upgrade/<time>/) and stops when that fails.\n" .
                              "\n" .
@@ -91,9 +92,9 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
         $error = isset( $report['error'] ) ? 'FAIL: stopped, ' . $report['error'] : null;
         if ( $error !== null && !$report['leftovers'] )
             return array( $error . '; nothing was changed' );
-        if ( !$report['leftovers'] )
+        if ( !$report['leftovers'] && !$report['kept'] )
             return array( 'No removed content language left anything behind.', 'PASS' );
-        $lines = array( 'Left behind by removed content languages, by the id of the language:' );
+        $lines = array( $report['leftovers'] ? 'Left behind by removed content languages, by the id of the language:' : 'No removed content language left anything behind.' );
         foreach ( $report['leftovers'] as $bit => $counts )
             $lines[] = "  $bit: " . \expContentLanguagePlaces::describe( array( $counts ) );
         if ( !empty( $report['backup'] ) )
@@ -107,7 +108,8 @@ class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
             $lines[] = sprintf( $apply ? 'Objects that lost a version or draft: %d (%d in all)' : 'WARN objects that would lose a version or draft: %d (%d in all); --apply makes a backup first',
                                 count( $report['objects'] ), array_sum( $report['objects'] ) );
         foreach ( $report['kept'] as $text )
-            $lines[] = 'WARN stays: ' . $text . '; translate it into a content language or remove it, then run the command again';
+            $lines[] = 'WARN stays: ' . $text . ( strpos( $text, 'workflow event ' ) === 0 ? '; choose its languages in the workflow (without one it applies to every language)'
+                                                                                             : '; translate it into a content language or remove it' ) . ', then run the command again';
         if ( $error !== null )
             $lines[] = $error . ( $apply ? '; the change it happened in was not counted, run the command again' : '; the list is not complete' ) .
                        ( !empty( $report['backup'] ) ? '. The state before is in the backup ' . $report['backup'] : '' );
