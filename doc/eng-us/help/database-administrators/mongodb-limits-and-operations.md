@@ -19,13 +19,14 @@ checks work without SQL, how to back up, and how a MySQL site is moved to MongoD
 ## Contents
 
 1. [How the adapter works](#how-the-adapter-works)
-2. [Known limits](#known-limits)
-3. [Finding untranslated SQL](#finding-untranslated-sql)
-4. [Upgrades without SQL files](#upgrades-without-sql-files)
-5. [Backups](#backups)
-6. [Moving a MySQL site to MongoDB](#moving-a-mysql-site-to-mongodb)
-7. [Performance](#performance)
-8. [Checklist](#checklist)
+2. [Transactions](#transactions)
+3. [Known limits](#known-limits)
+4. [Finding untranslated SQL](#finding-untranslated-sql)
+5. [Upgrades without SQL files](#upgrades-without-sql-files)
+6. [Backups](#backups)
+7. [Moving a MySQL site to MongoDB](#moving-a-mysql-site-to-mongodb)
+8. [Performance](#performance)
+9. [Checklist](#checklist)
 
 ## How the adapter works
 
@@ -33,6 +34,41 @@ checks work without SQL, how to back up, and how a MySQL site is moved to MongoD
 insert, upsert and delete operations on collections named like the kernel's tables (`ezcontentobject`,
 `ezcontentobject_tree` and so on). Its schema handler is `expMongoSchema` (`settings/dbschema.ini`, type `mongo`).
 `eZDB::instance()->databaseName()` returns `mongo`.
+
+## Transactions
+
+Exponential saves content in many steps between `begin()` and `commit()`. Since 6.0.15 these are real MongoDB
+transactions where the server has them: a publication that is interrupted or refused leaves nothing behind.
+
+| Server | Transactions |
+|---|---|
+| Replica set, one of a single member is enough; sharded cluster (MongoDB 4.4 or later) | yes |
+| Standalone server | no: every change is stored at once, as before 6.0.15. The site works; Setup > System information and `./console exp:system:info` say "The database runs without transactions" |
+| FerretDB, Amazon DocumentDB, Azure Cosmos DB | no; `[MongoWireSettings] Transactions=enabled` uses them where the server offers them, which is not tested |
+
+**Making a standalone server a replica set of one member.** Take a backup first. Set the name in `mongod.conf`:
+
+```yaml
+replication:
+  replSetName: rs0
+```
+
+With `security.authorization: enabled`, MongoDB also asks for a `security.keyFile`. Restart `mongod`, run
+`rs.initiate()` once in `mongosh`, and restart PHP-FPM or Velocity, which ask the server once per process. The data and
+the settings of the site stay as they are.
+
+**How it behaves:**
+
+- Two editors who publish at the same time do not stop each other. When the server ends a transaction because of
+  another one, the driver waits up to 30 seconds and makes the changes again.
+- It does so only while the documents to change are unchanged. When someone else changed one of them, nothing is stored
+  and the editor gets the error page and saves again.
+- MongoDB ends a transaction after 60 seconds (`transactionLifetimeLimitSeconds`). The driver makes the changes again;
+  only a transaction whose changes alone take longer than the limit fails. Raise the limit for very large imports.
+- A write the server refuses (a duplicate key) inside a transaction rolls it back and ends the request, as on MySQL.
+- Ids (`ezsequence`) are given out outside the transaction: a rollback leaves a gap, never a duplicate.
+- Making or dropping an index or a collection stores the open transaction first, as on MySQL.
+- `[MongoWireSettings] Transactions=disabled` in `site.ini` returns to storing every change at once.
 
 ## Known limits
 

@@ -2250,7 +2250,7 @@ Dieser Abschnitt vergleicht `expMongoDB` (den in diesem Projekt verwendeten Mong
 | `rollback()` | `ROLLBACK` | Ohne Wirkung | ⚠️ Bei einem Fehler werden die Daten NICHT zurückgerollt — teilweise Schreibvorgänge sind dauerhaft |
 | `transactionIsStarted()` | Gibt bool zurück | Nicht umgesetzt | 🔴 Fehlt |
 
-**Einschränkung beim Zurückrollen:** Wenn im SQL-Treiber mitten in einer Operation ein Fehler auftritt, macht `rollback()` alle Änderungen der Transaktion rückgängig. Im MongoDB-Treiber wird jeder Aufruf von `insert()`/`upsert()`/`deleteWhere()` sofort festgeschrieben. Schlägt eine Operation mit mehreren Schritten (wie `storeVersioned()`) auf halbem Weg fehl, bleibt die Datenbank in einem teilweise aktualisierten Zustand. Transaktionen über mehrere Dokumente (dafür ist ein Replica Set nötig) werden nicht verwendet.
+**Seit 6.0.15** sind die drei auf einem Replica Set (eines mit einem einzigen Mitglied genügt) und auf einem Sharded Cluster echte MongoDB-Transaktionen: `expMongoDBTransaction`, siehe [Transaktionen](../../hilfe/datenbankadministratoren/mongodb-grenzen-und-betrieb.md#transaktionen). Auf einem einzelnen Server wird jeder Aufruf von `insert()`/`upsert()`/`deleteWhere()` sofort gespeichert; schlägt dort eine Operation mit mehreren Schritten auf halbem Weg fehl, bleibt die Datenbank teilweise aktualisiert.
 
 
 #### Sequenzen und Autoincrement

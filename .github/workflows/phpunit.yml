@@ -453,7 +453,13 @@ jobs:
             # the shell of the service container, for the test of bin/mongodb/create_indexes.js
             EXP_TEST_MONGOSH="docker exec ${{ job.services.mongodb.id }} mongosh" \
               EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
-              --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(QueryTranslation|StoredData)LiveTest)'
+              --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(QueryTranslation|StoredData|Transaction)LiveTest)'
+            # begin() and commit() are real on a replica set only: one of a single member, next to the standalone service
+            docker run -d --name mongors -p 27018:27018 mongo:7 --replSet rs0 --port 27018 --bind_ip_all
+            for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27018"}]}).ok' && break; sleep 2; done
+            for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'if (!db.hello().isWritablePrimary) quit(1)' && break; sleep 1; done
+            EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27018 php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
+              --testsuite mongodb-live --group mongodb-live --filter '^(expMigrationContentSteps|expMongoDBTransactionLiveTest)'
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
           fi

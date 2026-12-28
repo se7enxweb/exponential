@@ -38,6 +38,10 @@ anlegen, wie die Einstellungen aussehen, wie Sie installieren und welche Indizes
 Ohne die Bibliothek lautet der Fehler `Class "MongoDB\Client" not found`
 ([PHP-Erweiterungen je Engine](php-erweiterungen-je-engine.md#mongodb-erweiterung-und-bibliothek)).
 
+Betreiben Sie MongoDB als Replica Set, auch mit einem einzigen Server: Nur dann wird eine Veröffentlichung ganz oder gar
+nicht gespeichert ([Transaktionen](mongodb-grenzen-und-betrieb.md#transaktionen)). Ein einzelner Server (standalone)
+funktioniert ohne diesen Schutz.
+
 ## Den Benutzer anlegen
 
 Der Adapter verbindet sich mit der URI `mongodb://<user>:<password>@<server>:<port>/<database>`. MongoDB verwendet die

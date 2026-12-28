@@ -282,7 +282,7 @@ class expMigrationStepData extends expMigrationStepTypeBase
     protected function count( $db, $mongo, $table, array $where )
     {
         if ( $mongo )
-            return (int)$db->getClient()->selectCollection( $db->DB, $table )->countDocuments( self::filter( $where ) );
+            return (int)$db->collection( $table )->countDocuments( self::filter( $where ) );
         $before = expAuditIndexSchema::errorHandling( $db );
         $db->setErrorHandling( eZDB::ERROR_HANDLING_EXCEPTIONS );
         try

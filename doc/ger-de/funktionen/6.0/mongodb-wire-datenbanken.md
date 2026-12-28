@@ -45,6 +45,7 @@ des Profils. `[MongoWireSettings]`:
 | `TLSCAFile` | das CA-Bündel, z. B. Amazons `global-bundle.pem` für DocumentDB |
 | `ReplicaSet` | leer: wie das Profil (`rs0` für DocumentDB); `none`: kein Replica Set |
 | `RetryWrites` | `enabled`, `disabled`; leer: wie das Profil (aus für FerretDB, DocumentDB und Cosmos DB) |
+| `Transactions` | `enabled`, `disabled`; leer: wo der Server sie hat, nicht mit FerretDB, DocumentDB und Cosmos DB |
 | `AuthSource`, `ReadPreference` | werden in die Verbindungs-URI geschrieben, wenn gesetzt |
 | `URIOptions[]` | weitere Optionen, je `name=wert`, z. B. `URIOptions[]=tlsAllowInvalidCertificates=true` für den Cosmos-DB-Emulator |
 
@@ -63,7 +64,8 @@ des Profils. `[MongoWireSettings]`:
 - **`$lookup` mit `let` und `pipeline`.** Der Kernel nutzt es an 19 Stellen. DocumentDB und Cosmos DB (Request Units)
   lehnen es ab; der Treiber schreibt eine Warnung mit der Tabelle. Deshalb sind beide auf der Stufe Datentabellen
   erwartet.
-- **Transaktionen** nutzt der Adapter nicht; kein Profil hängt davon ab.
+- **Transaktionen** nutzt der Adapter mit MongoDB auf einem Replica Set oder Sharded Cluster, nicht mit den anderen
+  Profilen ([Transaktionen](../../hilfe/datenbankadministratoren/mongodb-grenzen-und-betrieb.md#transaktionen)).
 - **`$bitsAnySet` auf Cosmos DB.** Cosmos DB (Request Units) hat keine bitweisen Abfrageoperatoren; der Treiber
   schreibt `{ feld: { $bitsAnySet: maske } }` als `$expr` mit derselben Arithmetik.
 - **DocumentDB 8.0.** Engine 8.0 bringt die bitweisen Aggregationsoperatoren (8.0.1), korrelierte Unterabfragen und

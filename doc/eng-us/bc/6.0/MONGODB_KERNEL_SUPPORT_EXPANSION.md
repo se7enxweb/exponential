@@ -2244,7 +2244,7 @@ This section compares `expMongoDB` (the MongoDB adapter used in this project) ag
 | `rollback()` | `ROLLBACK` | No-op | ⚠️ Data is NOT rolled back on error — partial writes are permanent |
 | `transactionIsStarted()` | Returns bool | Not implemented | 🔴 Missing |
 
-**Rollback limitation:** In the SQL driver, if an error occurs mid-operation, `rollback()` undoes all changes in the transaction. In the MongoDB driver, each `insert()`/`upsert()`/`deleteWhere()` call is immediately committed. If a multi-step operation (like `storeVersioned()`) fails halfway, the database will be in a partially updated state. Multi-document transactions (replica set required) are not used.
+**Since 6.0.15** the three are real MongoDB transactions on a replica set (one of a single member is enough) and on a sharded cluster: `expMongoDBTransaction`, see [Transactions](../../help/database-administrators/mongodb-limits-and-operations.md#transactions). On a standalone server each `insert()`/`upsert()`/`deleteWhere()` call is stored at once; if a multi-step operation fails halfway there, the database is left partially updated.
 
 
 #### Sequence and Auto-Increment

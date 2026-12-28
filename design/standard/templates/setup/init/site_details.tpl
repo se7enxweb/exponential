@@ -12,6 +12,15 @@
   </p>
 
 
+{if $database_no_transactions}
+    <blockquote class="note">
+        <h2>{"MongoDB without transactions"|i18n("design/standard/setup/init")}</h2>
+        <p>
+            {"This MongoDB server is a standalone server. The site works with it, but every change is stored at once: when publishing is interrupted, a part of the content can stay behind. Run MongoDB as a replica set to avoid that; one of a single member is enough. You can change it later."|i18n("design/standard/setup/init")}
+        </p>
+    </blockquote>
+{/if}
+
 {if eq( $site_access_illegal, 1 )}
     <blockquote class="error">
         <h2>{"Warning"|i18n("design/standard/setup/init")}</h2>

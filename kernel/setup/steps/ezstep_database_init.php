@@ -130,6 +130,17 @@ class eZStepDatabaseInit extends eZStepInstaller
         $db = $result['db_instance'];
         $this->PersistenceList['database_info']['use_unicode'] = $result['use_unicode'];
 
+        // A standalone MongoDB server has no transactions: the next page says so, the setup goes on
+        $this->PersistenceList['database_info']['no_transactions'] = false;
+        if ( method_exists( $db, 'transactionSupport' ) )
+        {
+            $support = $db->transactionSupport();
+            $this->PersistenceList['database_info']['no_transactions'] = $support['reason'] === 'standalone';
+            if ( $support['reason'] === 'standalone' )
+                eZLog::write( 'eZStepDatabaseInit: this MongoDB server is standalone and has no transactions; a replica set, one of a '
+                    . 'single member is enough, protects against half saved content', 'setup.log' );
+        }
+
         // SQLite: the file named here is the site's database. It exists now
         // (opening it created it), and whether it holds tables already is
         // asked on the Site details page, with the choices MySQL gets there.

@@ -73,6 +73,10 @@ class expMongoSchema extends eZDBSchemaInterface
             return false;
         }
 
+        // Collections, indexes and rows are written outside a transaction
+        if ( method_exists( $this->DBInstance, 'commitForDefinition' ) )
+            $this->DBInstance->commitForDefinition();
+
         $schema = $this->Schema;
 
         // When called with only data=true (e.g. from importDBDataFromDBAFile),
