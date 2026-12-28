@@ -172,7 +172,16 @@ class eZContentLanguage extends eZPersistentObject
         if( $forceReloading || !$clusterFileHandler->fileExists( $cachePath ) )
         {
             $languages = eZPersistentObject::fetchObjectList( eZContentLanguage::definition() );
-            $clusterFileHandler->fileStoreContents( $cachePath, serialize( $languages ), 'content', 'php' );
+            // An installation always has a language: an empty list is a failed read (no database, tables not there
+            // yet). It is not stored, or every page would miss its content until the cache is cleared.
+            if ( is_array( $languages ) && $languages !== array() )
+                $clusterFileHandler->fileStoreContents( $cachePath, serialize( $languages ), 'content', 'php' );
+            else
+            {
+                $languages = array();
+                if ( $forceReloading )
+                    $clusterFileHandler->fileDelete( $cachePath );
+            }
         }
         else
         {
@@ -187,6 +196,9 @@ class eZContentLanguage extends eZPersistentObject
                 );
                 return self::fetchList( true );
             }
+            // An empty list stored by an earlier version after a failed read
+            if ( !$languages )
+                return self::fetchList( true );
         }
 
         unset( $GLOBALS['eZContentLanguageList'] );
