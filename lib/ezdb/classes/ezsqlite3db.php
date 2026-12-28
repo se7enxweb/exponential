@@ -1379,12 +1379,13 @@ class eZSQLite3DB extends eZDBInterface
         if ( $this->BeginFailed )
         {
             $this->BeginFailed = false;
-            if ( $this->ErrorMessage === self::STALE_SNAPSHOT )
-                ;   // no wait ran out, and the message says all
-            elseif ( self::isBusyCode( $this->ErrorNumber ) )   // SQLITE_BUSY, SQLITE_LOCKED: out of time, say so
-                $this->ErrorMessage = $this->busyMessage( 'transaction', microtime( true ) - $start );
-            else
-                $this->ErrorMessage = 'the transaction could not start: ' . $this->ErrorMessage . '; nothing was written';
+            if ( $this->ErrorMessage !== self::STALE_SNAPSHOT )   // there no wait ran out, and the message says all
+            {
+                if ( self::isBusyCode( $this->ErrorNumber ) )   // SQLITE_BUSY, SQLITE_LOCKED: out of time, say so
+                    $this->ErrorMessage = $this->busyMessage( 'transaction', microtime( true ) - $start );
+                else
+                    $this->ErrorMessage = 'the transaction could not start: ' . $this->ErrorMessage . '; nothing was written';
+            }
             eZDebug::writeError( $this->ErrorMessage, 'eZSQLite3DB' );
             $this->reportError();
         }
