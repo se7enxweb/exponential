@@ -36,7 +36,7 @@ class DirectUploadScriptTest extends PHPUnit\Framework\TestCase
         chdir( $this->cwd );
     }
 
-    private function result( $scenario )
+    private function scriptResult( $scenario )
     {
         if ( self::$results === null )
         {
@@ -60,7 +60,7 @@ class DirectUploadScriptTest extends PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('answersWithoutAnAddress')]
     public function testTheFormIsSentWithItsFileWhenNoAddressComesBack( $scenario )
     {
-        $r = $this->result( $scenario );
+        $r = $this->scriptResult( $scenario );
         $this->assertSame( 1, $r['sent'] );
         $this->assertSame( array(), $r['alerts'] );
         $this->assertSame( array( true ), $r['fileSent'] );
@@ -76,7 +76,7 @@ class DirectUploadScriptTest extends PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('kinds')]
     public function testTheKernelsRefusalOfTheFileIsShownAndTheFormStays( $kind )
     {
-        $r = $this->result( "refused / $kind" );
+        $r = $this->scriptResult( "refused / $kind" );
         $this->assertSame( 0, $r['sent'] );
         $this->assertSame( array( 'The file is larger than 5 MB.' ), $r['alerts'] );
     }
@@ -84,20 +84,20 @@ class DirectUploadScriptTest extends PHPUnit\Framework\TestCase
     #[\PHPUnit\Framework\Attributes\DataProvider('kinds')]
     public function testASignedUploadGoesToTheBucketAndTheFormCarriesTheTicket( $kind )
     {
-        $r = $this->result( "signed / $kind" );
+        $r = $this->scriptResult( "signed / $kind" );
         $this->assertSame( array( 'POST /directupload/presign', 'PUT https://bucket.example.com/staging/a' ), $r['requests'] );
         $this->assertSame( array( false ), $r['fileSent'] );
         $this->assertSame( 'T', $r['added'][self::FIELDS[$kind] . '__direct'] );
         $this->assertSame( 1, $r['sent'] );
 
-        $r = $this->result( "bucket refuses / $kind" );
+        $r = $this->scriptResult( "bucket refuses / $kind" );
         $this->assertSame( 0, $r['sent'] );
         $this->assertSame( array( 'The file could not be stored (403).' ), $r['alerts'] );
     }
 
     public function testOneOfTwoFilesMayGoTheUsualWay()
     {
-        $r = $this->result( 'one of two' );
+        $r = $this->scriptResult( 'one of two' );
         $this->assertSame( 1, $r['sent'] );
         $this->assertSame( array( false, true ), $r['fileSent'] );
         $this->assertArrayHasKey( self::FIELDS['file'] . '__direct', $r['added'] );
@@ -106,7 +106,7 @@ class DirectUploadScriptTest extends PHPUnit\Framework\TestCase
 
     public function testAFormWithoutAChosenFileIsLeftAlone()
     {
-        $r = $this->result( 'no file chosen' );
+        $r = $this->scriptResult( 'no file chosen' );
         $this->assertFalse( $r['prevented'] );
         $this->assertSame( array(), $r['requests'] );
     }
