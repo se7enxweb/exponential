@@ -414,6 +414,7 @@ Was der Kernel **nicht** zählt, was aber trotzdem das Bit oder die Locale der S
   hat.
 - **URL-Aliase**, deren Sprachmaske das Bit noch enthält, zum Beispiel Aliase entfernter Knoten.
 - **Entwürfe und alte Versionen**, die Namen von **Zuständen** und Zustandsgruppen sowie **Tags** in der Sprache.
+- **Workflow-Ereignisse** (Freigabe, Multiplexer), die auf die Sprache beschränkt sind.
 
 Eine später hinzugefügte Sprache erbt sie nicht: Ein Platz, dessen Bit noch irgendwo verwendet wird, geht nicht an eine
 neue Sprache. Sind nur noch solche Plätze übrig, lässt sich keine Sprache hinzufügen, und die Meldung nennt die
@@ -426,7 +427,8 @@ Tabellen, die Anzahl der Zeilen und den Befehl, der sie zeigt und entfernt:
 
 Er entfernt einen Entwurf oder eine alte Version, die es in keiner anderen Sprache gibt, und aus den übrigen nur die
 Übersetzung. Was es nur in einer entfernten Sprache gibt (ein Objekt, eine Klasse, ein Zustand oder ein Tag), bleibt
-und wird aufgelistet. Die Liste nennt auch, wie viele Objekte eine Version verlieren. Entfernte Entwürfe und Versionen
+und wird aufgelistet. Ein Workflow-Ereignis verliert die entfernte Sprache; ist es nur auf sie beschränkt, bleibt es und
+wird ebenfalls aufgelistet, denn ohne Sprache würde es für alle gelten: Wählen Sie seine Sprachen im Workflow. Die Liste nennt auch, wie viele Objekte eine Version verlieren. Entfernte Entwürfe und Versionen
 lassen sich nicht wiederherstellen, deshalb erstellt `--apply` zuerst die Sicherung von `exp:upgrade:backup` und bricht
 ab, wenn das misslingt (`--no-backup` lässt sie weg). Auch
 eine Version, deren Objekt es nicht mehr gibt, wird entfernt. Antwortet die Datenbank nicht, endet der Lauf mit dem
