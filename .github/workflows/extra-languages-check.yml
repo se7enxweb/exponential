@@ -122,7 +122,7 @@ jobs:
       - name: The tests of the languages on this engine
         run: |
           failed=0
-          for test in contentmodel/expExtraLanguageTest contentmodel/expExtraLanguageContentTest urlalias/expExtraLanguageURLAliasTest; do
+          for test in contentmodel/expWorkflowEventLanguagesTest contentmodel/expExtraLanguageTest contentmodel/expExtraLanguageContentTest urlalias/expExtraLanguageURLAliasTest; do
             php vendor/bin/phpunit --testdox "tests/tests/kernel/classes/$test.php" || failed=1
           done
           exit $failed
