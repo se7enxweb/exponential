@@ -1205,23 +1205,39 @@ class eZContentOperationCollection
         $version = $object->version( $versionNum );
         $versionTranslationList = $version->languageSet()->codes();
 
-        foreach ( $publishedVersionTranslations as $translation )
+        // An object with languages without a bit can have hundreds of translations: one transaction for all of their
+        // fields instead of one for each field
+        $db = $object->languageSet()->extraIDs() ? eZDB::instance() : null;
+        if ( $db )
+            $db->begin();
+        try
         {
-            $translationLanguageCode = $translation->attribute( 'language_code' );
-            if ( in_array( $translationLanguageCode, $versionTranslationList )
-                || !in_array( $translationLanguageCode, $publishedLanguageCodes ) )
+            foreach ( $publishedVersionTranslations as $translation )
             {
-                continue;
+                $translationLanguageCode = $translation->attribute( 'language_code' );
+                if ( in_array( $translationLanguageCode, $versionTranslationList )
+                    || !in_array( $translationLanguageCode, $publishedLanguageCodes ) )
+                {
+                    continue;
+                }
+
+                foreach ( $translation->objectAttributes() as $attribute )
+                {
+                    $clonedAttribute = $attribute->cloneContentObjectAttribute( $versionNum, $publishedVersionNum, $objectID );
+                    $clonedAttribute->sync();
+                }
             }
 
-            foreach ( $translation->objectAttributes() as $attribute )
-            {
-                $clonedAttribute = $attribute->cloneContentObjectAttribute( $versionNum, $publishedVersionNum, $objectID );
-                $clonedAttribute->sync();
-            }
+            $version->updateLanguageMask();
         }
-
-        $version->updateLanguageMask();
+        catch ( Exception $e )
+        {
+            if ( $db )
+                $db->rollback();
+            throw $e;
+        }
+        if ( $db )
+            $db->commit();
     }
 
     /*!
