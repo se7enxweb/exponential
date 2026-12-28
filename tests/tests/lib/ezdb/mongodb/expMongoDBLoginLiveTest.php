@@ -6,7 +6,7 @@
  *        with one password for both the exact spelling decides
  *  LI-2  the same for the e-mail address, only where signing in with it is allowed
  *  LI-3  a disabled, locked or unpublished account does not get in with another spelling, and a failed attempt with
- *        another spelling counts
+ *        another spelling counts; of two accounts the one spelled as typed counts
  *  LI-4  a pattern typed as a login finds nobody
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). Everything is written to a database of its
@@ -162,12 +162,34 @@ class expMongoDBLoginLiveTest extends PHPUnit\Framework\TestCase
         }
         foreach ( array( 'member', 'Member', 'MEMBER' ) as $login )
             $this->assertFalse( expMongoDBLoginUser::attempt( $login, 'pass' ), "$login is locked" );
+    }
 
-        // of two accounts the last one tried counts, as on the SQL engines
-        expMongoDBLoginUser::attempt( 'Admin', 'wrong' );
-        $this->assertSame( array( 0, 1 ), array( eZUser::failedLoginAttemptsByUserID( 901 ), eZUser::failedLoginAttemptsByUserID( 902 ) ) );
-        expMongoDBLoginUser::attempt( 'admin', 'wrong' );
-        $this->assertSame( array( 1, 1 ), array( eZUser::failedLoginAttemptsByUserID( 901 ), eZUser::failedLoginAttemptsByUserID( 902 ) ) );
+    /** LI-3 */
+    public function testWrongPasswordsLockTheAccountSpelledAsTyped()
+    {
+        for ( $i = 1; $i <= 4; $i++ )
+        {
+            $this->assertFalse( expMongoDBLoginUser::attempt( 'admin', 'wrong' ) );
+            $this->assertSame( array( $i, 0 ), $this->failedAttempts() );
+        }
+        $this->assertFalse( expMongoDBLoginUser::attempt( 'admin', 'small' ), 'admin is locked' );
+        $this->assertFalse( expMongoDBLoginUser::attempt( 'ADMIN', 'small' ), 'admin is locked in every spelling' );
+        $this->assertSame( 901, expMongoDBLoginUser::attempt( 'Admin', 'large' ), 'Admin is not locked' );
+    }
+
+    /** LI-3 */
+    public function testWithoutAnExactSpellingTheFirstAccountCounts()
+    {
+        $this->assertFalse( expMongoDBLoginUser::attempt( 'ADMIN', 'wrong' ) );
+        $this->assertSame( array( 0, 1 ), $this->failedAttempts() );
+        $this->assertFalse( expMongoDBLoginUser::attempt( 'Admin', 'wrong' ) );
+        $this->assertSame( array( 0, 2 ), $this->failedAttempts() );
+    }
+
+    /** @return int[] the failed attempts of admin (902) and Admin (901) */
+    private function failedAttempts()
+    {
+        return array( eZUser::failedLoginAttemptsByUserID( 902 ), eZUser::failedLoginAttemptsByUserID( 901 ) );
     }
 
     /** LI-4 */

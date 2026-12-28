@@ -1404,6 +1404,10 @@ WHERE user_id = '" . $userID . "' AND
         }
         else
         {
+            // No password fitted: on MongoDB the failed attempt counts for the account spelled as typed (the first in the
+            // order), not for the last one tried, so that wrong passwords for one login lock that login
+            if ( !$exists && isset( $userID ) && $db->databaseName() === 'mongo' )
+                $userID = $users[0]['contentobject_id'];
             return isset( $userID ) ? $userID : false;
         }
     }
