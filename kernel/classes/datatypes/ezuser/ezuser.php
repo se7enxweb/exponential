@@ -1176,6 +1176,45 @@ WHERE user_id = '" . $userID . "' AND
     }
 
     /**
+     * The value that matches a sign-in name or e-mail address in ezuser without regard to letter case on MongoDB: the
+     * whole value, every character of $login as itself (a pattern typed as a login finds nobody).
+     *
+     * @param string $login the typed value
+     * @return MongoDB\BSON\Regex
+     * @since 6.0.15
+     */
+    public static function loginMatchMongo( $login )
+    {
+        // \z and not $, which also fits before a line break at the end
+        return new MongoDB\BSON\Regex( '^' . preg_quote( (string)$login ) . '\\z', 'i' );
+    }
+
+    /**
+     * The accounts a login fits in a fixed order, so that the result does not depend on the order they are stored in: the
+     * login spelled exactly as typed, then the e-mail address spelled so, then the others; by id among equals.
+     *
+     * @param array[] $users rows with contentobject_id, login and email
+     * @param string $login the typed value
+     * @param bool $matchEmail whether the e-mail address may be used to sign in
+     * @return array[]
+     * @since 6.0.15
+     */
+    public static function exactSpellingFirst( array $users, $login, $matchEmail )
+    {
+        $rank = static function ( $user ) use ( $login, $matchEmail )
+        {
+            if ( (string)$user['login'] === (string)$login )
+                return 0;
+            return $matchEmail && isset( $user['email'] ) && (string)$user['email'] === (string)$login ? 1 : 2;
+        };
+        usort( $users, static function ( $a, $b ) use ( $rank )
+        {
+            return array( $rank( $a ), (int)$a['contentobject_id'] ) <=> array( $rank( $b ), (int)$b['contentobject_id'] );
+        } );
+        return $users;
+    }
+
+    /**
      * Logs in an user if applied login and password is valid.
      *
      * This method does not do any house keeping work anymore (writing audits, etc).
@@ -1234,13 +1273,16 @@ WHERE user_id = '" . $userID . "' AND
         // --- MongoDB native path -----------------------------------------
         if ( $db->databaseName() === 'mongo' )
         {
+            // without regard to letter case, as loginMatchSQL() on the SQL engines
+            $anyCase = self::loginMatchMongo( $login );
+            $matchEmail = ( $authenticationMatch & self::AUTHENTICATE_EMAIL ) && eZMail::validate( $login );
             $loginConditions = [];
             if ( $authenticationMatch & self::AUTHENTICATE_LOGIN )
-                $loginConditions[] = [ 'login' => $loginEscaped ];
-            if ( ( $authenticationMatch & self::AUTHENTICATE_EMAIL ) && eZMail::validate( $login ) )
-                $loginConditions[] = [ 'email' => $loginEscaped ];
+                $loginConditions[] = [ 'login' => $anyCase ];
+            if ( $matchEmail )
+                $loginConditions[] = [ 'email' => $anyCase ];
             if ( empty( $loginConditions ) )
-                $loginConditions[] = [ 'login' => $loginEscaped ];
+                $loginConditions[] = [ 'login' => $anyCase ];
 
             $matchUser = count( $loginConditions ) === 1
                 ? $loginConditions[0]
@@ -1278,6 +1320,7 @@ WHERE user_id = '" . $userID . "' AND
                     $row[$k] = $v;
                 $users[] = $row;
             }
+            $users = self::exactSpellingFirst( $users, $login, $matchEmail );
         }
         else
         {
@@ -1361,6 +1404,10 @@ WHERE user_id = '" . $userID . "' AND
         }
         else
         {
+            // No password fitted: on MongoDB the failed attempt counts for the account spelled as typed (the first in the
+            // order), not for the last one tried, so that wrong passwords for one login lock that login
+            if ( !$exists && isset( $userID ) && $db->databaseName() === 'mongo' )
+                $userID = $users[0]['contentobject_id'];
             return isset( $userID ) ? $userID : false;
         }
     }

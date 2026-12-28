@@ -1,0 +1,93 @@
+name: MongoDB probe
+on:
+  push:
+    branches: [ 'probe/mongodb-**' ]
+permissions:
+  contents: read
+concurrency:
+  group: mongodb-probe-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  probe:
+    name: probe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    env:
+      CI_COMPOSER_FILE: composer.ci-probe.json
+      COMPOSER_ROOT_VERSION: dev-main
+    steps:
+      - uses: actions/checkout@v7
+      - name: MongoDB, standalone (27017) and as a replica set of one member (27018)
+        run: |
+          docker run -d --name mongo -p 27017:27017 mongo:7
+          docker run -d --name mongors -p 27018:27018 mongo:7 --replSet rs0 --port 27018 --bind_ip_all
+          for i in $(seq 1 60); do docker exec mongo mongosh --quiet --eval 'db.runCommand({ping:1}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'rs.initiate({_id:"rs0",members:[{_id:0,host:"127.0.0.1:27018"}]}).ok' && break; sleep 2; done
+          for i in $(seq 1 30); do docker exec mongors mongosh --quiet --port 27018 --eval 'if (!db.hello().isWritablePrimary) quit(1)' && break; sleep 1; done
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, mongodb, pdo, pdo_sqlite, sqlite3, zip, pcntl, posix
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          COMPOSER="${CI_COMPOSER_FILE}" composer require --no-update --no-interaction "mongodb/mongodb:^1.21 || ^2.0" "phpunit/phpunit:^11.5" "symfony/yaml:^5.4 || ^6.4 || ^7.0"
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -k
+          php bin/php/ezpgenerateautoloads.php -s -e
+      - name: Signing in, with the code pushed before (two tests must fail)
+        run: |
+          F=kernel/classes/datatypes/ezuser/ezuser.php
+          cp $F "$RUNNER_TEMP/ezuser.php"
+          git fetch -q --depth=1 origin mongodb-login-any-case
+          git show FETCH_HEAD:$F > $F
+          EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27017 php vendor/bin/phpunit --fail-on-skipped --fail-on-empty-test-suite --testdox --group mongodb-live tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php && echo UNEXPECTED_PASS || true
+          cat "$RUNNER_TEMP/ezuser.php" > $F; git diff --stat HEAD -- $F
+      - name: Signing in, standalone
+        if: always()
+        run: EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27017 php vendor/bin/phpunit --fail-on-skipped --fail-on-empty-test-suite --testdox --group mongodb-live tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php
+      - name: Signing in, replica set
+        if: always()
+        run: EXP_TEST_MONGO_URI=mongodb://127.0.0.1:27018 php vendor/bin/phpunit --fail-on-skipped --fail-on-empty-test-suite --testdox --group mongodb-live tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php
+      - name: Start FerretDB
+        if: always()
+        run: |
+          docker network create mw
+          docker run -d --name pg --network mw -e POSTGRES_USER=exp -e POSTGRES_PASSWORD=exp-ferret-2026 -e POSTGRES_DB=postgres ghcr.io/ferretdb/postgres-documentdb:17
+          docker run -d --name ferretdb --network mw -p 27020:27017 -e FERRETDB_AUTH=false -e FERRETDB_POSTGRESQL_URL=postgres://exp:exp-ferret-2026@pg:5432/postgres ghcr.io/ferretdb/ferretdb:2
+          for i in $(seq 1 60); do (echo > /dev/tcp/127.0.0.1/27020) 2>/dev/null && break; sleep 2; done
+          sleep 8
+      - name: The same site on MongoDB and on FerretDB
+        if: always()
+        run: |
+          cp -r . ../site-mongodb; cp -r . ../site-ferretdb
+          inst() { cd "../site-$1"; mkdir -p settings/override var/log
+            printf '<?php /* #?ini charset="utf-8"?\n[ManualSettings]\nBuildOnInstall=disabled\n*/ ?>\n' > settings/override/exphelp.ini.append.php
+            php bin/php/install.php --db=$1 --db-host=127.0.0.1 --db-port=$2 --db-name=exponential --db-user='' --apply --password=Ci-MongoWire-2026 --no-crontab > "$RUNNER_TEMP/install-$1.log" 2>&1; echo "INSTALL $1 exit $?"; }
+          (inst mongodb 27017) & (inst ferretdb 27020) & wait
+      - name: Its pages on both
+        if: always()
+        run: |
+          (cd ../site-mongodb && exec php -S 127.0.0.1:8081 -t . index.php > var/log/php-server.log 2>&1) &
+          (cd ../site-ferretdb && exec php -S 127.0.0.1:8082 -t . index.php > var/log/php-server.log 2>&1) &
+          sleep 3
+          curl -s -L -m 120 http://127.0.0.1:8081/ -o front.html
+          { printf '/\n/site\n/site/authors/jane-smith\n/authors/jane-smith\n/content/view/full/2\n/admin/user/login\n/no-such-page\n'; grep -oE 'href="/[A-Za-z][^"#?]*"' front.html | cut -d'"' -f2 | grep -vE '\.(css|js|png|jpg|ico|svg|xml|json|webmanifest)$|/(user|rss|layout|feed)' | sort -u | head -25; } | awk '!s[$0]++' > urls.txt
+          diffs=0
+          while read -r u; do
+            for p in 8081 8082; do
+              r=$(curl -s -L -m 120 -o "p$p.html" -w '%{http_code} hops %{num_redirects}' "http://127.0.0.1:$p$u")
+              eval "r$p=\"\$r, title \$(grep -o '<title>[^<]*' p$p.html | head -1 | cut -c8-)\""
+            done
+            if [ "$r8081" = "$r8082" ]; then echo "SAME $u: $r8081"; else echo "DIFFERENT $u: mongodb $r8081 | ferretdb $r8082"; diffs=$((diffs+1)); fi
+          done < urls.txt
+          echo "PAGES $(wc -l < urls.txt), DIFFERENT $diffs"
+          for d in mongodb ferretdb; do for f in error warning; do [ -f ../site-$d/var/log/$f.log ] || continue; echo "== $d $f.log"; sed -E 's/^(\[[^]]*\] ?)+//; s/[0-9]+/N/g' ../site-$d/var/log/$f.log | cut -c1-260 | sort | uniq -c | sort -rn | head -12; done; done
+          test "$diffs" = 0
