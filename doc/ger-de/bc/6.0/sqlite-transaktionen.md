@@ -43,6 +43,28 @@ nicht betroffen.
 - `SQLitePragmas[]=busy_timeout=<ms>`, wo eine Installation es gesetzt hat, gilt weiterhin vor beiden neuen
   Einstellungen.
 
+## Gescheiterte Commits, Sperrdateien und geforkte Prozesse (28. Dezember 2026)
+
+- **Ein `COMMIT`, der scheitert, ist eine gescheiterte Transaktion.** SQLite kann einen `COMMIT` ablehnen (volle
+  Festplatte, ein aufgeschobener Fremdschlüssel, ein Leser, der im Rollback-Journal-Modus die Sperre hielt). Bisher
+  gab `eZDB::commit()` `true` zurück, gespeichert war nichts, und die Verbindung behielt ihre Transaktion und die
+  Schreibsperre. Jetzt wird die Transaktion zurückgerollt, die Sperre freigegeben und der Fehler gemeldet wie jede
+  gescheiterte Transaktion: mit einer Fehlerseite oder einer `eZDBException`, wo der Aufrufer Ausnahmen verlangt. Bei
+  allen anderen Treibern gibt `commit()` `false` zurück, wenn die Datenbank den `COMMIT` abgelehnt hat.
+- **Eine Sperrdatei je Datenbank.** Mit `[DatabaseSettings] SQLiteLockDirectory` entsteht der Name der Sperrdatei aus
+  dem aufgelösten Pfad der Datenbank, sodass zwei Installationen, die dieselbe Datei verschieden angeben (relativ,
+  absolut, über einen Link), sich gemeinsam einreihen. Ohne die Einstellung ändert sich nichts, außer bei einer
+  Datenbank, die selbst ein Link ist: Ihre Sperrdateien liegen neben der Datei, auf die der Link zeigt. Prozesse, die
+  vor dem Update gestartet wurden, verwenden bis zu ihrem Ende womöglich eine andere Sperrdatei; die Schreibsperre von
+  SQLite selbst hält sie auseinander, nur die Reihenfolge der Warteschlange gilt dann nicht.
+- **Ein geforkter Prozess gibt die Sperre seines Elternprozesses nicht mehr frei**, wenn er seine Kopie der Verbindung
+  schließt.
+- **Eine Sperrdatei, die sich nicht sperren lässt, ist keine Warteschlange.** Bisher wartete eine Transaktion ihre
+  ganze Zeit darauf.
+- **Eine Transaktion, die beginnt, während ein `SELECT` derselben Verbindung noch gelesen wird** und ein anderer
+  Prozess inzwischen geschrieben hat, scheitert sofort mit diesem Grund. Bisher wartete sie ihre ganze Zeit, obwohl
+  Warten das nicht beendet.
+
 ## So prüfen Sie es
 
 1. Stellen Sie sicher, dass die Einstellung vorhanden ist:

@@ -46,6 +46,7 @@ Public License version 2, or any later version).
 | File | What it is |
 |---|---|
 | `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php` | `expDFSFileHandlerSQLiteBackend`, the metadata backend |
+| `kernel/private/classes/clusterfilehandlers/dfsbackends/expdfssqlitesiteconnection.php` | `expDFSSQLiteSiteConnection`, the backend's statements in the site's own transaction |
 | `kernel/sql/sqlite/cluster_dfs_schema.sql` | the tables `ezdfsfile` and `ezdfsfile_cache` |
 | `kernel/clustering/dfssqlite.php` | the gateway `index_cluster.php` loads for `CLUSTER_STORAGE_BACKEND` `dfssqlite` |
 
@@ -66,6 +67,11 @@ SQLite has no row locks: a write takes the lock of the whole database. The backe
   5, or `SQLITE_LOCKED`, 6) is tried again by the backend, up to `DBExecuteRetries` tries, with a short pause that grows
   with each try (at most 0.2 s). The callback of a transaction never runs outside it: when the `BEGIN IMMEDIATE` does
   not get the lock, the work waits for the next try.
+- **The site's own transaction is joined, not waited for.** `exp:cluster:enable` keeps the tables in the site's database
+  file. While the site's connection is in a transaction on that file (a publish that stores an image), it holds the
+  write lock, and a second connection of the same process would wait for it in vain. The backend therefore runs its
+  statements in that transaction, its own transactions as savepoints: the rows of the files are committed, or rolled
+  back, with the content they belong to.
 - **Readers never wait.** The database is switched to WAL journal mode on the first connection (the mode stays in the
   file), so pages and the file gateway read while a writer writes.
 - **One generation per cache file.** `_startCacheGeneration()` inserts the `.generating` row with

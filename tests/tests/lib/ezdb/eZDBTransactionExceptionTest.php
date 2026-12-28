@@ -30,6 +30,7 @@
 class eZDBTransactionExceptionTestDriver extends eZDBInterface
 {
     public $TransactionQueries = array();
+    public $CommitResult = true;
 
     public function __construct()
     {
@@ -63,7 +64,7 @@ class eZDBTransactionExceptionTestDriver extends eZDBInterface
     function commitQuery()
     {
         $this->TransactionQueries[] = 'commit';
-        return true;
+        return $this->CommitResult;
     }
 
     function rollbackQuery()
@@ -133,6 +134,21 @@ class eZDBTransactionExceptionTest extends PHPUnit\Framework\TestCase
         $db->begin();
         $db->commit();
         $this->assertSame( array( 'begin', 'commit' ), $db->TransactionQueries, 'the next transaction commits' );
+    }
+
+    /** A COMMIT the database refused is not "true" for the caller; the inner commits only count */
+    public function testARefusedCommitReturnsFalse()
+    {
+        $db = $this->driver();
+        $db->CommitResult = false;
+        $db->begin();
+        $db->begin();
+        $this->assertTrue( $db->commit() );
+        $this->assertFalse( $db->commit() );
+        $this->assertSame( 0, $db->transactionCounter() );
+        $db->CommitResult = true;
+        $db->begin();
+        $this->assertTrue( $db->commit() );
     }
 
     /** TX-02 */
