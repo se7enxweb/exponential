@@ -184,9 +184,6 @@ class expExtraLanguageURLAliasMongoTest extends expExtraLanguageURLAliasTest
 
     const DATABASE = 'expExtraLanguageURLAliasMongoTestDB';
 
-    /** eZURLAliasML::storePath() leaves it its id on MongoDB, so the page is shown there: as without extra languages */
-    const FORMER_IN_THE_SAME_PLACE = '61';
-
     protected function start()
     {
         $this->db->started = true;
