@@ -454,6 +454,9 @@ jobs:
             EXP_TEST_MONGOSH="docker exec ${{ job.services.mongodb.id }} mongosh" \
               EXP_TEST_MONGO_URI="${{ matrix.dsn }}" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --testsuite mongodb-live --group mongodb-live --filter '^(expMigration|expMongoDB(QueryTranslation|StoredData|Login)LiveTest)'
+            # addresses and object states in several languages, which have code of their own for MongoDB
+            EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/language_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
+              --fail-on-skipped tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
           else
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
           fi
