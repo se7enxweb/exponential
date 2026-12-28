@@ -1106,7 +1106,11 @@ class eZContentObjectPackageHandler extends eZPackageHandler
             $userID = eZUser::currentUserID();
 
         $handlerType = $this->handlerType();
-        $firstInstalledID = null;
+
+        // The remote ids of the objects done so far. They are kept with the parameters, like the suspended relations:
+        // an installation that stops at an object to ask what to do goes on with a new call.
+        if ( !isset( $installParameters['installed-objects'] ) || !isset( $installParameters['error']['error_code'] ) )
+            $installParameters['installed-objects'] = array();
 
         $objectCount = $objectNodes instanceof DOMNodeList ? $objectNodes->length : count( $objectNodes );
         $i = 0;
@@ -1126,11 +1130,6 @@ class eZContentObjectPackageHandler extends eZPackageHandler
             }
 
             //we are here, it means we'll try to install some object.
-            if ( !$firstInstalledID )
-            {
-                $firstInstalledID = $realObjectNode->getAttribute( 'remote_id' );
-            }
-
             $objectRemoteID = $realObjectNode->getAttribute( 'remote_id' );
             $newObject = eZContentObject::unserialize( $this->Package, $realObjectNode, $installParameters, $userID, $handlerType );
             if ( !$newObject )
@@ -1138,9 +1137,14 @@ class eZContentObjectPackageHandler extends eZPackageHandler
                 $errorDescription = ezpI18n::tr( 'kernel/package', "Failed to install content object '%remote_id'", false,
                                                  array( '%remote_id' => $objectRemoteID ) );
                 eZDebug::writeError( $errorDescription, 'eZContentObjectPackageHandler::installContentObjects' );
-                $installParameters['error'] = array( 'error_code' => self::INSTALL_OBJECTS_ERROR_RANGE_FROM,
-                                                     'element_id' => $objectRemoteID,
-                                                     'description' => $errorDescription );
+                // The error unserialize() gives is kept: it has the reason and the actions to choose from, as for an object
+                // that exists already. One with a chosen action is the question before, which this call was the answer to.
+                if ( empty( $installParameters['error'] ) || isset( $installParameters['error']['choosen_action'] ) )
+                {
+                    $installParameters['error'] = array( 'error_code' => self::INSTALL_OBJECTS_ERROR_RANGE_FROM,
+                                                         'element_id' => $objectRemoteID,
+                                                         'description' => $errorDescription );
+                }
                 return false;
             }
 
@@ -1150,6 +1154,7 @@ class eZContentObjectPackageHandler extends eZPackageHandler
                 unset( $newObject );
             }
             unset( $realObjectNode );
+            $installParameters['installed-objects'][] = $objectRemoteID;
 
             ++$i;
             if ( class_exists( 'expScriptStatus' ) )
@@ -1179,29 +1184,12 @@ class eZContentObjectPackageHandler extends eZPackageHandler
         $this->installSuspendedNodeAssignment( $installParameters );
         $this->installSuspendedObjectRelations( $installParameters );
 
-        // Call postUnserialize on all installed objects
-        foreach( $objectNodes as $objectNode )
+        // Call postUnserialize on all installed objects. The remote ids are those in the objects: a package file can have
+        // another name than object-<remote id>.xml.
+        $installedRemoteIDs = array_unique( $installParameters['installed-objects'] );
+        unset( $installParameters['installed-objects'] );
+        foreach ( $installedRemoteIDs as $remoteID )
         {
-            if ( $objectNode->localName == 'object' )
-            {
-                $remoteID = $objectNode->getAttribute( 'remote_id' );
-            }
-            else
-            {
-                // object-<remote id>.xml: a remote id of any length (not only the 32 characters of an md5)
-                $remoteID = preg_replace( '/^object-(.*)\.(xml|json)$/', '$1', (string)$objectNode->getAttribute( 'filename' ) );
-            }
-
-            // Begin from the object that we started from in the previous cycle
-            if ( $firstInstalledID && $remoteID != $firstInstalledID )
-            {
-                continue;
-            }
-            else
-            {
-                $firstInstalledID = null;
-            }
-
             $object = eZContentObject::fetchByRemoteID( $remoteID );
             if ( is_object( $object ) )
             {
