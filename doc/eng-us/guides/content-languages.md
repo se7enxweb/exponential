@@ -378,6 +378,7 @@ What the kernel does **not** count, but what still carries the language's bit or
 - **Name rows of draft versions** of objects whose published version has no translation in the language.
 - **URL aliases** whose language mask still has the bit, for example aliases of removed nodes.
 - **Drafts and old versions**, the names of **states** and state groups, and **tags** in the language.
+- **Workflow events** (approval, multiplexer) that are limited to the language.
 
 A language added later does not inherit them: a place whose bit is still in use anywhere is not given to a new
 language. When only such places are left, no language can be added, and the message names the tables, the number of
@@ -389,7 +390,9 @@ rows and the command that shows and removes them:
 ```
 
 It removes a draft or old version that exists in no other language, and only the translation from the others.
-What exists in a removed language only (an object, class, state or tag) stays and is listed. The list says how many
+What exists in a removed language only (an object, class, state or tag) stays and is listed. A workflow event loses the
+removed language; one that is limited to it alone stays and is listed too, because without a language it would apply to
+every one: choose its languages in the workflow. The list says how many
 objects lose a version. Removed drafts and versions cannot be restored, so `--apply` first makes the backup of
 `exp:upgrade:backup` and stops when that fails (`--no-backup` leaves it out). A version whose object does not exist any
 more is removed too. When the database does not answer, the run ends with exit code 1 and says what was done until then;

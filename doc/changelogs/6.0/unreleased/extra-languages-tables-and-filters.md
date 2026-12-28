@@ -23,9 +23,9 @@ Nothing changes on a site until `./console exp:language:extra enable` switches t
   id of its other addresses, so that pages below it are found in every mix of languages; former addresses redirect, and
   custom aliases can be in these languages. Finding an address, making it unique, moving and removing it know them, and so
   do the lists of aliases, which show these after the others.
-- Added: `expWorkflowEventLanguages`: the approval and multiplexer events can be limited to these languages, and to those
-  from bit 31 on, which their column could not hold. A draft in a language without a bit counts as one in that language
-  and not as one in the main language of its object. The languages are stored by their code in `data_text5`.
+- Added: `expWorkflowEventLanguages`: the approval and multiplexer events can be limited to these languages too. A draft in a language without a bit counts as one in that language
+  and not as one in the main language of its object. They are
+  stored by their code in `data_text5`.
 - Added: The languages page shows these languages, counts what uses them, says when only drafts, old versions, states,
   addresses or tags keep one, and can add one without one of the 62 places where they are switched on.
 - Added: Packages carry content and classes in these languages. A language the other site lacks is added there, without a

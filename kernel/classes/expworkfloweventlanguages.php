@@ -11,8 +11,10 @@
  * The languages a workflow event (approval, multiplexer) is limited to.
  *
  * The event has a language mask in data_int2, a column of 32 bits. The languages it cannot hold, those without a bit
- * (expExtraLanguage) and those from bit 31 on, are stored by their code in data_text5, separated by commas. The
- * multiplexer has the ids of its classes there too: numbers are classes, everything else is a language.
+ * (expExtraLanguage) and those from bit 31 on, are stored by their code in data_text5, separated by commas.
+ * PostgreSQL and MySQL in its strict mode refuse a larger number; without that mode MySQL stores CUT_OFF, which no longer
+ * says what was chosen. The multiplexer has the ids of its classes in data_text5 too: numbers are classes, everything else
+ * is a language.
  *
  * An event without languages applies to all of them.
  *
@@ -22,6 +24,9 @@ class expWorkflowEventLanguages
 {
     /** The highest id data_int2 can hold */
     const HIGHEST_MASK_ID = 1073741824;
+
+    /** What MySQL without its strict mode stored for a larger mask. Bit 0 is no language, so a choice is never this number. */
+    const CUT_OFF = 2147483647;
 
     /**
      * The languages chosen in a form, as the event stores them.

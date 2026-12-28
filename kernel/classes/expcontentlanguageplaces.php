@@ -11,8 +11,9 @@
  * The places of the content languages: the bits 1 to eZContentLanguage::maxCount() of the language masks.
  *
  * A language can be removed when no object and no class has it any more. Old versions and drafts, their attributes and
- * names, URL aliases, states and tags may still carry its bit. A new language on that bit would take them over: a draft
- * written in German would be shown as French. So a place is given to a new language only when no row carries its bit
+ * names, URL aliases, states, tags and the approval and multiplexer events of workflows may still carry its bit. A new
+ * language on that bit would take them over: a draft written in German would be shown as French, and an approval for
+ * German would hold back French. So a place is given to a new language only when no row carries its bit
  * (free()), whoever removed the language, Exponential or an Exponential Platform on the same database, and
  * expContentLanguageLeftovers removes what is left over.
  *
@@ -44,6 +45,12 @@ class expContentLanguagePlaces
         'ezcobj_state_group_language' => array( 'language_id', 'real_language_id' ),
         'eztags' => array( 'language_mask', 'main_language_id' ),
         'eztags_keyword' => array( 'language_id' ),
+        'ezworkflow_event' => array( 'data_int2' ),
+    );
+
+    /** Tables above of which only some rows hold languages: table => column => values. Other events have other data there. */
+    const ROWS = array(
+        'ezworkflow_event' => array( 'workflow_type_string' => array( 'event_ezapprove', 'event_ezmultiplexer' ) ),
     );
 
     /** The tables above that an installation may not have */
@@ -102,20 +109,27 @@ class expContentLanguagePlaces
         $usage = array();
         foreach ( $this->tables() as $table )
         {
+            $match = array();
+            $where = array();
+            foreach ( isset( self::ROWS[$table] ) ? self::ROWS[$table] : array() as $name => $values )
+            {
+                $match[$name] = array( '$in' => $values );
+                $where[] = "$name IN ( '" . implode( "', '", $values ) . "' )";
+            }
             foreach ( self::COLUMNS[$table] as $column )
             {
                 if ( $this->db->databaseName() === 'mongo' )
                 {
                     // aggregate() gives an empty array for an error too, which would make every place look free
                     $this->db->setError();
-                    $rows = $this->db->aggregate( $table, array(
+                    $rows = $this->db->aggregate( $table, array_merge( $match ? array( array( '$match' => $match ) ) : array(), array(
                         array( '$group' => array( '_id' => '$' . $column, 'row_count' => array( '$sum' => 1 ) ) ),
-                        array( '$project' => array( '_id' => 0, $column => '$_id', 'row_count' => 1 ) ) ) );
+                        array( '$project' => array( '_id' => 0, $column => '$_id', 'row_count' => 1 ) ) ) ) );
                     if ( $this->db->ErrorMessage !== '' )
                         throw new RuntimeException( "$table.$column could not be read: " . $this->db->ErrorMessage );
                 }
                 else
-                    $rows = $this->db->arrayQuery( "SELECT $column, COUNT(*) AS row_count FROM $table GROUP BY $column", array(), eZDBInterface::SERVER_MASTER );
+                    $rows = $this->db->arrayQuery( "SELECT $column, COUNT(*) AS row_count FROM $table" . ( $where ? ' WHERE ' . implode( ' AND ', $where ) : '' ) . " GROUP BY $column", array(), eZDBInterface::SERVER_MASTER );
                 if ( !is_array( $rows ) )
                     throw new RuntimeException( "$table.$column could not be read" );
                 $usage[$table][$column] = array();
