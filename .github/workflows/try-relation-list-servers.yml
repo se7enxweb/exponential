@@ -1,0 +1,80 @@
+name: Try the relation list checks on servers
+on:
+  push:
+    branches: [ try-relation-list-servers ]
+permissions:
+  contents: read
+concurrency:
+  group: try-relation-list-servers
+  cancel-in-progress: true
+env:
+  COMPOSER_ROOT_VERSION: dev-main
+  CI_COMPOSER_FILE: composer.ci-try.json
+  COMPOSER_NO_INTERACTION: '1'
+  TYPE: kernel/classes/datatypes/ezobjectrelationlist/ezobjectrelationlisttype.php
+  BEFORE: 6e47b51d69c9bc8c0a69be888e4cc051b32d0e93
+jobs:
+  try:
+    name: Relation list (${{ matrix.db }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { db: mysql, image: 'mysql:8.0', port: '3306:3306', health: 'mysqladmin ping -h 127.0.0.1 -uroot', dsn: 'mysql://root@127.0.0.1/testdb' }
+          - { db: postgresql, image: 'postgres:18', port: '5432:5432', health: 'pg_isready -h 127.0.0.1 -U postgres -d postgres', dsn: 'postgresql://postgres@127.0.0.1/testdb' }
+    services:
+      server:
+        image: ${{ matrix.image }}
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: testdb
+          POSTGRES_USER: postgres
+          POSTGRES_DB: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - ${{ matrix.port }}
+        options: >-
+          --health-cmd="${{ matrix.health }}"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mysqli, pgsql, sqlite3, zip
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          php -r '$file = getenv("CI_COMPOSER_FILE"); $data = json_decode(file_get_contents($file), true); $data["require-dev"]["phpunit/phpunit"] = "^11.5"; $data["require"]["symfony/yaml"] = "^5.4 || ^6.4 || ^7.0"; file_put_contents($file, json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));'
+          COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --ignore-platform-req=php --ignore-platform-req='ext-*' 2>&1 | tail -n 3
+          php bin/php/ezpgenerateautoloads.php -s -e > /dev/null
+      - name: Database
+        if: matrix.db == 'postgresql'
+        run: |
+          psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d postgres -c "CREATE DATABASE testdb;"
+          psql -v ON_ERROR_STOP=1 -h 127.0.0.1 -U postgres -d testdb -c "CREATE EXTENSION IF NOT EXISTS pgcrypto;"
+      - name: The checks with the correction
+        run: |
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database --testdox --display-skipped \
+            --log-junit with.xml tests/tests/kernel/datatypes/ezobjectrelationlist/expRelationListRemovalDatabaseTest.php
+      - name: The same checks with the code from before
+        if: always()
+        run: |
+          git fetch -q --depth=1 origin "$BEFORE"
+          git show "FETCH_HEAD:$TYPE" > "$TYPE"
+          git diff --stat
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database --testdox --display-skipped \
+            --log-junit before.xml tests/tests/kernel/datatypes/ezobjectrelationlist/expRelationListRemovalDatabaseTest.php || echo "exit $?"
+      - name: What ran
+        if: always()
+        run: |
+          for f in with.xml before.xml; do
+            echo "== $f"; [ -f "$f" ] || { echo "no file"; continue; }
+            php -r '$x = simplexml_load_file($argv[1]); $n = 0; foreach ($x->xpath("//testcase") as $t) { $n++; echo $t["class"], "::", $t["name"], " assertions=", $t["assertions"], " ", isset($t->failure) ? "FAILED" : (isset($t->error) ? "ERROR" : (isset($t->skipped) ? "SKIPPED" : "passed")), "\n"; } echo "$n tests\n";' "$f"
+          done
