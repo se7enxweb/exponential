@@ -657,7 +657,7 @@ Nicht fatal: Die Kopie erhält den Namen „Copy of Folder“ ohne laufende Numm
 
 | View | Status |
 |---|---|
-| `login` | ✅ Funktioniert |
+| `login` | ✅ Funktioniert; ein Anmeldename wird ohne Rücksicht auf Groß- und Kleinschreibung gefunden, wie auf den anderen Datenbanken |
 | `logout` | ✅ Funktioniert |
 | `preferences` | ✅ Funktioniert |
 | `password` | ✅ Funktioniert |
