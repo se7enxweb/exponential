@@ -137,7 +137,7 @@ class expMigrationStepLanguage extends expMigrationStepStructureBase implements 
             $language = eZContentLanguage::addLanguage( (string)$step['locale'], isset( $step['name'] ) ? (string)$step['name'] : null );
             if ( !$language instanceof eZContentLanguage )
                 throw new RuntimeException( 'the language ' . $step['locale'] . ' could not be added (a locale this installation does not know, share/locale/'
-                                            . $step['locale'] . '.ini, or no room for another language)' );
+                                            . $step['locale'] . '.ini, or no room for another language). ' . eZContentLanguage::addLanguageError() );
             self::expire();
             return self::result( array( 'added the language ' . $step['locale'] . ' "' . $language->attribute( 'name' ) . '" (' . $language->attribute( 'id' ) . ')' ),
                                  self::values( $language ) + array( 'created' => true, 'changed' => true ) );

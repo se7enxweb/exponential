@@ -1,0 +1,85 @@
+<?php
+/**
+ * @description Remove what removed content languages left behind (drafts and old versions, names, URL aliases, states, tags), so that their places are free for other languages; a dry run unless --apply
+ * @alias exp:language:purge-leftovers
+ *
+ * File containing the exp:language:purge-leftovers command.
+ *
+ * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
+ * @license GNU General Public License v2.0 (or any later version)
+ * @package kernel
+ */
+
+namespace Exponential\Command\Kernel
+{
+
+class Explanguagepurgeleftovers extends \Exponential\Runnable\Command
+{
+    public function run()
+    {
+        $this->script( array(
+            'description' => "Remove what removed content languages left behind\n" .
+                             "An installation has 62 places for content languages. A language can be removed while drafts, old\n" .
+                             "versions, URL aliases, states or tags still have it; its place is then not given to another\n" .
+                             "language, or they would turn up in that one. This command shows them by table and removes them:\n" .
+                             "a draft or old version that exists in no other language, else only the translation. An object,\n" .
+                             "class, state or tag that exists in a removed language only stays and is listed (exit 1 with\n" .
+                             "--apply). Removed drafts and versions cannot be restored: make a backup of the database first.\n" .
+                             "Without --apply nothing is removed.\n" .
+                             "\n" .
+                             "./console exp:language:purge-leftovers\n" .
+                             "./console exp:language:purge-leftovers --apply",
+            'use-session' => false,
+            'use-modules' => true,
+            'use-extensions' => true,
+        ) );
+        $options = $this->startup( '[apply][dry-run][format:]', '', array(
+            'apply' => 'Remove the leftovers; without it the command only lists them (a dry run)',
+            'dry-run' => 'The default: list what would be removed, change nothing',
+            'format' => 'text (default) or json (the machine output exp-language-leftovers/1)',
+        ) );
+        $apply = self::applyRequested( $options );
+        $format = !empty( $options['format'] ) ? $options['format'] : 'text';
+        if ( $apply === null || !in_array( $format, array( 'text', 'json' ), true ) )
+        {
+            $this->error( $apply === null ? 'FAIL: --apply and --dry-run exclude each other' : 'FAIL: --format is text or json' );
+            $this->shutdown( 2 );
+        }
+
+        $report = \expContentLanguageLeftovers::purge( $apply );
+        $exit = $apply && $report['kept'] ? 1 : 0;
+        if ( $format === 'json' )
+            $this->output( json_encode( array( 'schema' => 'exp-language-leftovers/1', 'dry_run' => !$apply ) + $report + array( 'exit' => $exit ), JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES ) );
+        else
+            foreach ( self::lines( $report, $apply ) as $line )
+                $this->output( $line );
+        $this->shutdown( $exit );
+    }
+
+    /**
+     * The report as text. Pure.
+     *
+     * @param array $report see expContentLanguageLeftovers::purge()
+     * @param bool $apply
+     * @return string[]
+     */
+    public static function lines( array $report, $apply )
+    {
+        if ( !$report['leftovers'] )
+            return array( 'No removed content language left anything behind.', 'PASS' );
+        $lines = array( 'Left behind by removed content languages, by the id of the language:' );
+        foreach ( $report['leftovers'] as $bit => $counts )
+            $lines[] = "  $bit: " . \expContentLanguagePlaces::describe( array( $counts ) );
+        $lines[] = $apply ? 'Changed:' : 'Would change (dry run, nothing changed; --apply makes the change):';
+        foreach ( $report['changes'] as $text => $number )
+            $lines[] = "  $text: $number";
+        if ( !$report['changes'] )
+            $lines[] = '  nothing';
+        foreach ( $report['kept'] as $text )
+            $lines[] = 'WARN stays: ' . $text . '; translate it into a content language or remove it, then run the command again';
+        $lines[] = $apply && $report['kept'] ? 'FAIL (exit 1)' : 'PASS';
+        return $lines;
+    }
+}
+
+}

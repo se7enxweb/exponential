@@ -1,0 +1,18 @@
+{
+    "command:explanguagepurgeleftovers": {
+        "en": "Remove what removed content languages left behind (drafts and old versions, names, URL aliases, states, tags), so that their places are free for other languages; a dry run unless --apply",
+        "de": "Entfernen, was entfernte Inhaltssprachen zurückgelassen haben (Entwürfe und alte Versionen, Namen, URL-Aliase, Zustände, Tags), damit ihre Plätze für andere Sprachen frei sind; ein Probelauf ohne --apply"
+    },
+    "command:explanguagepurgeleftovers --apply": {
+        "en": "Remove the leftovers; without it the command only lists them (a dry run)",
+        "de": "Die Reste entfernen; ohne die Option listet der Befehl sie nur auf (ein Probelauf)"
+    },
+    "command:explanguagepurgeleftovers --dry-run": {
+        "en": "The default: list what would be removed, change nothing",
+        "de": "Die Vorgabe: auflisten, was entfernt würde, nichts ändern"
+    },
+    "command:explanguagepurgeleftovers --format": {
+        "en": "text (default) or json (the machine output exp-language-leftovers/1)",
+        "de": "text (Vorgabe) oder json (die maschinenlesbare Ausgabe exp-language-leftovers/1)"
+    }
+}
