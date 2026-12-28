@@ -3916,3 +3916,54 @@ BEGIN
   END IF;
 END
 ;
+-- Languages beyond the 62 of ezcontent_language (exp_language), and what exists in them. Empty until they are switched on.
+CREATE COLUMN TABLE exp_language (
+  disabled INTEGER DEFAULT 0 NOT NULL,
+  id BIGINT DEFAULT 0 NOT NULL,
+  locale NVARCHAR(20) DEFAULT '' NOT NULL,
+  name NVARCHAR(255) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_language ADD CONSTRAINT PK_EXP_LANGUAGE PRIMARY KEY (id);
+CREATE UNIQUE INDEX "EXP_LANGUAGE$EXP_LANGUAGE_LOCALE" ON exp_language (locale);
+CREATE COLUMN TABLE exp_content_translation (
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  is_edited INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  version INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_content_translation ADD CONSTRAINT PK_EXP_CONTENT_TRANSLATION PRIMARY KEY (contentobject_id, version, language_id);
+CREATE INDEX "EXP_CONTENT_TRANSLATION$EXP_CONTENT_TRANSLATION_LANG" ON exp_content_translation (language_id, contentobject_id);
+CREATE COLUMN TABLE exp_class_translation (
+  contentclass_id INTEGER DEFAULT 0 NOT NULL,
+  contentclass_version INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name NVARCHAR(255) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_class_translation ADD CONSTRAINT PK_EXP_CLASS_TRANSLATION PRIMARY KEY (contentclass_id, contentclass_version, language_id);
+CREATE INDEX "EXP_CLASS_TRANSLATION$EXP_CLASS_TRANSLATION_LANG" ON exp_class_translation (language_id);
+CREATE COLUMN TABLE exp_state_translation (
+  description NCLOB,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name NVARCHAR(45) DEFAULT '' NOT NULL,
+  owner_id INTEGER DEFAULT 0 NOT NULL,
+  owner_type INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_state_translation ADD CONSTRAINT PK_EXP_STATE_TRANSLATION PRIMARY KEY (owner_type, owner_id, language_id);
+CREATE INDEX "EXP_STATE_TRANSLATION$EXP_STATE_TRANSLATION_LANG" ON exp_state_translation (language_id);
+CREATE COLUMN TABLE exp_urlalias (
+  action NVARCHAR(255) DEFAULT '' NOT NULL,
+  action_type NVARCHAR(32) DEFAULT '' NOT NULL,
+  alias_redirects INTEGER DEFAULT 1 NOT NULL,
+  id INTEGER DEFAULT 0 NOT NULL,
+  is_alias INTEGER DEFAULT 0 NOT NULL,
+  is_original INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  link INTEGER DEFAULT 0 NOT NULL,
+  parent INTEGER DEFAULT 0 NOT NULL,
+  text NCLOB NOT NULL,
+  text_md5 NVARCHAR(32) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_urlalias ADD CONSTRAINT PK_EXP_URLALIAS PRIMARY KEY (parent, text_md5, language_id);
+CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ACTION" ON exp_urlalias (action, is_original);
+CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ID" ON exp_urlalias (id);
+CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_LANG" ON exp_urlalias (language_id);

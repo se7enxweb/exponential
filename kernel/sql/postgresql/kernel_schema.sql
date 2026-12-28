@@ -6456,3 +6456,54 @@ CREATE TABLE exp_encryption_audit (
 ALTER TABLE ONLY exp_encryption_audit ADD CONSTRAINT exp_encryption_audit_pkey PRIMARY KEY ( id );
 CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit USING btree ( created );
 CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit USING btree ( operation, created );
+-- Languages beyond the 62 of ezcontent_language (exp_language), and what exists in them. Empty until they are switched on.
+CREATE TABLE exp_language (
+  disabled integer DEFAULT 0 NOT NULL,
+  id bigint DEFAULT 0 NOT NULL,
+  locale character varying(20) DEFAULT ''::character varying NOT NULL,
+  name character varying(255) DEFAULT ''::character varying NOT NULL
+);
+ALTER TABLE ONLY exp_language ADD CONSTRAINT exp_language_pkey PRIMARY KEY (id);
+CREATE UNIQUE INDEX exp_language_locale ON exp_language USING btree (locale);
+CREATE TABLE exp_content_translation (
+  contentobject_id integer DEFAULT 0 NOT NULL,
+  is_edited integer DEFAULT 0 NOT NULL,
+  language_id bigint DEFAULT 0 NOT NULL,
+  "version" integer DEFAULT 0 NOT NULL
+);
+ALTER TABLE ONLY exp_content_translation ADD CONSTRAINT exp_content_translation_pkey PRIMARY KEY (contentobject_id, "version", language_id);
+CREATE INDEX exp_content_translation_lang ON exp_content_translation USING btree (language_id, contentobject_id);
+CREATE TABLE exp_class_translation (
+  contentclass_id integer DEFAULT 0 NOT NULL,
+  contentclass_version integer DEFAULT 0 NOT NULL,
+  language_id bigint DEFAULT 0 NOT NULL,
+  name character varying(255) DEFAULT ''::character varying NOT NULL
+);
+ALTER TABLE ONLY exp_class_translation ADD CONSTRAINT exp_class_translation_pkey PRIMARY KEY (contentclass_id, contentclass_version, language_id);
+CREATE INDEX exp_class_translation_lang ON exp_class_translation USING btree (language_id);
+CREATE TABLE exp_state_translation (
+  description text,
+  language_id bigint DEFAULT 0 NOT NULL,
+  name character varying(45) DEFAULT ''::character varying NOT NULL,
+  owner_id integer DEFAULT 0 NOT NULL,
+  owner_type integer DEFAULT 0 NOT NULL
+);
+ALTER TABLE ONLY exp_state_translation ADD CONSTRAINT exp_state_translation_pkey PRIMARY KEY (owner_type, owner_id, language_id);
+CREATE INDEX exp_state_translation_lang ON exp_state_translation USING btree (language_id);
+CREATE TABLE exp_urlalias (
+  action character varying(255) DEFAULT ''::character varying NOT NULL,
+  action_type character varying(32) DEFAULT ''::character varying NOT NULL,
+  alias_redirects integer DEFAULT 1 NOT NULL,
+  id integer DEFAULT 0 NOT NULL,
+  is_alias integer DEFAULT 0 NOT NULL,
+  is_original integer DEFAULT 0 NOT NULL,
+  language_id bigint DEFAULT 0 NOT NULL,
+  link integer DEFAULT 0 NOT NULL,
+  parent integer DEFAULT 0 NOT NULL,
+  text text NOT NULL,
+  text_md5 character varying(32) DEFAULT ''::character varying NOT NULL
+);
+ALTER TABLE ONLY exp_urlalias ADD CONSTRAINT exp_urlalias_pkey PRIMARY KEY (parent, text_md5, language_id);
+CREATE INDEX exp_urlalias_action ON exp_urlalias USING btree (action, is_original);
+CREATE INDEX exp_urlalias_id ON exp_urlalias USING btree (id);
+CREATE INDEX exp_urlalias_lang ON exp_urlalias USING btree (language_id);
