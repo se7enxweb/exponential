@@ -13947,6 +13947,1514 @@
         <source>Rest</source>
         <translation>Mapumziko</translation>
     </message>
+    <message>
+        <source>Acast</source>
+        <translation>Acast</translation>
+    </message>
+    <message>
+        <source>Alltrails</source>
+        <translation>AllTrails</translation>
+    </message>
+    <message>
+        <source>Api video</source>
+        <translation>api.video</translation>
+    </message>
+    <message>
+        <source>Apple music</source>
+        <translation>Apple Music</translation>
+    </message>
+    <message>
+        <source>Apple podcasts</source>
+        <translation>Apple Podcasts</translation>
+    </message>
+    <message>
+        <source>Arcgis</source>
+        <translation>ArcGIS</translation>
+    </message>
+    <message>
+        <source>Storymaps</source>
+        <translation>ArcGIS StoryMaps</translation>
+    </message>
+    <message>
+        <source>Art19</source>
+        <translation>ART19</translation>
+    </message>
+    <message>
+        <source>Asciinema</source>
+        <translation>asciinema</translation>
+    </message>
+    <message>
+        <source>Inline</source>
+        <translation>Ndani ya mstari</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>Pana</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Mraba</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Wima</translation>
+    </message>
+    <message>
+        <source>Audioboom</source>
+        <translation>Audioboom</translation>
+    </message>
+    <message>
+        <source>Audiomack</source>
+        <translation>Audiomack</translation>
+    </message>
+    <message>
+        <source>Audius</source>
+        <translation>Audius</translation>
+    </message>
+    <message>
+        <source>Ausha</source>
+        <translation>Ausha</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>Isiyoegemea</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>Taarifa</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>Hafifu</translation>
+    </message>
+    <message>
+        <source>Bandcamp</source>
+        <translation>Bandcamp</translation>
+    </message>
+    <message>
+        <source>Behance</source>
+        <translation>Behance</translation>
+    </message>
+    <message>
+        <source>Bilibili</source>
+        <translation>Bilibili</translation>
+    </message>
+    <message>
+        <source>Bluesky</source>
+        <translation>Bluesky</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>Dibaji</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>Utangulizi</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>Hitimisho</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>Kiambatisho</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>Shukrani</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>Tabaruku</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Box</translation>
+    </message>
+    <message>
+        <source>Brightcove</source>
+        <translation>Brightcove</translation>
+    </message>
+    <message>
+        <source>Bunny stream</source>
+        <translation>Bunny Stream</translation>
+    </message>
+    <message>
+        <source>Buzzsprout</source>
+        <translation>Buzzsprout</translation>
+    </message>
+    <message>
+        <source>Calameo</source>
+        <translation>Calameo</translation>
+    </message>
+    <message>
+        <source>Canva</source>
+        <translation>Canva</translation>
+    </message>
+    <message>
+        <source>Captivate</source>
+        <translation>Captivate</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>Yenye mpaka</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>Iliyoinuliwa</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>Yenye rangi hafifu</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>Imesasishwa</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>Imebadilishwa jina</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>Ya umma</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>Ya ndani</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>Siri</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>Siri kabisa</translation>
+    </message>
+    <message>
+        <source>Cloudflare stream</source>
+        <translation>Cloudflare Stream</translation>
+    </message>
+    <message>
+        <source>Cloudpano</source>
+        <translation>CloudPano</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>Kusambazwa kwa nafasi sawa</translation>
+    </message>
+    <message>
+        <source>Coda</source>
+        <translation>Coda</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>Ya kawaida</translation>
+    </message>
+    <message>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <source>Shell</source>
+        <translation>Shell</translation>
+    </message>
+    <message>
+        <source>Powershell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <source>Php</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Javascript</source>
+        <translation>JavaScript</translation>
+    </message>
+    <message>
+        <source>Typescript</source>
+        <translation>TypeScript</translation>
+    </message>
+    <message>
+        <source>Json</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Yaml</source>
+        <translation>YAML</translation>
+    </message>
+    <message>
+        <source>Ini</source>
+        <translation>INI</translation>
+    </message>
+    <message>
+        <source>Xml</source>
+        <translation>XML</translation>
+    </message>
+    <message>
+        <source>Html</source>
+        <translation>HTML</translation>
+    </message>
+    <message>
+        <source>Css</source>
+        <translation>CSS</translation>
+    </message>
+    <message>
+        <source>Sql</source>
+        <translation>SQL</translation>
+    </message>
+    <message>
+        <source>Python</source>
+        <translation>Python</translation>
+    </message>
+    <message>
+        <source>Ruby</source>
+        <translation>Ruby</translation>
+    </message>
+    <message>
+        <source>Go</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <source>Rust</source>
+        <translation>Rust</translation>
+    </message>
+    <message>
+        <source>Java</source>
+        <translation>Java</translation>
+    </message>
+    <message>
+        <source>Kotlin</source>
+        <translation>Kotlin</translation>
+    </message>
+    <message>
+        <source>Csharp</source>
+        <translation>C#</translation>
+    </message>
+    <message>
+        <source>Cpp</source>
+        <translation>C++</translation>
+    </message>
+    <message>
+        <source>Swift</source>
+        <translation>Swift</translation>
+    </message>
+    <message>
+        <source>Dockerfile</source>
+        <translation>Dockerfile</translation>
+    </message>
+    <message>
+        <source>Nginx</source>
+        <translation>nginx</translation>
+    </message>
+    <message>
+        <source>Apache</source>
+        <translation>Apache</translation>
+    </message>
+    <message>
+        <source>Diff</source>
+        <translation>Diff</translation>
+    </message>
+    <message>
+        <source>Markdown</source>
+        <translation>Markdown</translation>
+    </message>
+    <message>
+        <source>Twig</source>
+        <translation>Twig</translation>
+    </message>
+    <message>
+        <source>Smarty</source>
+        <translation>Smarty</translation>
+    </message>
+    <message>
+        <source>Codepen</source>
+        <translation>CodePen</translation>
+    </message>
+    <message>
+        <source>Codesandbox</source>
+        <translation>CodeSandbox</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>Kunyooshwa</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>Mbili</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>Tatu</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>Nne</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>Tano</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>Sita</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>Sawa</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>Mwanzo mpana zaidi</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>Mwisho mpana zaidi</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>4</source>
+        <translation>4</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>Imetengenezwa na AI</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>Kwa usaidizi wa AI</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>Imekaguliwa na binadamu</translation>
+    </message>
+    <message>
+        <source>H2</source>
+        <translation>H2</translation>
+    </message>
+    <message>
+        <source>H3</source>
+        <translation>H3</translation>
+    </message>
+    <message>
+        <source>H4</source>
+        <translation>H4</translation>
+    </message>
+    <message>
+        <source>H5</source>
+        <translation>H5</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>Nyembamba</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>Inaendelea kwenye</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>Inaendelea kutoka</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>Urefu wa skrini</translation>
+    </message>
+    <message>
+        <source>Dailymotion</source>
+        <translation>Dailymotion</translation>
+    </message>
+    <message>
+        <source>Deezer</source>
+        <translation>Deezer</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>Moja chini ya nyingine</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>Kando kwa kando</translation>
+    </message>
+    <message>
+        <source>Descript</source>
+        <translation>Descript</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>Kubwa sana</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>Kubwa mno</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>Mistari ya vikato</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>Nukta nukta</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>Maradufu</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>Nene</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>Imepitwa na wakati</translation>
+    </message>
+    <message>
+        <source>Documentcloud</source>
+        <translation>DocumentCloud</translation>
+    </message>
+    <message>
+        <source>Diagrams net</source>
+        <translation>diagrams.net (draw.io)</translation>
+    </message>
+    <message>
+        <source>Edpuzzle</source>
+        <translation>Edpuzzle</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>Almasi</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>Nukta ya nembo</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>Uongo kwa kiasi kikubwa</translation>
+    </message>
+    <message>
+        <source>Felt</source>
+        <translation>Felt</translation>
+    </message>
+    <message>
+        <source>Figma</source>
+        <translation>Figma</translation>
+    </message>
+    <message>
+        <source>Cc0</source>
+        <translation>CC0</translation>
+    </message>
+    <message>
+        <source>Cc by</source>
+        <translation>CC BY</translation>
+    </message>
+    <message>
+        <source>Cc by sa</source>
+        <translation>CC BY-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nd</source>
+        <translation>CC BY-ND</translation>
+    </message>
+    <message>
+        <source>Cc by nc</source>
+        <translation>CC BY-NC</translation>
+    </message>
+    <message>
+        <source>Cc by nc sa</source>
+        <translation>CC BY-NC-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nc nd</source>
+        <translation>CC BY-NC-ND</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>Kikoa cha umma</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>Inalindwa na hakimiliki</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>Ukubwa halisi</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Kushoto</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Kulia</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>Upana kamili</translation>
+    </message>
+    <message>
+        <source>Pdf</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>Sauti</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>Video</translation>
+    </message>
+    <message>
+        <source>Flickr</source>
+        <translation>Flickr</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>Bila serifi</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>Yenye serifi</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>Upana sawa</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>Fonti ya vichwa</translation>
+    </message>
+    <message>
+        <source>Freesound</source>
+        <translation>Freesound</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>Rangi ya uso</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Genially</source>
+        <translation>Genially</translation>
+    </message>
+    <message>
+        <source>Geogebra</source>
+        <translation>GeoGebra</translation>
+    </message>
+    <message>
+        <source>Getty images</source>
+        <translation>Getty Images</translation>
+    </message>
+    <message>
+        <source>Giphy</source>
+        <translation>GIPHY</translation>
+    </message>
+    <message>
+        <source>Google docs</source>
+        <translation>Google Docs</translation>
+    </message>
+    <message>
+        <source>Google drive</source>
+        <translation>Google Drive</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Folda ya Google Drive</translation>
+    </message>
+    <message>
+        <source>Google my maps</source>
+        <translation>Google My Maps</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>Moja</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>Fanya</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>Usifanye</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>Tahadhari</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>Gitaa</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>Besi</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>Ukulele</translation>
+    </message>
+    <message>
+        <source>Gumlet</source>
+        <translation>Gumlet</translation>
+    </message>
+    <message>
+        <source>H5p</source>
+        <translation>H5P</translation>
+    </message>
+    <message>
+        <source>Heyzine</source>
+        <translation>Heyzine</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>Alama ya tiki</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>Radi</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>Moyo</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>Ngao</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>Tufe la dunia</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>Saa</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>Jani</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Gumzo</translation>
+    </message>
+    <message>
+        <source>Iheart</source>
+        <translation>iHeart</translation>
+    </message>
+    <message>
+        <source>Iiif</source>
+        <translation>IIIF</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>Mlalo</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>Wima</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>Zote</translation>
+    </message>
+    <message>
+        <source>5</source>
+        <translation>5</translation>
+    </message>
+    <message>
+        <source>6</source>
+        <translation>6</translation>
+    </message>
+    <message>
+        <source>Masonry</source>
+        <translation>Mpangilio wa matofali</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>Moja kubwa, mbili ndogo</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>Mbili ndogo, moja kubwa</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>Moja kubwa, tatu ndogo</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>Nne sawa</translation>
+    </message>
+    <message>
+        <source>Imgur</source>
+        <translation>Imgur</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>Nukta</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>Mstari wima</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>Mkwaju</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>Kitone</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>Kistari kirefu</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>Bofya</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>Bofya mara mbili</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>Bofya kulia</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>Gusa</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>Bonyeza kwa muda mrefu</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>Telezesha kidole</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>Buruta</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>Sogeza</translation>
+    </message>
+    <message>
+        <source>Instagram</source>
+        <translation>Instagram</translation>
+    </message>
+    <message>
+        <source>Internet archive</source>
+        <translation>Internet Archive</translation>
+    </message>
+    <message>
+        <source>Issuu</source>
+        <translation>Issuu</translation>
+    </message>
+    <message>
+        <source>Jsbin</source>
+        <translation>JS Bin</translation>
+    </message>
+    <message>
+        <source>Jsfiddle</source>
+        <translation>JSFiddle</translation>
+    </message>
+    <message>
+        <source>Jwplayer</source>
+        <translation>JW Player</translation>
+    </message>
+    <message>
+        <source>Kaltura</source>
+        <translation>Kaltura</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kick</translation>
+    </message>
+    <message>
+        <source>Kinescope</source>
+        <translation>Kinescope</translation>
+    </message>
+    <message>
+        <source>Komoot</source>
+        <translation>komoot</translation>
+    </message>
+    <message>
+        <source>Kuula</source>
+        <translation>Kuula</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Kiotomatiki</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>Kushoto kwenda kulia</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>Kulia kwenda kushoto</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>Kwa lugha hii pekee</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>Tafsiri ya mashine</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>Tafsiri iliyopitwa na wakati</translation>
+    </message>
+    <message>
+        <source>Learningapps</source>
+        <translation>LearningApps</translation>
+    </message>
+    <message>
+        <source>Libsyn</source>
+        <translation>Libsyn</translation>
+    </message>
+    <message>
+        <source>Linkedin</source>
+        <translation>LinkedIn</translation>
+    </message>
+    <message>
+        <source>8</source>
+        <translation>8</translation>
+    </message>
+    <message>
+        <source>Loom</source>
+        <translation>Loom</translation>
+    </message>
+    <message>
+        <source>Lucid</source>
+        <translation>Lucid</translation>
+    </message>
+    <message>
+        <source>Luma</source>
+        <translation>Luma</translation>
+    </message>
+    <message>
+        <source>Openstreetmap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Google maps</source>
+        <translation>Google Maps</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>Kwa gari</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>Kwa miguu</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>Kwa baiskeli</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>Kwa usafiri wa umma</translation>
+    </message>
+    <message>
+        <source>Mapillary</source>
+        <translation>Mapillary</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Alama ya msalaba</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>Mshale</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>Jumlisha</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>Toa</translation>
+    </message>
+    <message>
+        <source>Mastodon</source>
+        <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>Matterport</source>
+        <translation>Matterport</translation>
+    </message>
+    <message>
+        <source>Megaphone</source>
+        <translation>Megaphone</translation>
+    </message>
+    <message>
+        <source>Miro</source>
+        <translation>Miro</translation>
+    </message>
+    <message>
+        <source>Mixcloud</source>
+        <translation>Mixcloud</translation>
+    </message>
+    <message>
+        <source>Momento360</source>
+        <translation>Momento360</translation>
+    </message>
+    <message>
+        <source>Mux</source>
+        <translation>Mux</translation>
+    </message>
+    <message>
+        <source>Niconico</source>
+        <translation>Niconico</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>Kisheria</translation>
+    </message>
+    <message>
+        <source>Odysee</source>
+        <translation>Odysee</translation>
+    </message>
+    <message>
+        <source>Ok ru</source>
+        <translation>OK.ru</translation>
+    </message>
+    <message>
+        <source>Omny</source>
+        <translation>Omny Studio</translation>
+    </message>
+    <message>
+        <source>Onedrive</source>
+        <translation>OneDrive</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>Si kwenye uchapishaji</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>Wavuti pekee</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>Barua pepe pekee</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>Uchapishaji pekee</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>Si kwenye barua pepe</translation>
+    </message>
+    <message>
+        <source>P3d</source>
+        <translation>p3d.in</translation>
+    </message>
+    <message>
+        <source>P5js</source>
+        <translation>p5.js</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>Mstari wa kwanza</translation>
+    </message>
+    <message>
+        <source>Peertube</source>
+        <translation>PeerTube</translation>
+    </message>
+    <message>
+        <source>Phet</source>
+        <translation>PhET</translation>
+    </message>
+    <message>
+        <source>Piktochart</source>
+        <translation>Piktochart</translation>
+    </message>
+    <message>
+        <source>Pinterest</source>
+        <translation>Pinterest</translation>
+    </message>
+    <message>
+        <source>Pitch</source>
+        <translation>Pitch</translation>
+    </message>
+    <message>
+        <source>Pixelfed</source>
+        <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Podbean</source>
+        <translation>Podbean</translation>
+    </message>
+    <message>
+        <source>Polycam</source>
+        <translation>Polycam</translation>
+    </message>
+    <message>
+        <source>Prezi</source>
+        <translation>Prezi</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>Faida</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>Hasara</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>Unaenda sawa</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>Uko hatarini</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>Umetoka kwenye mpango</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>Kupanda</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>Kushuka</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>Nane</translation>
+    </message>
+    <message>
+        <source>Redcircle</source>
+        <translation>RedCircle</translation>
+    </message>
+    <message>
+        <source>Reddit</source>
+        <translation>Reddit</translation>
+    </message>
+    <message>
+        <source>Replit</source>
+        <translation>Replit</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>Lazima</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>Inapaswa</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>Inaweza</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>Skrini ndogo pekee</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>Skrini kubwa pekee</translation>
+    </message>
+    <message>
+        <source>Ridewithgps</source>
+        <translation>Ride with GPS</translation>
+    </message>
+    <message>
+        <source>Roundme</source>
+        <translation>Roundme</translation>
+    </message>
+    <message>
+        <source>Rss com</source>
+        <translation>RSS.com</translation>
+    </message>
+    <message>
+        <source>Rumble</source>
+        <translation>Rumble</translation>
+    </message>
+    <message>
+        <source>Rutube</source>
+        <translation>Rutube</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>Ilani</translation>
+    </message>
+    <message>
+        <source>Scratch</source>
+        <translation>Scratch</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>Kivinjari</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>Simu</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>Kompyuta kibao</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>Kompyuta ya mkononi</translation>
+    </message>
+    <message>
+        <source>Scribd</source>
+        <translation>Scribd</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>Kuonekana polepole</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>Kuinuka</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>Nyota tatu</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>Nyota tatu katika pembetatu</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>Pambo la majani</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>Koma</translation>
+    </message>
+    <message>
+        <source>Shadertoy</source>
+        <translation>Shadertoy</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>Wimbi</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>Mteremko</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Mkunjo</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>Zigizaga</translation>
+    </message>
+    <message>
+        <source>Simplecast</source>
+        <translation>Simplecast</translation>
+    </message>
+    <message>
+        <source>Sketchfab</source>
+        <translation>Sketchfab</translation>
+    </message>
+    <message>
+        <source>Slideshare</source>
+        <translation>SlideShare</translation>
+    </message>
+    <message>
+        <source>Soundcloud</source>
+        <translation>SoundCloud</translation>
+    </message>
+    <message>
+        <source>Speakerdeck</source>
+        <translation>Speaker Deck</translation>
+    </message>
+    <message>
+        <source>Spline</source>
+        <translation>Spline</translation>
+    </message>
+    <message>
+        <source>Spotify</source>
+        <translation>Spotify</translation>
+    </message>
+    <message>
+        <source>Spreaker</source>
+        <translation>Spreaker</translation>
+    </message>
+    <message>
+        <source>Sproutvideo</source>
+        <translation>SproutVideo</translation>
+    </message>
+    <message>
+        <source>Stackblitz</source>
+        <translation>StackBlitz</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Haijulikani</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Hayupo</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>Ana shughuli</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>Nje ya mtandao</translation>
+    </message>
+    <message>
+        <source>Streamable</source>
+        <translation>Streamable</translation>
+    </message>
+    <message>
+        <source>Streamyard</source>
+        <translation>StreamYard</translation>
+    </message>
+    <message>
+        <source>Sway</source>
+        <translation>Sway</translation>
+    </message>
+    <message>
+        <source>Synthesia</source>
+        <translation>Synthesia</translation>
+    </message>
+    <message>
+        <source>Ted</source>
+        <translation>TED</translation>
+    </message>
+    <message>
+        <source>Tella</source>
+        <translation>Tella</translation>
+    </message>
+    <message>
+        <source>Tenor</source>
+        <translation>Tenor</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>Imeingizwa</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>Imefutwa</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>Herufi kubwa</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>Herufi ndogo</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>Upana sawa</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>Bila serifi</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>Tarakimu za upana sawa</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>Lema</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>Korolari</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>Pendekezo</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>Dhana isiyothibitishwa</translation>
+    </message>
+    <message>
+        <source>Thinglink</source>
+        <translation>ThingLink</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation>Threads</translation>
+    </message>
+    <message>
+        <source>Tidal</source>
+        <translation>TIDAL</translation>
+    </message>
+    <message>
+        <source>Tiktok</source>
+        <translation>TikTok</translation>
+    </message>
+    <message>
+        <source>Tinkercad</source>
+        <translation>Tinkercad</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>Alama ya biashara (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>Alama ya biashara iliyosajiliwa</translation>
+    </message>
+    <message>
+        <source>Transistor</source>
+        <translation>Transistor</translation>
+    </message>
+    <message>
+        <source>Trinket</source>
+        <translation>Trinket</translation>
+    </message>
+    <message>
+        <source>Tunein</source>
+        <translation>TuneIn</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Idhaa ya Twitch</translation>
+    </message>
+    <message>
+        <source>Umap</source>
+        <translation>uMap</translation>
+    </message>
+    <message>
+        <source>Vectary</source>
+        <translation>Vectary</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>Haipendekezwi tena</translation>
+    </message>
+    <message>
+        <source>Videopress</source>
+        <translation>VideoPress</translation>
+    </message>
+    <message>
+        <source>Vidyard</source>
+        <translation>Vidyard</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Tukio la Vimeo</translation>
+    </message>
+    <message>
+        <source>7</source>
+        <translation>7</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>12</source>
+        <translation>12</translation>
+    </message>
+    <message>
+        <source>33</source>
+        <translation>33</translation>
+    </message>
+    <message>
+        <source>45</source>
+        <translation>45</translation>
+    </message>
+    <message>
+        <source>78</source>
+        <translation>78</translation>
+    </message>
+    <message>
+        <source>Visme</source>
+        <translation>Visme</translation>
+    </message>
+    <message>
+        <source>Vk video</source>
+        <translation>VK Video</translation>
+    </message>
+    <message>
+        <source>Vocaroo</source>
+        <translation>Vocaroo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>Sampuli</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>Batili</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>Upepo</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>Halijoto</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>Mawingu</translation>
+    </message>
+    <message>
+        <source>Whimsical</source>
+        <translation>Whimsical</translation>
+    </message>
+    <message>
+        <source>Wikiloc</source>
+        <translation>Wikiloc</translation>
+    </message>
+    <message>
+        <source>Wikimedia commons</source>
+        <translation>Wikimedia Commons</translation>
+    </message>
+    <message>
+        <source>Wistia</source>
+        <translation>Wistia</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>Orodha ya kucheza ya YouTube</translation>
+    </message>
+    <message>
+        <source>Yumpu</source>
+        <translation>Yumpu</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>

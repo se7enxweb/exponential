@@ -4248,7 +4248,9 @@
         "Street View": "product name",
         "Microsoft Sway": "product name",
         "Capo %n": "Capo is spelled the same in Swahili",
-        "pp": "pp is spelled the same in Swahili"
+        "pp": "pp is spelled the same in Swahili",
+        "Video": "spelled the same in Swahili (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Swahili (an option of the custom tag library)"
     },
     "swe-SE": {
         "Cookie": "Swedish uses the word cookie for a browser cookie (Svenska datatermgruppen accepts it); the catalogue writes Cookienamn",
@@ -6356,7 +6358,12 @@
         "Lemma": "Lemma is spelled the same in Maltese",
         "%minutes min": "min is the unit symbol",
         "pp": "pp is spelled the same in Maltese",
-        "Uptime": "Uptime is spelled the same in Maltese"
+        "Uptime": "Uptime is spelled the same in Maltese",
+        "Ukulele": "spelled the same in Maltese (an option of the custom tag library)",
+        "Plus": "spelled the same in Maltese (an option of the custom tag library)",
+        "Minus": "spelled the same in Maltese (an option of the custom tag library)",
+        "Laptop": "spelled the same in Maltese (an option of the custom tag library)",
+        "Offline": "spelled the same in Maltese (an option of the custom tag library)"
     },
     "ron-RO": {
         "Cookie": "Romanian uses the loanword cookie (Numele cookie-ului)",
@@ -8686,7 +8693,12 @@
         "Lemma": "Lemma is spelled the same in Afrikaans",
         "%minutes min": "min is the unit symbol",
         "pp": "pp is spelled the same in Afrikaans",
-        "%1 per %2 %3": "per is spelled the same in Afrikaans"
+        "%1 per %2 %3": "per is spelled the same in Afrikaans",
+        "Video": "spelled the same in Afrikaans (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Afrikaans (an option of the custom tag library)",
+        "Plus": "spelled the same in Afrikaans (an option of the custom tag library)",
+        "Minus": "spelled the same in Afrikaans (an option of the custom tag library)",
+        "Wind": "spelled the same in Afrikaans (an option of the custom tag library)"
     },
     "ben-BD": {
         "#level1 - #level2": "template code",
@@ -12958,7 +12970,12 @@
         "Median": "Median is spelled the same in Javanese",
         "Lemma": "Lemma is spelled the same in Javanese",
         "pp": "pp is spelled the same in Javanese",
-        "Uptime": "Uptime is spelled the same in Javanese"
+        "Uptime": "Uptime is spelled the same in Javanese",
+        "Audio": "spelled the same in Javanese (an option of the custom tag library)",
+        "Video": "spelled the same in Javanese (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Javanese (an option of the custom tag library)",
+        "Laptop": "spelled the same in Javanese (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Javanese (an option of the custom tag library)"
     },
     "sun-ID": {
         "Minify": "technical term kept in English",
@@ -20360,7 +20377,11 @@
         "Capo %n": "Capo is spelled the same in Scottish Gaelic",
         "Eco": "Eco is spelled the same in Scottish Gaelic",
         "Brand": "Brand is spelled the same in Scottish Gaelic",
-        "Corollary": "Corollary is spelled the same in Scottish Gaelic"
+        "Corollary": "Corollary is spelled the same in Scottish Gaelic",
+        "Video": "spelled the same in Scottish Gaelic (an option of the custom tag library)",
+        "Plus": "spelled the same in Scottish Gaelic (an option of the custom tag library)",
+        "Minus": "spelled the same in Scottish Gaelic (an option of the custom tag library)",
+        "Laptop": "spelled the same in Scottish Gaelic (an option of the custom tag library)"
     },
     "mri-NZ": {
         "ID %id": "acronym ID plus placeholder",
@@ -21166,7 +21187,18 @@
         "Lemma": "Lemma is spelled the same in Filipino",
         "%minutes min": "min is the unit symbol",
         "pp": "pp is spelled the same in Filipino",
-        "Uptime": "Uptime is spelled the same in Filipino"
+        "Uptime": "Uptime is spelled the same in Filipino",
+        "Neutral": "spelled the same in Filipino (an option of the custom tag library)",
+        "Audio": "spelled the same in Filipino (an option of the custom tag library)",
+        "Video": "spelled the same in Filipino (an option of the custom tag library)",
+        "Bass": "spelled the same in Filipino (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Filipino (an option of the custom tag library)",
+        "Bullet": "spelled the same in Filipino (an option of the custom tag library)",
+        "Plus": "spelled the same in Filipino (an option of the custom tag library)",
+        "Minus": "spelled the same in Filipino (an option of the custom tag library)",
+        "Legal": "spelled the same in Filipino (an option of the custom tag library)",
+        "Laptop": "spelled the same in Filipino (an option of the custom tag library)",
+        "Offline": "spelled the same in Filipino (an option of the custom tag library)"
     },
     "che-RU": {
         "ID %id": "acronym and placeholder",
@@ -21670,7 +21702,12 @@
         "vs.": "vs. is spelled the same in Uzbek",
         "Bestseller": "Bestseller is spelled the same in Uzbek",
         "Material: %1": "Material is spelled the same in Uzbek",
-        "Lemma": "Lemma is spelled the same in Uzbek"
+        "Lemma": "Lemma is spelled the same in Uzbek",
+        "Audio": "spelled the same in Uzbek (an option of the custom tag library)",
+        "Video": "spelled the same in Uzbek (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Uzbek (an option of the custom tag library)",
+        "Minus": "spelled the same in Uzbek (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Uzbek (an option of the custom tag library)"
     },
     "mya-MM": {
         "ID %id": "acronym ID with placeholder",
@@ -22973,7 +23010,11 @@
         "Risk": "Risk is spelled the same in Azerbaijani",
         "Median": "Median is spelled the same in Azerbaijani",
         "Material: %1": "Material is spelled the same in Azerbaijani",
-        "Lemma": "Lemma is spelled the same in Azerbaijani"
+        "Lemma": "Lemma is spelled the same in Azerbaijani",
+        "Audio": "spelled the same in Azerbaijani (an option of the custom tag library)",
+        "Video": "spelled the same in Azerbaijani (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Azerbaijani (an option of the custom tag library)",
+        "Minus": "spelled the same in Azerbaijani (an option of the custom tag library)"
     },
     "sin-LK": {
         "GitHub Actions workflow": "product name kept",
@@ -26239,7 +26280,8 @@
         "Sesame": "Sesame is spelled the same in Welsh",
         "Cast": "Cast is spelled the same in Welsh",
         "Person": "Person is spelled the same in Welsh",
-        "pp": "pp is spelled the same in Welsh"
+        "pp": "pp is spelled the same in Welsh",
+        "Dot": "spelled the same in Welsh (an option of the custom tag library)"
     },
     "mkd-MK": {
         "ID %id": "acronym ID with placeholder",
@@ -26624,7 +26666,17 @@
         "Material: %1": "Material is spelled the same in Luxembourgish",
         "Lemma": "Lemma is spelled the same in Luxembourgish",
         "Proposition": "Proposition is spelled the same in Luxembourgish",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Neutral": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Audio": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Video": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Bass": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Horizontal": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Plus": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Minus": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Laptop": "spelled the same in Luxembourgish (an option of the custom tag library)",
+        "Offline": "spelled the same in Luxembourgish (an option of the custom tag library)"
     },
     "run-BI": {
         "GitHub Actions workflow": "product name kept",
@@ -28203,7 +28255,10 @@
         "vs.": "vs. is spelled the same in Asturian",
         "Material: %1": "Material is spelled the same in Asturian",
         "%minutes min": "min is the unit symbol",
-        "pp": "pp is spelled the same in Asturian"
+        "pp": "pp is spelled the same in Asturian",
+        "Horizontal": "spelled the same in Asturian (an option of the custom tag library)",
+        "Vertical": "spelled the same in Asturian (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Asturian (an option of the custom tag library)"
     },
     "bre-FR": {
         "ID %id": "acronym and placeholder",
@@ -28340,7 +28395,9 @@
         "Gluten": "Gluten is spelled the same in Breton",
         "min": "min is spelled the same in Breton",
         "Match": "Match is spelled the same in Breton",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Video": "spelled the same in Breton (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Breton (an option of the custom tag library)"
     },
     "oci-FR": {
         "Cookie": "Occitan software UIs use cookie as the established term (Nom del cookie)",
@@ -28605,7 +28662,10 @@
         "Material: %1": "Material is spelled the same in Occitan",
         "%minutes min": "min is the unit symbol",
         "pp": "pp is spelled the same in Occitan",
-        "%1 per %2 %3": "per is spelled the same in Occitan"
+        "%1 per %2 %3": "per is spelled the same in Occitan",
+        "Conclusion": "spelled the same in Occitan (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Occitan (an option of the custom tag library)",
+        "Vertical": "spelled the same in Occitan (an option of the custom tag library)"
     },
     "bam-ML": {
         "OK": "OK button label",
@@ -29486,7 +29546,19 @@
         "Lemma": "Lemma is spelled the same in Romansh",
         "%minutes min": "min is the unit symbol",
         "pp": "pp is spelled the same in Romansh",
-        "%1 per %2 %3": "per is spelled the same in Romansh"
+        "%1 per %2 %3": "per is spelled the same in Romansh",
+        "Neutral": "spelled the same in Romansh (an option of the custom tag library)",
+        "Audio": "spelled the same in Romansh (an option of the custom tag library)",
+        "Video": "spelled the same in Romansh (an option of the custom tag library)",
+        "Bass": "spelled the same in Romansh (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Romansh (an option of the custom tag library)",
+        "Vertical": "spelled the same in Romansh (an option of the custom tag library)",
+        "Plus": "spelled the same in Romansh (an option of the custom tag library)",
+        "Minus": "spelled the same in Romansh (an option of the custom tag library)",
+        "Pro": "spelled the same in Romansh (an option of the custom tag library)",
+        "Laptop": "spelled the same in Romansh (an option of the custom tag library)",
+        "Comma": "spelled the same in Romansh (an option of the custom tag library)",
+        "Offline": "spelled the same in Romansh (an option of the custom tag library)"
     },
     "hsb-DE": {
         "GitHub Actions workflow": "the name of the GitHub product, kept in English",
@@ -29903,7 +29975,11 @@
         "Lemma": "Lemma is spelled the same in Western Frisian",
         "%minutes min": "min is the unit symbol",
         "pp": "pp is spelled the same in Western Frisian",
-        "%1 per %2 %3": "per is spelled the same in Western Frisian"
+        "%1 per %2 %3": "per is spelled the same in Western Frisian",
+        "Audio": "spelled the same in Frisian (an option of the custom tag library)",
+        "Plus": "spelled the same in Frisian (an option of the custom tag library)",
+        "Laptop": "spelled the same in Frisian (an option of the custom tag library)",
+        "Offline": "spelled the same in Frisian (an option of the custom tag library)"
     },
     "fao-FO": {
         "Cookie": "Faroese uses the English loanword \"cookie\" for browser cookies; no established native term",
@@ -30037,7 +30113,10 @@
         "Capo %n": "Capo is spelled the same in Faroese",
         "Gluten": "Gluten is spelled the same in Faroese",
         "min": "min is spelled the same in Faroese",
-        "Drag": "Drag is spelled the same in Faroese"
+        "Drag": "Drag is spelled the same in Faroese",
+        "Video": "spelled the same in Faroese (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Faroese (an option of the custom tag library)",
+        "Minus": "spelled the same in Faroese (an option of the custom tag library)"
     },
     "sme-NO": {
         "GitHub Actions workflow": "product name kept",
@@ -30289,7 +30368,8 @@
         "Sic": "the Latin word, used the same way",
         "Street View": "product name",
         "Microsoft Sway": "product name",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Video": "spelled the same in Esperanto (an option of the custom tag library)"
     },
     "kab-DZ": {
         "ID %id": "acronym ID with placeholder",

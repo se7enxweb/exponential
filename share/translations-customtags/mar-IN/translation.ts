@@ -13947,6 +13947,1530 @@
         <source>Rest</source>
         <translation>विश्रांती</translation>
     </message>
+    <message>
+        <source>Acast</source>
+        <translation>Acast</translation>
+    </message>
+    <message>
+        <source>Alltrails</source>
+        <translation>AllTrails</translation>
+    </message>
+    <message>
+        <source>Api video</source>
+        <translation>api.video</translation>
+    </message>
+    <message>
+        <source>Apple music</source>
+        <translation>Apple Music</translation>
+    </message>
+    <message>
+        <source>Apple podcasts</source>
+        <translation>Apple Podcasts</translation>
+    </message>
+    <message>
+        <source>Arcgis</source>
+        <translation>ArcGIS</translation>
+    </message>
+    <message>
+        <source>Storymaps</source>
+        <translation>ArcGIS StoryMaps</translation>
+    </message>
+    <message>
+        <source>Art19</source>
+        <translation>ART19</translation>
+    </message>
+    <message>
+        <source>Asciinema</source>
+        <translation>asciinema</translation>
+    </message>
+    <message>
+        <source>Inline</source>
+        <translation>ओळीत</translation>
+    </message>
+    <message>
+        <source>Wide</source>
+        <translation>रुंद</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>चौरस</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>पोर्ट्रेट</translation>
+    </message>
+    <message>
+        <source>Audioboom</source>
+        <translation>Audioboom</translation>
+    </message>
+    <message>
+        <source>Audiomack</source>
+        <translation>Audiomack</translation>
+    </message>
+    <message>
+        <source>Audius</source>
+        <translation>Audius</translation>
+    </message>
+    <message>
+        <source>Ausha</source>
+        <translation>Ausha</translation>
+    </message>
+    <message>
+        <source>Neutral</source>
+        <translation>तटस्थ</translation>
+    </message>
+    <message>
+        <source>Info</source>
+        <translation>माहिती</translation>
+    </message>
+    <message>
+        <source>Soft</source>
+        <translation>सौम्य</translation>
+    </message>
+    <message>
+        <source>Bandcamp</source>
+        <translation>Bandcamp</translation>
+    </message>
+    <message>
+        <source>Behance</source>
+        <translation>Behance</translation>
+    </message>
+    <message>
+        <source>Bilibili</source>
+        <translation>Bilibili</translation>
+    </message>
+    <message>
+        <source>Bluesky</source>
+        <translation>Bluesky</translation>
+    </message>
+    <message>
+        <source>Preface</source>
+        <translation>प्रस्तावना</translation>
+    </message>
+    <message>
+        <source>Foreword</source>
+        <translation>प्राक्कथन</translation>
+    </message>
+    <message>
+        <source>Introduction</source>
+        <translation>परिचय</translation>
+    </message>
+    <message>
+        <source>Epilogue</source>
+        <translation>उपसंहार</translation>
+    </message>
+    <message>
+        <source>Conclusion</source>
+        <translation>निष्कर्ष</translation>
+    </message>
+    <message>
+        <source>Appendix</source>
+        <translation>परिशिष्ट</translation>
+    </message>
+    <message>
+        <source>Acknowledgments</source>
+        <translation>ऋणनिर्देश</translation>
+    </message>
+    <message>
+        <source>Dedication</source>
+        <translation>अर्पणपत्रिका</translation>
+    </message>
+    <message>
+        <source>Box</source>
+        <translation>Box</translation>
+    </message>
+    <message>
+        <source>Brightcove</source>
+        <translation>Brightcove</translation>
+    </message>
+    <message>
+        <source>Bunny stream</source>
+        <translation>Bunny Stream</translation>
+    </message>
+    <message>
+        <source>Buzzsprout</source>
+        <translation>Buzzsprout</translation>
+    </message>
+    <message>
+        <source>Calameo</source>
+        <translation>Calameo</translation>
+    </message>
+    <message>
+        <source>Canva</source>
+        <translation>Canva</translation>
+    </message>
+    <message>
+        <source>Captivate</source>
+        <translation>Captivate</translation>
+    </message>
+    <message>
+        <source>Bordered</source>
+        <translation>किनारीसह</translation>
+    </message>
+    <message>
+        <source>Raised</source>
+        <translation>उठावदार</translation>
+    </message>
+    <message>
+        <source>Tinted</source>
+        <translation>हलक्या रंगाचे</translation>
+    </message>
+    <message>
+        <source>Updated</source>
+        <translation>अद्यतनित</translation>
+    </message>
+    <message>
+        <source>Renamed</source>
+        <translation>नाव बदलले</translation>
+    </message>
+    <message>
+        <source>Public</source>
+        <translation>सार्वजनिक</translation>
+    </message>
+    <message>
+        <source>Internal</source>
+        <translation>अंतर्गत</translation>
+    </message>
+    <message>
+        <source>Confidential</source>
+        <translation>गोपनीय</translation>
+    </message>
+    <message>
+        <source>Strictly confidential</source>
+        <translation>अत्यंत गोपनीय</translation>
+    </message>
+    <message>
+        <source>Cloudflare stream</source>
+        <translation>Cloudflare Stream</translation>
+    </message>
+    <message>
+        <source>Cloudpano</source>
+        <translation>CloudPano</translation>
+    </message>
+    <message>
+        <source>Between</source>
+        <translation>मध्ये समान अंतर</translation>
+    </message>
+    <message>
+        <source>Coda</source>
+        <translation>Coda</translation>
+    </message>
+    <message>
+        <source>Plain</source>
+        <translation>साधे</translation>
+    </message>
+    <message>
+        <source>Bash</source>
+        <translation>Bash</translation>
+    </message>
+    <message>
+        <source>Shell</source>
+        <translation>Shell</translation>
+    </message>
+    <message>
+        <source>Powershell</source>
+        <translation>PowerShell</translation>
+    </message>
+    <message>
+        <source>Php</source>
+        <translation>PHP</translation>
+    </message>
+    <message>
+        <source>Javascript</source>
+        <translation>JavaScript</translation>
+    </message>
+    <message>
+        <source>Typescript</source>
+        <translation>TypeScript</translation>
+    </message>
+    <message>
+        <source>Json</source>
+        <translation>JSON</translation>
+    </message>
+    <message>
+        <source>Yaml</source>
+        <translation>YAML</translation>
+    </message>
+    <message>
+        <source>Ini</source>
+        <translation>INI</translation>
+    </message>
+    <message>
+        <source>Xml</source>
+        <translation>XML</translation>
+    </message>
+    <message>
+        <source>Html</source>
+        <translation>HTML</translation>
+    </message>
+    <message>
+        <source>Css</source>
+        <translation>CSS</translation>
+    </message>
+    <message>
+        <source>Sql</source>
+        <translation>SQL</translation>
+    </message>
+    <message>
+        <source>Python</source>
+        <translation>Python</translation>
+    </message>
+    <message>
+        <source>Ruby</source>
+        <translation>Ruby</translation>
+    </message>
+    <message>
+        <source>Go</source>
+        <translation>Go</translation>
+    </message>
+    <message>
+        <source>Rust</source>
+        <translation>Rust</translation>
+    </message>
+    <message>
+        <source>Java</source>
+        <translation>Java</translation>
+    </message>
+    <message>
+        <source>Kotlin</source>
+        <translation>Kotlin</translation>
+    </message>
+    <message>
+        <source>Csharp</source>
+        <translation>C#</translation>
+    </message>
+    <message>
+        <source>Cpp</source>
+        <translation>C++</translation>
+    </message>
+    <message>
+        <source>Swift</source>
+        <translation>Swift</translation>
+    </message>
+    <message>
+        <source>Dockerfile</source>
+        <translation>Dockerfile</translation>
+    </message>
+    <message>
+        <source>Nginx</source>
+        <translation>nginx</translation>
+    </message>
+    <message>
+        <source>Apache</source>
+        <translation>Apache</translation>
+    </message>
+    <message>
+        <source>Diff</source>
+        <translation>Diff</translation>
+    </message>
+    <message>
+        <source>Markdown</source>
+        <translation>Markdown</translation>
+    </message>
+    <message>
+        <source>Twig</source>
+        <translation>Twig</translation>
+    </message>
+    <message>
+        <source>Smarty</source>
+        <translation>Smarty</translation>
+    </message>
+    <message>
+        <source>Codepen</source>
+        <translation>CodePen</translation>
+    </message>
+    <message>
+        <source>Codesandbox</source>
+        <translation>CodeSandbox</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <translation>ताणलेले</translation>
+    </message>
+    <message>
+        <source>Two</source>
+        <translation>दोन</translation>
+    </message>
+    <message>
+        <source>Three</source>
+        <translation>तीन</translation>
+    </message>
+    <message>
+        <source>Four</source>
+        <translation>चार</translation>
+    </message>
+    <message>
+        <source>Five</source>
+        <translation>पाच</translation>
+    </message>
+    <message>
+        <source>Six</source>
+        <translation>सहा</translation>
+    </message>
+    <message>
+        <source>Equal</source>
+        <translation>समान</translation>
+    </message>
+    <message>
+        <source>Wide start</source>
+        <translation>सुरुवात अधिक रुंद</translation>
+    </message>
+    <message>
+        <source>Wide end</source>
+        <translation>शेवट अधिक रुंद</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>4</source>
+        <translation>4</translation>
+    </message>
+    <message>
+        <source>Ai generated</source>
+        <translation>AI ने तयार केलेले</translation>
+    </message>
+    <message>
+        <source>Ai assisted</source>
+        <translation>AI च्या साहाय्याने</translation>
+    </message>
+    <message>
+        <source>Human reviewed</source>
+        <translation>मानवाने तपासलेले</translation>
+    </message>
+    <message>
+        <source>H2</source>
+        <translation>H2</translation>
+    </message>
+    <message>
+        <source>H3</source>
+        <translation>H3</translation>
+    </message>
+    <message>
+        <source>H4</source>
+        <translation>H4</translation>
+    </message>
+    <message>
+        <source>H5</source>
+        <translation>H5</translation>
+    </message>
+    <message>
+        <source>Narrow</source>
+        <translation>अरुंद</translation>
+    </message>
+    <message>
+        <source>Continued on</source>
+        <translation>पुढे चालू</translation>
+    </message>
+    <message>
+        <source>Continued from</source>
+        <translation>येथून पुढे चालू</translation>
+    </message>
+    <message>
+        <source>Screen</source>
+        <translation>स्क्रीनची उंची</translation>
+    </message>
+    <message>
+        <source>Dailymotion</source>
+        <translation>Dailymotion</translation>
+    </message>
+    <message>
+        <source>Deezer</source>
+        <translation>Deezer</translation>
+    </message>
+    <message>
+        <source>Stacked</source>
+        <translation>एकाखाली एक</translation>
+    </message>
+    <message>
+        <source>Side by side</source>
+        <translation>शेजारी शेजारी</translation>
+    </message>
+    <message>
+        <source>Descript</source>
+        <translation>Descript</translation>
+    </message>
+    <message>
+        <source>Xlarge</source>
+        <translation>खूप मोठा</translation>
+    </message>
+    <message>
+        <source>Huge</source>
+        <translation>प्रचंड</translation>
+    </message>
+    <message>
+        <source>Dashed</source>
+        <translation>तुटक रेषा</translation>
+    </message>
+    <message>
+        <source>Dotted</source>
+        <translation>ठिपक्यांची रेषा</translation>
+    </message>
+    <message>
+        <source>Double</source>
+        <translation>दुहेरी</translation>
+    </message>
+    <message>
+        <source>Thick</source>
+        <translation>जाड</translation>
+    </message>
+    <message>
+        <source>Obsolete</source>
+        <translation>कालबाह्य</translation>
+    </message>
+    <message>
+        <source>Documentcloud</source>
+        <translation>DocumentCloud</translation>
+    </message>
+    <message>
+        <source>Diagrams net</source>
+        <translation>diagrams.net (draw.io)</translation>
+    </message>
+    <message>
+        <source>Edpuzzle</source>
+        <translation>Edpuzzle</translation>
+    </message>
+    <message>
+        <source>Diamond</source>
+        <translation>समभुज चौकोन</translation>
+    </message>
+    <message>
+        <source>Logo dot</source>
+        <translation>लोगोचा ठिपका</translation>
+    </message>
+    <message>
+        <source>Mostly false</source>
+        <translation>बहुतांश खोटे</translation>
+    </message>
+    <message>
+        <source>Felt</source>
+        <translation>Felt</translation>
+    </message>
+    <message>
+        <source>Figma</source>
+        <translation>Figma</translation>
+    </message>
+    <message>
+        <source>Cc0</source>
+        <translation>CC0</translation>
+    </message>
+    <message>
+        <source>Cc by</source>
+        <translation>CC BY</translation>
+    </message>
+    <message>
+        <source>Cc by sa</source>
+        <translation>CC BY-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nd</source>
+        <translation>CC BY-ND</translation>
+    </message>
+    <message>
+        <source>Cc by nc</source>
+        <translation>CC BY-NC</translation>
+    </message>
+    <message>
+        <source>Cc by nc sa</source>
+        <translation>CC BY-NC-SA</translation>
+    </message>
+    <message>
+        <source>Cc by nc nd</source>
+        <translation>CC BY-NC-ND</translation>
+    </message>
+    <message>
+        <source>Public domain</source>
+        <translation>सार्वजनिक क्षेत्र</translation>
+    </message>
+    <message>
+        <source>Copyright</source>
+        <translation>कॉपीराइटने संरक्षित</translation>
+    </message>
+    <message>
+        <source>Original</source>
+        <translation>मूळ आकार</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>डावीकडे</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>उजवीकडे</translation>
+    </message>
+    <message>
+        <source>Full</source>
+        <translation>पूर्ण रुंदी</translation>
+    </message>
+    <message>
+        <source>Pdf</source>
+        <translation>PDF</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <translation>ऑडिओ</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <translation>व्हिडिओ</translation>
+    </message>
+    <message>
+        <source>Flickr</source>
+        <translation>Flickr</translation>
+    </message>
+    <message>
+        <source>Sans</source>
+        <translation>सेरिफविरहित</translation>
+    </message>
+    <message>
+        <source>Serif</source>
+        <translation>सेरिफ</translation>
+    </message>
+    <message>
+        <source>Mono</source>
+        <translation>मोनोस्पेस</translation>
+    </message>
+    <message>
+        <source>Display</source>
+        <translation>शीर्षक फॉन्ट</translation>
+    </message>
+    <message>
+        <source>Freesound</source>
+        <translation>Freesound</translation>
+    </message>
+    <message>
+        <source>Surface</source>
+        <translation>पृष्ठभागाचा रंग</translation>
+    </message>
+    <message>
+        <source>Gamma</source>
+        <translation>Gamma</translation>
+    </message>
+    <message>
+        <source>Genially</source>
+        <translation>Genially</translation>
+    </message>
+    <message>
+        <source>Geogebra</source>
+        <translation>GeoGebra</translation>
+    </message>
+    <message>
+        <source>Getty images</source>
+        <translation>Getty Images</translation>
+    </message>
+    <message>
+        <source>Giphy</source>
+        <translation>GIPHY</translation>
+    </message>
+    <message>
+        <source>Google docs</source>
+        <translation>Google Docs</translation>
+    </message>
+    <message>
+        <source>Google drive</source>
+        <translation>Google Drive</translation>
+    </message>
+    <message>
+        <source>Google drive folder</source>
+        <translation>Google Drive फोल्डर</translation>
+    </message>
+    <message>
+        <source>Google my maps</source>
+        <translation>Google My Maps</translation>
+    </message>
+    <message>
+        <source>Google slides</source>
+        <translation>Google Slides</translation>
+    </message>
+    <message>
+        <source>One</source>
+        <translation>एक</translation>
+    </message>
+    <message>
+        <source>Do</source>
+        <translation>करा</translation>
+    </message>
+    <message>
+        <source>Dont</source>
+        <translation>करू नका</translation>
+    </message>
+    <message>
+        <source>Caution</source>
+        <translation>सावधान</translation>
+    </message>
+    <message>
+        <source>Guitar</source>
+        <translation>गिटार</translation>
+    </message>
+    <message>
+        <source>Bass</source>
+        <translation>बास</translation>
+    </message>
+    <message>
+        <source>Ukulele</source>
+        <translation>युकुलेले</translation>
+    </message>
+    <message>
+        <source>Gumlet</source>
+        <translation>Gumlet</translation>
+    </message>
+    <message>
+        <source>H5p</source>
+        <translation>H5P</translation>
+    </message>
+    <message>
+        <source>Heyzine</source>
+        <translation>Heyzine</translation>
+    </message>
+    <message>
+        <source>Check</source>
+        <translation>बरोबरची खूण</translation>
+    </message>
+    <message>
+        <source>Bolt</source>
+        <translation>वीज</translation>
+    </message>
+    <message>
+        <source>Heart</source>
+        <translation>हृदय</translation>
+    </message>
+    <message>
+        <source>Shield</source>
+        <translation>ढाल</translation>
+    </message>
+    <message>
+        <source>Globe</source>
+        <translation>पृथ्वीगोल</translation>
+    </message>
+    <message>
+        <source>Clock</source>
+        <translation>घड्याळ</translation>
+    </message>
+    <message>
+        <source>Leaf</source>
+        <translation>पान</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>चॅट</translation>
+    </message>
+    <message>
+        <source>Iheart</source>
+        <translation>iHeart</translation>
+    </message>
+    <message>
+        <source>Iiif</source>
+        <translation>IIIF</translation>
+    </message>
+    <message>
+        <source>Horizontal</source>
+        <translation>आडवे</translation>
+    </message>
+    <message>
+        <source>Vertical</source>
+        <translation>उभे</translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation>सर्व</translation>
+    </message>
+    <message>
+        <source>5</source>
+        <translation>5</translation>
+    </message>
+    <message>
+        <source>6</source>
+        <translation>6</translation>
+    </message>
+    <message>
+        <source>Masonry</source>
+        <translation>मेसनरी</translation>
+    </message>
+    <message>
+        <source>Justified</source>
+        <translation>दोन्ही बाजूंनी समान ओळी</translation>
+    </message>
+    <message>
+        <source>One two</source>
+        <translation>एक मोठे, दोन लहान</translation>
+    </message>
+    <message>
+        <source>Two one</source>
+        <translation>दोन लहान, एक मोठे</translation>
+    </message>
+    <message>
+        <source>One three</source>
+        <translation>एक मोठे, तीन लहान</translation>
+    </message>
+    <message>
+        <source>Quad</source>
+        <translation>चार समान आकाराचे</translation>
+    </message>
+    <message>
+        <source>Imgur</source>
+        <translation>Imgur</translation>
+    </message>
+    <message>
+        <source>Dot</source>
+        <translation>ठिपका</translation>
+    </message>
+    <message>
+        <source>Bar</source>
+        <translation>उभी रेषा</translation>
+    </message>
+    <message>
+        <source>Slash</source>
+        <translation>तिरकी रेषा</translation>
+    </message>
+    <message>
+        <source>Bullet</source>
+        <translation>बुलेट</translation>
+    </message>
+    <message>
+        <source>Dash</source>
+        <translation>डॅश</translation>
+    </message>
+    <message>
+        <source>Click</source>
+        <translation>क्लिक</translation>
+    </message>
+    <message>
+        <source>Double click</source>
+        <translation>डबल-क्लिक</translation>
+    </message>
+    <message>
+        <source>Right click</source>
+        <translation>राइट-क्लिक</translation>
+    </message>
+    <message>
+        <source>Tap</source>
+        <translation>टॅप</translation>
+    </message>
+    <message>
+        <source>Long press</source>
+        <translation>दाबून ठेवा</translation>
+    </message>
+    <message>
+        <source>Swipe</source>
+        <translation>स्वाइप</translation>
+    </message>
+    <message>
+        <source>Drag</source>
+        <translation>ड्रॅग</translation>
+    </message>
+    <message>
+        <source>Scroll</source>
+        <translation>स्क्रोल</translation>
+    </message>
+    <message>
+        <source>Instagram</source>
+        <translation>Instagram</translation>
+    </message>
+    <message>
+        <source>Internet archive</source>
+        <translation>Internet Archive</translation>
+    </message>
+    <message>
+        <source>Issuu</source>
+        <translation>Issuu</translation>
+    </message>
+    <message>
+        <source>Jsbin</source>
+        <translation>JS Bin</translation>
+    </message>
+    <message>
+        <source>Jsfiddle</source>
+        <translation>JSFiddle</translation>
+    </message>
+    <message>
+        <source>Jwplayer</source>
+        <translation>JW Player</translation>
+    </message>
+    <message>
+        <source>Kaltura</source>
+        <translation>Kaltura</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kick</translation>
+    </message>
+    <message>
+        <source>Kinescope</source>
+        <translation>Kinescope</translation>
+    </message>
+    <message>
+        <source>Komoot</source>
+        <translation>komoot</translation>
+    </message>
+    <message>
+        <source>Kuula</source>
+        <translation>Kuula</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>स्वयंचलित</translation>
+    </message>
+    <message>
+        <source>Ltr</source>
+        <translation>डावीकडून उजवीकडे</translation>
+    </message>
+    <message>
+        <source>Rtl</source>
+        <translation>उजवीकडून डावीकडे</translation>
+    </message>
+    <message>
+        <source>Only language</source>
+        <translation>फक्त या भाषेत</translation>
+    </message>
+    <message>
+        <source>Machine translated</source>
+        <translation>यांत्रिक भाषांतर</translation>
+    </message>
+    <message>
+        <source>Outdated translation</source>
+        <translation>जुने भाषांतर</translation>
+    </message>
+    <message>
+        <source>Learningapps</source>
+        <translation>LearningApps</translation>
+    </message>
+    <message>
+        <source>Libsyn</source>
+        <translation>Libsyn</translation>
+    </message>
+    <message>
+        <source>Linkedin</source>
+        <translation>LinkedIn</translation>
+    </message>
+    <message>
+        <source>8</source>
+        <translation>8</translation>
+    </message>
+    <message>
+        <source>Loom</source>
+        <translation>Loom</translation>
+    </message>
+    <message>
+        <source>Lucid</source>
+        <translation>Lucid</translation>
+    </message>
+    <message>
+        <source>Luma</source>
+        <translation>Luma</translation>
+    </message>
+    <message>
+        <source>Openstreetmap</source>
+        <translation>OpenStreetMap</translation>
+    </message>
+    <message>
+        <source>Google maps</source>
+        <translation>Google Maps</translation>
+    </message>
+    <message>
+        <source>Driving</source>
+        <translation>कारने</translation>
+    </message>
+    <message>
+        <source>Walking</source>
+        <translation>पायी</translation>
+    </message>
+    <message>
+        <source>Cycling</source>
+        <translation>सायकलने</translation>
+    </message>
+    <message>
+        <source>Transit</source>
+        <translation>सार्वजनिक वाहतुकीने</translation>
+    </message>
+    <message>
+        <source>Mapillary</source>
+        <translation>Mapillary</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>फुली</translation>
+    </message>
+    <message>
+        <source>Arrow</source>
+        <translation>बाण</translation>
+    </message>
+    <message>
+        <source>Plus</source>
+        <translation>अधिक</translation>
+    </message>
+    <message>
+        <source>Minus</source>
+        <translation>उणे</translation>
+    </message>
+    <message>
+        <source>Mastodon</source>
+        <translation>Mastodon</translation>
+    </message>
+    <message>
+        <source>Matterport</source>
+        <translation>Matterport</translation>
+    </message>
+    <message>
+        <source>Megaphone</source>
+        <translation>Megaphone</translation>
+    </message>
+    <message>
+        <source>Miro</source>
+        <translation>Miro</translation>
+    </message>
+    <message>
+        <source>Mixcloud</source>
+        <translation>Mixcloud</translation>
+    </message>
+    <message>
+        <source>Momento360</source>
+        <translation>Momento360</translation>
+    </message>
+    <message>
+        <source>Mux</source>
+        <translation>Mux</translation>
+    </message>
+    <message>
+        <source>Niconico</source>
+        <translation>Niconico</translation>
+    </message>
+    <message>
+        <source>Legal</source>
+        <translation>कायदेशीर</translation>
+    </message>
+    <message>
+        <source>Odysee</source>
+        <translation>Odysee</translation>
+    </message>
+    <message>
+        <source>Ok ru</source>
+        <translation>OK.ru</translation>
+    </message>
+    <message>
+        <source>Omny</source>
+        <translation>Omny Studio</translation>
+    </message>
+    <message>
+        <source>Onedrive</source>
+        <translation>OneDrive</translation>
+    </message>
+    <message>
+        <source>Not print</source>
+        <translation>मुद्रणात नाही</translation>
+    </message>
+    <message>
+        <source>Web only</source>
+        <translation>फक्त वेब</translation>
+    </message>
+    <message>
+        <source>Email only</source>
+        <translation>फक्त ईमेल</translation>
+    </message>
+    <message>
+        <source>Print only</source>
+        <translation>फक्त मुद्रण</translation>
+    </message>
+    <message>
+        <source>Not email</source>
+        <translation>ईमेलमध्ये नाही</translation>
+    </message>
+    <message>
+        <source>P3d</source>
+        <translation>p3d.in</translation>
+    </message>
+    <message>
+        <source>P5js</source>
+        <translation>p5.js</translation>
+    </message>
+    <message>
+        <source>First line</source>
+        <translation>पहिली ओळ</translation>
+    </message>
+    <message>
+        <source>Peertube</source>
+        <translation>PeerTube</translation>
+    </message>
+    <message>
+        <source>Phet</source>
+        <translation>PhET</translation>
+    </message>
+    <message>
+        <source>Piktochart</source>
+        <translation>Piktochart</translation>
+    </message>
+    <message>
+        <source>Pinterest</source>
+        <translation>Pinterest</translation>
+    </message>
+    <message>
+        <source>Pitch</source>
+        <translation>Pitch</translation>
+    </message>
+    <message>
+        <source>Pixelfed</source>
+        <translation>Pixelfed</translation>
+    </message>
+    <message>
+        <source>Podbean</source>
+        <translation>Podbean</translation>
+    </message>
+    <message>
+        <source>Polycam</source>
+        <translation>Polycam</translation>
+    </message>
+    <message>
+        <source>Prezi</source>
+        <translation>Prezi</translation>
+    </message>
+    <message>
+        <source>Pro</source>
+        <translation>फायदा</translation>
+    </message>
+    <message>
+        <source>Con</source>
+        <translation>तोटा</translation>
+    </message>
+    <message>
+        <source>On track</source>
+        <translation>सुरळीत</translation>
+    </message>
+    <message>
+        <source>At risk</source>
+        <translation>धोक्यात</translation>
+    </message>
+    <message>
+        <source>Off track</source>
+        <translation>मार्गभ्रष्ट</translation>
+    </message>
+    <message>
+        <source>Ascending</source>
+        <translation>चढता</translation>
+    </message>
+    <message>
+        <source>Descending</source>
+        <translation>उतरता</translation>
+    </message>
+    <message>
+        <source>Eight</source>
+        <translation>आठ</translation>
+    </message>
+    <message>
+        <source>Redcircle</source>
+        <translation>RedCircle</translation>
+    </message>
+    <message>
+        <source>Reddit</source>
+        <translation>Reddit</translation>
+    </message>
+    <message>
+        <source>Replit</source>
+        <translation>Replit</translation>
+    </message>
+    <message>
+        <source>Must</source>
+        <translation>करणे आवश्यक</translation>
+    </message>
+    <message>
+        <source>Should</source>
+        <translation>करायला हवे</translation>
+    </message>
+    <message>
+        <source>May</source>
+        <translation>करू शकता</translation>
+    </message>
+    <message>
+        <source>Small only</source>
+        <translation>फक्त लहान स्क्रीन</translation>
+    </message>
+    <message>
+        <source>Large only</source>
+        <translation>फक्त मोठ्या स्क्रीन</translation>
+    </message>
+    <message>
+        <source>Ridewithgps</source>
+        <translation>Ride with GPS</translation>
+    </message>
+    <message>
+        <source>Roundme</source>
+        <translation>Roundme</translation>
+    </message>
+    <message>
+        <source>Rss com</source>
+        <translation>RSS.com</translation>
+    </message>
+    <message>
+        <source>Rumble</source>
+        <translation>Rumble</translation>
+    </message>
+    <message>
+        <source>Rutube</source>
+        <translation>Rutube</translation>
+    </message>
+    <message>
+        <source>Notice</source>
+        <translation>सूचना</translation>
+    </message>
+    <message>
+        <source>Scratch</source>
+        <translation>Scratch</translation>
+    </message>
+    <message>
+        <source>Browser</source>
+        <translation>ब्राउझर</translation>
+    </message>
+    <message>
+        <source>Phone</source>
+        <translation>फोन</translation>
+    </message>
+    <message>
+        <source>Tablet</source>
+        <translation>टॅबलेट</translation>
+    </message>
+    <message>
+        <source>Laptop</source>
+        <translation>लॅपटॉप</translation>
+    </message>
+    <message>
+        <source>Scribd</source>
+        <translation>Scribd</translation>
+    </message>
+    <message>
+        <source>Fade</source>
+        <translation>हळूहळू दिसणे</translation>
+    </message>
+    <message>
+        <source>Rise</source>
+        <translation>वर येणे</translation>
+    </message>
+    <message>
+        <source>Dinkus</source>
+        <translation>तीन तारांकने</translation>
+    </message>
+    <message>
+        <source>Asterism</source>
+        <translation>त्रिकोणात तीन तारांकने</translation>
+    </message>
+    <message>
+        <source>Fleuron</source>
+        <translation>फुलापानांची नक्षी</translation>
+    </message>
+    <message>
+        <source>Comma</source>
+        <translation>स्वल्पविराम</translation>
+    </message>
+    <message>
+        <source>Shadertoy</source>
+        <translation>Shadertoy</translation>
+    </message>
+    <message>
+        <source>Wave</source>
+        <translation>लाट</translation>
+    </message>
+    <message>
+        <source>Slant</source>
+        <translation>उतार</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>वक्र</translation>
+    </message>
+    <message>
+        <source>Zigzag</source>
+        <translation>नागमोडी</translation>
+    </message>
+    <message>
+        <source>Simplecast</source>
+        <translation>Simplecast</translation>
+    </message>
+    <message>
+        <source>Sketchfab</source>
+        <translation>Sketchfab</translation>
+    </message>
+    <message>
+        <source>Slideshare</source>
+        <translation>SlideShare</translation>
+    </message>
+    <message>
+        <source>Soundcloud</source>
+        <translation>SoundCloud</translation>
+    </message>
+    <message>
+        <source>Speakerdeck</source>
+        <translation>Speaker Deck</translation>
+    </message>
+    <message>
+        <source>Spline</source>
+        <translation>Spline</translation>
+    </message>
+    <message>
+        <source>Spotify</source>
+        <translation>Spotify</translation>
+    </message>
+    <message>
+        <source>Spreaker</source>
+        <translation>Spreaker</translation>
+    </message>
+    <message>
+        <source>Sproutvideo</source>
+        <translation>SproutVideo</translation>
+    </message>
+    <message>
+        <source>Stackblitz</source>
+        <translation>StackBlitz</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>अज्ञात</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>दूर</translation>
+    </message>
+    <message>
+        <source>Busy</source>
+        <translation>व्यस्त</translation>
+    </message>
+    <message>
+        <source>Offline</source>
+        <translation>ऑफलाइन</translation>
+    </message>
+    <message>
+        <source>Streamable</source>
+        <translation>Streamable</translation>
+    </message>
+    <message>
+        <source>Streamyard</source>
+        <translation>StreamYard</translation>
+    </message>
+    <message>
+        <source>Sway</source>
+        <translation>Sway</translation>
+    </message>
+    <message>
+        <source>Synthesia</source>
+        <translation>Synthesia</translation>
+    </message>
+    <message>
+        <source>Ted</source>
+        <translation>TED</translation>
+    </message>
+    <message>
+        <source>Tella</source>
+        <translation>Tella</translation>
+    </message>
+    <message>
+        <source>Tenor</source>
+        <translation>Tenor</translation>
+    </message>
+    <message>
+        <source>Justify</source>
+        <translation>दोन्ही बाजूंनी समान</translation>
+    </message>
+    <message>
+        <source>Inserted</source>
+        <translation>घातलेले</translation>
+    </message>
+    <message>
+        <source>Deleted</source>
+        <translation>हटवले</translation>
+    </message>
+    <message>
+        <source>Uppercase</source>
+        <translation>मोठी अक्षरे</translation>
+    </message>
+    <message>
+        <source>Lowercase</source>
+        <translation>लहान अक्षरे</translation>
+    </message>
+    <message>
+        <source>Monospace</source>
+        <translation>मोनोस्पेस</translation>
+    </message>
+    <message>
+        <source>Sans serif</source>
+        <translation>सेरिफविरहित</translation>
+    </message>
+    <message>
+        <source>Tabular numbers</source>
+        <translation>समान रुंदीचे अंक</translation>
+    </message>
+    <message>
+        <source>Lemma</source>
+        <translation>पूर्वप्रमेय</translation>
+    </message>
+    <message>
+        <source>Corollary</source>
+        <translation>उपप्रमेय</translation>
+    </message>
+    <message>
+        <source>Proposition</source>
+        <translation>विधान</translation>
+    </message>
+    <message>
+        <source>Conjecture</source>
+        <translation>अटकळ</translation>
+    </message>
+    <message>
+        <source>Thinglink</source>
+        <translation>ThingLink</translation>
+    </message>
+    <message>
+        <source>Threads</source>
+        <translation>Threads</translation>
+    </message>
+    <message>
+        <source>Tidal</source>
+        <translation>TIDAL</translation>
+    </message>
+    <message>
+        <source>Tiktok</source>
+        <translation>TikTok</translation>
+    </message>
+    <message>
+        <source>Tinkercad</source>
+        <translation>Tinkercad</translation>
+    </message>
+    <message>
+        <source>Tm</source>
+        <translation>ट्रेडमार्क (TM)</translation>
+    </message>
+    <message>
+        <source>Registered</source>
+        <translation>नोंदणीकृत ट्रेडमार्क</translation>
+    </message>
+    <message>
+        <source>Transistor</source>
+        <translation>Transistor</translation>
+    </message>
+    <message>
+        <source>Trinket</source>
+        <translation>Trinket</translation>
+    </message>
+    <message>
+        <source>Tunein</source>
+        <translation>TuneIn</translation>
+    </message>
+    <message>
+        <source>Twitch channel</source>
+        <translation>Twitch वाहिनी</translation>
+    </message>
+    <message>
+        <source>Umap</source>
+        <translation>uMap</translation>
+    </message>
+    <message>
+        <source>Vectary</source>
+        <translation>Vectary</translation>
+    </message>
+    <message>
+        <source>Deprecated</source>
+        <translation>वापर टाळा</translation>
+    </message>
+    <message>
+        <source>Videopress</source>
+        <translation>VideoPress</translation>
+    </message>
+    <message>
+        <source>Vidyard</source>
+        <translation>Vidyard</translation>
+    </message>
+    <message>
+        <source>Vimeo event</source>
+        <translation>Vimeo कार्यक्रम</translation>
+    </message>
+    <message>
+        <source>7</source>
+        <translation>7</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>12</source>
+        <translation>12</translation>
+    </message>
+    <message>
+        <source>33</source>
+        <translation>33</translation>
+    </message>
+    <message>
+        <source>45</source>
+        <translation>45</translation>
+    </message>
+    <message>
+        <source>78</source>
+        <translation>78</translation>
+    </message>
+    <message>
+        <source>Visme</source>
+        <translation>Visme</translation>
+    </message>
+    <message>
+        <source>Vk video</source>
+        <translation>VK Video</translation>
+    </message>
+    <message>
+        <source>Vocaroo</source>
+        <translation>Vocaroo</translation>
+    </message>
+    <message>
+        <source>Sample</source>
+        <translation>नमुना</translation>
+    </message>
+    <message>
+        <source>Void</source>
+        <translation>रद्दबातल</translation>
+    </message>
+    <message>
+        <source>Wind</source>
+        <translation>वारा</translation>
+    </message>
+    <message>
+        <source>Temp</source>
+        <translation>तापमान</translation>
+    </message>
+    <message>
+        <source>Clouds</source>
+        <translation>ढग</translation>
+    </message>
+    <message>
+        <source>Whimsical</source>
+        <translation>Whimsical</translation>
+    </message>
+    <message>
+        <source>Wikiloc</source>
+        <translation>Wikiloc</translation>
+    </message>
+    <message>
+        <source>Wikimedia commons</source>
+        <translation>Wikimedia Commons</translation>
+    </message>
+    <message>
+        <source>Wistia</source>
+        <translation>Wistia</translation>
+    </message>
+    <message>
+        <source>X</source>
+        <translation>X</translation>
+    </message>
+    <message>
+        <source>Youtube playlist</source>
+        <translation>YouTube प्लेलिस्ट</translation>
+    </message>
+    <message>
+        <source>Yumpu</source>
+        <translation>Yumpu</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/content/datatype/customtag</name>
