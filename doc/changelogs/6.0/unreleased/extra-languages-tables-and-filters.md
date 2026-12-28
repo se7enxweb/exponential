@@ -24,6 +24,8 @@ Nothing changes on a site: the new tables are empty, and there is no way yet to 
   and not as one in the main language of its object. The languages are stored by their code in `data_text5`.
 - Added: The languages page shows these languages, counts what uses them, says when only drafts, old versions, states,
   addresses or tags keep one, and can add one without one of the 62 places where they are switched on.
+- Added: Packages carry content and classes in these languages. A language the other site lacks is added there, without a
+  place when none is free; the import from the comparison of a package keeps and repairs these translations too.
 - Added: The two language filters know the keywords of the extension eztags: one in a language without a bit has its
   `locale` and `language_id` 0 and counts when it is published. A language that a tag has is in use and is not removed.
 - Added: `eZContentObject::languageSet()` and `eZContentObjectVersion::languageSet()`. Code that asks which languages

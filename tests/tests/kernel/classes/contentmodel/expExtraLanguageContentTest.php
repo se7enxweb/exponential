@@ -27,6 +27,8 @@
  *  XC-21  without extra languages their table is not asked
  *  XC-22  the addresses of nodes: made when they are published, renamed, and gone with the translation
  *  XC-23  the languages page: counts, lists and what keeps a language
+ *  XC-24  a package carries content and classes in these languages to another site
+ *  XC-25  the import from the comparison of a package keeps and repairs them
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -1027,6 +1029,100 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( (bool)eZContentLanguage::removeLanguage( $italian ) );
         $summary = $page::summary( array_values( $rows ), 62, 'eng-US' );
         $this->assertSame( array( count( $rows ), 2, 64 - count( $rows ) ), array( $summary['languages'], $summary['extra'], $summary['free'] ), 'they take no place' );
+    }
+
+    /** XC-24 */
+    public function testAPackage()
+    {
+        $id = $this->create( 'Hello' );
+        $this->translate( $id, 'ger-DE', 'Hallo' );
+        $this->translate( $id, 'ita-IT', 'Ciao' );
+        $class = $this->newClass( 'apple', array( 'eng-US' => 'Apple', 'ita-IT' => 'Mela' ) );
+        $class->setDescription( 'Un frutto', 'ita-IT' );
+        $class->store();
+
+        // the import sets "always available" through the operation of the module
+        eZModule::setGlobalPathList( array( 'kernel' ) );
+        $options = array( 'node_assignment' => 'none', 'related_objects' => 'none', 'embed_objects' => 'none', 'versions' => 'current', 'language_array' => array( 'eng-US', 'ger-DE', 'ita-IT' ) );
+        $node = $this->object( $id )->serialize( eZPackage::create( 'languages', array( 'summary' => 'languages' ) ), false, $options );
+        $xml = $node->ownerDocument->saveXML( $node );
+        $this->assertStringContainsString( 'language="ita-IT"', $xml );
+        $classNode = eZContentClassPackageHandler::classDOMTree( eZContentClass::fetch( $class->attribute( 'id' ) ) );
+        $classXML = $classNode->ownerDocument->saveXML( $classNode );
+
+        // another site, first one that has none of these languages, then one with the main language only as an extra one
+        foreach ( array( 'the languages are added' => array(), 'they are there' => array( 'ita-IT' ) ) as $name => $codes )
+        {
+            $this->database();
+            $this->insert( 'ezsite_data', array( 'name' => expExtraLanguageState::NAME, 'value' => expExtraLanguageState::ENABLED ) );
+            $this->db->query( 'DELETE FROM ezcontent_language WHERE id = 4' );
+            for ( $bit = 2; $bit < 63; $bit++ )
+                $this->insert( 'ezcontent_language', array( 'id' => 1 << $bit, 'locale' => sprintf( 'x%s%s-XX', chr( 97 + intdiv( $bit, 26 ) ), chr( 97 + $bit % 26 ) ), 'name' => "Language $bit", 'disabled' => 0 ) );
+            eZContentLanguage::expireCache();
+            foreach ( $codes as $code )
+                $this->assertTrue( eZContentLanguage::addLanguage( $code, $code, true )->isExtra() );
+            $this->site( array( 'eng-US' ) );
+            $dom = new DOMDocument();
+            $dom->loadXML( $xml );
+            $installed = $options + array( 'language_map' => array(), 'restore_dates' => false, 'top_nodes_map' => array(), 'site_access_map' => array() );
+            $this->assertNotFalse( eZContentObject::unserialize( eZPackage::create( 'languages', array( 'summary' => 'languages' ) ), $dom->documentElement, $installed, 14 ), $name );
+            $newID = (int)$this->db->arrayQuery( 'SELECT MAX( id ) AS id FROM ezcontentobject' )[0]['id'];
+            $version = (int)$this->db->arrayQuery( "SELECT MAX( version ) AS version FROM ezcontentobject_version WHERE contentobject_id = $newID" )[0]['version'];
+            $this->publish( $newID, $version );
+            $titles = $this->titles( $newID );
+            ksort( $titles );
+            $this->assertSame( array( 'eng-US' => 'Hello', 'ger-DE' => 'Hallo', 'ita-IT' => 'Ciao' ), $titles, $name );
+            $this->assertSame( 'Ciao', $this->object( $newID )->name( false, 'ita-IT' ) );
+            // no place was free: German, a language with a bit where the package was made, has none here
+            foreach ( array( 'ger-DE', 'ita-IT' ) as $code )
+                $this->assertTrue( eZContentLanguage::fetchByLocale( $code )->isExtra(), "$name: $code" );
+            $rows = $this->rows( $newID );
+            sort( $rows );
+            $this->assertSame( array( '2:ger-DE', '3:ger-DE', '3:ita-IT' ), $rows, $name );
+            $this->assertSame( 2, (int)$this->object( $newID )->attribute( 'initial_language_id' ) );
+
+            $dom = new DOMDocument();
+            $dom->loadXML( $classXML );
+            $parameters = array( 'user_id' => 14 );
+            $data = array();
+            $this->assertTrue( ( new eZContentClassPackageHandler() )->install( eZPackage::create( 'languages', array( 'summary' => 'languages' ) ), 'install', array(), false, false, false, false, $dom->documentElement, $parameters, $data ), $name );
+            $apple = eZContentClass::fetch( $data['classid_list'][0] );
+            $this->assertSame( array( 'Mela', 'Un frutto' ), array( $apple->name( 'ita-IT' ), $apple->description( 'ita-IT' ) ), $name );
+            $this->assertSame( array( '0:ita-IT:Mela' ), $this->classRows( (int)$apple->attribute( 'id' ) ), $name );
+        }
+        $this->db->query( 'DELETE FROM ezcontentobject_name WHERE language_id > 7' );
+    }
+
+    /** XC-25 */
+    public function testTheImportOfAComparisonKeepsThem()
+    {
+        $id = $this->create( 'Hello' );
+        $this->translate( $id, 'gsw-CH', 'Grüezi' );
+        $remoteID = $this->object( $id )->attribute( 'remote_id' );
+        $before = eZPackageComparisonImport::languageState( $remoteID );
+        $this->assertSame( array( array( 'eng-US', 'gsw-CH' ), 1 ), array( $before['languages'], count( $before['extra_ids'] ) ) );
+        $this->assertFalse( (bool)eZPackageComparisonImport::languageMaskMismatch( $before ) );
+        $this->assertFalse( eZPackageComparisonImport::repairLanguageMask( $before ) );
+
+        // the list of the version lacks the language, its values are there
+        $rows = $this->rows( $id );
+        $this->db->query( "DELETE FROM exp_content_translation WHERE contentobject_id = $id AND version = {$before['version']}" );
+        $this->newRequest();
+        $broken = eZPackageComparisonImport::languageState( $remoteID );
+        $this->assertTrue( (bool)eZPackageComparisonImport::languageMaskMismatch( $broken ) );
+        $this->assertTrue( eZPackageComparisonImport::repairLanguageMask( $broken ) );
+        $this->assertSame( array( str_replace( '*', '', $rows[0] ) ), $this->rows( $id ) );
+
+        // the installer made a version without the translation
+        $version = $this->object( $id )->createNewVersionIn( 'eng-US' );
+        $number = (int)$version->attribute( 'version' );
+        $this->db->query( "DELETE FROM ezcontentobject_attribute WHERE contentobject_id = $id AND version = $number AND language_code = 'gsw-CH'" );
+        $this->db->query( "UPDATE ezcontentobject SET current_version = $number WHERE id = $id" );
+        $this->newRequest();
+        $error = '';
+        $this->assertTrue( eZPackageComparisonImport::restoreLanguageState( $before, array( 'eng-US' ), $error ), $error );
+        $this->assertSame( array( 'eng-US' => 'Hello', 'gsw-CH' => 'Grüezi' ), $this->titles( $id ) );
+        $this->assertContains( "$number:gsw-CH", $this->rows( $id ) );
     }
 
     /** XC-12 */
