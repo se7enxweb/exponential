@@ -74,7 +74,7 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: ${{ matrix.php }}
-          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, pdo_sqlite, sqlite3, zip, opcache
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, pdo_sqlite, sqlite3, zip, opcache, sodium
           ini-values: memory_limit=1G, opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000, opcache.jit=disable, opcache.jit_buffer_size=0
           coverage: none
           tools: composer:v2
@@ -122,22 +122,35 @@ jobs:
           CI: '1'
         run: php vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events-lib.txt" --testsuite lib
 
-      # The encryption system against the Windows tools: Gpg4win's gpg (installed here), Windows OpenSSH's ssh-keygen and
-      # the openssl of Git for Windows. The kernel-classes step runs the PHP-native paths; this one the interop
-      # (EXP_TEST_ENCRYPTION_TOOLS=1). Allowed to fail while the Windows paths are new; its log says what to fix.
+      # The encryption system against the Windows tools: GnuPG and age (fetched here), Windows OpenSSH's ssh-keygen and the
+      # openssl of the machine. The kernel-classes step runs the PHP-native paths; this one the interop
+      # (EXP_TEST_ENCRYPTION_TOOLS=1). GnuPG is unpacked, not installed: its silent installer did not end here. For a
+      # newer version, change the file name and the checksum.
+      - name: Encryption tools (GnuPG, age)
+        if: ${{ !cancelled() }}
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          fetch() {
+            curl -sSfL --retry 3 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/$2" "$3"
+            (cd "$RUNNER_TEMP" && echo "$1  $2" | sha256sum -c - && 7z x -y -otools-"${2%%.*}" "$2" > /dev/null)
+          }
+          fetch 2924fd01ae92803a8bea9a0ee5ea3b04b92bf099666e8f40de326515872cdc04 gnupg.exe https://gnupg.org/ftp/gcrypt/binary/gnupg-w32-2.5.25_20261209.exe
+          fetch 127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f age.zip https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip
+          { cygpath -w "$RUNNER_TEMP/tools-gnupg/bin"; cygpath -w "$RUNNER_TEMP/tools-age/age"; } >> "$GITHUB_PATH"
+
       - name: Encryption interop with the Windows tools
         if: ${{ !cancelled() }}
-        continue-on-error: true
         shell: bash
-        timeout-minutes: 15
+        timeout-minutes: 5
         env:
           CI: '1'
           EXP_TEST_ENCRYPTION_TOOLS: '1'
         run: |
-          choco install gnupg --no-progress -y > /dev/null || echo "gnupg not installed"
-          export PATH="/c/Program Files (x86)/GnuPG/bin:/c/Program Files/GnuPG/bin:/c/Windows/System32/OpenSSH:$PATH"
-          gpg --version | head -1 || true
-          php vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events-encryption.txt" --group encryption
+          export PATH="/c/Windows/System32/OpenSSH:$PATH"
+          type gpg age openssl ssh-keygen node
+          gpg --version | head -n 1
+          php vendor/bin/phpunit --colors=always --display-skipped --log-events-text "$RUNNER_TEMP/events-encryption.txt" --group encryption
 
       - name: PHPUnit events
         if: always()

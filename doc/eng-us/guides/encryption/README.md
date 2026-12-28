@@ -205,7 +205,8 @@ Plain text never goes through a file: encrypt and decrypt read stdin and write s
 
 The OpenPGP driver runs `gpg` (GnuPG 2.1 or later; Gpg4win on Windows) through pipes, never with a file of plain
 text, in its own keyring below `var/encryption/keyring/gnupg` (outside the web root). `exp:encryption:status` shows
-whether gpg was found.
+whether gpg was found. On Windows the gpg of Git for Windows does not count: it cannot use a home directory with a
+drive letter.
 
 ```bash
 ./console exp:encryption:keys:generate --driver=openpgp --label="Site OpenPGP key"   # Ed25519 + Curve25519

@@ -73,7 +73,8 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         $binary = $this->binary();
         if ( $binary === '' )
             return array( 'available' => false, 'native' => false, 'binary' => '', 'version' => '',
-                          'reason' => 'gpg was not found (encryption.ini [OpenPGPSettings] Binary[])' );
+                          'reason' => 'gpg was not found (encryption.ini [OpenPGPSettings] Binary[]' .
+                                      ( expEncryptionProcess::isWindows() ? '; Gpg4win, not the gpg of Git for Windows)' : ')' ) );
         try
         {
             $result = expEncryptionProcess::run( array( $binary, '--version' ), '', array(), null, 15 );
@@ -299,7 +300,7 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
     /** Stops the gpg-agent of the home directory (tests, a home directory that is removed). */
     public function stopAgent()
     {
-        $gpgconf = expEncryptionProcess::onPath( 'gpgconf' );
+        $gpgconf = expEncryptionProcess::onPath( 'gpgconf', true );
         if ( $gpgconf !== '' )
         {
             try
@@ -316,7 +317,12 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
     protected function binary()
     {
         if ( $this->binary === null )
+        {
             $this->binary = expEncryptionProcess::binary( 'OpenPGPSettings', 'Binary', array( 'gpg', 'gpg2' ) );
+            // the gpg of Git for Windows takes "C:\..." for a relative path and cannot use the home directory
+            if ( $this->binary !== '' && expEncryptionProcess::isEmulated( $this->binary ) )
+                $this->binary = expEncryptionProcess::onPath( 'gpg', true );
+        }
         return $this->binary;
     }
 

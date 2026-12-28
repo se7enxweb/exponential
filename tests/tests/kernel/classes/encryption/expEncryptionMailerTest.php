@@ -90,7 +90,8 @@ class expEncryptionMailerTest extends PHPUnit\Framework\TestCase
         $headers = implode( "\n", array_map( function ( $h ) { return $h['name'] . ': ' . ( is_array( $h['content'] ) ? implode( '; ', $h['content'] ) : $h['content'] ); },
                                              $mail->headers() ) );
         $this->assertMatchesRegularExpression( '/Content-Type: multipart\/encrypted;.*boundary="exp-pgp-[0-9a-f]{24}".*protocol="application\/pgp-encrypted"/', $headers );
-        $body = $mail->body();
+        // the line ends of the platform (eZMail::lineSeparator()): "\r\n" on Windows
+        $body = str_replace( "\r\n", "\n", $mail->body() );
         $this->assertStringContainsString( "Content-Type: application/pgp-encrypted\n", $body );
         $this->assertStringContainsString( "Version: 1\n", $body );
         $this->assertStringNotContainsString( '0151 2345', $body );
@@ -139,7 +140,8 @@ class expEncryptionMailerTest extends PHPUnit\Framework\TestCase
         $out = expEncryptionProcess::run( array( $openssl, 'cms', '-decrypt', '-inkey', self::$dir . '/key.pem', '-recip', self::$dir . '/cert.pem' ), $smime );
         $this->assertSame( 0, $out['code'], $out['stderr'] );
         $this->assertStringStartsWith( 'Content-Type: text/plain; charset=utf-8', $out['stdout'] );
-        $this->assertSame( 'S/MIME Text äöü', base64_decode( preg_replace( '/\s+/', '', preg_split( '/\r?\n\r?\n/', $out['stdout'], 2 )[1] ) ) );
+        // on Windows openssl writes text: "\r\n" comes out as "\r\r\n"
+        $this->assertSame( 'S/MIME Text äöü', base64_decode( preg_replace( '/\s+/', '', preg_split( '/\r*\n\r*\n/', $out['stdout'], 2 )[1] ) ) );
     }
 
     /** EM-03 */
