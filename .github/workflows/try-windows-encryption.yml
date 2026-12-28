@@ -1,0 +1,87 @@
+name: Try the Windows encryption step
+on:
+  push:
+    branches: [ try-windows-encryption ]
+permissions:
+  contents: read
+concurrency:
+  group: try-windows-encryption
+  cancel-in-progress: true
+env:
+  COMPOSER_ROOT_VERSION: dev-main
+  CI_COMPOSER_FILE: composer.ci-windows.json
+  COMPOSER_NO_INTERACTION: '1'
+jobs:
+  try:
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, pdo_sqlite, sqlite3, zip, opcache
+          ini-values: memory_limit=1G
+          coverage: none
+          tools: composer:v2
+      - name: Install dependencies
+        shell: bash
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req='ext-*'
+          php bin/php/ezpgenerateautoloads.php -s -e > /dev/null
+      - name: What is there
+        shell: bash
+        timeout-minutes: 2
+        run: |
+          type -a gpg gpgconf gpg-agent ssh-keygen openssl || true
+          ls "/c/Program Files (x86)/GnuPG/bin" "/c/Program Files/GnuPG/bin" 2>&1 | head -40
+          choco search gnupg --exact --limit-output || true
+          choco search gpg4win --exact --limit-output || true
+      - name: Install gnupg, with its output
+        shell: bash
+        continue-on-error: true
+        timeout-minutes: 4
+        run: |
+          timeout 150 choco install gnupg --no-progress -y -v < /dev/null || echo "exit $?"
+      - name: What runs after the installation
+        if: always()
+        shell: pwsh
+        timeout-minutes: 2
+        run: |
+          Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'choco|gnupg|gpg|dirmngr|keybox|pinentry|setup|install|nsis|Au_' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | Format-List
+          Get-Process | Where-Object { $_.MainWindowTitle } | Select-Object Id,ProcessName,MainWindowTitle | Format-Table
+          Get-ChildItem 'C:\Program Files (x86)\GnuPG\bin','C:\Program Files\GnuPG\bin' -ErrorAction SilentlyContinue | Select-Object -First 40 FullName
+      - name: The version
+        if: always()
+        shell: bash
+        continue-on-error: true
+        timeout-minutes: 2
+        run: |
+          export PATH="/c/Program Files (x86)/GnuPG/bin:/c/Program Files/GnuPG/bin:/c/Windows/System32/OpenSSH:$PATH"
+          type -a gpg gpgconf ssh-keygen openssl || true
+          timeout 30 gpg --version || echo "exit $?"
+      - name: The tests
+        if: always()
+        shell: bash
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          CI: '1'
+          EXP_TEST_ENCRYPTION_TOOLS: '1'
+        run: |
+          export PATH="/c/Program Files (x86)/GnuPG/bin:/c/Program Files/GnuPG/bin:/c/Windows/System32/OpenSSH:$PATH"
+          php vendor/bin/phpunit --log-events-text "$RUNNER_TEMP/events-encryption.txt" --display-skipped --group encryption
+      - name: Events
+        if: always()
+        shell: bash
+        run: |
+          grep -E 'Test (Failed|Errored|Skipped)' "$RUNNER_TEMP/events-encryption.txt" | cut -c1-500 | head -80 || true
+          tail -n 12 "$RUNNER_TEMP/events-encryption.txt" | cut -c1-500 || true
+      - name: What runs after the tests
+        if: always()
+        shell: pwsh
+        run: Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'gpg|dirmngr|keybox|pinentry|php|ssh|openssl' } | Select-Object ProcessId,ParentProcessId,Name,CommandLine | Format-List
