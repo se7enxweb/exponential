@@ -1404,6 +1404,18 @@ class expMongoDB extends eZDBInterface
             // a text function's result is compared as text: '42' stays a string
             $value = !empty( $left['text'] ) ? (string)$valueToken['value'] : self::whereValue( $valueToken );
 
+            // a text column holds "2024" as text; a site installed before that was so holds the number until its
+            // upgrade (expUpgradeStepMongoDBCorrections), so equality takes both
+            if ( $column !== null && $this->isTextColumnOfClause( $column ) )
+            {
+                $variants = self::textValueVariants( (string)$valueToken['value'] );
+                $value = $valueToken['type'] === 'string' ? $variants[0] : $value;
+                if ( count( $variants ) > 1 && $operator === '=' )
+                    return $this->withDeclaredDefault( $column, array( '$in' => $variants ), $operator, $variants[0] );
+                if ( count( $variants ) > 1 && $operator === '!=' )
+                    return $this->withDeclaredDefault( $column, array( '$nin' => $variants ), $operator, $variants[0] );
+            }
+
             if ( $column === null )
             {
                 // $expr keeps the arithmetic in the server, so the comparison
@@ -1628,13 +1640,7 @@ class expMongoDB extends eZDBInterface
     {
         // a quoted number in the list of a text column stays text, as "column = '123'" does: object_id IN ('200000')
         // on expaudit_event (varchar) found nothing, the list being read as integers
-        $text = false;
-        if ( $column !== null && $this->WhereTable !== null )
-        {
-            $declared = self::declaredColumns( $this->WhereTable );
-            $numeric = self::numericColumns( $this->WhereTable );
-            $text = isset( $declared[$column] ) && !isset( $numeric[$column] );
-        }
+        $text = $column !== null && $this->isTextColumnOfClause( $column );
         if ( $i >= count( $tokens ) || $tokens[$i]['type'] !== '(' )
             return false;
         $i++;
@@ -1649,7 +1655,13 @@ class expMongoDB extends eZDBInterface
             }
             if ( !in_array( $tokens[$i]['type'], array( 'number', 'string' ), true ) )
                 return false;
-            $values[] = $text && $tokens[$i]['type'] === 'string' ? (string)$tokens[$i]['value'] : self::whereValue( $tokens[$i] );
+            if ( $text )
+            {
+                foreach ( self::textValueVariants( (string)$tokens[$i]['value'] ) as $variant )
+                    $values[] = $variant;
+            }
+            else
+                $values[] = self::whereValue( $tokens[$i] );
             $i++;
         }
 
@@ -1710,6 +1722,35 @@ class expMongoDB extends eZDBInterface
         if ( strpos( $flags, 's' ) === false )
             $flags .= 's';
         return new MongoDB\BSON\Regex( '^' . $regex . '$', $flags );
+    }
+
+    /**
+     * Whether a column of the clause being read is declared, and not as a number.
+     *
+     * @param string $column
+     * @return bool
+     */
+    protected function isTextColumnOfClause( $column )
+    {
+        if ( $this->WhereTable === null )
+            return false;
+        $declared = self::declaredColumns( $this->WhereTable );
+        $numeric = self::numericColumns( $this->WhereTable );
+        return isset( $declared[$column] ) && !isset( $numeric[$column] );
+    }
+
+    /**
+     * A value of a text column in the forms a document may hold it: the text, and the whole number an installer before
+     * 6.0.15 made of it. Only a number that is written the same way counts: "007" was stored as 7, which is also
+     * another text's number.
+     *
+     * @param string $value
+     * @return array the text first
+     */
+    static function textValueVariants( $value )
+    {
+        $value = (string)$value;
+        return (string)(int)$value === $value ? array( $value, (int)$value ) : array( $value );
     }
 
     /**
@@ -1819,7 +1860,7 @@ class expMongoDB extends eZDBInterface
                     // Integer literal
                     if ( preg_match( '/^-?\d+$/', $val ) )
                     {
-                        $setFields[$col] = (int) $val;
+                        $setFields[$col] = self::castSqlLiteralForColumn( $val, $table, $col );
                     }
                     // depth = depth +/- N [+/- M ...] — evaluate the arithmetic
                     // delta. The kernel writes this both bare and bracketed,
@@ -2166,7 +2207,7 @@ class expMongoDB extends eZDBInterface
             // everything in WHERE to the joined one, or the rewrite would not
             // mean the same thing.
             $setFields = array();
-            foreach ( explode( ',', $setClause ) as $assignment )
+            foreach ( self::splitOutsideTexts( $setClause ) as $assignment )
             {
                 if ( !preg_match( '/^\s*(\w+)\.(\w+)\s*=\s*(.+?)\s*$/s', $assignment, $am )
                     || $am[1] !== $leftAlias )
@@ -2178,8 +2219,7 @@ class expMongoDB extends eZDBInterface
                 $setFields[$am[2]] = self::castSqlLiteralForColumn( trim( $am[3] ), $left, $am[2] );
             }
 
-            $joinedWhere = $this->parseWhereClause(
-                preg_replace( '/\b' . preg_quote( $rightAlias, '/' ) . '\./', '', $whereSql ), $right );
+            $joinedWhere = $this->parseWhereClause( self::withoutAlias( $whereSql, $rightAlias ), $right );
             if ( $joinedWhere === false || empty( $joinedWhere ) )
             {
                 $this->logError( 'expMongoDB::query JOIN UPDATE refused, its WHERE could not be '
@@ -3576,8 +3616,9 @@ class expMongoDB extends eZDBInterface
      *
      * Read from the collection's own indexes rather than a list kept here, so
      * it follows the schema instead of drifting from it. A compound primary
-     * key has no auto_increment column and returns false, as does a
-     * collection with no PRIMARY index at all.
+     * key has no auto_increment column and returns false. A collection with no
+     * PRIMARY index at all (an imported one) gets the column the .dba schema
+     * declares as auto_increment.
      */
     function autoIncrementField( $table )
     {
@@ -3585,12 +3626,14 @@ class expMongoDB extends eZDBInterface
             return $this->AutoIncrementFields[$table];
 
         $field = false;
+        $hasPrimary = false;
         try
         {
             foreach ( $this->getClient()->selectCollection( $this->DB, $table )->listIndexes() as $index )
             {
                 if ( $index->getName() !== 'PRIMARY' )
                     continue;
+                $hasPrimary = true;
                 $keys = array_keys( (array)$index->getKey() );
                 if ( count( $keys ) === 1 )
                     $field = $keys[0];
@@ -3601,6 +3644,20 @@ class expMongoDB extends eZDBInterface
         {
             // An absent collection simply has no key to fill.
             $field = false;
+        }
+
+        // An imported collection has no index of that name: the schema says which column is generated. Without it an
+        // INSERT that leaves the id to the database stored a row without one.
+        if ( !$hasPrimary )
+        {
+            foreach ( self::declaredColumns( $table ) as $column => $definition )
+            {
+                if ( $definition['type'] === 'auto_increment' )
+                {
+                    $field = $column;
+                    break;
+                }
+            }
         }
 
         $this->AutoIncrementFields[$table] = $field;
@@ -3690,6 +3747,62 @@ class expMongoDB extends eZDBInterface
     }
 
     /**
+     * The tables whose counter has the table's name alone; every other counter is "<table>.<column>". The names are
+     * part of the stored format: the Exponential Platform raises the same counters.
+     */
+    const COUNTERS_NAMED_BY_TABLE = array( 'ezurlalias_ml', 'ezkeyword', 'ezpreferences' );
+
+    /**
+     * The one counter of a table: an INSERT statement asks for "ezpreferences.id" where the native code asks for
+     * "ezpreferences", and two counters of one table would give the same id twice.
+     *
+     * @param string $name "<table>.<column>" or a counter name
+     * @return string
+     */
+    static function counterName( $name )
+    {
+        $table = substr( (string)$name, 0, (int)strpos( (string)$name . '.', '.' ) );
+        return $name === $table . '.id' && in_array( $table, self::COUNTERS_NAMED_BY_TABLE, true ) ? $table : $name;
+    }
+
+    /**
+     * Raises the counter of a table to $value after rows with ids of their own were stored. A counter is never lowered,
+     * and one that does not exist yet is not made: its first use takes the highest id of the whole collection.
+     *
+     * @param string $table
+     * @param string $column
+     * @param int $value the highest id stored
+     * @return bool
+     */
+    function setSequenceValue( $table, $column, $value )
+    {
+        try
+        {
+            $this->getClient()->selectCollection( $this->DB, 'ezsequence' )->updateOne(
+                array( '_id' => self::counterName( $table . '.' . $column ) ), array( '$max' => array( 'seq' => (int)$value ) ) );
+            return true;
+        }
+        catch ( Exception $e )
+        {
+            $this->logError( 'expMongoDB::setSequenceValue ' . $table . '.' . $column . ' ' . $e->getMessage() );
+            return false;
+        }
+    }
+
+    /**
+     * Whether a text column may hold whole numbers as numbers: the columns that refer to an id
+     * (ezcollab_notification_rule.user_id) and are written and searched as numbers by their class, whatever the
+     * schema says. A remote id is a text.
+     *
+     * @param string $column
+     * @return bool
+     */
+    static function textColumnMayHoldNumbers( $column )
+    {
+        return (bool)preg_match( '/(?<!remote)_id$/', (string)$column );
+    }
+
+    /**
      * Reserve $count consecutive sequence values and return the last of them.
      * Seeds the counter the same way nextAtomicID() does.
      */
@@ -3698,6 +3811,7 @@ class expMongoDB extends eZDBInterface
         $count = (int)$count;
         if ( $count < 1 )
             return false;
+        $counterName = self::counterName( $counterName );
 
         try
         {
@@ -3750,6 +3864,7 @@ class expMongoDB extends eZDBInterface
     function nextAtomicID( $counterName, $seedTable = null, $seedColumn = 'id' )
     {
         $dbName = $this->DB;
+        $counterName = self::counterName( $counterName );
         try {
             $col = $this->getClient()->selectCollection( $dbName, 'ezsequence' );
             // If counter does not exist yet, seed it from the current max in the real collection
@@ -4741,6 +4856,39 @@ class expMongoDB extends eZDBInterface
 
         self::$DeclaredColumns = $declared;
         return $map;
+    }
+
+    /**
+     * The parts of an SQL text between its commas; a comma in a text value separates nothing (pure).
+     *
+     * @param string $sql
+     * @return string[]
+     */
+    static function splitOutsideTexts( $sql )
+    {
+        $parts = array();
+        $start = 0;
+        foreach ( explode( ',', eZSQLite3DB::blankLiterals( $sql ) ) as $part )
+        {
+            $parts[] = substr( $sql, $start, strlen( $part ) );
+            $start += strlen( $part ) + 1;
+        }
+        return $parts;
+    }
+
+    /**
+     * An SQL text without the prefix "$alias." of its column names; a text value that holds it stays as it is (pure).
+     *
+     * @param string $sql
+     * @param string $alias
+     * @return string
+     */
+    static function withoutAlias( $sql, $alias )
+    {
+        preg_match_all( '/\b' . preg_quote( $alias, '/' ) . '\./', eZSQLite3DB::blankLiterals( $sql ), $found, PREG_OFFSET_CAPTURE );
+        foreach ( array_reverse( $found[0] ) as $prefix )
+            $sql = substr_replace( $sql, '', $prefix[1], strlen( $prefix[0] ) );
+        return $sql;
     }
 
     /**

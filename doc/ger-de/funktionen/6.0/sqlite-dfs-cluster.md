@@ -46,6 +46,7 @@ geschrieben, unter derselben Lizenz (GNU General Public License Version 2 oder s
 | Datei | Was sie ist |
 |---|---|
 | `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php` | `expDFSFileHandlerSQLiteBackend`, das Metadaten-Backend |
+| `kernel/private/classes/clusterfilehandlers/dfsbackends/expdfssqlitesiteconnection.php` | `expDFSSQLiteSiteConnection`, die Anweisungen des Backends in der Transaktion der Website |
 | `kernel/sql/sqlite/cluster_dfs_schema.sql` | die Tabellen `ezdfsfile` und `ezdfsfile_cache` |
 | `kernel/clustering/dfssqlite.php` | das Gateway, das `index_cluster.php` für `CLUSTER_STORAGE_BACKEND` `dfssqlite` lädt |
 
@@ -66,6 +67,12 @@ SQLite hat keine Zeilensperren: Ein Schreibvorgang sperrt die ganze Datenbank. D
   nicht bekam (`SQLITE_BUSY`, Ergebniscode 5, oder `SQLITE_LOCKED`, 6), versucht das Backend erneut, bis zu
   `DBExecuteRetries` Versuche, mit einer kurzen, wachsenden Pause (höchstens 0,2 s). Die Arbeit einer Transaktion
   läuft nie außerhalb von ihr: Bekommt `BEGIN IMMEDIATE` die Sperre nicht, wartet die Arbeit auf den nächsten Versuch.
+- **Der Transaktion der Website schließt sich das Backend an, statt auf sie zu warten.** `exp:cluster:enable` hält die
+  Tabellen in der Datenbankdatei der Website. Solange die Verbindung der Website in einer Transaktion auf dieser Datei
+  ist (eine Veröffentlichung, die ein Bild speichert), hält sie die Schreibsperre, und eine zweite Verbindung desselben
+  Prozesses würde vergeblich darauf warten. Das Backend führt seine Anweisungen deshalb in dieser Transaktion aus, seine
+  eigenen Transaktionen als Savepoints: Die Zeilen der Dateien werden mit dem Inhalt, zu dem sie gehören, übernommen
+  oder zurückgerollt.
 - **Leser warten nie.** Die Datenbank wird bei der ersten Verbindung auf den Journal-Modus WAL gestellt (der Modus
   bleibt in der Datei), sodass Seiten und das Datei-Gateway lesen, während ein Schreiber schreibt.
 - **Eine Erzeugung je Cache-Datei.** `_startCacheGeneration()` legt die `.generating`-Zeile mit

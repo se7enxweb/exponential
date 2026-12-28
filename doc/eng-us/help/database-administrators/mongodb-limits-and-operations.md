@@ -97,6 +97,10 @@ MongoDB has no `update/database/` directory. What replaces it:
   schema handler (`--dry-run` first).
 - The trash documents get `trashed_by` and `trashed_via` when written; older ones read as their defaults, so
   `movetrashrecords.php` runs as on the other engines.
+- `./console exp:upgrade` has the step `6.0.15-mongodb-corrections`: it corrects a unique index that refused addresses in
+  a second language, counters that were lower than the ids in use (an imported database), and texts such as `2024` that
+  the setup had stored as numbers. Without `--apply` it only shows what it would do. A text that lost zeros on the way
+  (`007` stored as 7) becomes `7`; correct such a value by hand.
 - Run `bin/mongodb/create_indexes.js` again after an upgrade.
 
 See [11.3 The update files](../../install/11-upgrading.md#113-the-update-files).
@@ -120,7 +124,7 @@ The scripts in `bin/mongodb/` move an existing MySQL site:
 |---|---|
 | `export_mysql.sh` | dumps every Exponential table from MySQL to NDJSON (the password comes from `MYSQL_PASSWORD`) |
 | `mysql2ndjson.py` | the converter `export_mysql.sh` calls |
-| `fixup_ndjson.py` | post-processes the files: integer `_id`s, `NULL` strings dropped, known integer fields cast |
+| `fixup_ndjson.py` | post-processes the files: `NULL` strings dropped, known integer fields cast |
 | `validate_ndjson.sh` | checks that each file is valid JSON, one object per line; exit 1 on errors |
 | `import_all.sh` | imports the files into MongoDB in dependency order |
 

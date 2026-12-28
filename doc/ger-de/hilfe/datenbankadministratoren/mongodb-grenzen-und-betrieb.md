@@ -76,6 +76,10 @@ MongoDB hat kein Verzeichnis `update/database/`. Was es ersetzt:
   Schema-Handler an (zuerst `--dry-run`).
 - Die Papierkorb-Dokumente erhalten beim Schreiben `trashed_by` und `trashed_via`; ältere werden mit ihren Standards
   gelesen, `movetrashrecords.php` läuft also wie auf den anderen Engines.
+- `./console exp:upgrade` hat den Schritt `6.0.15-mongodb-corrections`: Er korrigiert einen eindeutigen Index, der Adressen
+  in einer zweiten Sprache abwies, Zähler unter den schon vergebenen IDs (eine importierte Datenbank) und Texte wie
+  `2024`, die die Installation als Zahlen gespeichert hatte. Ohne `--apply` zeigt er nur, was er tun würde. Ein Text, der
+  dabei Nullen verloren hatte (`007` als 7 gespeichert), wird `7`; korrigieren Sie einen solchen Wert von Hand.
 - Führen Sie `bin/mongodb/create_indexes.js` nach einem Upgrade erneut aus.
 
 Siehe [11.3 Die Update-Dateien](../../installation/11-aktualisieren.md#113-die-update-dateien).
@@ -99,7 +103,7 @@ Die Skripte in `bin/mongodb/` ziehen eine bestehende MySQL-Website um:
 |---|---|
 | `export_mysql.sh` | schreibt jede Exponential-Tabelle aus MySQL als NDJSON (das Passwort kommt aus `MYSQL_PASSWORD`) |
 | `mysql2ndjson.py` | der Konverter, den `export_mysql.sh` aufruft |
-| `fixup_ndjson.py` | bearbeitet die Dateien nach: ganzzahlige `_id`s, `NULL`-Zeichenketten entfernt, bekannte Ganzzahlfelder umgewandelt |
+| `fixup_ndjson.py` | bearbeitet die Dateien nach: `NULL`-Zeichenketten entfernt, bekannte Ganzzahlfelder umgewandelt |
 | `validate_ndjson.sh` | prüft, dass jede Datei gültiges JSON ist, ein Objekt je Zeile; Exit-Code 1 bei Fehlern |
 | `import_all.sh` | importiert die Dateien in der Reihenfolge ihrer Abhängigkeiten nach MongoDB |
 

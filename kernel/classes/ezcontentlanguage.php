@@ -620,13 +620,12 @@ class eZContentLanguage extends eZPersistentObject
     public static function decodeLanguageMask( $langMask, $returnLanguageLocale = false )
     {
         $maxNumberOfLanguges = self::maxCount();
-        $maxInteger = pow( 2, $maxNumberOfLanguges );
 
         $list = array();
 
         // Applying this bit-logic on negative numbers, or numbers out of bounds
         // will have unexpected results.
-        if ( $langMask < 0 or $langMask > $maxInteger or $langMask == 1 )
+        if ( $langMask < 0 or $langMask > PHP_INT_MAX or $langMask == 1 )
         {
             // We use the default language if the situation above occurs
             $defaultLanguage = eZContentLanguage::topPriorityLanguage();
@@ -637,7 +636,7 @@ class eZContentLanguage extends eZPersistentObject
         $mask = $langMask & ~1;
 
         // Calculating which translations are present in the current version
-        for ( $i = 1; $i < $maxNumberOfLanguges; ++$i )
+        for ( $i = 1; $i <= $maxNumberOfLanguges; ++$i )
         {
             $newMask = 1 << $i;
             if ( ($newMask & $mask) > 0 )
@@ -738,7 +737,16 @@ class eZContentLanguage extends eZPersistentObject
         if ( is_string( $lang ) )
             $lang = eZContentLanguage::fetchByLocale( $lang );
         if ( $lang instanceof eZContentLanguage )
+        {
+            // In front, and not a second time at its own place: with all maxCount() languages in the list the
+            // first one would get a rank beyond the largest integer, and its rows would lose against every other
+            $langID = (int)$lang->attribute( 'id' );
+            $prioritizedLanguages = array_values( array_filter( $prioritizedLanguages, static function ( $language ) use ( $langID )
+            {
+                return (int)$language->attribute( 'id' ) !== $langID;
+            } ) );
             array_unshift( $prioritizedLanguages, $lang );
+        }
 
         if ( $db->databaseName() == 'oracle' )
         {

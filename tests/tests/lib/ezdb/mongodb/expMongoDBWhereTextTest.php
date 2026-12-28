@@ -86,7 +86,10 @@ class expMongoDBWhereTextTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 0, preg_match( '#' . $regex->getPattern() . '#i', 'my-test-product' ) );
     }
 
-    /** A quoted number in the IN list of a text column stays text (expaudit_event.object_id is a varchar) */
+    /**
+     * A quoted number in the IN list of a text column stays text (expaudit_event.object_id is a varchar); the number an
+     * installer before 6.0.15 stored in its place is found too
+     */
     public function testInListOfATextColumnKeepsQuotedNumbersAsText()
     {
         $props = array();
@@ -105,7 +108,7 @@ class expMongoDBWhereTextTest extends PHPUnit\Framework\TestCase
         try
         {
             $filter = json_encode( $this->where( "object_id IN ('200000', '200001')", 'expaudit_event' ) );
-            $this->assertStringContainsString( '["200000","200001"]', $filter );
+            $this->assertStringContainsString( '["200000",200000,"200001",200001]', $filter );
             // a numeric column reads them as numbers, as before
             $numeric = json_encode( $this->where( "contentobject_id IN ('5', 6)", 'ezcontentobject_tree' ) );
             $this->assertStringContainsString( '[5,6]', $numeric );

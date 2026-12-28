@@ -187,8 +187,8 @@ The PRAGMA defaults, and why each was chosen:
 
 You can change or add PRAGMAs with `SQLitePragmas[]`, one `name=value` per line (next section). Two rules the driver
 enforces: the name may contain only letters and underscores, and the value only letters, digits, `_` and `-`;
-anything else is skipped. And WAL always wins: a `journal_mode` entry is applied first and then switched back to
-WAL by `useWAL()`.
+anything else is skipped. And WAL always wins: a `journal_mode` entry is skipped,
+because the driver's locking and its backups rely on WAL.
 
 Remember that `cache_size` is per connection. Each PHP-FPM worker and each Velocity worker that has opened the
 database can grow a page cache of up to 64 MB. Size memory for that, or lower it

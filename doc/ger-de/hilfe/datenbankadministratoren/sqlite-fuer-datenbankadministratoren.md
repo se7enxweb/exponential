@@ -76,7 +76,7 @@ Eine Datenbank besteht aus vier Dateien: der Datenbank, `-wal`, `-shm` und dem `
 
 Ändern oder ergänzen Sie PRAGMAs mit `SQLitePragmas[]`, ein `name=value` je Eintrag. Der Treiber akzeptiert im Namen nur
 Buchstaben und Unterstriche und im Wert Buchstaben, Ziffern, `_` und `-` und überspringt alles andere. WAL gewinnt immer:
-Ein Eintrag `journal_mode` wird auf WAL zurückgestellt.
+Ein Eintrag `journal_mode` wird übersprungen.
 
 ```ini
 [DatabaseSettings]

@@ -171,6 +171,8 @@
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBColumnAliasAndCollectionsTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBEscapeStringTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expMongoDBTypedValuesTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expMongoDBWhereTextTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBQualifiedColumnAndSubqueryTest.php</file>
         </testsuite>
 
@@ -419,6 +421,7 @@
             <file>tests/tests/lib/ezdb/mongodb/expMigrationGraphqlMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMigrationPerformanceMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBQueryTranslationLiveTest.php</file>
+            <file>tests/tests/lib/ezdb/mongodb/expMongoDBStoredDataLiveTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/eZContentObjectTreeNodeDistinctMongoDBTest.php</file>
             <file>tests/tests/lib/ezdb/mongodb/expMongoDBLoginLiveTest.php</file>
         </testsuite>

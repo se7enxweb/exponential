@@ -284,6 +284,16 @@ class expMongoDBSqlFallbackTest extends PHPUnit\Framework\TestCase
         $this->assertSame( "SELECT 'it''s \\ IF ('", expMongoDB::fallbackDialect( "SELECT 'it\\'s \\\\ IF ('" ) );
     }
 
+    /** The joined UPDATE: a comma or "alias." in a text value is part of the text */
+    public function testJoinedUpdateLeavesTextValuesAlone()
+    {
+        $this->assertSame( array( "a.name = 'one, a.two = ''2'''", " a.x = 1" ),
+                           expMongoDB::splitOutsideTexts( "a.name = 'one, a.two = ''2''', a.x = 1" ) );
+        $this->assertSame( array( 'a.x = 1' ), expMongoDB::splitOutsideTexts( 'a.x = 1' ) );
+        $this->assertSame( "name = 'see b.name' AND x = 1 AND ab.y = 2",
+                           expMongoDB::withoutAlias( "b.name = 'see b.name' AND b.x = 1 AND ab.y = 2", 'b' ) );
+    }
+
     public function testTableNames()
     {
         $names = expMongoDB::fallbackTableNames(

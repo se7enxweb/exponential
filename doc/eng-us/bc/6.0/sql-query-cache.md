@@ -226,6 +226,8 @@ Choosing:
 - `MaxAge` bounds what the cache cannot see: a write made outside Exponential
   (another program, a SQL client, a restore). Within Exponential every write
   invalidates at once, whatever `MaxAge` is.
+- An Exponential Platform that shares the database writes outside Exponential too: with the cache on, Exponential shows
+  what the Platform changed after `MaxAge` at the latest. Leave `Mode` off there, or set a short `MaxAge`.
 - `ExcludeTables` are tables whose reads are never cached — per-visitor or
   constantly written tables where a cached answer would never be reused.
 

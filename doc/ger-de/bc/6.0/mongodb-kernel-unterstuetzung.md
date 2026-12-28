@@ -3145,7 +3145,7 @@ INDIR="${1:-./json_fixed}"
 
 # Ordered list — dependencies first
 TABLES=(
-    ezcontentlanguage
+    ezcontent_language
     ezsection
     ezcontentclass
     ezcontentclass_attribute
@@ -3264,7 +3264,7 @@ db.ezcontentclass_attribute.createIndex({ identifier: 1 });
 // URL aliases — critical for navigation
 db.ezurlalias_ml.createIndex({ parent: 1, text_md5: 1 }, { unique: true });
 db.ezurlalias_ml.createIndex({ action: 1, is_original: 1, is_alias: 1 });
-db.ezurlalias_ml.createIndex({ id: 1 }, { unique: true });
+db.ezurlalias_ml.createIndex({ id: 1 });
 db.ezurlalias_ml.createIndex({ link: 1 });
 
 // User / auth
@@ -3295,8 +3295,7 @@ db.ezsearch_object_word_link.createIndex({ contentobject_id: 1 });
 db.ezsearch_word.createIndex({ word: 1 }, { unique: true });
 
 // Language
-db.ezcontentlanguage.createIndex({ locale: 1 }, { unique: true });
-db.ezcontentlanguage.createIndex({ language_mask: 1 });
+db.ezcontent_language.createIndex({ locale: 1 });
 ```
 
 
@@ -3309,7 +3308,7 @@ Führen Sie nach dem Import diese kurzen Prüfungen in `mongosh` aus:
 const cols = [
     'ezcontentobject', 'ezcontentobject_tree', 'ezcontentobject_attribute',
     'ezcontentobject_version', 'ezcontentobject_name', 'ezcontentclass',
-    'ezurlalias_ml', 'ezuser', 'ezrole', 'ezsection', 'ezcontentlanguage'
+    'ezurlalias_ml', 'ezuser', 'ezrole', 'ezsection', 'ezcontent_language'
 ];
 cols.forEach(c => print(c + ': ' + db[c].countDocuments()));
 
