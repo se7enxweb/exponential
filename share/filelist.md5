@@ -5043,7 +5043,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-69d01268275de66e13c4e10a56361f2d  doc/changelogs/6.0/6.0.15.md
+076c84aa0c647ba9c4d6d8133ec42433  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -31038,7 +31038,7 @@ f2f5c339e139edcd99c734d4114a49f8  kernel/classes/packagecreators/ezcontentclass/
 1e0d5b9320101449abd8f51ef95b2d0d  kernel/classes/packagecreators/ezstyle/ezstylepackagecreator.php
 113e60e22a039c24f66ace3ba51d8fbc  kernel/classes/packagehandlers/expstatictarget/expstatictargetpackagehandler.php
 512929921c7b402ce7c66648440d861b  kernel/classes/packagehandlers/ezcontentclass/ezcontentclasspackagehandler.php
-67e7dd5577b476d04200b8a67034f5a5  kernel/classes/packagehandlers/ezcontentobject/ezcontentobjectpackagehandler.php
+299696ed6b49c64216dfe8d291b8fd8b  kernel/classes/packagehandlers/ezcontentobject/ezcontentobjectpackagehandler.php
 92599ef3e8bd450cd7810ba6847e47ff  kernel/classes/packagehandlers/ezdb/ezdbpackagehandler.php
 a42714e5d9b868b65cc086dc6a469e57  kernel/classes/packagehandlers/ezextension/ezextensionpackagehandler.php
 6e5a18b5eb7c0b01fb41456c813d63bb  kernel/classes/packagehandlers/ezfile/ezfilepackagehandler.php
@@ -36217,6 +36217,7 @@ b218ff0e5a020d381dcfb6c752336aca  tests/tests/kernel/classes/notification/handle
 b1d3a5dc85197494ffde290e013a763c  tests/tests/kernel/classes/packagecomparison/eZPackageComparisonDiffTest.php
 ac5ed7af78a43a67492931fdf13e6929  tests/tests/kernel/classes/packagecomparison/eZPackageComparisonImportOfferTest.php
 6de20332d3daa8be62e1ee8e618ead7a  tests/tests/kernel/classes/packagecomparison/eZPackageComparisonValuesTest.php
+8553fafeb2b7e4c83c60fc09882fcca7  tests/tests/kernel/classes/packages/eZContentObjectPackageHandlerReferencesTest.php
 75c3836bf78df2000f5dc3425279ab36  tests/tests/kernel/classes/packages/eZFilePackageHandlerUninstallTest.php
 29d5a4ad669bb5be946ff04ec1455c50  tests/tests/kernel/classes/packages/eZPackageCatalogTest.php
 b3fab8e4b01e29435c5f8d3c568b317e  tests/tests/kernel/classes/packages/eZPackageCreationHandlerTest.php
