@@ -455,6 +455,15 @@ jobs:
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
           fi
 
+      # The relation list on the job's own server. Its group "database" is left out by phpunit.xml, so the step above does
+      # not run it; --group lifts that. A skipped test fails the step: it has to run here.
+      - name: Run the relation list database tests
+        if: matrix.db != 'mongodb'
+        run: |
+          php -d date.timezone=America/Los_Angeles tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test --group database \
+            --testdox --display-skipped --fail-on-skipped \
+            tests/tests/kernel/datatypes/ezobjectrelationlist/expRelationListRemovalDatabaseTest.php
+
       # expworkflow's database tests (testsuite expworkflow, group "database", which phpunit.xml leaves out of every
       # other run) with expqueue and expworkflow loaded, a throwaway database per test class made from the kernel
       # schema on the MySQL service (tests/toolkit/ezpthrowawaydatabase.php). One PHPUnit process per test file: the

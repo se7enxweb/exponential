@@ -1,7 +1,10 @@
 <?php
 /**
  * What a relation list removes together with its items (RL-1 to RL-5 of expRelationListRemovalChecks), on the
- * database server of the database job (tests/runtests.php --dsn ... --db-per-test) or on a throwaway MySQL database.
+ * MySQL or PostgreSQL server that --dsn names. phpunit.xml leaves the group "database" out, so the test runs only when
+ * the group is asked for, as the step "Run the relation list database tests" of the database job does:
+ *
+ *   php tests/runtests.php --dsn mysql://user:password@host/database --db-per-test --group database <this file>
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
