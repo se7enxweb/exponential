@@ -11,6 +11,9 @@
  *         shows the value in words)
  *  CT-T7  strings() collects the name of every option of every library tag and every color token, as the editor's
  *         dialog shows it, and each is in the untranslated template and in eng-US
+ *  CT-T8  in every catalogue two options of one list have different names, so that an editor can tell them apart
+ *  CT-T9  in every catalogue the texts a template chooses between by one attribute differ, so that a reader can tell
+ *         them apart: a safety notice never prints one word for WARNING and CAUTION
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -231,6 +234,151 @@ class expCustomTagTranslationsTest extends PHPUnit\Framework\TestCase
                     $sources[$source->textContent] = true;
                 $this->assertSame( array(), array_values( array_diff_key( $names, $sources ) ), "not in share/translations-customtags/$locale" );
             }
+        }
+        finally
+        {
+            chdir( $previous );
+        }
+    }
+
+    /**
+     * The choices that have the same text in a catalogue (upper and lower case count as the same; a text the
+     * catalogue does not have is shown in English).
+     *
+     * @param array $lists the place => array( the choice's place => its English text )
+     */
+    protected static function sameTexts( array $lists, array $table, $locale )
+    {
+        $same = array();
+        foreach ( $lists as $place => $choices )
+        {
+            $seen = array();
+            foreach ( $choices as $key => $source )
+            {
+                $text = $table[$source . "\0" . $key] ?? $table[$source] ?? $source;
+                $seen[mb_strtolower( trim( $text ), 'UTF-8' )][$source] = true;
+            }
+            foreach ( $seen as $text => $sources )
+            {
+                if ( count( $sources ) > 1 )
+                    $same[] = "$locale $place: " . implode( ', ', array_keys( $sources ) ) . " = $text";
+            }
+        }
+        return $same;
+    }
+
+    /** The finished messages of one context of a catalogue: source => text, and source NUL comment => text. */
+    protected static function messages( $file, $context )
+    {
+        $table = array();
+        $dom = new DOMDocument();
+        self::assertTrue( $dom->load( $file, LIBXML_NONET ), $file );
+        $xpath = new DOMXPath( $dom );
+        foreach ( $xpath->query( '//context[name="' . $context . '"]/message[translation[not(@type)]]' ) as $message )
+        {
+            $text = $xpath->evaluate( 'string(translation)', $message );
+            $comment = $xpath->evaluate( 'string(comment)', $message );
+            if ( $text !== '' )
+                $table[$xpath->evaluate( 'string(source)', $message ) . ( $comment === '' ? '' : "\0" . $comment )] = $text;
+        }
+        return $table;
+    }
+
+    /**
+     * The texts a template chooses between: each {if}{elseif}{else} chain whose conditions all compare the same
+     * attribute with a value (eq( $customtag.value.signal, 'danger' )) and whose branches write one text each.
+     */
+    protected static function choices( $template )
+    {
+        $template = preg_replace( '/\{\*.*?\*\}/s', '', $template );
+        $context = preg_quote( expCustomTagTranslations::TEMPLATE_CONTEXT, '/' );
+        $lists = $open = array();
+        $position = 0;
+        preg_match_all( '/\{(if|elseif|else|\/if)\b([^{}]*)\}/', $template, $tokens, PREG_SET_ORDER | PREG_OFFSET_CAPTURE );
+        foreach ( $tokens as $token )
+        {
+            if ( $open )
+            {
+                preg_match_all( "/'((?:[^'\\\\]|\\\\.)*)'\s*\|\s*i18n\(\s*'$context'/", substr( $template, $position, $token[0][1] - $position ), $texts );
+                $chain = &$open[count( $open ) - 1];
+                $branch = count( $chain['texts'] ) - 1;
+                $chain['texts'][$branch] = array_merge( $chain['texts'][$branch], array_map( 'stripslashes', $texts[1] ) );
+                unset( $chain );
+            }
+            $position = $token[0][1] + strlen( $token[0][0] );
+            if ( $token[1][0] === '/if' )
+            {
+                $chain = array_pop( $open );
+                $single = array();
+                foreach ( $chain['texts'] as $texts )
+                {
+                    if ( count( $texts ) === 1 )
+                        $single[] = $texts[0];
+                }
+                if ( count( array_unique( $chain['attributes'] ) ) === 1 && $chain['attributes'][0] !== '' && count( array_unique( $single ) ) > 1 )
+                    $lists[$chain['attributes'][0] . ' #' . count( $lists )] = $single;
+                continue;
+            }
+            if ( $token[1][0] === 'if' )
+                $open[] = array( 'attributes' => array(), 'texts' => array() );
+            $last = count( $open ) - 1;
+            $open[$last]['texts'][] = array();
+            if ( $token[1][0] !== 'else' )
+                $open[$last]['attributes'][] = preg_match( "/eq\(\s*\\\$customtag\.\w+\.(\w+)\s*,\s*'/", $token[2][0], $m ) ? $m[1] : '';
+        }
+        return $lists;
+    }
+
+    /** CT-T8 */
+    public function testTheOptionsOfOneListDiffer()
+    {
+        $previous = getcwd();
+        chdir( dirname( __DIR__, 5 ) );
+        try
+        {
+            $lists = array();
+            foreach ( expCustomTagRegistry::fromBlocks( eZINI::instance( 'content.ini' )->groups() )->libraryDefinitions() as $definition )
+            {
+                foreach ( $definition->attributes() as $name => $attribute )
+                {
+                    $place = $definition->name() . '/' . $name;
+                    foreach ( $attribute->type === 'select' ? $attribute->options : array() as $option )
+                        $lists[$place]["$place/$option"] = isset( $attribute->optionLabels[$option] ) && $attribute->optionLabels[$option] !== '' ? $attribute->optionLabels[$option] : expCustomTagEditorCatalog::humanize( $option );
+                }
+            }
+            $this->assertGreaterThan( 300, count( $lists ) );
+            $this->assertSame( array( 'xx a/b: One, Two = same' ), self::sameTexts( array( 'a/b' => array( 'a/b/1' => 'One', 'a/b/2' => 'Two' ) ), array( 'One' => 'Same', 'Two' => 'SAME' ), 'xx' ) );
+            $this->assertSame( array(), self::sameTexts( array( 'a/b' => array( 'a/b/1' => 'One', 'a/b/2' => 'Two' ) ), array( 'One' => 'Same', 'Two' => 'SAME', "Two\0a/b/2" => 'Other' ), 'xx' ), 'the message with a comment wins' );
+            $same = array();
+            foreach ( glob( 'share/translations-customtags/*/translation.ts' ) as $file )
+                $same = array_merge( $same, self::sameTexts( $lists, self::messages( $file, expCustomTagTranslations::CONTEXT ), basename( dirname( $file ) ) ) );
+            $this->assertSame( array(), $same );
+        }
+        finally
+        {
+            chdir( $previous );
+        }
+    }
+
+    /** CT-T9 */
+    public function testTheTextsATemplateChoosesBetweenDiffer()
+    {
+        $previous = getcwd();
+        chdir( dirname( __DIR__, 5 ) );
+        try
+        {
+            $lists = array();
+            foreach ( glob( 'design/*/templates/content/datatype/view/ezxmltags/*.tpl' ) as $file )
+            {
+                foreach ( self::choices( file_get_contents( $file ) ) as $attribute => $texts )
+                    $lists[basename( $file, '.tpl' ) . '/' . $attribute] = $texts;
+            }
+            $this->assertGreaterThan( 40, count( $lists ) );
+            $this->assertSame( array( 'DANGER', 'CAUTION', 'NOTICE', 'WARNING' ), $lists['safety_notice/signal #0'] ?? null, 'the levels of a safety notice are compared' );
+            $same = array();
+            foreach ( glob( 'share/translations-customtags/*/translation.ts' ) as $file )
+                $same = array_merge( $same, self::sameTexts( $lists, self::messages( $file, expCustomTagTranslations::TEMPLATE_CONTEXT ), basename( dirname( $file ) ) ) );
+            $this->assertSame( array(), $same );
         }
         finally
         {

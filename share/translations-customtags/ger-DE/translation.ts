@@ -17649,7 +17649,7 @@
     </message>
     <message>
         <source>Proposition</source>
-        <translation>Satz</translation>
+        <translation>Proposition</translation>
     </message>
     <message>
         <source>Definition</source>

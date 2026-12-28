@@ -22739,7 +22739,9 @@
         "Conjecture": "Conjecture is spelled the same in Fula",
         "pp": "pp is spelled the same in Fula",
         "Spring": "kept in English in Fulah: the draft gave several choices of one list the same text (custom tag library)",
-        "Summer": "kept in English in Fulah: the draft gave several choices of one list the same text (custom tag library)"
+        "Summer": "kept in English in Fulah: the draft gave several choices of one list the same text (custom tag library)",
+        "WARNING": "kept in English in Fulah: the draft had one word for WARNING and CAUTION, two levels of a safety notice (custom tag library)",
+        "CAUTION": "kept in English in Fulah: the draft had one word for WARNING and CAUTION, two levels of a safety notice (custom tag library)"
     },
     "orm-ET": {
         "ID %id": "acronym with placeholder",
@@ -27879,7 +27881,9 @@
         "Sic": "the Latin word, used the same way",
         "Street View": "product name",
         "Microsoft Sway": "product name",
-        "SEPA direct debit": "SEPA direct debit is spelled the same in Bodo"
+        "SEPA direct debit": "SEPA direct debit is spelled the same in Bodo",
+        "WARNING": "kept in English in Bodo: the draft had one word for WARNING and CAUTION, two levels of a safety notice (custom tag library)",
+        "CAUTION": "kept in English in Bodo: the draft had one word for WARNING and CAUTION, two levels of a safety notice (custom tag library)"
     },
     "sat-IN": {
         "GitHub Actions workflow": "product name kept",
@@ -30524,7 +30528,8 @@
         "Gluten": "Gluten is spelled the same in Kabyle",
         "Diesel": "Diesel is spelled the same in Kabyle",
         "Hashtag": "Hashtag is spelled the same in Kabyle",
-        "Lemma": "Lemma is spelled the same in Kabyle"
+        "Lemma": "Lemma is spelled the same in Kabyle",
+        "Tap": "kept in English in Kabyle: the draft had one word for Click and Tap (custom tag library)"
     },
     "zgh-MA": {
         "Minify": "technical term kept in English",
