@@ -346,8 +346,8 @@ class eZSQLite3DB extends eZDBInterface
             if ( $root !== '' && $root !== getcwd() )
                 $dir = $root . '/' . $dir;
         }
-        if ( !is_dir( $dir ) )
-            @mkdir( $dir, eZDir::dirMode( 0775 ), true );
+        if ( !is_dir( $dir ) && @mkdir( $dir, eZDir::dirMode( 0775 ), true ) && ( $owner = @stat( $file ) ) && ( $made = @lstat( $dir ) ) )
+            self::giveToOwnerOf( $dir, $owner, $made );
         return rtrim( $dir, '/' ) . '/' . basename( $file ) . '-' . substr( md5( self::lockKey( $file ) ), 0, 8 ) . '.' . $suffix;
     }
 
@@ -1388,13 +1388,105 @@ class eZSQLite3DB extends eZDBInterface
         $path = self::filePath( $this->DB );
         if ( $path === ':memory:' || $path === '' )
             return false;
-        $lock = self::lockFilePath( $path, 'writer-lock' );
-        $fh = @fopen( $lock, 'c' );
-        if ( !$fh )
-            $fh = @fopen( $lock, 'r' );
+        $fh = $this->openLockFile( self::lockFilePath( $path, 'writer-lock' ), $path );
         if ( $fh )
             $this->WriterGate = $fh;
         return $this->WriterGate;
+    }
+
+    /**
+     * Opens a lock file for flock(); a missing one is made with the rights of the database file (createLockFile()).
+     * A file that is there is never changed. One that this process may not open is said in the log (lockFileRefused()).
+     *
+     * @param string $lock
+     * @param string $database the database file
+     * @return resource|false
+     */
+    protected function openLockFile( $lock, $database )
+    {
+        clearstatcache( true, $lock );
+        if ( !file_exists( $lock ) )
+        {
+            // a link to nothing: opening it would make the file it names
+            if ( is_link( $lock ) )
+                return false;
+            self::createLockFile( $lock, $database );
+        }
+        $handle = @fopen( $lock, 'c' );
+        if ( !$handle )
+            $handle = @fopen( $lock, 'r' );
+        clearstatcache( true, $lock );
+        if ( !$handle && file_exists( $lock ) )
+            $this->lockFileRefused( $lock );
+        return $handle;
+    }
+
+    /**
+     * Makes a lock file as SQLite makes -wal and -shm: with the read and write rights of the database file, whatever
+     * the umask of this process, and, when root makes it, with the owner and group of the database file. Otherwise a
+     * command run by root with a strict umask left files the web server could not open, and its saves no longer
+     * queued. The file is made new ('x'), so nothing that is there is opened, followed or changed.
+     *
+     * @param string $lock
+     * @param string $database
+     */
+    private static function createLockFile( $lock, $database )
+    {
+        $stat = DIRECTORY_SEPARATOR === '\\' ? false : @stat( $database );
+        if ( !$stat )   // Windows, or the database is not there yet: openLockFile() makes the file
+            return;
+        // the umask belongs to the whole process: with threads another request would make its files with it
+        $umask = PHP_ZTS ? null : umask( 0777 & ~( $stat['mode'] & 0666 ) );
+        $handle = @fopen( $lock, 'x' );
+        if ( $umask !== null )
+            umask( $umask );
+        if ( !$handle )
+            return;
+        self::giveToOwnerOf( $lock, $stat, fstat( $handle ) );
+        fclose( $handle );
+    }
+
+    /**
+     * Gives what root has just made to the owner and group of the database file; does nothing for any other user.
+     *
+     * @param string $path
+     * @param array $owner stat() of the database file
+     * @param array $made stat of what was made: only that very file is given away
+     */
+    private static function giveToOwnerOf( $path, array $owner, array $made )
+    {
+        if ( !function_exists( 'posix_geteuid' ) || posix_geteuid() !== 0 )
+            return;
+        clearstatcache( true, $path );
+        $now = @lstat( $path );
+        if ( !$now || $now['ino'] !== $made['ino'] || $now['dev'] !== $made['dev'] || ( !is_dir( $path ) && $now['nlink'] !== 1 ) )
+            return;
+        if ( $now['gid'] !== $owner['gid'] )
+            @lchgrp( $path, $owner['gid'] );
+        if ( $now['uid'] !== $owner['uid'] )
+            @lchown( $path, $owner['uid'] );
+    }
+
+    /**
+     * Says in the log that a lock file cannot be opened, once a day for a file: saves work, but do not queue.
+     *
+     * @param string $lock
+     */
+    protected function lockFileRefused( $lock )
+    {
+        static $said = array();
+        if ( isset( $said[$lock] ) )
+            return;
+        $said[$lock] = true;
+        if ( class_exists( 'eZSys', false ) )
+        {
+            $marker = eZSys::cacheDirectory() . '/sqlite-lock-' . substr( md5( $lock ), 0, 8 ) . '.said';
+            if ( (int)@filemtime( $marker ) > time() - 86400 )
+                return;
+            @touch( $marker );
+        }
+        eZDebug::writeWarning( "The SQLite lock file $lock cannot be opened by this process, so its saves do not wait in the queue. " .
+                               'Give the file the owner, group and mode of the database file.', __METHOD__ );
     }
 
     /**
@@ -1412,10 +1504,7 @@ class eZSQLite3DB extends eZDBInterface
         $path = self::filePath( $this->DB );
         if ( $path === ':memory:' || $path === '' )
             return false;
-        $file = self::lockFilePath( $path, 'writer-queue' );
-        $fh = @fopen( $file, 'c' );
-        if ( !$fh )
-            $fh = @fopen( $file, 'r' );
+        $fh = $this->openLockFile( self::lockFilePath( $path, 'writer-queue' ), $path );
         if ( $fh )
             $this->WriterQueue = $fh;
         return $this->WriterQueue;

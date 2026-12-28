@@ -34,10 +34,11 @@ once so that every process keeps working, and how to check that the database can
 1. [The four files](#the-four-files)
 2. [Who uses the database](#who-uses-the-database)
 3. [Set it up once](#set-it-up-once)
-4. [Check after a day](#check-after-a-day)
-5. [What not to do](#what-not-to-do)
-6. [Never serve the database over HTTP](#never-serve-the-database-over-http)
-7. [Checklist](#checklist)
+4. [Repair a lock file](#repair-a-lock-file)
+5. [Check after a day](#check-after-a-day)
+6. [What not to do](#what-not-to-do)
+7. [Never serve the database over HTTP](#never-serve-the-database-over-http)
+8. [Checklist](#checklist)
 
 ## The four files
 
@@ -50,8 +51,9 @@ once so that every process keeps working, and how to check that the database can
 | `exponential.db.writer-queue` | tells a writer that others are waiting | any process (read-only is enough for `flock()`) |
 
 SQLite creates and removes `-wal` and `-shm` itself, so the **directory** must be writable by every process as well.
-The driver creates `var/storage/sqlite3/` with mode `0775`, but it does not set the mode or owner of the files: they
-get the owner and umask of whichever process created them first.
+The driver creates `var/storage/sqlite3/` with mode `0775`. The database gets the owner and umask of whichever process
+created it first. SQLite gives `-wal` and `-shm` the mode of the database, and the driver gives a new lock file its
+read and write rights; when `root` creates them, they get the owner and group of the database too.
 
 ## Who uses the database
 
@@ -82,6 +84,21 @@ Then give every process a umask of `0002`, so new files are group-writable:
 [Chapter 8](../../install/08-serving-the-site.md#87-file-permissions-and-ownership) covers the users the servers run
 as; [Writable directories and permissions](../hosting/basics/writable-directories-and-permissions.md) the same for
 hosting companies.
+
+## Repair a lock file
+
+A lock file that is there already is never changed, so one that an earlier version made as `root` with mode `600`
+stays closed to the web server. Saves still work, but do not wait in the queue, and once a day `var/log/warning.log`
+says "The SQLite lock file ... cannot be opened by this process". Give both files the owner, group and mode of the
+database (as `root`; the site can stay online):
+
+```bash
+cd var/storage/sqlite3
+chown --reference=exponential.db exponential.db.writer-lock exponential.db.writer-queue
+chmod --reference=exponential.db exponential.db.writer-lock exponential.db.writer-queue
+```
+
+Do not delete the lock files while a process has the database open: processes would then queue on two different files.
 
 ## Check after a day
 

@@ -12,3 +12,8 @@
 - Fixed: `eZSQLite3DB::removeDatabase()` left `PRAGMA foreign_keys` switched on. It leaves the setting as it was.
 - Fixed: `SQLitePragmas[]=journal_mode=...` took the database out of WAL mode and back at every connection. The driver
   always works in WAL mode, so the entry is skipped.
+- Fixed: Lock files of a SQLite database made by a command of root with a strict umask could not be opened by the web
+  server, so its saves did not wait in the queue. A new lock file gets the read and write rights of the database file,
+  and its owner and group when root makes it. A lock file that is there already is not changed: when it cannot be
+  opened, `var/log/warning.log` says so once a day, and the help page "SQLite files, ownership and permissions" has the
+  repair.

@@ -7,6 +7,9 @@
  *  SDC-03  an encrypted database that is locked while it is opened is "busy" (5), not "a wrong key" (26)
  *  SDC-04  removeDatabase() leaves foreign_keys as it was
  *  SDC-05  SQLitePragmas[]=journal_mode=... does not take the file out of WAL mode, not even for a moment
+ *  SDC-06  a new lock file has the read and write rights of the database file, whatever the umask, and its owner when
+ *          root makes it; one that is there stays as it is; a link to nothing is not followed
+ *  SDC-07  a lock file that cannot be opened is said once, and the save works
  *
  * Database: SQLite files in var/tmp. SDC-03 answers PRAGMA cipher_version itself, as SQLCipher would.
  *
@@ -20,6 +23,14 @@ class eZSQLite3CorrectionsTestDriver extends eZSQLite3DB
     public function tryKey( $connection )
     {
         return $this->applyEncryptionKey( $connection );
+    }
+
+    /** @var string[] the lock files lockFileRefused() was called for */
+    public $refused = array();
+
+    protected function lockFileRefused( $lock )
+    {
+        $this->refused[] = basename( $lock );
     }
 
     public function pragmasAgain()
@@ -70,6 +81,84 @@ class eZSQLite3DriverCorrectionsTest extends PHPUnit\Framework\TestCase
             'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
         $this->assertTrue( $db->isConnected() );
         return $db;
+    }
+
+    /** SDC-06 */
+    public function testANewLockFileHasTheRightsOfTheDatabase()
+    {
+        if ( DIRECTORY_SEPARATOR === '\\' || PHP_ZTS )
+            $this->markTestSkipped( 'Rights and a umask of its own: not on Windows and not with threads' );
+        $file = $this->dir . '/site.db';
+        $umask = umask( 077 );
+        try
+        {
+            foreach ( array( array( 0664, 0077, 0664 ), array( 0600, 0000, 0600 ), array( 0775, 0022, 0664 ) ) as $case )
+            {
+                foreach ( (array)glob( $this->dir . '/*' ) as $old )
+                    unlink( $old );
+                touch( $file );
+                chmod( $file, $case[0] );
+                $root = function_exists( 'posix_geteuid' ) && posix_geteuid() === 0;
+                if ( $root )
+                {
+                    chgrp( $file, 65534 );
+                    chown( $file, 65534 );
+                }
+                umask( $case[1] );
+                $db = $this->connect();
+                $db->query( 'CREATE TABLE t ( x INTEGER )' );
+                $db->close();
+                $this->assertSame( $case[1], umask(), 'the umask is given back' );
+                clearstatcache();
+                foreach ( array( 'writer-lock', 'writer-queue' ) as $suffix )
+                {
+                    $this->assertSame( decoct( $case[2] ), decoct( fileperms( "$file.$suffix" ) & 0777 ), $suffix );
+                    $this->assertSame( array( fileowner( $file ), filegroup( $file ) ), array( fileowner( "$file.$suffix" ), filegroup( "$file.$suffix" ) ), $suffix );
+                }
+            }
+        }
+        finally
+        {
+            umask( $umask );
+        }
+    }
+
+    /** SDC-06 */
+    public function testALockFileThatIsThereStaysAsItIs()
+    {
+        if ( DIRECTORY_SEPARATOR === '\\' )
+            $this->markTestSkipped( 'Rights: not on Windows' );
+        $file = $this->dir . '/site.db';
+        touch( $file );
+        chmod( $file, 0664 );
+        touch( $file . '.writer-lock' );
+        chmod( $file . '.writer-lock', 0640 );
+        symlink( $this->dir . '/planted', $file . '.writer-queue' );
+        $before = stat( $file . '.writer-lock' );
+        $db = $this->connect();
+        $this->assertTrue( $db->query( 'CREATE TABLE t ( x INTEGER )' ) );
+        $db->close();
+        clearstatcache();
+        $after = stat( $file . '.writer-lock' );
+        $this->assertSame( array( $before['mode'], $before['uid'], $before['gid'], $before['ino'] ), array( $after['mode'], $after['uid'], $after['gid'], $after['ino'] ) );
+        $this->assertTrue( is_link( $file . '.writer-queue' ) );
+        $this->assertFileDoesNotExist( $this->dir . '/planted', 'a link to nothing is not followed' );
+        unlink( $file . '.writer-queue' );
+    }
+
+    /** SDC-07 */
+    public function testALockFileThatCannotBeOpenedIsSaid()
+    {
+        if ( DIRECTORY_SEPARATOR === '\\' || !function_exists( 'posix_geteuid' ) || posix_geteuid() === 0 )
+            $this->markTestSkipped( 'Needs a user whom rights can stop' );
+        $file = $this->dir . '/site.db';
+        touch( $file . '.writer-lock' );
+        chmod( $file . '.writer-lock', 0 );
+        $db = $this->connect();
+        $this->assertTrue( $db->query( 'CREATE TABLE t ( x INTEGER )' ) );
+        $this->assertTrue( $db->query( 'INSERT INTO t VALUES ( 1 )' ), 'the save works' );
+        $db->close();
+        $this->assertSame( array( 'site.db.writer-lock' ), $db->refused );
     }
 
     /** A table whose second row makes abs( x ) overflow */
