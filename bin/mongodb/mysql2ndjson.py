@@ -22,6 +22,7 @@ PK_MAP = {
     'ezcontentobject_name':     None,
     'ezurlalias_ml':            'id',
     'ezuser':                   'contentobject_id',
+    'exp_urlalias':             None,   # composite; an id is there once for each language
 }
 
 def cast_row(row, pk_field):

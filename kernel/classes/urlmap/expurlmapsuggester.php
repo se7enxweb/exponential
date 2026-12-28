@@ -387,7 +387,8 @@ class expUrlMapSuggester
 
         $elements = array();
         $leaves = array();
-        foreach ( (array)$db->arrayQuery( 'SELECT id, parent, text, action FROM ezurlalias_ml WHERE is_original = 1 AND is_alias = 0' ) as $row )
+        $rows = (array)$db->arrayQuery( 'SELECT id, parent, text, action FROM ezurlalias_ml WHERE is_original = 1 AND is_alias = 0' );
+        foreach ( array_merge( $rows, expExtraLanguageURLAlias::find( array( 'is_original' => 1, 'is_alias' => 0 ) ) ) as $row )
         {
             $id = (int)$row['id'];
             if ( !isset( $elements[$id] ) )

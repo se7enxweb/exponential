@@ -951,6 +951,69 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         ezpINIHelper::restoreINISettings();
     }
 
+    /** XC-26 an address map with these languages: the address of a page stays, an alias is imported, replaced and put back */
+    public function testTheImportOfAnAddressMap()
+    {
+        ezpINIHelper::setINISetting( 'site.ini', 'URLTranslator', 'WordSeparator', 'dash' );
+        ezpINIHelper::setINISetting( 'site.ini', 'URLTranslator', 'TransformationGroup', 'urlalias' );
+        foreach ( array( 'News' => 60, 'Team' => 61 ) as $title => $nodeID )
+        {
+            $id = $this->create( $title );
+            $this->node( $nodeID, $id, 1, "/1/$nodeID/" );
+            if ( $nodeID === 60 )
+                $this->translate( $id, 'gsw-CH', 'Neuigkeite' );
+            $this->newRequest();
+            eZContentObjectTreeNode::fetch( $nodeID )->updateSubTreePath();
+        }
+        $tables = function () {
+            $out = array();
+            foreach ( array( 'ezurlalias_ml', 'exp_urlalias' ) as $table )
+                $out[$table] = $this->db->arrayQuery( "SELECT * FROM $table WHERE action <> 'nop:' ORDER BY parent, text_md5" );
+            return $out;
+        };
+        $import = function ( $old, $target, $language, $state ) {
+            $plan = ( new expUrlMapPlanner() )->plan( array( new expUrlMapRow( $old, $target, '', '', '', '', 1, '' ) ),
+                                                     array( 'siteaccess' => '*', 'language' => $language, 'on_conflict' => 'overwrite', 'source_name' => 'test.csv', 'format' => 'csv' ) );
+            $this->assertSame( array( $state ), array_column( $plan->items(), 'state' ), json_encode( $plan->items() ) );
+            $importer = new expUrlMapImporter( array( 'db' => $this->db, 'user_id' => 14, 'audit' => function () {} ) );
+            $result = $importer->apply( $plan );
+            $this->assertSame( 0, $result['counts']['failed'] );
+            return $result['batch_id'];
+        };
+        $undo = function ( $batchID ) {
+            return ( new expUrlMapImporter( array( 'db' => $this->db, 'user_id' => 14, 'audit' => function () {} ) ) )->undo( $batchID )['state'];
+        };
+        $leadsTo = function ( $path ) {
+            $this->newRequest();
+            $uri = $path;
+            eZURLAliasML::translate( $uri );
+            return $uri;
+        };
+        $this->site( array( 'gsw-CH', 'eng-US' ) );
+        $import( '/neuigkeite', 'node:61', 'eng-US', 'conflict' );
+        $start = $tables();
+
+        $first = $import( '/old/page.html', 'node:60', 'gsw-CH', 'new' );
+        $withAlias = $tables();
+        $this->assertCount( count( $start['exp_urlalias'] ) + 1, $withAlias['exp_urlalias'] );
+        $this->assertSame( $start['ezurlalias_ml'], $withAlias['ezurlalias_ml'] );
+        $import( '/old/page.html', 'node:60', 'gsw-CH', 'unchanged' );
+        $this->assertNotSame( 'old/page.html', $leadsTo( 'old/page.html' ) );
+
+        // the same address for another page, in a language with a bit: the alias of before is in the undo
+        $second = $import( '/old/page.html', 'node:61', 'eng-US', 'changed' );
+        $this->assertSame( $start['exp_urlalias'], $tables()['exp_urlalias'] );
+        $this->assertCount( count( $start['ezurlalias_ml'] ) + 1, $tables()['ezurlalias_ml'] );
+        $this->assertSame( 'undone', $undo( $second ) );
+        $this->assertSame( $withAlias, $tables() );
+        $this->assertSame( 'undone', $undo( $first ) );
+        $this->assertSame( $start, $tables() );
+
+        $urls = array_column( $start['exp_urlalias'], 'text' );
+        $this->assertSame( array( 'neuigkeite' ), array_map( 'strtolower', $urls ) );
+        ezpINIHelper::restoreINISettings();
+    }
+
     /** XC-10 */
     public function testWithoutExtraLanguagesTheTablesAreNotAsked()
     {

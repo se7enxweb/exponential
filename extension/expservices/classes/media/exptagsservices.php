@@ -384,7 +384,7 @@ class expTagsServices extends expAttrServiceBase
     protected static function localeOf()
     {
         $code = self::post( 'locale', 'string', '' );
-        $language = $code !== '' ? eZContentLanguage::fetchByLocale( $code ) : eZContentLanguage::topPriorityLanguage();
+        $language = $code !== '' ? eZContentLanguage::fetchByLocale( $code ) : eZContentLanguage::topPriorityMainLanguage();
         if ( !$language instanceof eZContentLanguage )
             throw new expServiceException( "Unknown language '$code'", 422 );
         return $language;
@@ -394,6 +394,8 @@ class expTagsServices extends expAttrServiceBase
     {
         if ( $keyword === '' )
             throw new expServiceException( 'The keyword is empty', 422 );
+        if ( $language->isExtra() )
+            throw new expServiceException( $language->attribute( 'locale' ) . ' cannot be the main language of a tag', 422 );
         if ( eZTagsObject::exists( 0, $keyword, (int)$parentId ) )
             throw new expServiceException( 'A tag or synonym with that keyword exists at this location', 409 );
         $db = eZDB::instance();
