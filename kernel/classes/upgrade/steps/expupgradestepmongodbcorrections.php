@@ -13,6 +13,8 @@
  *
  * - The unique index on ezurlalias_ml.id becomes an ordinary one: the addresses of an object in several languages share
  *   the id, so an address in a second language could not be stored.
+ * - A unique index of the kernel's schema on a column that may be NULL (ezcontentobject.remote_id ...) holds only the rows
+ *   that have a value: MongoDB counted a missing value as one and allowed a single row without it.
  * - A counter (collection ezsequence) below the highest id of its table is raised to it: the counters of ezkeyword and
  *   ezpreferences started at 1 in an imported database, and new rows took ids in use. No counter is lowered.
  * - A number in a column the schema declares as text becomes text ("2024"), so that names, logins and remote ids are
@@ -62,6 +64,8 @@ class expUpgradeStepMongoDBCorrections extends expUpgradeBaseStep
         $plan = array();
         foreach ( self::wrongIndexes( $context->db() ) as $name )
             $plan[] = "replace the unique index $name of ezurlalias_ml by one that is not unique";
+        foreach ( self::indexesWithoutFilter( $context->db() ) as $index )
+            $plan[] = "let the unique index {$index['name']} of {$index['table']} allow several rows without a value";
         foreach ( self::lowCounters( $context ) as $name => $counter )
             $plan[] = "raise the counter $name from {$counter['seq']} to {$counter['highest']}";
         foreach ( self::numbersInTexts( $context ) as $table => $columns )
@@ -81,6 +85,22 @@ class expUpgradeStepMongoDBCorrections extends expUpgradeBaseStep
             $aliases->dropIndex( $name );
             $aliases->createIndex( array( 'id' => 1 ), array( 'name' => 'ezurlalias_ml_id' ) );
             $done[] = "replaced the unique index $name of ezurlalias_ml by one that is not unique";
+        }
+        foreach ( self::indexesWithoutFilter( $db ) as $index )
+        {
+            $collection = self::collection( $db, $index['table'] );
+            $collection->dropIndex( $index['name'] );
+            $options = array( 'name' => $index['name'], 'unique' => true );
+            try
+            {
+                $collection->createIndex( $index['keys'], $options + array( 'partialFilterExpression' => $index['filter'] ) );
+                $done[] = "the unique index {$index['name']} of {$index['table']} allows several rows without a value";
+            }
+            catch ( Exception $e )
+            {
+                $failures[] = "index {$index['name']} of {$index['table']}: " . $e->getMessage();
+                $collection->createIndex( $index['keys'], $options );
+            }
         }
         foreach ( self::lowCounters( $context ) as $name => $counter )
         {
@@ -115,7 +135,7 @@ class expUpgradeStepMongoDBCorrections extends expUpgradeBaseStep
         if ( method_exists( $db, 'fallbackInvalidate' ) )
             $db->fallbackInvalidate();
         if ( $failures )
-            throw new RuntimeException( count( $failures ) . ' value(s) could not be stored as text, correct them by hand and run the step again: '
+            throw new RuntimeException( count( $failures ) . ' correction(s) could not be made, correct the values by hand and run the step again: '
                                         . implode( '; ', array_slice( $failures, 0, 5 ) ) );
         return $done;
     }
@@ -141,6 +161,42 @@ class expUpgradeStepMongoDBCorrections extends expUpgradeBaseStep
             if ( $index->isUnique() && array_keys( (array)$index->getKey() ) === array( 'id' ) )
                 $names[] = $index->getName();
         return $names;
+    }
+
+    /**
+     * The unique indexes of the kernel's schema that must allow several rows without a value (expMongoDB::uniqueIndexFilter())
+     * and do not. An index that is missing is not reported. Empty on a database that is not MongoDB itself.
+     *
+     * @param expMongoDB $db
+     * @return array[] table, name, keys, filter
+     */
+    public static function indexesWithoutFilter( $db )
+    {
+        $profile = $db->wireProfile();
+        if ( $profile['name'] !== 'mongodb' )
+            return array();
+        $collections = array_flip( $db->listCollectionNames() );
+        $found = array();
+        foreach ( eZDbSchema::readArray( 'share/db_schema.dba' ) as $table => $definition )
+        {
+            if ( !isset( $collections[$table], $definition['indexes'] ) )
+                continue;
+            foreach ( $definition['indexes'] as $index )
+            {
+                if ( $index['type'] !== 'unique' )
+                    continue;
+                $fields = array();
+                foreach ( $index['fields'] as $field )
+                    $fields[] = is_array( $field ) ? $field['name'] : $field;
+                $filter = expMongoDB::uniqueIndexFilter( $fields, $definition['fields'] );
+                if ( !$filter )
+                    continue;
+                foreach ( self::collection( $db, $table )->listIndexes() as $existing )
+                    if ( $existing->isUnique() && array_keys( (array)$existing->getKey() ) === $fields && !isset( $existing['partialFilterExpression'] ) )
+                        $found[] = array( 'table' => $table, 'name' => $existing->getName(), 'keys' => (array)$existing->getKey(), 'filter' => $filter );
+            }
+        }
+        return $found;
     }
 
     /**

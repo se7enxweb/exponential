@@ -122,7 +122,8 @@ MongoDB hat kein Verzeichnis `update/database/`. Was es ersetzt:
 - Die Papierkorb-Dokumente erhalten beim Schreiben `trashed_by` und `trashed_via`; ältere werden mit ihren Standards
   gelesen, `movetrashrecords.php` läuft also wie auf den anderen Engines.
 - `./console exp:upgrade` hat den Schritt `6.0.15-mongodb-corrections`: Er korrigiert einen eindeutigen Index, der Adressen
-  in einer zweiten Sprache abwies, Zähler unter den schon vergebenen IDs (eine importierte Datenbank) und Texte wie
+  in einer zweiten Sprache abwies, eindeutige Indizes, die nur eine Zeile ohne Wert erlaubten
+  (`ezcontentobject.remote_id`), Zähler unter den schon vergebenen IDs (eine importierte Datenbank) und Texte wie
   `2024`, die die Installation als Zahlen gespeichert hatte. Ohne `--apply` zeigt er nur, was er tun würde. Ein Text, der
   dabei Nullen verloren hatte (`007` als 7 gespeichert), wird `7`; korrigieren Sie einen solchen Wert von Hand.
 - Führen Sie `bin/mongodb/create_indexes.js` nach einem Upgrade erneut aus.

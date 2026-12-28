@@ -4,8 +4,8 @@
 // Run with:
 //   mongosh "mongodb://<user>:<password>@localhost:27017/exp" --file create_indexes.js
 //
-// It can run again at any time: an index on the same fields is left as it is, whatever its name. One index is
-// corrected: an earlier version of this script made ezurlalias_ml.id unique, and the address of an object in a second
+// It can run again at any time: an index on the same fields is left as it is, whatever its name. Two indexes are
+// corrected: the unique one on ezcontentobject.remote_id allowed one object without a remote id only, and an earlier version of this script made ezurlalias_ml.id unique, and the address of an object in a second
 // language, which shares the id of the first, could not be stored. An index that cannot be created (two documents
 // with the same value in a unique one) is reported, the others are still made, and the script ends with an error.
 //
@@ -26,21 +26,37 @@ function expIndex(collection, fields, options) {
     // a collection that does not exist yet has no indexes; createIndex() makes it
     if (e.code !== 26) throw e;
   }
+  // several documents without a value, as NULL in SQL: the index holds only the documents that have one
+  var filter = null;
+  (options.nullableTexts || []).forEach(function (field) { filter = filter || {}; filter[field] = { $gte: "" }; });
+  var replaced = null;
   for (var i = 0; i < existing.length; i++) {
     var ascending = Object.keys(existing[i].key).every(function (field) { return Number(existing[i].key[field]) === 1; });
     if (!ascending || Object.keys(existing[i].key).join(",") !== wanted) continue;
-    if (!existing[i].unique || unique || !options.neverUnique) {
+    var plain = filter && existing[i].unique && !existing[i].partialFilterExpression;
+    if (!plain && (!existing[i].unique || unique || !options.neverUnique)) {
       expKept++;
       return;
     }
     db.getCollection(collection).dropIndex(existing[i].name);
+    if (plain) replaced = existing[i].name;
     print("Dropped the unique index " + existing[i].name + " of " + collection + " (" + wanted + ")");
   }
   var settings = {};
   if (options.name) settings.name = options.name;
   if (unique) settings.unique = true;
   try {
-    db.getCollection(collection).createIndex(key, settings);
+    if (filter) {
+      try {
+        db.getCollection(collection).createIndex(key, Object.assign({ partialFilterExpression: filter }, settings));
+      } catch (e) {
+        // a database without partial indexes keeps the plain one
+        db.getCollection(collection).createIndex(key, settings);
+        if (replaced) print("The database refused the new index (" + e.message + "); the earlier one is back");
+      }
+    } else {
+      db.getCollection(collection).createIndex(key, settings);
+    }
     expCreated++;
   } catch (e) {
     expFailed++;
@@ -53,7 +69,7 @@ expIndex("ezcontentobject", ["id"], { name: "PRIMARY", unique: true });
 expIndex("ezcontentobject", ["contentclass_id"], { name: "ezcontentobject_classid" });
 expIndex("ezcontentobject", ["section_id"]);
 expIndex("ezcontentobject", ["status"], { name: "ezcontentobject_status" });
-expIndex("ezcontentobject", ["remote_id"], { name: "ezcontentobject_remote_id", unique: true });
+expIndex("ezcontentobject", ["remote_id"], { name: "ezcontentobject_remote_id", unique: true, nullableTexts: ["remote_id"] });
 expIndex("ezcontentobject", ["owner_id"], { name: "ezcontentobject_owner" });
 
 // Tree / node navigation

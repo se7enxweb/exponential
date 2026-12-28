@@ -2312,6 +2312,7 @@ class expMongoDB extends eZDBInterface
             try
             {
                 $collection = $this->collection( $tableName );
+                $nullable = self::parseCreateTableNullable( $m[2] );
                 foreach ( self::parseCreateTableIndexes( $m[2] ) as $indexName => $index )
                 {
                     $keyDoc = array();
@@ -2324,7 +2325,7 @@ class expMongoDB extends eZDBInterface
 
                     // Re-issuing an identical index is a no-op in MongoDB, which
                     // is what IF NOT EXISTS has to mean here.
-                    $collection->createIndex( $keyDoc, $options );
+                    $this->createTableIndex( $collection, $keyDoc, $options, $nullable );
                 }
                 // A database whose sort needs an index on the field (Cosmos DB): one per column
                 foreach ( self::sortIndexes( $this->wireProfile(), self::parseCreateTableColumns( $m[2] ),
@@ -4633,6 +4634,82 @@ class expMongoDB extends eZDBInterface
             if ( !isset( $leading[$column] ) )
                 $extra['exp_sort_' . $column] = array( $column => 1 );
         return $extra;
+    }
+
+    /**
+     * The columns of the body of a CREATE TABLE that may be NULL and have no other default, as uniqueIndexFilter() reads
+     * them.
+     *
+     * @param string $body
+     * @return array column => array( 'type' => 'varchar' or 'int' ); a column that is neither text nor number is left out
+     */
+    static function parseCreateTableNullable( $body )
+    {
+        $nullable = array();
+        foreach ( self::splitSqlList( $body ) as $clause )
+        {
+            $clause = trim( $clause );
+            if ( preg_match( '/^(PRIMARY|UNIQUE|KEY|INDEX|CONSTRAINT|FOREIGN|CHECK|FULLTEXT|SPATIAL)\b/i', $clause )
+              || !preg_match( '/^[`"]?(\w+)[`"]?\s+(\w+)/', $clause, $m )
+              || preg_match( '/\bNOT\s+NULL\b|\bPRIMARY\s+KEY\b|\bAUTO_INCREMENT\b|\bSERIAL\b|\bDEFAULT\s+(?!NULL\b)/i', $clause ) )
+                continue;
+            if ( preg_match( '/char|text/i', $m[2] ) )
+                $nullable[$m[1]] = array( 'type' => 'varchar' );
+            elseif ( preg_match( '/int|decimal|numeric|float|double|real/i', $m[2] ) )
+                $nullable[$m[1]] = array( 'type' => 'int' );
+        }
+        return $nullable;
+    }
+
+    /**
+     * What a unique index covers, so that several rows may have no value, as in SQL: MongoDB counts a missing or null
+     * value as a value and allows it once. Every column that may be NULL gets the condition that it has a value, written
+     * as a range, which a search for one value lies in, so that the index still answers it. The Exponential Platform makes
+     * the same index in a shared database. Pure.
+     *
+     * @param string[] $fields the columns of the index
+     * @param array $columns column => array( 'type', 'not_null', 'default' ) as a .dba file or declaredColumns() has them
+     * @return array the partialFilterExpression, empty when no column may be NULL
+     */
+    static function uniqueIndexFilter( array $fields, array $columns )
+    {
+        $filter = array();
+        foreach ( $fields as $field )
+            if ( isset( $columns[$field]['type'] ) && empty( $columns[$field]['not_null'] ) && !isset( $columns[$field]['default'] )
+                 && $columns[$field]['type'] !== 'auto_increment' )
+                $filter[$field] = array( '$gte' => preg_match( '/char|text/', $columns[$field]['type'] ) ? '' : -INF );
+        return $filter;
+    }
+
+    /**
+     * Makes an index of a table. An index of that name that an earlier version made without the condition of
+     * uniqueIndexFilter() stays (the upgrade step 6.0.15-mongodb-corrections replaces it), and a database that has no
+     * partial indexes gets the plain one.
+     *
+     * @param MongoDB\Collection|expMongoDBTransactionCollection $collection
+     * @param array $keyDoc
+     * @param array $options name, unique
+     * @param array $columns see uniqueIndexFilter()
+     */
+    function createTableIndex( $collection, array $keyDoc, array $options, array $columns )
+    {
+        $filter = !empty( $options['unique'] ) && $options['name'] !== 'PRIMARY' ? self::uniqueIndexFilter( array_keys( $keyDoc ), $columns ) : array();
+        if ( $filter )
+        {
+            try
+            {
+                $collection->createIndex( $keyDoc, $options + array( 'partialFilterExpression' => $filter ) );
+                return;
+            }
+            catch ( Exception $e )
+            {
+                // 85 IndexOptionsConflict, 86 IndexKeySpecsConflict
+                $profile = $this->wireProfile();
+                if ( !in_array( (int)$e->getCode(), array( 85, 86 ), true ) && $profile['name'] === 'mongodb' )
+                    throw $e;
+            }
+        }
+        $collection->createIndex( $keyDoc, $options );
     }
 
     static function parseCreateTableIndexes( $body )

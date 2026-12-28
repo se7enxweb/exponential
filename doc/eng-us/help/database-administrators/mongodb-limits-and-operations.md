@@ -140,7 +140,7 @@ MongoDB has no `update/database/` directory. What replaces it:
 - The trash documents get `trashed_by` and `trashed_via` when written; older ones read as their defaults, so
   `movetrashrecords.php` runs as on the other engines.
 - `./console exp:upgrade` has the step `6.0.15-mongodb-corrections`: it corrects a unique index that refused addresses in
-  a second language, counters that were lower than the ids in use (an imported database), and texts such as `2024` that
+  a second language, unique indexes that allowed only one row without a value (`ezcontentobject.remote_id`), counters that were lower than the ids in use (an imported database), and texts such as `2024` that
   the setup had stored as numbers. Without `--apply` it only shows what it would do. A text that lost zeros on the way
   (`007` stored as 7) becomes `7`; correct such a value by hand.
 - Run `bin/mongodb/create_indexes.js` again after an upgrade.

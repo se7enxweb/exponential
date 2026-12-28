@@ -28,6 +28,9 @@
 
 ### Fixed
 
+- Fixed: On MongoDB only one content object could be without a remote id. A unique index on a column that may be NULL holds
+  only the rows that have a value now, as in SQL. Existing sites get it with the upgrade step
+  `6.0.15-mongodb-corrections` or `bin/mongodb/create_indexes.js`.
 - Fixed: `DELETE FROM` a table without a `WHERE` was logged as unhandled SQL and deleted nothing on MongoDB, so emptying the
   search index, the search log or the notification events there did nothing.
 - Fixed: The import from MySQL (`bin/mongodb/`) stopped at the first price or currency rate, and stored a text such as the

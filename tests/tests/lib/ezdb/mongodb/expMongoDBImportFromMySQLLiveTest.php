@@ -3,7 +3,7 @@
  * A site moved from MySQL to MongoDB with the scripts of bin/mongodb/, against real servers:
  *
  *  IM-L1 export_mysql.sh, validate_ndjson.sh, fixup_ndjson.py, import_all.sh and create_indexes.js (twice), on a database
- *        with the kernel schema and the clean data, plus a second language of an address, a second version of a field, texts
+ *        with the kernel schema and the clean data, plus a second language of an address, a second version of a field, two objects without a remote id, texts
  *        that look like numbers, prices, umlauts and an emoji: every row of every table arrives, each value with its type
  *  IM-L2 the driver works on the result: both addresses are found, a new row gets an id that is not in use
  *
@@ -128,6 +128,10 @@ class expMongoDBImportFromMySQLLiveTest extends PHPUnit\Framework\TestCase
         $this->insert( 'ezcontentobject_attribute', array( 'version' => $field['version'] + 1, 'data_text' => '007' ) + $field );
         foreach ( array( 498 => '2024', 499 => "Gr\u{f6}\u{df}e \u{1f600}", 500 => '1.50', 497 => 'NULL' ) as $id => $keyword )
             $this->insert( 'ezkeyword', array( 'id' => $id, 'keyword' => $keyword, 'class_id' => 2 ) );
+        // two objects without a remote id, which a unique index of SQL allows
+        $object = $this->rows( 'SELECT * FROM ezcontentobject ORDER BY id LIMIT 1' )[0];
+        foreach ( array( 9001, 9002 ) as $id )
+            $this->insert( 'ezcontentobject', array( 'id' => $id, 'remote_id' => null ) + $object );
         $this->insert( 'ezpackage', array( 'id' => 900, 'name' => 'import', 'version' => '1.10', 'install_date' => 5 ) );
         $this->insert( 'ezmultipricedata', array( 'id' => 900, 'contentobject_attr_id' => 1, 'contentobject_attr_version' => 1, 'currency_code' => 'EUR', 'type' => 1, 'value' => '12.50' ) );
 

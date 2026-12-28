@@ -32,6 +32,18 @@ class expMongoDBTypedValuesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '14', expMongoSchema::typedValue( '14', 'varchar', 'parent_remote_id' ) );
     }
 
+    public function testAUniqueIndexHoldsOnlyRowsWithAValueWhereNullIsAllowed()
+    {
+        $schema = array();
+        include 'share/db_schema.dba';
+        $this->assertSame( array( 'remote_id' => array( '$gte' => '' ) ), expMongoDB::uniqueIndexFilter( array( 'remote_id' ), $schema['ezcontentobject']['fields'] ) );
+        $this->assertSame( array( 'workflow_process_id' => array( '$gte' => -INF ) ), expMongoDB::uniqueIndexFilter( array( 'workflow_process_id' ), $schema['ezmodule_run']['fields'] ) );
+        $this->assertSame( array( 'client_id' => array( '$gte' => '' ) ), expMongoDB::uniqueIndexFilter( array( 'client_id', 'version' ), $schema['ezprest_clients']['fields'] ) );
+        $this->assertSame( array(), expMongoDB::uniqueIndexFilter( array( 'login' ), $schema['ezuser']['fields'] ) );
+        $this->assertSame( array( 'a' => array( 'type' => 'varchar' ), 'b' => array( 'type' => 'int' ) ),
+            expMongoDB::parseCreateTableNullable( "id int NOT NULL, a varchar(9) DEFAULT NULL, b int(11), c varchar(9) DEFAULT '', d datetime, UNIQUE KEY a ( a )" ) );
+    }
+
     public function testOneCounterNamePerTable()
     {
         $this->assertSame( 'ezkeyword', expMongoDB::counterName( 'ezkeyword.id' ) );
