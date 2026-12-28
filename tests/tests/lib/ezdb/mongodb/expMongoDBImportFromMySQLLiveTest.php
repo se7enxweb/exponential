@@ -126,7 +126,7 @@ class expMongoDBImportFromMySQLLiveTest extends PHPUnit\Framework\TestCase
         $this->insert( 'ezurlalias_ml', array( 'text' => 'Gestaltung', 'text_md5' => md5( 'gestaltung' ), 'lang_mask' => 4 ) + $address );
         $field = $this->rows( 'SELECT * FROM ezcontentobject_attribute ORDER BY id LIMIT 1' )[0];
         $this->insert( 'ezcontentobject_attribute', array( 'version' => $field['version'] + 1, 'data_text' => '007' ) + $field );
-        foreach ( array( 498 => '2024', 499 => "Gr\u{f6}\u{df}e \u{1f600}", 500 => '1.50' ) as $id => $keyword )
+        foreach ( array( 498 => '2024', 499 => "Gr\u{f6}\u{df}e \u{1f600}", 500 => '1.50', 497 => 'NULL' ) as $id => $keyword )
             $this->insert( 'ezkeyword', array( 'id' => $id, 'keyword' => $keyword, 'class_id' => 2 ) );
         $this->insert( 'ezpackage', array( 'id' => 900, 'name' => 'import', 'version' => '1.10', 'install_date' => 5 ) );
         $this->insert( 'ezmultipricedata', array( 'id' => 900, 'contentobject_attr_id' => 1, 'contentobject_attr_version' => 1, 'currency_code' => 'EUR', 'type' => 1, 'value' => '12.50' ) );
@@ -139,7 +139,8 @@ class expMongoDBImportFromMySQLLiveTest extends PHPUnit\Framework\TestCase
         $directory = getcwd() . '/var/tmp/' . $this->name;
         $exported = escapeshellarg( "$directory/export" );
         $fixed = escapeshellarg( "$directory/fixed" );
-        $this->command( "bash bin/mongodb/export_mysql.sh $exported", array( 'MYSQL_HOST' => $this->source['host'], 'MYSQL_USER' => $this->name,
+        $this->command( "bash bin/mongodb/export_mysql.sh $exported", array( 'MYSQL_HOST' => $this->source['host'], 'MYSQL_PORT' => (string)$this->source['port'],
+                                                                        'MYSQL_USER' => $this->name,
                                                                         'MYSQL_DB' => $this->name, 'MYSQL_PASSWORD' => $password ) );
         $this->command( "bash bin/mongodb/validate_ndjson.sh $exported" );
         $this->command( "python3 bin/mongodb/fixup_ndjson.py $exported $fixed" );

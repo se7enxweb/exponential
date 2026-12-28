@@ -13,6 +13,8 @@
   stay as they are (*MongoDB: limits and operations*, "Transactions").
 - Added: Two editors who publish at the same time do not stop each other: a transaction that the server ends because of
   another one is made again while the documents it changes are unchanged.
+- Added: `bin/mongodb/export_mysql.sh` reads the port of the MySQL server from `MYSQL_PORT`, `mysql2ndjson.py` from
+  `--port` (3306 without).
 
 ### Updated
 
@@ -27,5 +29,5 @@
 ### Fixed
 
 - Fixed: The import from MySQL (`bin/mongodb/`) stopped at the first price or currency rate, and stored a text such as the
-  package version `1.10` as the number `1`.
+  package version `1.10` as the number `1`. A text that is exactly `NULL` was left out.
 - Fixed: `expMongoDB::close()` did not release the client of a connection with URI options.

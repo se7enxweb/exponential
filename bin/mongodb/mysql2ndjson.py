@@ -66,6 +66,7 @@ def main():
 
     ap = argparse.ArgumentParser(description='Export MySQL/MariaDB Exponential tables to NDJSON')
     ap.add_argument('--host', default='localhost')
+    ap.add_argument('--port', type=int, default=3306)
     ap.add_argument('--user', required=True)
     # the password: --password, else the environment variable MYSQL_PASSWORD (preferred: not in the process list)
     ap.add_argument('--password', default=None)
@@ -80,7 +81,7 @@ def main():
 
     os.makedirs(args.outdir, exist_ok=True)
     conn = mysql.connector.connect(
-        host=args.host, user=args.user, password=args.password,
+        host=args.host, port=args.port, user=args.user, password=args.password,
         database=args.db, charset='utf8mb4'
     )
     cur = conn.cursor(dictionary=False)

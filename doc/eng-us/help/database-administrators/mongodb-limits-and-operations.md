@@ -163,7 +163,7 @@ The scripts in `bin/mongodb/` move an existing MySQL site:
 |---|---|
 | `export_mysql.sh` | dumps every Exponential table from MySQL to NDJSON (the password comes from `MYSQL_PASSWORD`) |
 | `mysql2ndjson.py` | the converter `export_mysql.sh` calls |
-| `fixup_ndjson.py` | post-processes the files: `NULL` strings dropped, known integer fields cast |
+| `fixup_ndjson.py` | post-processes the files: empty (null) fields left out, known integer fields cast; the text "NULL" in a text field stays |
 | `validate_ndjson.sh` | checks that each file is valid JSON, one object per line; exit 1 on errors |
 | `import_all.sh` | imports the files into MongoDB in dependency order |
 

@@ -145,7 +145,7 @@ Die Skripte in `bin/mongodb/` ziehen eine bestehende MySQL-Website um:
 |---|---|
 | `export_mysql.sh` | schreibt jede Exponential-Tabelle aus MySQL als NDJSON (das Passwort kommt aus `MYSQL_PASSWORD`) |
 | `mysql2ndjson.py` | der Konverter, den `export_mysql.sh` aufruft |
-| `fixup_ndjson.py` | bearbeitet die Dateien nach: `NULL`-Zeichenketten entfernt, bekannte Ganzzahlfelder umgewandelt |
+| `fixup_ndjson.py` | bearbeitet die Dateien nach: leere Felder (null) weggelassen, bekannte Ganzzahlfelder umgewandelt; der Text „NULL“ in einem Textfeld bleibt |
 | `validate_ndjson.sh` | prüft, dass jede Datei gültiges JSON ist, ein Objekt je Zeile; Exit-Code 1 bei Fehlern |
 | `import_all.sh` | importiert die Dateien in der Reihenfolge ihrer Abhängigkeiten nach MongoDB |
 

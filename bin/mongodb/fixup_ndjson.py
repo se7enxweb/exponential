@@ -3,7 +3,8 @@
 fixup_ndjson.py — post-process NDJSON files before MongoDB import.
 
 What this does:
-  1. Converts 'NULL' string values to omitted fields
+  1. Omits a field that is null (JSON null, or the text NULL in an integer field). mysql2ndjson.py writes no field for
+     a null, so the text "NULL" in any other field is what somebody typed and stays
   2. Casts known integer fields to int (handles string numbers from MySQL tab-export); a text column of the same
      name stays a text (TEXT_FIELDS), and so does a text that is not an integer ("1.10", "007")
 
@@ -41,9 +42,10 @@ def fixup(doc, table=''):
     out = {}
     texts = TEXT_FIELDS.get(table, ())
     for k, v in doc.items():
-        if v == 'NULL' or v is None:
+        integer = k in INT_FIELDS and k not in texts
+        if v is None or (integer and v == 'NULL'):
             continue
-        if k in INT_FIELDS and k not in texts and isinstance(v, str) and INTEGER.fullmatch(v):
+        if integer and isinstance(v, str) and INTEGER.fullmatch(v):
             v = int(v)
         out[k] = v
     return out

@@ -13,7 +13,7 @@
  * @package tests
  */
 
-chdir( dirname( __DIR__, 7 ) );
+chdir( dirname( __DIR__, 6 ) );
 require_once 'autoload.php';
 
 $cli = eZCLI::instance();
