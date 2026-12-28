@@ -18,6 +18,7 @@
  *  XL-11  a database that does not answer is not "switched off": the list is not stored, and content is not saved
  *  XL-12  the id of a removed language is not given again, also not one that a leftover row has
  *  XL-13  a URL alias whose action does not fit is refused, not cut
+ *  XL-14  the keywords of the extension eztags: found by code when published, and they keep the language in use
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageTest.php
  *
@@ -405,6 +406,38 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
                            $this->found( "SELECT ezcontentobject.id AS object_id, content_translation AS code FROM ezcontentobject, ezcontentobject_name
                                           WHERE ezcontentobject.id = contentobject_id AND current_version = content_version AND " .
                                          eZContentLanguage::sqlFilter( 'ezcontentobject_name', 'ezcontentobject', 'language_id', 'language_mask', 'gsw-CH' ) ) );
+    }
+
+    /** XL-14 */
+    public function testKeywordsOfTags()
+    {
+        $this->extraLanguages();
+        $this->db->query( 'CREATE TABLE eztags ( id INTEGER PRIMARY KEY, main_language_id INTEGER, language_mask INTEGER )' );
+        $this->db->query( 'CREATE TABLE eztags_keyword ( keyword_id INTEGER, language_id INTEGER, keyword TEXT, locale TEXT, status INTEGER )' );
+        $tags = array( 1 => array( 'eng-US' => 1 ), 2 => array( 'eng-US' => 1, 'gsw-CH' => 1 ), 3 => array( 'eng-US' => 1, 'gsw-CH' => 0 ) );
+        foreach ( $tags as $id => $keywords )
+        {
+            $this->insert( 'eztags', array( 'id' => $id, 'main_language_id' => 2, 'language_mask' => 2 ) );
+            foreach ( $keywords as $code => $status )
+                $this->insert( 'eztags_keyword', array( 'keyword_id' => $id, 'language_id' => eZContentLanguage::fetchByLocale( $code )->mask(), 'keyword' => $code, 'locale' => $code, 'status' => $status ) );
+        }
+        $expected = array( 'gsw-CH' => array( 2 => array( 'gsw-CH' ) ),
+                           'gsw-CH,eng-US' => array( 1 => array( 'eng-US' ), 2 => array( 'gsw-CH' ), 3 => array( 'eng-US' ) ),
+                           'eng-US,gsw-CH' => array( 1 => array( 'eng-US' ), 2 => array( 'eng-US' ), 3 => array( 'eng-US' ) ) );
+        foreach ( $expected as $site => $found )
+        {
+            $this->site( explode( ',', $site ) );
+            $this->assertSame( $found, $this->found( 'SELECT eztags.id AS object_id, eztags_keyword.locale AS code FROM eztags, eztags_keyword WHERE eztags.id = eztags_keyword.keyword_id AND ' .
+                eZContentLanguage::languagesSQLFilter( 'eztags' ) . ' AND ' . eZContentLanguage::sqlFilter( 'eztags_keyword', 'eztags' ) ), $site );
+        }
+
+        // a draft would show nothing without its language either
+        $id = eZContentLanguage::fetchByLocale( 'gsw-CH' )->attribute( 'id' );
+        $this->assertFalse( (bool)eZContentLanguage::removeLanguage( $id ) );
+        $this->db->query( 'DELETE FROM eztags_keyword WHERE language_id = 0 AND status = 1' );
+        $this->assertFalse( (bool)eZContentLanguage::removeLanguage( $id ) );
+        $this->db->query( 'DELETE FROM eztags_keyword WHERE language_id = 0' );
+        $this->assertTrue( (bool)eZContentLanguage::removeLanguage( $id ) );
     }
 
     /** XL-08 */

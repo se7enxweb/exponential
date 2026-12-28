@@ -25,6 +25,10 @@ final class expExtraLanguageFilter
     const NAME = 'name';
     const ATTRIBUTE = 'attribute';
 
+    /** The tables of the extension eztags: a keyword in an extra language has language_id 0 and its code, and counts when it is published */
+    const TAG = 'tag';
+    const TAG_KEYWORD = 'tag_keyword';
+
     /** Tables with bits only: their extra languages are in a table of its own, which their queries do not read yet */
     const BITS = 'bits';
 
@@ -40,8 +44,8 @@ final class expExtraLanguageFilter
         'ezcobj_state_group' => self::BITS,
         'ezcobj_state_group_language' => self::BITS,
         'ezurlalias_ml' => self::BITS,
-        'eztags' => self::BITS,
-        'eztags_keyword' => self::BITS,
+        'eztags' => self::TAG,
+        'eztags_keyword' => self::TAG_KEYWORD,
     );
 
     /** kind => the columns with the object and its version */
@@ -54,6 +58,7 @@ final class expExtraLanguageFilter
     const TRANSLATED = array(
         self::NAME => array( 'ezcontentobject_name', 'content_translation', array( 'contentobject_id', 'content_version' ) ),
         self::ATTRIBUTE => array( 'ezcontentobject_attribute', 'language_code', array( 'contentobject_id', 'version', 'contentclassattribute_id' ) ),
+        self::TAG_KEYWORD => array( 'eztags_keyword', 'locale', array( 'keyword_id' ) ),
     );
 
     /** Oracle allows 1000 values in a list */
@@ -115,6 +120,8 @@ final class expExtraLanguageFilter
     {
         if ( $kind === self::ATTRIBUTE )
             return "( $table.language_id = 0 AND " . $this->inSQL( "$table.language_code", $this->extraCodes() ) . ' )';
+        if ( $kind === self::TAG )
+            return "EXISTS ( SELECT 1 FROM eztags_keyword exp_tk WHERE exp_tk.keyword_id = $table.id AND exp_tk.language_id = 0 AND exp_tk.status = 1 AND " . $this->inSQL( 'exp_tk.locale', $this->extraCodes() ) . ' )';
         if ( !isset( self::VERSION_COLUMNS[$kind] ) )
             return false;
         list( $object, $version ) = self::VERSION_COLUMNS[$kind];
@@ -147,9 +154,9 @@ final class expExtraLanguageFilter
         foreach ( $keys as $key )
             $same[] = "exp_better.$key = $table.$key";
         $mask = "$listTable.$listColumn";
-        return "\n ( " . $this->rowSQL( $table, $codeColumn, $mask ) . "\n   AND " . $this->placeSQL( $table, $codeColumn ) . ' <= ' . ( count( $this->languages ) + 1 ) .
+        return "\n ( " . $this->rowSQL( $table, $codeColumn, $mask, $kind ) . "\n   AND " . $this->placeSQL( $table, $codeColumn ) . ' <= ' . ( count( $this->languages ) + 1 ) .
                "\n   AND NOT EXISTS ( SELECT 1 FROM $realTable exp_better WHERE " . implode( ' AND ', $same ) .
-               "\n     AND " . $this->rowSQL( 'exp_better', $codeColumn, $mask ) .
+               "\n     AND " . $this->rowSQL( 'exp_better', $codeColumn, $mask, $kind ) .
                "\n     AND " . $this->placeSQL( 'exp_better', $codeColumn ) . "\n       < " . $this->placeSQL( $table, $codeColumn ) . " ) ) \n";
     }
 
@@ -193,9 +200,10 @@ final class expExtraLanguageFilter
     }
 
     /** The row counts: its bit is in the mask of the object, or it is a row of an extra language */
-    private function rowSQL( $table, $codeColumn, $mask )
+    private function rowSQL( $table, $codeColumn, $mask, $kind )
     {
-        return '( ' . $this->bitSQL( "$table.language_id", $mask ) . " OR ( $table.language_id = 0 AND " . $this->inSQL( "$table.$codeColumn", $this->extraCodes() ) . ' ) )';
+        $published = $kind === self::TAG_KEYWORD ? " AND $table.status = 1" : '';
+        return '( ' . $this->bitSQL( "$table.language_id", $mask ) . " OR ( $table.language_id = 0$published AND " . $this->inSQL( "$table.$codeColumn", $this->extraCodes() ) . ' ) )';
     }
 
     /** The place of the row's language in the list, from 1; the always available row comes after the last, then all others */

@@ -186,13 +186,30 @@ class expExtraLanguage extends eZContentLanguage
             foreach ( self::TABLES as $table )
                 if ( $this->rowCount( $table ) > 0 )
                     return true;
+            return $this->isInTags();
         }
         catch ( RuntimeException $e )
         {
             eZDebug::writeError( $e->getMessage(), __METHOD__ );
             return true;
         }
-        return false;
+    }
+
+    /**
+     * Whether a tag of the extension eztags has a keyword in this language: it has the code, and 0 as language_id.
+     *
+     * @throws RuntimeException when the table is there and cannot be read
+     * @return bool
+     */
+    private function isInTags()
+    {
+        $places = new expContentLanguagePlaces( eZDB::instance() );
+        if ( !in_array( 'eztags_keyword', $places->tables(), true ) )
+            return false;
+        $code = $this->attribute( 'locale' );
+        $rows = self::rows( 'eztags_keyword', "SELECT COUNT(*) AS count FROM eztags_keyword WHERE language_id = 0 AND locale = '" . eZDB::instance()->escapeString( $code ) . "'",
+                            array( array( '$match' => array( 'language_id' => 0, 'locale' => $code ) ), array( '$count' => 'count' ) ) );
+        return $rows && (int)$rows[0]['count'] > 0;
     }
 
     /** @throws RuntimeException when the table cannot be read */

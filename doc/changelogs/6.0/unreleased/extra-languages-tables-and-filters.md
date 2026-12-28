@@ -22,6 +22,8 @@ Nothing changes on a site: the new tables are empty, and there is no way yet to 
 - Added: `expWorkflowEventLanguages`: the approval and multiplexer events can be limited to these languages, and to those
   from bit 31 on, which their column could not hold. A draft in a language without a bit counts as one in that language
   and not as one in the main language of its object. The languages are stored by their code in `data_text5`.
+- Added: The two language filters know the keywords of the extension eztags: one in a language without a bit has its
+  `locale` and `language_id` 0 and counts when it is published. A language that a tag has is in use and is not removed.
 - Added: `eZContentObject::languageSet()` and `eZContentObjectVersion::languageSet()`. Code that asks which languages
   content has uses them and not `language_mask`.
 
