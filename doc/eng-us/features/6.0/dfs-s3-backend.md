@@ -181,7 +181,7 @@ PresignedUploadTTL=900
 PresignedUploadMaxSize=1024
 ```
 
-1. The script `exp_direct_upload.js` (in the front-end and administration script lists, inert while the setting is off)
+1. The script `exp_direct_upload.js` (in the front-end and administration script lists; not loaded while the setting is off)
    sees a form with a chosen file, asks `directupload/presign` for an address (name, size, type, the form token) and
    puts the file into `var/<site>/storage/upload-staging/<random>/<name>` of the bucket.
 2. The form is sent with the field `<file field>__direct` holding the ticket instead of the file.
@@ -189,6 +189,13 @@ PresignedUploadMaxSize=1024
    temporary file, checks it has the announced size, and hands it to the datatype as an upload. So the file, image and
    media datatypes, front-end forms and the API endpoints that take multipart uploads all work unchanged.
 4. Abandoned staging objects are removed after a day by the cronjob `directuploadcleanup.php` (part `infrequent`).
+
+When `directupload/presign` gives no address (a guard in front of the site answers 403 or 405, the user has no policy,
+the answer is no JSON), the form is sent the usual way, with the file. Only a refusal of the file itself, which the
+address marks with `"refused": true`, is shown and keeps the form on the page.
+
+**After switching it on or off** clear the template and template-block caches (`./console exp:velocity deploy
+--clear-content`), so that the pages load the script, or stop loading it.
 
 **Who may upload:** the policy `directupload/presign`. Administrator has it; give it to the editors' roles, and to
 Anonymous only when front-end forms take files. **How often:** a budget of the request shield, e.g.
