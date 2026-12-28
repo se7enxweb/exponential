@@ -6662,11 +6662,11 @@ class eZContentObject extends eZPersistentObject
         } elseif ( $fetchAll )
         {
             // If $asObject is true we fetch all fields in class
-            $fields = $asObject ? "cc.*, $classNameFilter[nameField]" : "cc.id, $classNameFilter[nameField]";
+            $fields = $asObject ? "cc.*, $classNameFilter[selectField]" : "cc.id, $classNameFilter[selectField]";
             $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                      "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                      "WHERE cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . " $filterSQL AND $classNameFilter[where] " .
-                                     "ORDER BY $classNameFilter[nameField] ASC" );
+                                     "ORDER BY $classNameFilter[orderBy] ASC" );
             $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         }
         else
@@ -6679,12 +6679,12 @@ class eZContentObject extends eZPersistentObject
 
             $classIDCondition = $db->generateSQLINStatement( $classIDArray, 'cc.id' );
             // If $asObject is true we fetch all fields in class
-            $fields = $asObject ? "cc.*, $classNameFilter[nameField]" : "cc.id, $classNameFilter[nameField]";
+            $fields = $asObject ? "cc.*, $classNameFilter[selectField]" : "cc.id, $classNameFilter[selectField]";
             $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                      "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                      "WHERE $classIDCondition AND" .
                                      "      cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . " $filterSQL AND $classNameFilter[where] " .
-                                     "ORDER BY $classNameFilter[nameField] ASC" );
+                                     "ORDER BY $classNameFilter[orderBy] ASC" );
             $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         }
 
@@ -7154,20 +7154,8 @@ class eZContentObject extends eZPersistentObject
         if ( ! isset( $GLOBALS['eZContentObjectDefaultLanguage'] ) )
         {
             $defaultLanguage = false;
-            $language = eZContentLanguage::topPriorityLanguage();
             // Content is created in a language with a bit, and translated into the others
-            if ( $language && $language->isExtra() )
-            {
-                $language = false;
-                foreach ( array_merge( eZContentLanguage::prioritizedLanguages(), array_values( eZContentLanguage::fetchList() ) ) as $candidate )
-                {
-                    if ( !$candidate->isExtra() )
-                    {
-                        $language = $candidate;
-                        break;
-                    }
-                }
-            }
+            $language = eZContentLanguage::topPriorityMainLanguage();
             if ( $language )
             {
                 $defaultLanguage = $language->attribute( 'locale' );

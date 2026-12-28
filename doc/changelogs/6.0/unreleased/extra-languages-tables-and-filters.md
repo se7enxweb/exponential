@@ -12,6 +12,10 @@ Nothing changes on a site: the new tables are empty, and there is no way yet to 
 - Added: `expContentLanguageSet`, a set of content languages of both kinds.
 - Added: `expContentTranslation`, the languages of `exp_language` a version of an object has. Drafts, publishing, copies,
   the removal of translations, versions and objects, and policies limited to languages know them.
+- Added: `expClassTranslation`, the names of classes in these languages, for lists the database sorts by name.
+- Added: `expWorkflowEventLanguages`: the approval and multiplexer events can be limited to these languages, and to those
+  from bit 31 on, which their column could not hold. A draft in a language without a bit counts as one in that language
+  and not as one in the main language of its object. The languages are stored by their code in `data_text5`.
 - Added: `eZContentObject::languageSet()` and `eZContentObjectVersion::languageSet()`. Code that asks which languages
   content has uses them and not `language_mask`.
 
@@ -23,3 +27,10 @@ Nothing changes on a site: the new tables are empty, and there is no way yet to 
 - Changed: Content is always created in a language with a bit: `eZContentObject::create()` and
   `eZContentObjectVersion::create()` throw an `InvalidArgumentException` for one of `exp_language`, which content can only
   be translated into.
+- Changed: `eZContentClassName::sqlFilter()` returns the new entry `selectField`, the name as a column of the result.
+  Queries that select `nameField` and sort by it use `selectField` and `orderBy`.
+
+### Fixed
+
+- Fixed: The standard design's forms of the approval and multiplexer events sent the languages under a name nobody read, so
+  that a choice there was lost.

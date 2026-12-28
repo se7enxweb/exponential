@@ -153,6 +153,45 @@ final class expExtraLanguageFilter
                "\n     AND " . $this->placeSQL( 'exp_better', $codeColumn ) . "\n       < " . $this->placeSQL( $table, $codeColumn ) . " ) ) \n";
     }
 
+    /**
+     * The name of a class in the best of the extra languages, unless it has one in a better language with a bit; else the
+     * name of the row of ezcontentclass_name the query has.
+     *
+     * @param string $classTable the table ezcontentclass or its alias
+     * @return string an expression
+     */
+    public function classNameSQL( $classTable )
+    {
+        $ids = array();
+        $codes = array();
+        $place = '';
+        $placeByCode = '';
+        foreach ( $this->languages as $index => $language )
+        {
+            if ( $language->isExtra() )
+            {
+                $ids[] = (int)$language->attribute( 'id' );
+                $place .= ' WHEN ' . (int)$language->attribute( 'id' ) . ' THEN ' . ( $index + 1 );
+            }
+            else
+            {
+                $codes[] = $this->quote( $language->attribute( 'locale' ) );
+                $placeByCode .= ' WHEN ' . $this->quote( $language->attribute( 'locale' ) ) . ' THEN ' . ( $index + 1 );
+            }
+        }
+        $ofClass = function ( $table ) use ( $classTable ) {
+            return "$table.contentclass_id = $classTable.id AND $table.contentclass_version = $classTable.version";
+        };
+        $sql = 'SELECT exp_cn.name FROM exp_class_translation exp_cn WHERE ' . $ofClass( 'exp_cn' ) . ' AND ' . $this->inSQL( 'exp_cn.language_id', $ids );
+        if ( count( $ids ) > 1 )
+            $sql .= "\n AND NOT EXISTS ( SELECT 1 FROM exp_class_translation exp_better WHERE " . $ofClass( 'exp_better' ) . ' AND ' . $this->inSQL( 'exp_better.language_id', $ids ) .
+                    " AND CASE exp_better.language_id$place END < CASE exp_cn.language_id$place END )";
+        if ( $codes )
+            $sql .= "\n AND NOT EXISTS ( SELECT 1 FROM ezcontentclass_name exp_bit WHERE " . $ofClass( 'exp_bit' ) . ' AND ' . $this->inSQL( 'exp_bit.language_locale', $codes ) .
+                    " AND CASE exp_bit.language_locale$placeByCode END < CASE exp_cn.language_id$place END )";
+        return "COALESCE( ( $sql ), ezcontentclass_name.name )";
+    }
+
     /** The row counts: its bit is in the mask of the object, or it is a row of an extra language */
     private function rowSQL( $table, $codeColumn, $mask )
     {

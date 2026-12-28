@@ -430,7 +430,40 @@ class eZContentLanguage extends eZPersistentObject
     }
 
     /**
-     * An object, and the row of each of its versions, has a main language with a bit.
+     * The name of a class where the siteaccess has a language of exp_language: the best one of exp_class_translation
+     * and of the row of ezcontentclass_name that sqlFilter() takes.
+     *
+     * @param string $classTable the table ezcontentclass or its alias
+     * @return string|false an SQL expression; false: the name of ezcontentclass_name is it
+     */
+    static function classNameSQL( $classTable )
+    {
+        $db = eZDB::instance();
+        $languages = self::prioritizedLanguages();
+        if ( $db->databaseName() === 'mongo' || !expExtraLanguageFilter::isNeeded( $languages ) )
+            return false;
+        $filter = new expExtraLanguageFilter( $db, $languages );
+        return $filter->classNameSQL( $classTable );
+    }
+
+    /**
+     * The language new content and new classes get: the most prioritized one with a bit.
+     *
+     * @return eZContentLanguage|false
+     */
+    static function topPriorityMainLanguage()
+    {
+        $language = self::topPriorityLanguage();
+        if ( !$language || !$language->isExtra() )
+            return $language;
+        foreach ( array_merge( self::prioritizedLanguages(), array_values( self::fetchList() ) ) as $language )
+            if ( !$language->isExtra() )
+                return $language;
+        return false;
+    }
+
+    /**
+     * An object, the row of each of its versions, and a class have a main language with a bit.
      *
      * @param string $locale
      * @throws InvalidArgumentException when the language cannot be the main one

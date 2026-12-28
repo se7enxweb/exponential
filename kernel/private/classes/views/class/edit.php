@@ -420,7 +420,7 @@ class Edit extends \Exponential\Runnable\ModuleView
         {
             if ( !$EditLanguage )
             {
-                $language = \eZContentLanguage::topPriorityLanguage();
+                $language = \eZContentLanguage::topPriorityMainLanguage();
                 if ( $language )
                 {
                     $EditLanguage = $language->attribute( 'locale' );

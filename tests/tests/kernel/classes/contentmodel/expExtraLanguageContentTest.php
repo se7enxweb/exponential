@@ -17,6 +17,11 @@
  *  XC-11  a value that is not translatable is the same in every language after publishing
  *  XC-12  a translation that cannot be saved stops the saving
  *  XC-13  the table on MongoDB: numbers stay numbers, a failed read or write is noticed
+ *  XC-14  classes: names in extra languages, stored, sorted by, removed; their main language has a bit
+ *  XC-15  the class queries are the same as before where the siteaccess has no extra language
+ *  XC-16  approval limited to languages: a draft in an extra language is one in that language, not in the main one
+ *  XC-17  the same for the multiplexer, whose event has classes and languages in one column
+ *  XC-18  the form of both events: what is chosen is stored, shown again and kept
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -110,6 +115,18 @@ class expExtraLanguageContentTestMongo extends eZNullDB
         if ( $this->fails )
             return false;
         $this->rows = array_values( array_filter( $this->rows, function ( $row ) use ( $where ) { return !self::matches( $row, $where ); } ) );
+        return true;
+    }
+}
+
+/** notes that an approval was asked for, instead of asking */
+class expExtraLanguageContentTestApprove extends eZApproveType
+{
+    public $asked = 0;
+
+    function createApproveCollaboration( $process, $event, $userID, $contentobjectID, $contentobjectVersion, $editors )
+    {
+        $this->asked++;
         return true;
     }
 }
@@ -531,6 +548,195 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         {
             eZDB::setInstance( $this->db );
         }
+    }
+
+    private function classRows( $id )
+    {
+        $rows = array();
+        foreach ( $this->db->arrayQuery( "SELECT contentclass_version, language_id, name FROM exp_class_translation WHERE contentclass_id = $id ORDER BY contentclass_version, language_id" ) as $row )
+            $rows[] = $row['contentclass_version'] . ':' . eZContentLanguage::fetch( $row['language_id'] )->attribute( 'locale' ) . ':' . $row['name'];
+        return $rows;
+    }
+
+    private function newClass( $identifier, array $names )
+    {
+        $class = eZContentClass::create( 14, array( 'version' => 0, 'identifier' => $identifier, 'name' => reset( $names ) ), key( $names ) );
+        foreach ( $names as $code => $name )
+            $class->setName( $name, $code );
+        $class->store();
+        return $class;
+    }
+
+    /** XC-14 */
+    public function testClasses()
+    {
+        $swiss = eZContentLanguage::fetchByLocale( 'gsw-CH' );
+        $apple = $this->newClass( 'apple', array( 'eng-US' => 'Apple', 'gsw-CH' => 'Öpfel', 'ita-IT' => 'Mela' ) );
+        $id = (int)$apple->attribute( 'id' );
+        $this->assertSame( array( 2, 3 ), array( (int)$apple->attribute( 'initial_language_id' ), (int)$apple->attribute( 'language_mask' ) ) );
+        $this->assertSame( array( '0:gsw-CH:Öpfel', '0:ita-IT:Mela' ), $this->classRows( $id ) );
+        $this->assertCount( 1, $this->db->arrayQuery( "SELECT * FROM ezcontentclass_name WHERE contentclass_id = $id" ) );
+        $pear = $this->newClass( 'pear', array( 'eng-US' => 'Pear', 'gsw-CH' => "Bire's" ) );
+        $this->newClass( 'zebra', array( 'eng-US' => 'Aaa' ) );
+        $this->newClass( 'cherry', array( 'eng-US' => 'Cherry', 'ger-DE' => 'Kirsche', 'ita-IT' => 'Aciliegia' ) );
+        $this->db->query( 'DELETE FROM ezcontentclass WHERE id = 90' );
+        $list = function ( $asObject ) {
+            $names = array();
+            foreach ( eZContentClass::fetchList( 0, $asObject, false, array( 'name' => 'asc' ) ) as $class )
+                $names[] = $asObject ? $class->attribute( 'name' ) : $class['name'];
+            return $names;
+        };
+        // gsw-CH, eng-US, ger-DE, ita-IT: a better language with a bit wins over Italian
+        foreach ( array( true, false ) as $asObject )
+            $this->assertSame( array( 'Aaa', "Bire's", 'Cherry', 'Öpfel' ), $list( $asObject ) );
+        $this->site( array( 'ita-IT', 'ger-DE', 'gsw-CH' ) );
+        foreach ( array( true, false ) as $asObject )
+            $this->assertSame( array( 'Aaa', 'Aciliegia', "Bire's", 'Mela' ), $list( $asObject ) );
+        $this->site( array( 'ger-DE', 'ita-IT' ) );
+        $this->assertSame( array( 'Aaa', 'Kirsche', 'Mela', 'Pear' ), $list( false ) );
+
+        // the draft of a class and its publishing
+        $class = eZContentClass::fetch( $id );
+        $class->setVersion( eZContentClass::VERSION_STATUS_TEMPORARY );
+        $class->setName( 'Mela 2', 'ita-IT' );
+        $class->store();
+        $this->assertSame( array( '0:gsw-CH:Öpfel', '0:ita-IT:Mela', '1:gsw-CH:Öpfel', '1:ita-IT:Mela 2' ), $this->classRows( $id ) );
+        $class->setVersion( eZContentClass::VERSION_STATUS_DEFINED );
+        $class->store();
+        eZContentClassName::removeClassName( $id, 1 );
+        $this->assertSame( array( '0:gsw-CH:Öpfel', '0:ita-IT:Mela 2' ), $this->classRows( $id ) );
+
+        $this->assertSame( 2, (int)$swiss->classCount() );
+        $this->assertFalse( $swiss->removeThis(), 'in use by classes' );
+        $this->assertTrue( $class->removeTranslation( $swiss->attribute( 'id' ) ) );
+        $this->assertSame( array( '0:ita-IT:Mela 2' ), $this->classRows( $id ) );
+        $class = eZContentClass::fetch( $id );
+        $this->assertFalse( $class->hasNameInLanguage( 'gsw-CH' ) );
+        $this->assertSame( 'Apple', $class->name( 'eng-US' ) );
+        $this->assertSame( 3, (int)$class->attribute( 'language_mask' ) );
+        eZContentClassNameList::remove( $class );
+        $this->assertSame( array(), $this->classRows( $id ) );
+
+        // the main language
+        $pear = eZContentClass::fetch( (int)$pear->attribute( 'id' ) );
+        $pear->setAlwaysAvailableLanguageID( $swiss->attribute( 'id' ) );
+        $this->assertSame( 'eng-US', $pear->alwaysAvailableLanguageLocale() );
+        $names = new eZContentClassNameList( serialize( array( 'gsw-CH' => 'A', 'ger-DE' => 'B' ) ) );
+        $names->updateAlwaysAvailable();
+        $this->assertSame( 'ger-DE', $names->alwaysAvailableLanguageLocale() );
+        $this->site( array( 'gsw-CH', 'ger-DE' ) );
+        $class = eZContentClass::create( 14, array( 'name' => 'New' ) );
+        $this->assertSame( 4, (int)$class->attribute( 'initial_language_id' ) );
+        $this->expectException( 'InvalidArgumentException' );
+        eZContentClass::create( 14, array( 'name' => 'Neu' ), 'gsw-CH' );
+    }
+
+    /** XC-15 */
+    public function testTheClassQueriesWithoutAnExtraLanguage()
+    {
+        $this->site( array( 'ger-DE', 'eng-US' ) );
+        foreach ( array( eZContentClassName::sqlFilter( 'cc' ), eZContentClassName::sqlAppendFilter( 'cc' ) ) as $filter )
+        {
+            $this->assertSame( 'ezcontentclass_name.name', ltrim( $filter['nameField'], ', ' ) );
+            $this->assertSame( 'ezcontentclass_name.name', $filter['orderBy'] );
+            $this->assertStringNotContainsString( 'exp_', implode( $filter ) );
+        }
+        $this->assertSame( 'ezcontentclass_name.name', eZContentClassName::sqlFilter( 'cc' )['selectField'] );
+    }
+
+    /** @return int[] language => number of a draft in it */
+    private function drafts( $id )
+    {
+        $drafts = array();
+        foreach ( array( 'eng-US', 'ger-DE', 'gsw-CH', 'ita-IT' ) as $code )
+            $drafts[$code] = $this->draft( $id, $code, "In $code" );
+        return $drafts;
+    }
+
+    /** what an event is limited to => the drafts it applies to; mask, codes */
+    public static function limits()
+    {
+        return array(
+            'all languages' => array( 0, '', array( 'eng-US', 'ger-DE', 'gsw-CH', 'ita-IT' ) ),
+            'English' => array( 2, '', array( 'eng-US' ) ),
+            'English and German' => array( 6, '', array( 'eng-US', 'ger-DE' ) ),
+            'Swiss German' => array( 0, 'gsw-CH', array( 'gsw-CH' ) ),
+            'German and Swiss German' => array( 4, 'gsw-CH', array( 'ger-DE', 'gsw-CH' ) ),
+            'a language that was removed' => array( 0, 'por-PT', array() ),
+        );
+    }
+
+    /** XC-16 */
+    #[\PHPUnit\Framework\Attributes\DataProvider('limits')]
+    public function testApproval( $mask, $codes, array $expected )
+    {
+        $id = $this->create();
+        foreach ( $this->drafts( $id ) as $code => $number )
+        {
+            $type = new expExtraLanguageContentTestApprove();
+            $event = new eZWorkflowEvent( array( 'id' => 1, 'version' => 0, 'workflow_id' => 1, 'workflow_type_string' => 'event_ezapprove', 'data_text1' => '-1', 'data_text2' => '', 'data_text3' => '14',
+                                                 'data_text4' => '', 'data_text5' => $codes, 'data_int2' => $mask, 'data_int3' => 3 ) );
+            $process = eZWorkflowProcess::create( "approve-$number", array( 'object_id' => $id, 'version' => $number, 'user_id' => 14, 'workflow_id' => 1 ) );
+            $process->store();
+            $this->withAccess( function () use ( $type, $process, $event ) { $type->execute( $process, $event ); } );
+            $this->assertSame( in_array( $code, $expected, true ) ? 1 : 0, $type->asked, "draft in $code" );
+        }
+    }
+
+    /** XC-17 */
+    #[\PHPUnit\Framework\Attributes\DataProvider('limits')]
+    public function testMultiplexer( $mask, $codes, array $expected )
+    {
+        $id = $this->create();
+        $this->insert( 'ezworkflow', array( 'id' => 77, 'version' => 0, 'is_enabled' => 1, 'workflow_type_string' => 'group_ezserial', 'name' => 'Inner' ) );
+        $drafts = $this->drafts( $id );
+        foreach ( array( '-1' => true, '90' => true, '12,90' => true, '12' => false, '' => false ) as $classes => $classMatches )
+        {
+            foreach ( $drafts as $code => $number )
+            {
+                $type = new eZMultiplexerType();
+                $event = new eZWorkflowEvent( array( 'id' => 1, 'version' => 0, 'workflow_id' => 1, 'workflow_type_string' => 'event_ezmultiplexer', 'data_text1' => '-1', 'data_text2' => '',
+                                                     'data_text5' => implode( ',', array_filter( array( (string)$classes, $codes ), 'strlen' ) ), 'data_int1' => 77, 'data_int2' => $mask, 'data_int3' => 3 ) );
+                $process = eZWorkflowProcess::create( "multiplexer-$classes-$number", array( 'object_id' => $id, 'version' => $number, 'user_id' => 14, 'workflow_id' => 1 ) );
+                $process->store();
+                $this->db->log = array();
+                $this->withAccess( function () use ( $type, $process, $event ) { $type->execute( $process, $event ); } );
+                $this->assertCount( $classMatches && in_array( $code, $expected, true ) ? 1 : 0, preg_grep( '/INSERT .*ezworkflow_process/', $this->db->log ), "draft in $code, classes '$classes'" );
+            }
+        }
+    }
+
+    /** XC-18 */
+    public function testTheFormsOfTheEvents()
+    {
+        $swiss = (int)eZContentLanguage::idByLocale( 'gsw-CH' );
+        foreach ( array( 'ezapprove' => new eZApproveType(), 'ezmultiplexer' => new eZMultiplexerType() ) as $name => $type )
+        {
+            $event = new eZWorkflowEvent( array( 'id' => 5, 'version' => 1, 'workflow_id' => 1, 'workflow_type_string' => "event_$name", 'data_text5' => '', 'data_int2' => 0 ) );
+            $send = function ( array $languages, $classes = null ) use ( $type, $event, $name ) {
+                $_POST = array( 'StoreButton' => 'OK' );
+                if ( $languages )
+                    $_POST["WorkflowEvent_event_{$name}_languages_5"] = array_map( 'strval', $languages );
+                if ( $classes && $name === 'ezmultiplexer' )
+                    $_POST['WorkflowEvent_event_ezmultiplexer_class_ids_5'] = $classes;
+                $type->fetchHTTPInput( eZHTTPTool::instance(), 'WorkflowEvent', $event );
+                return array( (int)$event->attribute( 'data_int2' ), (string)$event->attribute( 'data_text5' ), array_keys( $type->attributeDecoder( $event, 'language_list' ) ) );
+            };
+            $classes = $name === 'ezmultiplexer' ? '12,90' : '';
+            $withClasses = function ( $codes ) use ( $classes ) { return implode( ',', array_filter( array( $classes, $codes ), 'strlen' ) ); };
+            $this->assertSame( array( 4, $withClasses( 'gsw-CH' ), array( 4, $swiss ) ), $send( array( 4, $swiss ), array( '12', '90' ) ), $name );
+            $this->assertSame( array( 4, $withClasses( 'gsw-CH' ), array( 4, $swiss ) ), $send( array() ), "$name: nothing sent changes nothing" );
+            if ( $name === 'ezmultiplexer' )
+                $this->assertSame( array( '12', '90' ), $type->attributeDecoder( $event, 'selected_classes' ) );
+            $this->assertSame( array( 2, $classes, array( 2 ) ), $send( array( 2 ) ), $name );
+            $this->assertSame( array( 0, $withClasses( 'gsw-CH' ), array( $swiss ) ), $send( array( $swiss ) ), $name );
+            $this->assertSame( array( 0, $classes, array() ), $send( array( -1 ) ), "$name: all languages" );
+        }
+        $this->assertSame( array( 'por-PT' => 'por-PT' ), expWorkflowEventLanguages::names( 0, array( 'por-PT' ) ) );
+        // the column has 32 bits: a language from bit 31 on is stored by its code too
+        $this->insert( 'ezcontent_language', array( 'id' => 2147483648, 'locale' => 'por-PT', 'name' => 'Portuguese', 'disabled' => 0 ) );
+        eZContentLanguage::expireCache();
+        $this->assertSame( array( 2, array( 'por-PT', 'gsw-CH' ) ), expWorkflowEventLanguages::split( array( '2', '2147483648', (string)$swiss ) ) );
     }
 
     /** XC-10 */

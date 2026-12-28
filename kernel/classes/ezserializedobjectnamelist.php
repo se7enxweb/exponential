@@ -129,8 +129,7 @@ class eZSerializedObjectNameList
             }
             else
             {
-                $languageID = eZContentLanguage::idByLocale( $languageLocale );
-                $mask += $languageID;
+                $mask += eZContentLanguage::maskByLocale( $languageLocale );
             }
         }
 
@@ -199,9 +198,17 @@ class eZSerializedObjectNameList
 
         if ( !$this->hasNameInLocale( $alwaysAvailableLocale ) )
         {
-            // the first name; none at all: no always available language
-            $languageLocaleList = $this->languageLocaleList();
-            $alwaysAvailableLocale = $languageLocaleList[0] ?? false;
+            // the first name in a language that can be the main one; none at all: no always available language
+            $alwaysAvailableLocale = false;
+            foreach ( $this->languageLocaleList() as $languageLocale )
+            {
+                $language = eZContentLanguage::fetchByLocale( $languageLocale );
+                if ( !$language || !$language->isExtra() )
+                {
+                    $alwaysAvailableLocale = $languageLocale;
+                    break;
+                }
+            }
         }
 
         $this->setAlwaysAvailableLanguage( $alwaysAvailableLocale );
@@ -395,7 +402,7 @@ class eZSerializedObjectNameList
     {
         if ( !is_object( $this->DefaultLanguage ) )
         {
-            $this->DefaultLanguage = eZContentLanguage::topPriorityLanguage();
+            $this->DefaultLanguage = eZContentLanguage::topPriorityMainLanguage();
         }
 
         return $this->DefaultLanguage;

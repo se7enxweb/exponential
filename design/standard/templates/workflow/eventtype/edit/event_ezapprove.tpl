@@ -14,7 +14,7 @@
 {* Languages *}
 <div class="element">
     <label>{'Affected languages'|i18n( 'design/standard/workflow/eventtype/edit' )}:</label>
-    <select name="WorkflowEvent_event_ezapprove_language_{$event.id}[]" size="5" multiple="multiple">
+    <select name="WorkflowEvent_event_ezapprove_languages_{$event.id}[]" size="5" multiple="multiple">
     <option value="-1"{if eq( count( $event.language_list ), 0 )} selected="selected"{/if}>{'All languages'|i18n( 'design/standard/workflow/eventtype/edit' )}</option>
     {section var=Language loop=$event.workflow_type.languages}
     <option value="{$Language.item.id}"{if is_set( $event.language_list[$Language.item.id] )} selected="selected"{/if}>{$Language.item.name|wash}</option>
