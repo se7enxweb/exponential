@@ -26,6 +26,7 @@
  *  XC-20  their main language has a bit
  *  XC-21  without extra languages their table is not asked
  *  XC-22  the addresses of nodes: made when they are published, renamed, and gone with the translation
+ *  XC-23  the languages page: counts, lists and what keeps a language
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -987,6 +988,45 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
             $map = $object->fetchDataMap( false, $code );
             $this->assertSame( 'B2', $map['code']->attribute( 'data_text' ), $code );
         }
+    }
+
+    /** XC-23 */
+    public function testTheLanguagesPage()
+    {
+        $page = 'Exponential\View\Kernel\Content\Translations';
+        $swiss = (int)eZContentLanguage::idByLocale( 'gsw-CH' );
+        $italian = (int)eZContentLanguage::idByLocale( 'ita-IT' );
+        $none = array( 'objects' => 0, 'classes' => 0, 'in_use' => false );
+        $this->assertSame( array( $swiss => $none, $italian => $none ), expExtraLanguage::usage() );
+
+        $first = $this->create( 'One' );
+        $second = $this->create( 'Two' );
+        $only = $page::languageCounts( 2 )['objects_only'];
+        $this->translate( $first, 'gsw-CH', 'Eis' );
+        $this->draft( $second, 'ita-IT', 'Due' );
+        $class = $this->newClass( 'apple', array( 'eng-US' => 'Apple', 'gsw-CH' => 'Öpfel' ) );
+        $this->newRequest();
+
+        $this->assertSame( array( $swiss => array( 'objects' => 1, 'classes' => 1, 'in_use' => true ), $italian => array( 'objects' => 0, 'classes' => 0, 'in_use' => true ) ), expExtraLanguage::usage() );
+        $this->assertSame( array( 'objects' => 1, 'classes' => 1, 'in_use' => true, 'objects_main' => 0, 'objects_only' => 0 ), $page::languageCounts( $swiss ) );
+        $this->assertSame( $only - 1, $page::languageCounts( 2 )['objects_only'], 'an object with a translation without a bit is not only in English' );
+
+        $objects = $page::objectsInLanguage( $swiss, 5 );
+        $this->assertSame( array( $first ), array_column( $objects, 'id' ) );
+        $this->assertSame( array( 'eng-US', 'gsw-CH' ), $objects[0]['languages'] );
+        $this->assertSame( array( false, 'eng-US' ), array( $objects[0]['is_main'], $objects[0]['main_locale'] ) );
+        $this->assertSame( array(), $page::objectsInLanguage( $italian, 5 ), 'a draft is not listed' );
+        $this->assertSame( array( (int)$class->attribute( 'id' ) ), array_column( $page::classesInLanguage( $swiss ), 'id' ) );
+        $this->assertSame( array(), $page::classesInLanguage( $italian ) );
+
+        $rows = array();
+        foreach ( eZContentLanguage::fetchList() as $language )
+            $rows[$language->attribute( 'locale' )] = $page::overviewRow( $page::languageArray( $language ), $page::languageCounts( $language->attribute( 'id' ), expExtraLanguage::usage() ), array(), 'eng-US', 'eng-US' );
+        $this->assertSame( array( true, 0, array( 'objects', 'classes' ) ), array( $rows['gsw-CH']['is_extra'], $rows['gsw-CH']['bit'], $rows['gsw-CH']['blockers'] ) );
+        $this->assertSame( array( array( 'other' ), false, '' ), array( $rows['ita-IT']['blockers'], $rows['ita-IT']['removable'], $rows['ita-IT']['hint'] ) );
+        $this->assertFalse( (bool)eZContentLanguage::removeLanguage( $italian ) );
+        $summary = $page::summary( array_values( $rows ), 62, 'eng-US' );
+        $this->assertSame( array( count( $rows ), 2, 64 - count( $rows ) ), array( $summary['languages'], $summary['extra'], $summary['free'] ), 'they take no place' );
     }
 
     /** XC-12 */

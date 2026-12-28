@@ -490,7 +490,8 @@ $ViewList['translations'] = array(
                                     'ConfirmButton' => 'Confirm' ),
     'post_action_parameters' => array( 'StoreNew' => array( 'LocaleID' => 'LocaleID',
                                                             'TranslationName' => 'TranslationName',
-                                                            'TranslationLocale' => 'TranslationLocale' ),
+                                                            'TranslationLocale' => 'TranslationLocale',
+                                                            'WithoutPlace' => 'WithoutPlace' ),
                                        'Remove' => array( 'SelectedTranslationList' => 'DeleteIDArray' ),
                                        'Confirm' => array( 'ConfirmList' => 'ConfirmTranlationID' ) ),
     'params' => array( 'TranslationID' ) );

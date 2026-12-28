@@ -186,7 +186,7 @@ class expExtraLanguage extends eZContentLanguage
             foreach ( self::TABLES as $table )
                 if ( $this->rowCount( $table ) > 0 )
                     return true;
-            return $this->isInTags();
+            return in_array( $this->attribute( 'locale' ), self::codesInTags(), true );
         }
         catch ( RuntimeException $e )
         {
@@ -196,20 +196,70 @@ class expExtraLanguage extends eZContentLanguage
     }
 
     /**
-     * Whether a tag of the extension eztags has a keyword in this language: it has the code, and 0 as language_id.
+     * The codes of the extra languages that a tag of the extension eztags has a keyword in: it has the code, and 0 as
+     * language_id.
      *
      * @throws RuntimeException when the table is there and cannot be read
-     * @return bool
+     * @return string[]
      */
-    private function isInTags()
+    private static function codesInTags()
     {
         $places = new expContentLanguagePlaces( eZDB::instance() );
         if ( !in_array( 'eztags_keyword', $places->tables(), true ) )
-            return false;
-        $code = $this->attribute( 'locale' );
-        $rows = self::rows( 'eztags_keyword', "SELECT COUNT(*) AS count FROM eztags_keyword WHERE language_id = 0 AND locale = '" . eZDB::instance()->escapeString( $code ) . "'",
-                            array( array( '$match' => array( 'language_id' => 0, 'locale' => $code ) ), array( '$count' => 'count' ) ) );
-        return $rows && (int)$rows[0]['count'] > 0;
+            return array();
+        return array_column( self::rows( 'eztags_keyword', 'SELECT DISTINCT locale FROM eztags_keyword WHERE language_id = 0',
+                                         array( array( '$match' => array( 'language_id' => 0 ) ), array( '$group' => array( '_id' => '$locale' ) ),
+                                                array( '$project' => array( '_id' => 0, 'locale' => '$_id' ) ) ) ), 'locale' );
+    }
+
+    /**
+     * What uses each extra language, for a list of all of them: one statement per table and not some per language.
+     *
+     * @throws RuntimeException when a table cannot be read
+     * @return array id => array( 'objects' => with a current version in it, 'classes' => int, 'in_use' => bool )
+     */
+    public static function usage()
+    {
+        $usage = array();
+        $ids = array();
+        foreach ( eZContentLanguage::fetchList() as $language )
+        {
+            if ( !$language->isExtra() )
+                continue;
+            $id = (int)$language->attribute( 'id' );
+            $ids[$language->attribute( 'locale' )] = $id;
+            $usage[$id] = array( 'objects' => 0, 'classes' => 0, 'in_use' => false );
+        }
+        if ( !$usage )
+            return $usage;
+
+        $group = array( '$group' => array( '_id' => '$language_id', 'count' => array( '$sum' => 1 ) ) );
+        $project = array( '$project' => array( '_id' => 0, 'language_id' => '$_id', 'count' => 1 ) );
+        $counts = array(
+            'objects' => array( 'exp_content_translation',
+                'SELECT t.language_id AS language_id, COUNT(*) AS count FROM exp_content_translation t, ezcontentobject o
+                 WHERE o.id = t.contentobject_id AND o.current_version = t.version GROUP BY t.language_id',
+                array( array( '$lookup' => array( 'from' => 'ezcontentobject', 'localField' => 'contentobject_id', 'foreignField' => 'id', 'as' => '_obj' ) ),
+                       array( '$unwind' => '$_obj' ),
+                       array( '$match' => array( '$expr' => array( '$eq' => array( '$version', '$_obj.current_version' ) ) ) ),
+                       $group, $project ) ),
+            'classes' => array( 'exp_class_translation',
+                'SELECT language_id, COUNT(*) AS count FROM exp_class_translation WHERE contentclass_version = 0 GROUP BY language_id',
+                array( array( '$match' => array( 'contentclass_version' => 0 ) ), $group, $project ) ) );
+        foreach ( $counts as $key => list( $table, $sql, $pipeline ) )
+            foreach ( self::rows( $table, $sql, $pipeline ) as $row )
+                if ( isset( $usage[(int)$row['language_id']] ) )
+                    $usage[(int)$row['language_id']][$key] = (int)$row['count'];
+
+        // drafts, old versions, states and addresses too
+        foreach ( self::TABLES as $table )
+            foreach ( self::rows( $table, "SELECT language_id, COUNT(*) AS count FROM $table GROUP BY language_id", array( $group, $project ) ) as $row )
+                if ( isset( $usage[(int)$row['language_id']] ) )
+                    $usage[(int)$row['language_id']]['in_use'] = true;
+        foreach ( self::codesInTags() as $code )
+            if ( isset( $ids[$code] ) )
+                $usage[$ids[$code]]['in_use'] = true;
+        return $usage;
     }
 
     /** @throws RuntimeException when the table cannot be read */
