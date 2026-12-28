@@ -50,7 +50,7 @@ class Removenode extends \Exponential\Runnable\ModuleView
         // published version
         $version = (int)$EditVersion > 0 ? $object->version( (int)$EditVersion ) : null;
         if ( !$version instanceof \eZContentObjectVersion )
-            return $this->viewResult( isset( $Result ) ? $Result : null,  $Module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
+            return $this->viewResult( null, $Module->handleError( \eZError::KERNEL_NOT_AVAILABLE, 'kernel' ) );
         $node = \eZContentObjectTreeNode::fetchNode( $ObjectID, $NodeID );
         if ( $node !== null )
             $ChildObjectsCount = $node->subTreeCount();
