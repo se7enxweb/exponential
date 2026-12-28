@@ -289,7 +289,9 @@
         "Markdown": "name of a file format",
         "Twig": "name of a template language",
         "Smarty": "name of a template language",
-        "Apache": "product name (Apache HTTP Server)"
+        "Apache": "product name (Apache HTTP Server)",
+        "Shell": "kind of a code listing (command shell)",
+        "Diff": "kind of a code listing (diff file)"
     },
     "ara-SA": {
         "#level1 - #level2": "format placeholders only",
@@ -512,7 +514,10 @@
         "Vectary 3D model": "Vectary 3D model is spelled the same in Croatian",
         "Gluten": "Gluten is spelled the same in Croatian",
         "Hashtag": "Hashtag is spelled the same in Croatian",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Ukulele": "spelled the same in Croatian (an option of the custom tag library)",
+        "Plus": "spelled the same in Croatian (an option of the custom tag library)",
+        "Minus": "spelled the same in Croatian (an option of the custom tag library)"
     },
     "cze-CZ": {
         "Relevance": "Relevance is the Czech word for relevance, spelled the same",
@@ -697,7 +702,14 @@
         "Hashtag": "Hashtag is spelled the same in Czech",
         "Bestseller": "Bestseller is spelled the same in Czech",
         "Lemma": "Lemma is spelled the same in Czech",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Video": "spelled the same in Czech (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Czech (an option of the custom tag library)",
+        "Masonry": "spelled the same in Czech (an option of the custom tag library)",
+        "Plus": "spelled the same in Czech (an option of the custom tag library)",
+        "Minus": "spelled the same in Czech (an option of the custom tag library)",
+        "Pro": "spelled the same in Czech (an option of the custom tag library)",
+        "Offline": "spelled the same in Czech (an option of the custom tag library)"
     },
     "dan-DK": {
         "Cookie": "Danish standard term for an HTTP cookie is Cookie",
@@ -1022,7 +1034,17 @@
         "Sum": "Sum is spelled the same in Danish",
         "Median": "Median is spelled the same in Danish",
         "Lemma": "Lemma is spelled the same in Danish",
-        "Proposition": "Proposition is spelled the same in Danish"
+        "Proposition": "Proposition is spelled the same in Danish",
+        "Neutral": "spelled the same in Danish (an option of the custom tag library)",
+        "Video": "spelled the same in Danish (an option of the custom tag library)",
+        "Guitar": "spelled the same in Danish (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Danish (an option of the custom tag library)",
+        "Masonry": "spelled the same in Danish (an option of the custom tag library)",
+        "Plus": "spelled the same in Danish (an option of the custom tag library)",
+        "Minus": "spelled the same in Danish (an option of the custom tag library)",
+        "Browser": "spelled the same in Danish (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Danish (an option of the custom tag library)",
+        "Offline": "spelled the same in Danish (an option of the custom tag library)"
     },
     "dut-NL": {
         "Handler": "Dutch IT usage keeps handler for the PHP session save handler",
@@ -1506,7 +1528,16 @@
         "Lemma": "Lemma is spelled the same in Dutch",
         "%minutes min": "min is the unit symbol",
         "%1 per %2 %3": "per is spelled the same in Dutch",
-        "Uptime": "Uptime is spelled the same in Dutch"
+        "Uptime": "Uptime is spelled the same in Dutch",
+        "Audio": "spelled the same in Dutch (an option of the custom tag library)",
+        "Video": "spelled the same in Dutch (an option of the custom tag library)",
+        "Masonry": "spelled the same in Dutch (an option of the custom tag library)",
+        "Plus": "spelled the same in Dutch (an option of the custom tag library)",
+        "Browser": "spelled the same in Dutch (an option of the custom tag library)",
+        "Laptop": "spelled the same in Dutch (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Dutch (an option of the custom tag library)",
+        "Offline": "spelled the same in Dutch (an option of the custom tag library)",
+        "Wind": "spelled the same in Dutch (an option of the custom tag library)"
     },
     "esl-ES": {
         "Cookie": "Spanish uses the loanword cookie for HTTP cookies",
@@ -1718,7 +1749,11 @@
         "Pros": "Pros is spelled the same in Spanish",
         "Material: %1": "Material is spelled the same in Spanish",
         "%minutes min": "min is the unit symbol",
-        "pp": "pp is spelled the same in Spanish"
+        "pp": "pp is spelled the same in Spanish",
+        "Audio": "spelled the same in Spanish (an option of the custom tag library)",
+        "Horizontal": "spelled the same in Spanish (an option of the custom tag library)",
+        "Vertical": "spelled the same in Spanish (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Spanish (an option of the custom tag library)"
     },
     "esl-MX": {
         "Cookie": "Spanish uses the English loanword \"cookie\" as the standard web term",
@@ -1933,7 +1968,13 @@
         "Pros": "Pros is spelled the same in Spanish",
         "Material: %1": "Material is spelled the same in Spanish",
         "%minutes min": "min is the unit symbol",
-        "pp": "pp is spelled the same in Spanish"
+        "pp": "pp is spelled the same in Spanish",
+        "Audio": "spelled the same in Mexican Spanish (an option of the custom tag library)",
+        "Video": "spelled the same in Mexican Spanish (an option of the custom tag library)",
+        "Horizontal": "spelled the same in Mexican Spanish (an option of the custom tag library)",
+        "Vertical": "spelled the same in Mexican Spanish (an option of the custom tag library)",
+        "Laptop": "spelled the same in Mexican Spanish (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Mexican Spanish (an option of the custom tag library)"
     },
     "fas-IR": {
         "#level1 - #level2": "format placeholders only",
@@ -2413,7 +2454,20 @@
         "Proposition": "Proposition is spelled the same in French",
         "Conjecture": "Conjecture is spelled the same in French",
         "%minutes min": "min is the unit symbol",
-        "Effort": "Effort is spelled the same in French"
+        "Effort": "Effort is spelled the same in French",
+        "Portrait": "spelled the same in French (an option of the custom tag library)",
+        "Prologue": "spelled the same in French (an option of the custom tag library)",
+        "Conclusion": "spelled the same in French (an option of the custom tag library)",
+        "Colophon": "spelled the same in French (an option of the custom tag library)",
+        "Six": "spelled the same in French (an option of the custom tag library)",
+        "Double": "spelled the same in French (an option of the custom tag library)",
+        "Audio": "spelled the same in French (an option of the custom tag library)",
+        "Globe": "spelled the same in French (an option of the custom tag library)",
+        "Horizontal": "spelled the same in French (an option of the custom tag library)",
+        "Vertical": "spelled the same in French (an option of the custom tag library)",
+        "Plus": "spelled the same in French (an option of the custom tag library)",
+        "Fleuron": "spelled the same in French (an option of the custom tag library)",
+        "Zigzag": "spelled the same in French (an option of the custom tag library)"
     },
     "ger-DE": {
         "Lollipops": "spelled the same in German (a label of the data family of the custom tag library)",
@@ -2749,8 +2803,6 @@
         "Definition": "German word spelled the same",
         "inline": "the technical term of the tag definition (IsInline), the same in German",
         "Tag: %tags": "Tag is the term for custom tags in German as well",
-        "Shell": "spelled the same in German (an option of the custom tag library)",
-        "Diff": "spelled the same in German (an option of the custom tag library)",
         "Audio": "spelled the same in German (an option of the custom tag library)",
         "Video": "spelled the same in German (an option of the custom tag library)",
         "Bass": "spelled the same in German (an option of the custom tag library)",
@@ -3059,7 +3111,15 @@
         "Eco": "Eco is spelled the same in Italian",
         "Lemma": "Lemma is spelled the same in Italian",
         "%minutes min": "min is the unit symbol",
-        "%1 per %2 %3": "per is spelled the same in Italian"
+        "%1 per %2 %3": "per is spelled the same in Italian",
+        "Colophon": "spelled the same in Italian (an option of the custom tag library)",
+        "Audio": "spelled the same in Italian (an option of the custom tag library)",
+        "Video": "spelled the same in Italian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Italian (an option of the custom tag library)",
+        "Pro": "spelled the same in Italian (an option of the custom tag library)",
+        "Browser": "spelled the same in Italian (an option of the custom tag library)",
+        "Zigzag": "spelled the same in Italian (an option of the custom tag library)",
+        "Offline": "spelled the same in Italian (an option of the custom tag library)"
     },
     "kur-TR": {
         "#level1 - #level2": "format placeholders only",
@@ -3567,7 +3627,11 @@
         "Lemma": "Lemma is spelled the same in Norwegian Bokmål",
         "%minutes min": "min is the unit symbol",
         "pp": "pp is spelled the same in Norwegian Bokmål",
-        "%1 per %2 %3": "per is spelled the same in Norwegian Bokmål"
+        "%1 per %2 %3": "per is spelled the same in Norwegian Bokmål",
+        "Video": "spelled the same in Norwegian (an option of the custom tag library)",
+        "Bass": "spelled the same in Norwegian (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Norwegian (an option of the custom tag library)",
+        "Minus": "spelled the same in Norwegian (an option of the custom tag library)"
     },
     "pol-PL": {
         "#level1 - #level2": "code, setting, file name, unit or placeholder text without words to translate",
@@ -3739,7 +3803,12 @@
         "Microsoft Sway": "product name",
         "Parking": "Parking is spelled the same in Polish",
         "Gluten": "Gluten is spelled the same in Polish",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Ukulele": "spelled the same in Polish (an option of the custom tag library)",
+        "Plus": "spelled the same in Polish (an option of the custom tag library)",
+        "Minus": "spelled the same in Polish (an option of the custom tag library)",
+        "Laptop": "spelled the same in Polish (an option of the custom tag library)",
+        "Offline": "spelled the same in Polish (an option of the custom tag library)"
     },
     "por-BR": {
         "Cookie": "Brazilian Portuguese uses the English loanword \"cookie\" as the standard web term",
@@ -3976,7 +4045,11 @@
         "slide": "slide is spelled the same in Portuguese",
         "vs.": "vs. is spelled the same in Portuguese",
         "Material: %1": "Material is spelled the same in Portuguese",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Ukulele": "spelled the same in Brazilian Portuguese (an option of the custom tag library)",
+        "Horizontal": "spelled the same in Brazilian Portuguese (an option of the custom tag library)",
+        "Vertical": "spelled the same in Brazilian Portuguese (an option of the custom tag library)",
+        "Offline": "spelled the same in Brazilian Portuguese (an option of the custom tag library)"
     },
     "pus-AF": {
         "#level1 - #level2": "format placeholders only",
@@ -4447,7 +4520,13 @@
         "Lemma": "Lemma is spelled the same in Swedish",
         "Proposition": "Proposition is spelled the same in Swedish",
         "%minutes min": "min is the unit symbol",
-        "%1 per %2 %3": "per is spelled the same in Swedish"
+        "%1 per %2 %3": "per is spelled the same in Swedish",
+        "Neutral": "spelled the same in Swedish (an option of the custom tag library)",
+        "Video": "spelled the same in Swedish (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Swedish (an option of the custom tag library)",
+        "Plus": "spelled the same in Swedish (an option of the custom tag library)",
+        "Minus": "spelled the same in Swedish (an option of the custom tag library)",
+        "Offline": "spelled the same in Swedish (an option of the custom tag library)"
     },
     "tlh-QO": {
         "GitHub Actions workflow": "product name kept",
@@ -4641,7 +4720,9 @@
         "Gluten": "Gluten is spelled the same in Turkish",
         "vs.": "vs. is spelled the same in Turkish",
         "Risk": "Risk is spelled the same in Turkish",
-        "Lemma": "Lemma is spelled the same in Turkish"
+        "Lemma": "Lemma is spelled the same in Turkish",
+        "Video": "spelled the same in Turkish (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Turkish (an option of the custom tag library)"
     },
     "ukr-UA": {
         "#level1 - #level2": "only PDF placeholder tokens and a separator; no words to translate",
@@ -7091,7 +7172,10 @@
         "Street View": "product name",
         "Microsoft Sway": "product name",
         "vs.": "vs. is spelled the same in Finnish",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Video": "spelled the same in Finnish (an option of the custom tag library)",
+        "Ukulele": "spelled the same in Finnish (an option of the custom tag library)",
+        "Plus": "spelled the same in Finnish (an option of the custom tag library)"
     },
     "ell-GR": {
         "Cookie": "Greek UIs keep the technical term cookie in Latin script (Όνομα cookie)",
@@ -8322,7 +8406,11 @@
         "Feed": "Feed is spelled the same in Portuguese",
         "vs.": "vs. is spelled the same in Portuguese",
         "Material: %1": "Material is spelled the same in Portuguese",
-        "%minutes min": "min is the unit symbol"
+        "%minutes min": "min is the unit symbol",
+        "Ukulele": "spelled the same in Portuguese (an option of the custom tag library)",
+        "Horizontal": "spelled the same in Portuguese (an option of the custom tag library)",
+        "Vertical": "spelled the same in Portuguese (an option of the custom tag library)",
+        "Offline": "spelled the same in Portuguese (an option of the custom tag library)"
     },
     "afr-ZA": {
         "Filters": "Filters is the Afrikaans plural of filter, spelled the same (catalogue already uses 'Aktiewe filters')",
