@@ -223,7 +223,8 @@ Klartext geht nie durch eine Datei: encrypt und decrypt lesen stdin und schreibe
 
 Der OpenPGP-Treiber führt `gpg` (GnuPG 2.1 oder neuer; Gpg4win unter Windows) über Pipes aus, nie mit einer Datei
 mit Klartext, in einem eigenen Schlüsselbund unter `var/encryption/keyring/gnupg` (außerhalb des Web-Stammverzeichnisses).
-`exp:encryption:status` zeigt, ob gpg gefunden wurde.
+`exp:encryption:status` zeigt, ob gpg gefunden wurde. Unter Windows zählt
+das gpg von Git für Windows nicht: Es kann kein Heimatverzeichnis mit Laufwerksbuchstaben verwenden.
 
 ```bash
 ./console exp:encryption:keys:generate --driver=openpgp --label="OpenPGP-Schlüssel der Site"   # Ed25519 + Curve25519

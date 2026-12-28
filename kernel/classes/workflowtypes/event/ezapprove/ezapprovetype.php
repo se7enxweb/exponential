@@ -761,6 +761,14 @@ class eZApproveType extends eZWorkflowEventType
             eZDebugSetting::writeDebug( 'kernel-workflow-approve', $event, 'approval still waiting' );
             return eZWorkflowType::STATUS_DEFERRED_TO_CRON_REPEAT;
         }
+        else if ( !$contentObjectVersion instanceof eZContentObjectVersion )
+        {
+            // The version was removed while it waited: whatever the decision, there is nothing to publish or to give
+            // back. The process ends, else it would fail again at every run of the workflow cronjob
+            eZDebug::writeWarning( 'The version of the approval ' . (int)$collaborationID . ' is gone: the publishing is cancelled', __METHOD__ );
+            $db->query( 'DELETE FROM ezapprove_items WHERE workflow_process_id = ' . (int)$process->attribute( 'id' ) );
+            return eZWorkflowType::STATUS_WORKFLOW_CANCELLED;
+        }
         else if ( $approvalStatus == eZApproveCollaborationHandler::STATUS_ACCEPTED )
         {
             eZDebugSetting::writeDebug( 'kernel-workflow-approve', $event, 'approval was accepted' );
