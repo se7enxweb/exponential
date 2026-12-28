@@ -189,6 +189,39 @@
     </div>
 </details>
 
+{* Languages without a place in the language mask: the switch, as ./console exp:language:extra (user guide, section 13). *}
+<details class="a4-fold" id="language-extra"{if $language_extra.state|ne( '' )} open="open"{/if}>
+    <summary>
+        <h2 class="a4-h2">{'More than %max languages'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</h2>
+        <span class="a4-meta">{if $language_extra.state|eq( 'enabled' )}{'Switched on'|i18n( 'design/admin/content/translations' )}{elseif $language_extra.state|eq( 'pending' )}{'Being switched on'|i18n( 'design/admin/content/translations' )}{elseif $language_extra.state|eq( '' )}{'Switched off'|i18n( 'design/admin/content/translations' )}{else}{'Unknown'|i18n( 'design/admin/content/translations' )}{/if}</span>
+    </summary>
+    <div class="a4-fold-body">
+        <p>{'Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</p>
+        {if $language_extra.state|eq( 'pending' )}
+        <p>{'The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:'|i18n( 'design/admin/content/translations' )} <code>php bin/console cache:pool:clear cache.global_clearer</code></p>
+        {/if}
+        {if $language_extra.obstacles|count|gt( 0 )}
+        <p><strong>{'This stands against switching on:'|i18n( 'design/admin/content/translations' )}</strong></p>
+        <ul>{foreach $language_extra.obstacles as $language_obstacle}<li>{$language_obstacle|wash}</li>{/foreach}</ul>
+        {elseif $language_extra.state|eq( '' )}
+        <p class="a4-meta">{'Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )} <code>./console exp:language:extra --files</code></p>
+        {/if}
+        {if $language_extra.count|gt( 0 )}
+        <p class="a4-meta">{'It can be switched off once these %count languages are removed.'|i18n( 'design/admin/content/translations',, hash( '%count', $language_extra.count ) )}</p>
+        {/if}
+        {if $language_extra.state|ne( 'unknown' )}
+        <form action={$module.functions.translations.uri|ezurl} method="post" class="a4-actions">
+            {if $language_extra.state|eq( '' )}
+            <button type="submit" class="a4-btn" name="ExtraEnableButton" value="1"{if $language_extra.obstacles|count|gt( 0 )} disabled="disabled"{/if}>{'Switch on'|i18n( 'design/admin/content/translations' )}</button>
+            {else}
+            {if $language_extra.state|eq( 'pending' )}<button type="submit" class="a4-btn a4-btn-primary" name="ExtraClearedButton" value="1"{if $language_extra.obstacles|count|gt( 0 )} disabled="disabled"{/if}>{'The cache of the Platform is cleared'|i18n( 'design/admin/content/translations' )}</button>{/if}
+            <button type="submit" class="a4-btn" name="ExtraDisableButton" value="1"{if $language_extra.count|gt( 0 )} disabled="disabled"{/if}>{'Switch off'|i18n( 'design/admin/content/translations' )}</button>
+            {/if}
+        </form>
+        {/if}
+    </div>
+</details>
+
 <details class="a4-fold" id="language-about">
     <summary>
         <h2 class="a4-h2">{'Content languages and interface languages'|i18n( 'design/admin/content/translations' )}</h2>

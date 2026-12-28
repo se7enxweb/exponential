@@ -614,6 +614,9 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
 
 `./console exp:language:extra disable` schaltet wieder aus, solange es keine Sprache ohne Platz gibt.
 
+Derselbe Schalter ist unter **Setup > Sprachen**, im Abschnitt **More than 62 languages**. Er nennt, was gegen das
+Einschalten spricht; nur der Befehl zählt die Dateien.
+
 **Tun Sie das bei einer solchen Installation nie**
 
 - Ein älteres Exponential oder eine Platform, die diese Sprachen nicht kennt, mit der Datenbank verbinden. Sie hält eine

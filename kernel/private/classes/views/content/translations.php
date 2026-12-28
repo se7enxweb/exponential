@@ -199,6 +199,10 @@ class Translations extends \Exponential\Runnable\ModuleView
             \ezpEvent::getInstance()->notify( 'content/translations/cache', array( $seletedIDList ) );
         }
 
+        foreach ( array( 'ExtraEnable', 'ExtraCleared', 'ExtraDisable' ) as $extraAction )
+            if ( $Module->isCurrentAction( $extraAction ) )
+                $feedback[] = self::switchExtra( $extraAction );
+
         $defaultLocale = (string) \eZINI::instance()->variable( 'RegionalSettings', 'ContentObjectLocale' );
         $interfaceLocale = (string) \eZLocale::instance()->localeCode();
         $siteMap = self::siteAccessLanguages( $siteLists );
@@ -253,6 +257,7 @@ class Translations extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'language_rows', $pageRows );
         $tpl->setVariable( 'language_summary', self::summary( $rows, \eZContentLanguage::maxCount(), $defaultLocale ) );
         $tpl->setVariable( 'site_languages', self::siteLanguageTable( $siteLists, $locales ) );
+        $tpl->setVariable( 'language_extra', self::extraSwitch() );
         $tpl->setVariable( 'language_feedback', $feedback );
         $tpl->setVariable( 'few_objects', self::FEW_OBJECTS );
         $tpl->setVariable( 'translation_count', $pageCount );
@@ -304,6 +309,52 @@ class Translations extends \Exponential\Runnable\ModuleView
         {
             \eZDebug::writeError( $e->getMessage(), __METHOD__ );
             return false;
+        }
+    }
+
+    /**
+     * Switches the languages beyond the 62nd on or off, as ./console exp:language:extra does.
+     *
+     * @param string $action ExtraEnable, ExtraCleared (the cache of the Platform is cleared) or ExtraDisable
+     * @return array what to show: 'ok' and 'message'
+     */
+    public static function switchExtra( $action )
+    {
+        try
+        {
+            if ( $action === 'ExtraDisable' )
+            {
+                \expExtraLanguageSwitch::disable();
+                $message = \ezpI18n::tr( self::I18N, 'Languages beyond the %max places are switched off.', null, array( '%max' => \eZContentLanguage::maxCount() ) );
+            }
+            else if ( \expExtraLanguageSwitch::enable( $action === 'ExtraCleared' ) === \expExtraLanguageState::ENABLED )
+                $message = \ezpI18n::tr( self::I18N, 'Languages beyond the %max places are switched on.', null, array( '%max' => \eZContentLanguage::maxCount() ) );
+            else
+                $message = \ezpI18n::tr( self::I18N, 'One step is left: clear the cache of the Platform, then confirm it below.' );
+            return array( 'ok' => true, 'message' => $message );
+        }
+        catch ( \RuntimeException $e )
+        {
+            return array( 'ok' => false, 'message' => \ezpI18n::tr( self::I18N, 'Nothing was changed: %reason', null, array( '%reason' => $e->getMessage() ) ) );
+        }
+    }
+
+    /**
+     * The state of the languages beyond the 62nd, for the page.
+     *
+     * @return array 'state' ('', 'pending', 'enabled', or 'unknown' when it cannot be read), 'obstacles' (string[]), 'count' of these languages
+     */
+    public static function extraSwitch()
+    {
+        try
+        {
+            $state = \expExtraLanguageState::read();
+            return array( 'state' => $state, 'obstacles' => $state === \expExtraLanguageState::ENABLED ? array() : \expExtraLanguageSwitch::obstacles(),
+                          'count' => $state === '' ? 0 : count( \expExtraLanguage::fetchAll() ) );
+        }
+        catch ( \RuntimeException $e )
+        {
+            return array( 'state' => 'unknown', 'obstacles' => array( $e->getMessage() ), 'count' => 0 );
         }
     }
 

@@ -563,6 +563,9 @@ with up to 62 languages, and nothing changes there.
 
 `./console exp:language:extra disable` switches off again while there is no language without a place.
 
+The same switch is on **Setup > Languages**, under **More than 62 languages**. It names what stands against switching on;
+only the command counts the files.
+
 **Never do this on such an installation**
 
 - Connect an older Exponential, or a Platform that does not know these languages, to the database. It takes a version for

@@ -1067,6 +1067,33 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'exp_urlalias', implode( expExtraLanguageSwitch::obstacles() ) );
     }
 
+    /** XC-31 the same switch on the languages page */
+    public function testTheSwitchOnTheLanguagesPage()
+    {
+        $this->database();
+        $this->site( array( 'eng-US' ) );
+        $page = 'Exponential\\View\\Kernel\\Content\\Translations';
+        $this->assertSame( array( 'state' => '', 'obstacles' => array(), 'count' => 0 ), $page::extraSwitch() );
+        $this->insert( 'ezsite_data', array( 'name' => 'ibexa-release', 'value' => '4.6' ) );
+        $result = $page::switchExtra( 'ExtraEnable' );
+        $this->assertFalse( $result['ok'] );
+        $this->assertStringContainsString( 'has not said', $result['message'] );
+        $this->assertCount( 1, $page::extraSwitch()['obstacles'] );
+        expExtraLanguageState::setValue( 'exp-extra-languages-platform', '4.6' );
+        $this->assertTrue( $page::switchExtra( 'ExtraEnable' )['ok'] );
+        $this->assertSame( 'pending', $page::extraSwitch()['state'] );
+        $this->assertTrue( $page::switchExtra( 'ExtraCleared' )['ok'] );
+        $swiss = eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true );
+        $this->assertSame( array( 'state' => 'enabled', 'obstacles' => array(), 'count' => 1 ), $page::extraSwitch() );
+        $this->assertFalse( $page::switchExtra( 'ExtraDisable' )['ok'] );
+        $swiss->removeThis();
+        eZContentLanguage::expireCache();
+        $this->assertTrue( $page::switchExtra( 'ExtraDisable' )['ok'] );
+        $this->assertSame( '', expExtraLanguageState::read() );
+        $this->db->query( 'DROP TABLE ezsite_data' );
+        $this->assertSame( 'unknown', $page::extraSwitch()['state'] );
+    }
+
     /** XC-28 what the command shows, and which files it lists */
     public function testWhatTheSwitchCommandShows()
     {
