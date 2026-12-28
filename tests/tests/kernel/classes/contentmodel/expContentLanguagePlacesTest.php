@@ -159,10 +159,14 @@ class expContentLanguagePlacesTestMongo
     }
 }
 
+require_once __DIR__ . '/fixtures/own_cache_directory.php';
+
 #[\PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses]
 #[\PHPUnit\Framework\Attributes\PreserveGlobalState(false)]
 class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
 {
+    use expContentLanguageOwnCacheDirectory;
+
     /** @var eZSQLite3DB */
     private $db;
 
@@ -170,7 +174,13 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
     {
         if ( !extension_loaded( 'sqlite3' ) )
             $this->markTestSkipped( 'SQLite3 extension is not loaded' );
+        $this->useOwnCacheDirectory();
         $this->database();
+    }
+
+    protected function tearDown(): void
+    {
+        $this->removeOwnCacheDirectory();
     }
 
     private function database()

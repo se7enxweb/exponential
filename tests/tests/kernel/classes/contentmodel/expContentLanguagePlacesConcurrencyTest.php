@@ -12,8 +12,12 @@
  * @license GNU General Public License v2.0 (or any later version)
  * @package tests
  */
+require_once __DIR__ . '/fixtures/own_cache_directory.php';
+
 class expContentLanguagePlacesConcurrencyTest extends PHPUnit\Framework\TestCase
 {
+    use expContentLanguageOwnCacheDirectory;
+
     /** @var eZDBInterface|null */
     private $db = null;
 
@@ -26,6 +30,7 @@ class expContentLanguagePlacesConcurrencyTest extends PHPUnit\Framework\TestCase
             $this->markTestSkipped( 'Needs a database job: tests/runtests.php --dsn <server> --db-per-test' );
         if ( !in_array( ezpTestRunner::dsn()->dbsyntax, array( 'mysql', 'mysqli', 'postgresql' ), true ) )
             $this->markTestSkipped( 'Needs MySQL or PostgreSQL' );
+        $this->useOwnCacheDirectory();
         $this->savedGlobal = array_key_exists( 'eZDBGlobalInstance', $GLOBALS ) ? array( $GLOBALS['eZDBGlobalInstance'] ) : null;
         $this->db = ezpTestDatabaseHelper::create( ezpTestRunner::dsn() );
         eZDB::setInstance( $this->db );
@@ -43,7 +48,7 @@ class expContentLanguagePlacesConcurrencyTest extends PHPUnit\Framework\TestCase
     {
         if ( $this->db === null )
             return;
-        eZContentLanguage::expireCache();
+        $this->removeOwnCacheDirectory();
         expKernelTableSchema::reset();
         $this->db->close();
         if ( $this->savedGlobal === null )
