@@ -16432,7 +16432,7 @@
     </message>
     <message>
         <source>CAUTION</source>
-        <translation>सावधान</translation>
+        <translation>CAUTION</translation>
     </message>
     <message>
         <source>NOTICE</source>
@@ -16440,7 +16440,7 @@
     </message>
     <message>
         <source>WARNING</source>
-        <translation>सावधान</translation>
+        <translation>WARNING</translation>
     </message>
     <message>
         <source>Order by %1 for delivery today</source>

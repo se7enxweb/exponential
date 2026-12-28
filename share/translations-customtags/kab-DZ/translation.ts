@@ -15808,7 +15808,7 @@
     </message>
     <message>
         <source>Tap</source>
-        <translation>Sit</translation>
+        <translation>Tap</translation>
     </message>
     <message>
         <source>Press and hold</source>
