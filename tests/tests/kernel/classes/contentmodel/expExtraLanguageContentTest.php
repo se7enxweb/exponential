@@ -1013,6 +1013,12 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'objects' => 1, 'classes' => 1, 'in_use' => true, 'objects_main' => 0, 'objects_only' => 0 ), $page::languageCounts( $swiss ) );
         $this->assertSame( $only - 1, $page::languageCounts( 2 )['objects_only'], 'an object with a translation without a bit is not only in English' );
 
+        // the condition the translation status and the coverage count with
+        $having = function ( $code ) {
+            return array_map( 'intval', array_column( $this->db->arrayQuery( 'SELECT o.id AS id FROM ezcontentobject o WHERE ' . eZContentLanguage::fetchByLocale( $code )->objectSQL( 'o' ) . ' ORDER BY o.id' ), 'id' ) );
+        };
+        $this->assertSame( array( array( $first ), array(), array( $first, $second ) ), array( $having( 'gsw-CH' ), $having( 'ita-IT' ), $having( 'eng-US' ) ) );
+
         $objects = $page::objectsInLanguage( $swiss, 5 );
         $this->assertSame( array( $first ), array_column( $objects, 'id' ) );
         $this->assertSame( array( 'eng-US', 'gsw-CH' ), $objects[0]['languages'] );

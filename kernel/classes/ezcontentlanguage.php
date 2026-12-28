@@ -416,6 +416,17 @@ class eZContentLanguage extends eZPersistentObject
     }
 
     /**
+     * The condition that an object has this language, in its current version.
+     *
+     * @param string $objectTable the table ezcontentobject or its alias
+     * @return string
+     */
+    function objectSQL( $objectTable )
+    {
+        return eZDB::instance()->bitAnd( "$objectTable.language_mask", $this->mask() ) . ' > 0';
+    }
+
+    /**
      * The ids of the languages without a bit (expExtraLanguage); empty where they are not switched on. From the list in
      * memory: what asks the tables of extra languages asks this first, so an installation without them never does.
      *

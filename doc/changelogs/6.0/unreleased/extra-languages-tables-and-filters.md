@@ -26,6 +26,8 @@ Nothing changes on a site: the new tables are empty, and there is no way yet to 
   addresses or tags keep one, and can add one without one of the 62 places where they are switched on.
 - Added: Packages carry content and classes in these languages. A language the other site lacks is added there, without a
   place when none is free; the import from the comparison of a package keeps and repairs these translations too.
+- Updated: The translation status and coverage of the services and the API count these languages, and the column
+  "translations" of the sub items list shows them.
 - Added: The two language filters know the keywords of the extension eztags: one in a language without a bit has its
   `locale` and `language_id` 0 and counts when it is published. A language that a tag has is in use and is not removed.
 - Added: `eZContentObject::languageSet()` and `eZContentObjectVersion::languageSet()`. Code that asks which languages

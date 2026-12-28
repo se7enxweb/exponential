@@ -145,6 +145,13 @@ class expExtraLanguage extends eZContentLanguage
         return true;
     }
 
+    /** Not correlated, so that MongoDB can read it too */
+    function objectSQL( $objectTable )
+    {
+        return "$objectTable.id IN ( SELECT exp_ct.contentobject_id FROM exp_content_translation exp_ct, ezcontentobject exp_co
+                WHERE exp_co.id = exp_ct.contentobject_id AND exp_co.current_version = exp_ct.version AND exp_ct.language_id = " . (int)$this->ID . ' )';
+    }
+
     /** The objects whose current version has this language */
     function objectCount()
     {

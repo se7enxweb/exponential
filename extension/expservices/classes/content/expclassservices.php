@@ -347,6 +347,8 @@ class expClassServices extends expContentServiceBase
     {
         static::guard( __FUNCTION__ );
         $language = self::languageCode( self::post( 'language', 'string', '' ) );
+        if ( eZContentLanguage::fetchByLocale( $language )->isExtra() )
+            throw new expServiceException( "$language cannot be the main language of a class", 422 );
         $group = eZContentClassGroup::fetch( self::post( 'group_id', 'int' ) );
         if ( !$group )
             throw new expServiceException( 'The group does not exist', 404 );

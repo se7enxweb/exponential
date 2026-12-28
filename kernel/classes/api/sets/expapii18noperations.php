@@ -200,8 +200,7 @@ class expApiI18nOperations implements expApiOperationProvider
         $counts = array();
         foreach ( $languages as $language )
         {
-            $id = (int)$language->attribute( 'id' );
-            $rows = $db->arrayQuery( "SELECT COUNT(*) AS n $from AND " . $db->bitAnd( 'o.language_mask', $id ) . ' > 0' );
+            $rows = $db->arrayQuery( "SELECT COUNT(*) AS n $from AND " . $language->objectSQL( 'o' ) );
             $counts[(string)$language->attribute( 'locale' )] = isset( $rows[0]['n'] ) ? (int)$rows[0]['n'] : 0;
         }
         return self::coverageOf( $subtree, isset( $total[0]['n'] ) ? (int)$total[0]['n'] : 0, $counts );
