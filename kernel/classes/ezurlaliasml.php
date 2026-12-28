@@ -366,9 +366,13 @@ class eZURLAliasML extends eZPersistentObject
             $mask = (int)$rows[0]['lang_mask'];
             if ( ($mask & ~($languageID | 1)) == 0 )
             {
+                $db->setError();
                 $childRows = $db->aggregate( 'ezurlalias_ml', [
                     [ '$match' => [ 'parent' => $id ] ],
                 ] );
+                // whether there are entries below it is not known
+                if ( $db->ErrorMessage !== '' )
+                    return false;
                 if ( count( $childRows ) > 0 )
                 {
                     $element = new eZURLAliasML( $rows[0] );

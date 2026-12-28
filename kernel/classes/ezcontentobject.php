@@ -1859,9 +1859,18 @@ class eZContentObject extends eZPersistentObject
      */
     function hasRemainingVersions()
     {
+        $db = eZDB::instance();
+        $mongo = $db->databaseName() === 'mongo';
+        if ( $mongo )
+            $db->setError();
         $remainingVersions = $this->versions( false );
-        if ( !is_array( $remainingVersions ) or
-             count( $remainingVersions ) == 0 )
+        // Not known is not "none": removing a version purges an object without versions
+        if ( !is_array( $remainingVersions ) || ( $mongo && $db->ErrorMessage !== '' ) )
+        {
+            eZDebug::writeError( 'The versions of object ' . (int)$this->ID . ' could not be read', __METHOD__ );
+            return true;
+        }
+        if ( count( $remainingVersions ) == 0 )
         {
             return false;
         }

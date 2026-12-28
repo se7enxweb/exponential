@@ -3279,6 +3279,7 @@ class expMongoDB extends eZDBInterface
         {
             $this->logError( 'expMongoDB::runFind ' . $e->getMessage()
                 . ' filter: ' . json_encode( $find['filter'] ) );
+            $this->recordDriverError( $e );
         }
 
         if ( $this->OutputSQL )
@@ -3329,6 +3330,7 @@ class expMongoDB extends eZDBInterface
             }
         } catch (Exception $e) {
             $this->logError('expMongoDB::aggregate ' . $e->getMessage());
+            $this->recordDriverError( $e );
         }
         if ( $this->OutputSQL )
         {
@@ -3556,6 +3558,7 @@ class expMongoDB extends eZDBInterface
             return true;
         } catch ( Exception $e ) {
             $this->logError( 'expMongoDB::deleteWhere ' . $table . ' ' . $e->getMessage() );
+            $this->recordDriverError( $e );
             return false;
         }
     }
@@ -4040,6 +4043,7 @@ class expMongoDB extends eZDBInterface
             return true;
         } catch ( \Exception $e ) {
             $this->logError( 'expMongoDB::mongoUpdateMany ' . $table . ' ' . $e->getMessage() );
+            $this->recordDriverError( $e );
             return false;
         }
     }

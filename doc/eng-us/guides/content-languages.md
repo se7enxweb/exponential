@@ -351,7 +351,7 @@ The other way out, when the content was right and only the settings were missing
 
 | Action | Where | What it deletes | Can it be undone? |
 |---|---|---|---|
-| Remove a **language** | Setup > Languages | Only the language row. The kernel refuses while any object or class has a translation in it. | Add it again; it may get a different bit, which is fine because nothing used the old one |
+| Remove a **language** | Setup > Languages | Only the language row. The kernel refuses while any object or class has a translation in it. | Add it again; it may get a different bit |
 | Remove an object's **translation** | The object's Translations window | All fields and names of the object in that language, in every version, and every version that was started in that language | No, only from a backup |
 | Remove a class's **translation** | The class's Translations window | The name and description of the class in that language | Translate the class again |
 
@@ -376,9 +376,24 @@ What the kernel does **not** count, but what still carries the language's bit or
   for example an empty `eng-GB` description next to the `eng-US` one.
 - **Name rows of draft versions** of objects whose published version has no translation in the language.
 - **URL aliases** whose language mask still has the bit, for example aliases of removed nodes.
+- **Drafts and old versions**, the names of **states** and state groups, and **tags** in the language.
 
-Convert or clean these before removing a language, or a language added later with the same ID inherits them. How,
-with the cache list to clear afterwards, is in
+A language added later does not inherit them: a place whose bit is still in use anywhere is not given to a new
+language. When only such places are left, no language can be added, and the message names the tables, the number of
+rows and the command that shows and removes them:
+
+```bash
+./console exp:language:purge-leftovers            # list, change nothing
+./console exp:language:purge-leftovers --apply    # remove
+```
+
+It removes a draft or old version that exists in no other language, and only the translation from the others.
+What exists in a removed language only (an object, class, state or tag) stays and is listed. The list says how many
+objects lose a version. Removed drafts and versions cannot be restored, so `--apply` first makes the backup of
+`exp:upgrade:backup` and stops when that fails (`--no-backup` leaves it out). A version whose object does not exist any
+more is removed too. When the database does not answer, the run ends with exit code 1 and says what was done until then;
+run it again. The texts stored per locale are not part of this. How
+to convert content to another language instead, with the cache list to clear afterwards, is in
 [Content language fallback](../bc/6.0/content-object-fallback-locale.md#removing-eng-gb-from-an-existing-site).
 
 What the page warns about but allows:

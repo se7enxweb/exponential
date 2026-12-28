@@ -382,7 +382,7 @@ Der andere Ausweg, wenn die Inhalte richtig waren und nur die Einstellungen fehl
 
 | Aktion | Wo | Was sie löscht | Lässt es sich rückgängig machen? |
 |---|---|---|---|
-| Eine **Sprache** entfernen | Setup > Sprachen | Nur die Zeile der Sprache. Der Kernel lehnt ab, solange irgendein Objekt oder eine Klasse eine Übersetzung in ihr hat. | Erneut hinzufügen; sie erhält eventuell ein anderes Bit, was unproblematisch ist, weil nichts das alte genutzt hat |
+| Eine **Sprache** entfernen | Setup > Sprachen | Nur die Zeile der Sprache. Der Kernel lehnt ab, solange irgendein Objekt oder eine Klasse eine Übersetzung in ihr hat. | Erneut hinzufügen; sie erhält eventuell ein anderes Bit |
 | Die **Übersetzung** eines Objekts entfernen | Das Fenster Übersetzungen des Objekts | Alle Felder und Namen des Objekts in dieser Sprache, in jeder Version, und jede Version, die in dieser Sprache begonnen wurde | Nein, nur aus einer Sicherung |
 | Die **Übersetzung** einer Klasse entfernen | Das Fenster Übersetzungen der Klasse | Name und Beschreibung der Klasse in dieser Sprache | Die Klasse erneut übersetzen |
 
@@ -411,9 +411,25 @@ Was der Kernel **nicht** zählt, was aber trotzdem das Bit oder die Locale der S
 - **Namenszeilen von Entwurfsversionen** von Objekten, deren veröffentlichte Version keine Übersetzung in der Sprache
   hat.
 - **URL-Aliase**, deren Sprachmaske das Bit noch enthält, zum Beispiel Aliase entfernter Knoten.
+- **Entwürfe und alte Versionen**, die Namen von **Zuständen** und Zustandsgruppen sowie **Tags** in der Sprache.
 
-Konvertieren oder bereinigen Sie diese, bevor Sie eine Sprache entfernen, sonst erbt eine später mit derselben ID
-hinzugefügte Sprache sie. Wie das geht, samt der Liste der danach zu leerenden Caches, steht unter
+Eine später hinzugefügte Sprache erbt sie nicht: Ein Platz, dessen Bit noch irgendwo verwendet wird, geht nicht an eine
+neue Sprache. Sind nur noch solche Plätze übrig, lässt sich keine Sprache hinzufügen, und die Meldung nennt die
+Tabellen, die Anzahl der Zeilen und den Befehl, der sie zeigt und entfernt:
+
+```bash
+./console exp:language:purge-leftovers            # auflisten, nichts ändern
+./console exp:language:purge-leftovers --apply    # entfernen
+```
+
+Er entfernt einen Entwurf oder eine alte Version, die es in keiner anderen Sprache gibt, und aus den übrigen nur die
+Übersetzung. Was es nur in einer entfernten Sprache gibt (ein Objekt, eine Klasse, ein Zustand oder ein Tag), bleibt
+und wird aufgelistet. Die Liste nennt auch, wie viele Objekte eine Version verlieren. Entfernte Entwürfe und Versionen
+lassen sich nicht wiederherstellen, deshalb erstellt `--apply` zuerst die Sicherung von `exp:upgrade:backup` und bricht
+ab, wenn das misslingt (`--no-backup` lässt sie weg). Auch
+eine Version, deren Objekt es nicht mehr gibt, wird entfernt. Antwortet die Datenbank nicht, endet der Lauf mit dem
+Exit-Code 1 und nennt, was bis dahin erledigt wurde; führen Sie ihn dann noch einmal aus. Die je Locale gespeicherten Texte gehören nicht dazu. Wie Sie Inhalte stattdessen in eine
+andere Sprache umwandeln, samt der Liste der danach zu leerenden Caches, steht unter
 [Rückfallsprache für Inhalte](../bc/6.0/ersatz-locale-fuer-inhaltsobjekte.md#eng-gb-aus-einer-bestehenden-website-entfernen).
 
 Wovor die Seite warnt, was sie aber zulässt:
