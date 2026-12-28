@@ -105,23 +105,44 @@ class expGraphQLLayoutsEditorSqliteTest extends TestCase
     private $base;
 
     /**
-     * Makes the tables of explayouts in the database of the test.
+     * Makes the tables of the kernel and of explayouts in the database of the test. A publish of explayouts 1.6 reads
+     * ezsite_data and writes ezpending_actions.
      *
-     * @param bool $uuid with the column uuid of explayouts_block (false: as before the database update 1.4.57 to 1.4.58)
+     * @param bool $uuid with the column uuid of explayouts_block (false: as before the database update 1.4.57 to 1.4.58,
+     *                   so without the table and the columns of 1.6 too)
      */
     private function install( $uuid )
     {
         $schema = expKernelTableSchema::read( $this->base . '/explayouts/share/db_schema.dba' );
-        if ( !$uuid )
+        $messages = array();
+        if ( $uuid )
+            $this->assertTrue( expKernelTableSchema::install( array(), $this->db, dirname( __DIR__, 5 ) . '/share/db_schema.dba', $messages ),
+                               'the kernel schema: ' . implode( '; ', $messages ) );
+        else
         {
-            unset( $schema['explayouts_block']['fields']['uuid'], $schema['explayouts_block']['indexes']['idx_block_uuid'] );
             foreach ( array_keys( $schema ) as $table )
                 $this->db->query( "DROP TABLE IF EXISTS $table" );
+            unset( $schema['explayouts_block']['fields']['uuid'], $schema['explayouts_block']['indexes']['idx_block_uuid'] );
+            unset( $schema['explayouts_layout_version'], $schema['explayouts_layout']['fields']['description'] );
+            foreach ( array( 'config', 'always_available', 'translatable' ) as $column )
+                unset( $schema['explayouts_block']['fields'][$column] );
+            foreach ( array( 'view_type', 'config' ) as $column )
+                unset( $schema['explayouts_collection_item']['fields'][$column] );
         }
         $messages = array();
         $this->assertTrue( expKernelTableSchema::install( array(), $this->db, $schema, $messages ), 'the tables of explayouts: ' . implode( '; ', $messages ) );
-        expLayoutsBlock::resetUuidColumn();
+        self::forgetSchema();
         $this->assertSame( $uuid, expLayoutsBlock::hasUuidColumn() );
+    }
+
+    /** Forgets what the classes of explayouts know about the database: the next test, or the next suite, has another one. */
+    private static function forgetSchema()
+    {
+        foreach ( array( 'expLayoutsBlock' => 'resetUuidColumn', 'expLayoutsHistory' => 'forgetAvailable', 'expLayoutsServerSync' => 'reset' ) as $class => $method )
+        {
+            if ( class_exists( $class ) && method_exists( $class, $method ) )
+                $class::$method();
+        }
     }
 
     protected function tearDown(): void
@@ -132,9 +153,8 @@ class expGraphQLLayoutsEditorSqliteTest extends TestCase
                 unset( $GLOBALS['eZDBGlobalInstance'] );
             else
                 $GLOBALS['eZDBGlobalInstance'] = $this->saved['db'][0];
+            self::forgetSchema();
             // the kernel's code sets an exception handler of its own; the one before the test comes back
-            if ( class_exists( 'expLayoutsBlock', false ) && method_exists( 'expLayoutsBlock', 'resetUuidColumn' ) )
-                expLayoutsBlock::resetUuidColumn();
             for ( $i = 0; $i < 5; $i++ )
             {
                 $now = set_exception_handler( null );
@@ -319,6 +339,10 @@ class expGraphQLLayoutsEditorSqliteTest extends TestCase
         $f = $this->fixture();
         $homeId = (int)$f['home']->attribute( 'id' );
         $this->assertFalse( $f['title']->hasAttribute( 'uuid' ), 'no column, no attribute' );
+        if ( method_exists( 'expLayoutsBlock', 'hasExtraColumns' ) )
+            $this->assertFalse( expLayoutsBlock::hasExtraColumns(), 'nor the columns of explayouts 1.6' );
+        if ( class_exists( 'expLayoutsHistory' ) )
+            $this->assertFalse( expLayoutsHistory::isAvailable(), 'nor its table for old versions' );
         $published = $this->source->layoutById( $homeId );
         $this->assertSame( 'home', $published['identifier'] );
         $draft = $this->source->createDraft( $homeId )['layout'];

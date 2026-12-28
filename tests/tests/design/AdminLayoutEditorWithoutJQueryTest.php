@@ -41,6 +41,7 @@ class AdminLayoutEditorWithoutJQueryTest extends PHPUnit\Framework\TestCase
         'netgen-layouts.js',
         'explayouts-mobile.js',
         'explayouts-translation.js',
+        'explayouts-history.js',
         'explayouts-app.js',
     );
 
