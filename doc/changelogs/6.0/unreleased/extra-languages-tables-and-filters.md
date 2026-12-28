@@ -1,9 +1,12 @@
-## 2026-12-28: The base for more than 62 content languages
+## 2026-12-28: More than 62 content languages
 
-Nothing changes on a site: the new tables are empty, and there is no way yet to switch these languages on.
+Nothing changes on a site until `./console exp:language:extra enable` switches these languages on.
 
 ### Added
 
+- Added: `./console exp:language:extra` switches content languages beyond the 62nd on and off. It shows what stands against
+  it (missing tables, an extension eztags or a Platform on the same database that is too old) and which files of
+  extensions and settings read the language masks themselves.
 - Added: The tables `exp_language`, `exp_content_translation`, `exp_class_translation`, `exp_state_translation` and
   `exp_urlalias`, for content languages without a bit in the language masks. In the schema of every engine, the 6.0.0 to
   6.0.15 update files and the upgrade step `6.0.15-extra-language-tables`.

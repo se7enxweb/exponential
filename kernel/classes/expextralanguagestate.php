@@ -70,6 +70,40 @@ class expExtraLanguageState
     }
 
     /**
+     * Writes a value of ezsite_data; '' removes the row.
+     *
+     * @param string $name
+     * @param string $value
+     * @throws RuntimeException when it cannot be read or written
+     */
+    public static function setValue( $name, $value )
+    {
+        $noted = self::value( $name );
+        $db = eZDB::instance();
+        $error = '';
+        try
+        {
+            if ( $db->databaseName() === 'mongo' )
+                $done = $value === '' ? $db->deleteWhere( 'ezsite_data', array( 'name' => $name ) )
+                                      : $db->upsert( 'ezsite_data', array( 'name' => $name ), array( 'name' => $name, 'value' => $value ) );
+            else
+            {
+                $key = "'" . $db->escapeString( $name ) . "'";
+                $text = "'" . $db->escapeString( $value ) . "'";
+                $done = $db->query( $value === '' ? "DELETE FROM ezsite_data WHERE name = $key"
+                                                  : ( $noted === '' ? "INSERT INTO ezsite_data ( name, value ) VALUES ( $key, $text )" : "UPDATE ezsite_data SET value = $text WHERE name = $key" ) );
+            }
+        }
+        catch ( eZDBException $e )
+        {
+            $done = false;
+            $error = ': ' . $e->getMessage();
+        }
+        if ( $done === false )
+            throw new RuntimeException( "$name could not be written to ezsite_data$error" );
+    }
+
+    /**
      * @throws RuntimeException when the state cannot be read
      * @return bool
      */

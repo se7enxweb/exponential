@@ -1014,6 +1014,70 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         ezpINIHelper::restoreINISettings();
     }
 
+    /** XC-27 switching on and off: what stands against it, the two steps with a Platform, not off while there is one */
+    public function testSwitchingOnAndOff()
+    {
+        $this->database();
+        $this->site( array( 'eng-US' ) );
+        $refused = function ( $what, $text ) {
+            try
+            {
+                call_user_func_array( array( 'expExtraLanguageSwitch', $what[0] ), array_slice( $what, 1 ) );
+                $this->fail( "$what[0] was not refused: $text" );
+            }
+            catch ( RuntimeException $e )
+            {
+                $this->assertStringContainsString( $text, $e->getMessage() );
+            }
+        };
+        $this->assertSame( array(), expExtraLanguageSwitch::obstacles() );
+        $this->assertSame( 'enabled', expExtraLanguageSwitch::enable() );
+        $this->assertSame( 'enabled', expExtraLanguageSwitch::enable() );
+        $this->assertCount( 1, $this->db->arrayQuery( "SELECT * FROM ezsite_data WHERE name = 'exp-extra-languages'" ) );
+        expExtraLanguageSwitch::disable();
+        expExtraLanguageSwitch::disable();
+        $this->assertSame( '', expExtraLanguageState::read() );
+        $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true ) );
+
+        // a Platform on the database: one that does not know them, one that was exchanged, one that does
+        $this->insert( 'ezsite_data', array( 'name' => 'ibexa-release', 'value' => '4.6' ) );
+        $refused( array( 'enable', true ), 'has not said' );
+        expExtraLanguageState::setValue( 'exp-extra-languages-platform', '4.7' );
+        $refused( array( 'enable', true ), '4.7 said' );
+        $this->assertSame( '', expExtraLanguageState::read() );
+        expExtraLanguageState::setValue( 'exp-extra-languages-platform', '4.6' );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable( true ), 'its cache was cleared too early' );
+        $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true ) );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable() );
+        $this->assertSame( 'enabled', expExtraLanguageSwitch::enable( true ) );
+        $swiss = eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true );
+        $this->assertInstanceOf( 'expExtraLanguage', $swiss );
+
+        $refused( array( 'disable' ), 'gsw-CH' );
+        $swiss->removeThis();
+        eZContentLanguage::expireCache();
+        $this->insert( 'exp_content_translation', array( 'contentobject_id' => 1, 'version' => 1, 'language_id' => 1000000001, 'is_edited' => 1 ) );
+        $refused( array( 'disable' ), 'not empty' );
+        $this->assertSame( 'enabled', expExtraLanguageState::read() );
+
+        $this->db->query( 'DROP TABLE exp_urlalias' );
+        expKernelTableSchema::reset();
+        $this->assertStringContainsString( 'exp_urlalias', implode( expExtraLanguageSwitch::obstacles() ) );
+    }
+
+    /** XC-28 what the command shows, and which files it lists */
+    public function testWhatTheSwitchCommandShows()
+    {
+        $command = 'Exponential\\Command\\Kernel\\Explanguageextra';
+        $this->assertSame( array( 'Languages beyond the 62nd: off', 'Stands against switching on: X' ), $command::lines( '', array( 'X' ), 0, array(), false ) );
+        $this->assertStringContainsString( '--platform-cache-cleared', implode( $command::lines( 'pending', array(), 0, array(), false ) ) );
+        $this->assertSame( array( 'Languages beyond the 62nd: on, 3 of them without a place', '1 files of extensions and settings read the 62 places themselves and do not see the other languages:', '  a.php: 2' ),
+                           $command::lines( 'enabled', array(), 3, array( 'a.php' => 2 ), true ) );
+        $files = expExtraLanguageSwitch::filesReadingMasks( array( 'extension/ezjscore', 'no/such/directory' ) );
+        $this->assertArrayHasKey( 'extension/ezjscore/classes/ezjscajaxcontent.php', $files );
+        $this->assertSame( array(), array_filter( array_keys( $files ), function ( $file ) { return !preg_match( '/\.(php|tpl|twig|ini)$/', $file ); } ) );
+    }
+
     /** XC-10 */
     public function testWithoutExtraLanguagesTheTablesAreNotAsked()
     {

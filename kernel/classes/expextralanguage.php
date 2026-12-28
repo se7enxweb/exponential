@@ -99,14 +99,7 @@ class expExtraLanguage extends eZContentLanguage
         $noted = expExtraLanguageState::value( self::LAST_ID_NAME );
         $highest = max( array_merge( array( 0, (int)$noted ), array_map( 'intval', $usedIDs ) ) );
         $id = max( self::FIRST_ID, $highest + 2 );
-        $db = eZDB::instance();
-        if ( $db->databaseName() === 'mongo' )
-            $done = $db->upsert( 'ezsite_data', array( 'name' => self::LAST_ID_NAME ), array( 'name' => self::LAST_ID_NAME, 'value' => (string)$id ) );
-        else
-            $done = $db->query( $noted === '' ? "INSERT INTO ezsite_data ( name, value ) VALUES ( '" . self::LAST_ID_NAME . "', '$id' )"
-                                              : "UPDATE ezsite_data SET value = '$id' WHERE name = '" . self::LAST_ID_NAME . "'" );
-        if ( $done === false )
-            throw new RuntimeException( 'the id of the new language could not be noted' );
+        expExtraLanguageState::setValue( self::LAST_ID_NAME, (string)$id );
         return $id;
     }
 

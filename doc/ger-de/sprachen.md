@@ -1974,13 +1974,12 @@ frei, und die nächste hinzugefügte Sprache erhält das niedrigste, das keine Z
 Versionen, URL-Aliase, Zustände und Tags können das Bit einer entfernten Sprache noch verwenden:
 `./console exp:language:purge-leftovers` zeigt sie und entfernt sie mit `--apply`.
 
-**Warum die Grenze nicht angehoben wird.** Mehr als 62 Sprachen bräuchten eine andere Speicherung der Sprachmenge:
-eine Verknüpfungstabelle (Objekt, Version, Sprache) oder zusätzliche Maskenspalten (`language_mask_2` ...) in jeder
-Tabelle, die eine hat, wobei jede Abfrage, die eine Maske prüft, entsprechend umgeschrieben werden müsste. Beides
-ändert das Datenbankschema und das SQL, das eigener Code, Extensions und Berichte heute gegen `language_mask` und
-`language_id` ausführen, ein Bruch der Abwärtskompatibilität für jede Installation, um einen Fall zu bedienen, den
-keine bekannte Website erreicht hat. Daher wird es nicht getan; eine Website, die mehr als 62 Sprachen braucht, wäre
-ein eigenes Projekt.
+**Mehr als 62.** Die 62 Plätze bleiben, wie sie sind, denn das SQL von eigenem Code, Extensions und Berichten liest
+`language_mask` und `language_id`. Sprachen darüber hinaus haben kein Bit und stehen in eigenen Tabellen
+(`exp_language`, `exp_content_translation` ...). Das ist aus, bis `./console exp:language:extra enable` es einschaltet;
+Inhalte können in eine solche Sprache übersetzt werden, und ihre Hauptsprache ist immer eine der 62. Wie das geht und was
+dann nicht mit der Datenbank verbunden werden darf: [Abschnitt 13 von
+Inhaltssprachen](anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen).
 
 ## 12. Testsprachen: Lorem Ipsum
 
