@@ -37,9 +37,6 @@ class expExtraLanguageURLAliasTest extends PHPUnit\Framework\TestCase
     const SWISS_SITE = array( 'gsw-CH', 'eng-US', 'ita-IT' );
     const DATABASE = 'expExtraLanguageURLAliasTestDB';
 
-    /** what a former address below the same parent gives in a language with a bit, '' for a redirect */
-    const FORMER_IN_THE_SAME_PLACE = '';
-
     /** @var expExtraLanguageURLAliasTestDB */
     protected $db;
 
@@ -225,7 +222,7 @@ class expExtraLanguageURLAliasTest extends PHPUnit\Framework\TestCase
         // the name of the main language changes: the others stay
         $this->named( 'Latest', 60 );
         $this->assertSame( '61', $this->open( 'Latest/Lüüt' ) );
-        $this->assertSame( static::FORMER_IN_THE_SAME_PLACE ?: '-> Aktuells/Lüüt', $this->open( 'News/Lüüt' ) );
+        $this->assertSame( '-> Aktuells/Lüüt', $this->open( 'News/Lüüt' ) );
         $this->assertSame( 'Aktuells/Lüüt', $this->path( 61 ) );
         // back to the first name
         $this->named( 'Mannschaft', 61, 'gsw-CH', 60 );

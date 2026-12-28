@@ -2912,7 +2912,7 @@ class eZURLAliasML extends eZPersistentObject
             // the languages of the site, and what is always available, as in the query of the other databases
             $languageMask = 1;
             foreach ( eZContentLanguage::prioritizedLanguages() as $language )
-                $languageMask |= (int)$language->attribute( 'id' );
+                $languageMask |= $language->mask();
 
             $elements = explode( '/', $internalURIString );
             $len      = count( $elements );

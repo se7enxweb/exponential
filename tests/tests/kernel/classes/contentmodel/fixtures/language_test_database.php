@@ -187,7 +187,7 @@ trait expLanguageTestLog
     /** MongoDB knows no missing table; its driver says a failure by its return value and its message */
     protected function failsWithFalse()
     {
-        return $this->databaseName() === 'mongodb';
+        return $this->databaseName() === 'mongo';
     }
 
     private function refused( $sql )

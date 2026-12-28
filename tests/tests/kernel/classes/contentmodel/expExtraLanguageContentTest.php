@@ -1329,7 +1329,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
     /** XC-32 publishing copies the other translations in one transaction: all of them or none */
     public function testTheOtherTranslationsAreCopiedTogether()
     {
-        if ( $this->db->databaseName() === 'mongodb' )
+        if ( $this->db->databaseName() === 'mongo' )
             $this->markTestSkipped( 'The driver of MongoDB has no transactions' );
         $id = $this->create();
         $this->translate( $id, 'gsw-CH', 'Hoi' );
