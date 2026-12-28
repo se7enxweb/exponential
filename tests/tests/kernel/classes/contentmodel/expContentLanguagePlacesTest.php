@@ -74,7 +74,7 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
             'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
             'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
         foreach ( explode( ";\n", (string)file_get_contents( dirname( __DIR__, 5 ) . '/kernel/sql/sqlite/schema.sql' ) ) as $sql )
-            if ( preg_match( '/CREATE TABLE (?:IF NOT EXISTS )?["`]?(ezcont\w+|ezcobj_state\w*|ezurlalias_ml\w*|eznode_assignment)\b/i', $sql ) )
+            if ( preg_match( '/CREATE TABLE (?:IF NOT EXISTS )?["`]?(ezcont\w+|ezcobj_state\w*|ezurlalias_ml\w*|eznode_assignment|ezsite_data)\b/i', $sql ) )
                 $this->db->query( $sql );
         eZDB::setInstance( $this->db );
         $this->language( 2, 'eng-US' );

@@ -30,6 +30,7 @@ return array(
       'expExtraLanguage'                                             => 'kernel/classes/expextralanguage.php',
       'expExtraLanguageFilter'                                       => 'kernel/classes/expextralanguagefilter.php',
       'expExtraLanguageState'                                        => 'kernel/classes/expextralanguagestate.php',
+      'expExtraLanguageURLAlias'                                     => 'kernel/classes/expextralanguageurlalias.php',
       'expMonetDBDB'                                                 => 'lib/ezdb/classes/expmonetdbdb.php',
       'expMonetDBDialect'                                            => 'lib/ezdb/classes/expmonetdbdialect.php',
       'expMonetDBMapi'                                               => 'lib/ezdb/classes/expmonetdbmapi.php',

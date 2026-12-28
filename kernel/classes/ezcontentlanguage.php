@@ -82,7 +82,15 @@ class eZContentLanguage extends eZPersistentObject
             return $existingLanguage;
         }
 
-        $extraEnabled = expExtraLanguageState::isEnabled();
+        try
+        {
+            $extraEnabled = expExtraLanguageState::isEnabled();
+            $usedExtraID = $extraEnabled ? expExtraLanguage::highestUsedID() : 0;
+        }
+        catch ( RuntimeException $e )
+        {
+            return self::refuseLanguage( 'The content languages could not be read: ' . $e->getMessage() );
+        }
         if ( $extra && !$extraEnabled )
         {
             return self::refuseLanguage( 'More than ' . self::maxCount() . ' languages are not switched on.' );
@@ -114,22 +122,43 @@ class eZContentLanguage extends eZPersistentObject
             }
         }
 
-        $db->lock( $extraEnabled ? array( array( 'table' => 'ezcontent_language' ), array( 'table' => 'exp_language' ) ) : 'ezcontent_language' );
+        $lockedTables = array();
+        foreach ( expExtraLanguage::LOCKED_TABLES as $table )
+            $lockedTables[] = array( 'table' => $table );
+        $db->lock( $extraEnabled ? $lockedTables : 'ezcontent_language' );
 
         // What another request added in the meantime
         $takenIDs = array();
         $existingID = false;
         foreach ( $extraEnabled ? array( 'ezcontent_language', 'exp_language' ) : array( 'ezcontent_language' ) as $table )
         {
-            foreach ( (array)$db->arrayQuery( "SELECT id, locale FROM $table", array(), eZDBInterface::SERVER_MASTER ) as $row )
+            $rows = $db->arrayQuery( "SELECT id, locale FROM $table", array(), eZDBInterface::SERVER_MASTER );
+            if ( !is_array( $rows ) )
+            {
+                $db->unlock();
+                return self::refuseLanguage( "The content languages could not be read from $table." );
+            }
+            foreach ( $rows as $row )
             {
                 $takenIDs[$table][] = (int)$row['id'];
                 if ( $row['locale'] === $locale )
                     $existingID = (int)$row['id'];
             }
         }
+        $reason = 'Another language was added at the same time. Please try again.';
         if ( $extra )
-            $freeIDs = array( expExtraLanguage::nextID( isset( $takenIDs['exp_language'] ) ? $takenIDs['exp_language'] : array() ) );
+        {
+            $freeIDs = array();
+            try
+            {
+                if ( $existingID === false )
+                    $freeIDs[] = expExtraLanguage::takeID( array_merge( array( $usedExtraID ), isset( $takenIDs['exp_language'] ) ? $takenIDs['exp_language'] : array() ) );
+            }
+            catch ( RuntimeException $e )
+            {
+                $reason = 'The language could not be added: ' . $e->getMessage();
+            }
+        }
         else if ( isset( $takenIDs['ezcontent_language'] ) )
             $freeIDs = array_values( array_diff( $freeIDs, $takenIDs['ezcontent_language'] ) );
         $added = false;
@@ -153,7 +182,7 @@ class eZContentLanguage extends eZPersistentObject
         if ( !$added )
         {
             eZContentLanguage::fetchList( true );
-            return self::refuseLanguage( 'Another language was added at the same time. Please try again.' );
+            return self::refuseLanguage( $reason );
         }
 
         eZContentLanguage::fetchList( true );
@@ -312,11 +341,14 @@ class eZContentLanguage extends eZPersistentObject
      */
     static function fetchList( $forceReloading = false )
     {
-        if( isset( $GLOBALS['eZContentLanguageList'] ) && $forceReloading === false )
+        // a list with languages missing is read again after a second: a server process keeps it for the next requests
+        if( isset( $GLOBALS['eZContentLanguageList'] ) && $forceReloading === false &&
+            ( empty( $GLOBALS['expContentLanguageListIncomplete'] ) || $GLOBALS['expContentLanguageListIncomplete']['time'] === time() ) )
             return $GLOBALS['eZContentLanguageList'];
 
         $cachePath = eZSys::cacheDirectory() . '/ezcontentlanguage_cache.php';
         $clusterFileHandler = eZClusterFileHandler::instance( $cachePath );
+        $incomplete = '';
 
         if( $forceReloading || !$clusterFileHandler->fileExists( $cachePath ) )
         {
@@ -325,9 +357,21 @@ class eZContentLanguage extends eZPersistentObject
             // yet). It is not stored, or every page would miss its content until the cache is cleared.
             if ( is_array( $languages ) && $languages !== array() )
             {
-                if ( expExtraLanguageState::isEnabled() )
-                    $languages = array_merge( $languages, (array)eZPersistentObject::fetchObjectList( expExtraLanguage::definition() ) );
-                $clusterFileHandler->fileStoreContents( $cachePath, serialize( $languages ), 'content', 'php' );
+                try
+                {
+                    if ( expExtraLanguageState::isEnabled() )
+                        $languages = array_merge( $languages, expExtraLanguage::fetchAll() );
+                    $clusterFileHandler->fileStoreContents( $cachePath, serialize( $languages ), 'content', 'php' );
+                }
+                catch ( RuntimeException $e )
+                {
+                    // Whether there are more languages is not known. The page is shown with the ones that were read; the
+                    // list is not stored, and content is not saved with it (requireCompleteList()).
+                    eZDebug::writeError( $e->getMessage(), __METHOD__ );
+                    $incomplete = $e->getMessage();
+                    if ( $forceReloading )
+                        $clusterFileHandler->fileDelete( $cachePath );
+                }
             }
             else
             {
@@ -357,6 +401,7 @@ class eZContentLanguage extends eZPersistentObject
         unset( $GLOBALS['eZContentLanguageList'] );
         unset( $GLOBALS['eZContentLanguageMask'] );
         $GLOBALS['eZContentLanguageList'] = array();
+        $GLOBALS['expContentLanguageListIncomplete'] = $incomplete === '' ? array() : array( 'message' => $incomplete, 'time' => time() );
         $mask = 1; // we want have 0-th bit set too!
         foreach ( $languages as $language )
         {
@@ -367,6 +412,38 @@ class eZContentLanguage extends eZPersistentObject
         $GLOBALS['eZContentLanguageMask'] = $mask;
 
         return $GLOBALS['eZContentLanguageList'];
+    }
+
+    /**
+     * The ids of the languages without a bit (expExtraLanguage); empty where they are not switched on. From the list in
+     * memory: what asks the tables of extra languages asks this first, so an installation without them never does.
+     *
+     * @return int[]
+     */
+    static function extraIDs()
+    {
+        $ids = array_keys( self::fetchList() );
+        // they are the last ones in the list
+        if ( !$ids || !expExtraLanguage::isExtraID( end( $ids ) ) )
+            return array();
+        return array_values( array_filter( $ids, array( 'expExtraLanguage', 'isExtraID' ) ) );
+    }
+
+    /**
+     * Called before content is saved: with languages missing from the list, translations would be lost.
+     *
+     * @throws RuntimeException when the database did not answer while the list was read
+     */
+    static function requireCompleteList()
+    {
+        self::fetchList();
+        if ( !empty( $GLOBALS['expContentLanguageListIncomplete'] ) )
+        {
+            // it may answer now
+            self::fetchList( true );
+            if ( !empty( $GLOBALS['expContentLanguageListIncomplete'] ) )
+                throw new RuntimeException( 'The content languages could not be read, nothing was saved: ' . $GLOBALS['expContentLanguageListIncomplete']['message'] );
+        }
     }
 
     /**
@@ -1167,7 +1244,8 @@ class eZContentLanguage extends eZPersistentObject
     {
         unset( $GLOBALS['eZContentLanguageList'],
                $GLOBALS['eZContentLanguagePrioritizedLanguages'],
-               $GLOBALS['eZContentLanguageMask'] );
+               $GLOBALS['eZContentLanguageMask'],
+               $GLOBALS['expContentLanguageListIncomplete'] );
 
         // With the solution to #14227 we also need to clear the cached
         // list of languages

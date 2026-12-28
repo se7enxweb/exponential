@@ -27,21 +27,52 @@ class expExtraLanguageState
     /** Being switched on: a Platform refuses to save already, and no extra language can be added yet */
     const PENDING = 'pending';
 
-    /** @return string '' while off */
+    /**
+     * A database that does not answer is not the same as "off": the caller must not store what it built without knowing.
+     *
+     * @throws RuntimeException when the state cannot be read
+     * @return string '' while off
+     */
     public static function read()
     {
+        return self::value( self::NAME );
+    }
+
+    /**
+     * A value of ezsite_data, '' without the row.
+     *
+     * @param string $name
+     * @throws RuntimeException when the table cannot be read
+     * @return string
+     */
+    public static function value( $name )
+    {
+        $db = eZDB::instance();
+        $error = '';
         try
         {
-            $row = eZSiteData::fetchByName( self::NAME );
+            if ( $db->databaseName() === 'mongo' )
+            {
+                $row = $db->findOne( 'ezsite_data', array( 'name' => $name ) );
+                $rows = is_array( $row ) ? ( $row ? array( $row ) : array() ) : false;
+            }
+            else
+                $rows = $db->arrayQuery( "SELECT value FROM ezsite_data WHERE name = '" . $db->escapeString( $name ) . "'", array(), eZDBInterface::SERVER_MASTER );
         }
         catch ( eZDBException $e )
         {
-            return '';
+            $rows = false;
+            $error = ': ' . $e->getMessage();
         }
-        return $row instanceof eZSiteData ? (string)$row->attribute( 'value' ) : '';
+        if ( !is_array( $rows ) )
+            throw new RuntimeException( "$name could not be read from ezsite_data$error" );
+        return $rows ? (string)$rows[0]['value'] : '';
     }
 
-    /** @return bool */
+    /**
+     * @throws RuntimeException when the state cannot be read
+     * @return bool
+     */
     public static function isEnabled()
     {
         return self::read() === self::ENABLED;

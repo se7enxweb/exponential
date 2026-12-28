@@ -15,6 +15,9 @@
  *  XL-08  with extra languages no object has, they find what the bit arithmetic finds
  *  XL-09  every call of the filters in the kernel and its extensions names a known table or its kind
  *  XL-10  the pipelines for MongoDB: unchanged without an extra language, ranked by code with one
+ *  XL-11  a database that does not answer is not "switched off": the list is not stored, and content is not saved
+ *  XL-12  the id of a removed language is not given again, also not one that a leftover row has
+ *  XL-13  a URL alias whose action does not fit is refused, not cut
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageTest.php
  *
@@ -28,6 +31,9 @@ class expExtraLanguageTestDB extends eZSQLite3DB
 {
     public $log = array();
 
+    /** A statement with this text fails */
+    public $fails = '';
+
     function query( $sql, $server = false )
     {
         $this->log[] = $sql;
@@ -37,6 +43,8 @@ class expExtraLanguageTestDB extends eZSQLite3DB
     function arrayQuery( $sql, $params = array(), $server = false )
     {
         $this->log[] = $sql;
+        if ( $this->fails !== '' && strpos( $sql, $this->fails ) !== false )
+            return false;
         return parent::arrayQuery( $sql, $params, $server );
     }
 }
@@ -454,5 +462,104 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
         $this->assertCount( 2, $stages[1]['$match']['$or'] );
         $name = json_encode( eZContentObjectTreeNode::mongoNameLookupPipeline( $info ) );
         $this->assertStringContainsString( '"$indexOfArray":[{"$literal":["ger-DE","gsw-CH","eng-US"]},"$content_translation"]', $name );
+    }
+
+    public static function unreadable()
+    {
+        return array( 'the state' => array( 'FROM ezsite_data' ), 'the languages' => array( 'FROM exp_language' ) );
+    }
+
+    /**
+     * XL-11
+     *
+     * @dataProvider unreadable
+     */
+    #[\PHPUnit\Framework\Attributes\DataProvider('unreadable')]
+    public function testAFailedReadIsNotSwitchedOff( $table )
+    {
+        $this->extraLanguages();
+        $cache = eZSys::cacheDirectory() . '/ezcontentlanguage_cache.php';
+        $handler = eZClusterFileHandler::instance( $cache );
+        $handler->fileDelete( $cache );
+        eZContentLanguage::expireCache();
+
+        $this->db->fails = $table;
+        $this->assertSame( array( 2, 8, 4 ), array_keys( eZContentLanguage::fetchList() ) );
+        $this->assertFalse( $handler->fileExists( $cache ), 'the list is not stored' );
+        $this->assertFalse( eZContentLanguage::addLanguage( 'pol-PL', 'Polish' ) );
+        $this->assertStringContainsString( 'could not be read', eZContentLanguage::addLanguageError() );
+        try
+        {
+            eZContentLanguage::requireCompleteList();
+            $this->fail( 'content would be saved' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->assertStringContainsString( 'nothing was saved', $e->getMessage() );
+        }
+
+        // it answers again
+        $this->db->fails = '';
+        eZContentLanguage::requireCompleteList();
+        $this->assertCount( 7, eZContentLanguage::fetchList() );
+        $this->assertCount( 4, eZContentLanguage::extraIDs() );
+        $this->assertTrue( $handler->fileExists( $cache ) );
+    }
+
+    /** XL-11 */
+    public function testNoRowIsSwitchedOff()
+    {
+        $this->assertSame( '', expExtraLanguageState::read() );
+        eZContentLanguage::requireCompleteList();
+        $this->assertSame( array(), eZContentLanguage::extraIDs() );
+        $this->assertTrue( eZClusterFileHandler::instance()->fileExists( eZSys::cacheDirectory() . '/ezcontentlanguage_cache.php' ) );
+    }
+
+    /** XL-12 */
+    public function testAnIDIsNeverGivenTwice()
+    {
+        $this->switchOn();
+        $id = function ( $code ) { return (int)eZContentLanguage::addLanguage( $code, $code, true )->attribute( 'id' ); };
+        $this->assertSame( 1000000001, $id( 'ita-IT' ) );
+        $this->assertTrue( eZContentLanguage::removeLanguage( 1000000001 ) );
+        $this->assertSame( 1000000003, $id( 'dut-NL' ), 'the only one was removed' );
+
+        // a save at the moment of the removal left a row; also when the note in ezsite_data is gone
+        $rows = array( 'exp_content_translation' => array( 'contentobject_id' => 1, 'version' => 1 ), 'exp_class_translation' => array( 'contentclass_id' => 1 ),
+                       'exp_state_translation' => array( 'owner_type' => 1, 'owner_id' => 1 ), 'exp_urlalias' => array( 'parent' => 0, 'text' => 'a', 'text_md5' => md5( 'a' ) ) );
+        $last = 1000000003;
+        foreach ( $rows as $table => $row )
+        {
+            $this->insert( $table, $row + array( 'language_id' => $last + 2 ) );
+            $this->db->query( "DELETE FROM ezsite_data WHERE name = '" . expExtraLanguage::LAST_ID_NAME . "'" );
+            $new = $id( 'pol-PL' );
+            $this->assertSame( $last + 4, $new, $table );
+            $this->assertTrue( eZContentLanguage::removeLanguage( $new ) );
+            $last = $new;
+        }
+
+        // the note cannot be read: no language rather than an id twice
+        $this->db->fails = expExtraLanguage::LAST_ID_NAME;
+        $this->assertFalse( eZContentLanguage::addLanguage( 'pol-PL', 'Polish', true ) );
+        $this->assertStringContainsString( 'could not be read', eZContentLanguage::addLanguageError() );
+    }
+
+    /** XL-13 */
+    public function testAnActionThatDoesNotFitIsRefused()
+    {
+        $fits = 'module:' . str_repeat( 'a', 248 );
+        $this->assertSame( $fits, expExtraLanguageURLAlias::checkedAction( $fits ) );
+        foreach ( array( $fits . 'a', str_repeat( "\u{e4}", 128 ) ) as $action )
+        {
+            try
+            {
+                expExtraLanguageURLAlias::checkedAction( $action );
+                $this->fail( 'an action was accepted that would be cut' );
+            }
+            catch ( InvalidArgumentException $e )
+            {
+                $this->assertStringContainsString( '256 bytes', $e->getMessage() );
+            }
+        }
     }
 }

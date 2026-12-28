@@ -23,6 +23,12 @@ class expExtraLanguage extends eZContentLanguage
 {
     const FIRST_ID = 1000000001;
 
+    /** The row of ezsite_data with the highest id ever given: the id of a removed language is not used again */
+    const LAST_ID_NAME = 'exp-extra-languages-last-id';
+
+    /** The tables that adding a language reads and writes */
+    const LOCKED_TABLES = array( 'ezcontent_language', 'exp_language', 'ezsite_data' );
+
     /** The tables that list what exists in extra languages */
     const TABLES = array( 'exp_content_translation', 'exp_class_translation', 'exp_state_translation', 'exp_urlalias' );
 
@@ -45,14 +51,60 @@ class expExtraLanguage extends eZContentLanguage
     }
 
     /**
-     * The id after the ones there are.
+     * Every extra language, read from the database.
      *
-     * @param int[] $ids
+     * @throws RuntimeException when the table cannot be read
+     * @return expExtraLanguage[]
+     */
+    public static function fetchAll()
+    {
+        $languages = array();
+        foreach ( self::rows( 'exp_language', 'SELECT id, name, locale, disabled FROM exp_language ORDER BY name', array( array( '$sort' => array( 'name' => 1 ) ) ) ) as $row )
+            $languages[] = new expExtraLanguage( array( 'id' => (int)$row['id'], 'name' => $row['name'], 'locale' => $row['locale'], 'disabled' => (int)$row['disabled'] ) );
+        return $languages;
+    }
+
+    /**
+     * The highest id that rows of the tables of TABLES have. A save at the moment its language is removed can leave some,
+     * and they must not turn up in the next language.
+     *
+     * @throws RuntimeException when a table cannot be read
+     * @return int 0 without a row
+     */
+    public static function highestUsedID()
+    {
+        $highest = 0;
+        foreach ( self::TABLES as $table )
+        {
+            $rows = self::rows( $table, "SELECT MAX( language_id ) AS highest FROM $table",
+                                array( array( '$group' => array( '_id' => null, 'highest' => array( '$max' => '$language_id' ) ) ) ) );
+            if ( $rows )
+                $highest = max( $highest, (int)$rows[0]['highest'] );
+        }
+        return $highest;
+    }
+
+    /**
+     * An id that no extra language ever had, and notes it in ezsite_data. Called under the lock on LOCKED_TABLES.
+     *
+     * @param int[] $usedIDs the ids in exp_language and highestUsedID()
+     * @throws RuntimeException when the highest id cannot be read or noted
      * @return int
      */
-    public static function nextID( array $ids )
+    public static function takeID( array $usedIDs )
     {
-        return $ids ? max( self::FIRST_ID, max( array_map( 'intval', $ids ) ) + 2 ) : self::FIRST_ID;
+        $noted = expExtraLanguageState::value( self::LAST_ID_NAME );
+        $highest = max( array_merge( array( 0, (int)$noted ), array_map( 'intval', $usedIDs ) ) );
+        $id = max( self::FIRST_ID, $highest + 2 );
+        $db = eZDB::instance();
+        if ( $db->databaseName() === 'mongo' )
+            $done = $db->upsert( 'ezsite_data', array( 'name' => self::LAST_ID_NAME ), array( 'name' => self::LAST_ID_NAME, 'value' => (string)$id ) );
+        else
+            $done = $db->query( $noted === '' ? "INSERT INTO ezsite_data ( name, value ) VALUES ( '" . self::LAST_ID_NAME . "', '$id' )"
+                                              : "UPDATE ezsite_data SET value = '$id' WHERE name = '" . self::LAST_ID_NAME . "'" );
+        if ( $done === false )
+            throw new RuntimeException( 'the id of the new language could not be noted' );
+        return $id;
     }
 
     function mask()
@@ -118,19 +170,51 @@ class expExtraLanguage extends eZContentLanguage
     /** @throws RuntimeException when the table cannot be read */
     private function rowCount( $table, array $conditions = array() )
     {
-        $db = eZDB::instance();
         $conditions['language_id'] = (int)$this->ID;
-        if ( $db->databaseName() === 'mongo' )
-        {
-            $rows = $db->aggregate( $table, array( array( '$match' => $conditions ), array( '$count' => 'count' ) ) );
-            return $rows ? (int)$rows[0]['count'] : 0;
-        }
         $where = array();
         foreach ( $conditions as $column => $value )
             $where[] = "$column = $value";
-        $rows = $db->arrayQuery( "SELECT COUNT(*) AS count FROM $table WHERE " . implode( ' AND ', $where ) );
-        if ( !$rows )
-            throw new RuntimeException( "$table could not be read" );
-        return (int)$rows[0]['count'];
+        $rows = self::rows( $table, "SELECT COUNT(*) AS count FROM $table WHERE " . implode( ' AND ', $where ),
+                            array( array( '$match' => $conditions ), array( '$count' => 'count' ) ) );
+        return $rows ? (int)$rows[0]['count'] : 0;
+    }
+
+    /**
+     * The rows of a statement, on MongoDB of a pipeline. A failed read is never an empty result.
+     *
+     * @param string $table
+     * @param string $sql
+     * @param array $pipeline
+     * @throws RuntimeException when the table cannot be read
+     * @return array
+     */
+    public static function rows( $table, $sql, array $pipeline )
+    {
+        $db = eZDB::instance();
+        $error = '';
+        try
+        {
+            if ( $db->databaseName() === 'mongo' )
+            {
+                // aggregate() gives an empty array for an error, and leaves its message
+                $db->setError();
+                $rows = $db->aggregate( $table, $pipeline );
+                if ( $db->ErrorMessage !== '' )
+                {
+                    $error = ': ' . $db->ErrorMessage;
+                    $rows = false;
+                }
+            }
+            else
+                $rows = $db->arrayQuery( $sql, array(), eZDBInterface::SERVER_MASTER );
+        }
+        catch ( eZDBException $e )
+        {
+            $rows = false;
+            $error = ': ' . $e->getMessage();
+        }
+        if ( !is_array( $rows ) )
+            throw new RuntimeException( "$table could not be read$error" );
+        return $rows;
     }
 }
