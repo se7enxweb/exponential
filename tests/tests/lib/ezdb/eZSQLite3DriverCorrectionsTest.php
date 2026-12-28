@@ -8,7 +8,8 @@
  *  SDC-04  removeDatabase() leaves foreign_keys as it was
  *  SDC-05  SQLitePragmas[]=journal_mode=... does not take the file out of WAL mode, not even for a moment
  *  SDC-06  a new lock file has the read and write rights of the database file, whatever the umask, and its owner when
- *          root makes it; one that is there stays as it is; a link to nothing is not followed
+ *          root makes it, and never more than EZP_FILE_MODE_MAX; one that is there stays as it is; a link to nothing
+ *          is not followed
  *  SDC-07  a lock file that cannot be opened is said once, and the save works
  *
  * Database: SQLite files in var/tmp. SDC-03 answers PRAGMA cipher_version itself, as SQLCipher would.
@@ -121,6 +122,27 @@ class eZSQLite3DriverCorrectionsTest extends PHPUnit\Framework\TestCase
         {
             umask( $umask );
         }
+    }
+
+    /** SDC-06 */
+    #[\PHPUnit\Framework\Attributes\RunInSeparateProcess]
+    #[\PHPUnit\Framework\Attributes\PreserveGlobalState( false )]
+    public function testANewLockFileKeepsToTheLimitForFiles()
+    {
+        if ( DIRECTORY_SEPARATOR === '\\' || PHP_ZTS )
+            $this->markTestSkipped( 'Rights and a umask of its own: not on Windows and not with threads' );
+        if ( defined( 'EZP_FILE_MODE_MAX' ) || defined( 'EZP_DIR_MODE_MAX' ) )
+            $this->markTestSkipped( 'config.php of this installation sets the limits' );
+        define( 'EZP_FILE_MODE_MAX', 0640 );
+        $file = $this->dir . '/site.db';
+        touch( $file );
+        chmod( $file, 0666 );
+        $db = $this->connect();
+        $this->assertTrue( $db->query( 'CREATE TABLE t ( x INTEGER )' ) );
+        $db->close();
+        clearstatcache();
+        foreach ( array( 'writer-lock', 'writer-queue' ) as $suffix )
+            $this->assertSame( '640', decoct( fileperms( "$file.$suffix" ) & 0777 ), $suffix );
     }
 
     /** SDC-06 */

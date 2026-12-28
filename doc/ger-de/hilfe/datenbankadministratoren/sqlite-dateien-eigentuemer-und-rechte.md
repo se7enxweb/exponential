@@ -54,8 +54,8 @@ und wie Sie prüfen, dass sich die Datenbank nicht herunterladen lässt. Quelle:
 SQLite legt `-wal` und `-shm` selbst an und entfernt sie, deshalb muss auch das **Verzeichnis** von jedem Prozess
 schreibbar sein. Der Treiber legt `var/storage/sqlite3/` mit Modus `0775` an. Die Datenbank erhält den Eigentümer und die
 Umask des Prozesses, der sie zuerst angelegt hat. SQLite gibt `-wal` und `-shm` den Modus der Datenbank, und der Treiber
-gibt einer neuen Sperrdatei deren Lese- und Schreibrechte; legt `root` sie an, erhalten sie auch Eigentümer und Gruppe der
-Datenbank.
+gibt einer neuen Sperrdatei deren Lese- und Schreibrechte, aber nie mehr, als `EZP_FILE_MODE_MAX` in `config.php`
+erlaubt; legt `root` sie an, erhalten sie auch Eigentümer und Gruppe der Datenbank.
 
 ## Wer die Datenbank verwendet
 

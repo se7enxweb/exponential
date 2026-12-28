@@ -53,7 +53,8 @@ once so that every process keeps working, and how to check that the database can
 SQLite creates and removes `-wal` and `-shm` itself, so the **directory** must be writable by every process as well.
 The driver creates `var/storage/sqlite3/` with mode `0775`. The database gets the owner and umask of whichever process
 created it first. SQLite gives `-wal` and `-shm` the mode of the database, and the driver gives a new lock file its
-read and write rights; when `root` creates them, they get the owner and group of the database too.
+read and write rights, but never more than `EZP_FILE_MODE_MAX` in `config.php` allows; when `root` creates them, they
+get the owner and group of the database too.
 
 ## Who uses the database
 

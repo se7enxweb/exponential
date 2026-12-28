@@ -1422,8 +1422,8 @@ class eZSQLite3DB extends eZDBInterface
     }
 
     /**
-     * Makes a lock file as SQLite makes -wal and -shm: with the read and write rights of the database file, whatever
-     * the umask of this process, and, when root makes it, with the owner and group of the database file. Otherwise a
+     * Makes a lock file as SQLite makes -wal and -shm: with the read and write rights of the database file (never more
+     * than EZP_FILE_MODE_MAX allows), whatever the umask of this process, and, when root makes it, with the owner and group of the database file. Otherwise a
      * command run by root with a strict umask left files the web server could not open, and its saves no longer
      * queued. The file is made new ('x'), so nothing that is there is opened, followed or changed.
      *
@@ -1436,10 +1436,10 @@ class eZSQLite3DB extends eZDBInterface
         if ( !$stat )   // Windows, or the database is not there yet: openLockFile() makes the file
             return;
         // the umask belongs to the whole process: with threads another request would make its files with it
-        $umask = PHP_ZTS ? null : umask( 0777 & ~( $stat['mode'] & 0666 ) );
+        $oldumask = PHP_ZTS ? null : umask( eZFile::creationUmask( 0777 & ~( $stat['mode'] & 0666 ) ) );
         $handle = @fopen( $lock, 'x' );
-        if ( $umask !== null )
-            umask( $umask );
+        if ( $oldumask !== null )
+            umask( $oldumask );
         if ( !$handle )
             return;
         self::giveToOwnerOf( $lock, $stat, fstat( $handle ) );
