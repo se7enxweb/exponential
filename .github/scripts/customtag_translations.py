@@ -10,6 +10,10 @@ content/customtags (doc/eng-us/reference/custom-tag-definition.md, section 9). A
 the catalogue has it with a non-empty translation that is not marked unfinished or obsolete and keeps the source's
 placeholders (%1, %2 ... and %name).
 
+An option without AttributeOptionLabel[] is shown as its value in words (not_print: Not print). Those names are
+counted on their own: only OPTION_NAME_LOCALES must have them, the other locales are named in one warning until the
+translation pipeline has drafted them (until then their dialogs show the English name).
+
   customtag_translations.py [--require ger-DE,fre-FR | --require all] [--family media,data] [--tags a,b]
                             [--summary <file>] [--list-missing 20]
 
@@ -38,13 +42,16 @@ CONTEXT = 'content/customtags'
 TEMPLATE_CONTEXT = 'design/standard/content/datatype/customtag'
 TEMPLATES = 'design/*/templates/content/datatype/view/ezxmltags'
 TEMPLATE_TEXT = re.compile(r"'((?:[^'\\]|\\.)*)'\s*\|\s*i18n\(\s*'(%s|%s)'" % (re.escape(CONTEXT), re.escape(TEMPLATE_CONTEXT)), re.S)
+OPTION_NAME_LOCALES = {'ger-DE'}
 NOT_LOCALES = {'untranslated', 'eng-US'}
 PLACEHOLDER = re.compile(r'%(?:\d+|[A-Za-z_][A-Za-z0-9_]*)')
 
 
 def sources(families, tags=None):
-    """The English strings of the library tags and their templates: (context, text) => list of tag names."""
+    """The English strings of the library tags and their templates, and the names of the options without a label:
+    two dictionaries (context, text) => list of tag names."""
     out = {}
+    option_names = {}
     templates = {}
     for path in sorted(glob.glob(TEMPLATES + '/**/*.tpl', recursive=True)):
         templates.setdefault(os.path.basename(path)[:-len('.tpl')], []).append(path)
@@ -76,6 +83,15 @@ def sources(families, tags=None):
         for text in texts:
             if text:
                 out.setdefault((CONTEXT, text), []).append(name)
+        for key, value in values.items():
+            match = re.match(r'^AttributeOptions\[(.+)\]$', key.strip())
+            if not match or values.get('AttributeType[%s]' % match.group(1), '').strip().lower() != 'select':
+                continue
+            for option in filter(None, (o.strip() for o in value.split(';'))):
+                if not values.get('AttributeOptionLabel[%s/%s]' % (match.group(1), option), '').strip():
+                    # as expCustomTagAttribute::inWords()
+                    text = option.replace('_', ' ').replace('-', ' ').strip().lower()
+                    option_names.setdefault((CONTEXT, text[:1].upper() + text[1:]), []).append(name)
         for path in templates.get(name, []):
             with open(path, encoding='utf-8') as handle:
                 for text, context in TEMPLATE_TEXT.findall(handle.read()):
@@ -83,7 +99,7 @@ def sources(families, tags=None):
                     names = out.setdefault((context, re.sub(r"\\(['{}])", r'\1', text)), [])
                     if name not in names:
                         names.append(name)
-    return out
+    return out, {text: names for text, names in option_names.items() if text not in out}
 
 
 def catalogue(locale):
@@ -123,7 +139,7 @@ def main():
 
     families = {f.strip().lower() for f in args.family.split(',') if f.strip() and f.strip().lower() != 'all'}
     tags = None if args.tags is None else {t.strip() for t in args.tags.split(',') if t.strip()}
-    strings = sources(families, tags)
+    strings, option_names = sources(families, tags)
     locales = sorted(d for d in os.listdir(TRANSLATIONS)
                      if os.path.isdir(os.path.join(TRANSLATIONS, d)) and d not in NOT_LOCALES)
     required = set(locales) if args.require.strip() == 'all' else {l.strip() for l in args.require.split(',') if l.strip()}
@@ -134,8 +150,19 @@ def main():
 
     failed = False
     rows = []
+    without_options = []
     for locale in locales:
         have = catalogue(locale)
+        open_options = [text for text in sorted(option_names) if not have.get(text)]
+        if open_options and locale in required & OPTION_NAME_LOCALES:
+            failed = True
+            print('FAIL %s: %d of %d option names without a label are not translated' % (locale, len(open_options), len(option_names)))
+            for text in open_options[:args.list_missing]:
+                print('  %s (%s)' % (text[1], ', '.join(option_names[text][:3])))
+                if os.environ.get('GITHUB_ACTIONS'):
+                    print('::error title=Custom tag option name %s::%s (%s)' % (locale, text[1], ', '.join(option_names[text][:3])))
+        elif open_options:
+            without_options.append(locale)
         missing = []
         broken = []
         for text in sorted(strings):
@@ -157,6 +184,9 @@ def main():
     print('%d strings of %d library tag(s); %d of %d admin locales complete; required: %s'
           % (len(strings), len({n for names in strings.values() for n in names}), translated_everywhere, len(locales),
              'all' if required == set(locales) else ', '.join(sorted(required))))
+    if without_options:
+        print('%s%d option names without a label: %d admin locale(s) lack some of them (not required)'
+              % ('::warning title=Custom tag option names::' if os.environ.get('GITHUB_ACTIONS') else '', len(option_names), len(without_options)))
     incomplete = [row for row in rows if row[0] not in required and (row[2] or row[3])]
     if incomplete and os.environ.get('GITHUB_ACTIONS'):
         print('::warning title=Custom tag translations::%d admin locale(s) not complete yet (not required)' % len(incomplete))

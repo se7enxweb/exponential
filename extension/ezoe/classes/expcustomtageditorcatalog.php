@@ -194,12 +194,11 @@ class expCustomTagEditorCatalog
             if ( $typed->type === 'select' )
             {
                 // AttributeOptionLabel[<attribute>/<value>] of the library, else the value in words
-                $labels = is_array( $typed->optionLabels ) ? $typed->optionLabels : array();
                 foreach ( $typed->options as $option )
                 {
                     $attribute['options'][] = array(
                         'value' => (string)$option,
-                        'label' => call_user_func( $translate, isset( $labels[$option] ) && $labels[$option] !== '' ? $labels[$option] : self::humanize( $option ), $typed->translationComment( $option ) ),
+                        'label' => call_user_func( $translate, $typed->optionSource( $option ), $typed->translationComment( $option ) ),
                     );
                 }
             }

@@ -102,6 +102,10 @@ selbst schreiben, stehen in derselben Datei im Kontext `design/standard/content/
 leer ist, nicht als unfertig oder veraltet markiert ist und die Platzhalter der Quelle behält (`%1`, `%name`);
 eine Sprache ohne Katalog zählt jeden Text als fehlend.
 
+Auch der Name einer Option ohne `AttributeOptionLabel[]` (ihr Wert in Worten, `not_print`: „Not print“) ist ein Text der
+Bibliothek. Die Prüfung zählt diese Namen für sich: Deutsch muss alle haben, die übrigen Sprachen, denen welche fehlen,
+zählt eine Warnung, und ihre Dialoge zeigen den englischen Namen, bis die Namen übersetzt sind.
+
 Jede Admin-Sprache ist gefordert (Entscheidung: Ein Tag gilt erst mit Beschriftungen und Hilfe in allen als fertig).
 Die maschinell vorübersetzende Übersetzungskette füllt die Kataloge: `./console exp:customtag:strings --family=<familie>`
 schreibt die Texte, `./console exp:i18n:draft translate --catalogue=share/translations-customtags` übersetzt sie vor,

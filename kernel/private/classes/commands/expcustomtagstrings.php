@@ -18,7 +18,8 @@ class Expcustomtagstrings extends \Exponential\Runnable\Command
     public function run()
     {
         $this->script( array( 'description' => "Write the strings of the library custom tags as the input of exp:i18n:draft\n" .
-                                               "Every Label, Description, AttributeLabel[] and AttributeOptionLabel[] of content.ini, once each, in\n" .
+                                               "Every Label, Description, AttributeLabel[] and AttributeOptionLabel[] of content.ini, and every option\n" .
+                                               "without a label (its value in words, as the editor shows it), once each, in\n" .
                                                "context content/customtags, and every text the tags' templates write themselves, in context\n" .
                                                "design/standard/content/datatype/customtag. They are translated into the tag catalogue, never the\n" .
                                                "administration's:\n" .

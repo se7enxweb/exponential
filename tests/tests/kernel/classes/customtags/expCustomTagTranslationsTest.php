@@ -8,7 +8,9 @@
  *  CT-T4  labels, option labels and the editor's tag title use the translation
  *  CT-T5  a message with a comment is the translation in that place only (<tag>/<attribute>)
  *  CT-T6  every option of a select attribute has a German name, also one without AttributeOptionLabel[] (the editor
- *         shows the value in words); the media family's options are names of services and are left out
+ *         shows the value in words)
+ *  CT-T7  strings() collects the name of every option of every library tag and every color token, as the editor's
+ *         dialog shows it, and each is in the untranslated template and in eng-US
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -46,6 +48,16 @@ class expCustomTagTranslationsTest extends PHPUnit\Framework\TestCase
         foreach ( expCustomTagTranslations::strings( self::registry() ) as $string )
             $this->assertSame( 'content/customtags', $string['context'] );
         $this->assertSame( array( 'Box', 'Title' ), array_column( expCustomTagTranslations::strings( self::registry(), 'layout' ), 'source' ) );
+        // an option without a label is collected as its value in words
+        $registry = expCustomTagRegistry::fromBlocks( array(
+            'CustomTagSettings' => array( 'AvailableCustomTags' => array( 'note' ) ),
+            'note' => array( 'Label' => 'Note', 'Family' => 'text', 'CustomAttributes' => array( 'side' ), 'AttributeType' => array( 'side' => 'select' ),
+                             'AttributeOptions' => array( 'side' => 'left_side;right-side;2' ), 'AttributeLabel' => array( 'side' => 'Side' ),
+                             'AttributeOptionLabel' => array( 'side/right-side' => 'On the right' ) ),
+        ) );
+        $sources = array_column( expCustomTagTranslations::strings( $registry ), 'source' );
+        sort( $sources, SORT_STRING );
+        $this->assertSame( array( '2', 'Left side', 'Note', 'On the right', 'Side' ), $sources );
     }
 
     /** CT-T2 */
@@ -165,8 +177,6 @@ class expCustomTagTranslationsTest extends PHPUnit\Framework\TestCase
             $options = 0;
             foreach ( expCustomTagRegistry::fromBlocks( eZINI::instance( 'content.ini' )->groups() )->libraryDefinitions() as $definition )
             {
-                if ( $definition->get( 'family' ) === 'media' )
-                    continue;
                 foreach ( $definition->attributes() as $name => $attribute )
                 {
                     foreach ( $attribute->type === 'select' ? $attribute->options : array() as $option )
@@ -180,6 +190,47 @@ class expCustomTagTranslationsTest extends PHPUnit\Framework\TestCase
             }
             $this->assertGreaterThan( 500, $options );
             $this->assertSame( array(), $missing );
+        }
+        finally
+        {
+            chdir( $previous );
+        }
+    }
+
+    /** CT-T7 */
+    public function testEveryOptionNameIsCollected()
+    {
+        $previous = getcwd();
+        chdir( dirname( __DIR__, 5 ) );
+        try
+        {
+            $registry = expCustomTagRegistry::fromBlocks( eZINI::instance( 'content.ini' )->groups() );
+            $collected = array_fill_keys( array_column( expCustomTagTranslations::strings( $registry ), 'source' ), true );
+            // the names the editor's dialog asks a translation for, worked out here and not by the collector
+            $names = array();
+            foreach ( $registry->libraryDefinitions() as $definition )
+            {
+                foreach ( $definition->attributes() as $name => $attribute )
+                {
+                    $options = $attribute->type === 'color' ? expCustomTagAttribute::colorTokens() : ( $attribute->type === 'select' ? $attribute->options : array() );
+                    foreach ( $options as $option )
+                    {
+                        $label = isset( $attribute->optionLabels[$option] ) && $attribute->optionLabels[$option] !== '' ? $attribute->optionLabels[$option] : expCustomTagEditorCatalog::humanize( $option );
+                        $names[$label] = $definition->name() . '/' . $name . '/' . $option . ': ' . $label;
+                    }
+                }
+            }
+            $this->assertGreaterThan( 500, count( $names ) );
+            $this->assertSame( array(), array_values( array_diff_key( $names, $collected ) ), 'not collected by exp:customtag:strings' );
+            foreach ( array( 'untranslated', 'eng-US' ) as $locale )
+            {
+                $sources = array();
+                $dom = new DOMDocument();
+                $this->assertTrue( $dom->load( "share/translations-customtags/$locale/translation.ts", LIBXML_NONET ) );
+                foreach ( ( new DOMXPath( $dom ) )->query( '//context[name="' . expCustomTagTranslations::CONTEXT . '"]/message/source' ) as $source )
+                    $sources[$source->textContent] = true;
+                $this->assertSame( array(), array_values( array_diff_key( $names, $sources ) ), "not in share/translations-customtags/$locale" );
+            }
         }
         finally
         {
