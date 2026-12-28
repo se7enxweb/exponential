@@ -110,6 +110,7 @@ class eZContentLanguage extends eZPersistentObject
         }
         $freeIDs = array_values( array_diff( $freeIDs, $takenIDs ) );
         $added = false;
+        $newLanguage = false;
         if ( $existingID === false && $freeIDs )
         {
             $newLanguage = new eZContentLanguage( array(
