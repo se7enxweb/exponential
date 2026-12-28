@@ -6,7 +6,8 @@ Nothing changes on a site until `./console exp:language:extra enable` switches t
 
 - Added: `./console exp:language:extra` switches content languages beyond the 62nd on and off. It shows what stands against
   it (missing tables, an extension eztags or a Platform on the same database that is too old) and which files of
-  extensions and settings read the language masks themselves.
+  extensions and settings read the language masks themselves. While they are on, `exp:upgrade:rollback` does not go back
+  to code that does not know them, unless the database goes back too.
 - Added: The tables `exp_language`, `exp_content_translation`, `exp_class_translation`, `exp_state_translation` and
   `exp_urlalias`, for content languages without a bit in the language masks. In the schema of every engine, the 6.0.0 to
   6.0.15 update files and the upgrade step `6.0.15-extra-language-tables`.
