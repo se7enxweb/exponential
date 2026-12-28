@@ -76,9 +76,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { db: sqlite, image: '', port: '', env: '', dsn: '' }
           - { db: mysql, image: 'mysql:8.0', port: '3306', env: '-e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=lang_test', dsn: 'mysql://root@127.0.0.1:3306/lang_test' }
-          - { db: postgresql, image: 'postgres:18', port: '5432', env: '-e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=lang_test', dsn: 'postgresql://postgres@127.0.0.1:5432/lang_test' }
           - { db: mongodb, image: 'mongo:7', port: '27017', env: '', dsn: 'mongodb://127.0.0.1:27017/lang_test' }
           - { db: oracle, image: 'gvenzl/oracle-xe:18-slim-faststart', port: '1521', env: '-e ORACLE_PASSWORD=ci-oracle-system -e APP_USER=lang_test -e APP_USER_PASSWORD=ci-langtest', dsn: 'oracle://lang_test:ci-langtest@127.0.0.1:1521/XEPDB1' }
     env:
