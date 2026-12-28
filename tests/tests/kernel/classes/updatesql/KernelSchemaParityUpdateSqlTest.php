@@ -2,7 +2,8 @@
 /**
  * The kernel schema is written four times: share/db_schema.dba and the MySQL, PostgreSQL and SQLite files under
  * kernel/sql. Every column the .dba gives a table is in the CREATE TABLE of each engine's file, so a new installation
- * gets the same tables whichever file it is built from. Two 6.0.15 additions are checked by name as well: the footer
+ * gets the same tables whichever file it is built from, and a column the .dba has as bigint (the language ids and masks,
+ * one bit per language) is a 64 bit column in every file. Two 6.0.15 additions are checked by name as well: the footer
  * columns of ezpdf_export, and the index ezcontentobject_modified, which the 6.0.0 to 6.0.15 update file of each
  * engine creates only when it is missing. Reads the files only; needs no database.
  *
@@ -85,6 +86,51 @@ class KernelSchemaParityUpdateSqlTest extends PHPUnit\Framework\TestCase
             }
         }
         $this->assertSame( array(), $missing, "columns of share/db_schema.dba missing from $file" );
+    }
+
+    public static function engineFiles()
+    {
+        $files = array();
+        foreach ( glob( dirname( __DIR__, 5 ) . '/kernel/sql/*/{kernel_schema,schema}.sql', GLOB_BRACE ) as $path )
+        {
+            $engine = basename( dirname( $path ) );
+            // every integer of SQLite holds 64 bits
+            if ( $engine !== 'sqlite' )
+                $files[$engine] = array( 'kernel/sql/' . $engine . '/' . basename( $path ) );
+        }
+        return $files;
+    }
+
+    /**
+     * A language is one bit of a 64 bit number: in a 32 bit column the 31st language does not fit.
+     */
+    #[DataProvider( 'engineFiles' )]
+    public function testEveryBigintOfTheDbaIsSixtyFourBitsInTheEngineSchema( $file )
+    {
+        preg_match_all( '/^CREATE (?:[A-Z]+ )?TABLE\s+(?:IF NOT EXISTS\s+)?[`"\[]?([a-z_0-9]+)[`"\]]?\s*\((.*?)^\)/msi', self::statements( $file ), $tables, PREG_SET_ORDER );
+        $types = array();
+        foreach ( $tables as $table )
+        {
+            preg_match_all( '/^\s*,?\s*[`"\[]?([a-z_0-9]+)[`"\]]?\s+([a-z]+[0-9]*)/mi', $table[2], $columns, PREG_SET_ORDER );
+            foreach ( $columns as $column )
+                $types[strtolower( $table[1] )][strtolower( $column[1] )] = strtolower( $column[2] );
+        }
+        $narrow = array();
+        $compared = 0;
+        foreach ( self::dba() as $table => $definition )
+        {
+            foreach ( is_array( $definition ) && isset( $definition['fields'] ) ? $definition['fields'] : array() as $field => $column )
+            {
+                // a table or column the file does not have is the subject of the tests above
+                if ( $column['type'] !== 'bigint' || !isset( $types[$table][strtolower( $field )] ) )
+                    continue;
+                $compared++;
+                if ( !in_array( $types[$table][strtolower( $field )], array( 'bigint', 'bigserial', 'int8' ), true ) )
+                    $narrow[] = "$table.$field is " . $types[$table][strtolower( $field )];
+            }
+        }
+        $this->assertGreaterThanOrEqual( 18, $compared, "the language columns were found in $file" );
+        $this->assertSame( array(), $narrow, "columns share/db_schema.dba has as bigint, narrower in $file" );
     }
 
     /**
