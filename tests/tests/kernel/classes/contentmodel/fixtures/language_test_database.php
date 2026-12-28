@@ -63,6 +63,8 @@ final class expLanguageTestDatabase
             return $db;
         }
         $oracle = $server['scheme'] === 'oracle';
+        if ( $oracle )
+            ezpExtensionHelper::load( 'ezoracle' ); // its settings: the schema handler and the names of columns
         $db = new $class( self::parameters( array( 'server' => $oracle ? '' : $server['host'], 'port' => $server['port'] ?? '',
                                                    'user' => rawurldecode( $server['user'] ?? '' ), 'password' => rawurldecode( $server['pass'] ?? '' ),
                                                    'database' => $oracle ? $server['host'] . ':' . ( $server['port'] ?? 1521 ) . '/' . $server['name'] : $server['name'] ) ) );

@@ -115,6 +115,19 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
         $GLOBALS['eZContentLanguagePrioritizedLanguages'] = array_map( array( 'eZContentLanguage', 'fetchByLocale' ), $codes );
     }
 
+    /** XL-01 what the installer makes from share/db_schema.dba: an index on a text needs a length on MySQL and no CLOB on Oracle */
+    public function testTheTextOfAnAddressCanBeIndexed()
+    {
+        $schema = eZDbSchema::read( 'share/db_schema.dba', true );
+        $schema['schema'] = array_intersect_key( $schema['schema'], array( '_info' => 1, 'exp_urlalias' => 1, 'ezurlalias_ml' => 1 ) );
+        $mysql = new eZMysqlSchema( $schema + array( 'instance' => expKernelTableSchema::nullDB() ) );
+        $sql = $mysql->generateSchemaFile( $mysql->schema( array( 'format' => 'local' ) ), array( 'table_type' => 'innodb' ) );
+        $this->assertMatchesRegularExpression( '/KEY ezurlalias_ml_text \(\s*text\(\s*32\s*\)/', $sql );
+        $this->assertMatchesRegularExpression( '/KEY exp_urlalias_text \(\s*text\(\s*32\s*\)/', $sql );
+        $rules = eZINI::instance( 'dbschema.ini' )->group( 'oracle' );
+        $this->assertSame( 'longtext;varchar(3000)', $rules['ColumnTypeTranslation']['exp_urlalias.text'] );
+    }
+
     public static function engineFiles()
     {
         $files = array();
