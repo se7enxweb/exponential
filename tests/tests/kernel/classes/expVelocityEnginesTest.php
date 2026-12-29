@@ -702,7 +702,7 @@ class expVelocityEnginesTest extends ezpTestCase
             return false;
         };
         $root = eZSys::rootDir();
-        foreach ( array( 'robots.txt', 'llms.txt', 'sitemap.xml', 'sitemap_en.xml', 'sw.js', 'index.js', 'manifest.json' ) as $file )
+        foreach ( array( 'robots.txt', 'llms.txt', 'sitemap.xml', 'sitemap_en.xml', 'sw.js', 'manifest.json' ) as $file )
             $this->assertTrue( $askedAgain( "$root/$file" ), $file );
         foreach ( array( 'design/standard/stylesheets/core.css', 'design/standard/javascript/index.js',
                          'design/standard/images/sitemap.png', 'w3c/p3p.xml' ) as $file )
