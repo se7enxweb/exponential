@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.1' ]
+        php: [ '8.1', '8.5' ]
     steps:
       - name: Git settings
         run: |
@@ -58,9 +58,9 @@ jobs:
         shell: bash
         run: php bin/php/ezpgenerateautoloads.php -s -e
 
-      - name: Links and short names
+      - name: A refused connection
         shell: bash
-        run: php .github/check/link.php
+        run: php .github/check/refused.php
 
       - name: The two tests
         shell: bash
