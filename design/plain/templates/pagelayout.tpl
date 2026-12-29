@@ -24,7 +24,8 @@
 
 {* Main path START *}
 
-{cache-block keys=array('path',$uri_string)}
+{def $menu_user = fetch( 'user', 'current_user' )}
+{cache-block keys=array( 'path', $uri_string, $menu_user.role_id_list|implode( ',' ), $menu_user.limited_assignment_value_list|implode( ',' ) )}
 {include uri="design:page_toppath.tpl"}
 {/cache-block}
 
@@ -36,7 +37,7 @@
     <td width="120" valign="top" style="padding-right: 4px;">
 
 {* Left menu START *}
-{cache-block keys=array('left_menu',$uri_string)}
+{cache-block keys=array( 'left_menu', $uri_string, $menu_user.role_id_list|implode( ',' ), $menu_user.limited_assignment_value_list|implode( ',' ) )}
 {include uri="design:left_menu.tpl"}
 {/cache-block}
 

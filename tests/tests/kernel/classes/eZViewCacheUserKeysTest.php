@@ -255,4 +255,48 @@ class eZViewCacheUserKeysTest extends PHPUnit\Framework\TestCase
         eZRole::expireCache();
         $this->assertNotSame( $this->viewKeys( $ids[0], 2 )['cache_hash'], $this->viewKeys( $ids[1], 2 )['cache_hash'] );
     }
+
+    /** Two users, a page both may read and a folder beside it that only the first may read */
+    private function menuSet()
+    {
+        $shared = $this->publish( 'folder', 2 );
+        $page = $this->publish( 'folder', (int)$shared->attribute( 'main_node_id' ) );
+        $hidden = $this->publish( 'folder', 2 );
+        $id = $this->user( (int)$this->publish( 'user_group', 5 )->attribute( 'main_node_id' ) );
+        $this->role( array( 'Node' => array( 2 ) ) )->assignToUser( $id );
+        $this->role( array( 'Subtree' => array( $shared->attribute( 'main_node' )->attribute( 'path_string' ) ) ) )->assignToUser( $id );
+        eZRole::expireCache();
+        eZUser::cleanupCache();
+        return array( $id, (int)$page->attribute( 'main_node_id' ), $shared->attribute( 'name' ), $hidden->attribute( 'name' ) );
+    }
+
+    public static function menuTemplates()
+    {
+        return array( 'simplified tree menu' => array( 'standard', 'design:simplified_treemenu/simplified_treemenu.tpl' ),
+                      'plain page layout' => array( 'plain', 'design:pagelayout.tpl' ) );
+    }
+
+    #[DataProvider( 'menuTemplates' )]
+    public function testMenusShowWhatTheUserMayRead( $design, $template )
+    {
+        eZINI::instance()->setVariable( 'DesignSettings', 'SiteDesign', $design );
+        eZINI::instance()->setVariable( 'TemplateSettings', 'TemplateCache', 'enabled' );
+        list( $id, $nodeID, $shared, $hidden ) = $this->menuSet();
+        foreach ( array( self::ADMIN => true, $id => false ) as $userID => $seesAll )
+        {
+            $this->signIn( $userID );
+            eZTemplate::resetInstance();
+            $tpl = eZTemplate::factory();
+            $tpl->setVariable( 'node', false );
+            $tpl->setVariable( 'uri_string', 'content/view/full/' . $nodeID );
+            $tpl->setVariable( 'module_result', array( 'node_id' => $nodeID, 'content' => '', 'path' => array(), 'uri' => '/content/view/full/' . $nodeID ) );
+            $tpl->setVariable( 'site', array( 'http_equiv' => array( 'Content-language' => 'en-GB' ), 'title' => 'Site', 'meta' => array(), 'page_title' => '', 'redirect' => false, 'design' => $design ) );
+            $html = $tpl->fetch( $template );
+            $this->assertStringContainsString( $shared, $html, "user $userID sees the shared folder" );
+            if ( $seesAll )
+                $this->assertStringContainsString( $hidden, $html );
+            else
+                $this->assertStringNotContainsString( $hidden, $html );
+        }
+    }
 }
