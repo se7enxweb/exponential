@@ -616,8 +616,11 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
    `language_id` selbst lesen; `--files` nennt sie. Sie arbeiten weiter und sehen die Sprachen ohne Platz nicht.
 3. Führen Sie `./console exp:language:extra enable` aus. Der Zustand ist jetzt `pending`. Wenn eine Platform dieselbe
    Datenbank benutzt, leeren Sie deren Cache; der Befehl zeigt, wie.
-4. Warten Sie 6 Minuten, und führen Sie `./console exp:language:extra enable` noch einmal aus, mit
-   `--platform-cache-cleared`, wenn in der Datenbank eine Platform vermerkt ist. Früher schließt der Befehl nicht ab und
+4. Warten Sie 6 Minuten, und führen Sie `./console exp:language:extra enable --confirm-other-software` aus. Mit dieser
+   Option bestätigen Sie zweierlei: Keine andere Software schreibt in diese Datenbank, oder es ist eine Version, die
+   Sprachen über die 62. hinaus kennt oder das Speichern verweigert (siehe unten); und ihr Cache ist geleert. Ohne die
+   Option bleibt der Zustand `pending`. Ist in der Datenbank eine Platform vermerkt, genügt auch
+   `--platform-cache-cleared`. Früher schließt der Befehl nicht ab und
    nennt die restliche Zeit. Er liest die Uhr der Datenbank, nicht die des Webservers. Gewartet wird, weil eine Platform
    die alte Antwort bis zu 5 Minuten in ihrem Cache und 1 Minute in einem laufenden Prozess behält und bis dahin ohne
    diese Sprachen speichern könnte. Ohne Platform gilt dasselbe: Eine Platform, die zu einer Datenbank von Exponential
@@ -627,7 +630,16 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
 
 `./console exp:language:extra disable` schaltet wieder aus, solange es keine Sprache ohne Platz gibt.
 
-Derselbe Schalter ist unter **Setup > Sprachen**, im Abschnitt **More than 62 languages**. Er nennt, was gegen das
+**Welche andere Software die Datenbank benutzen darf**
+
+| Software | Was sie tut |
+|---|---|
+| Exponential 6.0.15 oder neuer | Kennt diese Sprachen |
+| Ein älteres Exponential | Kennt sie nicht und verliert deren Übersetzungen: nicht einschalten |
+| Exponential Platform und Exponential Platform Legacy | Noch kennt keine veröffentlichte Version diese Sprachen oder verweigert das Speichern: nicht einschalten. Die niedrigsten Versionen stehen hier, sobald sie veröffentlicht sind |
+
+Derselbe Schalter ist unter **Setup > Sprachen**, im Abschnitt **More than 62 languages**, mit einem Kästchen für die
+Bestätigung. Er nennt, was gegen das
 Einschalten spricht; nur der Befehl zählt die Dateien.
 
 **Tun Sie das bei einer solchen Installation nie**

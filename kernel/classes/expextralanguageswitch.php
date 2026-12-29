@@ -84,13 +84,16 @@ class expExtraLanguageSwitch
      * refuses to save, and no language can be added yet.
      *
      * The wait is for every installation: a Platform that joined a database made by Exponential has no row of its own in
-     * it, so that nothing says for certain that there is none.
+     * it, so that nothing says for certain that there is none. For the same reason the second step always needs a person
+     * who says it; without that the state stays "pending".
      *
-     * @param bool $platformCacheCleared asked for where a Platform is noted in the database
+     * @param bool $platformCacheCleared enough where a Platform is noted in the database, without effect elsewhere
+     * @param bool $confirmed no other software writes to the database, or it knows these languages or refuses to save; and its
+     *                        cache has been cleared
      * @throws RuntimeException when something stands against it, the wait is not over, or the database cannot be read or written
      * @return string the state now, expExtraLanguageState::ENABLED or PENDING
      */
-    public static function enable( $platformCacheCleared = false )
+    public static function enable( $platformCacheCleared = false, $confirmed = false )
     {
         $state = expExtraLanguageState::read();
         if ( $state === expExtraLanguageState::ENABLED )
@@ -112,7 +115,8 @@ class expExtraLanguageSwitch
         $left = self::secondsLeft();
         if ( $left > 0 )
             throw new RuntimeException( sprintf( 'it can be finished in %d:%02d minutes; until then a Platform on this database can still have the old answer and save without these languages', intdiv( $left, 60 ), $left % 60 ) );
-        if ( !$platformCacheCleared && self::platformRelease() !== '' )
+        // not every Platform leaves a sign in the database, so the person says it
+        if ( !$confirmed && !( $platformCacheCleared && self::platformRelease() !== '' ) )
             return expExtraLanguageState::PENDING;
         expExtraLanguageState::setValue( expExtraLanguageState::NAME, expExtraLanguageState::ENABLED );
         expExtraLanguageState::setValue( self::PENDING_SINCE, '' );

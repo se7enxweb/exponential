@@ -210,13 +210,21 @@
         <p class="a4-meta">{'It can be switched off once these %count languages are removed.'|i18n( 'design/admin/content/translations',, hash( '%count', $language_extra.count ) )}</p>
         {/if}
         {if $language_extra.state|ne( 'unknown' )}
-        <form action={$module.functions.translations.uri|ezurl} method="post" class="a4-actions">
+        <form action={$module.functions.translations.uri|ezurl} method="post" class="a4-stack">
+            {if $language_extra.state|eq( 'pending' )}
+            <div class="a4-field">
+                <label for="language-extra-confirmed"><input type="checkbox" id="language-extra-confirmed" name="ExtraConfirmed" value="1" required="required" aria-describedby="language-extra-confirmed-hint"{if or( $language_extra.obstacles|count|gt( 0 ), $language_extra.minutes|gt( 0 ) )} disabled="disabled"{/if} /> {'No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</label>
+                <span class="a4-meta" id="language-extra-confirmed-hint">{'Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.'|i18n( 'design/admin/content/translations' )} <a href={'exphelp/viewer/guides/content-languages.md#13-more-than-62-languages'|ezurl}>{'Which versions know them'|i18n( 'design/admin/content/translations' )}</a></span>
+            </div>
+            {/if}
+            <div class="a4-actions">
             {if $language_extra.state|eq( '' )}
             <button type="submit" class="a4-btn" name="ExtraEnableButton" value="1"{if $language_extra.obstacles|count|gt( 0 )} disabled="disabled"{/if}>{'Switch on'|i18n( 'design/admin/content/translations' )}</button>
             {else}
-            {if $language_extra.state|eq( 'pending' )}<button type="submit" class="a4-btn a4-btn-primary" name="ExtraClearedButton" value="1"{if or( $language_extra.obstacles|count|gt( 0 ), $language_extra.minutes|gt( 0 ) )} disabled="disabled"{/if}>{if $language_extra.platform}{'The cache of the Platform is cleared'|i18n( 'design/admin/content/translations' )}{else}{'Switch on'|i18n( 'design/admin/content/translations' )}{/if}</button>{/if}
-            <button type="submit" class="a4-btn" name="ExtraDisableButton" value="1"{if $language_extra.count|gt( 0 )} disabled="disabled"{/if}>{'Switch off'|i18n( 'design/admin/content/translations' )}</button>
+            {if $language_extra.state|eq( 'pending' )}<button type="submit" class="a4-btn a4-btn-primary" name="ExtraClearedButton" value="1"{if or( $language_extra.obstacles|count|gt( 0 ), $language_extra.minutes|gt( 0 ) )} disabled="disabled"{/if}>{'Switch on'|i18n( 'design/admin/content/translations' )}</button>{/if}
+            <button type="submit" class="a4-btn" name="ExtraDisableButton" value="1" formnovalidate="formnovalidate"{if $language_extra.count|gt( 0 )} disabled="disabled"{/if}>{'Switch off'|i18n( 'design/admin/content/translations' )}</button>
             {/if}
+            </div>
         </form>
         {/if}
     </div>

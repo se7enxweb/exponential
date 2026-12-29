@@ -32,12 +32,14 @@ Without an argument the command shows the state, what stands against switching o
 extensions and settings read the 62 places themselves; they do not see the other languages.
 enable is refused while old software on the same database could lose translations. It takes two
 runs, at least 6 minutes apart by the clock of the database: a Platform on it can have the old
-answer that long. If there is one, clear its cache after the first run.
+answer that long. The second run needs --confirm-other-software: not every other software on the
+database can be recognized, so you confirm that none could lose translations.
 disable is refused while there is a language without a place.
 
 ./console exp:language:extra
 ./console exp:language:extra --files
 ./console exp:language:extra enable
+./console exp:language:extra enable --confirm-other-software
 ./console exp:language:extra enable --platform-cache-cleared
 ./console exp:language:extra disable
 ```
@@ -47,7 +49,8 @@ disable is refused while there is a language without a place.
 | Option | Wert | Hilfe |
 |---|---|---|
 | `--files` |  | Jede Datei nennen, die die 62 Plätze selbst liest, nicht nur ihre Zahl |
-| `--platform-cache-cleared` |  | Mit enable: Der Cache der Platform wurde nach dem ersten Lauf geleert |
+| `--confirm-other-software` |  | Mit enable, zweiter Lauf: Keine andere Software schreibt in diese Datenbank, oder es ist eine Version, die Sprachen über die 62. hinaus kennt oder das Speichern verweigert, und ihr Cache wurde nach dem ersten Lauf geleert |
+| `--platform-cache-cleared` |  | Mit enable, zweiter Lauf, genügt, wenn die Datenbank eine Platform nennt: Ihr Cache wurde nach dem ersten Lauf geleert |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

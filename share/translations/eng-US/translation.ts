@@ -6237,10 +6237,6 @@
         <translation>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>This stands against switching on:</translation>
     </message>
@@ -6255,10 +6251,6 @@
     <message>
         <source>Switch on</source>
         <translation>Switch on</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>The cache of the Platform is cleared</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6281,12 +6273,36 @@
         <translation>Languages beyond the %max places are switched on.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>One step is left: clear the cache of the Platform, then confirm it below.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nothing was changed: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>The last step can be done in %minutes minutes. Load this page again then.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Which versions know them</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nothing was changed: tick the box about the other software first.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>One step is left. It can be done in %minutes minutes.</translation>
     </message>
 </context>
 <context>
@@ -60148,6 +60164,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>List</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>The chosen content language %language does not exist any more. Choose another one.</translation>
     </message>
 </context>
 <context>
