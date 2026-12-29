@@ -18,8 +18,20 @@ class eZPackageSitePackageExportTest extends PHPUnit\Framework\TestCase
 {
     private $tempDir;
 
+    /** @var eZUser|null the user before the test */
+    private $user;
+
+    protected function setUp(): void
+    {
+        $this->user = $GLOBALS['eZUserGlobalInstance_'] ?? null;
+    }
+
     protected function tearDown(): void
     {
+        if ( $this->user === null )
+            unset( $GLOBALS['eZUserGlobalInstance_'] );
+        else
+            $GLOBALS['eZUserGlobalInstance_'] = $this->user;
         if ( $this->tempDir && is_dir( $this->tempDir ) )
             eZDir::recursiveDelete( $this->tempDir );
     }
@@ -110,10 +122,37 @@ XML;
         $this->assertSame( array(), eZPackage::extraTopLevelEntries( $this->tempDir . '/missing', $copied ) );
     }
 
+    /** Folders and files of its own at the top of a package: each arrives where it was, and nothing else is lost */
     public function testExportCopiesTheExtraEntries()
     {
-        $source = file_get_contents( dirname( __DIR__, 5 ) . '/kernel/classes/ezpackage.php' );
-        $this->assertStringContainsString( 'self::extraTopLevelEntries( $path, $directoryList )', $source );
+        $this->tempDir = dirname( __DIR__, 5 ) . '/var/tmp/package-roundtrip-test-' . getmypid();
+        $dir = $this->tempDir . '/example_site';
+        $files = array( 'package.xml' => self::sitePackageXML(), 'settings/ini-site.php' => "<?php\n", 'cjw-paths.json' => '{}',
+                        'extra-a/one.txt' => 'one', 'extra-a/deep/two.txt' => 'two', 'extra-b/three.txt' => 'three', 'zz-last.txt' => 'last' );
+        foreach ( $files as $path => $content )
+        {
+            if ( !is_dir( dirname( "$dir/$path" ) ) )
+                mkdir( dirname( "$dir/$path" ), 0777, true );
+            file_put_contents( "$dir/$path", $content );
+        }
+        $dom = new DOMDocument( '1.0', 'utf-8' );
+        $dom->loadXML( self::sitePackageXML() );
+        $package = new eZPackage( array(), $this->tempDir );
+        $package->parseDOMTree( $dom );
+        // the export works in a directory named after the user
+        $GLOBALS['eZUserGlobalInstance_'] = new eZUser( array( 'contentobject_id' => 10, 'login' => 'anonymous' ) );
+        $archive = $this->tempDir . '/example_site.ezpkg';
+        $this->assertSame( $archive, $package->exportToArchive( $archive ) );
+        $error = '';
+        $this->assertTrue( expPackageJson::extractArchive( $archive, $this->tempDir . '/out', $error ), (string)$error );
+        $found = array();
+        foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $this->tempDir . '/out', FilesystemIterator::SKIP_DOTS ) ) as $file )
+            $found[] = strtr( substr( $file->getPathname(), strlen( $this->tempDir . '/out/' ) ), '\\', '/' );
+        sort( $found );
+        $expected = array_keys( $files );
+        sort( $expected );
+        $this->assertSame( $expected, $found );
+        $this->assertSame( 'three', file_get_contents( $this->tempDir . '/out/extra-b/three.txt' ) );
     }
 
     /**
