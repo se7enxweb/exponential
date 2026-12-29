@@ -39,6 +39,7 @@
  *          values it leaves alone and ends with exit code 1
  *  EC-18 - An object relation list that a user may not see: a saved form keeps the relations of the version, also those of
  *          another translation; with the right they follow the list
+ *  EC-19 - A draft of an account stored encrypted is applied and cleared by whoever publishes it
  *  EC-17 - A value still stored encrypted is not lost or decrypted by the way when Encrypt was turned off or the site took
  *          the datatype off its list
  *  EC-10 - rotateSiteKey(): a new active site key, the old one retired, every value encrypted again with the new key
@@ -105,7 +106,7 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
                          'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey',
                          // the links of an XML text, the files of an image
                          'ezurl', 'ezurl_object_link', 'ezimagefile', 'ezcontentobject_name',
-                         // the relations of an object relation list
+                         // the relations of an object relation list, the draft of an account
                          'ezcontentobject_link', 'ezcontentobject_version' );
         $this->assertTrue( expKernelTableSchema::install( $tables, $this->db, $schema, $messages ), implode( '; ', $messages ) );
         $this->db->query( "INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( 2, 'eng-GB', 'English (United Kingdom)', 0 )" );
@@ -878,6 +879,32 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertCount( 1, $attribute->content()['relation_list'], 'this one can be seen' );
         $attribute->store();
         $this->assertSame( array( 4711, 4712 ), $this->relations() );
+    }
+
+    /** EC-19 */
+    public function testADraftOfAnAccountIsAppliedByWhoeverPublishesIt()
+    {
+        foreach ( array( true, false ) as $n => $allowed )
+        {
+            $user = 1010 + $n;
+            if ( $n === 0 )
+                $this->unsuitedClassAttribute( 'ezuser', true );
+            $this->db->query( "INSERT INTO ezuser ( contentobject_id, login, email, password_hash, password_hash_type ) VALUES ( $user, 'before$n', 'account$n@example.com', 'x', 2 )" );
+            $this->db->query( "INSERT INTO ezuser_setting ( user_id, is_enabled, max_login ) VALUES ( $user, 1, 0 )" );
+            $draft = json_encode( array( 'login' => "after$n", 'password_hash' => 'x', 'email' => "account$n@example.com", 'password_hash_type' => 2 ) );
+            $this->allowed = true;
+            $id = $this->attribute( $draft, $user, 1, 505, 'ezuser' )->attribute( 'id' );
+            $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'] );
+            $this->newRequest();
+            unset( $GLOBALS['eZUserObject_' . $user] );
+            $this->allowed = $allowed;
+            $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+            $this->assertSame( $allowed ? $draft : '', $attribute->attribute( 'data_text' ) );
+            $attribute->dataType()->onPublish( $attribute, null, array() );
+            $what = $allowed ? 'with the right' : 'without the right';
+            $this->assertSame( "after$n", $this->db->arrayQuery( "SELECT login FROM ezuser WHERE contentobject_id = $user" )[0]['login'], $what );
+            $this->assertSame( '', (string)$this->row( $id )['data_text'], "$what: the draft is cleared" );
+        }
     }
 
     /** EC-05 */

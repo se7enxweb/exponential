@@ -17,3 +17,5 @@
 - Fixed: An encrypted value isn't stored decrypted when a site takes its datatype off `StringBackedDatatypes[]`.
 - Fixed: The relations of an encrypted object relation list stay when a user who may not see the list saves the form or
   another translation.
+- Fixed: The draft of a user account that is stored encrypted takes effect when a user without `encryption/decrypt`
+  publishes it.
