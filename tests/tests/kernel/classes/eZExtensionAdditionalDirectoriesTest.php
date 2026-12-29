@@ -27,8 +27,9 @@ class eZExtensionAdditionalDirectoriesTest extends ezpTestCase
         if ( $tempFile === false )
             return true; // default to case-sensitive if we cannot probe
 
-        $lowerCaseFile = strtolower( $tempFile );
-        $isCaseSensitive = !file_exists( $lowerCaseFile );
+        // the uppercase name: the random part of the name may have no capital letter, the prefix always has small ones
+        $upperCaseFile = dirname( $tempFile ) . '/' . strtoupper( basename( $tempFile ) );
+        $isCaseSensitive = !file_exists( $upperCaseFile );
         @unlink( $tempFile );
         return $isCaseSensitive;
     }
