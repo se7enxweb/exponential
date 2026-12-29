@@ -17,7 +17,8 @@
                                  data_text2 - selected_usergroups
                                  data_text5 - selected_classes
                                  data_int1  - selected_workflow
-                                 data_int2  - language_list
+                                 data_int2  - language_list, the mask; the codes of the languages it cannot hold are
+                                              behind the classes in data_text5 (expWorkflowEventLanguages)
                                  data_int3  - content object version option
 */
 
@@ -48,7 +49,7 @@ class eZMultiplexerType extends eZWorkflowEventType
 
             case 'selected_classes':
             {
-                $attributeValue = trim( $event->attribute( 'data_text5' ) );
+                $attributeValue = trim( expWorkflowEventLanguages::withoutCodes( $event->attribute( 'data_text5' ) ) );
                 $returnValue = empty( $attributeValue ) ? array( -1 ) : explode( ',', $attributeValue );
             }break;
 
@@ -65,16 +66,7 @@ class eZMultiplexerType extends eZWorkflowEventType
 
             case 'language_list':
             {
-                $returnValue = array();
-                $attributeValue = $event->attribute( 'data_int2' );
-                if ( $attributeValue != 0 )
-                {
-                    $languages = eZContentLanguage::languagesByMask( $attributeValue );
-                    foreach ( $languages as $language )
-                    {
-                        $returnValue[$language->attribute( 'id' )] = $language->attribute( 'name' );
-                    }
-                }
+                $returnValue = expWorkflowEventLanguages::names( $event->attribute( 'data_int2' ), expWorkflowEventLanguages::codes( $event->attribute( 'data_text5' ) ) );
             }break;
 
             case 'version_option':
@@ -190,7 +182,7 @@ class eZMultiplexerType extends eZWorkflowEventType
         $classID = false;
         $object = false;
         $sectionID = false;
-        $languageID = 0;
+        $version = null;
 
         if ( isset( $processParameters['object_id'] ) )
         {
@@ -218,9 +210,6 @@ class eZMultiplexerType extends eZWorkflowEventType
                     {
                         return eZWorkflowType::STATUS_ACCEPTED;
                     }
-
-                    // If the language ID is part of the mask the result is non-zero.
-                    $languageID = (int)$version->attribute( 'initial_language_id' );
                 }
             }
             $sectionID = $object->attribute( 'section_id' );
@@ -232,7 +221,7 @@ class eZMultiplexerType extends eZWorkflowEventType
         }
 
         $userArray = explode( ',', $event->attribute( 'data_text2' ) );
-        $classArray = explode( ',', $event->attribute( 'data_text5' ) );
+        $classArray = explode( ',', expWorkflowEventLanguages::withoutCodes( $event->attribute( 'data_text5' ) ) );
         $languageMask = $event->attribute( 'data_int2' );
 
         if ( !isset( $processParameters['user_id'] ) )
@@ -264,12 +253,7 @@ class eZMultiplexerType extends eZWorkflowEventType
         }
 
         // All languages match by default
-        $hasLanguageMatch = true;
-        if ( $languageMask != 0 )
-        {
-            // Match ID with mask.
-            $hasLanguageMatch = (bool)( $languageMask & $languageID );
-        }
+        $hasLanguageMatch = expWorkflowEventLanguages::match( $languageMask, expWorkflowEventLanguages::codes( $event->attribute( 'data_text5' ) ), $version );
 
         if ( $hasLanguageMatch &&
              ( !$inExcludeGroups ) &&
@@ -370,6 +354,7 @@ class eZMultiplexerType extends eZWorkflowEventType
             $event->setAttribute( "data_text1", $sectionsString );
         }
 
+        $languageCodes = expWorkflowEventLanguages::codes( $event->attribute( 'data_text5' ) );
         $languageVar = $base . "_event_ezmultiplexer_languages_" . $event->attribute( "id" );
         if ( $http->hasPostVariable( $languageVar ) )
         {
@@ -378,11 +363,7 @@ class eZMultiplexerType extends eZWorkflowEventType
             {
                 $languageArray = array();
             }
-            $languageMask = 0;
-            foreach ( $languageArray as $languageID )
-            {
-                $languageMask |= $languageID;
-            }
+            list( $languageMask, $languageCodes ) = expWorkflowEventLanguages::split( $languageArray );
             $event->setAttribute( "data_int2", $languageMask );
         }
 
@@ -409,6 +390,9 @@ class eZMultiplexerType extends eZWorkflowEventType
             $classesString = implode( ',', $classesArray );
             $event->setAttribute( "data_text5", $classesString );
         }
+        $classesString = expWorkflowEventLanguages::withoutCodes( $event->attribute( 'data_text5' ) );
+        if ( $languageCodes || $classesString !== (string)$event->attribute( 'data_text5' ) )
+            $event->setAttribute( 'data_text5', implode( ',', array_merge( $classesString === '' ? array() : array( $classesString ), $languageCodes ) ) );
 
         $workflowVar = $base . "_event_ezmultiplexer_workflow_id_" . $event->attribute( "id" );
         if ( $http->hasPostVariable( $workflowVar ) )

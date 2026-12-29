@@ -1014,6 +1014,7 @@ return array(
       'expPostgreSQLWireProfile'                                     => 'lib/ezdb/classes/exppostgresqlwireprofile.php',
       'expSpannerPGDB'                                               => 'lib/ezdb/classes/expspannerpgdb.php',
       'expSupabaseDB'                                                => 'lib/ezdb/classes/expsupabasedb.php',
+      'expWorkflowEventLanguages'                                    => 'kernel/classes/expworkfloweventlanguages.php',
       'expYugabyteDB'                                                => 'lib/ezdb/classes/expyugabytedb.php',
       'eZPreferences'                                                => 'kernel/classes/ezpreferences.php',
       'eZPrice'                                                      => 'kernel/classes/datatypes/ezprice/ezprice.php',

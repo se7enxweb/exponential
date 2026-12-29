@@ -17,7 +17,9 @@
                                  data_text2 - selected_usergroups
                                  data_text3 - approve_users
                                  data_text4 - approve_groups
-                                 data_int2  - language_list
+                                 data_int2  - language_list, the mask
+                                 data_text5 - language_list, the codes of the languages data_int2 cannot hold
+                                              (expWorkflowEventLanguages)
                                  data_int3  - content object version option
 */
 
@@ -68,16 +70,7 @@ class eZApproveType extends eZWorkflowEventType
 
             case 'language_list':
             {
-                $returnValue = array();
-                $attributeValue = $event->attribute( 'data_int2' );
-                if ( $attributeValue != 0 )
-                {
-                    $languages = eZContentLanguage::languagesByMask( $attributeValue );
-                    foreach ( $languages as $language )
-                    {
-                        $returnValue[$language->attribute( 'id' )] = $language->attribute( 'name' );
-                    }
-                }
+                $returnValue = expWorkflowEventLanguages::names( $event->attribute( 'data_int2' ), expWorkflowEventLanguages::codes( $event->attribute( 'data_text5' ) ) );
             }break;
 
             case 'version_option':
@@ -249,15 +242,7 @@ class eZApproveType extends eZWorkflowEventType
                           count( array_intersect( $userGroups, $approveGroups ) ) != 0 );
 
         // All languages match by default
-        $hasLanguageMatch = true;
-        if ( $languageMask != 0 )
-        {
-            // Examine if the published version contains one of the languages we
-            // match for.
-            // If the language ID is part of the mask the result is non-zero.
-            $languageID = (int)$version->attribute( 'initial_language_id' );
-            $hasLanguageMatch = (bool)( $languageMask & $languageID );
-        }
+        $hasLanguageMatch = expWorkflowEventLanguages::match( $languageMask, expWorkflowEventLanguages::codes( $event->attribute( 'data_text5' ) ), $version );
 
         if ( $hasLanguageMatch and
              !$userIsEditor and
@@ -528,12 +513,10 @@ class eZApproveType extends eZWorkflowEventType
             {
                 $languageArray = array();
             }
-            $languageMask = 0;
-            foreach ( $languageArray as $languageID )
-            {
-                $languageMask |= $languageID;
-            }
+            list( $languageMask, $languageCodes ) = expWorkflowEventLanguages::split( $languageArray );
             $event->setAttribute( "data_int2", $languageMask );
+            if ( $languageCodes || expWorkflowEventLanguages::codes( $event->attribute( 'data_text5' ) ) )
+                $event->setAttribute( 'data_text5', implode( ',', $languageCodes ) );
         }
 
         $versionOptionVar = $base . "_event_ezapprove_version_option_" . $event->attribute( "id" );

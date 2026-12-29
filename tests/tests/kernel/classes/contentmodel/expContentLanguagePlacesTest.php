@@ -19,6 +19,8 @@
  *  LP-09  whichever read or write fails while the leftovers are removed: the run ends and says so, what exists in a
  *         removed language only is still there, and the next run finishes; the same on MongoDB
  *  LP-10  a version whose object is gone is removed and counted apart
+ *  LP-11  an approval or multiplexer event keeps the place of its languages and loses a removed one; one that would then
+ *         apply to every language stays and is listed; the forms of every design send the languages the events read
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expContentLanguagePlacesTest.php
  *
@@ -119,10 +121,16 @@ class expContentLanguagePlacesTestMongo
         }
         if ( strpos( $table, 'eztags' ) === 0 )
             return array();
+        $only = '';
+        if ( isset( $pipeline[1]['$group'] ) )
+        {
+            foreach ( array_shift( $pipeline )['$match'] as $name => $values )
+                $only .= ( $only === '' ? ' WHERE ' : ' AND ' ) . "$name IN ( '" . implode( "', '", $values['$in'] ) . "' )";
+        }
         if ( isset( $pipeline[0]['$group'] ) )
         {
             $column = substr( $pipeline[0]['$group']['_id'], 1 );
-            return $this->rows->arrayQuery( "SELECT $column, COUNT(*) AS row_count FROM $table GROUP BY $column" ) ?: array();
+            return $this->rows->arrayQuery( "SELECT $column, COUNT(*) AS row_count FROM $table$only GROUP BY $column" ) ?: array();
         }
         $where = array();
         foreach ( $pipeline[0]['$match'] as $column => $value )
@@ -191,7 +199,7 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
             'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
             'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
         foreach ( explode( ";\n", (string)file_get_contents( dirname( __DIR__, 5 ) . '/kernel/sql/sqlite/schema.sql' ) ) as $sql )
-            if ( preg_match( '/CREATE TABLE (?:IF NOT EXISTS )?["`]?(ezcont\w+|ezcobj_state\w*|ezurlalias_ml\w*|eznode_assignment)\b/i', $sql ) )
+            if ( preg_match( '/CREATE TABLE (?:IF NOT EXISTS )?["`]?(ezcont\w+|ezcobj_state\w*|ezurlalias_ml\w*|eznode_assignment|ezworkflow_event)\b/i', $sql ) )
                 $this->db->query( $sql );
         eZDB::setInstance( $this->db );
         $this->language( 2, 'eng-US' );
@@ -299,7 +307,8 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
     public function testEveryLanguageColumnKeepsAPlace( $table, $column )
     {
         $this->tagTables();
-        $texts = array( 'ezurlalias_ml' => array( 'text' => 'a', 'action' => 'nop:' ), 'ezcobj_state_language' => array( 'description' => '' ), 'ezcobj_state_group_language' => array( 'description' => '' ) );
+        $texts = array( 'ezurlalias_ml' => array( 'text' => 'a', 'action' => 'nop:' ), 'ezcobj_state_language' => array( 'description' => '' ), 'ezcobj_state_group_language' => array( 'description' => '' ),
+                        'ezworkflow_event' => array( 'workflow_type_string' => 'event_ezapprove' ) );
         $this->insert( $table, array( $column => 5 ) + ( isset( $texts[$table] ) ? $texts[$table] : array() ) );
         $places = new expContentLanguagePlaces( $this->db );
         $this->assertSame( array( 4 => array( $table => 1 ) ), $places->leftovers( array( 2, 8 ) ) );
@@ -314,7 +323,8 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
         $this->assertIsArray( $schema );
         $known = array();
         foreach ( expContentLanguagePlaces::COLUMNS as $table => $columns )
-            if ( !in_array( $table, expContentLanguagePlaces::OPTIONAL_TABLES, true ) )
+            // the mask of a workflow event is in a column that has other data for other events
+            if ( !in_array( $table, expContentLanguagePlaces::OPTIONAL_TABLES, true ) && !isset( expContentLanguagePlaces::ROWS[$table] ) )
                 foreach ( $columns as $column )
                     $known[] = "$table.$column";
         $found = array();
@@ -389,7 +399,7 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
         foreach ( array_slice( $this->db->log, $lock + 1, $unlock - $lock - 1 ) as $sql )
             $this->assertMatchesRegularExpression( '/ (FROM|INTO) ezcontent_language\b/', $sql );
         $grouped = preg_grep( '/GROUP BY/', $this->db->log );
-        $this->assertCount( 17, $grouped, 'one statement for each installed language column' );
+        $this->assertCount( 18, $grouped, 'one statement for each installed language column' );
         $this->assertLessThan( $lock, max( array_keys( $grouped ) ) );
     }
 
@@ -446,6 +456,63 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
         $this->db->query( 'DELETE FROM eztags_keyword WHERE keyword_id=2' );
         $this->assertSame( array( 'leftovers' => array(), 'changes' => array(), 'kept' => array(), 'objects' => array(), 'error' => null ), expContentLanguageLeftovers::purge( true, $this->db ) );
         $this->assertSame( 4, (int)eZContentLanguage::addLanguage( 'fre-FR', 'French' )->attribute( 'id' ) );
+    }
+
+    private function event( $id, $type, $mask, $version = 0 )
+    {
+        $this->insert( 'ezworkflow_event', array( 'id' => $id, 'version' => $version, 'workflow_id' => 3, 'workflow_type_string' => $type, 'data_int2' => $mask ) );
+    }
+
+    /** LP-11: a workflow event loses the removed language, but never becomes one for all languages */
+    public function testWorkflowEvents()
+    {
+        $this->event( 1, 'event_ezapprove', 6 );
+        $this->event( 1, 'event_ezapprove', 6, 1 );
+        $this->event( 2, 'event_ezmultiplexer', 4 );
+        $this->event( 2, 'event_ezmultiplexer', 4, 1 );
+        $this->event( 3, 'event_ezapprove', 0 );
+        $this->event( 4, 'event_ezwaituntildate', 4 );
+        $this->event( 5, 'event_ezapprove', 2147483647 );
+        $this->event( 6, 'event_ezapprove', 2 );
+        $this->assertTrue( eZContentLanguage::removeLanguage( 4 ) );
+        $this->assertSame( array( 'ezworkflow_event' => 5 ), ( new expContentLanguagePlaces( $this->db ) )->leftovers( $this->ids() )[4], 'the event of another type has no languages' );
+
+        $state = $this->state();
+        $dry = expContentLanguageLeftovers::purge( false, $this->db );
+        $this->assertSame( $state, $this->state() );
+        $this->assertSame( array( 'workflow events kept without the removed language' => 2 ), $dry['changes'] );
+        $kept = array( 'workflow event 2 of workflow 3 is limited to a removed language only', 'workflow event 5 of workflow 3 has lost the languages chosen for it, its column could not store them' );
+        $this->assertSame( $kept, $dry['kept'], 'once for each event, not for each version' );
+        $this->assertStringContainsString( 'WARN stays: ' . $kept[0] . '; choose its languages in the workflow (without one it applies to every language), then run the command again',
+                                           implode( "\n", Exponential\Command\Kernel\Explanguagepurgeleftovers::lines( $dry, false ) ) );
+
+        $done = expContentLanguageLeftovers::purge( true, $this->db );
+        $this->assertNull( $done['error'] );
+        $this->assertSame( $kept, $done['kept'] );
+        $values = array();
+        foreach ( $this->db->arrayQuery( 'SELECT id, version, data_int2 FROM ezworkflow_event ORDER BY id, version' ) as $row )
+            $values[] = (int)$row['id'] . '.' . (int)$row['version'] . '=' . (int)$row['data_int2'];
+        $this->assertSame( array( '1.0=2', '1.1=2', '2.0=4', '2.1=4', '3.0=0', '4.0=4', '5.0=2147483647', '6.0=2' ), $values );
+
+        $this->assertSame( 2147483648, (int)eZContentLanguage::addLanguage( 'fre-FR', 'French' )->attribute( 'id' ), 'French does not take over the events of German' );
+        $this->db->query( 'UPDATE ezworkflow_event SET data_int2 = 2 WHERE id IN ( 2, 5 )' );
+        $this->assertSame( 4, (int)eZContentLanguage::addLanguage( 'ita-IT', 'Italian' )->attribute( 'id' ) );
+    }
+
+    /** LP-11: the fields of the forms are the ones the events read */
+    public function testTheFormsOfTheEventsSendTheirLanguages()
+    {
+        $root = dirname( __DIR__, 5 );
+        foreach ( array( 'ezapprove', 'ezmultiplexer' ) as $type )
+        {
+            $this->assertStringContainsString( "\"_event_{$type}_languages_\"", (string)file_get_contents( "$root/kernel/classes/workflowtypes/event/$type/{$type}type.php" ) );
+            foreach ( glob( "$root/design/*/templates/workflow/eventtype/edit/event_$type.tpl" ) as $form )
+            {
+                $text = (string)file_get_contents( $form );
+                $this->assertStringContainsString( "WorkflowEvent_event_{$type}_languages_{\$event.id}[]", $text, $form );
+                $this->assertDoesNotMatchRegularExpression( '/_event_\w+_language_\{/', $text, $form );
+            }
+        }
     }
 
     /** LP-07 */

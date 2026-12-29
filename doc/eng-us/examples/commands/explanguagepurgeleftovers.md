@@ -2,14 +2,14 @@
 title: exp:explanguagepurgeleftovers
 audience: developer, admin
 category: examples
-summary: Remove what removed content languages left behind (drafts and old versions, names, URL aliases, states, tags), so that their places are free for other languages; a dry run unless --apply.
+summary: Remove what removed content languages left behind (drafts and old versions, names, URL aliases, states, tags, workflow events), so that their places are free for other languages; a dry run unless --apply.
 keywords: exp:explanguagepurgeleftovers, explanguagepurgeleftovers, console, command, CLI, explanguagepurgeleftovers.php, exp:language:purge-leftovers
 type: generated
 generated: exp:help:examples
 ---
 # exp:explanguagepurgeleftovers
 
-Remove what removed content languages left behind (drafts and old versions, names, URL aliases, states, tags), so that their places are free for other languages; a dry run unless --apply.
+Remove what removed content languages left behind (drafts and old versions, names, URL aliases, states, tags, workflow events), so that their places are free for other languages; a dry run unless --apply.
 
 Script `bin/php/explanguagepurgeleftovers.php`, code in `kernel/private/classes/commands/explanguagepurgeleftovers.php`. Run it from the installation root, as the user the web server runs as:
 
@@ -24,13 +24,14 @@ php bin/php/explanguagepurgeleftovers.php --help
 ```text
 Remove what removed content languages left behind
 An installation has 62 places for content languages. A language can be removed while drafts, old
-versions, URL aliases, states or tags still have it; its place is then not given to another
-language, or they would turn up in that one. This command shows them by table and removes them:
-a draft or old version that exists in no other language, else only the translation. An object,
-class, state or tag that exists in a removed language only stays and is listed (exit 1 with
---apply). A version whose object is gone is removed. Without --apply nothing is removed, and the
-list says how many objects lose a version. A read or write that fails ends the run (exit 1); the
-output then says what was done and where the backup is.
+versions, URL aliases, states, tags or workflow events still have it; its place is then not given
+to another language, or they would turn up in that one. This command shows them by table and
+removes them: a draft or old version that exists in no other language, else only the translation.
+An object, class, state or tag that exists in a removed language only, and a workflow event that
+is limited to one, stays and is listed (exit 1 with --apply). A version whose object is gone is
+removed. Without --apply nothing is removed, and the list says how many objects lose a version. A
+read or write that fails ends the run (exit 1); the output then says what was done and where the
+backup is.
 Removed drafts and versions cannot be restored, so --apply first makes the backup of
 exp:upgrade:backup (var/backup/upgrade/<time>/) and stops when that fails.
 
