@@ -2169,8 +2169,11 @@ class expVelocity
         // navigation is answered, so a fixed copy has to reach browsers at once. The server's own list
         // knows sw.js and service-worker.js; the Exponential Service Workers Index is index.js in the
         // document root, named by its full path so no other index.js below it matches.
+        // robots.txt, llms.txt and the sitemaps keep their address when they change, and search engines and
+        // the caches in front of the server have to see the new one.
         $web['static']['revalidate'] = array( eZSys::rootDir() . '/index.js', 'sw.js', 'service-worker.js',
-                                              '*.webmanifest', 'manifest.json' );
+                                              '*.webmanifest', 'manifest.json',
+                                              'robots.txt', 'llms.txt', 'sitemap*.xml' );
         $roots = $this->staticRoots();
         if ( $roots )
             $web['static']['roots'] = $roots;

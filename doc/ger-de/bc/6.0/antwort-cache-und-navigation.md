@@ -178,6 +178,9 @@ wird. Mit der jahrelangen statischen Lebensdauer ausgeliefert, lässt sich ein F
 Korrektur liegt auf dem Server, während Browser weiter die alte Kopie ausführen. Das `index.js` im Wurzelverzeichnis,
 `sw.js`, `service-worker.js`, `*.webmanifest` und `manifest.json` werden jetzt immer neu validiert.
 
+Seit dem 2026-12-29 gilt das auch für `robots.txt`, `llms.txt` und `sitemap*.xml`: Sie ändern sich unter derselben Adresse,
+und ein Cache vor dem Server würde weiter mit der alten Datei antworten.
+
 ## Hinzugefügt: ein Navigations-Cache im Browser (`/index.js`)
 
 Der Worker ist `/index.js`, der Exponential Service Workers Index, registriert mit dem Geltungsbereich `/`. Bis zum

@@ -679,6 +679,36 @@ class expVelocityEnginesTest extends ezpTestCase
         $this->assertStringNotContainsString( 'FollowSymlinks', implode( "\n", expVelocity::create( 'velocity.ini', 'frankenphp' )->ignoredSettings() ) );
     }
 
+    /**
+     * Files that change under the same address are asked for again on every use, whatever [ServerSettings] StaticMaxAge
+     * is: with a year, a cache in front of the server went on answering with an old sitemap. A stylesheet keeps the
+     * lifetime. The patterns are matched as the engine does it: against the path and against the file name.
+     */
+    public function testRobotsLlmsAndSitemapsAreAskedForAgainAndAStylesheetKeepsItsLifetime()
+    {
+        ezpINIHelper::setINISetting( 'velocity.ini', 'ServerSettings', 'StaticMaxAge', '31536000' );
+        $velocity = expVelocity::create( 'velocity.ini', 'qbix' );
+        $write = new ReflectionMethod( $velocity, 'writeServerConfig' );
+        $static = json_decode( file_get_contents( $write->invoke( $velocity ) ), true )['Q']['web']['static'];
+        $this->assertSame( 31536000, $static['maxAge'] );
+
+        $askedAgain = function ( $file ) use ( $static )
+        {
+            foreach ( $static['revalidate'] as $pattern )
+            {
+                if ( fnmatch( $pattern, $file ) || fnmatch( $pattern, basename( $file ) ) )
+                    return true;
+            }
+            return false;
+        };
+        $root = eZSys::rootDir();
+        foreach ( array( 'robots.txt', 'llms.txt', 'sitemap.xml', 'sitemap_en.xml', 'sw.js', 'index.js', 'manifest.json' ) as $file )
+            $this->assertTrue( $askedAgain( "$root/$file" ), $file );
+        foreach ( array( 'design/standard/stylesheets/core.css', 'design/standard/javascript/index.js',
+                         'design/standard/images/sitemap.png', 'w3c/p3p.xml' ) as $file )
+            $this->assertFalse( $askedAgain( "$root/$file" ), $file );
+    }
+
     public function testTheQbixEngineRunsOnlyTheEntryPointsAndServesOnlyTheAssets()
     {
         $velocity = expVelocity::create( 'velocity.ini', 'qbix' );
