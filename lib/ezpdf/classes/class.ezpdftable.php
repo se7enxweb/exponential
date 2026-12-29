@@ -1429,7 +1429,8 @@ class eZPDFTable extends Cezpdf
      */
     function callKeyword( $info )
     {
-        $keyWord = $this->fixWhitespace( rawurldecode( $info['p'] ) );
+        $keyWord = rawurldecode( $info['p'] );
+        $this->fixWhitespace( $keyWord );
         $page = $this->ezWhatPageNumber($this->ezGetCurrentPageNumber());
 
         if ( !isset( $this->KeywordArray[$keyWord] ) )
@@ -1455,11 +1456,12 @@ class eZPDFTable extends Cezpdf
     {
         $params = explode( ',', $info['p'] );
 
-        $label = $params[0];
+        $label = rawurldecode( $params[0] );
+        $this->fixWhitespace( $label );
         $level = $params[1];
 
         $tocCount = count( $this->TOC );
-        $this->TOC[] = array( 'label' => $this->fixWhitespace( rawurldecode( $label ) ),
+        $this->TOC[] = array( 'label' => $label,
                               'localPageNumber' => $this->ezWhatPageNumber( $this->ezGetCurrentPageNumber() ),
                               'level' => $level,
                               'pageNumber' => $this->ezGetCurrentPageNumber() );
