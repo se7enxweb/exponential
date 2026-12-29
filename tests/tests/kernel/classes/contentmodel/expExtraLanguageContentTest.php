@@ -36,6 +36,7 @@
  *  XC-37  language number 63 there: refused with the reason, and nothing is written
  *  XC-38  the upgrade step makes the tables, completes a half finished run, and does nothing the second time
  *  XC-39  a package limited to some languages: a version without any of them is left out
+ *  XC-40  switching on waits 6 minutes by the clock of the database, with and without a Platform
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -183,6 +184,12 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         foreach ( array( 'gsw-CH', 'ita-IT' ) as $code )
             $this->assertInstanceOf( 'expExtraLanguage', eZContentLanguage::addLanguage( $code, $code, true ), $code . ': ' . eZContentLanguage::addLanguageError() );
         $this->site( array( 'gsw-CH', 'eng-US', 'ger-DE', 'ita-IT' ) );
+    }
+
+    /** The first step of switching on was so many seconds ago */
+    private function firstStepWas( $seconds )
+    {
+        expExtraLanguageState::setValue( expExtraLanguageSwitch::PENDING_SINCE, (string)( expExtraLanguageState::databaseTime() - $seconds ) );
     }
 
     private function insert( $table, array $row )
@@ -1101,7 +1108,9 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
             }
         };
         $this->assertSame( array(), expExtraLanguageSwitch::obstacles() );
-        $this->assertSame( 'enabled', expExtraLanguageSwitch::enable() );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable() );
+        $this->firstStepWas( 360 );
+        $this->assertSame( 'enabled', expExtraLanguageSwitch::enable( false, true ) );
         $this->assertSame( 'enabled', expExtraLanguageSwitch::enable() );
         $this->assertCount( 1, $this->db->arrayQuery( "SELECT * FROM ezsite_data WHERE name = 'exp-extra-languages'" ) );
         expExtraLanguageSwitch::disable();
@@ -1118,7 +1127,8 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         expExtraLanguageState::setValue( 'exp-extra-languages-platform', '4.6' );
         $this->assertSame( 'pending', expExtraLanguageSwitch::enable( true ), 'its cache was cleared too early' );
         $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true ) );
-        $this->assertSame( 'pending', expExtraLanguageSwitch::enable() );
+        $this->firstStepWas( 360 );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable(), 'nobody said that its cache was cleared' );
         $this->assertSame( 'enabled', expExtraLanguageSwitch::enable( true ) );
         $swiss = eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true );
         $this->assertInstanceOf( 'expExtraLanguage', $swiss );
@@ -1135,13 +1145,89 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'exp_urlalias', implode( expExtraLanguageSwitch::obstacles() ) );
     }
 
+    /** XC-40 the second step has to wait, whoever does it and whether a Platform is noted or not */
+    public function testSwitchingOnWaitsByTheClockOfTheDatabase()
+    {
+        $this->database();
+        $this->site( array( 'eng-US' ) );
+        $since = function () { return expExtraLanguageState::value( expExtraLanguageSwitch::PENDING_SINCE ); };
+        $tooEarly = function ( $cleared = false ) {
+            try
+            {
+                expExtraLanguageSwitch::enable( $cleared );
+            }
+            catch ( RuntimeException $e )
+            {
+                $this->assertSame( 'pending', expExtraLanguageState::read() );
+                $this->assertMatchesRegularExpression( '/^it can be finished in \d:\d\d minutes;/', $e->getMessage() );
+                return substr( $e->getMessage(), 22, 4 );
+            }
+            $this->fail( 'the second step did not wait' );
+        };
+
+        $this->assertSame( 0, expExtraLanguageSwitch::secondsLeft() );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable() );
+        $noted = $since();
+        $this->assertEqualsWithDelta( expExtraLanguageState::databaseTime(), (int)$noted, 5 );
+        $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true ) );
+        $tooEarly();
+        $tooEarly( true );
+        $this->assertSame( $noted, $since(), 'a second step that comes too early does not start the wait again' );
+
+        $this->firstStepWas( 300 );
+        $this->assertContains( $tooEarly( true ), array( '1:00', '0:59', '0:58', '0:57' ) );
+
+        // the clock was set back, or the state is from a version that did not note the time: the whole wait, from now on
+        $this->firstStepWas( -86400 );
+        $this->assertSame( 360, expExtraLanguageSwitch::secondsLeft() );
+        $tooEarly();
+        $this->assertEqualsWithDelta( expExtraLanguageState::databaseTime(), (int)$since(), 5 );
+        expExtraLanguageState::setValue( expExtraLanguageSwitch::PENDING_SINCE, '' );
+        $tooEarly();
+        $this->assertEqualsWithDelta( expExtraLanguageState::databaseTime(), (int)$since(), 5 );
+
+        // no Platform is noted here: nobody can tell that there is none, so a person has to say it
+        $this->firstStepWas( 360 );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable() );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable( true ), 'the option for a noted Platform says nothing here' );
+        $this->assertSame( 'pending', expExtraLanguageState::read() );
+        $this->assertSame( 'enabled', expExtraLanguageSwitch::enable( false, true ) );
+        $this->assertSame( '', $since() );
+
+        // a time that was left behind does not count for the next first step
+        expExtraLanguageSwitch::disable();
+        expExtraLanguageState::setValue( expExtraLanguageSwitch::PENDING_SINCE, '1000000000' );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable() );
+        $this->assertGreaterThan( 350, expExtraLanguageSwitch::secondsLeft() );
+        expExtraLanguageSwitch::disable();
+        $this->assertSame( '', expExtraLanguageState::read() . $since() );
+
+        // without the time of the database nothing is finished
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable() );
+        $this->firstStepWas( 360 );
+        if ( $this->db->databaseName() === 'mongo' )
+            return; // the clock is not read with a statement there
+        $this->db->fails = 'database_time';
+        try
+        {
+            expExtraLanguageSwitch::enable( true, true );
+            $this->fail( 'finished without the time' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->assertStringContainsString( 'the time of the database could not be read', $e->getMessage() );
+        }
+        $this->db->fails = '';
+        $this->assertSame( 'pending', expExtraLanguageState::read() );
+    }
+
     /** XC-31 the same switch on the languages page */
     public function testTheSwitchOnTheLanguagesPage()
     {
         $this->database();
         $this->site( array( 'eng-US' ) );
         $page = 'Exponential\\View\\Kernel\\Content\\Translations';
-        $this->assertSame( array( 'state' => '', 'obstacles' => array(), 'count' => 0 ), $page::extraSwitch() );
+        $this->assertSame( array( 'state' => '', 'obstacles' => array(), 'count' => 0, 'minutes' => 0, 'platform' => false ), $page::extraSwitch() );
         $this->insert( 'ezsite_data', array( 'name' => 'ibexa-release', 'value' => '4.6' ) );
         $result = $page::switchExtra( 'ExtraEnable' );
         $this->assertFalse( $result['ok'] );
@@ -1149,10 +1235,20 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertCount( 1, $page::extraSwitch()['obstacles'] );
         expExtraLanguageState::setValue( 'exp-extra-languages-platform', '4.6' );
         $this->assertTrue( $page::switchExtra( 'ExtraEnable' )['ok'] );
+        $this->assertSame( array( 'state' => 'pending', 'obstacles' => array(), 'count' => 0, 'minutes' => 6, 'platform' => true ), $page::extraSwitch() );
+        $result = $page::switchExtra( 'ExtraCleared', true );
+        $this->assertFalse( $result['ok'] );
+        $this->assertStringContainsString( 'it can be finished in', $result['message'] );
         $this->assertSame( 'pending', $page::extraSwitch()['state'] );
-        $this->assertTrue( $page::switchExtra( 'ExtraCleared' )['ok'] );
+        $this->firstStepWas( 360 );
+        $this->assertSame( 0, $page::extraSwitch()['minutes'] );
+        $result = $page::switchExtra( 'ExtraCleared' );
+        $this->assertFalse( $result['ok'], 'the box is not ticked, also where a Platform is noted' );
+        $this->assertStringContainsString( 'tick the box', $result['message'] );
+        $this->assertSame( 'pending', $page::extraSwitch()['state'] );
+        $this->assertTrue( $page::switchExtra( 'ExtraCleared', true )['ok'] );
         $swiss = eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true );
-        $this->assertSame( array( 'state' => 'enabled', 'obstacles' => array(), 'count' => 1 ), $page::extraSwitch() );
+        $this->assertSame( array( 'state' => 'enabled', 'obstacles' => array(), 'count' => 1, 'minutes' => 0, 'platform' => true ), $page::extraSwitch() );
         $this->assertFalse( $page::switchExtra( 'ExtraDisable' )['ok'] );
         $swiss->removeThis();
         eZContentLanguage::expireCache();
@@ -1167,7 +1263,11 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
     {
         $command = 'Exponential\\Command\\Kernel\\Explanguageextra';
         $this->assertSame( array( 'Languages beyond the 62nd: off', 'Stands against switching on: X' ), $command::lines( '', array( 'X' ), 0, array(), false ) );
-        $this->assertStringContainsString( '--platform-cache-cleared', implode( $command::lines( 'pending', array(), 0, array(), false ) ) );
+        $pending = implode( ' ', $command::lines( 'pending', array(), 0, array(), false, 125, true ) );
+        $this->assertStringContainsString( 'in 2:05 minutes, run: ./console exp:language:extra enable --confirm-other-software With this option you confirm: no other software', $pending );
+        $pending = implode( ' ', $command::lines( 'pending', array(), 0, array(), false ) );
+        $this->assertStringContainsString( 'If a Platform uses this database', $pending );
+        $this->assertStringContainsString( 'Then run: ./console exp:language:extra enable --confirm-other-software With this option', $pending );
         $this->assertSame( array( 'Languages beyond the 62nd: on, 3 of them without a place', '1 files of extensions and settings read the 62 places themselves and do not see the other languages:', '  a.php: 2' ),
                            $command::lines( 'enabled', array(), 3, array( 'a.php' => 2 ), true ) );
         $files = expExtraLanguageSwitch::filesReadingMasks( array( 'extension/ezjscore', 'no/such/directory' ) );
@@ -1418,7 +1518,9 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         // from here on it works, and number 63 gets in
         for ( $place = 3; $place <= 62; $place++ )
             $this->insert( 'ezcontent_language', array( 'id' => 1 << $place, 'locale' => "l$place", 'name' => "l$place", 'disabled' => 0 ) );
-        $this->assertSame( expExtraLanguageState::ENABLED, expExtraLanguageSwitch::enable() );
+        $this->assertSame( expExtraLanguageState::PENDING, expExtraLanguageSwitch::enable() );
+        $this->firstStepWas( expExtraLanguageSwitch::WAIT );
+        $this->assertSame( expExtraLanguageState::ENABLED, expExtraLanguageSwitch::enable( false, true ) );
         $swiss = eZContentLanguage::addLanguage( 'gsw-CH' );
         $this->assertInstanceOf( 'expExtraLanguage', $swiss, eZContentLanguage::addLanguageError() );
         $this->site( array( 'gsw-CH', 'eng-US' ) );

@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count dil</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Bunların dışındaki diller bu yerlerden biri olmadan eklenebilir; boş yer kalmadığında bu kendiliğinden olur.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Yer</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Dili %max yerden birini kullanmadan ekle</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>İçerik, sınıflar, nesne durumları ve etiketler diğer dillere olduğu gibi bu dile de çevrilebilir, ancak bu dil hiçbir zaman onların ana dili olmaz. Bu sonradan değiştirilemez.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) kaldırılmadı: %objects nesnenin ve %classes sınıfın hâlâ bu dilde çevirisi var.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max yerden kalanlar; %extra dilin yeri yok</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>hiçbir zaman ana dil olamaz</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>yeri yok</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kaldırılamaz: taslaklar, eski sürümler, nesne durumları, adresler veya etiketler bu dili hâlâ kullanıyor.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max dilden fazlası</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Açılıyor</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Bilinmiyor</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Diller %max yerden biri olmadan eklenebilir. İçerik bu dillere diğer dillerde olduğu gibi çevrilir ve bu dillerde gösterilir, ancak bu diller bir nesnenin veya sınıfın ana dili olamaz. Yeri olan diller olduğu gibi kalır.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Açmaya engel olanlar:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max yeri kendileri okuyan uzantılar ve ayarlar çalışmaya devam eder, ancak diğer dilleri görmez. Bu komut onları listeler:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Bu %count dil kaldırıldıktan sonra kapatılabilir.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Hiçbir dil eklenmedi: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) kaldırılmadı: taslaklar, eski sürümler, nesne durumları, adresler veya etiketler bu dili hâlâ kullanıyor.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max yerin dışındaki diller kapalı.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max yerin dışındaki diller açık.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Hiçbir şey değiştirilmedi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Bu veritabanındaki bir Exponential Platform birkaç dakika boyunca eski yanıtı tutabilir. Böyle bir kurulum varsa kendi dizininde önbelleğini temizleyin:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Son adım %minutes dakika sonra atılabilir. O zaman bu sayfayı yeniden yükleyin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Bu veritabanına başka hiçbir yazılım yazmıyor veya yazan yazılım, %max yerin dışındaki dilleri bilen ya da kaydetmeyi reddeden bir sürüm. Önbelleği temizlendi.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Bu dilleri bilmeyen başka bir Exponential veya bir Platform, kaydettiğinde bu dillerdeki çevirileri kaybeder ve bunların hepsi burada tanınamaz.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Bu dilleri hangi sürümler biliyor</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Hiçbir şey değiştirilmedi: önce diğer yazılımla ilgili kutuyu işaretleyin.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Bir adım kaldı. Bu adım %minutes dakika sonra atılabilir.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Bu dilde tarihlerin, sayıların ve para tutarlarının nasıl yazıldığı (share/locale kaynaklı)</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Kimlik, yeri yok</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kaldırılamaz: bu dilde yayımlanmış içerik ve sınıf yok, ancak taslaklar, eski sürümler, nesne durumları, adresler veya etiketler bu dili hâlâ kullanıyor. Önce bu çevirileri kaldırın.</translation>
     </message>
 </context>
 <context>
@@ -58853,6 +58985,10 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
         <source>Name in %language_name: input required</source>
         <translation>Ad (%language_name): giriş gerekli</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: bu dil ana dil olamaz, ana dil olarak başka bir dil seçin</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59094,6 +59230,10 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
     <message>
         <source>List</source>
         <translation>Liste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Seçilen içerik dili %language artık yok. Başka bir dil seçin.</translation>
     </message>
 </context>
 <context>

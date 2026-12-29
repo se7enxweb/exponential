@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ენა</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>მათ მიღმა ენების დამატება ამ ადგილებიდან ერთ-ერთის გარეშეც შეიძლება; როცა თავისუფალი ადგილი აღარ არის, ეს თავისთავად ხდება.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ადგილი</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ენის დამატება %max ადგილიდან ერთ-ერთის გარეშე</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>შიგთავსი, კლასები, ობიექტის მდგომარეობები და ტეგები ამ ენაზე ისევე ითარგმნება, როგორც ნებისმიერ სხვა ენაზე, მაგრამ ის არასოდეს არის მათი მთავარი ენა. ამის შეცვლა მოგვიანებით შეუძლებელია.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) არ მოცილდა: მასზე ჯერ კიდევ აქვთ თარგმანი ობიექტებს (%objects) და კლასებს (%classes).</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>დარჩენილი ადგილები %max ადგილიდან; %extra ენას ადგილი არ აქვს</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>არასოდეს არის მთავარი ენა</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ადგილის გარეშე</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>მოცილება შეუძლებელია: მას კვლავ იყენებს მონახაზები, ძველი ვერსიები, ობიექტის მდგომარეობები, მისამართები ან ტეგები.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max ენაზე მეტი</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ჩართულია</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ირთვება</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>გამორთულია</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>უცნობი</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ენების დამატება შეიძლება %max ადგილიდან ერთ-ერთის გარეშე. შიგთავსი ამ ენებზე ისევე ითარგმნება და ჩანს, როგორც ნებისმიერ სხვა ენაზე, მაგრამ ისინი ვერ იქნება ობიექტის ან კლასის მთავარი ენა. ენები, რომლებსაც ადგილი აქვს, უცვლელი რჩება.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ჩართვას ხელს უშლის:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>გაფართოებები და პარამეტრები, რომლებიც %max ადგილს თავად კითხულობს, მუშაობას განაგრძობს, მაგრამ სხვა ენებს ვერ ხედავს. ეს ბრძანება აჩვენებს მათ სიას:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>გამორთვა შესაძლებელი იქნება ამ %count ენის მოცილების შემდეგ.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ჩართვა</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>გამორთვა</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>არცერთი ენა არ დაემატა: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) არ მოცილებულა: მას კვლავ იყენებს მონახაზები, ძველი ვერსიები, ობიექტის მდგომარეობები, მისამართები ან ტეგები.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max ადგილის მიღმა ენები გამორთულია.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max ადგილის მიღმა ენები ჩართულია.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>არაფერი შეცვლილა: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ამ მონაცემთა ბაზაზე მომუშავე Exponential Platform რამდენიმე წუთის განმავლობაში შეიძლება ძველ პასუხს ინახავდეს. თუ ასეთი არსებობს, გაასუფთავეთ მისი ქეში მის დირექტორიაში:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ბოლო ნაბიჯის შესრულება შესაძლებელი იქნება %minutes წუთში. მაშინ ხელახლა ჩატვირთეთ ეს გვერდი.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ამ მონაცემთა ბაზაში სხვა პროგრამული უზრუნველყოფა არ წერს, ან ეს არის ვერსია, რომელიც იცნობს %max ადგილის მიღმა ენებს ან უარს ამბობს შენახვაზე. მისი ქეში გასუფთავებულია.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>სხვა Exponential ან Platform, რომელიც ამ ენებს არ იცნობს, შენახვისას მათ თარგმანებს დაკარგავს, და აქ ყველა ასეთის ამოცნობა ვერ ხერხდება.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>რომელი ვერსიები იცნობს ამ ენებს</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>არაფერი შეცვლილა: ჯერ მონიშნეთ ველი სხვა პროგრამული უზრუნველყოფის შესახებ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>დარჩა ერთი ნაბიჯი. მისი შესრულება შესაძლებელი იქნება %minutes წუთში.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>როგორ იწერება მასზე თარიღები, რიცხვები და ფული, share/locale-დან</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ადგილის გარეშე</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ვერ მოცილდება: ამ ენაზე არ არის არც გამოქვეყნებული შიგთავსი და არც კლასი, მაგრამ მას კვლავ იყენებს მონახაზები, ძველი ვერსიები, ობიექტის მდგომარეობები, მისამართები ან ტეგები. ჯერ მოაცილეთ ეს თარგმანები.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>სახელი ენაზე %language_name: შეყვანა აუცილებელია</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ეს ენა ვერ იქნება მთავარი ენა, მთავარ ენად აირჩიეთ სხვა</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>სია</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>არჩეული შიგთავსის ენა %language აღარ არსებობს. აირჩიეთ სხვა.</translation>
     </message>
 </context>
 <context>

@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>ဘာသာစကား %count ခု</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ဤထက်ပိုသော ဘာသာစကားများကို ဤနေရာများထဲမှ တစ်ခုမျှ မယူဘဲ ထည့်နိုင်သည်၊ နေရာလွတ် မရှိလျှင် ထိုသို့ အလိုအလျောက် ဖြစ်သည်။</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>နေရာ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>နေရာ %max ခုထဲမှ တစ်ခုမျှ မယူဘဲ ထည့်ရန်</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>အကြောင်းအရာ၊ အတန်းအစားများ၊ အရာဝတ္ထု အခြေအနေများနှင့် တဂ်များကို အခြားဘာသာစကားများကဲ့သို့ ဤဘာသာစကားသို့ ဘာသာပြန်နိုင်သော်လည်း ၎င်းသည် မည်သည့်အခါမျှ အဓိကဘာသာစကား မဖြစ်ပါ။ ဤအချက်ကို နောက်ပိုင်းတွင် ပြောင်း၍ မရပါ။</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ကို မဖယ်ရှားခဲ့ပါ - အရာဝတ္ထု %objects ခုနှင့် အတန်းအစား %classes ခုတွင် ၎င်းဖြင့် ဘာသာပြန်ချက် ရှိနေသေးသည်။</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>နေရာ %max ခုအနက် ကျန်သောနေရာများ၊ ဘာသာစကား %extra ခုတွင် နေရာမရှိပါ</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>မည်သည့်အခါမျှ အဓိကဘာသာစကားအဖြစ် မသုံးပါ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>နေရာမရှိ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ဖယ်ရှား၍ မရပါ: မူကြမ်းများ၊ ဗားရှင်းဟောင်းများ၊ အရာဝတ္ထု အခြေအနေများ၊ လိပ်စာများ သို့မဟုတ် တဂ်များက ၎င်းကို အသုံးပြုနေဆဲ ဖြစ်သည်။</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>ဘာသာစကား %max ခုထက် ပိုသည်</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ဖွင့်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ဖွင့်နေသည်</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ပိတ်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>မသိ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>နေရာ %max ခုထဲမှ တစ်ခုမျှ မယူဘဲ ဘာသာစကားများကို ထည့်နိုင်သည်။ အကြောင်းအရာကို အခြားဘာသာစကားများကဲ့သို့ ၎င်းတို့သို့ ဘာသာပြန်ပြီး ၎င်းတို့ဖြင့် ပြသသော်လည်း ၎င်းတို့သည် အရာဝတ္ထု သို့မဟုတ် အတန်းအစား၏ အဓိကဘာသာစကား မဖြစ်နိုင်ပါ။ နေရာရှိသော ဘာသာစကားများသည် ယခင်အတိုင်း ရှိနေမည်။</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>အောက်ပါတို့သည် ဖွင့်ခြင်းကို တားဆီးနေသည်:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>နေရာ %max ခုကို ကိုယ်တိုင် ဖတ်သော တိုးချဲ့မှုများနှင့် ဆက်တင်များသည် ဆက်လက် အလုပ်လုပ်ပြီး အခြားဘာသာစကားများကို မမြင်ပါ။ ဤအမိန့်သည် ၎င်းတို့ကို စာရင်းပြုစုပေးသည်:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ဤဘာသာစကား %count ခုကို ဖယ်ရှားပြီးလျှင် ပိတ်နိုင်သည်။</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ဖွင့်ရန်</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ပိတ်ရန်</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ဘာသာစကား မထည့်ခဲ့ပါ: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ကို မဖယ်ရှားခဲ့ပါ: မူကြမ်းများ၊ ဗားရှင်းဟောင်းများ၊ အရာဝတ္ထု အခြေအနေများ၊ လိပ်စာများ သို့မဟုတ် တဂ်များက ၎င်းကို အသုံးပြုနေဆဲ ဖြစ်သည်။</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>နေရာ %max ခုထက် ပိုသော ဘာသာစကားများကို ပိတ်ထားသည်။</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>နေရာ %max ခုထက် ပိုသော ဘာသာစကားများကို ဖွင့်ထားသည်။</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ဘာမျှ မပြောင်းခဲ့ပါ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ဤဒေတာဘေ့စ်ပေါ်ရှိ Exponential Platform တွင် အဖြေဟောင်းသည် မိနစ်အနည်းငယ် ရှိနေနိုင်သည်။ ရှိပါက ၎င်း၏ လမ်းကြောင်းတွဲတွင် ၎င်း၏ ကက်ရှ်ကို ရှင်းပါ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>နောက်ဆုံးအဆင့်ကို နောက် %minutes မိနစ်တွင် လုပ်ဆောင်နိုင်သည်။ ထိုအချိန်တွင် ဤစာမျက်နှာကို ပြန်ဖွင့်ပါ။</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>အခြားဆော့ဖ်ဝဲသည် ဤဒေတာဘေ့စ်သို့ မရေးပါ၊ သို့မဟုတ် ၎င်းသည် နေရာ %max ခုထက် ပိုသော ဘာသာစကားများကို သိသော သို့မဟုတ် သိမ်းဆည်းခြင်းကို ငြင်းပယ်သော ဗားရှင်း ဖြစ်သည်။ ၎င်း၏ ကက်ရှ်ကို ရှင်းလင်းပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ဤဘာသာစကားများကို မသိသော အခြား Exponential သို့မဟုတ် Platform သည် သိမ်းဆည်းသည့်အခါ ၎င်းတို့၏ ဘာသာပြန်ချက်များကို ပျောက်ဆုံးစေမည်ဖြစ်ပြီး ၎င်းတို့အားလုံးကို ဤနေရာတွင် မသိရှိနိုင်ပါ။</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>မည်သည့်ဗားရှင်းများက ဤဘာသာစကားများကို သိသနည်း</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ဘာမျှ မပြောင်းခဲ့ပါ: အခြားဆော့ဖ်ဝဲအကြောင်း အကွက်ကို အရင် အမှန်ခြစ်ပါ။</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>တစ်ဆင့်သာ ကျန်သည်။ ၎င်းကို နောက် %minutes မိနစ်တွင် လုပ်ဆောင်နိုင်သည်။</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>၎င်းတွင် ရက်စွဲများ၊ နံပါတ်များနှင့် ငွေကြေးကို မည်သို့ ရေးသည်၊ share/locale မှ</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID၊ နေရာမရှိ</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ကို ဖယ်ရှား၍ မရပါ: ဤဘာသာစကားဖြင့် ထုတ်ဝေပြီး အကြောင်းအရာနှင့် အတန်းအစား မရှိသော်လည်း မူကြမ်းများ၊ ဗားရှင်းဟောင်းများ၊ အရာဝတ္ထု အခြေအနေများ၊ လိပ်စာများ သို့မဟုတ် တဂ်များက ၎င်းကို အသုံးပြုနေဆဲ ဖြစ်သည်။ ထိုဘာသာပြန်ချက်များကို အရင်ဖယ်ရှားပါ။</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name ရှိ အမည်: ထည့်သွင်းမှု လိုအပ်သည်</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ဤဘာသာစကားသည် အဓိကဘာသာစကား မဖြစ်နိုင်ပါ၊ အခြားဘာသာစကားတစ်ခုကို ရွေးပါ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>စာရင်း</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ရွေးထားသော အကြောင်းအရာဘာသာစကား %language မရှိတော့ပါ။ အခြားတစ်ခုကို ရွေးပါ။</translation>
     </message>
 </context>
 <context>

@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Hejmara zimanan: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Zimanên ji wan zêdetir dikarin bêyî yek ji van cihan werin zêdekirin; gava tu cih vala nebe, ev bi xwe çêdibe.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Cih</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Lêzêdekirina wî bêyî yek ji %max cihan</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Naverok, çîn, rewşên heyberan û etîket dikarin wekî her zimanekî din bo vî zimanî werin wergerandin, lê ew tu carî ne zimanê wan ê sereke ye. Ev paşê nikare were guhertin.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) nehat rakirin: %objects heyber û %classes çîn hîn wergerek bi wî zimanî hene.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Cihên mayî ji %max; %extra ziman bê cih in</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>tu carî ne wekî zimanê sereke</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>bê cih</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nikare were rakirin: reşnivîs, guhertoyên kevn, rewşên heyberan, navnîşan an etîket hê jî wî bi kar tînin.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Ji %max zêdetir ziman</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Hate çalakkirin</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Tê çalakkirin</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Hate neçalakkirin</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nenas</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Ziman dikarin bêyî yek ji %max cihan werin zêdekirin. Naverok wekî her zimanekî din bo wan tê wergerandin û bi wan tê nîşandan, lê ew nikarin bibin zimanê sereke yê heyberekê an çînekê. Zimanên ku cihê wan heye wekî xwe dimînin.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ev li pêşiya çalakkirinê asteng in:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Pêvek û mîhengên ku bi xwe %max cihan dixwînin xebata xwe didomînin û zimanên din nabînin. Ev ferman wan rêz dike:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Piştî ku ev %count ziman werin rakirin, ew dikare were neçalakkirin.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Çalak kirin</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Neçalak kirin</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Tu ziman nehat zêdekirin: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) nehat rakirin: reşnivîs, guhertoyên kevn, rewşên heyberan, navnîşan an etîket hê jî wî bi kar tînin.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Zimanên ji %max cihan zêdetir hatine neçalakkirin.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Zimanên ji %max cihan zêdetir hatine çalakkirin.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Tiştek nehate guhertin: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Dibe ku Exponential Platform a li ser vê danegehê çend deqeyan bersiva kevn bigire. Heke yek hebe, cache ya wê di pelrêça wê de paqij bikin:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Gava dawî dikare piştî %minutes deqeyan were kirin. Wê demê vê rûpelê dîsa bar bikin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Tu nermalava din li vê danegehê nanivîse, an jî ew guhertoyek e ku zimanên ji %max cihan zêdetir nas dike an tomarkirinê red dike. Cache ya wê hatiye paqijkirin.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential eke din an Platform eke ku van zimanan nas nake, dê dema tomarkirinê wergerên wan winda bike, û li vir ne her yek ji wan dikare were naskirin.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kîjan guherto wan nas dikin</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Tiştek nehate guhertin: pêşî qutiya li ser nermalava din nîşan bikin.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Gavek maye. Ew dikare piştî %minutes deqeyan were kirin.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Dîrok, hejmar û pere çawa bi vî zimanî têne nivîsandin, ji share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Nasname, bê cih</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name nikare were rakirin: tu naveroka weşandî û tu çîn bi vî zimanî tune ne, lê reşnivîs, guhertoyên kevn, rewşên heyberan, navnîşan an etîket hê jî wî bi kar tînin. Pêşî wan wergeran rakin.</translation>
     </message>
 </context>
 <context>
@@ -58853,6 +58985,10 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
         <source>Name in %language_name: input required</source>
         <translation>Nav bi zimanê %language_name: nivîsandin pêwîst e</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ev ziman nikare bibe zimanê sereke, ji bo wê zimanekî din hilbijêrin</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59094,6 +59230,10 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
     <message>
         <source>List</source>
         <translation>Lîste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Zimanê naverokê yê hilbijartî %language êdî tune ye. Yekî din hilbijêrin.</translation>
     </message>
 </context>
 <context>

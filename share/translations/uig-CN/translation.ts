@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count تىل</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ئۇنىڭدىن ئارتۇق تىللارنى بۇ ئورۇنلارنىڭ بىرىنى ئىشلەتمەي قوشقىلى بولىدۇ؛ بوش ئورۇن قالمىغاندا، بۇ ئۆزلۈكىدىن بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ئورۇن</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ئۇنى %max ئورۇننىڭ بىرىنى ئىشلەتمەي قوش</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>مەزمۇن، تىپ، ئوبيېكت ھالەتلىرى ۋە بەلگىلەرنى باشقا تىللارغا ئوخشاشلا بۇ تىلغا تەرجىمە قىلغىلى بولىدۇ، لېكىن ئۇ ھەرگىز ئۇلارنىڭ ئاساسىي تىلى بولمايدۇ. بۇنى كېيىن ئۆزگەرتكىلى بولمايدۇ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) چىقىرىۋېتىلمىدى: %objects ئوبيېكت ۋە %classes تىپنىڭ تېخى ئۇنىڭدا تەرجىمىسى بار.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max ئورۇندىن قالغىنى؛ %extra تىلنىڭ ئورنى يوق</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ھەرگىز ئاساسىي تىل بولمايدۇ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ئورۇنسىز</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>چىقىرىۋەتكىلى بولمايدۇ: ئارگىناللار، كونا نەشرلەر، ئوبيېكت ھالەتلىرى، ئادرېسلار ياكى بەلگىلەر ئۇنى يەنىلا ئىشلىتىۋاتىدۇ.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max دىن ئارتۇق تىل</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>قوزغىتىلدى</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>قوزغىتىلىۋاتىدۇ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>چەكلەندى</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامەلۇم</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>تىللارنى %max ئورۇننىڭ بىرىنى ئىشلەتمەي قوشقىلى بولىدۇ. مەزمۇن باشقا تىللارغا ئوخشاشلا ئۇلارغا تەرجىمە قىلىنىدۇ ۋە ئۇلاردا كۆرسىتىلىدۇ، لېكىن ئۇلار ئوبيېكت ياكى تىپنىڭ ئاساسىي تىلى بولالمايدۇ. ئورنى بار تىللار ئەسلىدىكىدەك قالىدۇ.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>قوزغىتىشقا توسالغۇ بولۇۋاتقانلار:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max ئورۇننى ئۆزى ئوقۇيدىغان كېڭەيتىلمىلەر ۋە تەڭشەكلەر داۋاملىق ئىشلەيدۇ، لېكىن باشقا تىللارنى كۆرمەيدۇ. بۇ بۇيرۇق ئۇلارنىڭ تىزىملىكىنى كۆرسىتىدۇ:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>بۇ %count تىل چىقىرىۋېتىلگەندىن كېيىن ئۇنى چەكلىگىلى بولىدۇ.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>قوزغات</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>چەكلە</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ھېچقانداق تىل قوشۇلمىدى: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) چىقىرىۋېتىلمىدى: ئارگىناللار، كونا نەشرلەر، ئوبيېكت ھالەتلىرى، ئادرېسلار ياكى بەلگىلەر ئۇنى يەنىلا ئىشلىتىۋاتىدۇ.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max ئورۇندىن ئارتۇق تىللار چەكلەندى.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max ئورۇندىن ئارتۇق تىللار قوزغىتىلدى.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ھېچنېمە ئۆزگەرتىلمىدى: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>بۇ سانداندىكى Exponential Platform دا بىر نەچچە مىنۇت كونا جاۋاب بولۇشى مۇمكىن. ئەگەر ئۇ بار بولسا، ئۇنىڭ مۇندەرىجىسىدە غەملىكىنى تازىلاڭ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ئاخىرقى قەدەمنى %minutes مىنۇتتىن كېيىن ئورۇندىغىلى بولىدۇ. شۇ چاغدا بۇ بەتنى قايتا يۈكلەڭ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>باشقا ھېچقانداق يۇمشاق دېتال بۇ ساندانغا يازمايدۇ، ياكى ئۇ %max ئورۇندىن ئارتۇق تىللارنى تونۇيدىغان ياكى ساقلاشنى رەت قىلىدىغان نەشر. ئۇنىڭ غەملىكى تازىلاندى.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>بۇ تىللارنى تونۇمايدىغان باشقا بىر Exponential ياكى Platform ساقلىغاندا ئۇلارنىڭ تەرجىمىلىرىنى يوقىتىپ قويىدۇ، بۇ يەردە ئۇلارنىڭ ھەممىسىنى تونۇغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>قايسى نەشرلەر ئۇلارنى تونۇيدۇ</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ھېچنېمە ئۆزگەرتىلمىدى: ئاۋۋال باشقا يۇمشاق دېتال ھەققىدىكى رامكىنى بەلگىلەڭ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>بىر قەدەم قالدى. ئۇنى %minutes مىنۇتتىن كېيىن ئورۇندىغىلى بولىدۇ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>چېسلا، سان ۋە پۇلنىڭ ئۇنىڭدا قانداق يېزىلىدىغانلىقى، share/locale دىن</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>كىملىك نومۇرى، ئورۇنسىز</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name تىلىنى چىقىرىۋەتكىلى بولمايدۇ: ئۇنىڭدا ئېلان قىلىنغان مەزمۇن ۋە تىپ يوق، لېكىن ئارگىناللار، كونا نەشرلەر، ئوبيېكت ھالەتلىرى، ئادرېسلار ياكى بەلگىلەر ئۇنى يەنىلا ئىشلىتىۋاتىدۇ. ئاۋۋال شۇ تەرجىمىلەرنى چىقىرىۋېتىڭ.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name دىكى ئىسىم: كىرگۈزۈش زۆرۈر</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: بۇ تىل ئاساسىي تىل بولالمايدۇ، ئۇنىڭ ئۈچۈن باشقا بىر تىل تاللاڭ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>تىزىم</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>تاللانغان مەزمۇن تىلى %language ئەمدى مەۋجۇت ئەمەس. باشقا بىر تىل تاللاڭ.</translation>
     </message>
 </context>
 <context>

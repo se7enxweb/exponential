@@ -105,15 +105,15 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
         $GLOBALS['eZContentLanguagePrioritizedLanguages'] = array_map( array( 'eZContentLanguage', 'fetchByLocale' ), $codes );
     }
 
-    /** XL-01 what the installer makes from share/db_schema.dba: an index on a text needs a length on MySQL and no CLOB on Oracle */
-    public function testTheTextOfAnAddressCanBeIndexed()
+    /** XL-01 what the installer makes from share/db_schema.dba: an index on a text needs a length on MySQL, exp_urlalias has none; no CLOB on Oracle */
+    public function testTheTextOfAnAddressOnMySQLAndOracle()
     {
         $schema = eZDbSchema::read( 'share/db_schema.dba', true );
         $schema['schema'] = array_intersect_key( $schema['schema'], array( '_info' => 1, 'exp_urlalias' => 1, 'ezurlalias_ml' => 1 ) );
         $mysql = new eZMysqlSchema( $schema + array( 'instance' => expKernelTableSchema::nullDB() ) );
         $sql = $mysql->generateSchemaFile( $mysql->schema( array( 'format' => 'local' ) ), array( 'table_type' => 'innodb' ) );
         $this->assertMatchesRegularExpression( '/KEY ezurlalias_ml_text \(\s*text\(\s*32\s*\)/', $sql );
-        $this->assertMatchesRegularExpression( '/KEY exp_urlalias_text \(\s*text\(\s*32\s*\)/', $sql );
+        $this->assertStringNotContainsString( 'exp_urlalias_text', $sql );
         $rules = eZINI::instance( 'dbschema.ini' )->group( 'oracle' );
         $this->assertSame( 'longtext;varchar(3000)', $rules['ColumnTypeTranslation']['exp_urlalias.text'] );
     }
@@ -471,7 +471,7 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
             new RecursiveDirectoryIterator( self::root() . '/kernel', FilesystemIterator::SKIP_DOTS ), function ( $file ) { return !$file->isLink(); } ) ), '/\.php$/' );
         foreach ( $files as $file )
         {
-            $path = substr( $file->getPathname(), strlen( self::root() ) + 1 );
+            $path = str_replace( '\\', '/', substr( $file->getPathname(), strlen( self::root() ) + 1 ) );
             if ( $path === 'kernel/classes/ezcontentlanguage.php' )
                 continue;
             $code = '';

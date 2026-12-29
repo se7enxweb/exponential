@@ -9,6 +9,10 @@
  *  WL-02  the event applies to versions in its languages, and to no other
  *  WL-03  an event stored as 2147483647 is listed by exp:language:purge-leftovers and never changed, also when no language
  *         was removed; a language with a code goes on holding an event whose other language was removed
+ *  WL-04  the form of an event with the languages every site has is read without the list of languages, so without a
+ *         database; the others need it for their code
+ *  WL-05  a language that was removed while the form was open is left out; if it was the only one, nothing is saved and it is
+ *         named: the event would apply to all languages, or to those whose bits its id has
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expWorkflowEventLanguagesTest.php
  *
@@ -76,6 +80,55 @@ class expWorkflowEventLanguagesTest extends PHPUnit\Framework\TestCase
     public static function types()
     {
         return array( 'approval' => array( 'eZApproveType', 'event_ezapprove', '' ), 'multiplexer' => array( 'eZMultiplexerType', 'event_ezmultiplexer', '12,90' ) );
+    }
+
+    /** WL-04 */
+    public function testOnlyLanguagesWithACodeNeedTheList()
+    {
+        unset( $GLOBALS['eZContentLanguageList'] );
+        $this->assertSame( array( 1073741830, array() ), expWorkflowEventLanguages::split( array( '2', '4', '1073741824' ) ) );
+        $this->assertArrayNotHasKey( 'eZContentLanguageList', $GLOBALS );
+        $this->assertSame( array( 2, array( 'por-PT' ) ), expWorkflowEventLanguages::split( array( '2', '2147483648' ) ) );
+        $this->assertArrayHasKey( 'eZContentLanguageList', $GLOBALS );
+    }
+
+    /** WL-05 */
+    public function testARemovedLanguageOfTheFormIsNotSaved()
+    {
+        // without a bit, beyond bit 30, and what a form should never send
+        foreach ( array( '1000000005', '8589934592', '3', '0', '-6', 'jpn-JP' ) as $removed )
+        {
+            $this->assertSame( array( 2, array() ), expWorkflowEventLanguages::split( array( '2', $removed ) ), $removed );
+            $this->assertSame( array( 0, array( 'por-PT' ) ), expWorkflowEventLanguages::split( array( $removed, '2147483648' ) ), $removed );
+            try
+            {
+                expWorkflowEventLanguages::split( array( $removed ) );
+                $this->fail( "$removed was taken" );
+            }
+            catch ( RuntimeException $e )
+            {
+                $this->assertStringContainsString( " $removed ", $e->getMessage() );
+            }
+        }
+        $this->assertSame( array( 0, array() ), expWorkflowEventLanguages::split( array() ), 'all languages' );
+    }
+
+    /** WL-05 the stored event stays as it is */
+    #[\PHPUnit\Framework\Attributes\DataProvider('types')]
+    public function testAnEventIsNotChangedForARemovedLanguage( $class, $name, $classes )
+    {
+        $event = $this->stored( new $class(), $this->event( 9, $name, array( 'data_text5' => $classes ) ), array( 4, 2147483648 ) );
+        $before = array( $event->attribute( 'data_int2' ), $event->attribute( 'data_text5' ) );
+        try
+        {
+            $this->stored( new $class(), $event, array( 1000000005 ) );
+            $this->fail( 'it was stored' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->assertStringContainsString( '1000000005', $e->getMessage() );
+        }
+        $this->assertSame( $before, array( $event->attribute( 'data_int2' ), $event->attribute( 'data_text5' ) ) );
     }
 
     /** WL-01, WL-02 */

@@ -4,7 +4,8 @@
  * nor-NO on the place given in a transaction, says "added", waits until the server reports a connection that waits for
  * a lock on ezcontent_language, and commits.
  *
- * Reads one line of JSON from standard input: engine (mysql or postgresql), host, port, user, password, database, id.
+ * Reads one line of JSON from standard input: engine (mysql or postgresql), socket, host, port, user, password, database,
+ * id. Without a socket and a host it stops: the default of this PHP may be another server.
  * Prints "added", then "waited" (another connection waited for the lock) or "nobody waited".
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -13,10 +14,16 @@
  */
 $o = json_decode( (string)fgets( STDIN ), true );
 $mysql = $o['engine'] === 'mysql';
+if ( $o['socket'] === '' && ( $o['host'] === '' || ( $mysql && $o['host'] === 'localhost' ) ) )
+{
+    fwrite( STDERR, "no host and no socket of the database given\n" );
+    exit( 1 );
+}
 $connect = function () use ( $o, $mysql ) {
     if ( $mysql )
-        return new mysqli( $o['host'], $o['user'], $o['password'], $o['database'], (int)$o['port'] ?: 3306 );
-    return pg_connect( "host={$o['host']} port=" . ( (int)$o['port'] ?: 5432 ) . " user={$o['user']} dbname={$o['database']}"
+        return $o['socket'] !== '' ? new mysqli( 'localhost', $o['user'], $o['password'], $o['database'], 0, $o['socket'] )
+                                   : new mysqli( $o['host'], $o['user'], $o['password'], $o['database'], (int)$o['port'] ?: 3306 );
+    return pg_connect( 'host=' . ( $o['host'] !== '' ? $o['host'] : $o['socket'] ) . ' port=' . ( (int)$o['port'] ?: 5432 ) . " user={$o['user']} dbname={$o['database']}"
                        . ( $o['password'] !== '' ? " password={$o['password']}" : '' ), PGSQL_CONNECT_FORCE_NEW );
 };
 $run = function ( $connection, $sql ) use ( $mysql ) {

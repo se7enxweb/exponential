@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>afaanota %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Afaanonni kanaan ol ta'an bakkeewwan kana keessaa tokko malee ida'amuu danda'u; yeroo bakki bilisaa hin jirretti, kun ofumaan ta'a.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Bakka</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Bakkeewwan %max keessaa tokko malee ida'i</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Qabiyyeen, gitoonni, haalawwan wantaa fi mallattooleen jechaa akkuma afaan biraa kamiitti gara afaan kanaatti hiikamuu danda'u, garuu inni gonkumaa afaan ijoo isaanii hin ta'u. Kun booda jijjiiramuu hin danda'u.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) hin baafamne: wantoonni %objects fi gitoonni %classes ammallee isa keessatti hiikkaa qabu.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max keessaa bakkeewwan hafan; afaanota bakka hin qabne: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>gonkumaa afaan ijoo hin ta'u</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>bakka malee</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Baasuun hin danda'amu: wixineen, fooyya'iinsi moofaan, haalawwan wantaa, teessoowwan yookiin mallattooleen jechaa ammas itti fayyadamaa jiru.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Afaanota %max caalan</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Banameera</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Banamaa jira</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Cufameera</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Hin beekamu</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Afaanonni bakkeewwan %max keessaa tokko malee ida'amuu danda'u. Qabiyyeen akkuma afaan biraa kamiitti gara afaanota kanaatti hiikama, isaaniinis agarsiifama, garuu isaan afaan ijoo wantaa yookiin gitaa ta'uu hin danda'an. Afaanonni bakka qaban akkuma jiranitti hafu.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Wantoonni kun banuu ni dhorku:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Dabalatawwanii fi qindaa'inni bakkeewwan %max ofii isaaniitiin dubbisan hojjechuu itti fufu, afaanota biroo garuu hin argan. Ajajni kun isaan tarreessa:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Afaanonni kun %count erga baafamanii booda cufamuu danda'a.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Bani</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Cufi</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Afaan tokko illee hin ida'amne: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) hin baafamne: wixineen, fooyya'iinsi moofaan, haalawwan wantaa, teessoowwan yookiin mallattooleen jechaa ammas itti fayyadamaa jiru.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Afaanonni bakkeewwan %max ol ta'an cufamaniiru.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Afaanonni bakkeewwan %max ol ta'an banamaniiru.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Homtuu hin jijjiiramne: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform kuusaa deetaa kana irra jiru daqiiqaa muraasaaf deebii moofaa qabaachuu danda'a. Yoo jiraate, kuusaa yeroo isaa kuusaa faayilii isaa keessatti qulqulleessaa:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Tarkaanfiin dhumaa daqiiqaa %minutes booda hojjetamuu danda'a. Yeroo sana fuula kana irra deebi'aatii fe'aa.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Sooftiweeriin biraa kuusaa deetaa kana irratti hin barreessu, yookiin fooyya'iinsa afaanota bakkeewwan %max ol ta'an beeku yookiin olkaa'uu didu dha. Kuusaan yeroo isaa qulqulleeffameera.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential biraa yookiin Platform afaanota kana hin beekne yeroo olkaa'u hiikkaawwan isaanii ni dhabsiisa, hundi isaaniis asitti adda baafamuu hin danda'an.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Fooyya'iinsota afaanota kana beekan</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Homtuu hin jijjiiramne: dura saanduqa waa'ee sooftiweerii biraa mallattoo godhaa.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Tarkaanfiin tokko hafeera. Daqiiqaa %minutes booda hojjetamuu danda'a.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Guyyaaleen, lakkoofsonni fi maallaqni akkamitti akka barreeffaman, share/locale irraa</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Lakkoofsa eenyummaa, bakka malee</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name baasuun hin danda'amu: qabiyyeen maxxanfames gitnis afaan kanaan hin jiru, garuu wixineen, fooyya'iinsi moofaan, haalawwan wantaa, teessoowwan yookiin mallattooleen jechaa ammas itti fayyadamaa jiru. Dura hiikkaawwan sana baasaa.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Maqaa %language_name keessatti: galteen barbaachisa</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: afaan kun afaan ijoo ta'uu hin danda'u, kan biraa filadhaa</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>List</source>
         <translation>Tarree</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Afaan qabiyyee filatame %language amma hin jiru. Kan biraa filadhaa.</translation>
     </message>
 </context>
 <context>

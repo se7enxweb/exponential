@@ -2592,7 +2592,6 @@ ALTER TABLE exp_urlalias ADD CONSTRAINT PK_EXP_URLALIAS PRIMARY KEY (parent, tex
 CREATE INDEX exp_urlalias_action ON exp_urlalias (action, is_original);
 CREATE INDEX exp_urlalias_id ON exp_urlalias (id);
 CREATE INDEX exp_urlalias_lang ON exp_urlalias (language_id);
-CREATE INDEX exp_urlalias_text ON exp_urlalias (text, id, link);
 
 CREATE TABLE exp_encryption_key (
   algorithm VARCHAR(48 CODEUNITS32) DEFAULT '' NOT NULL,

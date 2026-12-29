@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%countটি ভাষা</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>এগুলোর বাইরের ভাষা এই জায়গাগুলোর কোনোটি ছাড়াই যোগ করা যায়; কোনো জায়গা খালি না থাকলে তা নিজে থেকেই হয়।</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>জায়গা</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max টি জায়গার কোনোটি ছাড়াই এটি যোগ করুন</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>বিষয়বস্তু, ক্লাস, অবজেক্টের অবস্থা ও ট্যাগ অন্য যেকোনো ভাষার মতোই এতে অনুবাদ করা যায়, কিন্তু এটি কখনোই সেগুলোর মূল ভাষা হয় না। এটি পরে পরিবর্তন করা যায় না।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) অপসারণ করা হয়নি: %objectsটি অবজেক্ট এবং %classesটি ক্লাসে এখনও এই ভাষায় অনুবাদ আছে।</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max টির মধ্যে অবশিষ্ট জায়গা; %extra টি ভাষার কোনো জায়গা নেই</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>কখনোই মূল ভাষা হিসেবে নয়</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>জায়গা ছাড়া</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>অপসারণ করা যায় না: খসড়া, পুরোনো সংস্করণ, অবজেক্টের অবস্থা, ঠিকানা বা ট্যাগ এখনও এটি ব্যবহার করে।</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max টির বেশি ভাষা</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>চালু করা আছে</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>চালু করা হচ্ছে</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>বন্ধ করা আছে</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>অজানা</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max টি জায়গার কোনোটি ছাড়াই ভাষা যোগ করা যায়। অন্য যেকোনো ভাষার মতোই বিষয়বস্তু সেগুলোতে অনুবাদ করা হয় ও দেখানো হয়, কিন্তু সেগুলো কোনো অবজেক্ট বা ক্লাসের মূল ভাষা হতে পারে না। যেসব ভাষার জায়গা আছে সেগুলো যেমন আছে তেমনই থাকে।</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>চালু করার পথে এগুলো বাধা:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>যেসব এক্সটেনশন ও সেটিংস নিজেরাই %max টি জায়গা পড়ে, সেগুলো কাজ করতে থাকে এবং অন্য ভাষাগুলো দেখতে পায় না। এই কমান্ড সেগুলোর তালিকা দেখায়:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>এই %count টি ভাষা অপসারণ করা হলে এটি বন্ধ করা যাবে।</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>চালু করুন</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>বন্ধ করুন</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>কোনো ভাষা যোগ করা হয়নি: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) অপসারণ করা হয়নি: খসড়া, পুরোনো সংস্করণ, অবজেক্টের অবস্থা, ঠিকানা বা ট্যাগ এখনও এটি ব্যবহার করে।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max টি জায়গার বাইরের ভাষা বন্ধ করা হয়েছে।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max টি জায়গার বাইরের ভাষা চালু করা হয়েছে।</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>কিছুই পরিবর্তন করা হয়নি: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>এই ডেটাবেসে কোনো Exponential Platform থাকলে তাতে কয়েক মিনিট পুরোনো উত্তরটি থাকতে পারে। যদি এমন একটি থাকে, তার ডিরেক্টরিতে গিয়ে তার ক্যাশে পরিষ্কার করুন:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>শেষ ধাপটি %minutes মিনিট পরে করা যাবে। তখন এই পৃষ্ঠাটি আবার লোড করুন।</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>অন্য কোনো সফটওয়্যার এই ডেটাবেসে লেখে না, অথবা সেটি এমন একটি সংস্করণ যা %max টি জায়গার বাইরের ভাষা চেনে বা সংরক্ষণ করতে অস্বীকার করে। সেটির ক্যাশে পরিষ্কার করা হয়েছে।</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>অন্য কোনো Exponential বা Platform এই ভাষাগুলো না চিনলে সংরক্ষণ করার সময় এগুলোর অনুবাদ হারিয়ে ফেলবে, এবং এখানে তার প্রত্যেকটি শনাক্ত করা যায় না।</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>কোন সংস্করণগুলো এগুলো চেনে</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>কিছুই পরিবর্তন করা হয়নি: প্রথমে অন্য সফটওয়্যার সম্পর্কিত চেকবক্সে টিক দিন।</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>আর একটি ধাপ বাকি। এটি %minutes মিনিট পরে করা যাবে।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>এতে তারিখ, সংখ্যা ও অর্থ কীভাবে লেখা হয়, share/locale থেকে</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>জায়গা ছাড়া, ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name অপসারণ করা যায় না: এতে কোনো প্রকাশিত বিষয়বস্তু বা ক্লাস নেই, কিন্তু খসড়া, পুরোনো সংস্করণ, অবজেক্টের অবস্থা, ঠিকানা বা ট্যাগ এখনও এটি ব্যবহার করে। প্রথমে সেই অনুবাদগুলো অপসারণ করুন।</translation>
     </message>
 </context>
 <context>
@@ -58853,6 +58985,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name ভাষায় নাম: ইনপুট প্রয়োজন</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: এই ভাষাটি মূল ভাষা হতে পারে না, এর জন্য অন্য একটি ভাষা বেছে নিন</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59094,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>তালিকা</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>বেছে নেওয়া কনটেন্টের ভাষা %language আর নেই। অন্য একটি বেছে নিন।</translation>
     </message>
 </context>
 <context>

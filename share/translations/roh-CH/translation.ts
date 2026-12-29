@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count linguas</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ulteriuras linguas pon vegnir agiuntadas senza in da quests plazs; sche nagin plaz n'è liber, capita quai da sasez.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Plaz</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Agiuntar ella senza in dals %max plazs</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Cuntegn, classas, stadis d'objects ed etichettas pon vegnir translatads en questa lingua sco en mintga autra, ma ella n'è mai lur lingua principala. Quai na po betg vegnir midà pli tard.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) n'è betg vegnida allontanada: %objects objects e %classes classas han anc ina translaziun en ella.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Plazs libers da %max; %extra linguas n'han nagin plaz</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>mai sco lingua principala</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>senza plaz</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Na po betg vegnir allontanada: sbozs, versiuns veglias, stadis d'objects, adressas u etichettas utiliseschan anc questa lingua.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Dapli che %max linguas</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Activà</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Vegn activà</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Deactivà</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nunenconuschent</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Linguas pon vegnir agiuntadas senza in dals %max plazs. Cuntegn vegn translatà e mussà en quellas sco en mintga autra lingua, ma ellas na pon betg esser la lingua principala d'in object u d'ina classa. Linguas cun in plaz restan sco quai ch'ellas èn.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Quai impedescha l'activaziun:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Extensiuns e parameters che legian sezs ils %max plazs funcziunan vinavant e na vesan betg las autras linguas. Quest cumond als glistescha:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Quai po vegnir deactivà uschespert che questas %count linguas èn allontanadas.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Deactivar</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Nagina lingua n'è vegnida agiuntada: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) n'è betg vegnida allontanada: sbozs, versiuns veglias, stadis d'objects, adressas u etichettas utiliseschan anc questa lingua.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Linguas sur ils %max plazs ora èn deactivadas.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Linguas sur ils %max plazs ora èn activadas.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>I n'è vegnì midà nagut: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Ina Exponential Platform sin questa banca da datas po anc avair la resposta veglia durant intginas minutas. Sch'i dat ina, svidai sia memoria intermediara en ses ordinatur:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>L'ultim pass po vegnir fatg en %minutes minutas. Chargiai lura questa pagina danovamain.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nagina autra software na scriva en questa banca da datas, u i sa tracta d'ina versiun ch'enconuscha linguas sur ils %max plazs ora u che refusa da memorisar. Sia memoria intermediara è vegnida svidada.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>In'autra Exponential u ina Platform che n'enconuscha betg questas linguas perdess lur translaziuns cun memorisar, e betg mintgina po vegnir enconuschida qua.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Tge versiuns che las enconuschan</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>I n'è vegnì midà nagut: marcai l'emprim la chascha davart l'autra software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>In pass manca anc. El po vegnir fatg en %minutes minutas.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Co che datas, numers e daners vegnan scrits en ella, or da share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, senza plaz</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name na po betg vegnir allontanada: nagin cuntegn publitgà e nagina classa n'è en questa lingua, ma sbozs, versiuns veglias, stadis d'objects, adressas u etichettas l'utiliseschan anc. Allontanai l'emprim questas translaziuns.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Num en %language_name: endataziun obligatorica</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: questa lingua na po betg esser la lingua principala, tschernai in'autra per quai</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>List</source>
         <translation>Glista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>La lingua da cuntegn tschernida %language n'exista betg pli. Tschernai in'autra.</translation>
     </message>
 </context>
 <context>

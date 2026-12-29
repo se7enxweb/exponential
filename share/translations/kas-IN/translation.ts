@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count زَبان</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>یِمَو کھۄتہٕ زیادہ زَبان ہیکَن یِتھِ جایہِ ورٲے شامِل کرنہٕ یِتھ؛ ییٚلہِ نہٕ کانٛہہ جاے خالی آسہِ، تیٚلہِ چھُ یہِ پانَے گژھان۔</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>جاے</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>یہِ %max جایَو منٛزٕ کُنہِ ورٲے شامِل کٔرِو</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>مَواد، کلاس، آبجیکٹ حالَت تہٕ ٹیگ ہیکَن اَتھ منز کُنہِ تہِ بییہِ زَبانہِ ہٕنٛدۍ پٲٹھۍ ترجمہ کرنہٕ یِتھ، مگر یہِ چھنہٕ زانٛہہ تِہٕنٛز مَرکٔزی زَبان آسان۔ یہِ ہیکہِ نہٕ پَتہٕ بَدلاونہٕ یِتھ۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ہٹاونہٕ آو نہ: %objects آبجیکٹن تہٕ %classes کلاسن چھُ اَجی تام اَمِ منز ترجمہ۔</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max منٛزٕ باقی جایہِ؛ %extra زَبانَن چھنہٕ کانٛہہ جاے</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>مَرکٔزی زَبان طور زانٛہہ نہٕ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>جایہِ ورٲے</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ہیکہِ نہٕ ہٹاونہٕ یِتھ: مَسوٗدہٕ، پرٲنۍ ؤرژَن، آبجیکٹ حالَت، پَتہٕ یا ٹیگ چھِ وُنہِ تہِ یہِ استعمال کران۔</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max کھۄتہٕ زیادہ زَبان</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>چالوٗ کرنہٕ آمُت</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>چالوٗ کرنہٕ یِوان</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>بَنٛد کرنہٕ آمُت</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامعلوم</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>زَبان ہیکَن %max جایَو منٛزٕ کُنہِ ورٲے شامِل کرنہٕ یِتھ۔ مَواد چھُ تِمَن منز کُنہِ تہِ بییہِ زَبانہِ ہٕنٛدۍ پٲٹھۍ ترجمہ کرنہٕ تہٕ ہاونہٕ یِوان، مگر تِم ہیکَن نہٕ کُنہِ آبجیکٹٕچ یا کلاسٕچ مَرکٔزی زَبان بٔنِتھ۔ جاے واجِنہِ زَبان چھِ تِتھَے پٲٹھۍ روزان یِتھہٕ پٲٹھۍ چھِ۔</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>چالوٗ کرنَس منز چھِ یِم رُکاوَٹہٕ:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>یِم ایکسٹینشَن تہٕ ترتیبات %max جایہِ پانہٕ پَران چھِ، تِم چھِ کٲم کران روزان تہٕ بییہِ زَبان چھِنہٕ وُچھان۔ یہِ کَمانڈ چھُ تِہٕنٛز فِہرِسٹ ہاوان:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>یِم %count زَبان ہٹاونہٕ پَتہٕ ہیکہِ یہِ بَنٛد کرنہٕ یِتھ۔</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>چالوٗ کٔرِو</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>بَنٛد کٔرِو</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>کانٛہہ زَبان شامِل کرنہٕ آو نہ: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ہٹاونہٕ آو نہ: مَسوٗدہٕ، پرٲنۍ ؤرژَن، آبجیکٹ حالَت، پَتہٕ یا ٹیگ چھِ وُنہِ تہِ یہِ استعمال کران۔</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max جایَو کھۄتہٕ زیادہ زَبانَن ہٕنٛز سَہوٗلِیَت چھیہ بَنٛد۔</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max جایَو کھۄتہٕ زیادہ زَبانَن ہٕنٛز سَہوٗلِیَت چھیہ چالوٗ۔</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>کٔنہِ چھُنہٕ بَدلاونہٕ آمُت: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>یَتھ ڈیٹا بیسَس پیٹھ ہیکہِ کُنہِ Exponential Platform نِش کینٛژَن مِنٹَن تام پرٛون جَواب ٲسِتھ۔ اَگر تیُتھ کانٛہہ چھُ، تَمہِ کِس فولڈَرَس منز تَمیُک کیش صاف کٔرِو:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ٲخری قَدَم ہیکہِ %minutes مِنٹَو پَتہٕ کرنہٕ یِتھ۔ تیٚلہِ کٔرِو یہِ صَفحہ دوبارہ لوڈ۔</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>بییہِ کانٛہہ سافٹ ویر چھُنہٕ یَتھ ڈیٹا بیسَس منز لیکھان، یا چھُ سُہ تیُتھ ؤرژَن یُس %max جایَو کھۄتہٕ زیادہ زَبان زانان چھُ یا محفوظ کرنہٕ نِش اِنکار کران چھُ۔ تَمیُک کیش چھُ صاف کرنہٕ آمُت۔</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>بییہِ کانٛہہ Exponential یا Platform یُس یِم زَبان چھُنہٕ زانان، راوراوِ محفوظ کرنہٕ وِزِ تِہٕنٛدۍ ترجمہ، تہٕ تیُتھ پرٛتھ اکھ ہیکہِ نہٕ یێتہِ پَرزناونہٕ یِتھ۔</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>کَم ؤرژَن چھِ یِم زَبان زانان</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>کٔنہِ چھُنہٕ بَدلاونہٕ آمُت: گۄڈنیک بییہِ سافٹ ویرٕ مُتلِق باکسَس پیٹھ نِشان لایِو۔</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>اکھ قَدَم چھُ باقی۔ یہِ ہیکہِ %minutes مِنٹَو پَتہٕ کرنہٕ یِتھ۔</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>اَمِ منز کتھ تٲریٖخ، عدد تہٕ رَقم چھِ لیکھنہٕ یِوان، share/locale پیٹھ</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID، جایہِ ورٲے</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ہیکہِ نہٕ ہٹاونہٕ یِتھ: اَتھ منز چھُنہٕ کانٛہہ شایع کرنہٕ آمُت مَواد تہٕ نہٕ کانٛہہ کلاس، مگر مَسوٗدہٕ، پرٲنۍ ؤرژَن، آبجیکٹ حالَت، پَتہٕ یا ٹیگ چھِ وُنہِ تہِ یہِ استعمال کران۔ گۄڈنیک تِم ترجمہ ہٹٲوِو۔</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name منز ناو: اِندراج چھُ لازِمی</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: یہِ زَبان ہیکہِ نہٕ مَرکٔزی زَبان بٔنِتھ، اَمہِ خاطرٕ ژُنِو بییہِ کانٛہہ زَبان</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>فِہرِسٹ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ژُنٛمٕژ مَواد زَبان %language چھنہٕ وُنۍ مَوجوٗد۔ بییہِ کانٛہہ ژُنِو۔</translation>
     </message>
 </context>
 <context>

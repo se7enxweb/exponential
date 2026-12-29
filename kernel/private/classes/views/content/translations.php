@@ -201,7 +201,7 @@ class Translations extends \Exponential\Runnable\ModuleView
 
         foreach ( array( 'ExtraEnable', 'ExtraCleared', 'ExtraDisable' ) as $extraAction )
             if ( $Module->isCurrentAction( $extraAction ) )
-                $feedback[] = self::switchExtra( $extraAction );
+                $feedback[] = self::switchExtra( $extraAction, $Module->hasActionParameter( 'Confirmed' ) && (bool) $Module->actionParameter( 'Confirmed' ) );
 
         $defaultLocale = (string) \eZINI::instance()->variable( 'RegionalSettings', 'ContentObjectLocale' );
         $interfaceLocale = (string) \eZLocale::instance()->localeCode();
@@ -315,10 +315,11 @@ class Translations extends \Exponential\Runnable\ModuleView
     /**
      * Switches the languages beyond the 62nd on or off, as ./console exp:language:extra does.
      *
-     * @param string $action ExtraEnable, ExtraCleared (the cache of the Platform is cleared) or ExtraDisable
+     * @param string $action ExtraEnable, ExtraCleared (the second step) or ExtraDisable
+     * @param bool $confirmed with ExtraCleared: whether the box for the other software on the database is ticked
      * @return array what to show: 'ok' and 'message'
      */
-    public static function switchExtra( $action )
+    public static function switchExtra( $action, $confirmed = false )
     {
         try
         {
@@ -327,10 +328,12 @@ class Translations extends \Exponential\Runnable\ModuleView
                 \expExtraLanguageSwitch::disable();
                 $message = \ezpI18n::tr( self::I18N, 'Languages beyond the %max places are switched off.', null, array( '%max' => \eZContentLanguage::maxCount() ) );
             }
-            else if ( \expExtraLanguageSwitch::enable( $action === 'ExtraCleared' ) === \expExtraLanguageState::ENABLED )
+            else if ( \expExtraLanguageSwitch::enable( false, $action === 'ExtraCleared' && $confirmed ) === \expExtraLanguageState::ENABLED )
                 $message = \ezpI18n::tr( self::I18N, 'Languages beyond the %max places are switched on.', null, array( '%max' => \eZContentLanguage::maxCount() ) );
+            else if ( $action === 'ExtraCleared' )
+                return array( 'ok' => false, 'message' => \ezpI18n::tr( self::I18N, 'Nothing was changed: tick the box about the other software first.' ) );
             else
-                $message = \ezpI18n::tr( self::I18N, 'One step is left: clear the cache of the Platform, then confirm it below.' );
+                $message = \ezpI18n::tr( self::I18N, 'One step is left. It can be done in %minutes minutes.', null, array( '%minutes' => (int)ceil( \expExtraLanguageSwitch::secondsLeft() / 60 ) ) );
             return array( 'ok' => true, 'message' => $message );
         }
         catch ( \RuntimeException $e )
@@ -342,7 +345,8 @@ class Translations extends \Exponential\Runnable\ModuleView
     /**
      * The state of the languages beyond the 62nd, for the page.
      *
-     * @return array 'state' ('', 'pending', 'enabled', or 'unknown' when it cannot be read), 'obstacles' (string[]), 'count' of these languages
+     * @return array 'state' ('', 'pending', 'enabled', or 'unknown' when it cannot be read), 'obstacles' (string[]), 'count' of these languages,
+     *               'minutes' until the second step, 'platform' whether one is noted in the database
      */
     public static function extraSwitch()
     {
@@ -350,11 +354,12 @@ class Translations extends \Exponential\Runnable\ModuleView
         {
             $state = \expExtraLanguageState::read();
             return array( 'state' => $state, 'obstacles' => $state === \expExtraLanguageState::ENABLED ? array() : \expExtraLanguageSwitch::obstacles(),
-                          'count' => $state === '' ? 0 : count( \expExtraLanguage::fetchAll() ) );
+                          'count' => $state === '' ? 0 : count( \expExtraLanguage::fetchAll() ),
+                          'minutes' => (int)ceil( \expExtraLanguageSwitch::secondsLeft() / 60 ), 'platform' => \expExtraLanguageSwitch::platformRelease() !== '' );
         }
         catch ( \RuntimeException $e )
         {
-            return array( 'state' => 'unknown', 'obstacles' => array( $e->getMessage() ), 'count' => 0 );
+            return array( 'state' => 'unknown', 'obstacles' => array( $e->getMessage() ), 'count' => 0, 'minutes' => 0, 'platform' => false );
         }
     }
 

@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count nyelv</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ezeken túl további nyelvek is hozzáadhatók ilyen hely nélkül; ha nincs szabad hely, ez magától így történik.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Hely</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Hozzáadás a(z) %max hely egyikének használata nélkül</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>A tartalom, az osztályok, az objektumállapotok és a címkék ugyanúgy lefordíthatók rá, mint bármely más nyelvre, de soha nem lehet a fő nyelvük. Ez később nem módosítható.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) nem lett eltávolítva: %objects objektumnak és %classes osztálynak még van ezen a nyelven fordítása.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Szabad helyek a(z) %max helyből; hely nélküli nyelvek: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>soha nem fő nyelv</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>hely nélkül</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nem távolítható el: piszkozatok, régi verziók, objektumállapotok, címek vagy címkék még használják.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Több mint %max nyelv</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Bekapcsolva</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Bekapcsolás folyamatban</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Kikapcsolva</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ismeretlen</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Nyelvek a(z) %max hely egyikének használata nélkül is hozzáadhatók. A tartalom ugyanúgy lefordítható rájuk és megjeleníthető rajtuk, mint bármely más nyelven, de nem lehetnek egy objektum vagy osztály fő nyelve. A hellyel rendelkező nyelvek változatlanok maradnak.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>A bekapcsolás akadályai:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Azok a bővítmények és beállítások, amelyek maguk olvassák a(z) %max helyet, továbbra is működnek, de a többi nyelvet nem látják. Ez a parancs felsorolja őket:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Akkor kapcsolható ki, ha ez a(z) %count nyelv el lett távolítva.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Bekapcsolás</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Kikapcsolás</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Egyetlen nyelv sem lett hozzáadva: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) nem lett eltávolítva: piszkozatok, régi verziók, objektumállapotok, címek vagy címkék még használják.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>A(z) %max helyen túli nyelvek ki vannak kapcsolva.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>A(z) %max helyen túli nyelvek be vannak kapcsolva.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Semmi sem változott: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Az ezt az adatbázist használó Exponential Platform még néhány percig a régi választ tárolhatja. Ha van ilyen, ürítse a gyorsítótárát a saját könyvtárában:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Az utolsó lépés %minutes perc múlva végezhető el. Akkor töltse be újra ezt az oldalt.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Más szoftver nem ír ebbe az adatbázisba, vagy olyan verzió, amely ismeri a(z) %max helyen túli nyelveket, vagy megtagadja a mentést. A gyorsítótára ürítve lett.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Egy másik Exponential vagy egy Platform, amely nem ismeri ezeket a nyelveket, mentéskor elveszítené a fordításaikat, és itt nem mindegyik ismerhető fel.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Mely verziók ismerik őket</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Semmi sem változott: először jelölje be a másik szoftverre vonatkozó négyzetet.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Egy lépés van hátra. %minutes perc múlva végezhető el.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>A dátumok, számok és pénzösszegek írásmódja ezen a nyelven, a share/locale könyvtárból</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Azonosító, hely nélkül</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name nem távolítható el: nincs rajta közzétett tartalom és osztály, de piszkozatok, régi verziók, objektumállapotok, címek vagy címkék még használják. Először távolítsa el ezeket a fordításokat.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Név (%language_name): kötelező megadni</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ez a nyelv nem lehet fő nyelv, válasszon helyette másikat</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
     <message>
         <source>List</source>
         <translation>Lista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>A kiválasztott tartalomnyelv (%language) már nem létezik. Válasszon másikat.</translation>
     </message>
 </context>
 <context>

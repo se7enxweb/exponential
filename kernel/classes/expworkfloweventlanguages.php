@@ -29,25 +29,39 @@ class expWorkflowEventLanguages
     const CUT_OFF = 2147483647;
 
     /**
-     * The languages chosen in a form, as the event stores them.
+     * The languages chosen in a form, as the event stores them. One that was removed while the form was open is left out.
      *
-     * @param array $languageIDs
-     * @throws RuntimeException when the languages cannot be read: one that is missing would be lost from the event
+     * @param array $languageIDs none for all languages
+     * @throws RuntimeException when the languages cannot be read: one that is missing would be lost from the event; and when
+     *                          none of the chosen ones exists: an event without languages applies to all of them
      * @return array the mask and the codes
      */
     public static function split( array $languageIDs )
     {
-        eZContentLanguage::requireCompleteList();
         $mask = 0;
         $codes = array();
-        foreach ( $languageIDs as $languageID )
+        $unknown = array();
+        foreach ( $languageIDs as $chosen )
         {
-            $language = eZContentLanguage::fetch( (int)$languageID );
-            if ( $language && ( $language->isExtra() || (int)$languageID > self::HIGHEST_MASK_ID ) )
-                $codes[] = $language->attribute( 'locale' );
+            $languageID = (int)$chosen;
+            // the others are in the mask by their id, whatever the database says
+            if ( $languageID > self::HIGHEST_MASK_ID || expExtraLanguage::isExtraID( $languageID ) )
+            {
+                eZContentLanguage::requireCompleteList();
+                $language = eZContentLanguage::fetch( $languageID );
+                if ( $language )
+                    $codes[] = $language->attribute( 'locale' );
+                else
+                    $unknown[] = $chosen;
+            }
+            // anything but a single bit from 2 on would be other languages in the mask
+            else if ( $languageID >= 2 && ( $languageID & ( $languageID - 1 ) ) === 0 )
+                $mask |= $languageID;
             else
-                $mask |= (int)$languageID;
+                $unknown[] = $chosen;
         }
+        if ( $unknown && !$mask && !$codes )
+            throw new RuntimeException( ezpI18n::tr( 'kernel/workflow', 'The chosen content language %language does not exist any more. Choose another one.', null, array( '%language' => implode( ', ', $unknown ) ) ) );
         return array( $mask, $codes );
     }
 

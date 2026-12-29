@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count dil</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Olardan artyk dilleri bu orunlaryň birini almazdan goşup bolýar; boş orun galmasa, bu öz-özünden bolýar.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Orun</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Dili %max orundan birini almazdan goş</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Mazmuny, klaslary, obýekt ýagdaýlaryny we tegleri bu dile beýleki diller ýaly terjime edip bolýar, ýöne ol hiç haçan olaryň esasy dili bolmaýar. Muny soň üýtgedip bolmaýar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) aýyrylmady: %objects obýekt we %classes klasyň entek onda terjimesi bar.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max orundan galany; %extra diliň orny ýok</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>hiç haçan esasy dil bolmaýar</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>orny ýok</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Aýryp bolmaýar: ony garalamalar, köne wersiýalar, obýekt ýagdaýlary, salgylar ýa-da tegler henizem ulanýar.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max dilden köp</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Işjeňleşdirildi</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Işjeňleşdirilýär</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Öçürildi</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Näbelli</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Dilleri %max orundan birini almazdan goşup bolýar. Mazmun beýleki dillerdäki ýaly olara terjime edilýär we olarda görkezilýär, ýöne olar obýektiň ýa-da klasyň esasy dili bolup bilmeýär. Orny bar bolan diller öňküligine galýar.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Işjeňleşdirmäge şular päsgel berýär:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max orny özleri okaýan giňeltmeler we sazlamalar işlemegini dowam edýär, ýöne beýleki dilleri görmeýär. Bu buýruk olaryň sanawyny görkezýär:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Bu %count dil aýrylandan soň, ony öçürip bolýar.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Işjeňleşdir</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Öçür</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Hiç bir dil goşulmady: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) aýrylmady: ony garalamalar, köne wersiýalar, obýekt ýagdaýlary, salgylar ýa-da tegler henizem ulanýar.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max orundan artyk diller öçürilen.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max orundan artyk diller işjeňleşdirilen.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Hiç zat üýtgedilmedi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Bu maglumatlar binýadyndaky Exponential Platform birnäçe minutlap köne jogaby saklap biler. Ol bar bolsa, onuň katalogynda keşini arassalaň:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Soňky ädimi %minutes minutdan soň ýerine ýetirip bolýar. Şonda bu sahypany gaýtadan ýükläň.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Bu maglumatlar binýadyna başga hiç bir programma üpjünçiligi ýazmaýar ýa-da ol %max orundan artyk dilleri bilýän ýa bolmasa ýatda saklamakdan ýüz öwürýän wersiýadyr. Onuň keşi arassalandy.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Bu dilleri bilmeýän başga Exponential ýa-da Platform ýatda saklanda olaryň terjimelerini ýitirer we şeýleleriň hemmesini bu ýerde tanap bolmaýar.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Bu dilleri haýsy wersiýalar bilýär</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Hiç zat üýtgedilmedi: ilki bilen beýleki programma üpjünçiligi baradaky gutyjygy belläň.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Bir ädim galdy. Ony %minutes minutdan soň ýerine ýetirip bolýar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Onda sene, san we pul nähili ýazylýar, share/locale bukjasyndan</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, orny ýok</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name dilini aýryp bolmaýar: onda neşir edilen mazmun-da, klas-da ýok, ýöne ony garalamalar, köne wersiýalar, obýekt ýagdaýlary, salgylar ýa-da tegler henizem ulanýar. Ilki bilen şol terjimeleri aýyryň.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
         <source>Name in %language_name: input required</source>
         <translation>%language_name dilindäki at: giriziş talap edilýär</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: bu dil esasy dil bolup bilmeýär, esasy dil üçin başgasyny saýlaň</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
     <message>
         <source>List</source>
         <translation>Sanaw</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Saýlanan mazmun dili %language indi ýok. Başgasyny saýlaň.</translation>
     </message>
 </context>
 <context>

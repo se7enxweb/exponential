@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count ژبې</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>له دې ډېرې ژبې له دغو ځایونو پرته زیاتېدای شي؛ کله چې هېڅ ځای خالي نه وي، دا پخپله کېږي.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ځای</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>د %max ځایونو له یوه پرته یې زیاتول</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>منځپانګه، کلاسونه، د څیزونو حالتونه او ټګونه د هرې بلې ژبې په څېر ورته ژباړل کېدای شي، خو دا هېڅکله د هغو اصلي ژبه نه وي. دا وروسته نه شي بدلېدای.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) لرې نه شوه: %objects څیزونه او %classes کلاسونه لا هم پکې ژباړه لري.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>له %max څخه پاتې ځایونه؛ %extra ژبې ځای نه لري</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>هېڅکله د اصلي ژبې په توګه نه</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>له ځای پرته</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>نه شي لرې کېدای: مسودې، زړې نسخې، د څیزونو حالتونه، پتې یا ټګونه یې لا هم کاروي.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>له %max څخه ډېرې ژبې</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>فعال شوی</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>فعالېږي</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>غیرفعال شوی</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامعلوم</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ژبې د %max ځایونو له یوه پرته زیاتېدای شي. منځپانګه ورته ژباړل کېږي او د هرې بلې ژبې په څېر پکې ښودل کېږي، خو دا ژبې د کوم څیز یا کلاس اصلي ژبه نه شي کېدای. هغه ژبې چې ځای لري، هماغسې پاتې کېږي.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>دا د فعالولو خنډونه دي:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>هغه غځونې او امستنې چې %max ځایونه پخپله لولي، کار ته دوام ورکوي او نورې ژبې نه ویني. دغه کمانډ یې لېست ښيي:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>کله چې دغه %count ژبې لرې شي، غیرفعالېدای شي.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>فعالول</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>غیرفعالول</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>هېڅ ژبه زیاته نه شوه: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) لرې نه شوه: مسودې، زړې نسخې، د څیزونو حالتونه، پتې یا ټګونه یې لا هم کاروي.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>له %max ځایونو ډېرې ژبې غیرفعالې شوې دي.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>له %max ځایونو ډېرې ژبې فعالې شوې دي.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>هېڅ شی بدل نه شو: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>پر دې ډېټابېس یو Exponential Platform کېدای شي د څو دقیقو لپاره زوړ ځواب ولري. که داسې یو شته، په خپله ډایرکټرۍ کې یې کش پاک کړئ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>وروستی ګام %minutes دقیقې وروسته ترسره کېدای شي. هغه وخت دغه پاڼه بیا پرانیزئ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>هېڅ بل ساوتری پر دې ډېټابېس لیکل نه کوي، یا داسې نسخه ده چې له %max ځایونو ډېرې ژبې پېژني یا له خوندي کولو ډډه کوي. کش یې پاک شوی دی.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>بل Exponential یا داسې Platform چې دغه ژبې نه پېژني، د خوندي کولو پر مهال به یې ژباړې له لاسه ورکړي، او دلته هر یو نه شي پېژندل کېدای.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>کومې نسخې یې پېژني</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>هېڅ شی بدل نه شو: لومړی د نورو ساوتریو په اړه بکس په نښه کړئ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>یو ګام پاتې دی. %minutes دقیقې وروسته ترسره کېدای شي.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>نېټې، شمېرې او پیسې پکې څنګه لیکل کېږي، له share/locale څخه</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>پېژند، له ځای پرته</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name نه شي لرې کېدای: هېڅ خپره شوې منځپانګه او هېڅ کلاس پکې نشته، خو مسودې، زړې نسخې، د څیزونو حالتونه، پتې یا ټګونه یې لا هم کاروي. لومړی هغه ژباړې لرې کړئ.</translation>
     </message>
 </context>
 <context>
@@ -58853,6 +58985,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>په %language_name کې نوم: ولیکل یې اړین دي</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: دغه ژبه اصلي ژبه نه شي کېدای، د دې لپاره بله ژبه وټاکئ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59094,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>لېست</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>د منځپانګې ټاکل شوې ژبه %language نور شتون نه لري. بله ژبه وټاکئ.</translation>
     </message>
 </context>
 <context>

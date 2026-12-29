@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ngôn ngữ</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Có thể thêm các ngôn ngữ vượt quá số đó mà không cần một trong các chỗ này; khi không còn chỗ trống, việc đó tự động diễn ra.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Chỗ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Thêm ngôn ngữ này mà không dùng một trong %max chỗ</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Nội dung, lớp, trạng thái đối tượng và thẻ có thể được dịch sang ngôn ngữ này như mọi ngôn ngữ khác, nhưng nó không bao giờ là ngôn ngữ chính của chúng. Sau này không thể thay đổi điều này.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) không được gỡ bỏ: %objects đối tượng và %classes lớp vẫn còn bản dịch bằng ngôn ngữ này.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Số chỗ còn lại trên tổng số %max; %extra ngôn ngữ không có chỗ</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>không bao giờ làm ngôn ngữ chính</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>không có chỗ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Không thể gỡ bỏ: bản nháp, phiên bản cũ, trạng thái đối tượng, địa chỉ hoặc thẻ vẫn đang dùng ngôn ngữ này.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Nhiều hơn %max ngôn ngữ</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Đã bật</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Đang được bật</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Đã tắt</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Không xác định</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Có thể thêm ngôn ngữ mà không cần một trong %max chỗ. Nội dung được dịch sang các ngôn ngữ đó và hiển thị bằng chúng như với mọi ngôn ngữ khác, nhưng chúng không thể là ngôn ngữ chính của một đối tượng hay một lớp. Các ngôn ngữ có chỗ vẫn giữ nguyên như cũ.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Những điều sau đang cản trở việc bật:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Các tiện ích mở rộng và cài đặt tự đọc %max chỗ vẫn tiếp tục hoạt động và không thấy các ngôn ngữ khác. Lệnh này liệt kê chúng:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Có thể tắt tính năng này sau khi %count ngôn ngữ này được gỡ bỏ.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Bật</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Tắt</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Không có ngôn ngữ nào được thêm: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) chưa được gỡ bỏ: bản nháp, phiên bản cũ, trạng thái đối tượng, địa chỉ hoặc thẻ vẫn đang dùng ngôn ngữ này.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Các ngôn ngữ vượt quá %max chỗ đã được tắt.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Các ngôn ngữ vượt quá %max chỗ đã được bật.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Không có gì được thay đổi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Một Exponential Platform trên cơ sở dữ liệu này có thể còn giữ câu trả lời cũ trong vài phút. Nếu có, hãy xóa bộ nhớ đệm của nó trong thư mục của nó:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Có thể thực hiện bước cuối cùng sau %minutes phút nữa. Khi đó hãy tải lại trang này.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Không có phần mềm nào khác ghi vào cơ sở dữ liệu này, hoặc đó là phiên bản biết các ngôn ngữ vượt quá %max chỗ hoặc từ chối lưu. Bộ nhớ đệm của nó đã được xóa.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Một Exponential khác hoặc một Platform không biết các ngôn ngữ này sẽ làm mất các bản dịch của chúng khi lưu, và không phải trường hợp nào cũng có thể nhận ra tại đây.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Những phiên bản nào biết các ngôn ngữ này</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Không có gì được thay đổi: trước tiên hãy đánh dấu ô về phần mềm khác.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Còn một bước nữa. Có thể thực hiện bước này sau %minutes phút nữa.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Cách viết ngày, số và tiền tệ trong ngôn ngữ này, từ share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, không có chỗ</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Không thể gỡ bỏ %name: không có nội dung đã xuất bản hay lớp nào bằng ngôn ngữ này, nhưng bản nháp, phiên bản cũ, trạng thái đối tượng, địa chỉ hoặc thẻ vẫn đang dùng nó. Hãy gỡ bỏ các bản dịch đó trước.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
         <source>Name in %language_name: input required</source>
         <translation>Tên bằng %language_name: bắt buộc nhập</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ngôn ngữ này không thể là ngôn ngữ chính, hãy chọn một ngôn ngữ khác</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
     <message>
         <source>List</source>
         <translation>Danh sách</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ngôn ngữ nội dung đã chọn %language không còn tồn tại. Hãy chọn một ngôn ngữ khác.</translation>
     </message>
 </context>
 <context>

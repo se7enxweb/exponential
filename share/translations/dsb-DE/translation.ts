@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Rěcy: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Rěcy pśez toś tu licbu daju se bźez takego městna pśidaś; gaž žedno njejo swobodne, stanjo se to awtomatiski.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Městno</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Bźez jadnogo z %max městnow pśidaś</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Wopśimjeśe, klase, stawy objektow a wobznamjenja daju se do njeje pśełožyś ako do kuždeje drugeje rěcy, ale wóna nigda njejo jich głowna rěc. To njedajo se pózdźej změniś.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) njejo se wótpórała: objekty (%objects) a klase (%classes) maju hyšći pśełožk w njej.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Swobodne městna z %max; rěcy bźez městna: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nigda ako głowna rěc</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>bźez městna</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Njedajo se wótpóraś: nacerjenja, stare wersije, stawy objektow, adrese abo wobznamjenja ju hyšći wužywaju.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Wěcej ako %max rěcow</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Zašaltowane</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Zašaltujo se</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wušaltowane</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Njeznaty</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Rěcy daju se bźez jadnogo z %max městnow pśidaś. Wopśimjeśe pśełožujo se do nich a pokazujo se w nich ako w kuždej drugej rěcy, ale wóne njamógu głowna rěc objekta abo klase byś. Rěcy z městnom wóstanu tak, ako su.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Slědujuce zajźujo zašaltowanjeju:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Rozšyrjenja a nastajenja, kótarež same cytaju %max městnow, źěłaju dalej a njewiźe druge rěcy. Toś ten pśikaz je nalicyjo:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Dajo se wušaltowaś, gaž toś te rěcy su se wótpórali (%count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Zašaltowaś</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Wušaltowaś</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Žedna rěc njejo se pśidała: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Rěc %name (%locale) njejo se wótpórała: nacerjenja, stare wersije, stawy objektow, adrese abo wobznamjenja ju hyšći wužywaju.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Rěcy zwenka %max městnow su wušaltowane.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Rěcy zwenka %max městnow su zašaltowane.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nic njejo se změniło: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform na toś tej datowej bance móžo někotare minuty hyšći stare wótegrono měś. Jolic jaden eksistěrujo, wuprozniśo jogo pufrowak w jogo zarědniku:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Slědny kšac dajo se za %minutes min wuwjasć. Zacytajśo pótom toś ten bok znowego.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Žedna druga softwara njepišo do toś teje datoweje banki, abo jo to wersija, kótaraž rěcy zwenka %max městnow znajo abo składowanje wótpokazujo. Jeje pufrowak jo se wuproznił.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Drugi Exponential abo Platform, kótaryž toś te rěcy njeznajo, by pśi składowanju jich pśełožki zgubił, a nic kuždy dajo se how spóznaś.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kótare wersije je znaju</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nic njejo se změniło: markěrujśo nejpjerwjej kašćik wó drugej softwarje.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Jaden kšac hyšći felujo. Dajo se za %minutes min wuwjasć.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kak se datumy, licby a pjenjeze w njej pišu, z share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, bźez městna</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Rěc %name njedajo se wótpóraś: žedne wózjawjone wopśimjeśe a žedna klasa njejo w njej, ale nacerjenja, stare wersije, stawy objektow, adrese abo wobznamjenja ju hyšći wužywaju. Wótpórajśo nejpjerwjej toś te pśełožki.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Musyśo klasu suka z funkciju wuměnjenja změniś.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Mě w rěcy %language_name: zapódaśe trěbne</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: toś ta rěc njamóžo głowna rěc byś, wubjeŕśo za to drugu</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Musyśo klasu suka z funkciju wuměnjenja změniś.</translation>
     <message>
         <source>List</source>
         <translation>Lisćina</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Wubrana rěc wopśimjeśa %language wěcej njeeksistěrujo. Wubjeŕśo drugu.</translation>
     </message>
 </context>
 <context>

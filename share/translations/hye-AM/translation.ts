@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count լեզու</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Դրանցից ավելի լեզուներ կարելի է ավելացնել առանց այս տեղերից մեկի. երբ ազատ տեղ չկա, դա ինքնաբերաբար է կատարվում։</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Տեղ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ավելացնել առանց %max տեղերից մեկի</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Բովանդակությունը, դասերը, օբյեկտի վիճակները և պիտակները կարելի է թարգմանել այդ լեզվով, ինչպես ցանկացած այլ լեզվով, բայց այն երբեք դրանց հիմնական լեզուն չէ։ Սա հետո հնարավոր չէ փոխել։</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) չհեռացվեց. %objects օբյեկտ և %classes դաս դեռ ունեն թարգմանություն այդ լեզվով։</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Մնացած տեղեր՝ %max տեղից, առանց տեղի լեզուներ՝ %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>երբեք որպես հիմնական լեզու</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>առանց տեղի</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Հնարավոր չէ հեռացնել. սևագրերը, հին տարբերակները, օբյեկտի վիճակները, հասցեները կամ պիտակները դեռ օգտագործում են այն։</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Ավելի քան %max լեզու</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Միացված է</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Միացվում է</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Անջատված է</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Անհայտ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Լեզուներ կարելի է ավելացնել առանց %max տեղերից մեկի։ Բովանդակությունը թարգմանվում և ցուցադրվում է դրանցով, ինչպես ցանկացած այլ լեզվով, բայց դրանք չեն կարող լինել օբյեկտի կամ դասի հիմնական լեզուն։ Տեղ ունեցող լեզուները մնում են այնպես, ինչպես կան։</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Միացմանը խոչընդոտում է հետևյալը:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ընդլայնումները և կարգավորումները, որոնք իրենք են կարդում %max տեղերը, շարունակում են աշխատել և չեն տեսնում մյուս լեզուները։ Այս հրամանը թվարկում է դրանք:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Այն կարելի է անջատել, երբ այս %count լեզուները հեռացված լինեն։</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Միացնել</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Անջատել</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Լեզու չավելացվեց: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) չհեռացվեց. սևագրերը, հին տարբերակները, օբյեկտի վիճակները, հասցեները կամ պիտակները դեռ օգտագործում են այն։</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max տեղերից դուրս լեզուներն անջատված են։</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max տեղերից դուրս լեզուները միացված են։</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ոչինչ չի փոխվել: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Այս տվյալների բազայի Exponential Platform համակարգը կարող է մի քանի րոպե պահել հին պատասխանը։ Եթե այդպիսին կա, մաքրեք դրա քեշը դրա գրացուցակում:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Վերջին քայլը կարելի է կատարել %minutes րոպեից։ Այդ ժամանակ նորից բեռնեք այս էջը։</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ոչ մի այլ ծրագրակազմ չի գրում այս տվյալների բազայում, կամ դա այնպիսի տարբերակ է, որը ճանաչում է %max տեղերից դուրս լեզուները կամ հրաժարվում է պահպանել։ Դրա քեշը մաքրվել է։</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Մեկ այլ Exponential կամ Platform, որը չի ճանաչում այս լեզուները, պահպանելիս կկորցներ դրանց թարգմանությունները, և ոչ բոլորը կարելի է այստեղ ճանաչել։</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Որ տարբերակներն են ճանաչում դրանք</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ոչինչ չի փոխվել. նախ նշեք մյուս ծրագրակազմի մասին նշակոճակը։</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Մնում է մեկ քայլ։ Այն կարելի է կատարել %minutes րոպեից։</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Ինչպես են գրվում ամսաթվերը, թվերը և գումարները այդ լեզվով՝ share/locale-ից</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, առանց տեղի</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name հնարավոր չէ հեռացնել. դրանով հրապարակված բովանդակություն և դաս չկա, բայց սևագրերը, հին տարբերակները, օբյեկտի վիճակները, հասցեները կամ պիտակները դեռ օգտագործում են այն։ Նախ հեռացրեք այդ թարգմանությունները։</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>Անուն %language_name լեզվով: մուտքագրումը պարտադիր է</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: այս լեզուն չի կարող լինել հիմնական լեզուն, դրա փոխարեն ընտրեք մեկ ուրիշը</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Ցուցակ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ընտրված %language բովանդակության լեզուն այլևս գոյություն չունի։ Ընտրեք մեկ ուրիշը։</translation>
     </message>
 </context>
 <context>

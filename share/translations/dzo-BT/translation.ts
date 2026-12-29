@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>སྐད་ཡིག་ %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>འདི་ལས་ལྷག་པའི་སྐད་ཡིག་ཚུ་ ས་སྒོ་འདི་ཚུ་ལས་གཅིག་ཡང་མེད་པར་ཁ་སྐོང་འབད་ཚུགས། ས་སྒོ་སྟོངམ་མེད་པ་ཅིན་ དེ་རང་བཞིན་གྱིས་འབྱུངམ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ས་སྒོ།</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ས་སྒོ་ %max ལས་གཅིག་ཡང་མེད་པར་ཁ་སྐོང་འབད།</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ནང་དོན་ རིགས་ དངོས་པོའི་རྣམ་པ་ དེ་ལས་རྟགས་ཚུ་ སྐད་ཡིག་གཞན་བཟུམ་སྦེ་འདི་ནང་ཡིག་སྒྱུར་འབད་ཚུགས། ཨིན་རུང་འདི་ནམ་ཡང་དེ་ཚུའི་སྐད་ཡིག་གཙོ་བོ་མེན། འདི་ཤུལ་ལས་བསྒྱུར་བཅོས་འབད་མི་ཚུགས།</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) བཏོན་གཏང་མ་འབད། དངོས་པོ་ %objects དང་ རིགས་ %classes ལུ་ད་ལྟོ་ཡང་འདི་ནང་ཡིག་སྒྱུར་ཡོད།</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max ནང་ལས་ལྷག་མི་ས་སྒོ། སྐད་ཡིག་ %extra ལུ་ས་སྒོ་མེད།</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ནམ་ཡང་སྐད་ཡིག་གཙོ་བོ་སྦེ་མེན།</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ས་སྒོ་མེད་པར།</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>བཏོན་གཏང་མི་ཚུགས: ཟིན་བྲིས་ ཐོན་རིམ་རྙིངམ་ དངོས་པོའི་རྣམ་པ་ ཁ་བྱང་ ཡང་ན་ རྟགས་ཚུ་གིས་ད་ལྟོ་ཡང་ལག་ལེན་འཐབ་དོ་ཡོད།</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>སྐད་ཡིག་ %max ལས་ལྷག་པ།</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>སྤར་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>སྤར་དོ།</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>བསད་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ངོས་མ་འཛིན་པའི།</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ས་སྒོ་ %max ལས་གཅིག་ཡང་མེད་པར་སྐད་ཡིག་ཁ་སྐོང་འབད་ཚུགས། སྐད་ཡིག་གཞན་བཟུམ་སྦེ་ ནང་དོན་དེ་ཚུ་ནང་ཡིག་སྒྱུར་འབད་དེ་སྟོནམ་ཨིན། ཨིན་རུང་དེ་ཚུ་དངོས་པོ་ ཡང་ན་ རིགས་ཅིག་གི་སྐད་ཡིག་གཙོ་བོ་སྦེ་བཞག་མི་ཚུགས། ས་སྒོ་ཡོད་པའི་སྐད་ཡིག་ཚུ་ཡོད་པའི་བཟུམ་སྦེ་སྡོདཔ་ཨིན།</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>སྤར་ནི་ལུ་འདི་ཚུ་གིས་བཀག་དོ:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>ས་སྒོ་ %max རང་གིས་ལྷག་མི་རྒྱ་སྐྱེད་དང་སྒྲིག་བཀོད་ཚུ་ འཕྲོ་མཐུད་དེ་ལཱ་འབད་ཚུགས། ཨིན་རུང་སྐད་ཡིག་གཞན་ཚུ་མི་མཐོང་། བརྡ་བཀོད་འདི་གིས་དེ་ཚུའི་ཐོ་ཡིག་སྟོནམ་ཨིན:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>སྐད་ཡིག་ %count འདི་ཚུ་བཏོན་གཏང་ཚར་བའི་ཤུལ་ལས་ འདི་བསད་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>སྤར།</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>བསད།</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>སྐད་ཡིག་ག་ནི་ཡང་ཁ་སྐོང་མ་འབད: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) བཏོན་མ་གཏང་: ཟིན་བྲིས་ ཐོན་རིམ་རྙིངམ་ དངོས་པོའི་རྣམ་པ་ ཁ་བྱང་ ཡང་ན་ རྟགས་ཚུ་གིས་ད་ལྟོ་ཡང་ལག་ལེན་འཐབ་དོ་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>ས་སྒོ་ %max ལས་ལྷག་པའི་སྐད་ཡིག་ཚུ་བསད་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>ས་སྒོ་ %max ལས་ལྷག་པའི་སྐད་ཡིག་ཚུ་སྤར་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ག་ཅི་ཡང་བསྒྱུར་བཅོས་མ་འབད: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>གནད་སྡུད་མཛོད་འདི་གུ་ཡོད་པའི་ Exponential Platform ཅིག་ནང་ སྐར་མ་དག་པ་ཅིག་གི་རིང་ལུ་ལན་རྙིངམ་ཡོད་འོང་། དེ་བཟུམ་ཅིག་ཡོད་པ་ཅིན་ དེའི་སྣོད་ཐོ་ནང་དེའི་ཀེཤ་གཙང་སྦྲ་འབད་གནང་:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>གོམ་པ་མཐའ་མ་འདི་སྐར་མ་ %minutes གི་ཤུལ་ལས་འབད་ཚུགས། དེའི་སྐབས་ཤོག་ལེབ་འདི་ལོག་མངོན་གསལ་འབད་གནང་།</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>མཉེན་ཆས་གཞན་གང་གིས་ཡང་གནད་སྡུད་མཛོད་འདི་ནང་མི་འབྲི། ཡང་ན་ དེ་ས་སྒོ་ %max ལས་ལྷག་པའི་སྐད་ཡིག་ཚུ་ཤེས་མི་ ཡང་ན་ སྲུང་བཞག་ནི་ལུ་ངོས་ལེན་མི་འབད་བའི་ཐོན་རིམ་ཅིག་ཨིན། དེའི་ཀེཤ་གཙང་སྦྲ་འབད་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>སྐད་ཡིག་འདི་ཚུ་མི་ཤེས་པའི་ Exponential གཞན་ཅིག་ ཡང་ན་ Platform ཅིག་གིས་སྲུང་བཞག་པའི་སྐབས་ དེ་ཚུའི་ཡིག་སྒྱུར་བརླག་སྟོར་འགྱོ་འོང་། དེ་བཟུམ་ཆ་མཉམ་འདི་ནང་ངོས་འཛིན་འབད་མི་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ཐོན་རིམ་ག་ཅི་གིས་དེ་ཚུ་ཤེསཔ་ཨིན་ན།</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ག་ཅི་ཡང་བསྒྱུར་བཅོས་མ་འབད: མཉེན་ཆས་གཞན་གྱི་སྐོར་ལས་ཡོད་པའི་ཚེག་སྒྲོམ་ལུ་ཐོག་མར་རྟགས་བཀལ་གནང་།</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>གོམ་པ་གཅིག་ལྷག་ཡོད། དེ་སྐར་མ་ %minutes གི་ཤུལ་ལས་འབད་ཚུགས།</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>ཚེས་གྲངས་ གྲངས་ཁ་དང་ དངུལ་ལོར་ཚུ་ འདི་ནང་ག་དེ་སྦེ་འབྲིཝ་ཨིན་ག share/locale ལས།</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ས་སྒོ་མེད་པར་ ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name བཏོན་གཏང་མི་ཚུགས: དཔེ་སྐྲུན་འབད་མི་ནང་དོན་དང་རིགས་གང་ཡང་འདི་ནང་མེད། ཨིན་རུང་ཟིན་བྲིས་ ཐོན་རིམ་རྙིངམ་ དངོས་པོའི་རྣམ་པ་ ཁ་བྱང་ ཡང་ན་ རྟགས་ཚུ་གིས་ད་ལྟོ་ཡང་ལག་ལེན་འཐབ་དོ་ཡོད། ཡིག་སྒྱུར་དེ་ཚུ་ཐོག་མར་བཏོན་གཏང་གནང་།</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name ནང་གི་མིང་ : ནང་འཇུག་དགོཔ་ཨིན།</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: སྐད་ཡིག་འདི་སྐད་ཡིག་གཙོ་བོ་སྦེ་བཞག་མི་ཚུགས། དེའི་དོན་ལུ་གཞན་ཅིག་སེལ་འཐུ་འབད།</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ཐོ་ཡིག</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>སེལ་འཐུ་འབད་མི་ནང་དོན་སྐད་ཡིག་ %language ད་ལྟོ་མེད། གཞན་ཅིག་སེལ་འཐུ་འབད་གནང་།</translation>
     </message>
 </context>
 <context>

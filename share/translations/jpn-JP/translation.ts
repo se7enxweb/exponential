@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>言語: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>これを超える言語は、この枠を使わずに追加できます。空いている枠がない場合は、自動的にそのように追加されます。</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>枠</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max 個の枠を使わずに追加する</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>コンテンツ、クラス、オブジェクトの状態、タグは、他の言語と同じようにこの言語に翻訳できますが、この言語がメイン言語になることはありません。これは後から変更できません。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) は削除されませんでした。%objects 件のオブジェクトと %classes 個のクラスにまだこの言語の翻訳があります。</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max 個の枠の残り (枠のない言語: %extra 個)</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>メイン言語にはなりません</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>枠なし</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>削除できません。下書き、古いバージョン、オブジェクトの状態、アドレス、またはタグでまだ使用されています。</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max 個を超える言語</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>有効になっています</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>有効にしています</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>無効になっています</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>不明</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max 個の枠を使わずに言語を追加できます。コンテンツは他の言語と同じようにその言語に翻訳され、表示されますが、その言語をオブジェクトやクラスのメイン言語にすることはできません。枠のある言語はそのまま変わりません。</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>有効にできない理由:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max 個の枠を直接読み取る拡張機能と設定は引き続き動作しますが、他の言語は認識しません。次のコマンドで一覧を表示できます:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>これらの %count 個の言語を削除すると、無効にできます。</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>有効にする</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>無効にする</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>言語は追加されませんでした: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) は削除されませんでした。下書き、古いバージョン、オブジェクトの状態、アドレス、またはタグでまだ使用されています。</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max 個の枠を超える言語は無効になっています。</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max 個の枠を超える言語は有効になっています。</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>何も変更されませんでした: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>このデータベースを使用する Exponential Platform には、数分間、古い応答が残っていることがあります。該当する場合は、そのディレクトリでキャッシュをクリアしてください:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>最後の手順は %minutes 分後に実行できます。その時にこのページをもう一度読み込んでください。</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>このデータベースに書き込むソフトウェアは他にありません。または、そのソフトウェアは %max 個の枠を超える言語を認識するか、保存を拒否するバージョンです。そのキャッシュはクリア済みです。</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>これらの言語を認識しない他の Exponential や Platform が保存を行うと、これらの言語の翻訳が失われます。また、ここですべてを検出できるわけではありません。</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>これらの言語を認識するバージョン</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>何も変更されませんでした。先に、他のソフトウェアに関するチェックボックスをオンにしてください。</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>残りの手順は 1 つです。%minutes 分後に実行できます。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>この言語での日付、数値、金額の表記 (share/locale から)</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID (枠なし)</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name は削除できません。この言語の公開済みコンテンツとクラスはありませんが、下書き、古いバージョン、オブジェクトの状態、アドレス、またはタグでまだ使用されています。先にそれらの翻訳を削除してください。</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name の名前: 入力が必要です</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: この言語はメイン言語にできません。メイン言語には別の言語を選択してください</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>一覧</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>選択したコンテンツ言語 %language はもう存在しません。別の言語を選択してください。</translation>
     </message>
 </context>
 <context>
