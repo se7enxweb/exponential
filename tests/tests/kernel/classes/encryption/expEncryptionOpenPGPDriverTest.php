@@ -15,6 +15,10 @@
  *          agent's key files, no OpenPGP import) and decrypts; a user's public key imported from its armored text
  *          encrypts to that user
  *  PG-06 - Nothing is written to disk but the keyring: the home directory holds no plain text after the operations
+ *  PG-07 - An empty text, a short and a long one without a header come back whole
+ *  PG-08 - An output of gpg that is shorter than gpg says, or empty without gpg saying so, is not a decrypted text; an
+ *          armored block without its last line is not whole
+ *  PG-09 - Windows: the listing of a key is never empty, although gpg writes it after its exit status now and then
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -187,6 +191,59 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
     }
 
     /** PG-06 */
+    public function testTextsWithoutAHeader()
+    {
+        foreach ( array( '', 'x', str_repeat( "line\r\n", 20 ), str_repeat( '0123456789', 7000 ) ) as $plain )
+        {
+            $payload = self::$driver->encrypt( $plain, self::$key, expEncryptionOpenPGPDriver::ALGORITHM, '' );
+            $this->assertSame( $plain, self::$driver->decrypt( $payload, self::$key, expEncryptionOpenPGPDriver::ALGORITHM, '' ),
+                               strlen( $plain ) . ' bytes: ' . self::$driver->lastError() );
+        }
+    }
+
+    public function testAnIncompleteOutputIsNotAResult()
+    {
+        $check = new class( self::$base . '/a' ) extends expEncryptionOpenPGPDriver
+        {
+            public static function plain( $stdout, $status )
+            {
+                return self::isWholePlainText( array( 'code' => 0, 'stdout' => $stdout, 'stderr' => $status ) );
+            }
+
+            public static function armor( $text )
+            {
+                return self::isWholeArmor( $text, 'MESSAGE' );
+            }
+        };
+        $binary = "[GNUPG:] PLAINTEXT 62 1798545763 \n";
+        $this->assertTrue( $check::plain( '', $binary . "[GNUPG:] PLAINTEXT_LENGTH 0\n" ) );
+        $this->assertTrue( $check::plain( 'abc', $binary . "[GNUPG:] PLAINTEXT_LENGTH 3\n" ) );
+        $this->assertFalse( $check::plain( '', $binary . "[GNUPG:] PLAINTEXT_LENGTH 3\n" ) );
+        $this->assertFalse( $check::plain( 'ab', $binary . "[GNUPG:] PLAINTEXT_LENGTH 3\n" ) );
+        $this->assertTrue( $check::plain( 'abc', $binary ), 'a message in parts has no length' );
+        $this->assertFalse( $check::plain( '', $binary ) );
+        $text = "[GNUPG:] PLAINTEXT 74 1798545763 \n[GNUPG:] PLAINTEXT_LENGTH 4\n";
+        $this->assertTrue( $check::plain( "ab\n", $text ), 'text mode: other line ends than counted' );
+        $this->assertFalse( $check::plain( '', $text ) );
+        $this->assertTrue( $check::armor( "-----BEGIN PGP MESSAGE-----\n\nabc\n-----END PGP MESSAGE-----\n" ) );
+        $this->assertFalse( $check::armor( "-----BEGIN PGP MESSAGE-----\n\nabc\n" ) );
+        $this->assertFalse( $check::armor( '' ) );
+    }
+
+    public function testAListingIsNeverEmpty()
+    {
+        if ( DIRECTORY_SEPARATOR !== '\\' )
+            $this->markTestSkipped( 'Elsewhere the end of a pipe is seen' );
+        $command = array( expEncryptionProcess::onPath( 'gpg', true ), '--batch', '--no-tty', '--homedir', self::$driver->home(),
+                          '--with-colons', '--list-keys', self::$key->fingerprint );
+        for ( $i = 0; $i < 40; $i++ )
+        {
+            $listed = expEncryptionProcess::run( $command );
+            $this->assertSame( 0, $listed['code'], $listed['stderr'] );
+            $this->assertStringContainsString( self::$key->fingerprint, $listed['stdout'], "listing $i" );
+        }
+    }
+
     public function testNoPlainTextOnDisk()
     {
         $marker = 'PLAINTEXT-MARKER-' . bin2hex( random_bytes( 6 ) );

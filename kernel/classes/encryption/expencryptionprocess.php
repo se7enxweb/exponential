@@ -14,7 +14,10 @@
  * stdout. Reading and writing are interleaved (stream_select()), so a large text never blocks the tool.
  *
  * On Windows PHP can neither wait for an anonymous pipe nor read one without blocking, so there only what has arrived is
- * read, until the program has ended (collect()). The output never comes through a local socket pair: a program that ends
+ * read, until the program has ended (collect()). Windows reports the exit status before a program has ended completely: gpg
+ * writes the last of its output after that, up to 16 ms later. The program therefore gets one end of a socket pair as a
+ * further handle (END_MARK) that it never uses. Windows closes it when nothing of the program is left, and only then is
+ * the output complete. The output itself never comes through a local socket pair: a program that ends
  * right after its last write resets the connection, and what was not read yet is lost although the exit status is 0.
  * An input that fits into the pipe (PIPE_SIZE) is written and closed first. A longer one goes through a socket pair,
  * which can be written without blocking (PHP 8.0). Where that is not possible, on PHP 7.4 and for programs of the POSIX
@@ -39,6 +42,18 @@ class expEncryptionProcess
 
     /** For run(): success counts although the program did not take its whole input */
     const INPUT_MAY_BE_LEFT = true;
+
+    /** Windows: the descriptor of the socket that shows when a program has ended completely */
+    const END_MARK = 3;
+
+    /**
+     * Windows: seconds without output after the exit status when the end cannot be seen, because a process the program
+     * left in the background holds the socket too
+     */
+    const QUIET = 2;
+
+    /** The same on PHP 7.4, where proc_open() has no sockets */
+    const QUIET_WITHOUT_SOCKET = 0.25;
 
     /**
      * @param string[] $command the program and its arguments
@@ -183,6 +198,11 @@ class expEncryptionProcess
                 $spec[0] = $feeder['output'];
             }
         }
+        // Why a socket and not a read to the end of the pipes after the exit status (proc_open() with blocking_pipes): such a
+        // read returns only when the last process that holds the pipe has ended. One that stays in the background holds it
+        // for as long as it runs, and PHP can neither limit nor interrupt that read. The socket is asked without waiting.
+        if ( PHP_VERSION_ID >= 80000 )
+            $spec[self::END_MARK] = array( 'socket' );
         $pipes = array();
         $process = @proc_open( array_map( 'strval', $command ), $spec, $pipes, null, $env );
         if ( $feeder )
@@ -202,7 +222,8 @@ class expEncryptionProcess
             throw new RuntimeException( "expEncryptionProcess: $name could not be started" );
         }
         $input = $pipes[0];
-        unset( $pipes[0] );
+        $end = isset( $pipes[self::END_MARK] ) ? $pipes[self::END_MARK] : null;
+        unset( $pipes[0], $pipes[self::END_MARK] );
         $missing = 0;
         if ( $spec[0] === array( 'socket' ) )
             stream_set_blocking( $input, false );
@@ -221,7 +242,7 @@ class expEncryptionProcess
         }
         try
         {
-            $result = self::collect( $process, $pipes, $name, $timeout, $input, $stdin, $missing );
+            $result = self::collect( $process, $pipes, $name, $timeout, $end, $input, $stdin, $missing );
             if ( $feeder && !$missing && $result['code'] === 0 && !$inputMayBeLeft )
                 $missing = self::feederRest( $feeder['process'], strlen( $stdin ) );
         }
@@ -291,37 +312,54 @@ class expEncryptionProcess
 
     /**
      * The output of a program on Windows, where a pipe cannot be waited for. Only what has arrived is read (the size of
-     * the pipe), until the program ends; a process it leaves in the background does not count.
+     * the pipe), until the program has ended completely, which $end shows. The exit status alone does not: output can
+     * still follow it. A process that the program leaves in the background holds $end too and never counts: then the
+     * output is over when nothing has come for QUIET seconds after the exit status.
      *
      * @param resource $process
      * @param array $pipes 1 => stdout, 2 => stderr
      * @param string $name the program, for the message
      * @param int $timeout seconds
+     * @param resource|null $end the socket that closes when the program has ended, null on PHP 7.4
      * @param resource|null $input a socket the rest of the input is written to meanwhile
      * @param string $stdin that input
      * @param int $missing set to the bytes of the input that the program did not take
      * @return array code, stdout, stderr
      * @throws RuntimeException when the time is over or an output cannot be read to its end
      */
-    private static function collect( $process, array $pipes, $name, $timeout, $input = null, $stdin = '', &$missing = 0 )
+    private static function collect( $process, array $pipes, $name, $timeout, $end = null, $input = null, $stdin = '', &$missing = 0 )
     {
         $out = array( 1 => '', 2 => '' );
         // without PHP's own buffer: it may take more than was asked for, and the size of the pipe does not show that
         foreach ( $pipes as $pipe )
             stream_set_read_buffer( $pipe, 0 );
+        if ( $end !== null )
+            stream_set_blocking( $end, false );
         $deadline = microtime( true ) + $timeout;
         $pause = 1000;
         $exitCode = null;
+        $ended = false;
+        $quiet = $end !== null ? self::QUIET : self::QUIET_WITHOUT_SOCKET;
+        $last = 0;
         $cut = false;
         $sent = 0;
         while ( true )
         {
-            // asked before the pipes are read: what the program wrote before its end is not lost
+            // both asked before the pipes are read: what the program wrote before its end is not lost
             if ( $exitCode === null )
             {
                 $status = proc_get_status( $process );
                 if ( !$status['running'] )
+                {
                     $exitCode = $status['exitcode'];
+                    $last = microtime( true );
+                }
+            }
+            if ( $exitCode !== null && $end !== null && !$ended )
+            {
+                // nothing is ever written to it: closed is the only change (feof() could wait for the socket)
+                @fread( $end, 1 );
+                $ended = !empty( stream_get_meta_data( $end )['eof'] );
             }
             $arrived = false;
             if ( $input !== null )
@@ -356,19 +394,27 @@ class expEncryptionProcess
                 $out[$fd] .= $chunk;
                 $arrived = true;
             }
-            if ( $exitCode !== null && !$arrived )
+            $now = microtime( true );
+            if ( $arrived )
+                $last = $now;
+            else if ( $exitCode !== null && ( $ended || $now - $last > $quiet ) )
                 break;
-            if ( microtime( true ) > $deadline )
+            if ( $now > $deadline )
             {
-                proc_terminate( $process );
+                // with an exit status: a process in the background goes on writing, the end was not seen
+                if ( $exitCode === null )
+                    proc_terminate( $process );
+                else
+                    $cut = true;
                 break;
             }
-            $pause = $arrived ? 1000 : min( 20000, $pause * 2 );
+            $pause = $arrived || ( $exitCode !== null && $now - $last < 0.1 ) ? 1000 : min( 20000, $pause * 2 );
             if ( !$arrived )
                 usleep( $pause );
         }
-        if ( $input !== null )
-            @fclose( $input );
+        foreach ( array( $input, $end ) as $socket )
+            if ( $socket !== null )
+                @fclose( $socket );
         foreach ( $pipes as $pipe )
             @fclose( $pipe );
         proc_close( $process );
