@@ -25,10 +25,14 @@ class expUserCacheFileOpcacheTest extends PHPUnit\Framework\TestCase
 chdir( $argv[1] );
 require 'autoload.php';
 $file = $argv[2] . '/user-data-10.cache.php';
+// the rights were cleared seven times, whatever ran before; not stored
+$expiry = eZExpiryHandler::instance();
+$expiry->setTimestamp( 'user-info-cache-sequence', 7 );
+$expiry->IsModified = false;
 // written as another process does it: OPcache of this one is not told
-$write = static function ( $mark, $role ) use ( $file )
+$write = static function ( $mark, $role, $sequence = 7 ) use ( $file )
 {
-    $data = array( 'info' => array( 10 => array( 'contentobject_id' => 10 ) ), 'groups' => array(), 'roles' => array( $role ),
+    $data = array( 'sequence' => $sequence, 'info' => array( 10 => array( 'contentobject_id' => 10 ) ), 'groups' => array(), 'roles' => array( $role ),
                    'role_limitations' => array(), 'access_array' => array(), 'discount_rules' => array() );
     file_put_contents( $file . '.new', "<?php\n\treturn " . var_export( $mark === null ? $data : array( 'mark' => $mark ) + $data, true ) . ";\n?>\n" );
     touch( $file . '.new', time() - 100 + $role );
@@ -58,6 +62,10 @@ $write( null, 3 );
 $result['without a mark'] = $read();
 $write( 'aa04', 4 );
 $result['with a mark again'] = $read();
+$write( 'aa06', 6, 6 );
+$result['made before the last clearing'] = $read();
+$write( 'aa07', 7 );
+$result['made after it'] = $read();
 echo 'RESULT ', json_encode( $result );
 PHP
         );
@@ -99,6 +107,8 @@ PHP
             'fetched again' => 5,
             'without a mark' => 'generate',
             'with a mark again' => 4,
+            'made before the last clearing' => 'generate',
+            'made after it' => 7,
         ), json_decode( $matches[1], true ), $output );
     }
 }
