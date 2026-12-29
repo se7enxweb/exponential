@@ -13415,16 +13415,6 @@ $schema = array (
           0 => 'language_id',
         ),
       ),
-      'exp_urlalias_text' =>
-      array (
-        'type' => 'non-unique',
-        'fields' =>
-        array (
-          0 => 'text',
-          1 => 'id',
-          2 => 'link',
-        ),
-      ),
     ),
   ),
   'exp_encryption_key' =>
