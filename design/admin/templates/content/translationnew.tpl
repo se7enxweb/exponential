@@ -77,7 +77,7 @@
 <fieldset class="a4-card" id="language-place">
     <legend>{'Place'|i18n( 'design/admin/content/translationnew' )}</legend>
     <div class="a4-field">
-        <label for="language-without-place"><input type="checkbox" id="language-without-place" name="WithoutPlace" value="1"{if $without_place} checked="checked"{/if} aria-describedby="language-without-place-hint" /> {'Add it without one of the %max places'|i18n( 'design/admin/content/translationnew',, hash( '%max', $language_slots.max ) )}</label>
+        <label class="a4-check" for="language-without-place"><input type="checkbox" id="language-without-place" name="WithoutPlace" value="1"{if $without_place} checked="checked"{/if} aria-describedby="language-without-place-hint" /><span>{'Add it without one of the %max places'|i18n( 'design/admin/content/translationnew',, hash( '%max', $language_slots.max ) )}</span></label>
         <span class="a4-meta" id="language-without-place-hint">{'Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.'|i18n( 'design/admin/content/translationnew' )}</span>
     </div>
 </fieldset>

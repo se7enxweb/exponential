@@ -5980,10 +5980,6 @@
         <translation>Azo ampiana ny fiteny tsy mila iray amin'ireo toerana %max. Adika amin'ireo fiteny ireo sy aseho amin'ireo ny votoaty toy ny amin'ny fiteny hafa rehetra, fa tsy afaka ny ho fiteny fototry ny zavatra na kilasy ireo. Tsy miova ny fiteny manana toerana.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Mbola manana ny valiny taloha ao amin'ny tahiry vonjimaika ny Platform amin'ity tahiry angona ity ary mandà tsy hitahiry mandritra izany. Diovy ny tahiry vonjimaikany ao amin'ny lahatahiriny, avy eo hamafiso eto:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ireto no misakana ny fandefasana:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Alefaso</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Voadio ny tahiry vonjimaikan'ny Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Nalefa ny fiteny mihoatra ny toerana %max.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Mbola misy dingana iray: diovy ny tahiry vonjimaikan'ny Platform, avy eo hamafiso etsy ambany.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Tsy nisy novaina: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Mety mbola hanana ny valiny taloha mandritra ny minitra vitsivitsy ny Exponential Platform amin'ity tahiry angona ity. Raha misy izany, diovy ny tahiry vonjimaikany ao amin'ny lahatahiriny:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Azo atao afaka %minutes minitra ny dingana farany. Avereno sokafana amin'izay ity pejy ity.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Tsy misy rindrambaiko hafa manoratra ao amin'ity tahiry angona ity, na dikan-teny mahalala ny fiteny mihoatra ny toerana %max na mandà tsy hitahiry izy. Voadio ny tahiry vonjimaikany.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ny Exponential hafa na ny Platform tsy mahalala ireto fiteny ireto dia hahavery ny fandikana amin'ireo rehefa mitahiry, ary tsy izy rehetra no azo fantarina eto.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Dikan-teny inona avy no mahalala ireto fiteny ireto</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Tsy nisy novaina: asio marika aloha ny boaty momba ny rindrambaiko hafa.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Mbola misy dingana iray. Azo atao afaka %minutes minitra izy.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
     <message>
         <source>List</source>
         <translation>Lisitra</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Tsy misy intsony ny fiteny votoaty voafidy %language. Misafidiana fiteny hafa.</translation>
     </message>
 </context>
 <context>

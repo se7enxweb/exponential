@@ -5978,10 +5978,6 @@
         <translation>Keeli saab lisada ilma ühegi kohata %max hulgast. Sisu tõlgitakse neisse ja kuvatakse neis nagu igas teises keeles, kuid need ei saa olla objekti ega klassi põhikeel. Kohaga keeled jäävad nii, nagu need on.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Seda andmebaasi kasutaval tarkvaral Platform on vana vastus veel vahemälus ja see keeldub seni salvestamast. Tühjendage selle vahemälu selle kataloogis ja kinnitage see seejärel siin:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Sisselülitamist takistab järgmine:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Lülita sisse</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Tarkvara Platform vahemälu on tühjendatud</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Keeled üle %max koha on sisse lülitatud.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Jäänud on üks samm: tühjendage tarkvara Platform vahemälu ja kinnitage see seejärel allpool.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Midagi ei muudetud: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Seda andmebaasi kasutaval tarkvaral Exponential Platform võib vana vastus mõne minuti jooksul alles olla. Kui see on olemas, tühjendage selle vahemälu selle kataloogis:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Viimase sammu saab teha %minutes minuti pärast. Laadige see leht siis uuesti.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ükski muu tarkvara ei kirjuta sellesse andmebaasi või on see versioon, mis tunneb keeli üle %max koha või keeldub salvestamast. Selle vahemälu on tühjendatud.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Teine Exponential või Platform, mis neid keeli ei tunne, kaotaks salvestamisel nende tõlked, ja igaüht ei ole siin võimalik ära tunda.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Millised versioonid neid tunnevad</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Midagi ei muudetud: märkige kõigepealt ruut muu tarkvara kohta.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Jäänud on üks samm. Selle saab teha %minutes minuti pärast.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
     <message>
         <source>List</source>
         <translation>Loend</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Valitud sisu keelt %language pole enam olemas. Valige mõni teine.</translation>
     </message>
 </context>
 <context>

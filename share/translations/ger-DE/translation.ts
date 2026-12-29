@@ -7261,10 +7261,6 @@
         <translation>Sprachen können ohne einen der %max Plätze hinzugefügt werden. Inhalte werden wie in jede andere Sprache übersetzt und darin angezeigt, sie können aber nicht die Hauptsprache eines Objekts oder einer Klasse sein. Sprachen mit einem Platz bleiben, wie sie sind.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Die Platform an dieser Datenbank hat noch die alte Antwort in ihrem Cache und speichert solange nichts. Leeren Sie ihren Cache in ihrem Verzeichnis und bestätigen Sie es dann hier:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Das spricht gegen das Einschalten:</translation>
     </message>
@@ -7279,10 +7275,6 @@
     <message>
         <source>Switch on</source>
         <translation>Einschalten</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Der Cache der Platform ist geleert</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -7305,12 +7297,36 @@
         <translation>Sprachen über die %max Plätze hinaus sind eingeschaltet.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Ein Schritt fehlt noch: Leeren Sie den Cache der Platform und bestätigen Sie es dann unten.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Es wurde nichts geändert: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Eine Exponential Platform an dieser Datenbank kann noch einige Minuten die alte Antwort haben. Wenn es eine gibt, leeren Sie ihren Cache in ihrem Verzeichnis:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Der letzte Schritt ist in %minutes Minuten möglich. Laden Sie diese Seite dann neu.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Keine andere Software schreibt in diese Datenbank, oder es ist eine Version, die Sprachen über die %max Plätze hinaus kennt oder das Speichern verweigert. Ihr Cache ist geleert.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ein anderes Exponential oder eine Platform, die diese Sprachen nicht kennt, würde beim Speichern deren Übersetzungen verlieren, und nicht jede ist hier zu erkennen.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Welche Versionen sie kennen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Es wurde nichts geändert: Haken Sie zuerst das Kästchen zur anderen Software an.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Ein Schritt fehlt noch. Er ist in %minutes Minuten möglich.</translation>
     </message>
 </context>
 <context>
@@ -69202,6 +69218,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Process list</source>
         <translation>Prozess Liste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Die gewählte Inhaltssprache %language gibt es nicht mehr. Wählen Sie eine andere.</translation>
     </message>
 </context>
 <context>

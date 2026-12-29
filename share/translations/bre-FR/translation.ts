@@ -5980,10 +5980,6 @@
         <translation>Gallout a reer ouzhpennañ yezhoù hep implijout unan eus ar %max lec'h. Troet e vez an endalc'had enno ha diskouezet e vez enno evel en holl yezhoù all, met ne c'hallont ket bezañ yezh pennañ un objed pe ur c'hlasad. Ar yezhoù o deus ul lec'h a chom evel m'emaint.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Emañ ar respont kozh c'hoazh e krubuilh Platform war ar stlennvon-mañ, ha nac'h a ra enrollañ e-keit-se. Skarzhit e grubuilh en e renkell, ha kadarnait an dra-se amañ goude:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Setu ar pezh a vir a weredekaat:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Gweredekaat</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Skarzhet eo krubuilh Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Gweredekaet eo ar yezhoù en tu all d'ar %max lec'h.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Chom a ra ur bazenn: skarzhit krubuilh Platform, ha kadarnait an dra-se a-is goude.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Netra n'eo bet kemmet: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Gallout a ra un Exponential Platform war ar stlennvon-mañ kaout ar respont kozh c'hoazh e-pad un nebeud munutoù. Ma'z eus unan, skarzhit e grubuilh en e renkell:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Gallout a reer ober ar bazenn ziwezhañ a-benn %minutes munut. Adkargit ar bajenn-mañ d'ar mare-se.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ne skriv meziant all ebet er stlennvon-mañ, pe un handelv eo hag a anavez ar yezhoù en tu all d'ar %max lec'h pe a nac'h enrollañ. Skarzhet eo bet e grubuilh.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Un Exponential all pe ur Platform ha na anavez ket ar yezhoù-mañ a gollfe o zroidigezhioù pa enrollfe, ha ne c'haller ket anavezout pep hini amañ.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Peseurt handelvoù a anavez anezho</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Netra n'eo bet kemmet: askit da gentañ ar bouest diwar-benn ar meziant all.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Chom a ra ur bazenn. Gallout a reer hec'h ober a-benn %minutes munut.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
     <message>
         <source>List</source>
         <translation>Listenn</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>N'eus ket ken eus ar yezh endalc'had diuzet %language. Diuzit unan all.</translation>
     </message>
 </context>
 <context>

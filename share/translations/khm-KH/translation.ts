@@ -5980,10 +5980,6 @@
         <translation>ភាសាអាចត្រូវបានបន្ថែមដោយមិនប្រើកន្លែងណាមួយក្នុងចំណោម %max កន្លែង។ មាតិកាត្រូវបានបកប្រែ និងបង្ហាញជាភាសាទាំងនោះដូចភាសាផ្សេងទៀតដែរ ប៉ុន្តែភាសាទាំងនោះមិនអាចជាភាសាចម្បងរបស់វត្ថុ ឬថ្នាក់បានទេ។ ភាសាដែលមានកន្លែងនៅដដែល។</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform នៅលើមូលដ្ឋានទិន្នន័យនេះនៅមានចម្លើយចាស់ក្នុងឃ្លាំងសម្ងាត់របស់វា ហើយបដិសេធការរក្សាទុកក្នុងពេលនេះ។ សូមសម្អាតឃ្លាំងសម្ងាត់របស់វានៅក្នុងថតរបស់វា បន្ទាប់មកបញ្ជាក់នៅទីនេះ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ចំណុចខាងក្រោមរារាំងការបើក:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>បើក</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>ឃ្លាំងសម្ងាត់របស់ Platform ត្រូវបានសម្អាតហើយ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>ភាសាលើសពី %max កន្លែងត្រូវបានបើក។</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>នៅសល់ជំហានមួយ: សម្អាតឃ្លាំងសម្ងាត់របស់ Platform បន្ទាប់មកបញ្ជាក់នៅខាងក្រោម។</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>គ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform នៅលើមូលដ្ឋានទិន្នន័យនេះអាចនៅមានចម្លើយចាស់រយៈពេលប៉ុន្មាននាទី។ ប្រសិនបើមាន សូមសម្អាតឃ្លាំងសម្ងាត់របស់វានៅក្នុងថតរបស់វា:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ជំហានចុងក្រោយអាចធ្វើបានក្នុងរយៈពេល %minutes នាទីទៀត។ សូមផ្ទុកទំព័រនេះម្តងទៀតនៅពេលនោះ។</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>គ្មានកម្មវិធីផ្សេងទៀតសរសេរទៅមូលដ្ឋានទិន្នន័យនេះទេ ឬវាជាកំណែដែលស្គាល់ភាសាលើសពី %max កន្លែង ឬបដិសេធការរក្សាទុក។ ឃ្លាំងសម្ងាត់របស់វាត្រូវបានសម្អាតហើយ។</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential ផ្សេងទៀត ឬ Platform ដែលមិនស្គាល់ភាសាទាំងនេះ នឹងធ្វើឱ្យបាត់ការបកប្រែរបស់ភាសាទាំងនេះនៅពេលវារក្សាទុក ហើយមិនមែនទាំងអស់សុទ្ធតែអាចសម្គាល់បាននៅទីនេះទេ។</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>កំណែណាខ្លះស្គាល់ភាសាទាំងនេះ</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>គ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ: សូមធីកប្រអប់អំពីកម្មវិធីផ្សេងទៀតជាមុនសិន។</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>នៅសល់ជំហានមួយ។ វាអាចធ្វើបានក្នុងរយៈពេល %minutes នាទីទៀត។</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>បញ្ជី</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ភាសាមាតិកា %language ដែលបានជ្រើសរើស លែងមានទៀតហើយ។ សូមជ្រើសរើសភាសាផ្សេង។</translation>
     </message>
 </context>
 <context>

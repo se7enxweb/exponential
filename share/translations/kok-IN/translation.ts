@@ -5980,10 +5980,6 @@
         <translation>%max जाग्यांतली एकूय घेनासतना भासो जोडूं येतात. हेर खंयचेय भाशे भशेन आशयाचें तांतूंत भाशांतर जाता आनी तो तांतूंत दाखयतात, पूण त्यो ऑब्जेक्टाची वा वर्गाची मुखेल भास जावंक शकनात. जाग आशिल्ल्यो भासो आसात तश्योच उरतात.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ह्या डेटाबेसा वयल्या Platform च्या कॅशांत अजून पोरनी जाप आसा आनी तो मेरेन तें जतन करपाक न्हयकार दिता. ताचे डिरेक्टरींत ताचो कॅश सोपो करात, मागीर हांगा ताची पुष्टी करात:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>चालू करपाक ह्यो आडखळी आसात:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>चालू करात</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform चो कॅश सोपो केला</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max जाग्यां परस चड भाशांची सुविधा चालू आसा.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>एक पावल उरलां: Platform चो कॅश सोपो करात, मागीर सकयल ताची पुष्टी करात.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>कांयच बदललें ना: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ह्या डेटाबेसा वयल्या Exponential Platform कडेन कांय मिनुटां पोरनी जाप आसूं येता. अशें एकादें आसल्यार, ताचे डिरेक्टरींत ताचो कॅश सोपो करात:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>निमाणें पावल %minutes मिनुटां उपरांत करूं येता. तेन्ना हें पान परत लोड करात.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>दुसरें कसलेंच सॉफ्टवेअर ह्या डेटाबेसांत बरयना, वा ती अशी आवृत्ती आसा जी %max जाग्यां परस चड भासो वळखता वा जतन करपाक न्हयकार दिता. ताचो कॅश सोपो केला.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ह्यो भासो वळखना अशें दुसरें Exponential वा Platform जतन करतना तांचीं भाशांतरां वगडायतलें, आनी अशें दरेक हांगा वळखूंक येना.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>खंयच्यो आवृत्त्यो ह्यो भासो वळखतात</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>कांयच बदललें ना: पयलीं दुसऱ्या सॉफ्टवेअरा विशींचो चेकबॉक्स निवडात.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>एक पावल उरलां. तें %minutes मिनुटां उपरांत करूं येता.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>यादी</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>निवडिल्ली आशय भास %language आतां ना. दुसरी निवडात.</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>भाषा %max जगह में से कवनो के बिना जोड़ल जा सकेला। ओह में सामग्री के अनुवाद कवनो दोसर भाषा नियर होला आ ओइसहीं देखावल जाला, बाकिर ऊ कवनो ऑब्जेक्ट भा वर्ग के मुख्य भाषा ना हो सकेला। जगह वाला भाषा जइसन बा ओइसने रहेला।</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>एह डेटाबेस पर के Platform के कैश में अबहियों पुरान जवाब बा आ तब ले ऊ सहेजे से मना करत बा। ओकर डायरेक्टरी में ओकर कैश साफ़ करीं, फेर इहाँ एकर पुष्टि करीं:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>चालू करे में ई सभ बाधा बा:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>चालू करीं</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform के कैश साफ़ कर दिहल गइल बा</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max जगह से जादे भाषा के सुविधा चालू बा।</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>एगो चरण बाकी बा: Platform के कैश साफ़ करीं, फेर नीचे एकर पुष्टि करीं।</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>कुछ भी ना बदलल गइल: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>एह डेटाबेस पर के कवनो Exponential Platform लगे कुछ मिनट ले पुरान जवाब रह सकेला। अगर अइसन कवनो बा, त ओकर डायरेक्टरी में ओकर कैश साफ़ करीं:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>आखिरी चरण %minutes मिनट के बाद कइल जा सकेला। तब ई पन्ना फेर से लोड करीं।</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>कवनो दोसर सॉफ़्टवेयर एह डेटाबेस में ना लिखेला, भा ऊ अइसन संस्करण बा जवन %max जगह से जादे भाषा के जानेला भा सहेजे से मना करेला। ओकर कैश साफ़ कर दिहल गइल बा।</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>कवनो दोसर Exponential भा Platform जवन एह भाषा सभ के ना जानेला, सहेजत घरी एकर अनुवाद खो दिही, आ अइसन हर एक के इहाँ पहिचानल ना जा सकेला।</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>कवन संस्करण एह भाषा सभ के जानेला</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>कुछ भी ना बदलल गइल: पहिले दोसर सॉफ़्टवेयर वाला बॉक्स पर निशान लगाईं।</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>एगो चरण बाकी बा। ई %minutes मिनट के बाद कइल जा सकेला।</translation>
     </message>
 </context>
 <context>
@@ -59243,6 +59259,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>सूची</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>चुनल सामग्री भाषा %language अब नइखे। कवनो दोसर चुनीं।</translation>
     </message>
 </context>
 <context>

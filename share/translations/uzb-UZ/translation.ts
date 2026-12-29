@@ -5980,10 +5980,6 @@
         <translation>Tillarni %max ta joydan birisiz qoʻshish mumkin. Kontent boshqa har qanday tildagi kabi ularga tarjima qilinadi va ularda koʻrsatiladi, lekin ular obyekt yoki sinfning asosiy tili boʻla olmaydi. Joyi bor tillar oʻz holicha qoladi.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Bu maʼlumotlar bazasidagi Platform keshida hali ham eski javob turibdi va u shu vaqt ichida saqlashni rad etadi. Platform katalogida uning keshini tozalang, keyin buni shu yerda tasdiqlang:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Yoqishga quyidagilar toʻsqinlik qilmoqda:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Yoqish</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform keshi tozalandi</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max ta joydan ortiq tillar yoqilgan.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Bitta qadam qoldi: Platform keshini tozalang, keyin buni quyida tasdiqlang.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Hech narsa oʻzgartirilmadi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Bu maʼlumotlar bazasidagi Exponential Platform bir necha daqiqa eski javobni saqlab turishi mumkin. Agar u mavjud boʻlsa, uning katalogida keshini tozalang:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Oxirgi qadamni %minutes daqiqadan keyin bajarish mumkin. Oʻshanda bu sahifani qayta yuklang.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Bu maʼlumotlar bazasiga boshqa hech qanday dastur yozmaydi yoki yozadigan dastur %max ta joydan ortiq tillarni biladigan yoxud saqlashni rad etadigan versiyadir. Uning keshi tozalangan.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Bu tillarni bilmaydigan boshqa Exponential yoki Platform saqlash paytida ularning tarjimalarini yoʻqotadi va bundaylarning hammasini ham bu yerda aniqlab boʻlmaydi.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Bu tillarni qaysi versiyalar biladi</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Hech narsa oʻzgartirilmadi: avval boshqa dasturlar haqidagi katakchani belgilang.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Bitta qadam qoldi. Uni %minutes daqiqadan keyin bajarish mumkin.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>List</source>
         <translation>Roʻyxat</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Tanlangan kontent tili %language endi mavjud emas. Boshqasini tanlang.</translation>
     </message>
 </context>
 <context>

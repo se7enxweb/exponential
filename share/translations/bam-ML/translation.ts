@@ -5980,10 +5980,6 @@
         <translation>Kanw bɛ se ka fara a kan k'a sɔrɔ yɔrɔ %max si ma di u ma. Kɔnɔkow bɛ bayɛlɛma u la, ka jira u la i n'a fɔ kan wɛrɛw bɛɛ, nka u tɛ se ka kɛ objɛ walima kilasi ka kan kunba ye. Yɔrɔ bɛ kan minnu bolo, olu bɛ to u cogo la.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform min bɛ nin kunnafoniso kan, jaabi kɔrɔ bɛ a ka kasi la hali bi, wa a bɛ ban ka mara kɛ o waati la. A ka kasi saniya a ka dosiye kɔnɔ, o kɔ a jira yan ko o kɛra:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Nin ko ninnu b'a bali ka bila baara la:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Bila baara la</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform ka kasi saniyara</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Kan minnu tɛmɛna yɔrɔ %max kan, olu bilala baara la.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Sira kelen tora: Platform ka kasi saniya, o kɔ a jira duguma ko o kɛra.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Foyi ma yɛlɛma: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform min bɛ nin kunnafoniso kan, jaabi kɔrɔ bɛ se ka to a bolo miniti damadɔ kɔnɔ. Ni dɔ bɛ yen, a ka kasi saniya a ka dosiye kɔnɔ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Sira laban bɛ se ka kɛ miniti %minutes kɔfɛ. O waati la, nin ɲɛ da yɛlɛ kokura.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Porogaramu wɛrɛ si tɛ sɛbɛnni kɛ nin kunnafoniso kɔnɔ, walima a ye wɛrisiyɔn ye min bɛ kan tɛmɛnenw dɔn yɔrɔ %max kan, walima min bɛ ban ka mara kɛ. A ka kasi saniyara.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential wɛrɛ walima Platform min tɛ nin kanw dɔn, o bɛna u ka bayɛlɛmaliw tunun n'a bɛ mara kɛ, wa u bɛɛ tɛ se ka dɔn yan.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Wɛrisiyɔn minnu b'u dɔn</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Foyi ma yɛlɛma: kɛnɛ min bɛ kuma porogaramu wɛrɛw kan, o digi fɔlɔ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Sira kelen tora. A bɛ se ka kɛ miniti %minutes kɔfɛ.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>List</source>
         <translation>Lisi</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Kɔnɔkow kan sugandilen %language tɛ yen tun. Kan wɛrɛ sugandi.</translation>
     </message>
 </context>
 <context>

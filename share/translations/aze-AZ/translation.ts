@@ -5980,10 +5980,6 @@
         <translation>Dillər %max yerdən biri olmadan əlavə edilə bilər. Məzmun hər hansı başqa dildə olduğu kimi bu dillərə tərcümə edilir və bu dillərdə göstərilir, lakin onlar obyektin və ya sinifin əsas dili ola bilməz. Yeri olan dillər olduğu kimi qalır.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Bu verilənlər bazasındakı Platform köhnə cavabı hələ də keşində saxlayır və bu müddətdə yadda saxlamaqdan imtina edir. Platform qovluğunda onun keşini təmizləyin, sonra bunu burada təsdiqləyin:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Aktivləşdirməyə mane olanlar:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Aktivləşdir</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform keşi təmizləndi</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max yerdən əlavə dillər aktivdir.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Bir addım qalıb: Platform keşini təmizləyin, sonra bunu aşağıda təsdiqləyin.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Heç nə dəyişdirilmədi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Bu verilənlər bazasındakı Exponential Platform bir neçə dəqiqə köhnə cavabı saxlaya bilər. Belə bir quraşdırma varsa, onun qovluğunda keşini təmizləyin:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Son addım %minutes dəqiqədən sonra yerinə yetirilə bilər. Onda bu səhifəni yenidən yükləyin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Bu verilənlər bazasına başqa heç bir proqram yazmır və ya yazan proqram %max yerdən əlavə dilləri tanıyan, yaxud yadda saxlamaqdan imtina edən versiyadır. Onun keşi təmizlənib.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Bu dilləri tanımayan başqa bir Exponential və ya Platform yadda saxlayarkən onların tərcümələrini itirər və belələrinin hamısını burada tanımaq mümkün deyil.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Bu dilləri hansı versiyalar tanıyır</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Heç nə dəyişdirilmədi: əvvəlcə digər proqramlar haqqında xananı işarələyin.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Bir addım qalıb. O, %minutes dəqiqədən sonra yerinə yetirilə bilər.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Düyünün sinfini dəyişdirmə funksiyasından istifadə edərək dəyişməli
     <message>
         <source>List</source>
         <translation>Siyahı</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Seçilmiş məzmun dili %language artıq mövcud deyil. Başqasını seçin.</translation>
     </message>
 </context>
 <context>

@@ -5978,10 +5978,6 @@
         <translation>Езици могат да се добавят без едно от тези %max места. Съдържанието се превежда на тях и се показва на тях както на всеки друг език, но те не могат да бъдат основен език на обект или клас. Езиците с място остават, както са.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform в тази база данни все още има стария отговор в своя кеш и дотогава отказва да записва. Изчистете нейния кеш в нейната директория, след което потвърдете това тук:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Включването се възпрепятства от следното:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Включи</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Кешът на Platform е изчистен</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Езиците извън тези %max места са включени.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Остава една стъпка: изчистете кеша на Platform, след което потвърдете това по-долу.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Нищо не беше променено: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform в тази база данни може още няколко минути да има стария отговор. Ако има такава, изчистете нейния кеш в нейната директория:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Последната стъпка може да се изпълни след %minutes минути. Тогава заредете тази страница отново.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Никой друг софтуер не записва в тази база данни или това е версия, която познава езиците извън тези %max места или отказва да записва. Нейният кеш е изчистен.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Друг Exponential или Platform, който не познава тези езици, би загубил преводите им при запис, а не всеки може да бъде разпознат тук.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Кои версии ги познават</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Нищо не беше променено: първо поставете отметка в квадратчето за другия софтуер.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Остава една стъпка. Тя може да се изпълни след %minutes минути.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Списък</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Избраният език на съдържанието %language вече не съществува. Изберете друг.</translation>
     </message>
 </context>
 <context>

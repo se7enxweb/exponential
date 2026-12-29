@@ -5978,10 +5978,6 @@
         <translation>ਭਾਸ਼ਾਵਾਂ %max ਥਾਵਾਂ ਵਿੱਚੋਂ ਕਿਸੇ ਤੋਂ ਬਿਨਾਂ ਸ਼ਾਮਲ ਕੀਤੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ। ਕਿਸੇ ਵੀ ਹੋਰ ਭਾਸ਼ਾ ਵਾਂਗ ਸਮੱਗਰੀ ਦਾ ਉਹਨਾਂ ਵਿੱਚ ਅਨੁਵਾਦ ਹੁੰਦਾ ਹੈ ਅਤੇ ਉਹਨਾਂ ਵਿੱਚ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ, ਪਰ ਉਹ ਕਿਸੇ ਆਬਜੈਕਟ ਜਾਂ ਕਲਾਸ ਦੀ ਮੁੱਖ ਭਾਸ਼ਾ ਨਹੀਂ ਹੋ ਸਕਦੀਆਂ। ਥਾਂ ਵਾਲੀਆਂ ਭਾਸ਼ਾਵਾਂ ਜਿਵੇਂ ਹਨ ਉਵੇਂ ਹੀ ਰਹਿੰਦੀਆਂ ਹਨ।</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ਇਸ ਡਾਟਾਬੇਸ ਉੱਤੇ ਚੱਲ ਰਹੇ Platform ਦੇ ਕੈਸ਼ ਵਿੱਚ ਹਾਲੇ ਵੀ ਪੁਰਾਣਾ ਜਵਾਬ ਹੈ ਅਤੇ ਉਦੋਂ ਤੱਕ ਉਹ ਸੰਭਾਲਣ ਤੋਂ ਇਨਕਾਰ ਕਰਦਾ ਹੈ। ਉਸਦੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਉਸਦਾ ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ, ਫਿਰ ਇੱਥੇ ਇਸਦੀ ਪੁਸ਼ਟੀ ਕਰੋ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ਚਾਲੂ ਕਰਨ ਵਿੱਚ ਇਹ ਰੁਕਾਵਟਾਂ ਹਨ:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>ਚਾਲੂ ਕਰੋ</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform ਦਾ ਕੈਸ਼ ਸਾਫ਼ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max ਥਾਵਾਂ ਤੋਂ ਵੱਧ ਭਾਸ਼ਾਵਾਂ ਦੀ ਸਹੂਲਤ ਚਾਲੂ ਹੈ।</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ਇੱਕ ਕਦਮ ਬਾਕੀ ਹੈ: Platform ਦਾ ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ, ਫਿਰ ਹੇਠਾਂ ਇਸਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ਇਸ ਡਾਟਾਬੇਸ ਉੱਤੇ ਚੱਲ ਰਹੇ ਕਿਸੇ Exponential Platform ਕੋਲ ਕੁਝ ਮਿੰਟਾਂ ਤੱਕ ਪੁਰਾਣਾ ਜਵਾਬ ਹੋ ਸਕਦਾ ਹੈ। ਜੇ ਅਜਿਹਾ ਕੋਈ ਹੈ, ਤਾਂ ਉਸਦੀ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਉਸਦਾ ਕੈਸ਼ ਸਾਫ਼ ਕਰੋ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ਆਖਰੀ ਕਦਮ %minutes ਮਿੰਟਾਂ ਬਾਅਦ ਪੂਰਾ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ। ਉਦੋਂ ਇਹ ਸਫ਼ਾ ਮੁੜ ਲੋਡ ਕਰੋ।</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ਕੋਈ ਹੋਰ ਸਾਫਟਵੇਅਰ ਇਸ ਡਾਟਾਬੇਸ ਵਿੱਚ ਨਹੀਂ ਲਿਖਦਾ, ਜਾਂ ਉਹ ਅਜਿਹਾ ਵਰਜ਼ਨ ਹੈ ਜੋ %max ਥਾਵਾਂ ਤੋਂ ਵੱਧ ਭਾਸ਼ਾਵਾਂ ਨੂੰ ਜਾਣਦਾ ਹੈ ਜਾਂ ਸੰਭਾਲਣ ਤੋਂ ਇਨਕਾਰ ਕਰਦਾ ਹੈ। ਉਸਦਾ ਕੈਸ਼ ਸਾਫ਼ ਕਰ ਦਿੱਤਾ ਗਿਆ ਹੈ।</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ਕੋਈ ਹੋਰ Exponential ਜਾਂ Platform ਜੋ ਇਹਨਾਂ ਭਾਸ਼ਾਵਾਂ ਨੂੰ ਨਹੀਂ ਜਾਣਦਾ, ਸੰਭਾਲਣ ਵੇਲੇ ਇਹਨਾਂ ਦੇ ਅਨੁਵਾਦ ਗੁਆ ਦੇਵੇਗਾ, ਅਤੇ ਅਜਿਹੇ ਹਰ ਇੱਕ ਨੂੰ ਇੱਥੇ ਪਛਾਣਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ਕਿਹੜੇ ਵਰਜ਼ਨ ਇਹਨਾਂ ਭਾਸ਼ਾਵਾਂ ਨੂੰ ਜਾਣਦੇ ਹਨ</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ਕੁਝ ਵੀ ਨਹੀਂ ਬਦਲਿਆ ਗਿਆ: ਪਹਿਲਾਂ ਹੋਰ ਸਾਫਟਵੇਅਰ ਬਾਰੇ ਚੈੱਕਬਾਕਸ ’ਤੇ ਨਿਸ਼ਾਨ ਲਗਾਓ।</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ਇੱਕ ਕਦਮ ਬਾਕੀ ਹੈ। ਇਹ %minutes ਮਿੰਟਾਂ ਬਾਅਦ ਪੂਰਾ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ਸੂਚੀ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ਚੁਣੀ ਗਈ ਸਮੱਗਰੀ ਭਾਸ਼ਾ %language ਹੁਣ ਮੌਜੂਦ ਨਹੀਂ ਹੈ। ਕੋਈ ਹੋਰ ਚੁਣੋ।</translation>
     </message>
 </context>
 <context>

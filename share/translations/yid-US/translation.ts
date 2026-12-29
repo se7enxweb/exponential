@@ -5980,10 +5980,6 @@
         <translation>שפּראַכן קען מען צוגעבן אָן איינעם פֿון די %max ערטער. אינהאַלט ווערט איבערגעזעצט אויף זיי און געוויזן אין זיי ווי אין יעדער אַנדערער שפּראַך, אָבער זיי קענען ניט זייַן די הויפּטשפּראַך פֿון אַן אָביעקט אָדער אַ קלאַס. שפּראַכן מיט אַן אָרט בלייַבן ווי זיי זענען.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>די Platform אויף דער דאַטנבאַזע האָט נאָך דעם אַלטן ענטפֿער אין איר קאַש און זאָגט זיך דערווייַל אָפּ אויפֿצוהיטן. ליידיקט אויס איר קאַש אין איר מאַפּע, און באַשטעטיקט עס דערנאָך דאָ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>דאָס שטערט דעם אָנשאַלטן:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>אָנשאַלטן</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>דער קאַש פֿון דער Platform איז אויסגעליידיקט</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>שפּראַכן איבער די %max ערטער זענען אָנגעשאַלטן.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ס'בלייַבט נאָך איין שריט: ליידיקט אויס דעם קאַש פֿון דער Platform, און באַשטעטיקט עס דערנאָך אונטן.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>גאָרנישט איז ניט געענדערט געוואָרן: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>אַן Exponential Platform אויף דער דאַטנבאַזע קען נאָך עטלעכע מינוט האָבן דעם אַלטן ענטפֿער. אויב ס'איז דאָ אַזאַ, ליידיקט אויס איר קאַש אין איר מאַפּע:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>דעם לעצטן שריט קען מען טאָן אין %minutes מינוט אַרום. לאָדט דעמאָלט ווידער די זייַט.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>קיין אַנדער ווייכוואַרג שרייַבט ניט אין דער דאַטנבאַזע, אָדער עס איז אַ ווערסיע וואָס קען שפּראַכן איבער די %max ערטער אָדער זאָגט זיך אָפּ אויפֿצוהיטן. איר קאַש איז אויסגעליידיקט געוואָרן.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>אַן אַנדער Exponential אָדער אַ Platform וואָס קען ניט די שפּראַכן וואָלט פֿאַרלוירן זייערע איבערזעצונגען בייַם אויפֿהיטן, און ניט יעדע קען מען דאָ דערקענען.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>וועלכע ווערסיעס קענען זיי</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>גאָרנישט איז ניט געענדערט געוואָרן: צייכנט פֿריִער אָן דאָס קעסטל וועגן דעם אַנדערן ווייכוואַרג.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ס'בלייַבט נאָך איין שריט. מען קען אים טאָן אין %minutes מינוט אַרום.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>רשימה</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>די אויסגעקליבענע אינהאַלט־שפּראַך %language עקזיסטירט מער ניט. קלייַבט אויס אַן אַנדערע.</translation>
     </message>
 </context>
 <context>

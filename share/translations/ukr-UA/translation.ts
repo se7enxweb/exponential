@@ -5978,10 +5978,6 @@
         <translation>Мови можна додавати без одного з %max місць. Вміст перекладається ними й показується ними, як і будь-якою іншою мовою, але вони не можуть бути основною мовою об'єкта або класу. Мови, що мають місце, залишаються без змін.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform у цій базі даних ще має у своєму кеші стару відповідь і тим часом відмовляється зберігати. Очистьте її кеш у її каталозі, а потім підтвердьте це тут:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Увімкненню перешкоджає таке:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Увімкнути</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Кеш Platform очищено</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Мови понад %max місць увімкнено.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Залишився один крок: очистьте кеш Platform, а потім підтвердьте це нижче.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Нічого не змінено: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform у цій базі даних може ще кілька хвилин мати стару відповідь. Якщо вона є, очистьте її кеш у її каталозі:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Останній крок можна виконати через %minutes хв. Тоді завантажте цю сторінку знову.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Жодне інше програмне забезпечення не записує в цю базу даних, або це версія, яка знає мови понад %max місць чи відмовляється зберігати. Її кеш очищено.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Інший Exponential або Platform, що не знають цих мов, під час збереження втратили б їхні переклади, і не кожну таку програму можна розпізнати тут.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Які версії їх знають</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Нічого не змінено: спочатку позначте прапорець щодо іншого програмного забезпечення.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Залишився один крок. Його можна виконати через %minutes хв.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Список</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Вибраної мови вмісту %language більше не існує. Виберіть іншу.</translation>
     </message>
 </context>
 <context>

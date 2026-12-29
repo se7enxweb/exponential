@@ -326,7 +326,18 @@ class Edit extends \Exponential\Runnable\ModuleView
                 continue;
             }
 
-            $eventType->fetchHTTPInput( $http, "WorkflowEvent", $event );
+            try
+            {
+                $eventType->fetchHTTPInput( $http, "WorkflowEvent", $event );
+            }
+            catch ( \RuntimeException $e )
+            {
+                // the form is shown again with the reason, and nothing is stored
+                $canStore = false;
+                $validation['processed'] = true;
+                $validation['events'][] = array( 'id' => $event->attribute( 'id' ), 'placement' => $event->attribute( 'placement' ),
+                                                 'workflow_type' => $eventType, 'reason' => array( 'text' => $e->getMessage() ) );
+            }
             if ( $customActionAttributeID == $event->attribute( "id" ) )
             {
                 $event->customHTTPAction( $http, $customAction );

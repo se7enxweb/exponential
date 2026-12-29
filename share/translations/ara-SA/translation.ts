@@ -5978,10 +5978,6 @@
         <translation>يمكن إضافة لغات من دون مكان من الأماكن الـ %max. يُترجم المحتوى إليها ويُعرض بها كأي لغة أخرى، لكنها لا يمكن أن تكون اللغة الرئيسية لكائن أو فئة. تبقى اللغات التي لها مكان كما هي.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ما زالت الـ Platform العاملة على قاعدة البيانات هذه تحتفظ بالإجابة القديمة في ذاكرة التخزين المؤقت لديها، وترفض الحفظ في هذه الأثناء. امسح ذاكرة التخزين المؤقت الخاصة بها في مجلدها، ثم أكّد ذلك هنا:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ما يحول دون التفعيل:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>تفعيل</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>مُسحت ذاكرة التخزين المؤقت الخاصة بالـ Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>اللغات الزائدة على الأماكن الـ %max مفعّلة.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>تبقّت خطوة واحدة: امسح ذاكرة التخزين المؤقت الخاصة بالـ Platform، ثم أكّد ذلك أدناه.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>لم يتغير شيء: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>قد تحتفظ Exponential Platform عاملة على قاعدة البيانات هذه بالإجابة القديمة لبضع دقائق. إن وُجدت، فامسح ذاكرة التخزين المؤقت الخاصة بها في مجلدها:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>يمكن تنفيذ الخطوة الأخيرة بعد %minutes دقيقة. أعد تحميل هذه الصفحة حينها.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>لا يكتب أي برنامج آخر في قاعدة البيانات هذه، أو أنه إصدار يعرف اللغات الزائدة على الأماكن الـ %max أو يرفض الحفظ. وقد مُسحت ذاكرة التخزين المؤقت الخاصة به.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>إذا كان هناك Exponential آخر أو Platform لا يعرف هذه اللغات، فسيفقد ترجماتها عند الحفظ، ولا يمكن التعرف هنا على كل واحد منها.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>الإصدارات التي تعرفها</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>لم يتغير شيء: حدد أولًا المربع الخاص بالبرامج الأخرى.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>تبقّت خطوة واحدة. يمكن تنفيذها بعد %minutes دقيقة.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>قائمة</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>لم تعد لغة المحتوى المختارة %language موجودة. اختر لغة أخرى.</translation>
     </message>
 </context>
 <context>

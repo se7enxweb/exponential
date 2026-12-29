@@ -5978,10 +5978,6 @@
         <translation>Is féidir teangacha a chur leis gan ceann den %max áit a úsáid. Aistrítear ábhar go dtí iad agus taispeántar iontu é mar a dhéantar in aon teanga eile, ach ní féidir leo a bheith ina bpríomhtheanga ag oibiacht ná ag aicme. Fanann na teangacha a bhfuil áit acu mar atá siad.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Tá an seanfhreagra fós ina thaisce ag Platform ar an mbunachar sonraí seo agus diúltaíonn sé sábháil idir an dá linn. Glan a thaisce ina eolaire, ansin deimhnigh anseo é:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Cuireann sé seo bac ar chur ar siúl:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Cuir ar siúl</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Tá taisce Platform glanta</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Tá teangacha thar an %max áit curtha ar siúl.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Tá céim amháin fágtha: glan taisce Platform, ansin deimhnigh thíos é.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Níor athraíodh aon rud: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>D'fhéadfadh an seanfhreagra a bheith ag Exponential Platform ar an mbunachar sonraí seo go ceann roinnt nóiméad. Má tá ceann ann, glan a thaisce ina eolaire:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Is féidir an chéim dheireanach a dhéanamh i gceann %minutes nóiméad. Lódáil an leathanach seo arís ansin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ní scríobhann aon bhogearraí eile chuig an mbunachar sonraí seo, nó is leagan é a aithníonn teangacha thar an %max áit nó a dhiúltaíonn sábháil. Glanadh a thaisce.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Chaillfeadh Exponential eile nó Platform nach n-aithníonn na teangacha seo a gcuid aistriúchán agus é ag sábháil, agus ní féidir gach ceann a aithint anseo.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Cé na leaganacha a aithníonn iad</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Níor athraíodh aon rud: cuir tic sa bhosca faoi na bogearraí eile ar dtús.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Tá céim amháin fágtha. Is féidir í a dhéanamh i gceann %minutes nóiméad.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
     <message>
         <source>List</source>
         <translation>Liosta</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Níl an teanga ábhair roghnaithe %language ann a thuilleadh. Roghnaigh ceann eile.</translation>
     </message>
 </context>
 <context>

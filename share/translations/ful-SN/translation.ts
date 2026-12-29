@@ -5980,10 +5980,6 @@
         <translation>Ɗemɗe ina mbaawi ɓeydeede tawa njogaaki hay gooto e nokkuuji %max ɗii. Loowdi ina firee e majje, ina hollee e majje hono e ɗemngal goɗngal fof, kono ɗe mbaawaa laataade ɗemngal mawngal huunde walla sifaa. Ɗemɗe jogiiɗe nokku keddoto ko no ngonirnoo nii.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform gonɗo e ndee base de données ina jogii haa jooni jaabawol kiiɗngol ngol e cache mum, omo salii mooftude jooni. Laɓɓin cache makko e dossier makko, refti tabbitin ɗum ɗoo:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ɗum ɗoo ina haɗa huuɓnude ɗum:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Huuɓnu</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cache Platform oo laɓɓinaama</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Ɗemɗe ɓurtuɗe nokkuuji %max ɗii huuɓnaama.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Heddii jahal gooto: laɓɓin cache Platform oo, refti tabbitin ɗum les ɗoo.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Huunde waylaaka: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform gonɗo e ndee base de données ina waawi jogaade jaabawol kiiɗngol ngol e nder minitaaji seeɗa. So gooto ina woodi, laɓɓin cache makko e dossier makko:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Jahal cakkitiingal ina waawi waɗeede caggal minit %minutes. Loow hello ngoo kadi e oon waktu.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Alaa logiciel goɗɗo binndoowo e ndee base de données, walla ko yamre anndunde ɗemɗe ɓurtuɗe nokkuuji %max ɗii walla salotoonde mooftude. Cache mum laɓɓinaama.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential goɗɗo walla Platform mo anndaa ɗee ɗemɗe maa majjin pirooji majje so ina moofta, tee wonaa fof mbaawi anndeede ɗoo.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Yamreeji annduɗi ɗe</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Huunde waylaaka: maandu adan kaaso logiciel goɗɗo oo.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Heddii jahal gooto. Ina waawi waɗeede caggal minit %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
     <message>
         <source>List</source>
         <translation>Doggol</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ɗemngal loowdi suɓaangal %language alaa kadi. Suɓo goɗngal.</translation>
     </message>
 </context>
 <context>

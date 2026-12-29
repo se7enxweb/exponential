@@ -5980,10 +5980,6 @@
         <translation>Rěče hodźa so bjez jednoho z %max městnow přidać. Wobsah so do nich přełožuje a w nich pokazuje kaž w kóždej druhej rěči, ale wone njemóža hłowna rěč objekta abo klasy być. Rěče z městnom wostanu, kaž su.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform na tutej datowej bance ma hišće staru wotmołwu w swojim pufrowaku a zapowěda mjeztym składowanje. Wuprózdńće jeho pufrowak w jeho rjadowaku a wobkrućće to potom tu:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>To zapinjenju zadźěwa:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Zapinyć</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Pufrowak Platform je wuprózdnjeny</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Rěče zwonka %max městnow su zapinjene.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Jedyn kročel hišće pobrachuje: wuprózdńće pufrowak Platform a wobkrućće to potom deleka.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Ničo njeje so změniło: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform na tutej datowej bance móže hišće někotre mjeńšiny staru wotmołwu měć. Jeli tajki eksistuje, wuprózdńće jeho pufrowak w jeho rjadowaku:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Posledni kročel hodźi so za %minutes min přewjesć. Začitajće potom tutu stronu znowa.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Žana druha software do tuteje datoweje banki njepisa, abo je to wersija, kotraž rěče zwonka %max městnow znaje abo składowanje zapowěda. Jeje pufrowak je so wuprózdnił.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Druhi Exponential abo Platform, kotryž tute rěče njeznaje, by při składowanju jich přełožki zhubił, a nic kóždy hodźi so tu spóznać.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kotre wersije je znaja</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ničo njeje so změniło: markěrujće najprjedy kašćik wo druhej software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Jedyn kročel hišće pobrachuje. Hodźi so za %minutes min přewjesć.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Musyće klasu suka z funkciju wuměny změnić.</translation>
     <message>
         <source>List</source>
         <translation>Lisćina</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Wubrana rěč wobsaha %language hižo njeeksistuje. Wubjerće druhu.</translation>
     </message>
 </context>
 <context>

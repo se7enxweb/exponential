@@ -5980,10 +5980,6 @@
         <translation>Mitauro inogona kuwedzerwa isina imwe yenzvimbo %max. Zvirimo zvinoshandurirwa nekuratidzwa mumitauro iyi semune mumwe mutauro upi neupi, asi haigoni kuva mutauro mukuru wechinhu kana wekirasi. Mitauro ine nzvimbo inoramba yakadaro.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform iri padhatabhesi iyi ichine mhinduro yekare mu cache yayo uye parizvino inoramba kuchengetedza. Chenesai cache yayo mudhairekitori rayo, mobva masimbisa pano:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Izvi zvinodzivisa kubatidza:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Batidza</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cache ye Platform yacheneswa</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Mitauro inopfuura nzvimbo %max yakabatidzwa.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Chasara nhanho imwe: chenesai cache ye Platform, mobva masimbisa pazasi.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Hapana chakachinjwa: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform iri padhatabhesi iyi inogona kuva nemhinduro yekare kwemaminitsi mashoma. Kana iripo, chenesai cache yayo mudhairekitori rayo:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Nhanho yekupedzisira inogona kuitwa mushure memaminitsi %minutes. Vhurai peji iyi zvakare panguva iyoyo.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Hapana imwe purogiramu inonyora mudhatabhesi iyi, kana kuti ivhezheni inoziva mitauro inopfuura nzvimbo %max kana inoramba kuchengetedza. Cache yayo yacheneswa.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Imwe Exponential kana Platform isingazivi mitauro iyi ingarasa shanduro dzayo painochengetedza, uye hadzisi dzose dzinogona kuzivikanwa pano.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Mavhezheni anoiziva</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Hapana chakachinjwa: tangai maisa chekera mubhokisi riri maererano nemamwe mapurogiramu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Chasara nhanho imwe. Inogona kuitwa mushure memaminitsi %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
     <message>
         <source>List</source>
         <translation>Rondedzero</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Mutauro wezvirimo wakasarudzwa %language hauchipo. Sarudzai mumwe.</translation>
     </message>
 </context>
 <context>

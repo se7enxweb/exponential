@@ -5980,10 +5980,6 @@
         <translation>Dilleri %max orundan birini almazdan goşup bolýar. Mazmun beýleki dillerdäki ýaly olara terjime edilýär we olarda görkezilýär, ýöne olar obýektiň ýa-da klasyň esasy dili bolup bilmeýär. Orny bar bolan diller öňküligine galýar.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Bu maglumatlar binýadyndaky Platform keşinde henizem köne jogap bar we ol häzirlikçe ýatda saklamakdan ýüz öwürýär. Platform katalogynda onuň keşini arassalaň, soňra muny şu ýerde tassyklaň:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Işjeňleşdirmäge şular päsgel berýär:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Işjeňleşdir</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform keşi arassalandy</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max orundan artyk diller işjeňleşdirilen.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Bir ädim galdy: Platform keşini arassalaň, soňra muny aşakda tassyklaň.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Hiç zat üýtgedilmedi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Bu maglumatlar binýadyndaky Exponential Platform birnäçe minutlap köne jogaby saklap biler. Ol bar bolsa, onuň katalogynda keşini arassalaň:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Soňky ädimi %minutes minutdan soň ýerine ýetirip bolýar. Şonda bu sahypany gaýtadan ýükläň.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Bu maglumatlar binýadyna başga hiç bir programma üpjünçiligi ýazmaýar ýa-da ol %max orundan artyk dilleri bilýän ýa bolmasa ýatda saklamakdan ýüz öwürýän wersiýadyr. Onuň keşi arassalandy.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Bu dilleri bilmeýän başga Exponential ýa-da Platform ýatda saklanda olaryň terjimelerini ýitirer we şeýleleriň hemmesini bu ýerde tanap bolmaýar.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Bu dilleri haýsy wersiýalar bilýär</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Hiç zat üýtgedilmedi: ilki bilen beýleki programma üpjünçiligi baradaky gutyjygy belläň.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Bir ädim galdy. Ony %minutes minutdan soň ýerine ýetirip bolýar.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
     <message>
         <source>List</source>
         <translation>Sanaw</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Saýlanan mazmun dili %language indi ýok. Başgasyny saýlaň.</translation>
     </message>
 </context>
 <context>

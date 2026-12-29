@@ -5980,10 +5980,6 @@
         <translation>Có thể thêm ngôn ngữ mà không cần một trong %max chỗ. Nội dung được dịch sang các ngôn ngữ đó và hiển thị bằng chúng như với mọi ngôn ngữ khác, nhưng chúng không thể là ngôn ngữ chính của một đối tượng hay một lớp. Các ngôn ngữ có chỗ vẫn giữ nguyên như cũ.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform trên cơ sở dữ liệu này vẫn còn câu trả lời cũ trong bộ nhớ đệm và trong thời gian đó từ chối lưu. Hãy xóa bộ nhớ đệm của nó trong thư mục của nó, rồi xác nhận tại đây:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Những điều sau đang cản trở việc bật:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Bật</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Bộ nhớ đệm của Platform đã được xóa</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Các ngôn ngữ vượt quá %max chỗ đã được bật.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Còn một bước nữa: xóa bộ nhớ đệm của Platform, rồi xác nhận bên dưới.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Không có gì được thay đổi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Một Exponential Platform trên cơ sở dữ liệu này có thể còn giữ câu trả lời cũ trong vài phút. Nếu có, hãy xóa bộ nhớ đệm của nó trong thư mục của nó:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Có thể thực hiện bước cuối cùng sau %minutes phút nữa. Khi đó hãy tải lại trang này.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Không có phần mềm nào khác ghi vào cơ sở dữ liệu này, hoặc đó là phiên bản biết các ngôn ngữ vượt quá %max chỗ hoặc từ chối lưu. Bộ nhớ đệm của nó đã được xóa.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Một Exponential khác hoặc một Platform không biết các ngôn ngữ này sẽ làm mất các bản dịch của chúng khi lưu, và không phải trường hợp nào cũng có thể nhận ra tại đây.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Những phiên bản nào biết các ngôn ngữ này</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Không có gì được thay đổi: trước tiên hãy đánh dấu ô về phần mềm khác.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Còn một bước nữa. Có thể thực hiện bước này sau %minutes phút nữa.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Bạn sẽ cần thay đổi lớp của nút bằng chức năng hoán đổi.<
     <message>
         <source>List</source>
         <translation>Danh sách</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ngôn ngữ nội dung đã chọn %language không còn tồn tại. Hãy chọn một ngôn ngữ khác.</translation>
     </message>
 </context>
 <context>

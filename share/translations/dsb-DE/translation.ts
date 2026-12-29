@@ -5978,10 +5978,6 @@
         <translation>Rěcy daju se bźez jadnogo z %max městnow pśidaś. Wopśimjeśe pśełožujo se do nich a pokazujo se w nich ako w kuždej drugej rěcy, ale wóne njamógu głowna rěc objekta abo klase byś. Rěcy z městnom wóstanu tak, ako su.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform na toś tej datowej bance ma hyšći stare wótegrono w swójom pufrowaku a wótpokazujo mjaztym składowanje. Wuprozniśo jogo pufrowak w jogo zarědniku a wobkšuśćo to pótom how:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Slědujuce zajźujo zašaltowanjeju:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Zašaltowaś</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Pufrowak za Platform jo se wuproznił</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Rěcy zwenka %max městnow su zašaltowane.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Jaden kšac hyšći felujo: wuprozniśo pufrowak za Platform a wobkšuśćo to pótom dołojce.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nic njejo se změniło: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform na toś tej datowej bance móžo někotare minuty hyšći stare wótegrono měś. Jolic jaden eksistěrujo, wuprozniśo jogo pufrowak w jogo zarědniku:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Slědny kšac dajo se za %minutes min wuwjasć. Zacytajśo pótom toś ten bok znowego.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Žedna druga softwara njepišo do toś teje datoweje banki, abo jo to wersija, kótaraž rěcy zwenka %max městnow znajo abo składowanje wótpokazujo. Jeje pufrowak jo se wuproznił.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Drugi Exponential abo Platform, kótaryž toś te rěcy njeznajo, by pśi składowanju jich pśełožki zgubił, a nic kuždy dajo se how spóznaś.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kótare wersije je znaju</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nic njejo se změniło: markěrujśo nejpjerwjej kašćik wó drugej softwarje.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Jaden kšac hyšći felujo. Dajo se za %minutes min wuwjasć.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Musyśo klasu suka z funkciju wuměnjenja změniś.</translation>
     <message>
         <source>List</source>
         <translation>Lisćina</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Wubrana rěc wopśimjeśa %language wěcej njeeksistěrujo. Wubjeŕśo drugu.</translation>
     </message>
 </context>
 <context>

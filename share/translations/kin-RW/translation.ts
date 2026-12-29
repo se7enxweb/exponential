@@ -5980,10 +5980,6 @@
         <translation>Indimi zishobora kongerwaho zidafite umwe mu myanya %max. Ibirimo bihindurwa muri izo ndimi kandi bikazerekanwamo nk'uko bimeze mu rundi rurimi rwose, ariko ntizishobora kuba ururimi rw'ibanze rw'ikintu cyangwa rw'ubwoko. Indimi zifite umwanya ziguma uko ziri.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform iri kuri ubu bubiko bw'amakuru iracyafite igisubizo cya kera mu bubiko bwayo bw'agateganyo kandi hagati aho yanga kubika. Musibe ububiko bwayo bw'agateganyo mu bubiko bwayo bw'amafayili, hanyuma mubyemeze hano:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ibi birabuza gufungura:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Gufungura</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Ububiko bw'agateganyo bwa Platform bwasibwe</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Indimi zirenze imyanya %max zafunguwe.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Hasigaye intambwe imwe: musibe ububiko bw'agateganyo bwa Platform, hanyuma mubyemeze hasi.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nta cyahinduwe: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform iri kuri ubu bubiko bw'amakuru ishobora kumarana igisubizo cya kera iminota mike. Niba ihari, musibe ububiko bwayo bw'agateganyo mu bubiko bwayo bw'amafayili:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Intambwe ya nyuma ishobora gukorwa mu minota %minutes. Icyo gihe muzongere mufungure uru rupapuro.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nta yindi porogaramu yandika muri ubu bubiko bw'amakuru, cyangwa ni verisiyo izi indimi zirenze imyanya %max cyangwa yanga kubika. Ububiko bwayo bw'agateganyo bwasibwe.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Indi Exponential cyangwa Platform itazi izi ndimi yatakaza ubusobanuro bwazo igihe ibika, kandi si zose zishobora kumenyekana hano.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Verisiyo zizi izo ndimi</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nta cyahinduwe: mubanze mushyire akamenyetso mu gasanduku kerekeye izindi porogaramu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Hasigaye intambwe imwe. Ishobora gukorwa mu minota %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
     <message>
         <source>List</source>
         <translation>Urutonde</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ururimi rw'ibirimo rwahiswemo %language ntirukibaho. Muhitemo urundi.</translation>
     </message>
 </context>
 <context>

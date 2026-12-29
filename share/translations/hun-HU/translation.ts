@@ -5978,10 +5978,6 @@
         <translation>Nyelvek a(z) %max hely egyikének használata nélkül is hozzáadhatók. A tartalom ugyanúgy lefordítható rájuk és megjeleníthető rajtuk, mint bármely más nyelven, de nem lehetnek egy objektum vagy osztály fő nyelve. A hellyel rendelkező nyelvek változatlanok maradnak.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Az ezt az adatbázist használó Platform gyorsítótárában még a régi válasz van, és addig nem hajlandó menteni. Ürítse a gyorsítótárát a saját könyvtárában, majd erősítse meg itt:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>A bekapcsolás akadályai:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Bekapcsolás</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>A Platform gyorsítótára ürítve</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>A(z) %max helyen túli nyelvek be vannak kapcsolva.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Egy lépés van hátra: ürítse a Platform gyorsítótárát, majd erősítse meg alább.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Semmi sem változott: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Az ezt az adatbázist használó Exponential Platform még néhány percig a régi választ tárolhatja. Ha van ilyen, ürítse a gyorsítótárát a saját könyvtárában:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Az utolsó lépés %minutes perc múlva végezhető el. Akkor töltse be újra ezt az oldalt.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Más szoftver nem ír ebbe az adatbázisba, vagy olyan verzió, amely ismeri a(z) %max helyen túli nyelveket, vagy megtagadja a mentést. A gyorsítótára ürítve lett.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Egy másik Exponential vagy egy Platform, amely nem ismeri ezeket a nyelveket, mentéskor elveszítené a fordításaikat, és itt nem mindegyik ismerhető fel.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Mely verziók ismerik őket</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Semmi sem változott: először jelölje be a másik szoftverre vonatkozó négyzetet.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Egy lépés van hátra. %minutes perc múlva végezhető el.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ A csomópont osztályát a csere funkcióval kell módosítania.</translation>
     <message>
         <source>List</source>
         <translation>Lista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>A kiválasztott tartalomnyelv (%language) már nem létezik. Válasszon másikat.</translation>
     </message>
 </context>
 <context>

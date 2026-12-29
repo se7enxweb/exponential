@@ -104,6 +104,44 @@ class expExtraLanguageState
     }
 
     /**
+     * The time by the clock of the database: every server and every process on it reads the same one.
+     *
+     * Read from the row of the switch, because not every engine has a SELECT without a table.
+     *
+     * @throws RuntimeException when it cannot be read, also without that row
+     * @return int seconds since 1970-01-01 UTC
+     */
+    public static function databaseTime()
+    {
+        $db = eZDB::instance();
+        $time = false;
+        $error = '';
+        try
+        {
+            if ( $db->databaseName() === 'mongo' )
+            {
+                $answer = current( iterator_to_array( $db->getClient()->selectDatabase( $db->DB )->command( array( 'hello' => 1 ) ) ) );
+                $time = isset( $answer['localTime'] ) ? $answer['localTime']->toDateTime()->getTimestamp() : false;
+            }
+            else
+            {
+                $dialect = strtr( preg_replace( '/^pdo_/', '', $db->databaseName() ), array( 'pgsql' => 'postgresql', 'oci' => 'oracle', 'sqlsrv' => 'sqlserver' ) );
+                // a driver without a dialect of its own understands the forms of MySQL
+                $now = expDBSQLHelpers::unixTimestamp( in_array( $dialect, expDBSQLHelpers::DIALECTS, true ) ? $dialect : 'mysql' );
+                $rows = $db->arrayQuery( "SELECT $now AS database_time FROM ezsite_data WHERE name = '" . $db->escapeString( self::NAME ) . "'", array(), eZDBInterface::SERVER_MASTER );
+                $time = is_array( $rows ) && $rows ? reset( $rows[0] ) : false;
+            }
+        }
+        catch ( Exception $e )
+        {
+            $error = ': ' . $e->getMessage();
+        }
+        if ( !is_numeric( $time ) || $time <= 0 )
+            throw new RuntimeException( "the time of the database could not be read$error" );
+        return (int)$time;
+    }
+
+    /**
      * @throws RuntimeException when the state cannot be read
      * @return bool
      */

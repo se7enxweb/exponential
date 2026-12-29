@@ -5978,10 +5978,6 @@
         <translation>Gjuhët mund të shtohen pa një nga %max vendet. Përmbajtja përkthehet në to dhe shfaqet në to si në çdo gjuhë tjetër, por ato nuk mund të jenë gjuha kryesore e një objekti ose e një klase. Gjuhët me vend mbeten siç janë.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform në këtë bazë të dhënash e ka ende përgjigjen e vjetër në memorien e përkohshme dhe ndërkohë refuzon të ruajë. Pastroni memorien e tij të përkohshme në direktorinë e tij, pastaj konfirmojeni këtu:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Këto pengojnë aktivizimin:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Aktivizo</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Memoria e përkohshme e Platform u pastrua</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Gjuhët përtej %max vendeve janë aktivizuar.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Ka mbetur një hap: pastroni memorien e përkohshme të Platform, pastaj konfirmojeni më poshtë.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nuk u ndryshua asgjë: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Një Exponential Platform në këtë bazë të dhënash mund ta ketë përgjigjen e vjetër për disa minuta. Nëse ka një të tillë, pastroni memorien e tij të përkohshme në direktorinë e tij:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Hapi i fundit mund të kryhet pas %minutes minutash. Atëherë ngarkojeni sërish këtë faqe.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Asnjë softuer tjetër nuk shkruan në këtë bazë të dhënash, ose është një version që i njeh gjuhët përtej %max vendeve ose refuzon të ruajë. Memoria e tij e përkohshme është pastruar.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Një Exponential tjetër ose një Platform që nuk i njeh këto gjuhë do t'i humbiste përkthimet e tyre kur ruan, dhe jo çdo i tillë mund të dallohet këtu.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Cilat versione i njohin</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nuk u ndryshua asgjë: shënoni fillimisht kutinë për softuerin tjetër.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Ka mbetur një hap. Mund të kryhet pas %minutes minutash.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>List</source>
         <translation>Listë</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Gjuha e zgjedhur e përmbajtjes %language nuk ekziston më. Zgjidhni një tjetër.</translation>
     </message>
 </context>
 <context>

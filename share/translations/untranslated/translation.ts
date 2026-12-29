@@ -5978,10 +5978,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5995,10 +5991,6 @@
     </message>
     <message>
         <source>Switch on</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -6022,11 +6014,35 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <source>Nothing was changed: %reason</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Nothing was changed: %reason</source>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -59072,6 +59088,10 @@ You will need to change the class of the node by using the swap functionality.</
     </message>
     <message>
         <source>List</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

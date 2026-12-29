@@ -5978,10 +5978,6 @@
         <translation>Ana iya ƙara harsuna ba tare da ɗaya daga cikin wurare %max ba. Ana fassara abun ciki zuwa cikinsu kuma ana nuna shi a cikinsu kamar a kowane harshe, amma ba za su iya zama babban harshen abu ko rukuni ba. Harsunan da ke da wuri suna nan yadda suke.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform da ke kan wannan ma'adanar bayanai har yanzu yana da tsohuwar amsa a ma'ajiyarsa ta ɗan lokaci, kuma a halin yanzu yana ƙin ajiyewa. A share ma'ajiyarsa ta ɗan lokaci a cikin kundin adireshinsa, sannan a tabbatar da hakan a nan:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Abubuwan da ke hana kunnawa su ne:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Kunna</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>An share ma'ajiyar ɗan lokaci ta Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>An kunna harsunan da suka wuce wurare %max.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Saura mataki ɗaya: a share ma'ajiyar ɗan lokaci ta Platform, sannan a tabbatar da hakan a ƙasa.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Ba a canza komai ba: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform da ke kan wannan ma'adanar bayanai zai iya riƙe tsohuwar amsa na wasu mintuna. Idan akwai shi, a share ma'ajiyarsa ta ɗan lokaci a cikin kundin adireshinsa:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Za a iya yin mataki na ƙarshe bayan mintuna %minutes. A sake loda wannan shafi a lokacin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Babu wata manhaja da ke rubutu a wannan ma'adanar bayanai, ko kuma siga ce da ta san harsunan da suka wuce wurare %max ko take ƙin ajiyewa. An share ma'ajiyarta ta ɗan lokaci.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Wani Exponential ko Platform da bai san waɗannan harsuna ba zai rasa fassarorinsu idan ya ajiye, kuma ba kowannensu ake iya ganewa a nan ba.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Sigogin da suka san su</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ba a canza komai ba: da farko a saka alama a akwatin zaɓi game da sauran manhajoji.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Saura mataki ɗaya. Za a iya yin sa bayan mintuna %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <message>
         <source>List</source>
         <translation>Jeri</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Harshen abun ciki da aka zaɓa %language ba ya nan kuma. A zaɓi wani.</translation>
     </message>
 </context>
 <context>

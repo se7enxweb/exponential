@@ -5978,10 +5978,6 @@
         <translation>Pot fi adăugate limbi care nu ocupă un loc din cele %max. Conținutul este tradus și afișat în ele ca în orice altă limbă, dar ele nu pot fi limba principală a unui obiect sau a unei clase. Limbile care au un loc rămân așa cum sunt.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Sistemul Platform care folosește această bază de date are încă răspunsul vechi în memoria cache și între timp refuză să salveze. Goliți memoria cache a acestuia în directorul său, apoi confirmați aici:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Activarea este împiedicată de:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Activare</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Memoria cache a sistemului Platform este golită</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Limbile care depășesc cele %max locuri sunt activate.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Mai rămâne un pas: goliți memoria cache a sistemului Platform, apoi confirmați mai jos.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nu a fost modificat nimic: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Un sistem Exponential Platform care folosește această bază de date poate avea răspunsul vechi timp de câteva minute. Dacă există unul, goliți memoria cache a acestuia în directorul său:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Ultimul pas va putea fi efectuat peste câteva minute (%minutes). Reîncărcați atunci această pagină.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Niciun alt software nu scrie în această bază de date sau este o versiune care cunoaște limbile ce depășesc cele %max locuri ori care refuză să salveze. Memoria cache a acestuia a fost golită.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Un alt sistem Exponential sau Platform care nu cunoaște aceste limbi ar pierde traducerile lor la salvare și nu toate aceste sisteme pot fi recunoscute aici.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ce versiuni le cunosc</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nu a fost modificat nimic: bifați mai întâi caseta despre celălalt software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Mai rămâne un pas. Va putea fi efectuat peste câteva minute (%minutes).</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
     <message>
         <source>List</source>
         <translation>Listă</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Limba de conținut aleasă, %language, nu mai există. Alegeți alta.</translation>
     </message>
 </context>
 <context>

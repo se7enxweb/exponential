@@ -5980,10 +5980,6 @@
         <translation>بولیاں %max تھاواں وچوں کسے تھاں توں بغیر جوڑیاں جا سکدیاں نیں۔ مواد دا اوہناں وچ ترجمہ ہوندا اے تے اوہ اوہناں وچ کسے وی ہور بولی وانگوں وکھایا جاندا اے، پر اوہ کسے آبجیکٹ یا کلاس دی مکھ بولی نہیں ہو سکدیاں۔ جیہڑیاں بولیاں کول تھاں اے اوہ اوویں ای رہندیاں نیں۔</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ایس ڈیٹابیس اُتے Platform دے کیش وچ اجے وی پراݨا جواب اے تے اوہ ایس دوران محفوظ کرن توں انکار کردا اے۔ اوہدی ڈائریکٹری وچ اوہدا کیش صاف کرو، فیر ایتھے ایہدی تصدیق کرو:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>چالو کرن وچ ایہہ رکاوٹاں نیں:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>چالو کرو</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform دا کیش صاف کیتا گیا اے</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max تھاواں توں ودھ بولیاں چالو کیتیاں گئیاں نیں۔</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>اک قدم باقی اے: Platform دا کیش صاف کرو، فیر ہیٹھاں ایہدی تصدیق کرو۔</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>کجھ وی نہیں بدلیا گیا: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ایس ڈیٹابیس اُتے Exponential Platform کول کجھ منٹاں تیکر پراݨا جواب ہو سکدا اے۔ جے کوئی اجیہا ہے تے اوہدی ڈائریکٹری وچ اوہدا کیش صاف کرو:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>آخری قدم %minutes منٹ بعد پورا کیتا جا سکدا اے۔ اودوں ایہہ صفحہ دوبارہ لوڈ کرو۔</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>کوئی ہور سافٹ ویئر ایس ڈیٹابیس وچ نہیں لکھدا، یا اوہ اجیہا ورژن اے جیہڑا %max تھاواں توں ودھ بولیاں نوں جاݨدا اے یا محفوظ کرن توں انکار کردا اے۔ اوہدا کیش صاف کیتا گیا اے۔</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>کوئی ہور Exponential یا Platform جیہڑا ایہناں بولیاں نوں نہیں جاݨدا، محفوظ کردے ویلے ایہناں دے ترجمے گوا دیوے گا، تے ایتھے ہر اک نوں پچھاݨیا نہیں جا سکدا۔</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>کیہڑے ورژن ایہناں نوں جاݨدے نیں</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>کجھ وی نہیں بدلیا گیا: پہلاں ہور سافٹ ویئر بارے چیک باکس تے نشان لاؤ۔</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>اک قدم باقی اے۔ ایہہ %minutes منٹ بعد پورا کیتا جا سکدا اے۔</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>لسٹ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>مواد دی چݨی ہوئی بولی %language ہݨ موجود نہیں اے۔ کوئی ہور بولی چݨو۔</translation>
     </message>
 </context>
 <context>

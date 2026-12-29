@@ -5978,10 +5978,6 @@
         <translation>Lugha zinaweza kuongezwa bila mojawapo ya nafasi %max. Maudhui hutafsiriwa na kuonyeshwa katika lugha hizo kama katika lugha nyingine yoyote, lakini haziwezi kuwa lugha kuu ya kitu au darasa. Lugha zilizo na nafasi hubaki kama zilivyo.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform iliyo kwenye hifadhidata hii bado ina jibu la zamani katika akiba yake na inakataa kuhifadhi kwa sasa. Futa akiba yake katika saraka yake, kisha uthibitishe hapa:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Haya yanazuia kuwasha:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Washa</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Akiba ya Platform imefutwa</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Lugha zaidi ya nafasi %max zimewashwa.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Imebaki hatua moja: futa akiba ya Platform, kisha uithibitishe hapa chini.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Hakuna kilichobadilishwa: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform iliyo kwenye hifadhidata hii inaweza kuwa na jibu la zamani kwa dakika kadhaa. Ikiwa ipo, futa akiba yake katika saraka yake:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Hatua ya mwisho inaweza kufanywa baada ya dakika %minutes. Pakia ukurasa huu tena wakati huo.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Hakuna programu nyingine inayoandika kwenye hifadhidata hii, au ni toleo linalojua lugha zaidi ya nafasi %max au linalokataa kuhifadhi. Akiba yake imefutwa.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential nyingine au Platform isiyojua lugha hizi ingepoteza tafsiri zake inapohifadhi, na si kila moja inaweza kutambuliwa hapa.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Matoleo gani yanazijua</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Hakuna kilichobadilishwa: kwanza weka alama kwenye kisanduku kuhusu programu nyingine.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Imebaki hatua moja. Inaweza kufanywa baada ya dakika %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>List</source>
         <translation>Orodha</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Lugha ya maudhui iliyochaguliwa %language haipo tena. Chagua nyingine.</translation>
     </message>
 </context>
 <context>

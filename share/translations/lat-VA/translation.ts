@@ -5981,10 +5981,6 @@
         <translation>Linguae sine ullo ex %max locis addi possunt. Contenta in eas vertuntur et in eis ostenduntur sicut in qualibet alia lingua, sed lingua principalis rei aut classis esse non possunt. Linguae quae locum habent manent ut sunt.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Systema Platform quod hac basi datorum utitur responsum vetus adhuc in promptuario suo habet et interim servare recusat. Promptuarium eius in directorio eius purga, deinde hic id confirma:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Haec activationem impediunt:</translation>
     </message>
@@ -5999,10 +5995,6 @@
     <message>
         <source>Switch on</source>
         <translation>Activare</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Promptuarium systematis Platform purgatum est</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6025,12 +6017,36 @@
         <translation>Linguae ultra %max locos activatae sunt.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Unus gradus restat: promptuarium systematis Platform purga, deinde id infra confirma.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nihil mutatum est: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Systema Exponential Platform quod hac basi datorum utitur responsum vetus per aliquot minuta habere potest. Si quod est, promptuarium eius in directorio eius purga:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Ultimus gradus post %minutes minuta fieri poterit. Tum hanc paginam iterum onera.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nullum aliud programma in hanc basim datorum scribit, aut est versio quae linguas ultra %max locos novit aut servare recusat. Promptuarium eius purgatum est.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Aliud systema Exponential aut Platform quod has linguas non novit translationes earum servando amitteret, nec omnia hic agnosci possunt.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Quae versiones eas noverint</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nihil mutatum est: primum quadrum de alio programmate nota.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Unus gradus restat. Post %minutes minuta fieri poterit.</translation>
     </message>
 </context>
 <context>
@@ -59177,6 +59193,10 @@ Classem nodi functione permutandi mutare debebis.</translation>
     <message>
         <source>List</source>
         <translation>Index</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Lingua contentorum electa, %language, iam non exstat. Aliam elige.</translation>
     </message>
 </context>
 <context>

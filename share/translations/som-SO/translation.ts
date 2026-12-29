@@ -5978,10 +5978,6 @@
         <translation>Luqado waa lagu dari karaa iyada oo aan la siin mid ka mid ah %max meelood. Nuxurka waa loo tarjumaa waana lagu muujiyaa sida luqad kasta oo kale, laakiin ma noqon karaan luqadda ugu weyn ee shay ama fasal. Luqadaha meesha leh sidooda ayay ahaanayaan.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform-ka ku jira kaydkan xogta weli jawaabtii hore ayaa ugu jirta cache-kiisa, inta ka horraysana wuu diidayaa inuu wax kaydiyo. Ka nadiifi cache-kiisa tusihiisa, kaddib halkan ku xaqiiji:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Waxyaabahan ayaa shidista hor taagan:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Shid</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cache-ka Platform waa la nadiifiyay</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Luqadaha ka baxsan %max meelood waa la shiday.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Hal tallaabo ayaa harsan: nadiifi cache-ka Platform, kaddib hoos ku xaqiiji.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Waxba lama beddelin: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform ku jira kaydkan xogta ayaa jawaabtii hore haysan kara dhowr daqiiqo. Haddii uu jiro, ka nadiifi cache-kiisa tusihiisa:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Tallaabada ugu dambaysa waxaa la samayn karaa %minutes daqiiqo kaddib. Markaas bogga mar kale soo rar.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Software kale wax kuma qoro kaydkan xogta, ama waa nooc yaqaan luqadaha ka baxsan %max meelood ama diida inuu wax kaydiyo. Cache-kiisa waa la nadiifiyay.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential kale ama Platform aan luqadahan aqoon ayaa lumin lahaa tarjumaadahooda marka uu wax kaydiyo, mana aha in mid kasta halkan lagu garan karo.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Noocyada yaqaan luqadahan</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Waxba lama beddelin: marka hore calaamadi sanduuqa ku saabsan software-ka kale.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Hal tallaabo ayaa harsan. Waxaa la samayn karaa %minutes daqiiqo kaddib.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
     <message>
         <source>List</source>
         <translation>Liis</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Luqadda nuxurka ee la doortay %language mar dambe ma jirto. Dooro mid kale.</translation>
     </message>
 </context>
 <context>

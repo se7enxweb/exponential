@@ -5978,10 +5978,6 @@
         <translation>Jezike je mogoče dodajati brez enega od %max mest. Vsebina se vanje prevaja in se v njih prikazuje kot v vsakem drugem jeziku, vendar ne morejo biti glavni jezik objekta ali razreda. Jeziki z mestom ostanejo nespremenjeni.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform v tej zbirki podatkov ima v svojem predpomnilniku še star odgovor in medtem zavrača shranjevanje. Počistite njen predpomnilnik v njenem imeniku, nato to potrdite tukaj:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Vklop preprečuje naslednje:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Vklopi</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Predpomnilnik Platform je počiščen</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Jeziki zunaj %max mest so vklopljeni.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Ostal je še en korak: počistite predpomnilnik Platform, nato to potrdite spodaj.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nič ni bilo spremenjeno: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform v tej zbirki podatkov ima lahko še nekaj minut star odgovor. Če jo uporabljate, počistite njen predpomnilnik v njenem imeniku:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Zadnji korak bo mogoče izvesti čez %minutes min. Takrat znova naložite to stran.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nobena druga programska oprema ne piše v to zbirko podatkov ali pa je to različica, ki pozna jezike zunaj %max mest ali zavrača shranjevanje. Njen predpomnilnik je počiščen.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Drug Exponential ali Platform, ki teh jezikov ne pozna, bi pri shranjevanju izgubil njihove prevode, vseh pa tukaj ni mogoče prepoznati.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Katere različice jih poznajo</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nič ni bilo spremenjeno: najprej potrdite polje o drugi programski opremi.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Ostal je še en korak. Izvesti ga bo mogoče čez %minutes min.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Razred vozlišča boste morali spremeniti s funkcijo zamenjave.</translation>
     <message>
         <source>List</source>
         <translation>Seznam</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Izbrani jezik vsebine %language ne obstaja več. Izberite drugega.</translation>
     </message>
 </context>
 <context>

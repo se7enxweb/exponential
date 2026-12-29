@@ -5978,10 +5978,6 @@
         <translation>%max இடங்களில் ஒன்று இல்லாமலேயே மொழிகளைச் சேர்க்கலாம். வேறு எந்த மொழியையும் போல உள்ளடக்கம் அவற்றில் மொழிபெயர்க்கப்பட்டுக் காட்டப்படும், ஆனால் அவை ஒரு பொருளின் அல்லது வகுப்பின் முதன்மை மொழியாக இருக்க முடியாது. இடம் உள்ள மொழிகள் அப்படியே இருக்கும்.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>இந்தத் தரவுத்தளத்தில் உள்ள Platform இன் தற்காலிகச் சேமிப்பில் இன்னும் பழைய பதில் உள்ளது, அதுவரை அது சேமிக்க மறுக்கிறது. அதன் அடைவில் அதன் தற்காலிகச் சேமிப்பை அழியுங்கள், பிறகு அதை இங்கே உறுதிப்படுத்துங்கள்:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>இயக்குவதற்கு இவை தடையாக உள்ளன:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>இயக்கு</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform இன் தற்காலிகச் சேமிப்பு அழிக்கப்பட்டது</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max இடங்களுக்கு அப்பாற்பட்ட மொழிகள் இயக்கப்பட்டன.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>இன்னும் ஒரு படி மீதமுள்ளது: Platform இன் தற்காலிகச் சேமிப்பை அழியுங்கள், பிறகு அதைக் கீழே உறுதிப்படுத்துங்கள்.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>எதுவும் மாற்றப்படவில்லை: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>இந்தத் தரவுத்தளத்தில் உள்ள ஒரு Exponential Platform சில நிமிடங்களுக்குப் பழைய பதிலைக் கொண்டிருக்கலாம். அப்படி ஒன்று இருந்தால், அதன் அடைவில் அதன் தற்காலிகச் சேமிப்பை அழியுங்கள்:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>கடைசிப் படியை %minutes நிமிடங்களுக்குப் பிறகு செய்யலாம். அப்போது இந்தப் பக்கத்தை மீண்டும் ஏற்றுங்கள்.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>வேறு எந்த மென்பொருளும் இந்தத் தரவுத்தளத்தில் எழுதுவதில்லை, அல்லது அது %max இடங்களுக்கு அப்பாற்பட்ட மொழிகளை அறிந்த அல்லது சேமிக்க மறுக்கும் பதிப்பாகும். அதன் தற்காலிகச் சேமிப்பு அழிக்கப்பட்டுள்ளது.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>இந்த மொழிகளை அறியாத வேறொரு Exponential அல்லது Platform சேமிக்கும்போது அவற்றின் மொழிபெயர்ப்புகளை இழந்துவிடும், மேலும் அத்தகைய ஒவ்வொன்றையும் இங்கே அடையாளம் காண முடியாது.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>எந்தப் பதிப்புகள் இவற்றை அறியும்</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>எதுவும் மாற்றப்படவில்லை: முதலில் மற்ற மென்பொருள் பற்றிய தேர்வுப்பெட்டியைத் தேர்ந்தெடுங்கள்.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>இன்னும் ஒரு படி மீதமுள்ளது. அதை %minutes நிமிடங்களுக்குப் பிறகு செய்யலாம்.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>பட்டியல்</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>தேர்ந்தெடுக்கப்பட்ட உள்ளடக்க மொழி %language இனி இல்லை. வேறொன்றைத் தேர்ந்தெடுங்கள்.</translation>
     </message>
 </context>
 <context>
