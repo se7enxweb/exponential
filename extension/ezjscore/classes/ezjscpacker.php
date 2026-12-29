@@ -353,6 +353,11 @@ class ezjscPacker
             {
                 continue;
             }
+            // The script of direct uploads has nothing to do while they are off: no page loads it, no form asks for an address
+            else if ( $file === 'exp_direct_upload.js' && class_exists( 'expDirectUpload' ) && !expDirectUpload::enabled() )
+            {
+                continue;
+            }
             // if the file name contains :: it is threated as a custom code genarator
             else if ( strpos( $file, '::' ) !== false )
             {

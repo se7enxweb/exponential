@@ -400,6 +400,10 @@ run it again. The texts stored per locale are not part of this. How
 to convert content to another language instead, with the cache list to clear afterwards, is in
 [Content language fallback](../bc/6.0/content-object-fallback-locale.md#removing-eng-gb-from-an-existing-site).
 
+A workflow event that is limited only to languages from the 31st place on, or to languages without a place, has 0 in
+`ezworkflow_event.data_int2`; the languages are in `data_text5`. An older Exponential on the same database, or an
+extension that reads only `data_int2`, takes such an event for one that applies to all languages.
+
 What the page warns about but allows:
 
 - **Siteaccesses that still list it.** After removal they would ask for a language that does not exist; the page
@@ -550,6 +554,8 @@ with up to 62 languages, and nothing changes there.
 - It keeps being a language without a place, also when a place becomes free later.
 - Everything else is the same: `SiteLanguageList`, the editor, versions, URL aliases, states, tags, permissions
   limited to languages, workflow events, packages, and removing translations and languages.
+- A package that has an object only in languages without a place cannot create this object, because it would have no
+  main language: the import says so and names the languages. An object that is there already gets the translations.
 
 **Switching on**
 

@@ -19,6 +19,7 @@
  *  XL-12  the id of a removed language is not given again, also not one that a leftover row has
  *  XL-13  a URL alias whose action does not fit is refused, not cut
  *  XL-14  the keywords of the extension eztags: found by code when published, and they keep the language in use
+ *  XL-15  the bit of a language, with and without the 0th bit, is never the id of an extra language
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageTest.php
  *
@@ -558,6 +559,26 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
         eZContentLanguage::requireCompleteList();
         $this->assertSame( array(), eZContentLanguage::extraIDs() );
         $this->assertTrue( eZClusterFileHandler::instance()->fileExists( eZSys::cacheDirectory() . '/ezcontentlanguage_cache.php' ) );
+    }
+
+    /** XL-15 */
+    public function testNoBitOfALanguageIsTakenForAnExtraLanguage()
+    {
+        for ( $place = 0; $place <= 62; $place++ )
+            foreach ( array( 1 << $place, 1 << $place | 1 ) as $value )
+            {
+                $this->assertFalse( expExtraLanguage::isExtraID( $value ), "$value" );
+                $this->assertFalse( expExtraLanguage::isExtraID( (string)$value ), "'$value'" );
+            }
+        foreach ( array( expExtraLanguage::FIRST_ID, 1000000003, 1073741823, 1073741827, 2147483647, 2147483651, PHP_INT_MAX ) as $id )
+            $this->assertTrue( expExtraLanguage::isExtraID( $id ), "$id" );
+        foreach ( array( 0, -1, 3, 999999999, 1000000002, false, '' ) as $value )
+            $this->assertFalse( expExtraLanguage::isExtraID( $value ), var_export( $value, true ) );
+
+        // and no language gets such an id
+        $this->switchOn();
+        foreach ( array( 1073741821 => 1073741823, 1073741823 => 1073741827, 2147483647 => 2147483651, 4294967295 => 4294967299 ) as $highest => $next )
+            $this->assertSame( $next, expExtraLanguage::takeID( array( $highest ) ) );
     }
 
     /** XL-12 */

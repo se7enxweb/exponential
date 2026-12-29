@@ -10,8 +10,9 @@
 /**
  * A content language beyond the 62 that have a bit in the language masks (table exp_language).
  *
- * Its id is an odd number from FIRST_ID upwards. An odd number above 1 is never the bit of a language, so the id alone
- * says which kind it is. The id must never get into a mask: where a mask is made, use mask(), which is 0 here. What
+ * Its id is an odd number from FIRST_ID upwards, and never the bit of a language plus 1: that is what a column
+ * language_id holds for the bit with "always available". So a number alone says which kind it is, as an id and as the
+ * value of such a column. The id must never get into a mask: where a mask is made, use mask(), which is 0 here. What
  * exists in the language is listed in the tables of TABLES; values and names of content keep their tables, with the
  * language code and language_id 0.
  *
@@ -47,10 +48,16 @@ class expExtraLanguage extends eZContentLanguage
         return $definition;
     }
 
-    /** @return bool whether $id is the id of an extra language */
+    /**
+     * @param int|string|bool $id the id of a language, or a value of a column language_id
+     * @return bool whether it is the id of an extra language; false for the bit of a language, with and without the
+     *              0th bit
+     */
     public static function isExtraID( $id )
     {
-        return (int)$id >= self::FIRST_ID && ( (int)$id & 1 ) === 1;
+        $id = (int)$id;
+        $bits = $id & ~1;
+        return $id >= self::FIRST_ID && $bits !== $id && ( $bits & ( $bits - 1 ) ) !== 0;
     }
 
     /**
@@ -99,6 +106,8 @@ class expExtraLanguage extends eZContentLanguage
         $noted = expExtraLanguageState::value( self::LAST_ID_NAME );
         $highest = max( array_merge( array( 0, (int)$noted ), array_map( 'intval', $usedIDs ) ) );
         $id = max( self::FIRST_ID, $highest + 2 );
+        if ( !self::isExtraID( $id ) )
+            $id += 2; // the bit of a language plus 1
         expExtraLanguageState::setValue( self::LAST_ID_NAME, (string)$id );
         return $id;
     }

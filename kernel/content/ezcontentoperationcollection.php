@@ -1230,9 +1230,9 @@ class eZContentOperationCollection
 
             $version->updateLanguageMask();
         }
-        catch ( Exception $e )
+        catch ( Throwable $e )
         {
-            if ( $db )
+            if ( $db && $db->transactionCounter() > 0 )
                 $db->rollback();
             throw $e;
         }

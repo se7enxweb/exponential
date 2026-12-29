@@ -27,6 +27,7 @@ class eZContentObject extends eZPersistentObject
     const PACKAGE_ERROR_NO_CLASS = 1;
     const PACKAGE_ERROR_EXISTS = 2;
     const PACKAGE_ERROR_NODE_EXISTS = 3;
+    const PACKAGE_ERROR_NO_MAIN_LANGUAGE = 4;
     const PACKAGE_ERROR_MODIFIED = 101;
     const PACKAGE_ERROR_HAS_CHILDREN = 102;
 
@@ -7429,8 +7430,20 @@ class eZContentObject extends eZPersistentObject
                 }
             }
         }
+        // An object that exists can get these translations, a new one would have nothing in its main language
+        $noMainLanguage = !$importedLanguages || $mainLanguages ? null :
+            array( 'error_code' => self::PACKAGE_ERROR_NO_MAIN_LANGUAGE,
+                   'element_id' => $remoteID,
+                   'description' => "Can't install object '$name': the package has it only in " . implode( ', ', $importedLanguages ) . '. ' .
+                                    'On this site these are languages beyond the ' . eZContentLanguage::maxCount() . ' that can be the main language of an object.' );
         if ( !$contentObject )
         {
+            if ( $noMainLanguage )
+            {
+                $options['error'] = $noMainLanguage;
+                $retValue = false;
+                return $retValue;
+            }
             $firstVersion = true;
             $contentObject = $contentClass->instantiateIn( $initialLanguage, $ownerID, $sectionID );
         }
@@ -7442,6 +7455,13 @@ class eZContentObject extends eZPersistentObject
             $choosenAction = $asDrafts ? self::PACKAGE_UPDATE :
                              eZPackageHandler::errorChoosenAction( self::PACKAGE_ERROR_EXISTS,
                                                                    $options, $description, $handlerType, false );
+
+            if ( $noMainLanguage && in_array( $choosenAction, array( self::PACKAGE_REPLACE, self::PACKAGE_NEW ) ) )
+            {
+                $options['error'] = $noMainLanguage;
+                $retValue = false;
+                return $retValue;
+            }
 
             switch( $choosenAction )
             {
@@ -8206,6 +8226,11 @@ class eZContentObject extends eZPersistentObject
                 {
                     $version->removeThis();
                 }
+
+                // Left are the drafts for extra languages, made while this was the main language: theirs is the one of the object
+                if ( !$language->isExtra() && eZContentLanguage::extraIDs() )
+                    $db->query( "UPDATE ezcontentobject_version SET initial_language_id = " . (int)$objectInitialLanguageID . "
+                                 WHERE contentobject_id = " . (int)$objectID . " AND initial_language_id = " . (int)$languageID );
 
                 $altLanguageID = $languageID++;
 

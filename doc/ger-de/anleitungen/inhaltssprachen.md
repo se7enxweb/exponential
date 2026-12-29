@@ -436,6 +436,10 @@ Exit-Code 1 und nennt, was bis dahin erledigt wurde; führen Sie ihn dann noch e
 andere Sprache umwandeln, samt der Liste der danach zu leerenden Caches, steht unter
 [Rückfallsprache für Inhalte](../bc/6.0/ersatz-locale-fuer-inhaltsobjekte.md#eng-gb-aus-einer-bestehenden-website-entfernen).
 
+Ein Workflow-Ereignis, das nur auf Sprachen ab dem 31. Platz oder auf Sprachen ohne Platz beschränkt ist, hat in
+`ezworkflow_event.data_int2` eine 0; die Sprachen stehen in `data_text5`. Ein älteres Exponential an derselben Datenbank
+oder eine Erweiterung, die nur `data_int2` liest, hält ein solches Ereignis für eines, das für alle Sprachen gilt.
+
 Wovor die Seite warnt, was sie aber zulässt:
 
 - **Siteaccesses, die die Sprache noch führen.** Nach dem Entfernen würden sie eine Sprache verlangen, die es nicht
@@ -600,6 +604,8 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
 - Sie bleibt eine Sprache ohne Platz, auch wenn später ein Platz frei wird.
 - Alles andere ist gleich: `SiteLanguageList`, der Editor, Versionen, URL-Aliase, Zustände, Tags, auf Sprachen
   begrenzte Rechte, Workflow-Ereignisse, Pakete und das Entfernen von Übersetzungen und Sprachen.
+- Ein Paket, das ein Objekt nur in Sprachen ohne Platz enthält, kann dieses Objekt nicht anlegen, denn es hätte keine
+  Hauptsprache: Der Import sagt das und nennt die Sprachen. Ein vorhandenes Objekt bekommt die Übersetzungen.
 
 **Einschalten**
 

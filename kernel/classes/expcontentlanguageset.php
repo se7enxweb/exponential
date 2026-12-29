@@ -148,7 +148,6 @@ final class expContentLanguageSet
         return array_map( 'strval', array_keys( $this->languages() ) );
     }
 
-    /** @return eZContentLanguage|false */
     /**
      * The languages of the set the siteaccess shows, in its order.
      *
@@ -163,6 +162,7 @@ final class expContentLanguageSet
         return $languages;
     }
 
+    /** @return eZContentLanguage|false */
     private static function language( $language )
     {
         if ( $language instanceof eZContentLanguage )

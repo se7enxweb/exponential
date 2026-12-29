@@ -1,4 +1,6 @@
 # 1.8.8 (unreleased)
+- Updated: the packer leaves exp_direct_upload.js out of the page while direct uploads to the bucket are off
+  (file.ini [eZDFSS3Settings] PresignedUploads).
 - Fixed: ezjscore/call and the packer run only a public static method the configured class declares itself
   (ezjscServerRouter::staticHasFunction()); a public static method inherited from a base class and getCacheTime() are
   not server functions. The services of expservices stay the methods of their $services list.

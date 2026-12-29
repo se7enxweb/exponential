@@ -29,6 +29,9 @@
  *  XC-23  the languages page: counts, lists and what keeps a language
  *  XC-24  a package carries content and classes in these languages to another site
  *  XC-25  the import from the comparison of a package keeps and repairs them
+ *  XC-26  states whose main language has one of the last places keep it, however often they are stored
+ *  XC-27  a draft in an extra language outlives the main language it was made with
+ *  XC-28  a package only in extra languages makes no new object, and says why; an object that is there gets them
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -416,6 +419,37 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), $this->rows( $id ) );
         $this->object( $other )->purge();
         $this->assertTrue( $swiss->removeThis() );
+    }
+
+    /** XC-27 */
+    public function testADraftWhoseMainLanguageIsRemoved()
+    {
+        $id = $this->create();
+        $this->translate( $id, 'ger-DE', 'Hallo' );
+        $draft = $this->draft( $id, 'gsw-CH', 'Hoi' );
+        $main = function () use ( $id, $draft ) { return (int)$this->db->arrayQuery( "SELECT initial_language_id FROM ezcontentobject_version WHERE contentobject_id = $id AND version = $draft" )[0]['initial_language_id']; };
+        $this->assertSame( 2, $main() );
+        $object = $this->object( $id );
+        $object->setAttribute( 'initial_language_id', 4 );
+        $object->store();
+        $object = $this->object( $id );
+        $this->assertTrue( $this->withAccess( function () use ( $object ) { return $object->removeTranslation( 2 ); } ) );
+
+        $this->assertSame( 4, $main(), 'the main language of the object' );
+        $this->assertSame( array(), $this->db->arrayQuery( "SELECT * FROM ezcontentobject_version WHERE contentobject_id = $id AND initial_language_id = 2" ) );
+        $version = $this->object( $id )->version( $draft );
+        $this->assertSame( 'gsw-CH', $version->initialLanguageCode(), 'still a draft in Swiss German' );
+        $this->assertSame( array( 'gsw-CH' => 'Hoi' ), $this->titles( $id, $draft ) );
+
+        // edited, published, and the next draft made from it
+        $this->write( $version, array( 'title' => 'Hoi zäme' ) );
+        $this->publish( $id, $draft );
+        $this->assertEquals( array( 'ger-DE' => 'Hallo', 'gsw-CH' => 'Hoi zäme' ), $this->titles( $id ) );
+        $object = $this->object( $id );
+        $this->assertSame( array( 4, 4 ), array( (int)$object->attribute( 'initial_language_id' ), (int)$object->attribute( 'language_mask' ) & ~1 ) );
+        $this->assertSame( 'Hallo', $object->name( false, 'ger-DE' ) );
+        $this->translate( $id, 'gsw-CH', 'Hoi 2' );
+        $this->assertEquals( array( 'ger-DE' => 'Hallo', 'gsw-CH' => 'Hoi 2' ), $this->titles( $id ) );
     }
 
     /** as a user who may do everything */
@@ -837,6 +871,53 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 2 ), array_map( 'intval', array_column( $this->db->arrayQuery( 'SELECT DISTINCT owner_type FROM exp_state_translation' ), 'owner_type' ) ) );
         eZContentObjectStateGroup::removeByID( $group->attribute( 'id' ) );
         $this->assertSame( array(), $this->db->arrayQuery( 'SELECT * FROM exp_state_translation' ) );
+    }
+
+    /** the last places have ids beyond those of the first extra languages, and "always available" makes them odd */
+    public static function lastPlaces()
+    {
+        $cases = array();
+        foreach ( array( 30, 31, 62 ) as $place )
+            foreach ( array( 'on' => true, 'off' => false ) as $name => $on )
+                $cases["2^$place, extra languages $name"] = array( 1 << $place, $on );
+        return $cases;
+    }
+
+    /** XC-26 */
+    #[\PHPUnit\Framework\Attributes\DataProvider('lastPlaces')]
+    public function testAStateWithAMainLanguageOnOneOfTheLastPlaces( $id, $on )
+    {
+        if ( !$on )
+            $this->database();
+        $this->insert( 'ezcontent_language', array( 'id' => $id, 'locale' => 'fre-FR', 'name' => 'French', 'disabled' => 0 ) );
+        eZContentLanguage::expireCache();
+        $this->site( array( 'fre-FR', 'eng-US' ) );
+        $this->assertSame( $on, eZContentLanguage::extraIDs() !== array() );
+        $names = array( 'fre-FR' => 'Revue', 'eng-US' => 'Review' ) + ( $on ? array( 'gsw-CH' => 'Prüefig' ) : array() );
+        $group = $this->named( new eZContentObjectStateGroup( array( 'identifier' => 'review' ) ), $names, 'fre-FR' );
+        $state = $this->named( $group->newState( 'open' ), $names, 'fre-FR' );
+        ksort( $names );
+        foreach ( array( 'stored once', 'stored twice', 'stored three times' ) as $time )
+        {
+            if ( $time !== 'stored once' )
+            {
+                $group = $this->named( $group, array(), 'fre-FR' );
+                $state = $this->named( $state, array(), 'fre-FR' );
+            }
+            foreach ( array( 'ezcobj_state_group_language' => array( $group, 'contentobject_state_group_id' ), 'ezcobj_state_language' => array( $state, 'contentobject_state_id' ) ) as $table => list( $item, $key ) )
+            {
+                $this->assertSame( $names, $this->names( $item ), "$table, $time" );
+                $this->assertSame( $id | 3, (int)$item->attribute( 'language_mask' ), "$table, $time" );
+                $this->assertSame( $id, (int)$item->attribute( 'default_language_id' ), "$table, $time" );
+                $this->assertSame( array( 'fre-FR', 'eng-US' ), $item->availableLanguages(), "$table, $time" );
+                $this->assertSame( 'Revue', $item->currentTranslation()->attribute( 'name' ), "$table, $time" );
+                $this->assertSame( 'fre-FR', $item->currentTranslation()->language()->attribute( 'locale' ), "$table, $time" );
+                $rows = array_map( 'intval', array_column( $this->db->arrayQuery( "SELECT language_id FROM $table WHERE $key = " . (int)$item->attribute( 'id' ) . ' ORDER BY language_id' ), 'language_id' ) );
+                $this->assertSame( array( 2, $id | 1 ), $rows, "$table, $time" );
+            }
+        }
+        if ( $on )
+            $this->assertCount( 2, $this->db->arrayQuery( 'SELECT * FROM exp_state_translation' ), 'only the Swiss German ones' );
     }
 
     /** XC-20 */
@@ -1299,6 +1380,59 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->db->query( 'DELETE FROM ezcontentobject_name WHERE language_id > 7' );
     }
 
+    /** XC-28 */
+    public function testAPackageOnlyInExtraLanguages()
+    {
+        $id = $this->create( 'Hello' );
+        $this->translate( $id, 'ita-IT', 'Ciao' );
+        eZModule::setGlobalPathList( array( 'kernel' ) );
+        $options = array( 'node_assignment' => 'none', 'related_objects' => 'none', 'embed_objects' => 'none', 'versions' => 'current', 'language_array' => array( 'ita-IT' ) );
+        $node = $this->object( $id )->serialize( eZPackage::create( 'languages', array( 'summary' => 'languages' ) ), true, $options );
+        $this->assertSame( 1, $node->getElementsByTagName( 'object-translation' )->length );
+        $remoteID = $node->getAttribute( 'remote_id' );
+        $objects = function () { return array_map( 'intval', array_column( $this->db->arrayQuery( 'SELECT id FROM ezcontentobject ORDER BY id' ), 'id' ) ); };
+        $install = function ( array $more = array() ) use ( $node, $options ) {
+            $installed = $options + $more + array( 'language_map' => array(), 'restore_dates' => false, 'top_nodes_map' => array(), 'site_access_map' => array() );
+            $this->newRequest();
+            $result = eZContentObject::unserialize( eZPackage::create( 'languages', array( 'summary' => 'languages' ) ), $node, $installed, 14 );
+            return array( $result, isset( $installed['error'] ) ? $installed['error'] : array() );
+        };
+        $refused = function ( array $answer, $case ) use ( $remoteID ) {
+            $this->assertFalse( $answer[0], $case );
+            $this->assertSame( array( eZContentObject::PACKAGE_ERROR_NO_MAIN_LANGUAGE, $remoteID ), array( $answer[1]['error_code'], $answer[1]['element_id'] ), $case );
+            $this->assertStringContainsString( 'only in ita-IT', $answer[1]['description'], $case );
+            $this->assertStringContainsString( 'main language', $answer[1]['description'], $case );
+            $this->assertSame( 0, $this->db->transactionCounter(), $case );
+        };
+
+        // it is there: to replace it or to make a second one needs a main language, and it stays as it is
+        foreach ( array( 'replace' => eZContentObject::PACKAGE_REPLACE, 'new' => eZContentObject::PACKAGE_NEW ) as $case => $action )
+        {
+            $refused( $install( array( 'error' => array( 'error_code' => eZContentObject::PACKAGE_ERROR_EXISTS, 'choosen_action' => $action ) ) ), $case );
+            $this->assertSame( array( $id ), $objects(), $case );
+            $this->assertSame( $remoteID, $this->object( $id )->attribute( 'remote_id' ), $case );
+            $this->assertEquals( array( 'eng-US' => 'Hello', 'ita-IT' => 'Ciao' ), $this->titles( $id ), $case );
+        }
+
+        // an update brings the translation
+        $title = $node->getElementsByTagName( 'object-translation' )->item( 0 )->getElementsByTagName( 'text' );
+        $this->assertGreaterThan( 0, $title->length );
+        $title->item( 0 )->nodeValue = 'Ciao 2';
+        $this->assertNotFalse( $install( array( 'non-interactive' => true ) )[0] );
+        $version = (int)$this->db->arrayQuery( "SELECT MAX( version ) AS version FROM ezcontentobject_version WHERE contentobject_id = $id" )[0]['version'];
+        $this->publish( $id, $version );
+        $this->assertSame( array( $id ), $objects() );
+        $this->assertEquals( array( 'eng-US' => 'Hello', 'ita-IT' => 'Ciao 2' ), $this->titles( $id ) );
+
+        // it is not there
+        $this->object( $id )->purge();
+        foreach ( array( 'install' => array(), 'without questions' => array( 'non-interactive' => true ), 'as drafts' => array( 'as_drafts' => true ) ) as $case => $more )
+        {
+            $refused( $install( $more ), $case );
+            $this->assertSame( array(), $objects(), $case );
+        }
+    }
+
     /** XC-25 */
     public function testTheImportOfAComparisonKeepsThem()
     {
@@ -1356,6 +1490,22 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
             $this->assertNotEmpty( preg_grep( '/INSERT INTO ezcontentobject_attribute.*Hoi/s', $this->db->log ), 'one was copied before' );
         }
         $this->db->fails = '';
+        $this->assertSame( $before, $this->db->arrayQuery( $read ) );
+
+        // a fault in the code, which is no Exception
+        $this->newRequest();
+        $this->db->breaks = 'INSERT INTO exp_content_translation';
+        try
+        {
+            eZContentOperationCollection::copyTranslations( $id, $version );
+            $this->fail( 'copied without a translation' );
+        }
+        catch ( TypeError $e )
+        {
+            $this->assertSame( 'broken by the test', $e->getMessage() );
+        }
+        $this->db->breaks = '';
+        $this->assertSame( 0, $this->db->transactionCounter() );
         $this->assertSame( $before, $this->db->arrayQuery( $read ) );
         $this->publish( $id, $version );
         $this->assertSame( array( 'eng-US' => 'Hello 2', 'gsw-CH' => 'Hoi', 'ita-IT' => 'Ciao' ), $this->titles( $id ) );

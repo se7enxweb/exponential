@@ -30,7 +30,12 @@ else
         expDirectUpload::sessionId()
     );
     if ( isset( $result['error'] ) )
+    {
         $status = 400;
+        // Tells the kernel's refusal of this file from the answer of a guard in front of the site: exp_direct_upload.js
+        // shows the first and sends the form the usual way after the second
+        $result['refused'] = true;
+    }
 }
 
 $codes = array( 200 => 'OK', 400 => 'Bad Request', 404 => 'Not Found', 405 => 'Method Not Allowed' );
