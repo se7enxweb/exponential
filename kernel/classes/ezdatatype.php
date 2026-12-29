@@ -1225,6 +1225,21 @@ class eZDataType
     }
 
     /**
+     * Whether a plain value of a field is the datatype's empty value. An encrypted value is not replaced by it when the
+     * user may not see it: the form showed them an empty field. A datatype whose empty value is not '' overrides it.
+     *
+     * @param eZContentObjectAttribute $contentObjectAttribute
+     * @param string $field
+     * @param string $plain
+     * @return bool
+     * @since 6.0.15
+     */
+    function isEmptyStoredString( $contentObjectAttribute, $field, $plain )
+    {
+        return $plain === '';
+    }
+
+    /**
      * The sort key of an encrypted value: never the value; the blind index in the search mode blind, else ''.
      *
      * @param eZContentObjectAttribute $contentObjectAttribute

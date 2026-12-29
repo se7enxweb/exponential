@@ -248,6 +248,47 @@ class eZImageFile extends eZPersistentObject
         return $rows ? (int) $rows[0]['contentobject_id'] : false;
     }
 
+    /**
+     * Whether an image attribute of another content object has a row for $filepath.
+     *
+     * @param string $filepath
+     * @param int $contentObjectAttributeID an attribute of the object that asks
+     * @return bool
+     */
+    static function isNamedByOtherObject( $filepath, $contentObjectAttributeID )
+    {
+        $objectIDs = eZImageFile::objectIDsNaming( $filepath );
+        unset( $objectIDs[(int)eZImageFile::contentObjectIDOfAttribute( $contentObjectAttributeID )] );
+        return count( $objectIDs ) > 0;
+    }
+
+    /**
+     * Whether an image attribute of the object that $contentObjectAttributeID belongs to has a row for $filepath: the
+     * attribute itself or one of another translation or field.
+     *
+     * @param string $filepath
+     * @param int $contentObjectAttributeID an attribute of the object that asks
+     * @return bool
+     */
+    static function isNamedByObject( $filepath, $contentObjectAttributeID )
+    {
+        $objectIDs = eZImageFile::objectIDsNaming( $filepath );
+        return isset( $objectIDs[(int)eZImageFile::contentObjectIDOfAttribute( $contentObjectAttributeID )] );
+    }
+
+    /** @return bool[] the ids of the content objects with a row for $filepath, as keys */
+    private static function objectIDsNaming( $filepath )
+    {
+        $objectIDs = array();
+        foreach ( eZImageFile::fetchListByFilePath( $filepath ) as $row )
+        {
+            $objectID = eZImageFile::contentObjectIDOfAttribute( $row['contentobject_attribute_id'] );
+            if ( $objectID !== false )
+                $objectIDs[$objectID] = true;
+        }
+        return $objectIDs;
+    }
+
     static function appendFilepath( $contentObjectAttributeID, $filepath, $ignoreUnique = false )
     {
         if ( empty( $filepath ) )

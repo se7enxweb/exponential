@@ -475,7 +475,9 @@ class eZNodeviewfunctions
      * The parts of a content view cache key that depend on the user, as generateViewCacheFile() puts them in the key:
      * userroles (role ids), userlimitedlist (values of limited assignments), discountlist and, when the user chose
      * another interface (expUISwitch), uiswitch. A ViewCacheTweak ignore_userroles, ignore_userlimitedlist or
-     * ignore_discountlist leaves its part out. Two users with the same parts share the cache files of every view, as
+     * ignore_discountlist leaves its part out. userlimitedlist also holds the user, and the locations of the user's
+     * groups, when a policy for reading is limited to Owner or Group (eZUser::limitValueList()); with
+     * ignore_userlimitedlist these stay as userpersonal. Two users with the same parts share the cache files of every view, as
      * far as the parts of the view itself (preferences of CachedViewPreferences, keys of content/view/cachekeys
      * listeners) do not differ.
      *
@@ -494,6 +496,13 @@ class eZNodeviewfunctions
         if ( strpos( $viewCacheTweak, 'ignore_userlimitedlist' ) === false )
         {
             $keys['userlimitedlist'] = implode( '.', $user->limitValueList() ?? [] );
+        }
+        else
+        {
+            // The tweak leaves out the assignments; a user whose rights depend on who the user is keeps pages apart
+            $personal = preg_grep( '/^(user|groups):/', $user->limitValueList() ?? [] );
+            if ( $personal )
+                $keys['userpersonal'] = implode( '.', $personal );
         }
 
         if ( strpos( $viewCacheTweak, 'ignore_discountlist' ) === false )
@@ -571,7 +580,7 @@ class eZNodeviewfunctions
         // several user related cache tweaks (userCacheKeys(): the same parts the debug bar shows as the user's cache
         // profile); kept in their places, so the file names stay as they were
         $userKeys = self::userCacheKeys( $user, $viewCacheTweak );
-        foreach ( array( 'userroles', 'userlimitedlist', 'discountlist' ) as $key )
+        foreach ( array( 'userroles', 'userlimitedlist', 'userpersonal', 'discountlist' ) as $key )
         {
             if ( array_key_exists( $key, $userKeys ) )
             {

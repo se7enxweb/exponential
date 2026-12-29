@@ -988,6 +988,30 @@ class eZXMLTextType extends eZDataType
         }
     }
 
+    /**
+     * An XML text of nothing but empty paragraphs and lines, as an empty form field is stored.
+     *
+     * @see eZDataType::isEmptyStoredString()
+     */
+    function isEmptyStoredString( $contentObjectAttribute, $field, $plain )
+    {
+        if ( trim( $plain ) === '' )
+            return true;
+        $useErrors = libxml_use_internal_errors( true );
+        $doc = new DOMDocument( '1.0', 'utf-8' );
+        $success = $doc->loadXML( $plain );
+        libxml_clear_errors();
+        libxml_use_internal_errors( $useErrors );
+        if ( !$success || !$doc->documentElement )
+            return false;
+        foreach ( $doc->documentElement->getElementsByTagName( '*' ) as $element )
+        {
+            if ( !in_array( $element->nodeName, array( 'section', 'paragraph', 'line' ), true ) )
+                return false;
+        }
+        return trim( str_replace( "\xC2\xA0", ' ', $doc->documentElement->textContent ) ) === '';
+    }
+
     function diff( $old, $new, $options = false )
     {
         $diff = new eZDiff();

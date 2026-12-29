@@ -33,7 +33,8 @@ $expiry->IsModified = false;
 $write = static function ( $mark, $role, $sequence = 7 ) use ( $file )
 {
     $data = array( 'sequence' => $sequence, 'info' => array( 10 => array( 'contentobject_id' => 10 ) ), 'groups' => array(), 'roles' => array( $role ),
-                   'role_limitations' => array(), 'access_array' => array(), 'discount_rules' => array() );
+                   'role_limitations' => array(), 'access_array' => array(), 'personal_limitations' => array(),
+                   'discount_rules' => array() );
     file_put_contents( $file . '.new', "<?php\n\treturn " . var_export( $mark === null ? $data : array( 'mark' => $mark ) + $data, true ) . ";\n?>\n" );
     touch( $file . '.new', time() - 100 + $role );
     rename( $file . '.new', $file );

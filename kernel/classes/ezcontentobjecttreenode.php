@@ -5773,7 +5773,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                 if ( in_array( $object->attribute( 'contentclass_id' ), eZUser::contentClassIDs() ) )
                 {
                     eZUser::removeSessionData( $objectID );
-                    eZUser::purgeUserCacheByUserId( $objectID );
+                    eZUser::groupsChanged( $objectID );
                 }
 
                 $parentNode = $this->attribute( 'parent' );

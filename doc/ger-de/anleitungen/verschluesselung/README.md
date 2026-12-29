@@ -309,7 +309,12 @@ function encryptedStorageFields( $contentObjectAttribute );              // stan
 function encryptStoredString( $contentObjectAttribute, $field, $plain ); // der zu speichernde Umschlag
 function decryptStoredString( $contentObjectAttribute, $field, $stored );// der Wert oder null
 function encryptionSortKey( $contentObjectAttribute, $plain );           // '' oder der Blind-Index
+function isEmptyStoredString( $contentObjectAttribute, $field, $plain ); // standardmäßig $plain === ''
 ```
+
+`isEmptyStoredString()` sagt, wie ein leeres Feld des Datentyps gespeichert wird (`ezxmltext`: ein Text ohne Inhalt;
+`ezimage`: ein Bild ohne Datei). Wer den verschlüsselten Wert nicht sehen darf, bekommt ein leeres Feld, und dessen
+Speichern behält den gespeicherten Wert.
 
 Jeder Code kann den Dienst direkt verwenden:
 

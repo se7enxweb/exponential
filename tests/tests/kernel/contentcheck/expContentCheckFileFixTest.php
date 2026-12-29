@@ -43,12 +43,22 @@ class expContentCheckFileFixTest extends PHPUnit\Framework\TestCase
         $file = function ( $path ) { return array( array( 'role' => 'original', 'alias' => '', 'path' => $path, 'alias_key' => '', 'timestamp' => 0, 'name' => '' ) ); };
         $files = array( '12-1' => $file( 'v1.jpg' ), '12-2' => $file( 'v2.jpg' ), '12-4' => $file( 'v4.jpg' ), '12-5' => $file( 'missing.jpg' ) );
         $all = function ( $path ) { return $path !== 'gone.jpg'; };
-        $this->assertSame( array( 'version' => 2, 'path' => 'v2.jpg' ), expContentCheckFileFix::chooseSource( $rows, $files, 'missing.jpg', $all ) );
+        $this->assertSame( array( 'version' => 2, 'path' => 'v2.jpg', 'exact' => true ), expContentCheckFileFix::chooseSource( $rows, $files, 'missing.jpg', $all ) );
         $noPublished = function ( $path ) { return $path !== 'v2.jpg'; };
-        $this->assertSame( array( 'version' => 4, 'path' => 'v4.jpg' ), expContentCheckFileFix::chooseSource( $rows, $files, 'missing.jpg', $noPublished ),
+        $this->assertSame( array( 'version' => 4, 'path' => 'v4.jpg', 'exact' => true ), expContentCheckFileFix::chooseSource( $rows, $files, 'missing.jpg', $noPublished ),
                            'then the newest; never the missing path itself' );
         $none = function ( $path ) { return false; };
         $this->assertNull( expContentCheckFileFix::chooseSource( $rows, $files, 'missing.jpg', $none ) );
+        // an image: the version with the same picture, before the published one
+        foreach ( $rows as $i => $row )
+            $rows[$i]['picture'] = (int)$row['version'] === 1 ? 'a' : 'b';
+        $this->assertSame( array( 'version' => 1, 'path' => 'v1.jpg', 'exact' => true ),
+                           expContentCheckFileFix::chooseSource( $rows, $files, 'missing.jpg', $all, 'a' ) );
+        $this->assertSame( array( 'version' => 2, 'path' => 'v2.jpg', 'exact' => false ),
+                           expContentCheckFileFix::chooseSource( $rows, $files, 'missing.jpg', $all, 'b' ), 'two files with this picture' );
+        foreach ( array( 'c', '' ) as $picture )
+            $this->assertSame( array( 'version' => 2, 'path' => 'v2.jpg', 'exact' => false ),
+                               expContentCheckFileFix::chooseSource( $rows, $files, 'missing.jpg', $all, $picture ), 'no file with this picture' );
     }
 
     /** CX-02 */

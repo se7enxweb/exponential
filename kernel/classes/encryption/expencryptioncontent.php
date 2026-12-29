@@ -165,9 +165,10 @@ class expEncryptionContent
             $raw = $attribute->rawAttribute( $field );
             if ( !is_string( $raw ) || expEncryptionEnvelope::looksLike( $raw ) )
                 continue;
-            // an editor who cannot see the value posted an empty field: the stored value stays
+            // an editor who cannot see the value posted an empty field: the stored value stays. The datatype knows what
+            // its empty value is (an XML text without content, an image without a file)
             $stored = $attribute->storedEnvelope( $field );
-            if ( $raw === '' && $stored !== null && !self::maySee( $attribute, $stored ) )
+            if ( $stored !== null && !self::maySee( $attribute, $stored ) && $dataType->isEmptyStoredString( $attribute, $field, $raw ) )
             {
                 $attribute->setAttribute( $field, $stored );
                 continue;

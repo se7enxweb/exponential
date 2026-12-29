@@ -6,9 +6,8 @@
  * XML, and publishing the copy re-pointed the source's ezimagefile rows at the copy's paths.
  * Removing the copy then left rows behind and could delete the source's files.
  *
- * These tests run against the installation's own database and storage, with the kernel started
- * once (eZScript, the admin siteaccess): no test database, no shared cache is rebuilt from
- * other data. Each test creates a folder of its own below the media root, with image objects of
+ * These tests run on the content of an installed site, or with a database per test on the server of a DSN
+ * (expImageSiteTestCase). Each test creates a folder of its own below the media root, with image objects of
  * the shipped "image" class, and removes the folder with everything in it afterwards; the last
  * assertions of each test are that none of its rows or files is left.
  *
@@ -19,15 +18,11 @@
  * @package tests
  */
 
-class eZImageCopyOwnFilesTest extends PHPUnit\Framework\TestCase
+require_once __DIR__ . '/expImageSiteTestCase.php';
+
+class eZImageCopyOwnFilesTest extends expImageSiteTestCase
 {
     const IMAGE_FILE_PATH = 'tests/tests/kernel/datatypes/ezimage/ezimagetype_regression_issue14983.png';
-
-    /** @var eZScript|null */
-    protected static $script = null;
-
-    /** @var string|null why the kernel could not be started */
-    protected static $bootError = null;
 
     /** @var int the test's own folder node */
     protected $folderNodeID = 0;
@@ -38,41 +33,9 @@ class eZImageCopyOwnFilesTest extends PHPUnit\Framework\TestCase
     /** @var string[] every file path the test's rows named, checked for leftovers */
     protected $paths = array();
 
-    public static function setUpBeforeClass(): void
-    {
-        parent::setUpBeforeClass();
-        if ( self::$script !== null || self::$bootError !== null )
-            return;
-        try
-        {
-            $root = dirname( __DIR__, 5 );
-            chdir( $root );
-            if ( !class_exists( 'eZScript' ) )
-                require_once $root . '/autoload.php';
-            $script = eZScript::instance( array( 'use-session' => false, 'use-modules' => true, 'use-extensions' => true ) );
-            $script->startup();
-            $script->setUseSiteAccess( 'admin' );
-            $script->initialize();
-            eZExecution::setCleanExit();
-            ezpLiveInstallation::installedSiteDatabase();
-            self::$script = $script;
-        }
-        catch ( Throwable $e )
-        {
-            self::$bootError = $e->getMessage();
-        }
-    }
-
     public function setUp(): void
     {
         parent::setUp();
-        if ( self::$bootError !== null )
-            $this->markTestSkipped( 'Kernel not available: ' . self::$bootError );
-        if ( !eZContentClass::fetchByIdentifier( 'image' ) )
-            $this->markTestSkipped( 'No "image" class in this database' );
-        $admin = eZUser::fetchByName( 'admin' );
-        if ( $admin instanceof eZUser )
-            eZUser::setCurrentlyLoggedInUser( $admin, $admin->attribute( 'contentobject_id' ), eZUser::NO_SESSION_REGENERATE );
 
         $mediaRoot = (int)eZINI::instance( 'content.ini' )->variable( 'NodeSettings', 'MediaRootNode' );
         $folder = eZContentFunctions::createAndPublishObject( array(

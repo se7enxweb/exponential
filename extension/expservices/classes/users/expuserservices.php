@@ -492,7 +492,7 @@ class expUserServices extends expUsersBase
     {
         self::guard( 'limitations' );
         $user = self::user( self::arg( $a, 0, 'int' ) );
-        return self::ok( array( 'assignments' => $user->limitList(), 'values' => array_values( (array)$user->limitValueList() ) ) );
+        return self::ok( array( 'assignments' => $user->limitList(), 'values' => array_column( (array)$user->limitList(), 'limit_value' ) ) );
     }
 
     public static function hasAccess( array $a = array() )
