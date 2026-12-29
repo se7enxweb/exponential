@@ -15,11 +15,11 @@ env:
 jobs:
   repeat:
     runs-on: windows-2025
-    timeout-minutes: 65
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.1', '8.5' ]
+        php: [ '8.5' ]
     steps:
       - name: Git settings
         run: |
@@ -58,38 +58,14 @@ jobs:
         shell: bash
         run: php bin/php/ezpgenerateautoloads.php -s -e
 
-      - name: Encryption tools (GnuPG, age)
-        if: ${{ !cancelled() }}
+      - name: Links and short names
         shell: bash
-        timeout-minutes: 5
-        run: |
-          fetch() {
-            curl -sSfL --retry 3 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/$2" "$3"
-            (cd "$RUNNER_TEMP" && echo "$1  $2" | sha256sum -c - && 7z x -y -otools-"${2%%.*}" "$2" > /dev/null)
-          }
-          fetch 2924fd01ae92803a8bea9a0ee5ea3b04b92bf099666e8f40de326515872cdc04 gnupg.exe https://gnupg.org/ftp/gcrypt/binary/gnupg-w32-2.5.25_20261209.exe
-          fetch 127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f age.zip https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip
-          { cygpath -w "$RUNNER_TEMP/tools-gnupg/bin"; cygpath -w "$RUNNER_TEMP/tools-age/age"; } >> "$GITHUB_PATH"
+        run: php .github/check/link.php
 
-      - name: The process and OpenPGP tests
-        if: ${{ !cancelled() }}
-        shell: bash
-        env:
-          EXP_TEST_ENCRYPTION_TOOLS: '1'
-        run: |
-          export PATH="/c/Windows/System32/OpenSSH:$PATH"
-          php vendor/bin/phpunit --colors=never --group encryption 2>&1 | tail -n 40
-
-      - name: A process in the background that holds the pipes
-        if: ${{ !cancelled() }}
+      - name: The two tests
         shell: bash
         run: |
-          for what in agent left; do for way in run blocking; do
-            timeout 70 php .github/check/hold.php $what $way || echo "[probe] K $what, $way: not back after 70 s"
-          done; done
-
-      - name: Six hundred rounds
-        if: ${{ !cancelled() }}
-        shell: bash
-        timeout-minutes: 50
-        run: php .github/check/final.php
+          php vendor/bin/phpunit --colors=never --display-skipped tests/tests/lib/ezdb/expTestRunDatabaseTest.php || failed=1
+          php vendor/bin/phpunit --colors=never --display-skipped tests/tests/kernel/classes/imagealias/expImageAliasStagerTest.php || failed=1
+          php vendor/bin/phpunit --colors=never --display-skipped tests/tests/kernel/classes/msaccess/expAccessImportTest.php || failed=1
+          exit ${failed:-0}
