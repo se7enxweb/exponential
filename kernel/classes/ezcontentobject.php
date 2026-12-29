@@ -7541,10 +7541,23 @@ class eZContentObject extends eZPersistentObject
                     $contentObject->store();
                 }
 
-                // as drafts: only the package's active version (else its last one) becomes a draft
-                $versionDOMNodes = array();
+                // A package limited to some languages has versions without any of them: they would become empty versions
+                $versionDOMNodes = $emptyDOMNodes = array();
                 foreach ( $versionListNode->getElementsByTagName( 'version' ) as $versionDOMNode )
-                    $versionDOMNodes[] = $versionDOMNode;
+                {
+                    $hasTranslation = false;
+                    foreach ( $versionDOMNode->getElementsByTagName( 'object-translation' ) as $translationDOMNode )
+                        if ( in_array( self::mapLanguage( $translationDOMNode->getAttribute( 'language' ), $options ), $importedLanguages ) )
+                            $hasTranslation = true;
+                    if ( $hasTranslation )
+                        $versionDOMNodes[] = $versionDOMNode;
+                    else
+                        $emptyDOMNodes[] = $versionDOMNode;
+                }
+                if ( !$versionDOMNodes )
+                    $versionDOMNodes = $emptyDOMNodes; // an object without any translation is made as before
+
+                // as drafts: only the package's active version (else its last one) becomes a draft
                 if ( $asDrafts && $versionDOMNodes )
                 {
                     $chosen = end( $versionDOMNodes );

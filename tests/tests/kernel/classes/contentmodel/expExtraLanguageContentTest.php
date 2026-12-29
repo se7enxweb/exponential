@@ -35,6 +35,7 @@
  *  XC-36  the new files on a database without the new tables: everything works as before, and none of them is asked
  *  XC-37  language number 63 there: refused with the reason, and nothing is written
  *  XC-38  the upgrade step makes the tables, completes a half finished run, and does nothing the second time
+ *  XC-39  a package limited to some languages: a version without any of them is left out
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -1557,6 +1558,64 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
             $this->assertSame( array( '0:ita-IT:Mela' ), $this->classRows( (int)$apple->attribute( 'id' ) ), $name );
         }
         $this->db->query( 'DELETE FROM ezcontentobject_name WHERE language_id > 7' );
+    }
+
+    /** XC-39; also without extra languages */
+    #[\PHPUnit\Framework\Attributes\DataProvider('packagedLanguages')]
+    public function testAPackageWhoseVersionsLackTheLanguage( $code, $extra )
+    {
+        if ( !$extra )
+        {
+            $this->database();
+            $this->site( array( 'eng-US', 'ger-DE' ) );
+        }
+        $id = $this->create( 'Hello' );
+        $this->translate( $id, $code, 'Eins' );
+        $this->translate( $id, $code, 'Zwei' );
+        eZModule::setGlobalPathList( array( 'kernel' ) );
+        $options = array( 'node_assignment' => 'none', 'related_objects' => 'none', 'embed_objects' => 'none', 'versions' => 'all', 'language_array' => array( $code ) );
+        $node = $this->object( $id )->serialize( eZPackage::create( 'languages', array( 'summary' => 'languages' ) ), false, $options );
+        $counts = array();
+        foreach ( $node->getElementsByTagName( 'version' ) as $version )
+            $counts[] = $version->getElementsByTagName( 'object-translation' )->length;
+        $this->assertSame( array( 0, 1, 1 ), $counts, 'the first version is only in English' );
+        $warnings = array();
+        set_error_handler( function ( $number, $message ) use ( &$warnings ) { if ( error_reporting() & $number ) $warnings[] = $message; return true; }, E_WARNING );
+        $install = function () use ( $node, $options ) {
+            $installed = $options + array( 'language_map' => array(), 'restore_dates' => false, 'top_nodes_map' => array(), 'site_access_map' => array(), 'non-interactive' => true );
+            $this->newRequest();
+            $this->assertNotFalse( eZContentObject::unserialize( eZPackage::create( 'languages', array( 'summary' => 'languages' ) ), $node, $installed, 14 ) );
+        };
+        $versions = function ( $id ) { return array_map( 'intval', array_column( $this->db->arrayQuery( "SELECT version FROM ezcontentobject_version WHERE contentobject_id = $id ORDER BY version" ), 'version' ) ); };
+        try
+        {
+            // the object is there: two new versions, not three
+            $install();
+            $this->assertSame( array(), $warnings );
+            $this->assertSame( array( 1, 2, 3, 4, 5 ), $versions( $id ) );
+            $this->assertSame( 'Eins', $this->titles( $id, 4 )[$code] );
+            $this->assertSame( 'Zwei', $this->titles( $id, 5 )[$code] );
+
+            // it is not there; an object only in an extra language is refused (XC-35)
+            if ( !$extra )
+            {
+                $this->object( $id )->purge();
+                $install();
+                $this->assertSame( array(), $warnings );
+                $new = (int)$this->db->arrayQuery( 'SELECT MAX( id ) AS id FROM ezcontentobject' )[0]['id'];
+                $this->assertSame( array( 1, 2 ), $versions( $new ) );
+                $this->assertSame( array( array( $code => 'Eins' ), array( $code => 'Zwei' ) ), array( $this->titles( $new, 1 ), $this->titles( $new, 2 ) ) );
+            }
+        }
+        finally
+        {
+            restore_error_handler();
+        }
+    }
+
+    public static function packagedLanguages()
+    {
+        return array( 'one of the 62' => array( 'ger-DE', false ), 'an extra language' => array( 'ita-IT', true ) );
     }
 
     /** XC-35 */
