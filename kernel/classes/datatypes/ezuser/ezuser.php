@@ -1922,7 +1922,7 @@ WHERE user_id = '" . $userID . "' AND
      * Get User cache from cache file
      *
      * @since 4.4
-     * @return array( 'info' => array, 'groups' => array, 'roles' => array, 'role_limitations' => array, 'access_array' => array)
+     * @return array( 'info' => array, 'groups' => array, 'roles' => array, 'role_limitations' => array, 'access_array' => array, 'personal_limitations' => array)
      */
     public function getUserCache()
     {
@@ -2079,6 +2079,9 @@ WHERE user_id = '" . $userID . "' AND
           && isset( $userCache['access_array'] )
           && isset( $userCache['discount_rules'] ) )
         {
+            // A file from before an upgrade has no personal limitations: it is built again
+            if ( !isset( $userCache['personal_limitations'] ) )
+                return new eZClusterFileFailure( 1, 'Cache file ' . $filePath . ' has no personal limitations.' );
             return $userCache;
         }
 
@@ -2116,6 +2119,7 @@ WHERE user_id = '" . $userID . "' AND
                                 'roles' => array(),
                                 'role_limitations' => array(),
                                 'access_array' => array(),
+                                'personal_limitations' => array(),
                                 'discount_rules' => array() );
         }
 
@@ -2169,6 +2173,8 @@ WHERE user_id = '" . $userID . "' AND
         // access array (session: AccessArray)
         $data['access_array'] = $user->generateAccessArray();
 
+        // what limitValueList() adds for this user
+        $data['personal_limitations'] = $user->personalLimitValues( $data['access_array'] );
 
         // discount rules (session: eZUserDiscountRules<userId>)
         $data['discount_rules'] = eZUserDiscountRule::generateIDListByUserID( $userId );
@@ -2869,8 +2875,19 @@ WHERE user_id = '" . $userID . "' AND
     */
     function hasAccessTo( $module, $function = false )
     {
-        $accessArray = $this->accessArray();
+        return self::accessTo( $this->accessArray(), $module, $function );
+    }
 
+    /**
+     * hasAccessTo() for an access array.
+     *
+     * @param array $accessArray
+     * @param string $module
+     * @param string|false $function
+     * @return array
+     */
+    private static function accessTo( $accessArray, $module, $function )
+    {
         $functionArray = array();
         if ( isset( $accessArray['*']['*'] ) )
         {
@@ -3426,14 +3443,16 @@ WHERE user_id = '" . $userID . "' AND
     }
 
     /*!
-     \return an array of values of limited assignments
+     \return an array of values of limited assignments, for the keys of caches shared by users with the same rights.
+     personalLimitValues() adds what keeps the pages of a user apart whose rights depend on who the user is; the
+     assignments themselves are in limitList().
     */
     function limitValueList()
     {
         if ( eZINI::instance()->variable( 'RoleSettings', 'EnableCaching' ) === 'true' )
         {
             $userCache = $this->getUserCache();
-            return $userCache['role_limitations'];
+            return array_merge( $userCache['role_limitations'], $userCache['personal_limitations'] ?? array() );
         }
 
         $limitValueList = array();
@@ -3443,7 +3462,39 @@ WHERE user_id = '" . $userID . "' AND
             $limitValueList[] = $limit['limit_value'];
         }
 
-        return $limitValueList;
+        return array_merge( $limitValueList, $this->personalLimitValues( $this->accessArray() ) );
+    }
+
+    /**
+     * The values limitValueList() adds when the user's policies for reading content depend on who the user is: the user
+     * with a limitation Owner or Group, and with Group also the locations of the user's groups, which such a policy
+     * compares. Empty for everybody else, also when another policy allows reading without a limitation.
+     *
+     * @param array $accessArray generateAccessArray()
+     * @return string[]
+     */
+    protected function personalLimitValues( $accessArray )
+    {
+        $owner = $group = false;
+        // view_embed decides which contents show inside others
+        foreach ( array( 'read', 'view_embed' ) as $function )
+        {
+            $access = self::accessTo( $accessArray, 'content', $function );
+            foreach ( isset( $access['policies'] ) ? $access['policies'] : array() as $limitations )
+            {
+                $owner = $owner || isset( $limitations['Owner'] );
+                $group = $group || isset( $limitations['Group'] );
+            }
+        }
+        $userID = (int)$this->attribute( 'contentobject_id' );
+        $values = $owner || $group ? array( 'user:' . $userID ) : array();
+        if ( $group )
+        {
+            $groups = array_unique( array_map( 'intval', (array)eZContentObjectTreeNode::getParentNodeIdListByContentObjectID( $userID ) ) );
+            sort( $groups );
+            $values[] = 'groups:' . implode( '-', $groups );
+        }
+        return $values;
     }
 
     function contentObject()

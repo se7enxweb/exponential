@@ -74,6 +74,7 @@ the hash reads the values only):
 |---|---|
 | `node_id`, `viewmode`, `language`, `offset`, `layout`, `access_path` | always |
 | `userroles`, `userlimitedlist`, `discountlist` | unless the cache tweak says `ignore_userroles`, ... |
+| `userpersonal` | with the tweak `ignore_userlimitedlist`, for a user with a policy `content/read` or `content/view_embed` limited to `Owner` or `Group`; without the tweak `userlimitedlist` holds this part |
 | `siteaccess_type` | for a siteaccess matched by URI |
 | `protocol` | with the tweak `protocol` |
 | `viewparameters`, `userpreferences` | when the view has them |
