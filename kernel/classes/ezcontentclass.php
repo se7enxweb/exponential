@@ -599,7 +599,8 @@ class eZContentClass extends eZPersistentObject
         }
 
         $classNameFilter = eZContentClassName::sqlFilter( 'cc' );
-        $filterSQL .= " AND      cc.id=" . $classNameFilter['from'] . ".contentclass_id";
+        // one name for each class: without the condition a class came back once for each language of its name
+        $filterSQL .= " AND $classNameFilter[where]";
 
         if ( $fetchAll )
         {

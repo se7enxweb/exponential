@@ -8,6 +8,8 @@
  *  CC-01 - as objects: every defined class, ordered by name, folder and article among them
  *  CC-02 - as rows: id and name, the same classes in the same order
  *  CC-03 - a group filter: the classes of the group, and the others with the filter reversed
+ *  CC-04 - canInstantiateClassList(): a class with a name in two languages is there once, as rows with the name of the
+ *          first site language, and none is lost
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -66,5 +68,40 @@ class eZContentClassFetchAllClassesTest extends ezpDatabaseTestCase
         $sortedAll = $all;
         sort( $sortedAll );
         $this->assertSame( $sortedAll, $both, 'the group and the rest are every class' );
+    }
+
+    /** CC-04 */
+    public function testAClassWithTwoNamesIsListedOnce()
+    {
+        $current = eZUser::currentUserID();
+        $first = eZContentLanguage::topPriorityLanguage()->attribute( 'locale' );
+        $language = eZContentLanguage::addLanguage( 'nor-NO', 'Norsk' );
+        $folder = eZContentClass::fetchByIdentifier( 'folder' );
+        try
+        {
+            eZUser::setCurrentlyLoggedInUser( eZUser::fetchByName( 'admin' ), 14 );
+            $expected = array_column( eZContentClass::fetchAllClasses( false, true, array( 1 ) ), 'name', 'id' );
+            $folder->setName( 'Mappe', 'nor-NO' );
+            $folder->store();
+            eZContentLanguage::setPrioritizedLanguages( array( $first, 'nor-NO' ) );
+            $rows = eZContentClass::canInstantiateClassList( false, true, array( 1 ) );
+            $this->assertSame( count( $expected ), count( $rows ), 'each class once' );
+            $this->assertEquals( $expected, array_column( $rows, 'name', 'id' ), 'the names in the first language' );
+            $identifiers = self::identifiers( eZContentClass::canInstantiateClassList( true, true, array( 1 ) ) );
+            $this->assertSame( count( $expected ), count( $identifiers ) );
+            $this->assertSame( array_values( array_unique( $identifiers ) ), array_values( $identifiers ) );
+            eZContentLanguage::clearPrioritizedLanguages();
+            eZContentLanguage::setPrioritizedLanguages( array( 'nor-NO', $first ) );
+            $rows = eZContentClass::canInstantiateClassList( false, true, array( 1 ) );
+            $this->assertSame( 'Mappe', array_column( $rows, 'name', 'id' )[$folder->attribute( 'id' )] );
+            $this->assertSame( count( $expected ), count( $rows ) );
+        }
+        finally
+        {
+            eZContentLanguage::clearPrioritizedLanguages();
+            $folder->removeTranslation( $language->attribute( 'id' ) );
+            eZContentLanguage::removeLanguage( $language->attribute( 'id' ) );
+            eZUser::setCurrentlyLoggedInUser( eZUser::fetch( $current ), $current );
+        }
     }
 }
