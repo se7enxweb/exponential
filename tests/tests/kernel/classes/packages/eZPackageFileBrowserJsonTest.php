@@ -48,6 +48,8 @@ class eZPackageFileBrowserJsonTest extends PHPUnit\Framework\TestCase
 
     protected function tearDown(): void
     {
+        expPackageJsonFailingRename::$fails = array();
+        expPackageJsonFailingRename::$throws = expPackageJsonFailingRename::$calls = 0;
         if ( $this->dir && is_dir( $this->dir ) )
             eZDir::recursiveDelete( $this->dir );
     }
@@ -116,5 +118,98 @@ class eZPackageFileBrowserJsonTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( expPackageJson::validateDirectory( $dir )['valid'] );
         $this->assertSame( array(), glob( "$dir.converting-*" ) );
         $this->assertTrue( expPackageJson::convertInPlace( $dir, 'json' )['ok'], 'already in the format: nothing to do' );
+    }
+
+    /** The work directory is on another file system than the package: the converted copy cannot be renamed there */
+    public function testConvertInPlaceBetweenTwoFileSystems()
+    {
+        $dir = "$this->dir/xml/k379_json";
+        file_put_contents( "$dir/simplefiles/.hidden", "a hidden file\n" );
+        $expected = "$this->dir/expected";
+        $this->assertTrue( expPackageJson::convertDirectory( $dir, $expected, 'json' )['ok'] );
+        expPackageJsonFailingRename::$fails = array( 1 );
+        $report = expPackageJsonFailingRename::convertInPlace( $dir, 'json' );
+        $this->assertTrue( $report['ok'], implode( '; ', $report['errors'] ) );
+        $this->assertSame( self::content( $expected ), self::content( $dir ) );
+        $this->assertSame( array( 'k379_json' ), self::names( dirname( $dir ) ), 'nothing else is left in the packages directory' );
+    }
+
+    public static function failingRenames()
+    {
+        return array(
+            'the package cannot be moved aside' => array( array( 2 ), 'aside' ),
+            'the converted package cannot take its name' => array( array( 3 ), 'in place' ),
+            'the same between two file systems' => array( array( 1, 3 ), 'in place' ),
+        );
+    }
+
+    /** @dataProvider failingRenames */
+    #[\PHPUnit\Framework\Attributes\DataProvider('failingRenames')]
+    public function testThePackageStaysAsItWasWhenARenameFails( $fails, $message )
+    {
+        $dir = "$this->dir/xml/k379_json";
+        $before = self::content( $dir );
+        expPackageJsonFailingRename::$fails = $fails;
+        $report = expPackageJsonFailingRename::convertInPlace( $dir, 'json' );
+        $this->assertFalse( $report['ok'] );
+        $this->assertStringContainsString( $message, implode( '; ', $report['errors'] ) );
+        $this->assertSame( $before, self::content( $dir ) );
+        $this->assertSame( array( 'k379_json' ), self::names( dirname( $dir ) ) );
+    }
+
+    /** An exception after the package was moved aside does not leave it there */
+    public function testThePackageGetsItsNameBackAfterAnException()
+    {
+        $dir = "$this->dir/xml/k379_json";
+        $before = self::content( $dir );
+        expPackageJsonFailingRename::$fails = array();
+        expPackageJsonFailingRename::$throws = 3;
+        try
+        {
+            expPackageJsonFailingRename::convertInPlace( $dir, 'json' );
+            $this->fail( 'the exception was swallowed' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->assertSame( 'rename 3', $e->getMessage() );
+        }
+        $this->assertSame( $before, self::content( $dir ) );
+        $this->assertSame( array( 'k379_json' ), self::names( dirname( $dir ) ) );
+    }
+
+    /** @return string[] the names in a directory */
+    private static function names( $dir )
+    {
+        return array_values( array_diff( scandir( $dir ), array( '.', '..' ) ) );
+    }
+
+    /** @return array path => checksum of every file below $dir */
+    private static function content( $dir )
+    {
+        $content = array();
+        foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ) ) as $file )
+            $content[strtr( substr( $file->getPathname(), strlen( $dir ) + 1 ), '\\', '/' )] = hash_file( 'sha256', $file->getPathname() );
+        ksort( $content );
+        return $content;
+    }
+}
+
+/** expPackageJson with renames that fail, as between two file systems or without the right to write */
+class expPackageJsonFailingRename extends expPackageJson
+{
+    /** @var int[] the renames that fail: 1 the converted copy next to the package, 2 the package aside, 3 the copy to the package's name */
+    public static $fails = array();
+
+    /** @var int the rename that throws */
+    public static $throws = 0;
+
+    public static $calls = 0;
+
+    protected static function moveDirectory( $from, $to )
+    {
+        self::$calls++;
+        if ( self::$calls === self::$throws )
+            throw new RuntimeException( 'rename ' . self::$calls );
+        return !in_array( self::$calls, self::$fails, true ) && parent::moveDirectory( $from, $to );
     }
 }
