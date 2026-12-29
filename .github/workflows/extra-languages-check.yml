@@ -14,6 +14,63 @@ env:
   COMPOSER_ROOT_VERSION: dev-main
 
 jobs:
+  phpstan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, mysqli, pdo_sqlite, sqlite3, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Cache development tools
+        uses: actions/cache@v6
+        with:
+          path: .devtools/vendor
+          key: ${{ runner.os }}-devtools-${{ hashFiles('composer.dev.lock') }}
+
+      - name: Get Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@v6
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: ${{ runner.os }}-composer-phpstan-${{ hashFiles('composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-
+
+      # Retried: a Packagist or GitHub hiccup is not a finding
+      - name: Install dependencies and development tools
+        run: |
+          retry() {
+            for attempt in 1 2 3; do
+              "$@" && return 0
+              echo "::warning::$1 $2 failed (attempt $attempt of 3)"
+              sleep $((attempt * 15))
+            done
+            return 1
+          }
+          retry composer update --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb
+          # Velocity is only suggested (it needs PHP 8.1), but the kernel's Velocity
+          # integration (kernel/classes/expvelocity.php) is analysed too, so install it
+          # here as a site on PHP 8.1 or later would
+          retry composer require --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb se7enxweb/exponential-velocity:~0.0.4.42
+          # the S3 file backend (kernel/private/classes/clusterfilehandlers/dfsbackends/s3.php) is analysed with the AWS
+          # SDK for PHP it uses, which composer.json only suggests
+          retry composer require --dev --no-scripts --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb "aws/aws-sdk-php:^3.300"
+          COMPOSER=composer.dev.json retry composer install --no-interaction --no-progress
+
+      - name: Generate autoloads
+        run: php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: PHPStan (only findings missing from phpstan-baseline.neon fail)
+        run: .devtools/vendor/bin/phpstan analyse -c phpstan.neon.dist --memory-limit=4G --no-progress
+
   engine:
     name: ${{ matrix.db }}${{ matrix.replset && ' replica set' || '' }}
     runs-on: ubuntu-latest
@@ -22,6 +79,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
+          - { db: mysql, image: 'mysql:8.0', port: '3306', env: '-e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=lang_test', dsn: 'mysql://root@127.0.0.1:3306/lang_test' }
           - { db: mongodb, image: 'mongo:7', port: '27017', env: '', dsn: 'mongodb://127.0.0.1:27017/lang_test' }
           - { db: mongodb, replset: rs0, image: 'mongo:7', port: '27017', env: '', dsn: 'mongodb://127.0.0.1:27017/lang_test' }
           - { db: oracle, image: 'gvenzl/oracle-xe:18-slim-faststart', port: '1521', env: '-e ORACLE_PASSWORD=ci-oracle-system -e APP_USER=lang_test -e APP_USER_PASSWORD=ci-langtest', dsn: 'oracle://lang_test:ci-langtest@127.0.0.1:1521/XEPDB1' }
