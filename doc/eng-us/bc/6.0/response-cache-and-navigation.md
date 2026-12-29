@@ -170,6 +170,9 @@ the year-long static lifetime, a bug in one cannot be withdrawn: the fix sits on
 the old copy. The root `index.js`, `sw.js`, `service-worker.js`, `*.webmanifest` and `manifest.json` are now always
 revalidated.
 
+Since 2026-12-29 this also holds for `robots.txt`, `llms.txt` and `sitemap*.xml`: they change under the same address, and
+a cache in front of the server would go on answering with the old file.
+
 ## Added: a navigation cache in the browser (`/index.js`)
 
 The worker is `/index.js`, the Exponential Service Workers Index, registered with scope `/`. It was `/sw.js` until
