@@ -1380,8 +1380,10 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
                 $this->assertNotInstanceOf( 'PHPUnit\Framework\Exception', $e );
             }
             $this->db->fails = '';
-            if ( $this->db->databaseName() === 'mongo' )
-                continue; // this driver has no transactions: what was written before the failure stays
+            if ( $this->db->transactionCounter() > 0 )
+                $this->db->rollback(); // the end of the request
+            if ( $this->db->databaseName() === 'mongo' && !$this->db->transactionSupport()['active'] )
+                continue; // a standalone server: what was written before the failure stays
             $this->assertSame( $versions, $this->db->arrayQuery( "SELECT * FROM ezcontentobject_version WHERE contentobject_id = $id" ), $fails );
             $this->assertSame( array(), $this->rows( $id ) );
         }

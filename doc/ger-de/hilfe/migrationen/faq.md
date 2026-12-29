@@ -199,8 +199,8 @@ signierten HTTP-Trigger ein. [Hosts nur mit FTP und der Trigger](eine-gegenstell
 
 **Funktionieren Migrationen auf jeder Datenbank?**
 Ja, mit Unterschieden: PostgreSQL und SQLite nehmen eine gescheiterte Migration vollständig zurück, MySQL/MariaDB und
-Oracle ihre Daten, aber nicht ihre Schemaänderungen, MongoDB hat keine Transaktionen; der Sicherungspunkt deckt den Rest
-ab (Oracle von Hand). [Hinweise zu den Datenbanken](rezepte/hinweise-zu-den-datenbanken.md).
+Oracle ihre Daten, aber nicht ihre Schemaänderungen, ebenso MongoDB auf einem Replica Set; ein einzelner
+MongoDB-Server (standalone) hat keine Transaktionen; der Sicherungspunkt deckt den Rest ab (Oracle von Hand). [Hinweise zu den Datenbanken](rezepte/hinweise-zu-den-datenbanken.md).
 
 **Wie füge ich auf jeder Engine eine Spalte hinzu?**
 Über den Schema-Handler der Engine, wie es die eigenen Upgrade-Schritte des Kernels tun.

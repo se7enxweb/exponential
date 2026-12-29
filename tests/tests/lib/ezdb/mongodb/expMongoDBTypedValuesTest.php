@@ -32,6 +32,18 @@ class expMongoDBTypedValuesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '14', expMongoSchema::typedValue( '14', 'varchar', 'parent_remote_id' ) );
     }
 
+    public function testAUniqueIndexHoldsOnlyRowsWithAValueWhereNullIsAllowed()
+    {
+        $schema = array();
+        include 'share/db_schema.dba';
+        $this->assertSame( array( 'remote_id' => array( '$gte' => '' ) ), expMongoDB::uniqueIndexFilter( array( 'remote_id' ), $schema['ezcontentobject']['fields'] ) );
+        $this->assertSame( array( 'workflow_process_id' => array( '$gte' => -INF ) ), expMongoDB::uniqueIndexFilter( array( 'workflow_process_id' ), $schema['ezmodule_run']['fields'] ) );
+        $this->assertSame( array( 'client_id' => array( '$gte' => '' ) ), expMongoDB::uniqueIndexFilter( array( 'client_id', 'version' ), $schema['ezprest_clients']['fields'] ) );
+        $this->assertSame( array(), expMongoDB::uniqueIndexFilter( array( 'login' ), $schema['ezuser']['fields'] ) );
+        $this->assertSame( array( 'a' => array( 'type' => 'varchar' ), 'b' => array( 'type' => 'int' ) ),
+            expMongoDB::parseCreateTableNullable( "id int NOT NULL, a varchar(9) DEFAULT NULL, b int(11), c varchar(9) DEFAULT '', d datetime, UNIQUE KEY a ( a )" ) );
+    }
+
     public function testOneCounterNamePerTable()
     {
         $this->assertSame( 'ezkeyword', expMongoDB::counterName( 'ezkeyword.id' ) );
@@ -90,5 +102,36 @@ class expMongoDBTypedValuesTest extends PHPUnit\Framework\TestCase
         exec( 'python3 -c ' . escapeshellarg( $code ) . ' 2>&1', $output, $status );
         $this->assertSame( 0, $status, implode( "\n", $output ) );
         $this->assertSame( array( '5-2', '5-3', array( 'id' => 5, 'name' => '2024', '_id' => 5 ), false ), json_decode( $output[0], true ) );
+    }
+
+    /** A price is a number, a text column with the name of an integer field (the version "1.10" of a package) stays a text */
+    public function testAnExportedValueKeepsItsType()
+    {
+        exec( 'python3 --version 2>&1', $output, $status );
+        if ( $status !== 0 )
+            $this->markTestSkipped( 'needs python3' );
+        $code = 'import sys, json, decimal, datetime; sys.dont_write_bytecode = True; sys.path.insert(0, "bin/mongodb"); import mysql2ndjson as m, fixup_ndjson as f; '
+              . 'print(json.dumps([m.cast_row({"value": decimal.Decimal("12.50"), "day": datetime.date(2026, 1, 2)}, []), f.fixup({"version": "1.10"}, "ezpackage"), '
+              . 'f.fixup({"version": "2"}, "ezpackage"), f.fixup({"version": "2", "status": 1}, "ezcontentobject_version"), f.fixup({"version": "1.10"}, "of_an_extension"), '
+              . 'f.fixup({"keyword": "NULL", "class_id": None, "status": "NULL"}, "ezkeyword"), '
+              . '{t: sorted(c) for t, c in f.TEXT_FIELDS.items()}, sorted(f.INT_FIELDS)]))';
+        $output = array();
+        exec( 'python3 -c ' . escapeshellarg( $code ) . ' 2>&1', $output, $status );
+        $this->assertSame( 0, $status, implode( "\n", $output ) );
+        $answer = json_decode( $output[0], true );
+        $this->assertSame( array( array( 'value' => 12.5, 'day' => '2026-01-02' ), array( 'version' => '1.10' ), array( 'version' => '2' ),
+                                  array( 'version' => 2, 'status' => 1 ), array( 'version' => '1.10' ), array( 'keyword' => 'NULL' ) ), array_slice( $answer, 0, 6 ) );
+
+        // the list of the script is the one of the kernel schema
+        $schema = array();
+        include 'share/db_schema.dba';
+        $texts = array();
+        foreach ( $schema as $table => $definition )
+            foreach ( isset( $definition['fields'] ) ? $definition['fields'] : array() as $column => $field )
+                if ( in_array( $column, $answer[7], true ) && in_array( $field['type'], array( 'char', 'varchar', 'longtext' ), true ) )
+                    $texts[$table][] = $column;
+        ksort( $texts );
+        ksort( $answer[6] );
+        $this->assertSame( $texts, $answer[6] );
     }
 }

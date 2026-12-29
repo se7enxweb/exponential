@@ -174,10 +174,10 @@ depends on the engine:
 | Engine | Data | Schema changes (`CREATE`, `ALTER`, `DROP`, `RENAME`, `TRUNCATE`) |
 |---|---|---|
 | PostgreSQL, SQLite | rolled back | rolled back with the rest |
-| MySQL/MariaDB, Oracle | rolled back | committed at once: they stay when a later statement fails |
-| MongoDB | stays | stays (no transactions) |
+| MySQL/MariaDB, Oracle, MongoDB (replica set or sharded cluster) | rolled back | committed at once: they stay when a later statement fails |
+| MongoDB (standalone server) | stays | stays (no transactions) |
 
-On MySQL/MariaDB and Oracle the step says so in the log ("committed the schema change at once"), and the runner adds
+On these engines the step says so in the log ("committed the schema change at once"), and the runner adds
 to the failure "rolled back what could be: mysql keeps schema changes made before the failure". Restore the caption
 taken before the run, or write the migration so it can run again: `schema` steps check before they change anything.
 

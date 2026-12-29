@@ -7,7 +7,7 @@
 # Defaults to ./json_export if outdir is not specified.
 #
 # Environment:
-#   MYSQL_HOST (default localhost), MYSQL_USER (default pm), MYSQL_DB (default exp)
+#   MYSQL_HOST (default localhost), MYSQL_PORT (default 3306), MYSQL_USER (default pm), MYSQL_DB (default exp)
 #   MYSQL_PASSWORD  required; there is no default. Take it from your secret store, e.g.
 #                   MYSQL_PASSWORD="$(cat /path/to/secret)" bash export_mysql.sh
 #                   When it is not set and the script runs in a terminal, it asks for it (not echoed).
@@ -20,6 +20,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 MYSQL_HOST="${MYSQL_HOST:-localhost}"
+MYSQL_PORT="${MYSQL_PORT:-3306}"
 MYSQL_USER="${MYSQL_USER:-pm}"
 MYSQL_DB="${MYSQL_DB:-exp}"
 OUTDIR="${1:-./json_export}"
@@ -41,6 +42,7 @@ echo "Exporting MySQL database '${MYSQL_DB}' → ${OUTDIR} ..."
 
 python3 "${SCRIPT_DIR}/mysql2ndjson.py" \
     --host    "${MYSQL_HOST}" \
+    --port    "${MYSQL_PORT}" \
     --user    "${MYSQL_USER}" \
     --db      "${MYSQL_DB}" \
     --outdir  "${OUTDIR}"

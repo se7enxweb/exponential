@@ -31,7 +31,14 @@ class expLanguageTestMongoDB extends expMongoDB
             $sql .= ' ' . json_encode( $values, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PARTIAL_OUTPUT_ON_ERROR );
             $this->log[] = $sql;
             if ( $this->refused( $sql ) )
+            {
+                $error = new RuntimeException( 'refused by the test', 1 );
+                $this->recordDriverError( $error );
+                // a transaction ends with a write that failed, as in the driver
+                if ( strncmp( $sql, 'SELECT', 6 ) !== 0 )
+                    $this->writeFailed( $error );
                 return $failed;
+            }
         }
         $this->inside++;
         try

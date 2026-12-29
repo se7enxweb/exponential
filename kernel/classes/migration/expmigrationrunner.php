@@ -14,7 +14,7 @@
  *   1. maintenance mode on, when the migration asks for it (and off again after it, when this run switched it on)
  *   2. a transaction where the engine has one (expMigrationContext::transactionMode()): PostgreSQL and SQLite undo
  *      everything a failed migration did, MySQL/MariaDB and Oracle only its data (they commit a schema change at
- *      once), MongoDB nothing (begin, commit and rollback do nothing there)
+ *      once), MongoDB its data on a replica set or sharded cluster and nothing on a standalone server
  *   3. up()
  *   4. the record (exp_migration, through the context), the events migration/step/before and migration/step/after
  *      (ezpEvent), the run log and the audit events system.migration.apply or system.migration.fail

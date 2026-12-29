@@ -73,6 +73,10 @@ class expMongoSchema extends eZDBSchemaInterface
             return false;
         }
 
+        // Collections, indexes and rows are written outside a transaction
+        if ( method_exists( $this->DBInstance, 'commitForDefinition' ) )
+            $this->DBInstance->commitForDefinition();
+
         $schema = $this->Schema;
 
         // When called with only data=true (e.g. from importDBDataFromDBAFile),
@@ -182,7 +186,11 @@ class expMongoSchema extends eZDBSchemaInterface
 
                 try
                 {
-                    $collection->createIndex( $keyDoc, $options );
+                    // "unique" with a column that may be NULL: several rows without a value, as in SQL
+                    if ( method_exists( $this->DBInstance, 'createTableIndex' ) )
+                        $this->DBInstance->createTableIndex( $collection, $keyDoc, $options, $fields );
+                    else
+                        $collection->createIndex( $keyDoc, $options );
                 }
                 catch ( \Exception $e )
                 {

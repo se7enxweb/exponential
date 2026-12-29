@@ -570,11 +570,11 @@ class expMigrationStepSchemaChange extends expMigrationStepTypeBase implements e
                 $field = self::field( $step['definition'] );
                 if ( $field['default'] === null || $field['default'] === false )
                     return "$what: MongoDB has no columns, nothing to fill";
-                $db->getClient()->selectCollection( $db->DB, $table )->updateMany( array( $step['column'] => array( '$exists' => false ) ),
+                $db->collection( $table )->updateMany( array( $step['column'] => array( '$exists' => false ) ),
                                                                                   array( '$set' => array( $step['column'] => $field['default'] ) ) );
                 return "$what: the documents without it have the default";
             case 'drop_column':
-                $db->getClient()->selectCollection( $db->DB, $table )->updateMany( array(), array( '$unset' => array( $step['column'] => '' ) ) );
+                $db->collection( $table )->updateMany( array(), array( '$unset' => array( $step['column'] => '' ) ) );
                 return "$what: removed from the documents";
             case 'add_index':
                 $keys = array_fill_keys( array_values( (array)$step['columns'] ), 1 );

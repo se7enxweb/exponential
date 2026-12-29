@@ -451,8 +451,8 @@ cannot be undone and says so.
 
 The runner runs each migration in a transaction where the engine has them (PostgreSQL, SQLite, and MySQL/MariaDB for
 migrations without schema changes); a step that fails rolls back the whole migration, the objects its earlier steps
-made included. MongoDB has no transactions: a failed migration leaves what its earlier steps did, and the caption
-taken before the run is the way back.
+made included. A standalone MongoDB server has no transactions (a replica set has): a failed migration leaves what its
+earlier steps did, and the caption taken before the run is the way back.
 
 ## A step type of your own
 

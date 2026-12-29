@@ -466,8 +466,8 @@ Geben Sie der Migration eine `down:`-Liste, oder setzen Sie den Lauf auf den Sic
 
 Der Runner führt jede Migration in einer Transaktion aus, wo die Engine welche hat (PostgreSQL, SQLite, und
 MySQL/MariaDB für Migrationen ohne Schemaänderungen); ein Schritt, der scheitert, rollt die ganze Migration zurück,
-samt den Objekten, die ihre früheren Schritte angelegt haben. MongoDB hat keine Transaktionen: Eine gescheiterte
-Migration lässt stehen, was ihre früheren Schritte getan haben, und der Sicherungspunkt vor dem Lauf ist der Weg zurück.
+samt den Objekten, die ihre früheren Schritte angelegt haben. Ein einzelner MongoDB-Server (standalone)
+hat keine Transaktionen (ein Replica Set hat sie): Eine gescheiterte Migration lässt stehen, was ihre früheren Schritte getan haben, und der Sicherungspunkt vor dem Lauf ist der Weg zurück.
 
 ## Ein eigener Schritttyp
 
