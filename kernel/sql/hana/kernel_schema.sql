@@ -3990,7 +3990,6 @@ ALTER TABLE exp_urlalias ADD CONSTRAINT PK_EXP_URLALIAS PRIMARY KEY (parent, tex
 CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ACTION" ON exp_urlalias (action, is_original);
 CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_ID" ON exp_urlalias (id);
 CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_LANG" ON exp_urlalias (language_id);
-CREATE INDEX "EXP_URLALIAS$EXP_URLALIAS_TEXT" ON exp_urlalias (text, id, link);
 
 CREATE COLUMN TABLE exp_encryption_key (
   algorithm NVARCHAR(48) DEFAULT '' NOT NULL,
