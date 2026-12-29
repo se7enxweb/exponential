@@ -19,13 +19,14 @@ umzieht. Quellen: [MongoDB als Datenbank](../../funktionen/6.0/mongodb-datenbank
 ## Inhalt
 
 1. [Wie der Adapter arbeitet](#wie-der-adapter-arbeitet)
-2. [Bekannte Grenzen](#bekannte-grenzen)
-3. [Unübersetztes SQL finden](#unübersetztes-sql-finden)
-4. [Upgrades ohne SQL-Dateien](#upgrades-ohne-sql-dateien)
-5. [Sicherungen](#sicherungen)
-6. [Eine MySQL-Website nach MongoDB umziehen](#eine-mysql-website-nach-mongodb-umziehen)
-7. [Leistung](#leistung)
-8. [Checkliste](#checkliste)
+2. [Transaktionen](#transaktionen)
+3. [Bekannte Grenzen](#bekannte-grenzen)
+4. [Unübersetztes SQL finden](#unübersetztes-sql-finden)
+5. [Upgrades ohne SQL-Dateien](#upgrades-ohne-sql-dateien)
+6. [Sicherungen](#sicherungen)
+7. [Eine MySQL-Website nach MongoDB umziehen](#eine-mysql-website-nach-mongodb-umziehen)
+8. [Leistung](#leistung)
+9. [Checkliste](#checkliste)
 
 ## Wie der Adapter arbeitet
 
@@ -33,6 +34,50 @@ umzieht. Quellen: [MongoDB als Datenbank](../../funktionen/6.0/mongodb-datenbank
 `aggregate`, Insert, Upsert und Delete auf Collections, die wie die Tabellen des Kernels heißen (`ezcontentobject`,
 `ezcontentobject_tree` und so weiter). Sein Schema-Handler ist `expMongoSchema` (`settings/dbschema.ini`, Typ `mongo`).
 `eZDB::instance()->databaseName()` gibt `mongo` zurück.
+
+## Transaktionen
+
+Exponential speichert Inhalte in vielen Schritten zwischen `begin()` und `commit()`. Seit 6.0.15 sind das echte
+MongoDB-Transaktionen, wo der Server sie hat: Eine unterbrochene oder abgelehnte Veröffentlichung hinterlässt nichts.
+
+**Transaktionen gibt es nur auf einem Replica Set (ein Mitglied genügt) und ab MongoDB 4.4.**
+
+| Server | Transaktionen |
+|---|---|
+| Replica Set, ein Mitglied genügt (MongoDB 4.4 oder neuer) | ja |
+| Sharded Cluster (MongoDB 4.4 oder neuer) | ja, nicht getestet |
+| Einzelner Server (standalone) | nein: Jede Änderung wird sofort gespeichert, wie vor 6.0.15. Die Website funktioniert; Setup > Systeminformationen und `./console exp:system:info` melden, dass die Datenbank ohne Transaktionen läuft |
+| FerretDB, Amazon DocumentDB, Azure Cosmos DB | nein; `[MongoWireSettings] Transactions=enabled` nutzt sie, wo der Server sie anbietet, was nicht getestet ist |
+
+**Aus einem einzelnen Server ein Replica Set mit einem Mitglied machen.** Legen Sie zuerst eine Sicherung an. Tragen Sie den
+Namen in `mongod.conf` ein:
+
+```yaml
+replication:
+  replSetName: rs0
+```
+
+Mit `security.authorization: enabled` verlangt MongoDB außerdem ein `security.keyFile`. Starten Sie `mongod` neu, führen
+Sie einmal `rs.initiate()` in `mongosh` aus und starten Sie PHP-FPM oder Velocity neu, die den Server einmal je Prozess
+fragen. Die Daten und die Einstellungen der Website bleiben, wie sie sind.
+
+**So verhält es sich:**
+
+- Zwei Redakteure, die gleichzeitig veröffentlichen, halten einander nicht auf. Beendet der Server eine Transaktion wegen
+  einer anderen, wartet der Treiber bis zu 30 Sekunden und führt die Änderungen noch einmal aus.
+- Das tut er nur, solange die zu ändernden Dokumente unverändert sind. Hat jemand anderes eines davon geändert, wird
+  nichts gespeichert; der Redakteur sieht die Fehlerseite und speichert noch einmal.
+- MongoDB beendet eine Transaktion nach 60 Sekunden (`transactionLifetimeLimitSeconds`). Der Treiber führt die Änderungen
+  noch einmal aus; nur eine Transaktion, deren Änderungen allein länger dauern, schlägt fehl. Erhöhen Sie den Wert für
+  sehr große Importe.
+- **Ein abgelehnter Schreibvorgang beendet jetzt die Anfrage.** Lehnt der Server in einer Transaktion einen
+  Schreibvorgang ab (doppelter Schlüssel), wird alles seit `begin()` zurückgerollt, und der Besucher sieht die Fehlerseite,
+  wie bei MySQL. Früher, und auf einem einzelnen Server (standalone) weiterhin, schreibt der Treiber einen
+  Protokolleintrag und gibt `false` zurück, und der Rest wird gespeichert. Testen Sie Ihre Erweiterungen auf einer
+  Kopie, bevor Sie einen einzelnen Server in ein Replica Set ändern.
+- IDs (`ezsequence`) werden außerhalb der Transaktion vergeben: Ein Zurückrollen hinterlässt eine Lücke, nie ein Duplikat.
+- Das Anlegen oder Löschen eines Index oder einer Collection speichert vorher die offene Transaktion, wie bei MySQL.
+- `[MongoWireSettings] Transactions=disabled` in `site.ini` kehrt dazu zurück, jede Änderung sofort zu speichern.
 
 ## Bekannte Grenzen
 
@@ -48,7 +93,7 @@ umzieht. Quellen: [MongoDB als Datenbank](../../funktionen/6.0/mongodb-datenbank
 - Der SQL-Abfrage-Cache gilt nicht.
 - Es gibt keine SQL-Update-Dateien.
 - Fehler: `errorNumber()` meldet die Codes von MongoDB (`11000` für einen doppelten Schlüssel); der Treiber antwortet mit
-  `false` und wirft nichts ([Fehlercodes und Meldungen der Datenbank](fehlercodes-und-meldungen.md)).
+  `false` und wirft außerhalb einer Transaktion nichts ([Fehlercodes und Meldungen der Datenbank](fehlercodes-und-meldungen.md)).
 
 Testen Sie jede Erweiterung und jeden Workflow, den Ihre Website verwendet, auf einer Staging-Kopie, bevor Sie live gehen.
 
@@ -77,7 +122,8 @@ MongoDB hat kein Verzeichnis `update/database/`. Was es ersetzt:
 - Die Papierkorb-Dokumente erhalten beim Schreiben `trashed_by` und `trashed_via`; ältere werden mit ihren Standards
   gelesen, `movetrashrecords.php` läuft also wie auf den anderen Engines.
 - `./console exp:upgrade` hat den Schritt `6.0.15-mongodb-corrections`: Er korrigiert einen eindeutigen Index, der Adressen
-  in einer zweiten Sprache abwies, Zähler unter den schon vergebenen IDs (eine importierte Datenbank) und Texte wie
+  in einer zweiten Sprache abwies, eindeutige Indizes, die nur eine Zeile ohne Wert erlaubten
+  (`ezcontentobject.remote_id`), Zähler unter den schon vergebenen IDs (eine importierte Datenbank) und Texte wie
   `2024`, die die Installation als Zahlen gespeichert hatte. Ohne `--apply` zeigt er nur, was er tun würde. Ein Text, der
   dabei Nullen verloren hatte (`007` als 7 gespeichert), wird `7`; korrigieren Sie einen solchen Wert von Hand.
 - Führen Sie `bin/mongodb/create_indexes.js` nach einem Upgrade erneut aus.
@@ -103,7 +149,7 @@ Die Skripte in `bin/mongodb/` ziehen eine bestehende MySQL-Website um:
 |---|---|
 | `export_mysql.sh` | schreibt jede Exponential-Tabelle aus MySQL als NDJSON (das Passwort kommt aus `MYSQL_PASSWORD`) |
 | `mysql2ndjson.py` | der Konverter, den `export_mysql.sh` aufruft |
-| `fixup_ndjson.py` | bearbeitet die Dateien nach: `NULL`-Zeichenketten entfernt, bekannte Ganzzahlfelder umgewandelt |
+| `fixup_ndjson.py` | bearbeitet die Dateien nach: leere Felder (null) weggelassen, bekannte Ganzzahlfelder umgewandelt; der Text „NULL“ in einem Textfeld bleibt |
 | `validate_ndjson.sh` | prüft, dass jede Datei gültiges JSON ist, ein Objekt je Zeile; Exit-Code 1 bei Fehlern |
 | `import_all.sh` | importiert die Dateien in der Reihenfolge ihrer Abhängigkeiten nach MongoDB |
 

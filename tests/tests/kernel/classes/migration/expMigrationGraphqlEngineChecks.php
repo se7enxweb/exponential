@@ -189,7 +189,7 @@ YAML
         $this->assertSame( 'failed', $report['migrations'][1]['action'], self::graphqlWhy( $report ) );
         $this->assertStringContainsString( 'nameThatIsNot', self::graphqlWhy( $report ) );
         $this->assertSame( 1, self::runnerCount( $db, 'ezcontentobject', "name = 'Quiet'" ) );
-        $kept = expMigrationContext::transactionModeOf( $engine ) === expMigrationContext::TRANSACTION_NONE ? 1 : 0;
+        $kept = expMigrationContext::transactionModeOf( $engine, $db ) === expMigrationContext::TRANSACTION_NONE ? 1 : 0;
         $this->assertSame( $kept, self::runnerCount( $db, 'ezcontentobject', "name = 'Broken'" ),
                            $kept ? "$engine: no transaction, the folder stays" : "$engine: rolled back" );
         $this->assertSame( 'failed', expMigrationRecord::get( $db, 'site', '20261108100200_wp12_broken' )['state'] );

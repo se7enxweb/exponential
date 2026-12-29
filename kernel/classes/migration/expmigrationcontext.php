@@ -508,14 +508,16 @@ class expMigrationContext extends expUpgradeContext
      */
     public function transactionMode()
     {
-        return self::transactionModeOf( $this->engine() );
+        return self::transactionModeOf( $this->engine(), $this->db() );
     }
 
     /**
      * @param string $engine
+     * @param eZDBInterface|null $db the connection: MongoDB has transactions on a replica set or sharded cluster only, so
+     *                               without it the answer for MongoDB is TRANSACTION_NONE
      * @return string
      */
-    public static function transactionModeOf( $engine )
+    public static function transactionModeOf( $engine, $db = null )
     {
         switch ( $engine )
         {
@@ -525,6 +527,9 @@ class expMigrationContext extends expUpgradeContext
             case 'mysql':
             case 'oracle':
                 return self::TRANSACTION_DATA;
+            case 'mongodb':
+                $support = is_object( $db ) && method_exists( $db, 'transactionSupport' ) ? $db->transactionSupport() : array( 'active' => false );
+                return $support['active'] ? self::TRANSACTION_DATA : self::TRANSACTION_NONE;
             default:
                 return self::TRANSACTION_NONE;
         }

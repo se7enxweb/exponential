@@ -3291,6 +3291,7 @@
       "tests/tests/lib/ezdb/mongodb/expMongoDBSqlFallbackTest.php",
       "tests/tests/lib/ezdb/mongodb/expMongoDBAdapterTest.php",
       "tests/tests/lib/ezdb/mongodb/expMongoDBWhereTextTest.php",
+      "tests/tests/lib/ezdb/mongodb/expMongoDBTransactionRulesTest.php",
       "tests/tests/lib/ezdb/mongodb/expMongoDBTypedValuesTest.php",
       "tests/tests/lib/ezdb/mongodb/expMongoDBEscapeStringTest.php",
       "tests/tests/lib/ezdb/expDBDriverCloseAndForkTest.php"
@@ -3301,6 +3302,7 @@
       "tests/tests/lib/ezdb/pgwire/expPostgreSQLWireDBTest.php"
     ],
     "lib/ezdbschema/classes/expmongoschema.php": [
+      "tests/tests/lib/ezdb/mongodb/expMongoDBTransactionRulesTest.php",
       "tests/tests/lib/ezdb/mongodb/expMongoDBTypedValuesTest.php",
       "tests/tests/lib/ezdb/mongodb/expMongoDBColumnAliasAndCollectionsTest.php"
     ],

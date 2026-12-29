@@ -177,10 +177,10 @@ abdeckt, hängt von der Engine ab:
 | Engine | Daten | Schemaänderungen (`CREATE`, `ALTER`, `DROP`, `RENAME`, `TRUNCATE`) |
 |---|---|---|
 | PostgreSQL, SQLite | zurückgerollt | mit dem Rest zurückgerollt |
-| MySQL/MariaDB, Oracle | zurückgerollt | sofort festgeschrieben: Sie bleiben, wenn eine spätere Anweisung fehlschlägt |
-| MongoDB | bleiben | bleiben (keine Transaktionen) |
+| MySQL/MariaDB, Oracle, MongoDB (Replica Set oder Sharded Cluster) | zurückgerollt | sofort festgeschrieben: Sie bleiben, wenn eine spätere Anweisung fehlschlägt |
+| MongoDB (einzelner Server, standalone) | bleiben | bleiben (keine Transaktionen) |
 
-Auf MySQL/MariaDB und Oracle sagt der Schritt das im Protokoll („committed the schema change at once“), und der Runner
+Auf diesen Engines sagt der Schritt das im Protokoll („committed the schema change at once“), und der Runner
 schreibt zum Fehler „rolled back what could be: mysql keeps schema changes made before the failure“. Stellen Sie den
 vor dem Lauf genommenen Sicherungspunkt wieder her, oder schreiben Sie die Migration so, dass sie noch einmal laufen
 kann: `schema`-Schritte sehen nach, bevor sie etwas ändern.

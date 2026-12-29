@@ -2,7 +2,8 @@
 # the DB-less tests, the live probe of the operators the adapter uses (testsuite mongowire-live) and a whole site
 # installed (exp:install) with its front page and admin login rendered, against FerretDB 2 (PostgreSQL with the
 # DocumentDB extension) and MongoDB 5.0 (before the aggregation bitwise
-# operators, so the arithmetic the driver writes instead is what runs). Amazon DocumentDB has no emulator.
+# operators, so the arithmetic the driver writes instead is what runs), and against a MongoDB replica set, where the
+# driver's transactions are real and several editors publish at once. Amazon DocumentDB has no emulator.
 name: MongoDB wire databases
 
 on:
@@ -11,6 +12,7 @@ on:
     branches: [ main, 'mongowire/**' ]
     paths:
       - 'lib/ezdb/classes/expmongowire*.php'
+      - 'lib/ezdb/classes/expmongodbtransaction*.php'
       - 'lib/ezdb/classes/expferretdb*.php'
       - 'lib/ezdb/classes/expdocumentdb*.php'
       - 'lib/ezdb/classes/expcosmos*.php'
@@ -44,7 +46,9 @@ jobs:
           # without authentication: PHP's mongodb extension (libmongoc) refuses the 16-byte SCRAM salt of the
           # PostgreSQL users FerretDB 2 logs in ("invalid salt length of 16"); the first run showed it
           - { label: 'FerretDB 2', db: ferretdb, profile: ferretdb, port: '27017', user: '', password: '' }
-          - { label: 'MongoDB 5.0', db: mongodb, profile: mongodb, port: '27017', user: '', password: '' }
+          - { label: 'MongoDB 5.0', db: mongodb, profile: mongodb, port: '27017', user: '', password: '', image: 'mongo:5.0' }
+          # a replica set of one member: the only leg where begin() and commit() are real transactions
+          - { label: 'MongoDB 7 replica set', db: mongodb, profile: mongodb, port: '27017', user: '', password: '', image: 'mongo:7', replset: 'rs0' }
           # No Azure Cosmos DB leg: the Linux emulator with the MongoDB API (azure-cosmos-emulator:mongodb) stops at
           # start with "The evaluation period has expired" (2026-11-28), and its successor (vnext-preview) has the
           # API for NoSQL only. The cosmosdb profile is covered by the DB-less tests.
@@ -64,11 +68,16 @@ jobs:
           for i in $(seq 1 60); do (echo > /dev/tcp/127.0.0.1/27017) 2>/dev/null && break; sleep 2; done
           sleep 5; docker logs ferretdb 2>&1 | tail -5
 
-      - name: Start MongoDB 5.0
+      - name: Start MongoDB
         if: matrix.db == 'mongodb'
         run: |
-          docker run -d --name mongo -p 27017:27017 mongo:5.0
+          docker run -d --name mongo -p 27017:27017 ${{ matrix.image }} ${{ matrix.replset && format('--replSet {0} --bind_ip_all', matrix.replset) || '' }}
           for i in $(seq 1 60); do (echo > /dev/tcp/127.0.0.1/27017) 2>/dev/null && break; sleep 2; done
+          if [ -n "${{ matrix.replset }}" ]; then
+            for i in $(seq 1 30); do docker exec mongo mongosh --quiet --eval \
+              'rs.initiate({_id:"${{ matrix.replset }}",members:[{_id:0,host:"127.0.0.1:27017"}]}).ok' && break; sleep 2; done
+            for i in $(seq 1 30); do docker exec mongo mongosh --quiet --eval 'if (!db.hello().isWritablePrimary) quit(1)' && break; sleep 1; done
+          fi
 
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
@@ -126,6 +135,18 @@ jobs:
           echo "admin login: $code2"
           echo "ADMIN=$code2" >> "$GITHUB_ENV"
           test "$code" = 200 && test "$code2" = 200
+
+      # Four editors publish ten folders each below the same node; nothing may be missing or stored in part
+      - name: Publish at once
+        if: matrix.replset && steps.install.outcome == 'success'
+        run: |
+          pids=()
+          for editor in a b c d; do
+            php tests/tests/lib/ezdb/mongodb/tools/publish-at-once.php --allow-root-user publish "$editor" 10 & pids+=($!)
+          done
+          failed=0; for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+          php tests/tests/lib/ezdb/mongodb/tools/publish-at-once.php --allow-root-user check 40
+          test "$failed" = 0
 
       - name: Logs
         if: always()

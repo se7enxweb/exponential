@@ -9,7 +9,7 @@ Usage:
 Install dependency:
     pip install mysql-connector-python
 """
-import argparse, json, os
+import argparse, datetime, decimal, json, os
 
 def document_id(row, key):
     """The _id of a row: its primary key, so that a second import replaces the row and no other.
@@ -36,6 +36,10 @@ def cast_row(row, key):
     for k, v in row.items():
         if isinstance(v, (bytes, bytearray)):
             v = v.decode('utf-8', errors='replace')
+        elif isinstance(v, decimal.Decimal):
+            v = float(v)   # as the driver stores a decimal column (prices, currency rates)
+        elif isinstance(v, (datetime.date, datetime.timedelta)):
+            v = str(v)     # date columns of extensions
         elif v is None:
             continue   # omit null fields — keeps documents lean
         doc[k] = v
@@ -62,6 +66,7 @@ def main():
 
     ap = argparse.ArgumentParser(description='Export MySQL/MariaDB Exponential tables to NDJSON')
     ap.add_argument('--host', default='localhost')
+    ap.add_argument('--port', type=int, default=3306)
     ap.add_argument('--user', required=True)
     # the password: --password, else the environment variable MYSQL_PASSWORD (preferred: not in the process list)
     ap.add_argument('--password', default=None)
@@ -76,7 +81,7 @@ def main():
 
     os.makedirs(args.outdir, exist_ok=True)
     conn = mysql.connector.connect(
-        host=args.host, user=args.user, password=args.password,
+        host=args.host, port=args.port, user=args.user, password=args.password,
         database=args.db, charset='utf8mb4'
     )
     cur = conn.cursor(dictionary=False)

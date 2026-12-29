@@ -225,7 +225,7 @@ YAML
         $this->assertSame( 1, $report['exit'] );
         $entry = $report['migrations'][0];
         $this->assertSame( 'failed', $entry['action'] );
-        $mode = expMigrationContext::transactionModeOf( $engine );
+        $mode = expMigrationContext::transactionModeOf( $engine, $db );
         $this->assertSame( $mode, $entry['transaction'] );
         expKernelTableSchema::reset();
         $exists = expKernelTableSchema::exists( 'exp_test_wp11_ddl', $db, true );

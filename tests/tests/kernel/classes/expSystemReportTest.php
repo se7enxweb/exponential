@@ -221,6 +221,11 @@ class expSystemReportTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'info', $this->check( $this->report( array( 'mail' => array( 'transport' => 'file' ) ) ), 'mail' )['state'] );
         $this->assertSame( 'fail', $this->check( $this->report( array( 'database' => array( 'connected' => false ) ) ), 'database' )['state'] );
         $this->assertSame( 'warn', $this->check( $this->report( array( 'database' => array( 'charset' => 'latin1' ) ) ), 'database_charset' )['state'] );
+        // a MongoDB server without transactions is a note, never a warning or an error
+        $standalone = array( 'database' => array( 'transactions' => array( 'active' => false, 'topology' => 'standalone', 'reason' => 'standalone' ) ) );
+        $check = $this->check( $this->report( $standalone ), 'database_transactions' );
+        $this->assertSame( 'info', $check['state'] );
+        $this->assertSame( 'ok', $this->check( $this->report( $standalone ), 'database' )['state'] );
     }
 
     /** SR-10 */

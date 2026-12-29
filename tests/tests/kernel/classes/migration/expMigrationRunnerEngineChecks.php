@@ -225,7 +225,7 @@ trait expMigrationRunnerEngineChecks
         $this->assertSame( 0, $report['exit'], implode( '; ', $report['errors'] ) . ' ' . json_encode( array_column( $report['migrations'], 'messages' ) ) );
         $this->assertSame( count( $migrations ), $report['summary']['applied'] );
         $this->assertSame( 'admin', $report['user'] );
-        $this->assertSame( expMigrationContext::transactionModeOf( expKernelTableSchema::type( $db ) ), $report['transaction'] );
+        $this->assertSame( expMigrationContext::transactionModeOf( expKernelTableSchema::type( $db ), $db ), $report['transaction'] );
 
         expKernelTableSchema::reset();
         $this->assertTrue( expKernelTableSchema::exists( 'exp_test_wp3_note', $db, true ), 'the table exists' );
@@ -293,12 +293,12 @@ trait expMigrationRunnerEngineChecks
         $entry = $report['migrations'][0];
         $this->assertSame( 'failed', $entry['action'] );
         $this->assertContains( 'failed on purpose after the table and its row', $entry['messages'] );
-        $this->assertSame( expMigrationContext::transactionModeOf( $engine ), $entry['transaction'] );
+        $this->assertSame( expMigrationContext::transactionModeOf( $engine, $db ), $entry['transaction'] );
         $this->assertSame( 'failed', expMigrationRecord::get( $db, 'site', '20261031131000_wp3_fail' )['state'] );
 
         expKernelTableSchema::reset();
         $exists = expKernelTableSchema::exists( 'exp_test_wp3_fail', $db, true ) === true;
-        switch ( expMigrationContext::transactionModeOf( $engine ) )
+        switch ( expMigrationContext::transactionModeOf( $engine, $db ) )
         {
             case expMigrationContext::TRANSACTION_FULL:
                 $this->assertFalse( $exists, "$engine: the table was rolled back with the rest" );
@@ -307,7 +307,8 @@ trait expMigrationRunnerEngineChecks
                 $this->assertTrue( $exists, "$engine: CREATE TABLE committed at once and stays" );
                 // MySQL/MariaDB is back in autocommit after the implicit commit, so the row written next stays; on
                 // Oracle the DDL commits by itself and the session's transaction goes on, so the row is rolled back
-                if ( $engine === 'oracle' )
+                // (MongoDB on a replica set the same: the driver goes on with a new transaction)
+                if ( in_array( $engine, array( 'oracle', 'mongodb' ), true ) )
                     $this->assertSame( 0, self::runnerCount( $db, 'exp_test_wp3_fail' ), "$engine: the row written after CREATE TABLE is rolled back" );
                 else
                     $this->assertSame( 1, self::runnerCount( $db, 'exp_test_wp3_fail' ), "$engine: the row after the implicit commit stays too" );
@@ -375,7 +376,7 @@ trait expMigrationRunnerEngineChecks
         $this->assertSame( 2, ( new expMigrationCheckpoint( '20261101140000_wp16_batch', $checkpoints ) )->get( 'offset' ), "$engine: 1 and 2 committed" );
         $this->assertSame( 0, $db->transactionCounter(), 'no transaction left open' );
         $done = self::runnerCount( $db, 'exp_test_wp16_batch', 'done = 1' );
-        if ( expMigrationContext::transactionModeOf( $engine ) === expMigrationContext::TRANSACTION_NONE )
+        if ( expMigrationContext::transactionModeOf( $engine, $db ) === expMigrationContext::TRANSACTION_NONE )
             $this->assertSame( 4, $done, "$engine: no transaction, 3 and 4 stay changed" );
         else
             $this->assertSame( 2, $done, "$engine: the batch 3, 4 was rolled back" );

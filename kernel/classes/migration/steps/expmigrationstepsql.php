@@ -391,7 +391,7 @@ class expMigrationStepSql extends expMigrationStepTypeBase
             throw new RuntimeException( 'mongodb' . implode( '; ', $problems ) );
         $name = key( array_intersect_key( $command, self::MONGO_COMMANDS ) );
         $table = (string)$command[$name];
-        $collection = $db->getClient()->selectCollection( $db->DB, $table );
+        $collection = $db->collection( $table );
         switch ( $name )
         {
             case 'insert':
@@ -413,6 +413,7 @@ class expMigrationStepSql extends expMigrationStepTypeBase
             case 'create_collection':
                 if ( in_array( $table, $db->listCollectionNames(), true ) )
                     return "the collection $table exists already";
+                $db->commitForDefinition();
                 $db->getClient()->selectDatabase( $db->DB )->createCollection( $table );
                 return "created the collection $table";
             case 'drop_collection':
