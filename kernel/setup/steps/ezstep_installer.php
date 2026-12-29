@@ -757,10 +757,9 @@ class eZStepInstaller
             }
             if ( filesize( $path ) > 0 )
             {
-                $header = (string)@file_get_contents( $path, false, null, 0, 16 );
                 // An encrypted file (SQLCipher, [DatabaseSettings] SQLiteEncryptionKey) has no plain header: it is a
                 // database when the key opens it
-                if ( $header !== "SQLite format 3\0" && !self::encryptedSQLiteOpens( $path ) )
+                if ( !eZSQLite3DB::isDatabaseFile( $path ) && !self::encryptedSQLiteOpens( $path ) )
                 {
                     $check['error_code'] = self::DB_ERROR_SQLITE_NOT_A_DATABASE;
                     return $check;
