@@ -141,3 +141,88 @@ jobs:
       - name: What the old column of a workflow event holds
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: php .github/languages_event_probe.php
+
+  duckdb:
+    name: DuckDB ${{ matrix.duckdb }} (PHP ${{ matrix.php }})
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include: [ { duckdb: '2.0.1', php: '8.5', install: true } ]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Download libduckdb ${{ matrix.duckdb }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/duckdb" && cd "$RUNNER_TEMP/duckdb"
+          base="https://github.com/duckdb/duckdb/releases/download/v${{ matrix.duckdb }}"
+          # 2.0 publishes duckdb-shared-libs-linux-amd64.tar.gz, 1.x libduckdb-linux-amd64.zip
+          if curl -fsSL --retry 3 -o lib.tgz "$base/duckdb-shared-libs-linux-amd64.tar.gz"; then
+            tar xzf lib.tgz
+          else
+            curl -fsSL --retry 3 -o lib.zip "$base/libduckdb-linux-amd64.zip" && unzip -oq lib.zip
+          fi
+          ls -l libduckdb.so
+          echo "EXP_TEST_DUCKDB_LIBRARY=$RUNNER_TEMP/duckdb/libduckdb.so" >> "$GITHUB_ENV"
+          echo "DUCKDB_LIBRARY=$RUNNER_TEMP/duckdb/libduckdb.so" >> "$GITHUB_ENV"
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, curl, zlib, ffi, pdo, pdo_sqlite, sqlite3, pcntl, posix, zip
+          ini-values: ffi.enable=true, memory_limit=1G
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          # the PHPUnit this PHP runs (Composer would pick PHPUnit 13, which needs 8.4, past --ignore-platform-req=php)
+          case "${{ matrix.php }}" in
+            8.1) COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "phpunit/phpunit:^10.5" ;;
+            8.2|8.3) COMPOSER="${CI_COMPOSER_FILE}" composer require --dev --no-update --no-interaction "phpunit/phpunit:^11.5" ;;
+          esac
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req=ext-mongodb && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 15))
+          done
+          php bin/php/ezpgenerateautoloads.php -s -e
+
+      # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
+      # login through PHP's built-in server
+      - name: Install a site on DuckDB
+        if: matrix.install
+        run: |
+          # the help manuals are built by a background worker for 20 to 30 minutes, which holds the DuckDB file to
+          # write: the page checks below would wait for it, so the CI site builds none
+          mkdir -p settings/override
+          printf '<?php /* #?ini charset="utf-8"?\n[ManualSettings]\nBuildOnInstall=disabled\n*/ ?>\n' > settings/override/exphelp.ini.append.php
+          php bin/php/install.php --db=duckdb --apply --password=Ci-DuckDB-2026 --no-crontab
+          ls -l var/storage/duckdb/
+          php -S 127.0.0.1:8080 -t . index.php >var/log/php-server.log 2>&1 &
+          sleep 2
+          code=$(curl -s -o front.html -w '%{http_code}' http://127.0.0.1:8080/)
+          echo "front page: $code"; head -c 600 front.html
+          test "$code" = 200
+          code=$(curl -s -o admin.html -w '%{http_code}' http://127.0.0.1:8080/admin/user/login)
+          echo "admin login: $code"
+          test "$code" = 200
+
+      # An installation that follows the main branch has new files a moment before the upgrade step has made new tables
+      - name: The same site without the tables of the languages beyond the 62nd
+        if: matrix.install
+        run: php .github/scripts/new_files_old_database.php http://127.0.0.1:8080 admin Ci-DuckDB-2026
+
+      - name: Logs
+        if: failure() && matrix.install
+        run: tail -n 200 var/log/error.log var/log/setup.log var/log/php-server.log 2>/dev/null || true
+
+      - name: Clean CI Composer overlay
+        if: always()
+        run: rm -f "${CI_COMPOSER_FILE}" "${CI_COMPOSER_FILE%.json}.lock"
