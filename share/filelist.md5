@@ -5046,7 +5046,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-da6d7c33f8b0e622cfec6d8661040ab1  doc/changelogs/6.0/6.0.15.md
+712736ac1ed51b46a5415f30c3391a9c  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9132,7 +9132,7 @@ f5132156a14ca2bfc828685864f93610  doc/eng-us/features/5.4/configurable_dfs_clust
 c1e6f7140df76368c9e37c8e9cd04636  doc/eng-us/features/5.4/event.txt
 f419d28c3a4373456e07228fe7a92255  doc/eng-us/features/5.90/README.md
 79726a141ab55b1f07b48c692d681dd3  doc/eng-us/features/5.90/event.md
-6f1fd2e45a18b9e61b9a7b2a88241e79  doc/eng-us/features/6.0/README.md
+28265a312a9acdeca0735e8dc2a22c82  doc/eng-us/features/6.0/README.md
 f55de11d14ed02bbc6737bf957afba48  doc/eng-us/features/6.0/about-and-package-pages.md
 3d632685d34d877d8e6ba3bf539cfabc  doc/eng-us/features/6.0/access-and-cache-filters.md
 c8c82226e2ad84aaddb04a5964a53c40  doc/eng-us/features/6.0/access-array-prefetch.md
@@ -9378,9 +9378,12 @@ a89198e7aad1fb1b1406e0781775eac4  doc/eng-us/features/6.0/user-management-from-t
 1c8d79710d70799c57b2d0ad69b30bd7  doc/eng-us/features/6.0/valkey-cache-hooks.md
 aeab614b104ddc5b03384aa3e24a56d5  doc/eng-us/features/6.0/velocity-control-panel.md
 40fc877ab6272ca916936ec4b376d6c9  doc/eng-us/features/6.0/velocity-discovery-federation-and-deploy.md
+9735cae030d8df2ae7c11a6e86f307f2  doc/eng-us/features/6.0/velocity-htaccess-rules.md
 55fd0aecd9ad30def3c4562f313ede48  doc/eng-us/features/6.0/velocity-https-certificates.md
 5dbf5ffecad67b945a2796b7241f04f3  doc/eng-us/features/6.0/velocity-opcode-cache-and-profile.md
+a0a5167567c4fe88757458b7cb45e749  doc/eng-us/features/6.0/velocity-own-pages-and-sign-ins.md
 ceaf1cfe1840a7c7ff5bb14ecda68a26  doc/eng-us/features/6.0/velocity-packages-and-binaries.md
+bd8ea5126c39d69b751f2ccae9f9b500  doc/eng-us/features/6.0/velocity-password-protection.md
 5b8ce05c5b27ce82a22252826464ec0b  doc/eng-us/features/6.0/velocity-persistent-worker-server.md
 3a7ae794d1a2417e7e9e941778fa9222  doc/eng-us/features/6.0/velocity-q-shell.md
 a35ae81458fe2ed0e1bf22ffea58ba04  doc/eng-us/features/6.0/velocity-response-cache.md
@@ -16820,7 +16823,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-af9c06a4ca3ad95c82885fa93e4728e2  doc/eng-us/translation-waves.md
+a0a02febc99512828d811843b7a899c2  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -16897,7 +16900,7 @@ bd283413e8c7b55bb8cd4e8ae9ee7d1d  doc/ger-de/.examples/descriptions/63-language-
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
-ed06eb3817e31488489b1b97ace42697  doc/ger-de/.paths.json
+81d3fa9a6eda7650b9753603410fa67a  doc/ger-de/.paths.json
 876fd679378683e2adb1e3705b50ee7a  doc/ger-de/COMMUNITY.md
 55a534d33abe837326a3273c6e724628  doc/ger-de/CONFIGURING.md
 6847d2456b58134868c82e4614379063  doc/ger-de/DISTRIBUTIONS.md
@@ -21082,7 +21085,7 @@ acc487d9c36faff1bcb4a95e881e5d84  doc/ger-de/funktionen/5.3/shop_product_datatyp
 81a06529aa5a114c917bea48b5ff371a  doc/ger-de/funktionen/5.4/konfigurierbares-dfs-cluster-backend.md
 9b3af7c6cb2607f23f4c8b1838cc9833  doc/ger-de/funktionen/5.90/README.md
 7ca840569dd5972d84638922dc92a457  doc/ger-de/funktionen/5.90/ereignis.md
-b9ea4e29a164ac3f2e56e4a66e6c678c  doc/ger-de/funktionen/6.0/README.md
+f98bab10b89ec2a16082cd8582eab895  doc/ger-de/funktionen/6.0/README.md
 2d9cc7c3abc590659a8e6237312d408e  doc/ger-de/funktionen/6.0/admin-links-der-registrierung.md
 c42f6063193b16db2d02b1241393196b  doc/ger-de/funktionen/6.0/admin-links-folgen-den-berechtigungen.md
 bb1cb6cf268ab524e4a3ea1fd0eef9f6  doc/ger-de/funktionen/6.0/admin3-responsives-admin.md
@@ -21317,10 +21320,13 @@ b8efc890590fb7c297851b4d3a6067b3  doc/ger-de/funktionen/6.0/unterelemente-auswah
 718df527f9f810acfaaf721b7e218dd4  doc/ger-de/funktionen/6.0/valkey-cache-hooks.md
 70840a84f0dfb7a6199125880e648e7d  doc/ger-de/funktionen/6.0/velocity-antwort-cache.md
 56ab9bea52576b2f3e20e3caabdfabce  doc/ger-de/funktionen/6.0/velocity-control-panel.md
+4ee424906119112e1eab9a409410dd74  doc/ger-de/funktionen/6.0/velocity-eigene-seiten-und-anmeldung.md
 9cb778e7158fa692dcb9597ec9b3b993  doc/ger-de/funktionen/6.0/velocity-erkennung-foederation-und-deployment.md
+b51435b1dc11fcc28472429e103eaede  doc/ger-de/funktionen/6.0/velocity-htaccess-regeln.md
 2f50d112636c120f392910d8c4f1ece8  doc/ger-de/funktionen/6.0/velocity-https-zertifikate.md
 10162d106ad489e1600c04d0682ecb16  doc/ger-de/funktionen/6.0/velocity-opcode-cache-und-profil.md
 6560ec2e4357ac00d2c16d9c86fa5574  doc/ger-de/funktionen/6.0/velocity-pakete-und-binaerdateien.md
+5c2b1da5444ef99eed1629dbd9b4fe80  doc/ger-de/funktionen/6.0/velocity-passwortschutz.md
 55fa9147e4ac957a4701398ae4d79b76  doc/ger-de/funktionen/6.0/velocity-q-shell.md
 555b7da14f1c03a3b8e3f503a4812da6  doc/ger-de/funktionen/6.0/velocity-server-mit-dauerhaften-workern.md
 21c3baa25216bbea403c461144a668e9  doc/ger-de/funktionen/6.0/velocity-statische-dateien-und-bilder.md
@@ -28482,7 +28488,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-20e0bbd84b6f75704e540314bacd312c  doc/ger-de/uebersetzungswellen.md
+edb4efe3fc64e0ab4f713913a1ab517f  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
