@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php: [ '8.1' ]
+        php: [ '8.1', '8.5' ]
     steps:
       - name: Git settings
         run: |
@@ -75,4 +75,4 @@ jobs:
         shell: bash
         timeout-minutes: 50
         run: |
-          php .github/check/listing.php
+          php .github/check/late.php
