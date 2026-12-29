@@ -21,6 +21,9 @@ class expDfsPostgresqlClusterGateway extends ezpClusterGateway
 
     public function connect()
     {
+        $this->refuseInTestRun( expTestRunDatabase::dsnReason(
+            self::dsn( $this->host, $this->port, $this->name, defined( 'CLUSTER_STORAGE_ODBC_DRIVER' ) ? (string)constant( 'CLUSTER_STORAGE_ODBC_DRIVER' ) : '' ),
+            $this->user ) );
         try
         {
             $this->db = new PDO( self::dsn( $this->host, $this->port, $this->name, defined( 'CLUSTER_STORAGE_ODBC_DRIVER' ) ? (string)constant( 'CLUSTER_STORAGE_ODBC_DRIVER' ) : '' ),

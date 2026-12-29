@@ -406,6 +406,10 @@ class expDFSFileHandlerPostgresqlBackend implements eZClusterEventNotifier, expD
         }
 
         $dsn = self::buildDsn( self::$dbparams + array( 'connect_timeout' => 10 ) );
+        $refused = expTestRunDatabase::dsnReason( $dsn, self::$dbparams['user'] );
+        if ( $refused !== null )
+            throw new eZClusterHandlerDBNoConnectionException( '', '', '', $refused );
+
         $maxTries = max( 1, (int)self::$dbparams['max_connect_tries'] );
         $tries = 0;
         $error = '';

@@ -282,6 +282,9 @@ class expUpgradeRollback
                     $lines[] = 'write ' . basename( $dump['path'] ) . " back into $live (SQLite backup API)";
                     if ( $apply )
                     {
+                        $refused = expTestRunDatabase::fileReason( 'sqlite', $live );
+                        if ( $refused !== null )
+                            throw new RuntimeException( $refused );
                         $source = new SQLite3( $dump['path'], SQLITE3_OPEN_READONLY );
                         $target = new SQLite3( $live );
                         if ( !$source->backup( $target ) )

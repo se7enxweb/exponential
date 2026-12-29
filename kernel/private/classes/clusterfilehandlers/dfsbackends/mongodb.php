@@ -396,6 +396,10 @@ class expDFSFileHandlerMongoDBBackend implements eZClusterEventNotifier, expDFSF
                 "[eZDFSClusteringSettings] DBName names no MongoDB database" );
 
         list( $uri, $options ) = self::connectionUri( self::$dbparams );
+        $refused = expTestRunDatabase::uriReason( 'mongodb', $uri, $dbName );
+        if ( $refused !== null )
+            throw new eZClusterHandlerDBNoConnectionException( '', '', '', $refused );
+
         $maxTries = max( 1, (int)self::$dbparams['max_connect_tries'] );
         $error = '';
         $this->db = null;

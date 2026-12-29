@@ -22,14 +22,45 @@ php vendor/bin/phpunit --group database tests/tests/kernel/content/eZAuditLocati
 The installation is the siteaccess named in `EXP_TEST_SITEACCESS`, else `DefaultAccess`. Tests
 write only to a database with `test` as a word of its name (`site_test`, not `latest`): when the siteaccess's database is not one, they
 run on a throwaway database `exp_test_*` (kernel schema and clean data) that is dropped at the end,
-made with the account in `EXP_TEST_DB_USER`/`EXP_TEST_DB_PASSWORD` (default: the siteaccess's
-database settings), which needs CREATE and DROP on `exp\_test\_%`. Throwaway databases are made on
+made on the server in `EXP_TEST_DB_HOST` (and `EXP_TEST_DB_PORT`) or `EXP_TEST_DB_SOCKET` with the account in
+`EXP_TEST_DB_USER`/`EXP_TEST_DB_PASSWORD`, which needs CREATE and DROP on `exp\_test\_%`. Throwaway databases are made on
 MySQL or MariaDB: a site on PostgreSQL or SQLite sets `EXP_TEST_DB_IMPLEMENTATION=ezmysqli` with the
 `EXP_TEST_DB_*` account of a MySQL or MariaDB server. `EXP_TEST_KEEP_DATABASES=1`
 keeps them and lists them in `var/log/test-databases.log`. Without such an account the tests are
 skipped, and the message names the siteaccess, the database and the reason. The test classes on
 `ezpDatabaseTestCase` always get a throwaway database of their own. `tests/runtests.php --db-per-test --dsn=…`
 empties only a database with `test`, `tests` or `testdb` as a word of its name (`testdb`, not `expdemolatest`).
+
+### Only databases the run hands over
+
+A test run opens no database it did not hand over, and neither does any command a test starts: a script of `bin/php`
+reads the settings of the installation and would otherwise work on the live database. `tests/bootstrap.php` sets
+`EXP_TEST_RUN`; the kernel then refuses a connection unless both of these hold (`expTestRunDatabase`):
+
+- **The run names the server**, with host and port or with the socket: `--dsn` of `tests/runtests.php`,
+  `EXP_TEST_DB_HOST` and `EXP_TEST_DB_PORT` or `EXP_TEST_DB_SOCKET`, or the variable of the engine
+  (`EXP_TEST_MONGO_URI`, `EXP_TEST_SQLSERVER_HOST` ...). A user, a port or `EXP_TEST_SITEACCESS` alone names none. The
+  address is compared as written: `localhost` (the socket, on MySQL) is not `127.0.0.1`.
+- **The database has a test name**: `test`, `tests`, `testdb`, `exptest` or `dfstest` as a word of it. On Oracle the
+  user has it. The live jobs use a few other names (`expTestDatabaseGuard::NAMES`), which do not count on a server the
+  settings of the installation name, nor on the local default MySQL server where a site is installed. Give a new test
+  database a test name instead of adding one there.
+
+```sh
+EXP_TEST_DB_HOST=127.0.0.1 EXP_TEST_DB_USER=tester EXP_TEST_DB_PASSWORD=... \
+  php vendor/bin/phpunit --group database tests/tests/kernel/content/eZAuditLocationTest.php
+```
+
+A database file (SQLite, DuckDB) may be in `var/tmp` of the installation or in the system's directory for temporary
+files, or elsewhere outside the installation with a test name. In `var/datatable`, where external data connections read
+files, it needs a test name too. The rest of the installation is refused, and so is a file
+its settings name, also in `var/tmp`. The settings are read from the files in `settings/override`,
+`settings/siteaccess` and the extensions; a name that a program computes is not seen, so keep no site database in
+`var/tmp`.
+
+A test that starts a process with a list of variables of its own passes it through `expTestChildEnvironment::with()`,
+which adds the ones of the test run (`expTestRunDatabaseChildTest` checks it). A process without them looks like the
+site itself and opens its database. A program that is not PHP (`mysql`, `mongosh`) is not checked either.
 
 To run only the tests of the files a change touched (instead of the whole suite), see
 [run only the tests of a change](../../../features/6.0/quality-checks.md#run-only-the-tests-of-a-change):

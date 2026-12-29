@@ -180,6 +180,9 @@ class expUpgradeBackup
     {
         if ( !is_file( $source ) )
             return 'the database file was not found';
+        $refused = expTestRunDatabase::fileReason( 'sqlite', $source );
+        if ( $refused !== null )
+            return $refused;
         $from = $to = null;
         try
         {

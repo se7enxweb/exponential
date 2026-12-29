@@ -64,7 +64,7 @@ class expStaticCredentialsTest extends PHPUnit\Framework\TestCase
     {
         $pipes = array();
         $base = expTestChildEnvironment::with( array( 'PATH' => getenv( 'PATH' ) ?: '/usr/bin:/bin', 'HOME' => getenv( 'HOME' ) ?: '/tmp', 'LC_ALL' => 'C', 'GIT_TERMINAL_PROMPT' => '0' ) );
-        $p = proc_open( array_merge( array( 'git' ), $args ), array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes, $cwd, $env + $base );
+        $p = proc_open( array_merge( array( 'git' ), $args ), array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes, $cwd, expTestChildEnvironment::with( $env + $base ) );
         fwrite( $pipes[0], $input );
         fclose( $pipes[0] );
         $out = stream_get_contents( $pipes[1] );

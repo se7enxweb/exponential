@@ -89,6 +89,13 @@ class eZMySQLiDB extends eZDBInterface
     */
     function connect( $server, $db, $user, $password, $socketPath, $charset = null, $port = false )
     {
+        $refused = expTestRunDatabase::serverReason( 'mysql', $server, $port, $socketPath, $db );
+        if ( $refused !== null )
+        {
+            $this->IsConnected = false;
+            throw new eZDBNoConnectionException( 'mysql', $refused, 0 );
+        }
+
         $connection = false;
 
         if ( $socketPath !== false )
@@ -1469,6 +1476,12 @@ class eZMySQLiDB extends eZDBInterface
             $mappedCharset = eZMySQLCharset::mapTo( eZCharsetInfo::realCharsetCode( $this->Charset ) );
         $server = ( $this->UsePersistentConnection ? 'p:' : '' ) . $this->SlaveServer;
         $database = ( is_string( $this->SlaveDB ) && $this->SlaveDB !== '' ) ? $this->SlaveDB : $this->DB;
+        $refused = expTestRunDatabase::serverReason( 'mysql', $server, $this->SlavePort, $this->SocketPath, $database );
+        if ( $refused !== null )
+        {
+            eZDebug::writeWarning( $refused, __METHOD__ );
+            return false;
+        }
         $connection = false;
         $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );
         try {

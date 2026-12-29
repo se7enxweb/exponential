@@ -137,8 +137,8 @@ class expMigrationTestGit
     {
         $process = proc_open( array_merge( array( 'git' ), array_map( 'strval', $arguments ) ),
                               array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes, $path,
-                              array( 'GIT_TERMINAL_PROMPT' => '0', 'LC_ALL' => 'C', 'PATH' => getenv( 'PATH' ) ?: '/usr/bin:/bin',
-                                     'HOME' => (string)( getenv( 'HOME' ) ?: $path ) ) );
+                              expTestChildEnvironment::with( array( 'GIT_TERMINAL_PROMPT' => '0', 'LC_ALL' => 'C', 'PATH' => getenv( 'PATH' ) ?: '/usr/bin:/bin',
+                                     'HOME' => (string)( getenv( 'HOME' ) ?: $path ) ) ) );
         if ( !is_resource( $process ) )
             return array( 'ok' => false, 'exit' => 1, 'output' => '' );
         fclose( $pipes[0] );

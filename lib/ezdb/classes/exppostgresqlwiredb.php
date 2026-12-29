@@ -151,6 +151,13 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
      */
     protected function connect()
     {
+        $refused = expTestRunDatabase::serverReason( 'postgresql', $this->Server, $this->Port, '', $this->DB );
+        if ( $refused !== null )
+        {
+            $this->IsConnected = false;
+            throw new eZDBNoConnectionException( 'postgresql', $refused, 0 );
+        }
+
         $connectString = expPostgreSQLWireProfile::connectString( $this->Profile, $this->Server, $this->Port, $this->DB, $this->User, $this->Password );
         $attempts = max( (int)$this->Profile['settings']['ConnectAttempts'], (int)$this->connectRetryCount() + 1 );
         $wait = (int)$this->Profile['settings']['ConnectWait'];
@@ -724,6 +731,12 @@ class expPostgreSQLWireDB extends eZPostgreSQLDB
 
     protected function connectReplica()
     {
+        $refused = expTestRunDatabase::serverReason( 'postgresql', $this->SlaveServer, $this->SlavePort, '', $this->SlaveDB );
+        if ( $refused !== null )
+        {
+            eZDebug::writeWarning( $refused, __METHOD__ );
+            return false;
+        }
         $connectString = expPostgreSQLWireProfile::connectString( $this->Profile, $this->SlaveServer, $this->SlavePort, $this->SlaveDB,
                                                                  $this->SlaveUser, $this->SlavePassword );
         $connectString = preg_replace( "/ connect_timeout='\d+'/", '', $connectString ) . " connect_timeout='2'";

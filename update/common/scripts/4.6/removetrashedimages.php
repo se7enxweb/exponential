@@ -69,6 +69,9 @@ function databaseCleanup( $directory )
             )
         );
 
+    $refused = expTestRunDatabase::serverReason( 'mysql', $host, $port, $socket, $db );
+    if ( $refused !== null )
+        throw new RuntimeException( $refused );
     $db = new mysqli( $host, $user, $pass, $db, $port, $socket );
 
     // Creating a temporary table to hold name_hash to delete from
@@ -133,6 +136,9 @@ function dfsCleanup( $directory )
             )
         );
 
+    $refused = expTestRunDatabase::serverReason( 'mysql', $host, $port, $socket, $db );
+    if ( $refused !== null )
+        throw new RuntimeException( $refused );
     $db = new mysqli( $host, $user, $pass, $db, $port, $socket );
 
     // Replacing \ and / by a regex equivalent matching both.
