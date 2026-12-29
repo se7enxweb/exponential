@@ -564,9 +564,11 @@ with up to 62 languages, and nothing changes there.
    `./console exp:upgrade --apply`), an extension eztags or a Platform on the same database that is too old. It also counts
    the files of your extensions and settings that read `language_mask`, `lang_mask` or `language_id` themselves; `--files`
    names them. They keep working and do not see the languages without a place.
-3. Run `./console exp:language:extra enable`. With a Platform on the same database this takes two runs: after the first
-   one clear the cache of the Platform, then run it again with `--platform-cache-cleared`. In between the Platform
-   refuses to save.
+3. Run `./console exp:language:extra enable`. With a Platform on the same database this takes two runs. After the first
+   one the state is `pending`: clear the cache of the Platform, **wait at least 6 minutes**, then run it again with
+   `--platform-cache-cleared`. The Platform keeps the old answer for up to 5 minutes in its cache and for 1 minute in a
+   running process, and could save without these languages until then. Once it knows the new state it refuses to save.
+   The command does not measure this time.
 4. Add the languages on **Setup > Languages**. While places are free, the form offers **Add it without one of the 62
    places**.
 

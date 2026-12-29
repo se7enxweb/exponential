@@ -614,9 +614,11 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
    `./console exp:upgrade --apply` aus), eine zu alte Extension eztags oder eine zu alte Platform auf derselben
    Datenbank. Er zählt auch die Dateien Ihrer Extensions und Einstellungen, die `language_mask`, `lang_mask` oder
    `language_id` selbst lesen; `--files` nennt sie. Sie arbeiten weiter und sehen die Sprachen ohne Platz nicht.
-3. Führen Sie `./console exp:language:extra enable` aus. Mit einer Platform auf derselben Datenbank sind es zwei Läufe:
-   Leeren Sie nach dem ersten den Cache der Platform, und führen Sie den Befehl dann mit `--platform-cache-cleared`
-   noch einmal aus. Dazwischen lehnt die Platform das Speichern ab.
+3. Führen Sie `./console exp:language:extra enable` aus. Mit einer Platform auf derselben Datenbank sind es zwei Läufe.
+   Nach dem ersten ist der Zustand `pending`: Leeren Sie den Cache der Platform, **warten Sie mindestens 6 Minuten**, und
+   führen Sie den Befehl dann mit `--platform-cache-cleared` noch einmal aus. Die Platform behält die alte Antwort bis zu
+   5 Minuten in ihrem Cache und 1 Minute in einem laufenden Prozess und könnte bis dahin ohne diese Sprachen speichern.
+   Sobald sie den neuen Zustand kennt, lehnt sie das Speichern ab. Der Befehl misst diese Zeit nicht.
 4. Fügen Sie die Sprachen unter **Setup > Sprachen** hinzu. Solange Plätze frei sind, bietet das Formular an, die Sprache
    ohne einen der 62 Plätze hinzuzufügen.
 
