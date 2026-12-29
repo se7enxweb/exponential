@@ -15,7 +15,7 @@
  */
 final class expLanguageTestDatabase
 {
-    const DRIVERS = array( 'mysql' => 'eZMySQLiDB', 'postgresql' => 'eZPostgreSQLDB', 'oracle' => 'eZOracleDB', 'mongodb' => 'expMongoDB' );
+    const DRIVERS = array( 'mysql' => 'eZMySQLiDB', 'postgresql' => 'eZPostgreSQLDB', 'oracle' => 'eZOracleDB', 'mongodb' => 'expLanguageTestMongoDB' );
 
     /** @return array|null the parts of EXP_LANGUAGE_TEST_DSN; null: SQLite in memory */
     public static function server()
@@ -78,7 +78,7 @@ final class expLanguageTestDatabase
         if ( !$db->isConnected() )
             throw new RuntimeException( 'The database of EXP_LANGUAGE_TEST_DSN cannot be reached' );
         if ( $server['scheme'] === 'mongodb' )
-            $db->getClient()->dropDatabase( $server['name'] );
+            $db->makeEmpty();
         else
             self::emptyTables( $db, $server['scheme'] );
         expKernelTableSchema::reset();
@@ -133,8 +133,11 @@ final class expLanguageTestDatabase
             return;
         }
         foreach ( array_diff( $tables, array_keys( $missing ) ) as $table )
-            if ( $db->arrayQuery( "SELECT COUNT(*) AS number FROM $table" )[0]['number'] > 0 )
+            if ( $db->arrayQuery( "SELECT COUNT(*) AS amount FROM $table" )[0]['amount'] > 0 )
                 $db->query( "TRUNCATE TABLE $table" );
+        if ( $engine === 'oracle' )
+            foreach ( $db->arrayQuery( "SELECT sequence_name AS name FROM user_sequences WHERE sequence_name NOT LIKE 'ISEQ%'" ) as $row )
+                $db->query( 'ALTER SEQUENCE ' . $row['name'] . ' RESTART START WITH 1' );
     }
 
     private static function parameters( array $own )
@@ -190,7 +193,7 @@ trait expLanguageTestLog
         return $this->databaseName() === 'mongo';
     }
 
-    private function refused( $sql )
+    protected function refused( $sql )
     {
         if ( $this->fails === '' || strpos( $sql, $this->fails ) === false || !$this->failsWithFalse() )
             return false;
@@ -199,5 +202,7 @@ trait expLanguageTestLog
     }
 }
 
+if ( expLanguageTestDatabase::driver() === 'expLanguageTestMongoDB' )
+    require_once __DIR__ . '/language_test_mongodb.php';
 if ( !class_exists( 'expLanguageTestDriver', false ) )
     class_alias( expLanguageTestDatabase::driver(), 'expLanguageTestDriver' );

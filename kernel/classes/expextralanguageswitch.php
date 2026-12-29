@@ -39,12 +39,10 @@ class expExtraLanguageSwitch
         if ( PHP_INT_SIZE < 8 )
             $out[] = 'PHP has 32 bits here; the ids of these languages need 64';
         $db = eZDB::instance();
-        if ( $db->databaseName() !== 'mongo' )
-        {
-            $missing = array_values( array_filter( array_merge( array( 'exp_language' ), expExtraLanguage::TABLES ), function ( $table ) use ( $db ) { return expKernelTableSchema::exists( $table, $db, true ) !== true; } ) );
-            if ( $missing )
-                $out[] = 'missing in the database: ' . implode( ', ', $missing ) . '; run ./console exp:upgrade --apply';
-        }
+        // on MongoDB too: its index lets only one language have an id
+        $missing = array_values( array_filter( array_merge( array( 'exp_language' ), expExtraLanguage::TABLES ), function ( $table ) use ( $db ) { return expKernelTableSchema::exists( $table, $db, true ) !== true; } ) );
+        if ( $missing )
+            $out[] = 'missing in the database: ' . implode( ', ', $missing ) . '; run ./console exp:upgrade --apply';
         $release = self::platformRelease();
         if ( $release !== '' )
         {
