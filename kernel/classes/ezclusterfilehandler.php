@@ -148,20 +148,74 @@ class eZClusterFileHandler
     /**
      * Performs required operations before forking a process
      *
-     * - disconnects DB based cluster handlers from the database
+     * - disconnects cluster handlers that keep a connection (a database based handler, or the dispatcher in front
+     *   of one)
      */
     public static function preFork()
     {
         $clusterHandler = self::instance();
 
-        // disconnect DB based cluster handlers from the database
-        if ( $clusterHandler instanceof ezpDatabaseBasedClusterFileHandler )
+        if ( method_exists( $clusterHandler, 'disconnect' ) )
         {
-            $clusterHandler->disconnect();
-
-            // destroy the current handler so that it reconnects when instanciated again
+            // destroy the current handler so that it reconnects when instanciated again, also after a failure
             self::$globalHandler = null;
+            $clusterHandler->disconnect();
         }
+    }
+
+    /**
+     * The classes of the configured cluster handlers that still hold an open connection in a static property, directly
+     * or in an object kept there (the database backend of eZDFSFileHandler). Empty after preFork(), unless a handler
+     * keeps a connection and has no way to close it: a forked process would share it.
+     *
+     * @return string[]
+     */
+    public static function openConnections()
+    {
+        $handler = eZINI::instance( 'file.ini' )->variable( 'ClusteringSettings', 'FileHandler' );
+        $classes = array( $handler );
+        if ( is_a( $handler, 'expDispatchClusterFileHandler', true ) )
+            $classes = array_merge( $classes, $handler::handlerClasses() );
+
+        $open = array();
+        foreach ( $classes as $class )
+        {
+            if ( !class_exists( $class ) )
+                continue;
+            foreach ( ( new ReflectionClass( $class ) )->getProperties( ReflectionProperty::IS_STATIC ) as $property )
+            {
+                if ( PHP_VERSION_ID < 80100 )
+                    $property->setAccessible( true );
+                if ( !$property->isInitialized() )
+                    continue;
+                $value = $property->getValue();
+                $held = is_object( $value ) && !self::isConnection( $value ) ? (array)$value : array( $value );
+                if ( array_filter( $held, array( __CLASS__, 'isConnection' ) ) )
+                {
+                    $open[] = $class;
+                    break;
+                }
+            }
+        }
+        return $open;
+    }
+
+    /**
+     * @param mixed $value
+     * @return bool whether a value is a connection to a database or a cache server (a closed resource is none)
+     */
+    private static function isConnection( $value )
+    {
+        if ( is_resource( $value ) )
+            return in_array( get_resource_type( $value ), array( 'stream', 'pgsql link', 'pgsql link persistent', 'oci8 connection', 'oci8 persistent connection', 'SQL Server Connection' ), true );
+        if ( $value instanceof Redis )
+            return $value->isConnected();
+        foreach ( array( 'PDO', 'mysqli', 'PgSql\\Connection', 'RedisCluster', 'Memcached', 'MongoDB\\Client', 'MongoDB\\Database', 'MongoDB\\Driver\\Manager' ) as $class )
+        {
+            if ( $value instanceof $class )
+                return true;
+        }
+        return false;
     }
 
     /**
