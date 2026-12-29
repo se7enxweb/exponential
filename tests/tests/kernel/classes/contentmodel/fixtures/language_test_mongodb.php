@@ -107,10 +107,13 @@ class expLanguageTestMongoDB extends expMongoDB
         return $this->direct( "INSERT INTO $table", $doc, false, function () use ( $table, $doc ) { return parent::insert( $table, $doc ); } );
     }
 
-    /** either of the two */
+    /** an UPDATE when the document is there, or else an INSERT */
     function upsert( $table, $filter, $doc )
     {
-        return $this->direct( "INSERT INTO $table or UPDATE $table", array( $filter, $doc ), false, function () use ( $table, $filter, $doc ) { return parent::upsert( $table, $filter, $doc ); } );
+        $statement = "INSERT INTO $table";
+        if ( !$this->inside && parent::count( $table, $filter ) > 0 )
+            $statement = "UPDATE $table";
+        return $this->direct( $statement, array( $filter, $doc ), false, function () use ( $table, $filter, $doc ) { return parent::upsert( $table, $filter, $doc ); } );
     }
 
     function deleteWhere( $table, $filter )
