@@ -42,7 +42,8 @@
     {set rootNode=fetch( 'content', 'node', hash( node_id, $:rootNodeID ) )}
 
     {* create menu *}
-    {cache-block keys=array($module_result.node_id)}
+    {def $menu_user = fetch( 'user', 'current_user' )}
+    {cache-block keys=array( $module_result.node_id, $menu_user.role_id_list|implode( ',' ), $menu_user.limited_assignment_value_list|implode( ',' ) )}
         {* Fetch content structure. *}
         {set contentStructureTree = content_structure_tree( $:rootNodeID,
                                                             $:classFilter,
@@ -56,6 +57,7 @@
             {include uri="design:simplified_treemenu/show_simplified_menu.tpl" contentStructureTree=$contentStructureTree is_root_node=true() skip_self_node=true() current_node_id=$module_result.node_id}
         </ul>
     {/cache-block}
+    {undef $menu_user}
 
 {/let}
 

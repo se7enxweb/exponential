@@ -157,7 +157,7 @@ class expContentObjectActions
             $mainNodeID = $object->attribute( 'main_node_id' );
             eZContentObjectTrashNode::purgeForObject( $objectID );
             if ( $newLocationList && $object->attribute( 'contentclass_id' ) == eZINI::instance()->variable( 'UserSettings', 'UserClassID' ) )
-                eZUser::purgeUserCacheByUserId( $object->attribute( 'id' ) );
+                eZUser::groupsChanged( $object->attribute( 'id' ) );
             eZContentObject::fixReverseRelations( $objectID, 'restore', false );
         }
         catch ( Throwable $e )

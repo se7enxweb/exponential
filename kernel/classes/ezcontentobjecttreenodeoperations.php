@@ -145,7 +145,7 @@ class eZContentObjectTreeNodeOperations
         // the old tree, and that file would stay valid.
         if ( $isUser )
         {
-            eZUser::purgeUserCacheByUserId( $objectID );
+            eZUser::groupsChanged( $objectID );
         }
         else
         {
