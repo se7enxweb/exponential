@@ -286,7 +286,12 @@ function encryptedStorageFields( $contentObjectAttribute );              // arra
 function encryptStoredString( $contentObjectAttribute, $field, $plain ); // the envelope to store
 function decryptStoredString( $contentObjectAttribute, $field, $stored );// the value, or null
 function encryptionSortKey( $contentObjectAttribute, $plain );           // '' or the blind index
+function isEmptyStoredString( $contentObjectAttribute, $field, $plain ); // $plain === '' by default
 ```
+
+`isEmptyStoredString()` says what an empty field of the datatype is stored as (`ezxmltext`: a text without content;
+`ezimage`: an image without a file). A user who may not see the encrypted value gets an empty field, and saving that
+keeps the stored value.
 
 Any code can use the service directly:
 

@@ -287,6 +287,23 @@ class eZImageType extends eZDataType implements expApiFormFieldState
     }
 
     /**
+     * An image XML that names no file, also with an alternative text.
+     *
+     * @see eZDataType::isEmptyStoredString()
+     */
+    function isEmptyStoredString( $contentObjectAttribute, $field, $plain )
+    {
+        if ( trim( $plain ) === '' )
+            return true;
+        $useErrors = libxml_use_internal_errors( true );
+        $doc = new DOMDocument( '1.0', 'utf-8' );
+        $success = $doc->loadXML( $plain );
+        libxml_clear_errors();
+        libxml_use_internal_errors( $useErrors );
+        return $success && $doc->documentElement && $doc->documentElement->getAttribute( 'url' ) === '';
+    }
+
+    /**
      * Validate the object attribute input in http. If there is validation failure, there failure message will be put into $contentObjectAttribute->ValidationError
      * @param $http: http object
      * @param $base:

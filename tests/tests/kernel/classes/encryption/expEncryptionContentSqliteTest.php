@@ -25,6 +25,11 @@
  *          context, refused for another context; it is stored as it came
  *  EC-12 - A KMS/HSM ([KeySettings] KmsProvider): the secret store keeps only the wrapped secret part; a new request
  *          unwraps it through the provider
+ *  EC-13 - Reading an encrypted attribute as a user who may not decrypt writes nothing, for every string-backed datatype
+ *          and for an image, when a site lists ezimage
+ *  EC-14 - The same user stores the field as the form shows it (an XML text without content, an image without a file, also
+ *          with an alternative text), or makes a new version or a translation: the stored envelope stays; a value typed
+ *          in replaces it, and a user who may decrypt can empty it
  *  EC-10 - rotateSiteKey(): a new active site key, the old one retired, every value encrypted again with the new key
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -86,7 +91,9 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
                          'ezcontentclass_attribute', 'ezinfocollection_attribute',
                          // the current user (anonymous) the audit and the key rows name
                          'ezuser', 'ezuser_setting', 'ezuservisit', 'ezbasket', 'ezcontent_language', 'ezcontentobject', 'ezcontentobject_tree', 'ezcontentclass', 'ezcontentclass_name', 'ezuser_role', 'ezrole',
-                         'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey' );
+                         'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey',
+                         // the links of an XML text, the files of an image
+                         'ezurl', 'ezurl_object_link', 'ezimagefile', 'ezcontentobject_name' );
         $this->assertTrue( expKernelTableSchema::install( $tables, $this->db, $schema, $messages ), implode( '; ', $messages ) );
         $this->db->query( "INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( 2, 'eng-GB', 'English (United Kingdom)', 0 )" );
         // the languages of this database, set as fetchList() sets them but without writing the language cache file:
@@ -286,6 +293,182 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         expEncryptionAttributeSettings::store( self::CLASS_ATTRIBUTE, 0, array( 'enabled' => true, 'search' => 'plain' ) );
         $this->newRequest();
         $this->assertSame( 'alice@example.com', eZContentObjectAttribute::fetch( $id, 1 )->metaData(), 'plain: indexed as trusted kernel work' );
+    }
+
+    const XML = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"><paragraph>Patient record 4711</paragraph></section>";
+    const EMPTY_XML = "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<section xmlns:image=\"http://ez.no/namespaces/ezpublish3/image/\" xmlns:xhtml=\"http://ez.no/namespaces/ezpublish3/xhtml/\" xmlns:custom=\"http://ez.no/namespaces/ezpublish3/custom/\"/>";
+    const IMAGE = '<?xml version="1.0" encoding="utf-8"?><ezimage serial_number="1" is_valid="1" filename="a.png" suffix="png" basename="a" dirpath="var/storage/images/a/1-1-eng-GB" url="var/storage/images/a/1-1-eng-GB/a.png" original_filename="a.png" mime_type="image/png" width="1" height="1" alternative_text="Patient record 4711" alias_key="1" timestamp="1"><original attribute_id="1" attribute_version="1" attribute_language="eng-GB"/></ezimage>';
+
+    public static function encryptedValues()
+    {
+        return array( 'ezstring' => array( 'ezstring', 'Patient record 4711' ), 'eztext' => array( 'eztext', 'Patient record 4711' ),
+                      'ezemail' => array( 'ezemail', 'patient@example.com' ), 'ezisbn' => array( 'ezisbn', '978-0-306-40615-7' ),
+                      'ezxmltext' => array( 'ezxmltext', self::XML ), 'ezimage, listed by the site' => array( 'ezimage', self::IMAGE ) );
+    }
+
+    /** An encrypted value of a datatype, read by a user who may not decrypt it: array( the attribute, the stored envelope ) */
+    private function protectedAttribute( $type, $value )
+    {
+        expEncryption::$settingsForTest = array( 'ContentSettings' => array( 'StringBackedDatatypes' =>
+            array( 'ezstring', 'eztext', 'ezemail', 'ezisbn', 'ezxmltext', 'ezimage' ) ) );
+        expEncryptionContent::reset();
+        $this->db->query( "INSERT INTO ezcontentclass_attribute ( id, version, contentclass_id, identifier, data_type_string, placement, is_searchable, can_translate, serialized_name_list )
+                           VALUES ( 504, 0, 90, 'protected', '$type', 4, 1, 1, 'a:1:{s:6:\"eng-GB\";s:9:\"Protected\";}' )" );
+        $this->db->query( "INSERT INTO ezcontentclass ( id, version, identifier, serialized_name_list, is_container ) VALUES ( 90, 0, 'note', 'a:1:{s:6:\"eng-GB\";s:4:\"Note\";}', 0 )" );
+        $this->db->query( "INSERT INTO ezcontentobject ( id, current_version, contentclass_id, section_id, owner_id, status, name, language_mask, initial_language_id ) VALUES ( 1005, 1, 90, 1, 14, 1, 'x', 2, 2 )" );
+        $this->db->query( "INSERT INTO ezcontentobject_name ( contentobject_id, content_version, content_translation, real_translation, language_id, name ) VALUES ( 1005, 1, 'eng-GB', 'eng-GB', 2, 'x' )" );
+        $this->assertTrue( expEncryptionAttributeSettings::store( 504, 0, array( 'enabled' => true, 'search' => 'none' ) ) );
+        $id = $this->attribute( $value, 1005, 1, 504, $type )->attribute( 'id' );
+        $stored = $this->row( $id )['data_text'];
+        $this->assertStringStartsWith( '$expenc$', $stored );
+        $this->newRequest();
+        $this->allowed = false;
+        return array( eZContentObjectAttribute::fetch( $id, 1 ), $stored );
+    }
+
+    private function assertKept( $id, $stored, $value, $version = 1 )
+    {
+        $this->assertSame( $stored, $this->row( $id, $version )['data_text'], 'the stored envelope is untouched' );
+        $this->newRequest();
+        $this->allowed = true;
+        $this->assertSame( $value, eZContentObjectAttribute::fetch( $id, $version )->attribute( 'data_text' ) );
+    }
+
+    /** EC-13 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'encryptedValues' )]
+    public function testReadingWithoutTheRightWritesNothing( $type, $value )
+    {
+        list( $attribute, $stored ) = $this->protectedAttribute( $type, $value );
+        $id = $attribute->attribute( 'id' );
+        foreach ( array( 'content', 'has_content', 'title', 'metaData', 'toString' ) as $read )
+        {
+            $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+            $changes = $this->db->arrayQuery( 'SELECT total_changes() AS c' )[0]['c'];
+            $result = method_exists( $attribute, $read ) ? $attribute->$read() : $attribute->attribute( $read );
+            if ( $read === 'content' && is_object( $result ) )
+            {
+                foreach ( $type === 'ezimage' ? array( 'original', 'is_valid', 'alternative_text' ) : array( 'is_empty', 'xml_data' ) as $part )
+                    $result->attribute( $part );
+            }
+            $this->assertStringNotContainsString( '4711', is_scalar( $result ) ? (string)$result : '' );
+            $this->assertSame( $stored, $this->row( $id )['data_text'], "$read writes nothing" );
+            $this->assertSame( $changes, $this->db->arrayQuery( 'SELECT total_changes() AS c' )[0]['c'], "$read changes no row" );
+        }
+        $this->assertKept( $id, $stored, $value );
+    }
+
+    /** EC-14 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'encryptedValues' )]
+    public function testNewVersionAndTranslationKeepTheValue( $type, $value )
+    {
+        list( $attribute, $stored ) = $this->protectedAttribute( $type, $value );
+        $id = $attribute->attribute( 'id' );
+        $version = $attribute->cloneContentObjectAttribute( 2, 1 );
+        $this->assertSame( $stored, $this->row( $id, 2 )['data_text'], 'the new version' );
+        $translation = $version->translateTo( 'eng-GB', false );
+        $this->assertNotSame( (int)$id, (int)$translation->attribute( 'id' ) );
+        $this->assertSame( $stored, $this->row( $translation->attribute( 'id' ), 2 )['data_text'], 'the translation' );
+        $this->assertKept( $id, $stored, $value, 2 );
+    }
+
+    /** EC-14: ezxmltext, through its input handler as the edit form posts it */
+    public function testEmptyXMLTextOfAUserWhoCannotDecryptKeepsTheValue()
+    {
+        list( $attribute, $stored ) = $this->protectedAttribute( 'ezxmltext', self::XML );
+        $id = $attribute->attribute( 'id' );
+        $http = eZHTTPTool::instance();
+        $name = 'ContentObjectAttribute_data_text_' . $id;
+        $input = new eZSimplifiedXMLInput( $attribute->attribute( 'data_text' ), false, $attribute );
+        try
+        {
+            $http->setPostVariable( $name, (string)$input->inputXML() );
+            $this->assertSame( eZInputValidator::STATE_ACCEPTED, $input->validateInput( $http, 'ContentObjectAttribute', $attribute ) );
+        }
+        finally
+        {
+            unset( $_POST[$name] );
+        }
+        $attribute->storeData();
+        $this->assertSame( $stored, $this->row( $id )['data_text'], 'the empty text of the form replaces nothing' );
+        foreach ( array( '<paragraph/>', '<paragraph> </paragraph>', "<paragraph><line>\xC2\xA0</line></paragraph>" ) as $empty )
+        {
+            $attribute->setAttribute( 'data_text', str_replace( 'custom/"/>', 'custom/">' . $empty . '</section>', self::EMPTY_XML ) );
+            $attribute->storeData();
+            $this->assertSame( $stored, $this->row( $id )['data_text'], "$empty replaces nothing" );
+        }
+        foreach ( array( '<paragraph>New</paragraph>', '<paragraph><embed object_id="1"/></paragraph>', '<paragraph><custom name="x"/></paragraph>' ) as $typed )
+        {
+            $before = $this->row( $id )['data_text'];
+            $attribute->setAttribute( 'data_text', str_replace( 'custom/"/>', 'custom/">' . $typed . '</section>', self::EMPTY_XML ) );
+            $attribute->storeData();
+            $this->assertNotSame( $before, $this->row( $id )['data_text'], "$typed is a new value" );
+            $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'] );
+        }
+    }
+
+    /** What the online editor posts for a field without text */
+    public static function emptyEditorPosts()
+    {
+        return array( 'nothing' => array( '' ), 'an empty paragraph' => array( '<p></p>' ), 'a line break' => array( '<p><br></p>' ),
+                      'the line break of the editor' => array( '<p><br data-mce-bogus="1"></p>' ), 'a space' => array( '<p>&nbsp;</p>' ),
+                      'two empty paragraphs' => array( "<p>&nbsp;</p>\n<p><br /></p>" ) );
+    }
+
+    /** EC-14: ezxmltext, through the input handler of the online editor (ezoe) */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'emptyEditorPosts' )]
+    public function testEmptyPostOfTheOnlineEditorKeepsTheValue( $post )
+    {
+        $dir = expDataTableTestLoader::root() . '/extension/ezoe/ezxmltext/handlers/input/';
+        require_once $dir . 'ezoeinputparser.php';
+        require_once $dir . 'ezoexmlinput.php';
+        list( $attribute, $stored ) = $this->protectedAttribute( 'ezxmltext', self::XML );
+        $id = $attribute->attribute( 'id' );
+        $http = eZHTTPTool::instance();
+        $name = 'ContentObjectAttribute_data_text_' . $id;
+        $shown = eZXMLTextType::rawXMLText( $attribute );
+        $input = new eZOEXMLInput( $shown, new eZSimplifiedXMLInput( $shown, false, $attribute ), $attribute );
+        $this->assertTrue( (bool)$input->isEditorEnabled(), 'the editor is on, not the plain text field' );
+        $this->assertSame( '', $input->inputXML(), 'the editor opens empty' );
+        try
+        {
+            $http->setPostVariable( $name, $post );
+            $this->assertSame( eZInputValidator::STATE_ACCEPTED, $input->validateInput( $http, 'ContentObjectAttribute', $attribute ) );
+            $attribute->storeData();
+            $this->assertSame( $stored, $this->row( $id )['data_text'], 'the empty text of the editor replaces nothing' );
+
+            $http->setPostVariable( $name, '<p>Typed in</p>' );
+            $this->assertSame( eZInputValidator::STATE_ACCEPTED, $input->validateInput( $http, 'ContentObjectAttribute', $attribute ) );
+            $attribute->storeData();
+        }
+        finally
+        {
+            unset( $_POST[$name] );
+        }
+        $this->newRequest();
+        $this->allowed = true;
+        $this->assertStringContainsString( '<paragraph>Typed in</paragraph>', eZContentObjectAttribute::fetch( $id, 1 )->attribute( 'data_text' ) );
+    }
+
+    /** EC-14 */
+    public function testAlternativeTextOfAnImageThatCannotBeSeenKeepsTheImage()
+    {
+        list( $attribute, $stored ) = $this->protectedAttribute( 'ezimage', self::IMAGE );
+        $handler = $attribute->attribute( 'content' );
+        $handler->setAttribute( 'alternative_text', 'Another text' );
+        $handler->store( $attribute );
+        $this->assertKept( $attribute->attribute( 'id' ), $stored, self::IMAGE );
+    }
+
+    /** EC-14 */
+    public function testAUserWhoMayDecryptCanEmptyTheValue()
+    {
+        list( $attribute, $stored ) = $this->protectedAttribute( 'ezxmltext', self::XML );
+        $this->allowed = true;
+        $attribute->setAttribute( 'data_text', self::EMPTY_XML );
+        $attribute->storeData();
+        $this->assertNotSame( $stored, $this->row( $attribute->attribute( 'id' ) )['data_text'] );
+        $this->newRequest();
+        $this->assertSame( self::EMPTY_XML, eZContentObjectAttribute::fetch( $attribute->attribute( 'id' ), 1 )->attribute( 'data_text' ) );
     }
 
     /** EC-05 */
