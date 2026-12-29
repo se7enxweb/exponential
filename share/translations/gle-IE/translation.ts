@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Teangacha: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Is féidir teangacha breise a chur leis gan ceann de na háiteanna seo; nuair nach bhfuil aon áit saor, tarlaíonn sé sin uaidh féin.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Áit</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Cuir leis í gan ceann den %max áit a úsáid</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Is féidir ábhar, aicmí, staideanna oibiachtaí agus clibeanna a aistriú go dtí í mar aon teanga eile, ach ní bhíonn sí ina príomhtheanga acu riamh. Ní féidir é seo a athrú níos déanaí.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Níor baineadh %name (%locale): tá aistriúchán ann fós ag oibiachtaí (%objects) agus ag aicmí (%classes).</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Áiteanna fágtha as %max; teangacha gan áit: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>gan a bheith ina príomhtheanga riamh</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>gan áit</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ní féidir í a bhaint: tá dréachtaí, seanleaganacha, staideanna oibiachtaí, seoltaí nó clibeanna á húsáid fós.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Níos mó ná %max teanga</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Curtha ar siúl</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Á chur ar siúl</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Múchta</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Anaithnid</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Is féidir teangacha a chur leis gan ceann den %max áit a úsáid. Aistrítear ábhar go dtí iad agus taispeántar iontu é mar a dhéantar in aon teanga eile, ach ní féidir leo a bheith ina bpríomhtheanga ag oibiacht ná ag aicme. Fanann na teangacha a bhfuil áit acu mar atá siad.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Tá an seanfhreagra fós ina thaisce ag Platform ar an mbunachar sonraí seo agus diúltaíonn sé sábháil idir an dá linn. Glan a thaisce ina eolaire, ansin deimhnigh anseo é:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Cuireann sé seo bac ar chur ar siúl:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Leanann eisínteachtaí agus socruithe a léann an %max áit iad féin de bheith ag obair agus ní fheiceann siad na teangacha eile. Liostaíonn an t-ordú seo iad:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Is féidir é a mhúchadh nuair a bheidh na teangacha seo bainte. Líon: %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Cuir ar siúl</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Tá taisce Platform glanta</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Múch</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Níor cuireadh aon teanga leis: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Níor baineadh %name (%locale): tá dréachtaí, seanleaganacha, staideanna oibiachtaí, seoltaí nó clibeanna á húsáid fós.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Tá teangacha thar an %max áit múchta.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Tá teangacha thar an %max áit curtha ar siúl.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Tá céim amháin fágtha: glan taisce Platform, ansin deimhnigh thíos é.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Níor athraíodh aon rud: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Conas a scríobhtar dátaí, uimhreacha agus airgead inti, ó share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, gan áit</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Ní féidir %name a bhaint: níl aon ábhar foilsithe ná aon aicme inti, ach tá dréachtaí, seanleaganacha, staideanna oibiachtaí, seoltaí nó clibeanna á húsáid fós. Bain na haistriúcháin sin ar dtús.</translation>
     </message>
 </context>
 <context>
@@ -58812,6 +58928,10 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Ainm sa teanga %language_name: tá ionchur riachtanach</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ní féidir leis an teanga seo a bheith ina príomhtheanga, roghnaigh ceann eile ina háit</translation>
     </message>
 </context>
 <context>

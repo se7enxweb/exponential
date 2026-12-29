@@ -696,7 +696,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                                    $contentAttributeTableAlias.contentobject_id = ezcontentobject.id AND
                                    $contentAttributeTableAlias.contentclassattribute_id = $classAttributeID AND
                                    $contentAttributeTableAlias.version = ezcontentobject.current_version AND";
-                            $datatypeWhereSQL .= eZContentLanguage::sqlFilter( $contentAttributeTableAlias, 'ezcontentobject' );
+                            $datatypeWhereSQL .= eZContentLanguage::sqlFilter( $contentAttributeTableAlias, 'ezcontentobject', 'language_id', 'language_mask', false, expExtraLanguageFilter::ATTRIBUTE );
 
                             $dataType = eZDataType::create( eZContentObjectTreeNode::dataTypeByClassAttributeID( $classAttributeID ) );
                             if( is_object( $dataType ) && $dataType->customSorting() )
@@ -1322,7 +1322,7 @@ class eZContentObjectTreeNode extends eZPersistentObject
                                   a$filterCount.contentobject_id = ezcontentobject.id AND
                                   a$filterCount.contentclassattribute_id = $filterAttributeID AND
                                   a$filterCount.version = ezcontentobject_name.content_version AND ";
-                                $filterSQL['where'] .= eZContentLanguage::sqlFilter( "a$filterCount", 'ezcontentobject' ). ' AND ';
+                                $filterSQL['where'] .= eZContentLanguage::sqlFilter( "a$filterCount", 'ezcontentobject', 'language_id', 'language_mask', false, expExtraLanguageFilter::ATTRIBUTE ). ' AND ';
                                 if ( $language )
                                 {
                                     eZContentLanguage::clearPrioritizedLanguages();
@@ -2853,19 +2853,29 @@ class eZContentObjectTreeNode extends eZPersistentObject
      * eZContentLanguage::languagesSQLFilter() and sqlFilter(): while a fetch's Language is set.
      *
      * @return array 'mask' (1, always available, plus the id of every prioritized language) and 'ids' (the ids, the
-     *               most prioritized first)
+     *               most prioritized first); with an extra language (expExtraLanguage) also 'extra' (their ids) and
+     *               'codes' (the codes of all, the most prioritized first), and an extra language is not in 'ids'
      */
     static function mongoLanguageInfo()
     {
         $mask = 1;
         $ids = array();
+        $extra = array();
+        $codes = array();
         foreach ( eZContentLanguage::prioritizedLanguages() as $language )
         {
             $id = (int)$language->attribute( 'id' );
+            $codes[] = (string)$language->attribute( 'locale' );
+            if ( $language->isExtra() )
+            {
+                $extra[] = $id;
+                continue;
+            }
             $mask += $id;
             $ids[] = $id;
         }
-        return array( 'mask' => $mask, 'ids' => $ids );
+        $info = array( 'mask' => $mask, 'ids' => $ids );
+        return $extra ? $info + array( 'extra' => $extra, 'codes' => $codes ) : $info;
     }
 
     /**
@@ -2873,11 +2883,29 @@ class eZContentObjectTreeNode extends eZPersistentObject
      * available, as languagesSQLFilter() ( language_mask & mask > 0 ).
      *
      * @param array $languageInfo from mongoLanguageInfo()
-     * @return array one $match stage, on the flattened language_mask
+     * @param string $object where the row of the object is, with a dot at the end; '' for a flattened one
+     * @return array one $match stage, on the flattened language_mask; with extra languages the lookup of
+     *               exp_content_translation before it, on the flattened id and current_version
      */
-    static function mongoLanguageStages( array $languageInfo )
+    static function mongoLanguageStages( array $languageInfo, $object = '' )
     {
-        return array( array( '$match' => array( 'language_mask' => array( '$bitsAnySet' => (int)$languageInfo['mask'] ) ) ) );
+        $bits = array( $object . 'language_mask' => array( '$bitsAnySet' => (int)$languageInfo['mask'] ) );
+        if ( empty( $languageInfo['extra'] ) )
+            return array( array( '$match' => $bits ) );
+        return array(
+            array( '$lookup' => array(
+                'from' => 'exp_content_translation',
+                'let' => array( 'oid' => '$' . $object . 'id', 'ver' => '$' . $object . 'current_version' ),
+                'pipeline' => array(
+                    array( '$match' => array( '$expr' => array( '$and' => array( array( '$eq' => array( '$contentobject_id', '$$oid' ) ),
+                                                                                 array( '$eq' => array( '$version', '$$ver' ) ),
+                                                                                 array( '$in' => array( '$language_id', $languageInfo['extra'] ) ) ) ) ) ),
+                    array( '$limit' => 1 ),
+                    array( '$project' => array( '_id' => 0, 'language_id' => 1 ) ) ),
+                'as' => '_extra' ) ),
+            array( '$match' => array( '$or' => array( $bits, array( '_extra.0' => array( '$exists' => true ) ) ) ) ),
+            array( '$project' => array( '_extra' => 0 ) ),
+        );
     }
 
     /**
@@ -2891,6 +2919,23 @@ class eZContentObjectTreeNode extends eZPersistentObject
     static function mongoNameLookupPipeline( array $languageInfo )
     {
         $branches = array();
+        if ( !empty( $languageInfo['extra'] ) )
+        {
+            // an extra language has language_id 0: all are ranked by code, the always available row after the last
+            $rank = array( '$indexOfArray' => array( array( '$literal' => $languageInfo['codes'] ), '$content_translation' ) );
+            $always = array( '$eq' => array( array( '$mod' => array( '$language_id', 2 ) ), 1 ) );
+            $count = count( $languageInfo['codes'] );
+            return array(
+                array( '$match' => array( '$expr' => array( '$and' => array( array( '$eq' => array( '$contentobject_id', '$$oid' ) ),
+                                                                             array( '$eq' => array( '$content_version', '$$ver' ) ) ) ) ) ),
+                array( '$addFields' => array( '_rank' => $rank ) ),
+                array( '$addFields' => array( '_rank' => array( '$cond' => array( array( '$gte' => array( '$_rank', 0 ) ), '$_rank',
+                                                                                  array( '$cond' => array( $always, $count, $count + 1 ) ) ) ) ) ),
+                array( '$match' => array( '_rank' => array( '$lte' => $count ) ) ),
+                array( '$sort' => array( '_rank' => 1 ) ),
+                array( '$limit' => 1 ),
+            );
+        }
         foreach ( array_values( $languageInfo['ids'] ) as $rank => $id )
         {
             // a name row's language_id is the language's id, plus 1 when it is the always available one
@@ -5456,6 +5501,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
 
         $initialLanguageID      = $obj->attribute( 'initial_language_id' );
         $pathIdentificationName = false;
+        // The main language is not an extra one: they use the element its address has
+        usort( $languages, function ( $a, $b ) { return (int)$a->isExtra() - (int)$b->isExtra(); } );
         foreach ( $languages as $language )
         {
             $nodeName = '';
@@ -6911,7 +6958,8 @@ class eZContentObjectTreeNode extends eZPersistentObject
                             }
                             // Fetch limit mask for limitation list
                             $limitMask = eZContentLanguage::maskByLocale( $valueList );
-                            if ( ( $languageMask & $limitMask ) != 0 )
+                            $extraAccess = eZContentLanguage::extraIDs() ? expExtraLanguage::isAllowedBy( $language, $valueList ) : null;
+                            if ( $extraAccess !== null ? $extraAccess : ( $languageMask & $limitMask ) != 0 )
                             {
                                 $access = 'allowed';
                             }
@@ -7515,11 +7563,11 @@ class eZContentObjectTreeNode extends eZPersistentObject
         } elseif ( $fetchAll )
         {
             // If $asObject is true we fetch all fields in class
-            $fields = $asObject ? "cc.*, $classNameFilter[nameField]" : "cc.id, $classNameFilter[nameField]";
+            $fields = $asObject ? "cc.*, $classNameFilter[selectField]" : "cc.id, $classNameFilter[selectField]";
             $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                      "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                      "WHERE cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . " $filterSQL AND $classNameFilter[where] " .
-                                     "ORDER BY $classNameFilter[nameField] ASC" );
+                                     "ORDER BY $classNameFilter[orderBy] ASC" );
             $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         }
         else
@@ -7532,12 +7580,12 @@ class eZContentObjectTreeNode extends eZPersistentObject
 
             $classIDCondition = $db->generateSQLINStatement( $classIDArray, 'cc.id' );
             // If $asObject is true we fetch all fields in class
-            $fields = $asObject ? "cc.*, $classNameFilter[nameField]" : "cc.id, $classNameFilter[nameField]";
+            $fields = $asObject ? "cc.*, $classNameFilter[selectField]" : "cc.id, $classNameFilter[selectField]";
             $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                      "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                      "WHERE $classIDCondition AND" .
                                      "      cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . " $filterSQL AND $classNameFilter[where] " .
-                                     "ORDER BY $classNameFilter[nameField] ASC" );
+                                     "ORDER BY $classNameFilter[orderBy] ASC" );
             $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         }
 

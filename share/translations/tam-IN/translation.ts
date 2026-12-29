@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count மொழிகள்</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>இவற்றுக்கு அப்பாற்பட்ட மொழிகளை இந்த இடங்களில் ஒன்று இல்லாமலேயே சேர்க்கலாம்; எந்த இடமும் காலியாக இல்லாதபோது அது தானாகவே நடக்கும்.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>இடம்</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max இடங்களில் ஒன்று இல்லாமல் இதைச் சேர்</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>உள்ளடக்கம், வகுப்புகள், பொருள் நிலைகள், குறிச்சொற்கள் ஆகியவற்றை வேறு எந்த மொழியையும் போல இதில் மொழிபெயர்க்கலாம், ஆனால் இது ஒருபோதும் அவற்றின் முதன்மை மொழியாக இருக்காது. இதைப் பின்னர் மாற்ற முடியாது.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) அகற்றப்படவில்லை: %objects பொருட்களுக்கும் %classes வகுப்புகளுக்கும் இன்னும் அதில் மொழிபெயர்ப்பு உள்ளது.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max இல் மீதமுள்ள இடங்கள்; %extra மொழிகளுக்கு இடம் இல்லை</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ஒருபோதும் முதன்மை மொழியாக அல்ல</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>இடம் இல்லாமல்</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>அகற்ற முடியாது: வரைவுகள், பழைய பதிப்புகள், பொருள் நிலைகள், முகவரிகள் அல்லது குறிச்சொற்கள் இதை இன்னும் பயன்படுத்துகின்றன.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max க்கும் மேற்பட்ட மொழிகள்</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>இயக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>இயக்கப்படுகிறது</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>அணைக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>தெரியாதது</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max இடங்களில் ஒன்று இல்லாமலேயே மொழிகளைச் சேர்க்கலாம். வேறு எந்த மொழியையும் போல உள்ளடக்கம் அவற்றில் மொழிபெயர்க்கப்பட்டுக் காட்டப்படும், ஆனால் அவை ஒரு பொருளின் அல்லது வகுப்பின் முதன்மை மொழியாக இருக்க முடியாது. இடம் உள்ள மொழிகள் அப்படியே இருக்கும்.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>இந்தத் தரவுத்தளத்தில் உள்ள Platform இன் தற்காலிகச் சேமிப்பில் இன்னும் பழைய பதில் உள்ளது, அதுவரை அது சேமிக்க மறுக்கிறது. அதன் அடைவில் அதன் தற்காலிகச் சேமிப்பை அழியுங்கள், பிறகு அதை இங்கே உறுதிப்படுத்துங்கள்:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>இயக்குவதற்கு இவை தடையாக உள்ளன:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max இடங்களைத் தாங்களே படிக்கும் நீட்சிகளும் அமைப்புகளும் தொடர்ந்து வேலை செய்யும், ஆனால் மற்ற மொழிகளைக் காணாது. இந்தக் கட்டளை அவற்றைப் பட்டியலிடும்:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>இந்த %count மொழிகள் அகற்றப்பட்டதும் இதை அணைக்கலாம்.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>இயக்கு</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform இன் தற்காலிகச் சேமிப்பு அழிக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>அணை</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>எந்த மொழியும் சேர்க்கப்படவில்லை: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) அகற்றப்படவில்லை: வரைவுகள், பழைய பதிப்புகள், பொருள் நிலைகள், முகவரிகள் அல்லது குறிச்சொற்கள் இதை இன்னும் பயன்படுத்துகின்றன.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max இடங்களுக்கு அப்பாற்பட்ட மொழிகள் அணைக்கப்பட்டன.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max இடங்களுக்கு அப்பாற்பட்ட மொழிகள் இயக்கப்பட்டன.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>இன்னும் ஒரு படி மீதமுள்ளது: Platform இன் தற்காலிகச் சேமிப்பை அழியுங்கள், பிறகு அதைக் கீழே உறுதிப்படுத்துங்கள்.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>எதுவும் மாற்றப்படவில்லை: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>இதில் தேதிகள், எண்கள், பணம் எவ்வாறு எழுதப்படுகின்றன, share/locale இலிருந்து</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>இடம் இல்லாமல், ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name மொழியை அகற்ற முடியாது: வெளியிடப்பட்ட உள்ளடக்கமோ வகுப்போ இதில் இல்லை, ஆனால் வரைவுகள், பழைய பதிப்புகள், பொருள் நிலைகள், முகவரிகள் அல்லது குறிச்சொற்கள் இதை இன்னும் பயன்படுத்துகின்றன. முதலில் அந்த மொழிபெயர்ப்புகளை அகற்றுங்கள்.</translation>
     </message>
 </context>
 <context>
@@ -58852,6 +58968,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name இல் பெயர்: உள்ளீடு தேவை</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: இந்த மொழி முதன்மை மொழியாக இருக்க முடியாது, அதற்கு வேறொரு மொழியைத் தேர்ந்தெடுங்கள்</translation>
     </message>
 </context>
 <context>

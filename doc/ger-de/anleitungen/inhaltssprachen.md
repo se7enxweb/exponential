@@ -36,8 +36,8 @@ ausprobieren.
 - Das Entfernen der **Übersetzung** eines Objekts löscht dagegen Inhalte, und zwar endgültig: alle seine Felder in
   dieser Sprache, in jeder Version. Übersetzen Sie zuerst, machen Sie die neue Sprache zur Hauptsprache und entfernen
   Sie dann die alte Übersetzung.
-- Eine Installation fasst höchstens 62 Inhaltssprachen (unter 64-Bit-PHP). Jede ist ein Bit; ein Objekt hält alle
-  seine Übersetzungen in einer Zahl fest.
+- Eine Installation hat 62 Plätze für Inhaltssprachen (unter 64-Bit-PHP). Jede ist ein Bit; ein Objekt hält alle
+  seine Übersetzungen in einer Zahl fest. Mehr Sprachen sind möglich, wenn sie eingeschaltet sind: Abschnitt 13.
 
 ## Inhalt
 
@@ -53,6 +53,7 @@ ausprobieren.
 - [10. Befehle für die Shell](#10-befehle-für-die-shell)
 - [11. Abläufe Schritt für Schritt](#11-abläufe-schritt-für-schritt)
 - [12. Fehlerbehebung](#12-fehlerbehebung)
+- [13. Mehr als 62 Sprachen](#13-mehr-als-62-sprachen)
 - [Quellen](#quellen)
 
 ## 1. Inhaltssprachen und Oberflächensprachen
@@ -235,7 +236,8 @@ nennt die nächsten Schritte: Inhalte übersetzen (Abschnitt 7) und die Sprache 
 (Abschnitt 5).
 
 Das Hinzufügen einer bereits vorhandenen Sprache bewirkt nichts und meldet *German (ger-DE) ist bereits eine
-Inhaltssprache*. Sind alle 62 Bits belegt, sagt die Seite das und fügt nichts hinzu.
+Inhaltssprache*. Sind alle 62 Bits belegt, sagt die Seite das und fügt nichts hinzu, außer wenn weitere Sprachen
+eingeschaltet sind (Abschnitt 13).
 
 ## 5. Eine Sprache anzeigen: SiteLanguageList und Siteaccesses
 
@@ -434,6 +436,10 @@ Exit-Code 1 und nennt, was bis dahin erledigt wurde; führen Sie ihn dann noch e
 andere Sprache umwandeln, samt der Liste der danach zu leerenden Caches, steht unter
 [Rückfallsprache für Inhalte](../bc/6.0/ersatz-locale-fuer-inhaltsobjekte.md#eng-gb-aus-einer-bestehenden-website-entfernen).
 
+Ein Workflow-Ereignis, das nur auf Sprachen ab dem 31. Platz oder auf Sprachen ohne Platz beschränkt ist, hat in
+`ezworkflow_event.data_int2` eine 0; die Sprachen stehen in `data_text5`. Ein älteres Exponential an derselben Datenbank
+oder eine Erweiterung, die nur `data_int2` liest, hält ein solches Ereignis für eines, das für alle Sprachen gilt.
+
 Wovor die Seite warnt, was sie aber zulässt:
 
 - **Siteaccesses, die die Sprache noch führen.** Nach dem Entfernen würden sie eine Sprache verlangen, die es nicht
@@ -479,6 +485,7 @@ Oberflächenübersetzungen da. Führen Sie die Befehle im Wurzelverzeichnis der 
 | `php bin/php/ezcache.php --clear-tag=ini` | Nach einer Änderung an einer `SiteLanguageList` oder einer beliebigen Einstellung in `[RegionalSettings]` |
 | `php bin/php/ezcache.php --clear-tag=content` | Nach einer Änderung an Sprachen oder Übersetzungen, damit Listen und Seiten neu gezeichnet werden (das Hinzufügen oder Entfernen einer Sprache über die Seite erledigt das selbst) |
 | `./console exp:updateniceurls --update-nodes` oder `php bin/php/updateniceurls.php -s admin` | Die URL-Aliase aller Knoten neu aufbauen, zum Beispiel nachdem ein Skript viele Übersetzungen hinzugefügt hat; Aliase werden je Sprache geführt |
+| `./console exp:language:extra` | Mehr als 62 Inhaltssprachen: der Zustand, was gegen das Einschalten spricht, `enable` und `disable` (Abschnitt 13) |
 | `./console exp:verify_aliases` | Die Tabelle der URL-Aliase prüfen; `--fix` repariert, was sich gefahrlos reparieren lässt, `--sql` zeigt die Abfragen |
 | `php bin/php/ezchecktranslation.php ger-DE` | Wie vollständig die **Oberflächen**übersetzung einer Locale ist (nicht die Inhalte) |
 | `php bin/php/ezgeneratetranslationcache.php` | Den Cache der Oberflächen-Übersetzungsdateien aufbauen; `--ts-list` beschränkt ihn auf einige Locales |
@@ -561,7 +568,8 @@ hinzugefügt oder wurde entfernt. Fügen Sie sie auf der Seite hinzu oder nehmen
 Locale-Datei; kopieren Sie die nächstliegende (Abschnitt 4).
 
 **„Es wurde keine Sprache hinzugefügt: Diese Installation hat bereits die höchste Zahl an Sprachen.“** Alle 62 Bits
-sind belegt. Entfernen Sie zuerst eine Sprache, die nichts nutzt.
+sind belegt. Entfernen Sie zuerst eine Sprache, die nichts nutzt, oder schalten Sie weitere Sprachen ein
+(Abschnitt 13).
 
 **Eine Sprache ist aufgetaucht, die niemand hinzugefügt hat.** Der Import eines Klassenpakets (der Installationsschritt
 einer Extension oder **Setup > Pakete**) legt jede Sprache an, die seine Klassendefinitionen nennen. So kam `eng-GB`
@@ -580,6 +588,75 @@ Setzen Sie `Locale` für die Oberfläche und `SiteLanguageList` für die Inhalte
 **Die Seite sieht auf Port 8080 anders aus als über Apache.** Velocity speichert Antworten zwischen und hält
 PHP-Klassen geladen: Führen Sie `./console exp:velocity cache clear --apply` aus und nach einem Update des Kernels
 `./console exp:velocity deploy`.
+
+## 13. Mehr als 62 Sprachen
+
+Eine Installation hat 62 Plätze für Inhaltssprachen. Sie kann mehr Sprachen haben, wenn das eingeschaltet ist: Eine
+weitere Sprache nimmt dann einen freien Platz, wenn es einen gibt, und ist sonst eine Sprache *ohne Platz*. Bei einer
+Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
+
+**Was bei einer Sprache ohne Platz anders ist**
+
+- Inhalte werden in sie übersetzt und nie in ihr angelegt. Die **Hauptsprache** eines Objekts, einer Klasse, eines
+  Objektzustands oder eines Tags hat immer einen der 62 Plätze. Geben Sie die Plätze also den Sprachen, in denen
+  Inhalte geschrieben werden.
+- Sie kann nicht *immer verfügbar* sein, denn das ist die Hauptsprache.
+- Sie bleibt eine Sprache ohne Platz, auch wenn später ein Platz frei wird.
+- Alles andere ist gleich: `SiteLanguageList`, der Editor, Versionen, URL-Aliase, Zustände, Tags, auf Sprachen
+  begrenzte Rechte, Workflow-Ereignisse, Pakete und das Entfernen von Übersetzungen und Sprachen.
+- Ein Paket, das ein Objekt nur in Sprachen ohne Platz enthält, kann dieses Objekt nicht anlegen, denn es hätte keine
+  Hauptsprache: Der Import sagt das und nennt die Sprachen. Ein vorhandenes Objekt bekommt die Übersetzungen.
+
+**Einschalten**
+
+1. Erstellen Sie eine Sicherung.
+2. Führen Sie `./console exp:language:extra` aus. Der Befehl zeigt, was dagegen spricht: fehlende Tabellen (führen Sie
+   `./console exp:upgrade --apply` aus), eine zu alte Extension eztags oder eine zu alte Platform auf derselben
+   Datenbank. Er zählt auch die Dateien Ihrer Extensions und Einstellungen, die `language_mask`, `lang_mask` oder
+   `language_id` selbst lesen; `--files` nennt sie. Sie arbeiten weiter und sehen die Sprachen ohne Platz nicht.
+3. Führen Sie `./console exp:language:extra enable` aus. Mit einer Platform auf derselben Datenbank sind es zwei Läufe.
+   Nach dem ersten ist der Zustand `pending`: Leeren Sie den Cache der Platform, **warten Sie mindestens 6 Minuten**, und
+   führen Sie den Befehl dann mit `--platform-cache-cleared` noch einmal aus. Die Platform behält die alte Antwort bis zu
+   5 Minuten in ihrem Cache und 1 Minute in einem laufenden Prozess und könnte bis dahin ohne diese Sprachen speichern.
+   Sobald sie den neuen Zustand kennt, lehnt sie das Speichern ab. Der Befehl misst diese Zeit nicht.
+4. Fügen Sie die Sprachen unter **Setup > Sprachen** hinzu. Solange Plätze frei sind, bietet das Formular an, die Sprache
+   ohne einen der 62 Plätze hinzuzufügen.
+
+`./console exp:language:extra disable` schaltet wieder aus, solange es keine Sprache ohne Platz gibt.
+
+Derselbe Schalter ist unter **Setup > Sprachen**, im Abschnitt **More than 62 languages**. Er nennt, was gegen das
+Einschalten spricht; nur der Befehl zählt die Dateien.
+
+**Tun Sie das bei einer solchen Installation nie**
+
+- Ein älteres Exponential oder eine Platform, die diese Sprachen nicht kennt, mit der Datenbank verbinden. Sie hält eine
+  Version für vollständig, die sie ohne diese Sprachen gespeichert hat, und deren Übersetzungen fehlen dann in dieser
+  Version.
+- Das Update eines anderen Produkts ausführen, das die Sprachen neu nummeriert. Es zerstört die Sprachen aller Inhalte,
+  mit oder ohne Sprachen über die 62. hinaus.
+- Eine Sicherung nur teilweise einspielen. Spielen Sie `exp_language`, `exp_content_translation`,
+  `exp_class_translation`, `exp_state_translation` und `exp_urlalias` zusammen mit dem Rest ein: Bei MongoDB gilt eine
+  fehlende Collection als leer, und Texte in den Sprachen ohne Platz würden ohne eine Meldung fehlen.
+
+**Was es kostet.** Jede Sprache eines Objekts ist eine Zeile für jedes seiner Felder, in jeder Version. Ein Objekt mit
+20 Feldern in 100 Sprachen hat 2.000 Zeilen in jeder Version; behalten Sie weniger Versionen, wenn Inhalte sehr viele
+Sprachen haben.
+
+Gemessen mit 50.000 Objekten auf MariaDB 11.4 und PostgreSQL 16, auf einem ausgelasteten Server mit 4 Prozessorkernen:
+
+| | MariaDB | PostgreSQL |
+|---|---|---|
+| Ein Ordner mit 500 Objekten nach Namen sortiert, Siteaccess mit 2 Sprachen mit Platz | 7 ms | 14 ms |
+| Dasselbe mit 5 weiteren Sprachen ohne Platz | 13 ms | 11 ms |
+| Dasselbe mit 500 weiteren | 55 ms | 73 ms |
+| Alle 50.000 Objekte nach Namen sortiert, 2 Sprachen mit Platz | 0,7 s | 0,09 s |
+| Dasselbe mit 5 weiteren Sprachen ohne Platz | 1,5 s | unter 0,01 s |
+| Dasselbe mit 500 weiteren | 8,1 s | 0,04 s |
+| Ein Objekt mit 500 Übersetzungen öffnen | 3 ms | 8 ms |
+| Ein Objekt mit 500 Übersetzungen und 5 Feldern veröffentlichen | 3,5 s | 5,8 s |
+
+Nennen Sie in `SiteLanguageList` also nur die Sprachen, die ein Siteaccess zeigt; wie viele die Installation hat, spielt
+für seine Listen keine Rolle.
 
 ## Quellen
 

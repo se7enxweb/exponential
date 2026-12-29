@@ -150,16 +150,27 @@ class expWorkflowKernelImportSource implements expWorkflowImportSource
         return $base;
     }
 
+    /** @return string[] the languages of an event that are stored by their code and not in the mask */
+    public static function languageCodes( array $row ): array
+    {
+        return array_values( array_filter( explode( ',', (string) ( $row['data_text5'] ?? '' ) ),
+                                           static function ( $entry ) { return (bool) preg_match( '/^[a-z]{3}-[A-Z]{2}/', $entry ); } ) );
+    }
+
     /** @return string[] the conditions a multiplexer event sets: section, user_group, class, language */
     public static function multiplexerConditions( array $row ): array
     {
         $set = array();
         foreach ( array( 'section' => 'data_text1', 'user_group' => 'data_text2', 'class' => 'data_text5' ) as $name => $column )
         {
-            if ( trim( (string) ( $row[$column] ?? '' ) ) !== '' )
+            $text = (string) ( $row[$column] ?? '' );
+            // the codes of languages are behind the classes (expWorkflowEventLanguages of the kernel)
+            if ( $name === 'class' )
+                $text = implode( ',', array_diff( explode( ',', $text ), self::languageCodes( $row ) ) );
+            if ( trim( $text ) !== '' )
                 $set[] = $name;
         }
-        if ( ( (int) ( $row['data_int2'] ?? 0 ) & ~1 ) !== 0 )
+        if ( ( (int) ( $row['data_int2'] ?? 0 ) & ~1 ) !== 0 || self::languageCodes( $row ) )
             $set[] = 'language';
         return $set;
     }

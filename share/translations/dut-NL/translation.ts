@@ -5581,6 +5581,22 @@
         <source>%count languages</source>
         <translation>%count talen</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Talen daarboven kunnen zonder een van deze plaatsen worden toegevoegd; als er geen plaats vrij is, gebeurt dat vanzelf.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Plaats</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Toevoegen zonder een van de %max plaatsen</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Inhoud, klassen, objectstatussen en tags kunnen in deze taal worden vertaald zoals in elke andere taal, maar het is nooit hun hoofdtaal. Dit kan later niet worden gewijzigd.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5920,6 +5936,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) is niet verwijderd: %objects objecten en %classes klassen hebben er nog een vertaling in.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Vrije plaatsen van %max; %extra talen hebben geen plaats</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nooit als hoofdtaal</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>zonder plaats</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kan niet worden verwijderd: concepten, oude versies, objectstatussen, adressen of tags gebruiken deze taal nog.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Meer dan %max talen</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Ingeschakeld</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Wordt ingeschakeld</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Uitgeschakeld</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Onbekend</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Talen kunnen zonder een van de %max plaatsen worden toegevoegd. Inhoud wordt erin vertaald en getoond zoals in elke andere taal, maar ze kunnen niet de hoofdtaal van een object of een klasse zijn. Talen met een plaats blijven zoals ze zijn.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Het Platform op deze database heeft het oude antwoord nog in zijn cache en weigert intussen op te slaan. Leeg de cache in de map van het Platform en bevestig het daarna hier:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Dit staat het inschakelen in de weg:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Extensies en instellingen die de %max plaatsen zelf lezen, blijven werken en zien de andere talen niet. Deze opdracht toont ze in een lijst:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Uitschakelen kan zodra deze %count talen zijn verwijderd.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Inschakelen</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>De cache van het Platform is geleegd</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Uitschakelen</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Er is geen taal toegevoegd: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) is niet verwijderd: concepten, oude versies, objectstatussen, adressen of tags gebruiken deze taal nog.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Talen boven de %max plaatsen zijn uitgeschakeld.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Talen boven de %max plaatsen zijn ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Er is nog één stap: leeg de cache van het Platform en bevestig het daarna hieronder.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Er is niets gewijzigd: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6246,6 +6354,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Hoe datums, getallen en geldbedragen erin worden geschreven, uit share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, zonder plaats</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kan niet worden verwijderd: er is geen gepubliceerde inhoud en geen klasse in deze taal, maar concepten, oude versies, objectstatussen, adressen of tags gebruiken deze taal nog. Verwijder eerst die vertalingen.</translation>
     </message>
 </context>
 <context>
@@ -51700,6 +51816,10 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Naam in %language_name: invoer vereist</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: deze taal kan niet de hoofdtaal zijn, kies er een andere taal voor</translation>
     </message>
 </context>
 <context>

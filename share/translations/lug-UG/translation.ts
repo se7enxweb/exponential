@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>ennimi %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ennimi ezisukka ku ezo zisobola okwongerwako nga tezirina kimu ku bifo bino; bwe watabaawo kifo kya bwereere, ekyo kibaawo kyokka.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Ekifo</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Lwongereko nga terulina kimu ku bifo %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Ebirimu, kiraasi, embeera z'ebintu ne tagi bisobola okuvvuunulwa mu lulimi olwo ng'olulala lwonna, naye teruba lulimi lwabyo lukulu. Kino tekisobola kukyusibwa oluvannyuma.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) tekiggyiddwamu: ebintu %objects ne kiraasi %classes bikyalina enzivuunula mu yo.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Ebifo ebisigaddeyo ku %max; ennimi ezitalina kifo: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>teruba lulimi lukulu</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>terulina kifo</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Terusobola kuggyibwamu: ddulaafuti, enkyusa enkadde, embeera z'ebintu, endagiriro oba tagi bikyalukozesa.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Ennimi ezisukka mu %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Kikoleezeddwa</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Kikoleezebwa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Kizikiziddwa</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ekitamanyiddwa</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Ennimi zisobola okwongerwako nga tezirina kimu ku bifo %max. Ebirimu bivvuunulwa mu nnimi ezo era ne biragibwa mu zo nga mu lulimi olulala lwonna, naye tezisobola kuba lulimi lukulu olw'ekintu oba olwa kiraasi. Ennimi ezirina ekifo zisigala nga bwe ziri.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform eri ku databeesi eno ekyalina eky'okuddamu ekikadde mu kaasi yaayo era mu kiseera kino egaana okutereka. Yonja kaasi yaayo mu fooda yaayo, olwo okikakase wano:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Bino biziyiza okukoleeza:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ebyongerezo n'entegeka ebisoma byokka ebifo %max bisigala bikola era tebiraba nnimi ndala. Ekiragiro kino kibiraga mu lukalala:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Kisobola okuzikizibwa ng'ennimi zino %count zimaze okuggyibwamu.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Koleeza</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Kaasi ya Platform eyonjeddwa</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Zikiza</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Tewali lulimi lwongeddwako: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) teruggyiddwamu: ddulaafuti, enkyusa enkadde, embeera z'ebintu, endagiriro oba tagi bikyalukozesa.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Ennimi ezisukka ku bifo %max zizikiziddwa.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Ennimi ezisukka ku bifo %max zikoleezeddwa.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Wasigaddeyo ddaala limu: yonja kaasi ya Platform, olwo okikakase wansi.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Tewali kyakyusiddwa: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Engeri ennaku z'omwezi, ennamba n'ensimbi gye ziwandiikibwamu mu lwo, okuva mu share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, terulina kifo</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name terusobola kuggyibwamu: tewali birimu bifulumiziddwa wadde kiraasi mu lulimi olwo, naye ddulaafuti, enkyusa enkadde, embeera z'ebintu, endagiriro oba tagi bikyalukozesa. Sooka oggyemu enzivuunula ezo.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Erinnya mu %language_name: ebiyingizibwa byetaagibwa</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: olulimi luno terusobola kuba lulimi lukulu, londawo olulala</translation>
     </message>
 </context>
 <context>

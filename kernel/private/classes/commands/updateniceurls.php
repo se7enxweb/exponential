@@ -617,7 +617,7 @@ class Updateniceurls extends \Exponential\Runnable\Command
             if ( $db->databaseName() != 'mysql' )
                 return; // We only support MySQL for now
 
-            foreach ( array( 'ezurlalias', 'ezurlalias_ml' ) as $table )
+            foreach ( array_merge( array( 'ezurlalias', 'ezurlalias_ml' ), \expExtraLanguageURLAlias::isOn() ? array( \expExtraLanguageURLAlias::TABLE ) : array() ) as $table )
             {
                 $newTable = $table . $backupTableSuffix . '_' . $stage;
                 $cli->output( "Backing up table $table to $newTable" );

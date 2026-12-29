@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>언어 %count개</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>이를 초과하는 언어는 이러한 자리 없이 추가할수 있습니다. 빈 자리가 없으면 자동으로 그렇게 추가됩니다.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>자리</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max개의 자리를 사용하지 않고 추가</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>콘텐츠, 클라스, 객체상태, 태그를 다른 언어와 마찬가지로 이 언어로 번역할수 있지만, 이 언어는 기본언어가 될수 없습니다. 이 설정은 나중에 변경할수 없습니다.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name(%locale) 언어가 제거되지 않았습니다. 객체 %objects개와 클라스 %classes개에 아직 이 언어로 된 번역이 있습니다.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max개 중 남은 자리, 자리가 없는 언어 %extra개</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>기본언어로 사용할수 없음</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>자리 없음</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>제거할수 없습니다. 초안, 이전 판, 객체상태, 주소 또는 태그에서 아직 사용하고있습니다.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max개를 초과하는 언어</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>켜짐</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>켜는중</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>꺼짐</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>알수 없음</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max개의 자리를 사용하지 않고 언어를 추가할수 있습니다. 콘텐츠는 다른 언어와 마찬가지로 이러한 언어로 번역되고 표시되지만, 이러한 언어는 객체나 클라스의 기본언어가 될수 없습니다. 자리가 있는 언어는 그대로 유지됩니다.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>이 자료기지를 사용하는 Platform의 캐시에 아직 이전 응답이 남아있어 그동안 저장이 거부됩니다. Platform의 등록부에서 캐시를 지운 다음 여기에서 확인하십시오:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>켤수 없는 리유:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max개의 자리를 직접 읽는 확장과 설정은 계속 동작하지만 다른 언어는 인식하지 못합니다. 다음 명령으로 목록을 볼수 있습니다:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>이 언어 %count개를 제거하면 끌수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>켜기</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform의 캐시를 지웠음</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>끄기</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>추가된 언어가 없습니다: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name(%locale)이(가) 제거되지 않았습니다. 초안, 이전 판, 객체상태, 주소 또는 태그에서 아직 사용하고있습니다.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max개의 자리를 초과하는 언어가 꺼져있습니다.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max개의 자리를 초과하는 언어가 켜져있습니다.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>한 단계가 남았습니다. Platform의 캐시를 지운 다음 아래에서 확인하십시오.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>변경된 내용이 없습니다: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>이 언어에서 날짜, 수자, 금액을 표기하는 방식(share/locale 기준)</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, 자리 없음</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name을(를) 제거할수 없습니다. 이 언어로 게시된 콘텐츠와 클라스는 없지만 초안, 이전 판, 객체상태, 주소 또는 태그에서 아직 사용하고있습니다. 먼저 해당 번역을 제거하십시오.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name 이름: 입력 필요</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: 이 언어는 기본언어가 될수 없습니다. 기본언어로 다른 언어를 선택하십시오</translation>
     </message>
 </context>
 <context>

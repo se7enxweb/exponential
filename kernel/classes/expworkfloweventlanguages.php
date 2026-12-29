@@ -10,10 +10,11 @@
 /**
  * The languages a workflow event (approval, multiplexer) is limited to.
  *
- * The event has a language mask in data_int2, a column of 32 bits. The languages it cannot hold, those from bit 31 on,
- * are stored by their code in data_text5, separated by commas. PostgreSQL and MySQL in its strict mode refuse a larger
- * number; without that mode MySQL stores CUT_OFF, which no longer says what was chosen. The multiplexer has the ids of
- * its classes in data_text5 too: numbers are classes, everything else is a language.
+ * The event has a language mask in data_int2, a column of 32 bits. The languages it cannot hold, those without a bit
+ * (expExtraLanguage) and those from bit 31 on, are stored by their code in data_text5, separated by commas.
+ * PostgreSQL and MySQL in its strict mode refuse a larger number; without that mode MySQL stores CUT_OFF, which no longer
+ * says what was chosen. The multiplexer has the ids of its classes in data_text5 too: numbers are classes, everything else
+ * is a language.
  *
  * An event without languages applies to all of them.
  *
@@ -31,6 +32,7 @@ class expWorkflowEventLanguages
      * The languages chosen in a form, as the event stores them.
      *
      * @param array $languageIDs
+     * @throws RuntimeException when the languages cannot be read: one that is missing would be lost from the event
      * @return array the mask and the codes
      */
     public static function split( array $languageIDs )
@@ -39,11 +41,18 @@ class expWorkflowEventLanguages
         $codes = array();
         foreach ( $languageIDs as $languageID )
         {
-            $language = eZContentLanguage::fetch( (int)$languageID );
-            if ( $language && (int)$languageID > self::HIGHEST_MASK_ID )
+            $languageID = (int)$languageID;
+            $language = false;
+            // the others are in the mask by their id, whatever the database says
+            if ( $languageID > self::HIGHEST_MASK_ID || expExtraLanguage::isExtraID( $languageID ) )
+            {
+                eZContentLanguage::requireCompleteList();
+                $language = eZContentLanguage::fetch( $languageID );
+            }
+            if ( $language )
                 $codes[] = $language->attribute( 'locale' );
             else
-                $mask |= (int)$languageID;
+                $mask |= $languageID;
         }
         return array( $mask, $codes );
     }
@@ -90,7 +99,8 @@ class expWorkflowEventLanguages
     }
 
     /**
-     * Whether an event limited to these languages applies to a version. The language the version was made for counts.
+     * Whether an event limited to these languages applies to a version. The language the version was made for counts: a
+     * draft in a language without a bit has the main language of its object in initial_language_id, and is not one in it.
      *
      * @param int $mask
      * @param string[] $codes
@@ -105,6 +115,7 @@ class expWorkflowEventLanguages
             return false;
         if ( $codes && in_array( $version->initialLanguageCode(), $codes, true ) )
             return true;
-        return (bool)( (int)$mask & (int)$version->attribute( 'initial_language_id' ) );
+        return !expContentTranslation::editedID( $version->attribute( 'contentobject_id' ), $version->attribute( 'version' ) ) &&
+               (bool)( (int)$mask & (int)$version->attribute( 'initial_language_id' ) );
     }
 }

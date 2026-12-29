@@ -84,6 +84,15 @@ class expUpgradeRollback
                 $report['exit'] = expUpgrade::EXIT_UNREACHABLE;
                 return $report;
             }
+            // with the database, the languages go back to what that code knew
+            if ( in_array( 'code', $parts, true ) && !in_array( 'database', $parts, true ) && $db && $db->isConnected() &&
+                 self::codeWithoutExtraLanguages( $dir, $root ) && expExtraLanguageState::read() !== '' )
+            {
+                $report['errors'][] = 'this installation has content languages beyond the 62nd switched on, and the code of the caption does not know them: it would lose translations.'
+                                    . ' Restore the database with it, or remove these languages and run ./console exp:language:extra disable';
+                $report['exit'] = expUpgrade::EXIT_FAILED;
+                return $report;
+            }
             if ( $apply && !expUpgradeLock::acquire( isset( $options['lock-file'] ) ? $options['lock-file'] : null ) )
             {
                 $report['errors'][] = expUpgradeLock::refusal();
@@ -228,6 +237,30 @@ class expUpgradeRollback
         if ( count( $names ) !== 1 )
             throw new RuntimeException( 'the MongoDB dump holds ' . ( $names ? 'more than one database: ' . implode( ', ', $names ) : 'no database' ) );
         return $names[0];
+    }
+
+    /**
+     * Whether the code of a caption is from before content languages beyond the 62nd (expExtraLanguageSwitch).
+     *
+     * @param string $dir the caption
+     * @param string $root the installation
+     * @return bool false too when the caption has no commit of the installation
+     */
+    public static function codeWithoutExtraLanguages( $dir, $root )
+    {
+        $file = self::path( $dir, 'code.json' );
+        if ( $file === null || !expUpgradeGit::available() )
+            return false;
+        $heads = json_decode( (string)file_get_contents( $file ), true );
+        foreach ( isset( $heads['repos'] ) ? (array)$heads['repos'] : array() as $repo )
+        {
+            $path = realpath( (string)$repo['path'] );
+            if ( $path === false || $path !== realpath( $root ) || !preg_match( '/^[0-9a-f]{40}$/', (string)$repo['head'] ) )
+                continue;
+            $found = expUpgradeGit::git( $path, array( 'cat-file', '-e', $repo['head'] . ':kernel/classes/expextralanguageswitch.php' ) );
+            return !$found['ok'];
+        }
+        return false;
     }
 
     /** @return array caption.json, or manifest.json of an older backup, or an empty array */

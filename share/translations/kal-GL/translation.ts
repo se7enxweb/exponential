@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Oqaatsit: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Oqaatsit allat inissat taakku ilaat atornagu ilanngunneqarsinnaapput; inissaqarunnaarpat tamanna nammineerluni pisarpoq.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Inissaq</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Inissat %max ilaat atornagu ilanngukkit</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Imarisat, klassit, objektit qanoq innerat taaguutillu oqaatsinut taakkununnga nutserneqarsinnaapput soorlu oqaatsinut allanut, kisianni oqaatsit pingaarnersaattut atorneqarneq ajorput. Tamanna kingusinnerusukkut allanngortinneqarsinnaanngilaq.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) piiarneqanngilaq: objektit %objects klassillu %classes suli tassunga nutserneqarsimapput.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Inissat sinneruttut, katillugit %max; oqaatsit inissaqanngitsut: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>oqaatsit pingaarnersaattut atorneqarneq ajorput</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>inissaqanngitsut</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Piiarneqarsinnaanngillat: missingiutinit, versioninit pisoqqanit, objektit qanoq innerannit, adressinit taaguutinilluunniit suli atorneqarput.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Oqaatsit %max sinnerlugit</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Atuutilersinneqartoq</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Atuutilersinneqaruttortoq</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Atorunnaarsinneqartoq</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ilisimaneqanngitsoq</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Oqaatsit inissat %max ilaat atornagu ilanngunneqarsinnaapput. Imarisat oqaatsinut taakkununnga nutserneqartarput taakkunanilu takutinneqartarlutik soorlu oqaatsini allani, kisianni objektip klassilluunniit oqaasiisa pingaarnersaattut atorneqarsinnaanngillat. Oqaatsit inissaqartut allanngunngillat.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform paasissutissaateqarfimmi matumaniittoq cache-imini suli akissummik pisoqqamik peqarpoq, taamaattumillu toqqorsinissamik itigartitsisarpoq. Cache-ia mappiani saliguk, taava maani uppernarsaruk:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Atuutilersitsinissamut akornutaasut:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ilassutit aaqqissuussinerillu inissanik %max nammineerlutik atuartartut suli ingerlapput, oqaatsilli allat takusanngilaat. Inassut una atorlugu allattorsimaffiat takuneqarsinnaavoq:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Oqaatsit taakku piiarneqareerpata atorunnaarsinneqarsinnaavoq. Amerlassusaat: %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Atuutilersiguk</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform-ip cache-ia salinneqarpoq</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Atorunnaarsiguk</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Oqaatsinik ilanngussisoqanngilaq: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) piiarneqanngillat: missingiutinit, versioninit pisoqqanit, objektit qanoq innerannit, adressinit taaguutinilluunniit suli atorneqarput.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Oqaatsit inissat %max avataaniittut atorunnaarsinneqarput.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Oqaatsit inissat %max avataaniittut atuutilersinneqarput.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Alloriarneq ataaseq sinneruvoq: Platform-ip cache-ia saliguk, taava ataani uppernarsaruk.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Sumik allanngortitsisoqanngilaq: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Ulluit, kisitsisit aningaasallu oqaatsini uku qanoq allanneqartarnersut, share/locale-imit</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, inissaqanngitsoq</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name piiarneqarsinnaanngillat: imarisanik saqqummiunneqarsimasunik klassinilluunniit peqanngillat, kisianni missingiutinit, versioninit pisoqqanit, objektit qanoq innerannit, adressinit taaguutinilluunniit suli atorneqarput. Nutserinerit taakku siullermik piiakkit.</translation>
     </message>
 </context>
 <context>
@@ -58812,6 +58928,10 @@ Inissisimaffiup klassia taarseraanermik atortussaq atorlugu allanngortittariaqas
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Ateq oqaatsini %language_name-imi: allannissaa pisariaqarpoq</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: oqaatsit taakku oqaatsit pingaarnersaattut atorneqarsinnaanngillat, allat toqqakkit</translation>
     </message>
 </context>
 <context>

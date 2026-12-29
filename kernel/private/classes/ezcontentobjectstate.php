@@ -144,9 +144,16 @@ class eZContentObjectState extends eZPersistentObject
         else
             $rows = $db->arrayQuery( $sql, array( 'limit' => $limit, 'offset' => $offset ) );
 
+        $shown = array();
+        foreach ( $rows as $row )
+            $shown[(int)$row['id']] = (int)$row['language_id'] & ~1;
+        $better = expStateTranslation::better( expStateTranslation::STATE, $shown );
+
         $states = array();
         foreach ( $rows as $row )
         {
+            if ( isset( $better[(int)$row['id']] ) )
+                $row = $better[(int)$row['id']] + $row;
             $state = new eZContentObjectState( $row );
             $stateLanguage = new eZContentObjectStateLanguage( $row );
             $state->setLanguageObject( $stateLanguage );
@@ -223,7 +230,7 @@ class eZContentObjectState extends eZPersistentObject
             $allTranslations = array();
             foreach ( $this->translations() as $translation )
             {
-                $languageID = $translation->attribute( 'language_id' ) & ~1;
+                $languageID = $translation->realLanguageID();
                 $allTranslations[$languageID] = $translation;
             }
 
@@ -292,7 +299,7 @@ class eZContentObjectState extends eZPersistentObject
      */
     public function languages()
     {
-        return isset( $this->LanguageMask ) ? eZContentLanguage::prioritizedLanguagesByMask( $this->LanguageMask ) : array();
+        return isset( $this->LanguageMask ) ? expStateTranslation::languages( expStateTranslation::STATE, $this->ID, $this->LanguageMask ) : array();
     }
 
     /**
@@ -329,12 +336,15 @@ class eZContentObjectState extends eZPersistentObject
             $db->begin();
             try
             {
+                $wrong = expStateTranslation::wrongMainLanguage( $this->DefaultLanguageID, $this->allTranslations() );
+                if ( $wrong )
+                    throw new InvalidArgumentException( $wrong->attribute( 'locale' ) . ' cannot be the main language of an object state' );
 
                 $languageMask = 1;
                 // set language mask and always available bits
                 foreach ( $this->AllTranslations() as $translation )
                 {
-                    if ( $translation->hasData() )
+                    if ( $translation->hasData() && !expExtraLanguage::isExtraID( $translation->attribute( 'language_id' ) ) )
                     {
                         $languageID = $translation->attribute( 'language_id' );
                         if ( empty( $this->DefaultLanguageID ) )
@@ -379,9 +389,12 @@ class eZContentObjectState extends eZPersistentObject
                 eZPersistentObject::storeObject( $this, $fieldFilters );
 
                 // store or remove translations
+                expStateTranslation::store( expStateTranslation::STATE, $this->ID, $this->AllTranslations );
                 foreach ( $this->AllTranslations as $translation )
                 {
-                    if ( !$translation->hasData() )
+                    if ( expExtraLanguage::isExtraID( $translation->attribute( 'language_id' ) ) )
+                        $translation->setAttribute( 'contentobject_state_id', $this->ID );
+                    else if ( !$translation->hasData() )
                     {
                         // the name and description are empty
                         // so the translation needs to be removed if it was stored before
@@ -488,12 +501,19 @@ class eZContentObjectState extends eZPersistentObject
                     $isValid = false;
                 }
             }
-            else if ( ( $translation->attribute( 'language_id' ) & ~1 ) == $this->DefaultLanguageID )
+            else if ( $translation->realLanguageID() == $this->DefaultLanguageID )
             {
                 // if name nor description are set but translation is specified as main language
                 $isValid = false;
                 $messages[] = ezpI18n::tr( 'kernel/state/edit', '%language_name: this language is the default but neither name or description were provided for this language', null, array( '%language_name' => $translation->attribute( 'language' )->attribute( 'locale_object' )->attribute( 'intl_language_name' ) ) );
             }
+        }
+
+        $wrong = expStateTranslation::wrongMainLanguage( $this->DefaultLanguageID, $this->allTranslations() );
+        if ( $wrong )
+        {
+            $isValid = false;
+            $messages[] = ezpI18n::tr( 'kernel/state/edit', '%language_name: this language cannot be the main language, choose another one for it', null, array( '%language_name' => $wrong->attribute( 'locale_object' )->attribute( 'intl_language_name' ) ) );
         }
 
         if ( $translationsWithData == 0 )
@@ -593,6 +613,7 @@ class eZContentObjectState extends eZPersistentObject
         {
             $db->query( "DELETE FROM ezcobj_state_link WHERE contentobject_state_id=$id" );
             eZPersistentObject::removeObject( eZContentObjectStateLanguage::definition(), array( 'contentobject_state_id' => $id ) );
+            expStateTranslation::remove( expStateTranslation::STATE, $id );
             eZPersistentObject::removeObject( eZContentObjectState::definition(), array( 'id' => $id ) );
         }
         catch ( Throwable $e )

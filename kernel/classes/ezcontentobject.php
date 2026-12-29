@@ -27,6 +27,7 @@ class eZContentObject extends eZPersistentObject
     const PACKAGE_ERROR_NO_CLASS = 1;
     const PACKAGE_ERROR_EXISTS = 2;
     const PACKAGE_ERROR_NODE_EXISTS = 3;
+    const PACKAGE_ERROR_NO_MAIN_LANGUAGE = 4;
     const PACKAGE_ERROR_MODIFIED = 101;
     const PACKAGE_ERROR_HAS_CHILDREN = 102;
 
@@ -104,7 +105,16 @@ class eZContentObject extends eZPersistentObject
         }
         else if ( isset( $row['language_mask'] ) )
         {
-            $topPriorityLanguage = eZContentLanguage::topPriorityLanguageByMask( $row['language_mask'] );
+            $topPriorityLanguage = false;
+            // Only a siteaccess that shows a language without a bit has to look for it
+            if ( isset( $row['id'], $row['current_version'] ) && eZContentLanguage::extraIDs() &&
+                 array_filter( eZContentLanguage::prioritizedLanguages(), function ( $language ) { return $language->isExtra(); } ) )
+            {
+                $shown = expContentLanguageSet::fromMask( $row['language_mask'], expContentTranslation::ids( $row['id'], $row['current_version'] ) )->prioritized();
+                $topPriorityLanguage = reset( $shown );
+            }
+            else
+                $topPriorityLanguage = eZContentLanguage::topPriorityLanguageByMask( $row['language_mask'] );
             if ( $topPriorityLanguage )
             {
                $this->CurrentLanguage = $topPriorityLanguage->attribute( 'locale' );
@@ -617,7 +627,8 @@ class eZContentObject extends eZPersistentObject
         $objectID =(int) $this->attribute( 'id' );
         $versionNum =(int) $versionNum;
 
-        $languageID =(int) eZContentLanguage::idByLocale( $languageCode );
+        // 0 for a language without a bit: the name is found by its code
+        $languageID = eZContentLanguage::maskByLocale( $languageCode );
 
         $objectName = $db->databaseName() === 'mongo' ? $objectName : $db->escapeString( $objectName );
 
@@ -1465,7 +1476,7 @@ class eZContentObject extends eZPersistentObject
              JOIN ezcontentobject_name con ON co.id = con.contentobject_id AND co.current_version = con.content_version
              WHERE " .
                 $db->generateSQLINStatement( $nodeID, 'cot.node_id', false, true, 'int' ) . " AND " .
-                eZContentLanguage::sqlFilter( 'con', 'co' )
+                eZContentLanguage::sqlFilter( 'con', 'co', 'language_id', 'language_mask', false, expExtraLanguageFilter::NAME )
         );
 
         if ( $resArray === false || empty( $resArray ) )
@@ -1842,6 +1853,14 @@ class eZContentObject extends eZPersistentObject
             {
                 $conditions['initial_language_id'] = $parameters['conditions']['initial_language_id'];
             }
+            $madeFor = isset( $conditions['initial_language_id'] ) ? expContentTranslation::versionsMadeFor( $this->ID, $conditions['initial_language_id'] ) : null;
+            if ( $madeFor !== null )
+            {
+                if ( !$madeFor )
+                    return array();
+                unset( $conditions['initial_language_id'] );
+                $conditions['version'] = array( $madeFor );
+            }
         }
         $sort = isset( $parameters['sort'] ) ? $parameters['sort'] : null;
         $limit = isset( $parameters['limit'] ) ? $parameters['limit'] : null;
@@ -2179,9 +2198,16 @@ class eZContentObject extends eZPersistentObject
 
                 if ( $languageCode )
                 {
-                    $clonedVersion->setAttribute( 'initial_language_id', eZContentLanguage::idByLocale( $languageCode ) );
+                    $language = eZContentLanguage::fetchByLocale( $languageCode );
+                    $isExtra = $language && $language->isExtra();
+                    // A draft of a language without a bit has the main language of the object there, and is_edited in its row
+                    $clonedVersion->setAttribute( 'initial_language_id', $isExtra ? (int)$this->attribute( 'initial_language_id' ) : eZContentLanguage::idByLocale( $languageCode ) );
                     $clonedVersion->updateLanguageMask();
+                    if ( $isExtra )
+                        expContentTranslation::store( $clonedVersion->attribute( 'contentobject_id' ), $newVersionNumber, $clonedVersion->languageSet()->extraIDs(), $language->attribute( 'id' ) );
                 }
+                else
+                    expContentTranslation::copy( $version->attribute( 'contentobject_id' ), $currentVersionNumber, $clonedVersion->attribute( 'contentobject_id' ), $newVersionNumber );
 
             }
             catch ( Throwable $e )
@@ -2222,6 +2248,7 @@ class eZContentObject extends eZPersistentObject
             $languageCode = eZContentObject::defaultLanguage();
         }
 
+        eZContentLanguage::requireMainLanguage( $languageCode );
         $languageID = eZContentLanguage::idByLocale( $languageCode );
 
         $row = array(
@@ -2518,6 +2545,8 @@ class eZContentObject extends eZPersistentObject
 
                 $db->query( "DELETE FROM ezcontentobject_attribute
              WHERE contentobject_id='$delID'" );
+
+                expContentTranslation::removeObject( $delID );
 
                 $db->query( "DELETE FROM ezcontentobject_version
              WHERE contentobject_id='$delID'" );
@@ -6004,7 +6033,8 @@ class eZContentObject extends eZPersistentObject
                             }
                             // Fetch limit mask for limitation list
                             $limitMask = eZContentLanguage::maskByLocale( $limitationArray[$key] );
-                            if ( ( $languageMask & $limitMask ) != 0 )
+                            $extraAccess = eZContentLanguage::extraIDs() ? expExtraLanguage::isAllowedBy( $language, $limitationArray[$key] ) : null;
+                            if ( $extraAccess !== null ? $extraAccess : ( $languageMask & $limitMask ) != 0 )
                             {
                                 $access = 'allowed';
                             }
@@ -6633,11 +6663,11 @@ class eZContentObject extends eZPersistentObject
         } elseif ( $fetchAll )
         {
             // If $asObject is true we fetch all fields in class
-            $fields = $asObject ? "cc.*, $classNameFilter[nameField]" : "cc.id, $classNameFilter[nameField]";
+            $fields = $asObject ? "cc.*, $classNameFilter[selectField]" : "cc.id, $classNameFilter[selectField]";
             $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                      "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                      "WHERE cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . " $filterSQL AND $classNameFilter[where] " .
-                                     "ORDER BY $classNameFilter[nameField] ASC" );
+                                     "ORDER BY $classNameFilter[orderBy] ASC" );
             $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         }
         else
@@ -6650,12 +6680,12 @@ class eZContentObject extends eZPersistentObject
 
             $classIDCondition = $db->generateSQLINStatement( $classIDArray, 'cc.id' );
             // If $asObject is true we fetch all fields in class
-            $fields = $asObject ? "cc.*, $classNameFilter[nameField]" : "cc.id, $classNameFilter[nameField]";
+            $fields = $asObject ? "cc.*, $classNameFilter[selectField]" : "cc.id, $classNameFilter[selectField]";
             $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                      "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                      "WHERE $classIDCondition AND" .
                                      "      cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . " $filterSQL AND $classNameFilter[where] " .
-                                     "ORDER BY $classNameFilter[nameField] ASC" );
+                                     "ORDER BY $classNameFilter[orderBy] ASC" );
             $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         }
 
@@ -7082,7 +7112,22 @@ class eZContentObject extends eZPersistentObject
      */
     function availableLanguagesJsArray()
     {
-        return eZContentLanguage::jsArrayByMask( $this->LanguageMask );
+        if ( !eZContentLanguage::extraIDs() )
+            return eZContentLanguage::jsArrayByMask( $this->LanguageMask );
+        $list = array();
+        foreach ( $this->languages() as $language )
+            $list[] = array( 'locale' => $language->attribute( 'locale' ), 'name' => $language->attribute( 'name' ) );
+        return $list ? json_encode( $list ) : false;
+    }
+
+    /**
+     * The languages of the current version, those of the mask and those without a bit.
+     *
+     * @return expContentLanguageSet
+     */
+    function languageSet()
+    {
+        return expContentLanguageSet::fromMask( $this->LanguageMask, isset( $this->ID, $this->CurrentVersion ) ? expContentTranslation::ids( $this->ID, $this->CurrentVersion ) : array() );
     }
 
     /**
@@ -7090,9 +7135,7 @@ class eZContentObject extends eZPersistentObject
      */
     function languages()
     {
-        return isset( $this->LanguageMask ) ?
-            eZContentLanguage::prioritizedLanguagesByMask( $this->LanguageMask ) :
-            array();
+        return isset( $this->LanguageMask ) ? $this->languageSet()->prioritized() : array();
     }
 
     /**
@@ -7100,7 +7143,7 @@ class eZContentObject extends eZPersistentObject
      */
     function allLanguages()
     {
-        $languages = isset( $this->LanguageMask ) ? eZContentLanguage::languagesByMask( $this->LanguageMask ) : array();
+        $languages = isset( $this->LanguageMask ) ? $this->languageSet()->languages() : array();
         return $languages;
     }
 
@@ -7112,7 +7155,8 @@ class eZContentObject extends eZPersistentObject
         if ( ! isset( $GLOBALS['eZContentObjectDefaultLanguage'] ) )
         {
             $defaultLanguage = false;
-            $language = eZContentLanguage::topPriorityLanguage();
+            // Content is created in a language with a bit, and translated into the others
+            $language = eZContentLanguage::topPriorityMainLanguage();
             if ( $language )
             {
                 $defaultLanguage = $language->attribute( 'locale' );
@@ -7131,6 +7175,8 @@ class eZContentObject extends eZPersistentObject
                         $existingLanguage = false;
                         foreach ( eZContentLanguage::fetchList() as $language )
                         {
+                            if ( $language->isExtra() )
+                                continue;
                             if ( !$existingLanguage || (int)$language->attribute( 'id' ) < (int)$existingLanguage->attribute( 'id' ) )
                             {
                                 $existingLanguage = $language;
@@ -7363,21 +7409,41 @@ class eZContentObject extends eZPersistentObject
             return $retValue;
         }
         // Figure out initial language
+        // A language without a bit here cannot be the main one
+        $mainLanguages = array();
+        foreach ( $importedLanguages as $importedLanguage )
+        {
+            $language = eZContentLanguage::fetchByLocale( $importedLanguage );
+            if ( !$language || !$language->isExtra() )
+                $mainLanguages[] = $importedLanguage;
+        }
         if ( !$initialLanguage ||
-             !in_array( $initialLanguage, $importedLanguages ) )
+             !in_array( $initialLanguage, $mainLanguages ) )
         {
             $initialLanguage = false;
             foreach ( eZContentLanguage::prioritizedLanguages() as $language )
             {
-                if ( in_array( $language->attribute( 'locale' ), $importedLanguages ) )
+                if ( in_array( $language->attribute( 'locale' ), $mainLanguages ) )
                 {
                     $initialLanguage = $language->attribute( 'locale' );
                     break;
                 }
             }
         }
+        // An object that exists can get these translations, a new one would have nothing in its main language
+        $noMainLanguage = !$importedLanguages || $mainLanguages ? null :
+            array( 'error_code' => self::PACKAGE_ERROR_NO_MAIN_LANGUAGE,
+                   'element_id' => $remoteID,
+                   'description' => "Can't install object '$name': the package has it only in " . implode( ', ', $importedLanguages ) . '. ' .
+                                    'On this site these are languages beyond the ' . eZContentLanguage::maxCount() . ' that can be the main language of an object.' );
         if ( !$contentObject )
         {
+            if ( $noMainLanguage )
+            {
+                $options['error'] = $noMainLanguage;
+                $retValue = false;
+                return $retValue;
+            }
             $firstVersion = true;
             $contentObject = $contentClass->instantiateIn( $initialLanguage, $ownerID, $sectionID );
         }
@@ -7389,6 +7455,13 @@ class eZContentObject extends eZPersistentObject
             $choosenAction = $asDrafts ? self::PACKAGE_UPDATE :
                              eZPackageHandler::errorChoosenAction( self::PACKAGE_ERROR_EXISTS,
                                                                    $options, $description, $handlerType, false );
+
+            if ( $noMainLanguage && in_array( $choosenAction, array( self::PACKAGE_REPLACE, self::PACKAGE_NEW ) ) )
+            {
+                $options['error'] = $noMainLanguage;
+                $retValue = false;
+                return $retValue;
+            }
 
             switch( $choosenAction )
             {
@@ -8090,7 +8163,7 @@ class eZContentObject extends eZPersistentObject
         }
 
         $id = (int) $language->attribute( 'id' );
-        if ( !( (int) $this->attribute( 'language_mask' ) & $id ) )
+        if ( !$this->languageSet()->has( $language ) )
         {
             return false;
         }
@@ -8123,7 +8196,7 @@ class eZContentObject extends eZPersistentObject
 
         // change language_mask of the object
         $languageMask = (int) $this->attribute( 'language_mask' );
-        $languageMask = (int) $languageMask & ~ (int) $languageID;
+        $languageMask = (int) $languageMask & ~ $language->mask();
         $this->setAttribute( 'language_mask', $languageMask );
 
         $db = eZDB::instance();
@@ -8144,6 +8217,8 @@ class eZContentObject extends eZPersistentObject
                     $currentVersion->setAttribute( 'initial_language_id', $objectInitialLanguageID );
                     $currentVersion->store();
                 }
+                if ( $language->isExtra() )
+                    expContentTranslation::store( $objectID, $currentVersion->attribute( 'version' ), $currentVersion->languageSet()->without( $language )->extraIDs() );
 
                 // Remove all versions which had the language as its initial ID. Because of previous checks, it is sure we will not remove the published version.
                 $versionsToRemove = $this->versions( true, array( 'conditions' => array( 'initial_language_id' => $languageID ) ) );
@@ -8152,12 +8227,19 @@ class eZContentObject extends eZPersistentObject
                     $version->removeThis();
                 }
 
+                // Left are the drafts for extra languages, made while this was the main language: theirs is the one of the object
+                if ( !$language->isExtra() && eZContentLanguage::extraIDs() )
+                    $db->query( "UPDATE ezcontentobject_version SET initial_language_id = " . (int)$objectInitialLanguageID . "
+                                 WHERE contentobject_id = " . (int)$objectID . " AND initial_language_id = " . (int)$languageID );
+
                 $altLanguageID = $languageID++;
 
                 // Remove all attributes in the language
+                // A language without a bit has language_id 0 in these tables, and is found by its code
+                $locale = $db->escapeString( $language->attribute( 'locale' ) );
                 $attributes = $db->arrayQuery( "SELECT * FROM ezcontentobject_attribute
                                         WHERE contentobject_id='$objectID'
-                                          AND ( language_id='$languageID' OR language_id='$altLanguageID' )" );
+                                          AND " . ( $language->isExtra() ? "language_code='$locale'" : "( language_id='$languageID' OR language_id='$altLanguageID' )" ) );
                 foreach ( $attributes as $attribute )
                 {
                     $attributeObject = new eZContentObjectAttribute( $attribute );
@@ -8168,12 +8250,14 @@ class eZContentObject extends eZPersistentObject
                 // Remove all names in the language
                 $db->query( "DELETE FROM ezcontentobject_name
                      WHERE contentobject_id='$objectID'
-                       AND ( language_id='$languageID' OR language_id='$altLanguageID' )" );
+                       AND " . ( $language->isExtra() ? "content_translation='$locale'" : "( language_id='$languageID' OR language_id='$altLanguageID' )" ) );
 
                 // Update masks of the objects
                 $mask = eZContentLanguage::maskForRealLanguages() - (int) $languageID;
 
-                if ( $db->databaseName() == 'oracle' )
+                if ( $language->isExtra() )
+                    expContentTranslation::removeLanguage( $objectID, $language->attribute( 'id' ) );
+                else if ( $db->databaseName() == 'oracle' )
                 {
                     $db->query( "UPDATE ezcontentobject_version SET language_mask = bitand( language_mask, $mask )
                          WHERE contentobject_id='$objectID'" );
@@ -8195,6 +8279,11 @@ class eZContentObject extends eZPersistentObject
 
                 foreach ( $nodes as $node )
                 {
+                    if ( $language->isExtra() )
+                    {
+                        expExtraLanguageURLAlias::removeAction( 'eznode:' . $node->attribute( 'node_id' ), (int)$language->attribute( 'id' ) );
+                        continue;
+                    }
                     $parent = null;
                     $textMD5 = null;
 
@@ -8251,6 +8340,12 @@ class eZContentObject extends eZPersistentObject
      */
     function setAlwaysAvailableLanguageID( $languageID, $version = false )
     {
+        // Always available is the main language, which has a bit
+        if ( expExtraLanguage::isExtraID( $languageID ) )
+        {
+            eZDebug::writeError( "Language $languageID cannot be the always available one", __METHOD__ );
+            return;
+        }
         $db = eZDB::instance();
         $db->begin();
         try

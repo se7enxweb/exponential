@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count mál</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Fleiri mál kunnu leggjast afturat uttan eitt av hesum plássum; tá einki pláss er leyst, hendir tað av sær sjálvum.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Pláss</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Leggja tað afturat uttan eitt av teimum %max plássunum</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Innihald, flokkar, lutarstøður og frámerki kunnu umsetast til hetta málið eins og til onnur mál, men tað er ongantíð høvuðsmál teirra. Hetta kann ikki broytast seinni.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) varð ikki tikið burtur: %objects lutir og %classes flokkar hava enn eina umseting í tí.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Leys pláss av %max; %extra mál hava einki pláss</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ongantíð sum høvuðsmál</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>uttan pláss</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kann ikki takast burtur: kladdur, gamlar útgávur, lutarstøður, adressur ella frámerki brúka tað enn.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Fleiri enn %max mál</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Tendrað</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Verður tendrað</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Sløkt</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ókent</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Mál kunnu leggjast afturat uttan eitt av teimum %max plássunum. Innihald verður umsett til tey og víst á teimum eins og á øðrum málum, men tey kunnu ikki vera høvuðsmálið hjá einum luti ella einum flokki. Mál við plássi verða verandi, sum tey eru.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Tann Platform, sum er á hesum dátugrunninum, hevur enn gamla svarið í skjótgoymslu síni og noktar at goyma ímeðan. Tøm skjótgoymsluna í mappu hennara og vátta tað síðan her:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Hetta forðar fyri, at tað kann tendrast:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Viðbótir og stillingar, sum sjálvar lesa tey %max plássini, virka framvegis og síggja ikki hini málini. Hetta boðið listar tær:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Tað kann sløkkjast, tá hesi %count málini eru tikin burtur.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Tendra</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Skjótgoymslan hjá Platform er tømd</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Sløkk</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Einki mál varð lagt afturat: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) varð ikki tikið burtur: kladdur, gamlar útgávur, lutarstøður, adressur ella frámerki brúka tað enn.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Mál út um tey %max plássini eru sløkt.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Mál út um tey %max plássini eru tendrað.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Eitt stig er eftir: tøm skjótgoymsluna hjá Platform og vátta tað síðan niðanfyri.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Einki varð broytt: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Hvussu dagfestingar, tøl og peningur verða skrivað á tí, úr share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, uttan pláss</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kann ikki takast burtur: einki útgivið innihald og eingin flokkur er á hesum málinum, men kladdur, gamlar útgávur, lutarstøður, adressur ella frámerki brúka tað enn. Tak fyrst hesar umsetingar burtur.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Navn á %language_name: innskriving er kravd</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: hetta málið kann ikki vera høvuðsmálið, vel eitt annað í staðin</translation>
     </message>
 </context>
 <context>

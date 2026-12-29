@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Языков: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Языки сверх этого числа можно добавлять без такого места; когда свободных мест нет, это происходит автоматически.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Место</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Добавить без одного из %max мест</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Содержимое, классы, состояния объектов и теги можно переводить на него, как и на любой другой язык, но он никогда не бывает их основным языком. Позже это изменить нельзя.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) не удален: перевод на него есть у объектов (%objects) и классов (%classes).</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Свободных мест из %max; языков без места: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>никогда не основной язык</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>без места</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Удалить нельзя: его еще используют черновики, старые версии, состояния объектов, адреса или теги.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Больше %max языков</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Включается</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Выключено</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Неизвестно</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Языки можно добавлять без одного из %max мест. Содержимое переводится на них и показывается на них, как и на любом другом языке, но они не могут быть основным языком объекта или класса. Языки, у которых есть место, остаются без изменений.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform в этой базе данных еще хранит в своем кэше старый ответ и до его очистки отказывается сохранять. Очистите ее кэш в ее каталоге, затем подтвердите это здесь:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Включению препятствует следующее:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Расширения и настройки, которые сами читают %max мест, продолжают работать и не видят остальных языков. Их список выводит эта команда:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Это можно будет выключить, когда будут удалены эти языки (%count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Включить</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Кэш Platform очищен</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Выключить</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Язык не добавлен: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Язык %name (%locale) не удален: его еще используют черновики, старые версии, состояния объектов, адреса или теги.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Языки сверх %max мест выключены.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Языки сверх %max мест включены.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Остался один шаг: очистите кэш Platform, затем подтвердите это ниже.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ничего не изменено: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Как на нем записываются даты, числа и денежные суммы (из share/locale)</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, без места</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Язык %name удалить нельзя: на нем нет ни опубликованного содержимого, ни классов, но его еще используют черновики, старые версии, состояния объектов, адреса или теги. Сначала удалите эти переводы.</translation>
     </message>
 </context>
 <context>
@@ -58812,6 +58928,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Название на языке %language_name: обязательное поле</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: этот язык не может быть основным, выберите для этого другой</translation>
     </message>
 </context>
 <context>

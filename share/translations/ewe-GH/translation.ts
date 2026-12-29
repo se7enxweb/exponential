@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Gbe %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Woate ŋu atsɔ gbe siwo wu ema kpe ɖe eŋu teƒe siawo dometɔ aɖeke manɔmee; ne teƒe aɖeke megasusɔ o la, esia dzɔna le eɖokui si.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Teƒe</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Tsɔe kpe ɖe eŋu teƒe %max dometɔ aɖeke manɔmee</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Woate ŋu aɖe emenuwo, hatsotsowo, nu ƒe nɔnɔmewo kple dzesiwo gɔme ɖe eme abe gbe bubu ɖesiaɖe ene, gake menyea woƒe gbe vevitɔ gbeɖe o. Womate ŋu atrɔ esia emegbe o.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Womeɖe %name (%locale) ɖa o: nu %objects kple hatsotso %classes xɔ gbegɔmeɖeɖe le eme haɖe.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Teƒe siwo susɔ le %max me; gbe %extra mekpɔ teƒe o</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>menyea gbe vevitɔ gbeɖe o</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>teƒe mele esi o</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Womate ŋu aɖee ɖa o: ŋɔŋlɔ gbãtɔwo, ʋɛsiɔn xoxowo, nu ƒe nɔnɔmewo, adrɛswo alo dzesiwo gale ezãm.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Gbe siwo wu %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Wona wòwɔ dɔ</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Wole nanam be wòawɔ dɔ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wotɔ te</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Menya o</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Woate ŋu atsɔ gbewo akpe ɖe eŋu teƒe %max dometɔ aɖeke manɔmee. Woɖea emenuwo gɔme ɖe wo me eye woɖea wo fiana le wo me abe le gbe bubu ɖesiaɖe me ene, gake womate ŋu anye nu alo hatsotso ƒe gbe vevitɔ o. Gbe siwo si teƒe le la nɔa anyi abe ale si wole ene.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Ŋuɖoɖo xoxoa gale Platform si le nyatakakadzraɖoƒe sia dzi ƒe kase me, eye wògbea nudzadzraɖo fifia. Ŋlɔ eƒe kase ɖa le eƒe faɛldzraɖoƒe, ekema nàɖo kpe edzi le afisia:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Nu siawo xe mɔ na dɔwɔwɔ ƒe gɔmedzedze:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Tsɔtsɔkpe kple ɖoɖo siwo xlẽa teƒe %max la le wo ɖokui si la yia edzi le dɔ wɔm, eye womekpɔa gbe bubuawo o. Sedede sia ɖea wo fiana:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Woate ŋu atɔ te ne woɖe gbe %count siawo ɖa.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Na wòawɔ dɔ</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Woŋlɔ Platform la ƒe kase ɖa</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Tɔ te</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Wometsɔ gbe aɖeke kpe ɖe eŋu o: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Womeɖe %name (%locale) ɖa o: ŋɔŋlɔ gbãtɔwo, ʋɛsiɔn xoxowo, nu ƒe nɔnɔmewo, adrɛswo alo dzesiwo gale ezãm.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Wotɔ te gbe siwo wu teƒe %max la.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Wona gbe siwo wu teƒe %max la le dɔ wɔm.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Afɔɖeɖe ɖeka susɔ: ŋlɔ Platform la ƒe kase ɖa, ekema nàɖo kpe edzi le ete.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Wometrɔ naneke o: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Alesi woŋlɔa ŋkeke, xexlẽmewo kple gawo le eme, tso share/locale me</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, teƒe mele esi o</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Womate ŋu aɖe %name ɖa o: emenu aɖeke si woɖe ɖe dutoƒo alo hatsotso aɖeke mele eme o, gake ŋɔŋlɔ gbãtɔwo, ʋɛsiɔn xoxowo, nu ƒe nɔnɔmewo, adrɛswo alo dzesiwo gale ezãm. Ɖe gbegɔmeɖeɖe mawo ɖa gbã.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Ŋkɔ le %language_name me: hiã be nàŋlɔ nane</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: gbe sia mate ŋu anye gbe vevitɔ o, tia bubu nɛ</translation>
     </message>
 </context>
 <context>

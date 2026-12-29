@@ -6849,6 +6849,22 @@
         <source>%count languages</source>
         <translation>%count Sprachen</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Weitere Sprachen können ohne einen dieser Plätze hinzugefügt werden; ist keiner frei, geschieht das von selbst.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Platz</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ohne einen der %max Plätze hinzufügen</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Inhalte, Klassen, Objektzustände und Schlagwörter können wie in jede andere Sprache übersetzt werden, sie ist aber nie deren Hauptsprache. Das lässt sich später nicht ändern.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -7204,6 +7220,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) wurde nicht entfernt: %objects Objekte und %classes Klassen haben noch eine Übersetzung darin.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Freie Plätze von %max; %extra Sprachen haben keinen</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nie als Hauptsprache</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ohne Platz</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kann nicht entfernt werden: Entwürfe, alte Versionen, Objektzustände, Adressen oder Schlagwörter verwenden sie noch.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Mehr als %max Sprachen</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Eingeschaltet</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Wird eingeschaltet</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ausgeschaltet</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Unbekannt</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Sprachen können ohne einen der %max Plätze hinzugefügt werden. Inhalte werden wie in jede andere Sprache übersetzt und darin angezeigt, sie können aber nicht die Hauptsprache eines Objekts oder einer Klasse sein. Sprachen mit einem Platz bleiben, wie sie sind.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Die Platform an dieser Datenbank hat noch die alte Antwort in ihrem Cache und speichert solange nichts. Leeren Sie ihren Cache in ihrem Verzeichnis und bestätigen Sie es dann hier:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Das spricht gegen das Einschalten:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Extensions und Einstellungen, die die %max Plätze selbst lesen, arbeiten weiter und sehen die anderen Sprachen nicht. Dieser Befehl listet sie auf:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Es lässt sich ausschalten, sobald diese %count Sprachen entfernt sind.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Einschalten</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Der Cache der Platform ist geleert</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Ausschalten</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Es wurde keine Sprache hinzugefügt: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) wurde nicht entfernt: Entwürfe, alte Versionen, Objektzustände, Adressen oder Schlagwörter verwenden diese Sprache noch.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Sprachen über die %max Plätze hinaus sind ausgeschaltet.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Sprachen über die %max Plätze hinaus sind eingeschaltet.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Ein Schritt fehlt noch: Leeren Sie den Cache der Platform und bestätigen Sie es dann unten.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Es wurde nichts geändert: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -7546,6 +7654,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Wie Datum, Zahlen und Geldbeträge darin geschrieben werden, aus share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ohne Platz</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kann nicht entfernt werden: Kein veröffentlichter Inhalt und keine Klasse verwendet diese Sprache, aber Entwürfe, alte Versionen, Objektzustände, Adressen oder Schlagwörter verwenden sie noch. Entfernen Sie zuerst diese Übersetzungen.</translation>
     </message>
 </context>
 <context>
@@ -68931,6 +69047,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>Identifier: identifiers starting with &quot;ez&quot; are reserved.</source>
         <translation>Bezeichner: Bezeichner, die mit &quot;ez&quot; anfangen, sind reserviert und dürfen nicht verwendet werden.</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: Diese Sprache kann nicht die Hauptsprache sein, wählen Sie dafür eine andere</translation>
     </message>
 </context>
 <context>

@@ -315,7 +315,7 @@ class expMigrationStepUrlAlias extends expMigrationStepTypeBase implements expMi
         {
             if ( $step['mode'] === 'create' )
                 throw new RuntimeException( "the address $full is there already (mode ensure keeps it)" );
-            if ( (int)$existing->attribute( 'lang_mask' ) & (int)$language->attribute( 'id' ) || (int)$existing->attribute( 'lang_mask' ) & 1 )
+            if ( self::isAt( $existing, $language ) || (int)$existing->attribute( 'lang_mask' ) & 1 )
                 return self::result( array( "the address $full leads to " . $target['action'] . ' already' ),
                                      self::aliasValues( $full, $target ) + array( 'removed' => 0, 'created' => false, 'changed' => false ) );
         }
@@ -375,7 +375,7 @@ class expMigrationStepUrlAlias extends expMigrationStepTypeBase implements expMi
             $languages[] = eZContentLanguage::fetchByLocale( expMigrationStepContentBase::localeOf( $step['language'] ) );
         else
             foreach ( eZContentLanguage::fetchList() as $language )
-                if ( (int)$element->attribute( 'lang_mask' ) & (int)$language->attribute( 'id' ) )
+                if ( self::isAt( $element, $language ) )
                     $languages[] = $language;
         $db = eZDB::instance();
         $db->begin();
@@ -436,7 +436,7 @@ class expMigrationStepUrlAlias extends expMigrationStepTypeBase implements expMi
         {
             $md5 = md5( eZURLAliasML::strtolower( (string)$alias->attribute( 'text' ) ) );
             $key = (int)$alias->attribute( 'parent' ) . '/' . $md5;
-            $entries[$key . '/' . (int)$alias->attribute( 'lang_mask' )] = array( (int)$alias->attribute( 'parent' ), $md5, $alias->attribute( 'language_object' ) );
+            $entries[$key . '/' . (int)$alias->attribute( 'lang_mask' ) . '/' . $alias->LanguageID] = array( (int)$alias->attribute( 'parent' ), $md5, $alias->attribute( 'language_object' ) );
             $addresses[$key] = true;
         }
         $db = eZDB::instance();
@@ -522,6 +522,23 @@ class expMigrationStepUrlAlias extends expMigrationStepTypeBase implements expMi
     }
 
     // ---- helpers ------------------------------------------------------------------------------------------------
+
+    /**
+     * Whether the place of an element leads to the same in a language.
+     *
+     * @param eZURLAliasML $element
+     * @param eZContentLanguage $language
+     * @return bool
+     */
+    protected static function isAt( $element, $language )
+    {
+        if ( $element->isInLanguage( $language ) )
+            return true;
+        foreach ( $language->isExtra() ? expExtraLanguageURLAlias::at( (int)$element->attribute( 'parent' ), (string)$element->attribute( 'text' ) ) : array() as $row )
+            if ( (int)$row['language_id'] === (int)$language->attribute( 'id' ) && $row['action'] === (string)$element->attribute( 'action' ) )
+                return true;
+        return false;
+    }
 
     /**
      * The element an address leads to, or null (nop: placeholders are no address): its whole row (fetchByPath() reads

@@ -328,6 +328,10 @@ class expUrlMapImporter
     {
         $db = $this->db();
         $before = expUrlMapKernelEnvironment::aliasPathRows( $w['path'], $db );
+        // what it replaces in the languages without a bit
+        $extra = expUrlMapKernelEnvironment::extraRowsAt( $w['path'] );
+        foreach ( $extra as $row )
+            expExtraLanguageURLAlias::removeEntry( $row['parent'], $row['text_md5'], $row['language_id'] );
         $last = end( $before );
         // an alias being replaced becomes a placeholder first: storePath() reuses it, its children stay
         if ( $last && $last['row'] !== null && (string)$last['row']['action'] !== 'nop:' && count( $before ) === count( expUrlMapKernelEnvironment::aliasElements( $w['path'] ) ) )
@@ -348,6 +352,13 @@ class expUrlMapImporter
                 continue;
             $changes[] = array( 'table' => 'ezurlalias_ml', 'key' => $element['key'], 'before' => $old, 'after' => $element['row'] );
         }
+        foreach ( array_keys( $extra + expUrlMapKernelEnvironment::extraRowsAt( $w['path'] ) ) as $key )
+        {
+            $old = isset( $extra[$key] ) ? $extra[$key] : null;
+            $new = expUrlMapKernelEnvironment::extraRowOfKey( $key );
+            if ( !self::sameRow( $old, $new ) )
+                $changes[] = array( 'table' => expExtraLanguageURLAlias::TABLE, 'key' => $key, 'before' => $old, 'after' => $new );
+        }
         return $changes;
     }
 
@@ -365,6 +376,8 @@ class expUrlMapImporter
             case 'ezurlalias_ml':
                 list( $parent, $md5 ) = explode( ':', $key, 2 ) + array( 1 => '' );
                 return expUrlMapKernelEnvironment::aliasRow( (int)$parent, $md5, $this->db() );
+            case expExtraLanguageURLAlias::TABLE:
+                return expUrlMapKernelEnvironment::extraRowOfKey( $key );
             case 'ezurlwildcard':
                 $wildcard = eZURLWildcard::fetch( (int)$key );
                 return $wildcard ? self::wildcardRow( $wildcard ) : null;
@@ -392,6 +405,17 @@ class expUrlMapImporter
                 $db->query( 'DELETE FROM ezurlalias_ml WHERE parent = ' . (int)$parent . " AND text_md5 = '" . $db->escapeString( $md5 ) . "'" );
                 if ( $row !== null )
                     $db->query( self::insertSql( $db, 'ezurlalias_ml', $row, array( 'id', 'parent', 'lang_mask', 'link', 'is_alias', 'is_original', 'alias_redirects' ) ) );
+                break;
+            case expExtraLanguageURLAlias::TABLE:
+                $now = expUrlMapKernelEnvironment::extraRowOfKey( $key );
+                if ( $now !== null )
+                    expExtraLanguageURLAlias::removeEntry( $now['parent'], $now['text_md5'], $now['language_id'] );
+                // not for a language that was removed since
+                if ( $row !== null && eZContentLanguage::fetch( (int)$row['language_id'] ) )
+                {
+                    $alias = new expExtraLanguageURLAlias( $row );
+                    $alias->store();
+                }
                 break;
             case 'ezurlwildcard':
                 eZURLWildcard::removeByIDs( array( (int)$key ) );

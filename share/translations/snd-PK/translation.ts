@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ٻوليون</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>انهن کان وڌيڪ ٻوليون انهن مان ڪنهن جاءِ کان سواءِ شامل ڪري سگهجن ٿيون؛ جڏهن ڪا جاءِ خالي نه هجي ته ائين پاڻمرادو ٿئي ٿو.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>جاءِ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ان کي %max جاين مان ڪنهن جاءِ کان سواءِ شامل ڪريو</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>مواد، ڪلاسن، شين جي حالتن ۽ ٽيگن جو ترجمو ڪنهن به ٻي ٻوليءَ وانگر هن ۾ ڪري سگهجي ٿو، پر هيءَ ڪڏهن به انهن جي مکيه ٻولي نه هوندي آهي. اهو بعد ۾ تبديل نٿو ڪري سگهجي.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) نه هٽائي وئي: %objects شين ۽ %classes ڪلاسن جو ان ۾ اڃا ترجمو موجود آهي.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max مان باقي جايون؛ %extra ٻولين وٽ ڪا جاءِ ناهي</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ڪڏهن به مکيه ٻولي طور نه</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>جاءِ کان سواءِ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>هٽائي نٿي سگهجي: مسودا، پراڻا ورزن، شين جون حالتون، پتا يا ٽيگ اڃا تائين ان کي استعمال ڪن ٿا.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max کان وڌيڪ ٻوليون</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>چالو ڪيل</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>چالو ڪيو پيو وڃي</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>بند ڪيل</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>اڻڄاتل</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ٻوليون %max جاين مان ڪنهن جاءِ کان سواءِ شامل ڪري سگهجن ٿيون. مواد جو انهن ۾ ترجمو ٿئي ٿو ۽ اهو انهن ۾ ڪنهن به ٻي ٻوليءَ وانگر ڏيکاريو وڃي ٿو، پر اهي ڪنهن شيءِ يا ڪلاس جي مکيه ٻولي نٿيون ٿي سگهن. جن ٻولين وٽ جاءِ آهي اهي جيئن آهن تيئن رهن ٿيون.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>هن ڊيٽابيس تي Platform جي ڪيش ۾ اڃا تائين پراڻو جواب آهي ۽ اهو ان دوران محفوظ ڪرڻ کان انڪار ڪري ٿو. ان جي ڊائريڪٽري ۾ ان جو ڪيش صاف ڪريو، پوءِ هتي ان جي تصديق ڪريو:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>چالو ڪرڻ ۾ هي رڪاوٽون آهن:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>جيڪي ايڪسٽينشنون ۽ سيٽنگون پاڻ %max جاين کي پڙهن ٿيون اهي ڪم ڪنديون رهن ٿيون ۽ ٻين ٻولين کي نٿيون ڏسن. هيءَ ڪمانڊ انهن جي فهرست ڏيکاري ٿي:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>جڏهن هي %count ٻوليون هٽايون وڃن ته ان کي بند ڪري سگهجي ٿو.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>چالو ڪريو</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform جو ڪيش صاف ڪيو ويو آهي</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>بند ڪريو</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ڪا ٻولي شامل نه ڪئي وئي: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) نه هٽائي وئي: مسودا، پراڻا ورزن، شين جون حالتون، پتا يا ٽيگ اڃا تائين ان کي استعمال ڪن ٿا.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max جاين کان وڌيڪ ٻوليون بند ڪيل آهن.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max جاين کان وڌيڪ ٻوليون چالو ڪيل آهن.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>هڪ قدم باقي آهي: Platform جو ڪيش صاف ڪريو، پوءِ هيٺ ان جي تصديق ڪريو.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ڪجهه به تبديل نه ڪيو ويو: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>ان ۾ تاريخون، انگ ۽ پئسا ڪيئن لکيا وڃن ٿا، share/locale مان</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>سڃاڻپ نمبر، جاءِ کان سواءِ</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name کي هٽائي نٿو سگهجي: ان ۾ ڪو به شايع ٿيل مواد ۽ ڪو به ڪلاس ناهي، پر مسودا، پراڻا ورزن، شين جون حالتون، پتا يا ٽيگ اڃا تائين ان کي استعمال ڪن ٿا. پهرين اهي ترجما هٽايو.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name ۾ نالو: ان پٽ گهربل آهي</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: هيءَ ٻولي مکيه ٻولي نٿي ٿي سگهي، ان لاءِ ٻي ٻولي چونڊيو</translation>
     </message>
 </context>
 <context>

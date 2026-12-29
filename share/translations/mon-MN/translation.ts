@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count хэл</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Эдгээрээс гадуурх хэлийг эдгээр байрны аль нэгийг эзлэхгүйгээр нэмж болно; сул байр үлдээгүй үед энэ нь өөрөө ингэж болно.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Байр</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Хэлийг %max байрны аль нэгийг эзлэхгүйгээр нэмэх</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Агуулга, анги, объектын төлөв, шошгыг бусад хэлний адил энэ хэл рүү орчуулж болно, гэхдээ энэ нь хэзээ ч тэдгээрийн үндсэн хэл болохгүй. Үүнийг дараа нь өөрчлөх боломжгүй.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) хасагдсангүй: %objects объект ба %classes ангид энэ хэлээр орчуулга одоо ч байна.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max байраас үлдсэн нь; %extra хэл байргүй</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>хэзээ ч үндсэн хэл болохгүй</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>байргүй</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Хасах боломжгүй: ноорог, хуучин хувилбар, объектын төлөв, хаяг эсвэл шошго үүнийг ашигласаар байна.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max хэлээс олон</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Асаасан</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Асааж байна</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Унтраасан</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Тодорхойгүй</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Хэлийг %max байрны аль нэгийг эзлэхгүйгээр нэмж болно. Агуулгыг бусад хэлний адил эдгээр хэл рүү орчуулж, эдгээр хэлээр харуулна, гэхдээ эдгээр нь объект эсвэл ангийн үндсэн хэл болж чадахгүй. Байртай хэлүүд хэвээр үлдэнэ.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Энэ өгөгдлийн сан дээрх Platform кэшдээ хуучин хариуг хадгалсаар байгаа тул одоохондоо хадгалахаас татгалзаж байна. Platform-ын директорт түүний кэшийг цэвэрлээд, дараа нь үүнийг энд баталгаажуулна уу:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Асаахад дараах зүйлс саад болж байна:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max байрыг өөрсдөө уншдаг өргөтгөл, тохиргоо хэвийн ажилласаар байх боловч бусад хэлийг харахгүй. Энэ тушаал тэдгээрийг жагсаана:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Энэ %count хэлийг хассаны дараа унтрааж болно.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Асаах</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform-ын кэшийг цэвэрлэсэн</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Унтраах</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Хэл нэмээгүй: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) хасагдаагүй: ноорог, хуучин хувилбар, объектын төлөв, хаяг эсвэл шошго үүнийг ашигласаар байна.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max байраас гадуурх хэлүүдийг унтраасан.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max байраас гадуурх хэлүүдийг асаасан.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Нэг алхам үлдлээ: Platform-ын кэшийг цэвэрлээд, дараа нь үүнийг доор баталгаажуулна уу.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Юу ч өөрчлөгдсөнгүй: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Огноо, тоо, мөнгийг энэ хэлээр хэрхэн бичдэг вэ (share/locale-аас)</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, байргүй</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name хэлийг хасах боломжгүй: энэ хэлээр нийтлэгдсэн агуулга ч, анги ч байхгүй, гэхдээ ноорог, хуучин хувилбар, объектын төлөв, хаяг эсвэл шошго үүнийг ашигласаар байна. Эхлээд тэдгээр орчуулгыг хасна уу.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name хэл дээрх нэр: оруулга шаардлагатай</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: энэ хэл үндсэн хэл болж чадахгүй, үндсэн хэлд өөр хэл сонгоно уу</translation>
     </message>
 </context>
 <context>

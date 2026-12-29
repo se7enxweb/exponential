@@ -2435,6 +2435,69 @@ CREATE TABLE IF NOT EXISTS exp_urlmap_batch_item (
 CREATE INDEX exp_urlmap_batch_item_batch ON exp_urlmap_batch_item ( batch_id, seq );
 
 
+CREATE TABLE IF NOT EXISTS exp_language (
+  disabled integer DEFAULT 0 NOT NULL,
+  id bigint DEFAULT 0 NOT NULL,
+  locale character varying(20) DEFAULT '' NOT NULL,
+  name character varying(255) DEFAULT '' NOT NULL,
+  PRIMARY KEY ( id ),
+  CONSTRAINT exp_language_locale UNIQUE ( locale )
+);
+
+CREATE TABLE IF NOT EXISTS exp_content_translation (
+  contentobject_id integer DEFAULT 0 NOT NULL,
+  is_edited integer DEFAULT 0 NOT NULL,
+  language_id bigint DEFAULT 0 NOT NULL,
+  "version" integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( contentobject_id, "version", language_id )
+);
+CREATE INDEX exp_content_translation_lang ON exp_content_translation ( language_id, contentobject_id );
+
+
+CREATE TABLE IF NOT EXISTS exp_class_translation (
+  contentclass_id integer DEFAULT 0 NOT NULL,
+  contentclass_version integer DEFAULT 0 NOT NULL,
+  language_id bigint DEFAULT 0 NOT NULL,
+  name character varying(255) DEFAULT '' NOT NULL,
+  PRIMARY KEY ( contentclass_id, contentclass_version, language_id )
+);
+CREATE INDEX exp_class_translation_lang ON exp_class_translation ( language_id );
+
+
+CREATE TABLE IF NOT EXISTS exp_state_translation (
+  description text,
+  language_id bigint DEFAULT 0 NOT NULL,
+  name character varying(45) DEFAULT '' NOT NULL,
+  owner_id integer DEFAULT 0 NOT NULL,
+  owner_type integer DEFAULT 0 NOT NULL,
+  PRIMARY KEY ( owner_type, owner_id, language_id )
+);
+CREATE INDEX exp_state_translation_lang ON exp_state_translation ( language_id );
+
+
+CREATE TABLE IF NOT EXISTS exp_urlalias (
+  "action" character varying(255) DEFAULT '' NOT NULL,
+  action_type character varying(32) DEFAULT '' NOT NULL,
+  alias_redirects integer DEFAULT 1 NOT NULL,
+  id integer DEFAULT 0 NOT NULL,
+  is_alias integer DEFAULT 0 NOT NULL,
+  is_original integer DEFAULT 0 NOT NULL,
+  language_id bigint DEFAULT 0 NOT NULL,
+  link integer DEFAULT 0 NOT NULL,
+  parent integer DEFAULT 0 NOT NULL,
+  text text NOT NULL,
+  text_md5 character varying(32) DEFAULT '' NOT NULL,
+  PRIMARY KEY ( parent, text_md5, language_id )
+);
+CREATE INDEX exp_urlalias_action ON exp_urlalias ( "action", is_original );
+
+CREATE INDEX exp_urlalias_id ON exp_urlalias ( id );
+
+CREATE INDEX exp_urlalias_lang ON exp_urlalias ( language_id );
+
+CREATE INDEX exp_urlalias_text ON exp_urlalias ( text, id, link );
+
+
 CREATE SEQUENCE exp_encryption_key_id_seq AS INTEGER START WITH 1;
 CREATE TABLE IF NOT EXISTS exp_encryption_key (
   algorithm character varying(48) DEFAULT '' NOT NULL,

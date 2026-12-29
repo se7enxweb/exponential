@@ -13068,6 +13068,365 @@ $schema = array (
       ),
     ),
   ),
+  'exp_language' =>
+  array (
+    'name' => 'exp_language',
+    'fields' =>
+    array (
+      'disabled' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'id' =>
+      array (
+        'length' => 20,
+        'type' => 'bigint',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'locale' =>
+      array (
+        'length' => 20,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'name' =>
+      array (
+        'length' => 255,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'id',
+        ),
+      ),
+      'exp_language_locale' =>
+      array (
+        'type' => 'unique',
+        'fields' =>
+        array (
+          0 => 'locale',
+        ),
+      ),
+    ),
+  ),
+  'exp_content_translation' =>
+  array (
+    'name' => 'exp_content_translation',
+    'fields' =>
+    array (
+      'contentobject_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'is_edited' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'language_id' =>
+      array (
+        'length' => 20,
+        'type' => 'bigint',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'version' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'contentobject_id',
+          1 => 'version',
+          2 => 'language_id',
+        ),
+      ),
+      'exp_content_translation_lang' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'language_id',
+          1 => 'contentobject_id',
+        ),
+      ),
+    ),
+  ),
+  'exp_class_translation' =>
+  array (
+    'name' => 'exp_class_translation',
+    'fields' =>
+    array (
+      'contentclass_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'contentclass_version' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'language_id' =>
+      array (
+        'length' => 20,
+        'type' => 'bigint',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'name' =>
+      array (
+        'length' => 255,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'contentclass_id',
+          1 => 'contentclass_version',
+          2 => 'language_id',
+        ),
+      ),
+      'exp_class_translation_lang' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'language_id',
+        ),
+      ),
+    ),
+  ),
+  'exp_state_translation' =>
+  array (
+    'name' => 'exp_state_translation',
+    'fields' =>
+    array (
+      'description' =>
+      array (
+        'type' => 'longtext',
+        'default' => false,
+      ),
+      'language_id' =>
+      array (
+        'length' => 20,
+        'type' => 'bigint',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'name' =>
+      array (
+        'length' => 45,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'owner_id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'owner_type' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'owner_type',
+          1 => 'owner_id',
+          2 => 'language_id',
+        ),
+      ),
+      'exp_state_translation_lang' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'language_id',
+        ),
+      ),
+    ),
+  ),
+  'exp_urlalias' =>
+  array (
+    'name' => 'exp_urlalias',
+    'fields' =>
+    array (
+      'action' =>
+      array (
+        'length' => 255,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'action_type' =>
+      array (
+        'length' => 32,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+      'alias_redirects' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 1,
+      ),
+      'id' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'is_alias' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'is_original' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'language_id' =>
+      array (
+        'length' => 20,
+        'type' => 'bigint',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'link' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'parent' =>
+      array (
+        'length' => 11,
+        'type' => 'int',
+        'not_null' => '1',
+        'default' => 0,
+      ),
+      'text' =>
+      array (
+        'type' => 'longtext',
+        'not_null' => '1',
+        'default' => false,
+      ),
+      'text_md5' =>
+      array (
+        'length' => 32,
+        'type' => 'varchar',
+        'not_null' => '1',
+        'default' => '',
+      ),
+    ),
+    'indexes' =>
+    array (
+      'PRIMARY' =>
+      array (
+        'type' => 'primary',
+        'fields' =>
+        array (
+          0 => 'parent',
+          1 => 'text_md5',
+          2 => 'language_id',
+        ),
+      ),
+      'exp_urlalias_action' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'action',
+          1 => 'is_original',
+        ),
+      ),
+      'exp_urlalias_id' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'id',
+        ),
+      ),
+      'exp_urlalias_lang' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'language_id',
+        ),
+      ),
+      'exp_urlalias_text' =>
+      array (
+        'type' => 'non-unique',
+        'fields' =>
+        array (
+          0 => 'text',
+          1 => 'id',
+          2 => 'link',
+        ),
+      ),
+    ),
+  ),
   'exp_encryption_key' =>
   array (
     'name' => 'exp_encryption_key',

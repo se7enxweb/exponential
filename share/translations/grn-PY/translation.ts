@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ñe'ẽ</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ikatu oñembojoapy ñe'ẽ ohasáva umívape, oguereko'ỹre peteĩ ko'ã tendágui; ndaipóri jave tenda nandi, upéva oiko ijeheguiete.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Tenda</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Embojoapy oguereko'ỹre peteĩ umi %max tendágui</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Tetepy, klase, mba'e reko ha techaukaha ikatu oñembohasa ko ñe'ẽme ambue ñe'ẽmeháicha, ha katu araka'eve ndaha'éi iñe'ẽ tenondegua. Kóva ndaikatúi oñemoambue upe rire.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) noñemboguéi: %objects mba'e ha %classes klase oguereko gueteri ñembohasa ipype.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Tenda hembýva %max-gui; %extra ñe'ẽ ndoguerekói tenda</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>araka'eve ndaha'éi ñe'ẽ tenondegua</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>tenda'ỹre</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ndaikatúi oñembogue: jehaipyrã, peteĩchagua tuja, mba'e reko, kundaharape térã techaukaha oipuru gueteri.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Hetave %max ñe'ẽgui</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Oñembojuruja</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Oñembojuruja hína</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ojejoko</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ojekuaa'ỹva</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Ikatu oñembojoapy ñe'ẽ oguereko'ỹre peteĩ umi %max tendágui. Tetepy oñembohasa ha ojehechauka umívape oimeraẽ ambue ñe'ẽmeháicha, ha katu ndaikatúi ha'e peteĩ mba'e térã klase ñe'ẽ tenondegua. Umi ñe'ẽ orekóva tenda opyta oĩháicha.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform oĩva ko mba'ekuaarendápe oguereko gueteri mbohovái tuja ikachímepe, ha upe aja ndoñongatuséi. Emopotĩ ikachíme iñongatuhápe, upéi emoneĩ ko'ápe:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Kóva ojoko ñembojuruja:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Jepysokue ha ñemboheko omoñe'ẽva ijehegui umi %max tenda omba'apo gueteri, ha katu ndohechái umi ambue ñe'ẽ. Ko tembiapoukapy ohechauka tysýi:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Ikatu ojejoko oñembogue rire ko'ã %count ñe'ẽ.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Embojuruja</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform kachíme oñemopotĩma</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Ejoko</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ndojembojoapýi ñe'ẽ: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) noñemboguéi: jehaipyrã, peteĩchagua tuja, mba'e reko, kundaharape térã techaukaha oipuru gueteri.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Umi ñe'ẽ ohasáva %max tenda ojejoko.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Umi ñe'ẽ ohasáva %max tenda oñembojuruja.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Opyta peteĩ mba'e: emopotĩ Platform kachíme, upéi emoneĩ yvýpe.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Mba'eve noñemoambuéi: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Mba'éichapa ojehai arange, papapy ha pirapire ipype, share/locale guive</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, tenda'ỹre</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ndaikatúi oñembogue: ndaipóri ipype tetepy oñemoherakuãva ni klase, ha katu jehaipyrã, peteĩchagua tuja, mba'e reko, kundaharape térã techaukaha oipuru gueteri. Embogue raẽ umi ñembohasa.</translation>
     </message>
 </context>
 <context>
@@ -58861,6 +58977,10 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Téra %language_name-pe: jehai tekotevẽ</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ko ñe'ẽ ndaikatúi ha'e ñe'ẽ tenondegua, eiporavo ambue hendag̃ua</translation>
     </message>
 </context>
 <context>

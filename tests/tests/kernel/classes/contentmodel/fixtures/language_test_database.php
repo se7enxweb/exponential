@@ -15,7 +15,7 @@
  */
 final class expLanguageTestDatabase
 {
-    const DRIVERS = array( 'mysql' => 'eZMySQLiDB', 'postgresql' => 'eZPostgreSQLDB', 'oracle' => 'eZOracleDB', 'mongodb' => 'expMongoDB' );
+    const DRIVERS = array( 'mysql' => 'eZMySQLiDB', 'postgresql' => 'eZPostgreSQLDB', 'oracle' => 'eZOracleDB', 'mongodb' => 'expLanguageTestMongoDB' );
 
     /** @return array|null the parts of EXP_LANGUAGE_TEST_DSN; null: SQLite in memory */
     public static function server()
@@ -78,7 +78,7 @@ final class expLanguageTestDatabase
         if ( !$db->isConnected() )
             throw new RuntimeException( 'The database of EXP_LANGUAGE_TEST_DSN cannot be reached' );
         if ( $server['scheme'] === 'mongodb' )
-            $db->getClient()->dropDatabase( $server['name'] );
+            $db->makeEmpty();
         else
             self::emptyTables( $db, $server['scheme'] );
         expKernelTableSchema::reset();
@@ -154,6 +154,8 @@ trait expLanguageTestLog
 {
     public $log = array();
     public $fails = '';
+    /** a statement with this text ends with a TypeError, as from a fault in the code */
+    public $breaks = '';
     private $asked = false;
 
     function query( $sql, $server = false )
@@ -193,8 +195,10 @@ trait expLanguageTestLog
         return $this->databaseName() === 'mongo';
     }
 
-    private function refused( $sql )
+    protected function refused( $sql )
     {
+        if ( $this->breaks !== '' && strpos( $sql, $this->breaks ) !== false )
+            throw new TypeError( 'broken by the test' );
         if ( $this->fails === '' || strpos( $sql, $this->fails ) === false || !$this->failsWithFalse() )
             return false;
         $this->ErrorMessage = 'refused by the test';
@@ -202,5 +206,7 @@ trait expLanguageTestLog
     }
 }
 
+if ( expLanguageTestDatabase::driver() === 'expLanguageTestMongoDB' )
+    require_once __DIR__ . '/language_test_mongodb.php';
 if ( !class_exists( 'expLanguageTestDriver', false ) )
     class_alias( expLanguageTestDatabase::driver(), 'expLanguageTestDriver' );

@@ -84,7 +84,7 @@
 <tr>
     <td class="a4-num">{$item.line}</td>
     <td class="a4-content-urlmap-addr"><code>{$item.old_url|wash}</code></td>
-    <td>{switch match=$item.target_table}{case match='ezurlalias_ml'}{'URL alias'|i18n( 'design/admin/content/urlimport' )}{/case}{case match='ezurlwildcard'}{'Wildcard'|i18n( 'design/admin/content/urlimport' )}{/case}{case}{'Redirect'|i18n( 'design/admin/content/urlimport' )}{/case}{/switch}</td>
+    <td>{switch match=$item.target_table}{case match='ezurlalias_ml'}{'URL alias'|i18n( 'design/admin/content/urlimport' )}{/case}{case match='exp_urlalias'}{'URL alias'|i18n( 'design/admin/content/urlimport' )}{/case}{case match='ezurlwildcard'}{'Wildcard'|i18n( 'design/admin/content/urlimport' )}{/case}{case}{'Redirect'|i18n( 'design/admin/content/urlimport' )}{/case}{/switch}</td>
     <td class="a4-content-urlmap-addr"><code>{$item.target|wash}</code></td>
     <td>{if eq( $item.action, 'created' )}{'Created'|i18n( 'design/admin/content/urlimport' )}{else}{'Replaced'|i18n( 'design/admin/content/urlimport' )}{/if}</td>
     <td>{switch match=$item.state}{case match='applied'}<span class="a4-tag is-ok">{'Applied'|i18n( 'design/admin/content/urlimport' )}</span>{/case}{case match='undone'}<span class="a4-tag">{'Undone'|i18n( 'design/admin/content/urlimport' )}</span>{/case}{case}<span class="a4-tag is-warn">{'Kept'|i18n( 'design/admin/content/urlimport' )}</span>{/case}{/switch}</td>

@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count ಭಾಷೆಗಳು</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ಇವುಗಳನ್ನು ಮೀರಿದ ಭಾಷೆಗಳನ್ನು ಈ ಸ್ಥಾನಗಳಲ್ಲಿ ಒಂದೂ ಇಲ್ಲದೆ ಸೇರಿಸಬಹುದು; ಯಾವುದೇ ಸ್ಥಾನ ಖಾಲಿ ಇಲ್ಲದಿದ್ದಾಗ ಅದು ತಾನಾಗಿಯೇ ಆಗುತ್ತದೆ.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ಸ್ಥಾನ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max ಸ್ಥಾನಗಳಲ್ಲಿ ಒಂದೂ ಇಲ್ಲದೆ ಇದನ್ನು ಸೇರಿಸಿ</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ವಿಷಯ, ವರ್ಗಗಳು, ವಸ್ತು ಸ್ಥಿತಿಗಳು ಮತ್ತು ಟ್ಯಾಗ್‌ಗಳನ್ನು ಇತರ ಯಾವುದೇ ಭಾಷೆಯಂತೆ ಇದಕ್ಕೆ ಅನುವಾದಿಸಬಹುದು, ಆದರೆ ಇದು ಎಂದಿಗೂ ಅವುಗಳ ಮುಖ್ಯ ಭಾಷೆಯಾಗಿರುವುದಿಲ್ಲ. ಇದನ್ನು ನಂತರ ಬದಲಾಯಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ಅನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿಲ್ಲ: %objects ವಸ್ತುಗಳು ಮತ್ತು %classes ವರ್ಗಗಳು ಇನ್ನೂ ಅದರಲ್ಲಿ ಅನುವಾದವನ್ನು ಹೊಂದಿವೆ.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max ರಲ್ಲಿ ಉಳಿದಿರುವ ಸ್ಥಾನಗಳು; %extra ಭಾಷೆಗಳಿಗೆ ಸ್ಥಾನವಿಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ಎಂದಿಗೂ ಮುಖ್ಯ ಭಾಷೆಯಾಗಿ ಅಲ್ಲ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ಸ್ಥಾನವಿಲ್ಲದೆ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಿಲ್ಲ: ಕರಡುಗಳು, ಹಳೆಯ ಆವೃತ್ತಿಗಳು, ವಸ್ತು ಸ್ಥಿತಿಗಳು, ವಿಳಾಸಗಳು ಅಥವಾ ಟ್ಯಾಗ್‌ಗಳು ಇದನ್ನು ಇನ್ನೂ ಬಳಸುತ್ತಿವೆ.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max ಕ್ಕಿಂತ ಹೆಚ್ಚು ಭಾಷೆಗಳು</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ಆನ್ ಮಾಡಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ಆನ್ ಮಾಡಲಾಗುತ್ತಿದೆ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ಆಫ್ ಮಾಡಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ಅಜ್ಞಾತ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max ಸ್ಥಾನಗಳಲ್ಲಿ ಒಂದೂ ಇಲ್ಲದೆ ಭಾಷೆಗಳನ್ನು ಸೇರಿಸಬಹುದು. ಇತರ ಯಾವುದೇ ಭಾಷೆಯಂತೆ ವಿಷಯವನ್ನು ಅವುಗಳಿಗೆ ಅನುವಾದಿಸಲಾಗುತ್ತದೆ ಮತ್ತು ಅವುಗಳಲ್ಲಿ ತೋರಿಸಲಾಗುತ್ತದೆ, ಆದರೆ ಅವು ವಸ್ತು ಅಥವಾ ವರ್ಗದ ಮುಖ್ಯ ಭಾಷೆಯಾಗಲು ಸಾಧ್ಯವಿಲ್ಲ. ಸ್ಥಾನವಿರುವ ಭಾಷೆಗಳು ಇರುವಂತೆಯೇ ಉಳಿಯುತ್ತವೆ.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>ಈ ಡೇಟಾಬೇಸ್‌ನಲ್ಲಿರುವ Platform ನ ಕ್ಯಾಷ್‌ನಲ್ಲಿ ಇನ್ನೂ ಹಳೆಯ ಉತ್ತರವಿದೆ ಮತ್ತು ಅಲ್ಲಿಯವರೆಗೆ ಅದು ಉಳಿಸಲು ನಿರಾಕರಿಸುತ್ತದೆ. ಅದರ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿ ಅದರ ಕ್ಯಾಷ್ ಅನ್ನು ತೆರವುಗೊಳಿಸಿ, ನಂತರ ಅದನ್ನು ಇಲ್ಲಿ ಖಚಿತಪಡಿಸಿ:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ಆನ್ ಮಾಡಲು ಇವು ಅಡ್ಡಿಯಾಗಿವೆ:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max ಸ್ಥಾನಗಳನ್ನು ತಾವೇ ಓದುವ ವಿಸ್ತರಣೆಗಳು ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಕೆಲಸ ಮಾಡುತ್ತಲೇ ಇರುತ್ತವೆ, ಆದರೆ ಇತರ ಭಾಷೆಗಳನ್ನು ನೋಡುವುದಿಲ್ಲ. ಈ ಆದೇಶವು ಅವುಗಳನ್ನು ಪಟ್ಟಿ ಮಾಡುತ್ತದೆ:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ಈ %count ಭಾಷೆಗಳನ್ನು ತೆಗೆದುಹಾಕಿದ ನಂತರ ಇದನ್ನು ಆಫ್ ಮಾಡಬಹುದು.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ಆನ್ ಮಾಡು</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform ನ ಕ್ಯಾಷ್ ಅನ್ನು ತೆರವುಗೊಳಿಸಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ಆಫ್ ಮಾಡು</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ಯಾವುದೇ ಭಾಷೆಯನ್ನು ಸೇರಿಸಲಾಗಿಲ್ಲ: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ಅನ್ನು ತೆಗೆದುಹಾಕಲಾಗಿಲ್ಲ: ಕರಡುಗಳು, ಹಳೆಯ ಆವೃತ್ತಿಗಳು, ವಸ್ತು ಸ್ಥಿತಿಗಳು, ವಿಳಾಸಗಳು ಅಥವಾ ಟ್ಯಾಗ್‌ಗಳು ಇದನ್ನು ಇನ್ನೂ ಬಳಸುತ್ತಿವೆ.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max ಸ್ಥಾನಗಳನ್ನು ಮೀರಿದ ಭಾಷೆಗಳನ್ನು ಆಫ್ ಮಾಡಲಾಗಿದೆ.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max ಸ್ಥಾನಗಳನ್ನು ಮೀರಿದ ಭಾಷೆಗಳನ್ನು ಆನ್ ಮಾಡಲಾಗಿದೆ.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>ಇನ್ನೊಂದು ಹಂತ ಉಳಿದಿದೆ: Platform ನ ಕ್ಯಾಷ್ ಅನ್ನು ತೆರವುಗೊಳಿಸಿ, ನಂತರ ಅದನ್ನು ಕೆಳಗೆ ಖಚಿತಪಡಿಸಿ.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ಏನನ್ನೂ ಬದಲಾಯಿಸಲಾಗಿಲ್ಲ: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>share/locale ನಿಂದ, ಅದರಲ್ಲಿ ದಿನಾಂಕಗಳು, ಸಂಖ್ಯೆಗಳು ಮತ್ತು ಹಣವನ್ನು ಹೇಗೆ ಬರೆಯಲಾಗುತ್ತದೆ</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ಸ್ಥಾನವಿಲ್ಲದೆ, ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ಅನ್ನು ತೆಗೆದುಹಾಕಲು ಸಾಧ್ಯವಿಲ್ಲ: ಪ್ರಕಟಿಸಿದ ಯಾವುದೇ ವಿಷಯ ಅಥವಾ ವರ್ಗ ಇದರಲ್ಲಿ ಇಲ್ಲ, ಆದರೆ ಕರಡುಗಳು, ಹಳೆಯ ಆವೃತ್ತಿಗಳು, ವಸ್ತು ಸ್ಥಿತಿಗಳು, ವಿಳಾಸಗಳು ಅಥವಾ ಟ್ಯಾಗ್‌ಗಳು ಇದನ್ನು ಇನ್ನೂ ಬಳಸುತ್ತಿವೆ. ಮೊದಲು ಆ ಅನುವಾದಗಳನ್ನು ತೆಗೆದುಹಾಕಿ.</translation>
     </message>
 </context>
 <context>
@@ -58852,6 +58968,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name ನಲ್ಲಿನ ಹೆಸರು: ಇನ್‌ಪುಟ್ ಅಗತ್ಯವಿದೆ</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ಈ ಭಾಷೆ ಮುಖ್ಯ ಭಾಷೆಯಾಗಲು ಸಾಧ್ಯವಿಲ್ಲ, ಅದಕ್ಕಾಗಿ ಬೇರೊಂದು ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ</translation>
     </message>
 </context>
 <context>

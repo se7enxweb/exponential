@@ -199,7 +199,7 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
             'slave_database' => '', 'socket' => false, 'charset' => 'utf-8', 'is_internal_charset' => true,
             'builtin_encoding' => false, 'connect_retries' => 0, 'use_persistent_connection' => 'disabled' ) );
         foreach ( explode( ";\n", (string)file_get_contents( dirname( __DIR__, 5 ) . '/kernel/sql/sqlite/schema.sql' ) ) as $sql )
-            if ( preg_match( '/CREATE TABLE (?:IF NOT EXISTS )?["`]?(ezcont\w+|ezcobj_state\w*|ezurlalias_ml\w*|eznode_assignment|ezworkflow_event)\b/i', $sql ) )
+            if ( preg_match( '/CREATE TABLE (?:IF NOT EXISTS )?["`]?(ezcont\w+|ezcobj_state\w*|ezurlalias_ml\w*|eznode_assignment|ezsite_data|ezworkflow_event)\b/i', $sql ) )
                 $this->db->query( $sql );
         eZDB::setInstance( $this->db );
         $this->language( 2, 'eng-US' );
@@ -328,7 +328,8 @@ class expContentLanguagePlacesTest extends PHPUnit\Framework\TestCase
                 foreach ( $columns as $column )
                     $known[] = "$table.$column";
         $found = array();
-        foreach ( $schema as $table => $definition )
+        // the tables of the languages without a bit have ids that are no places
+        foreach ( array_diff_key( $schema, array_flip( expExtraLanguage::TABLES ) ) as $table => $definition )
             foreach ( isset( $definition['fields'] ) ? $definition['fields'] : array() as $column => $field )
                 if ( preg_match( '/^(lang_mask|language_mask|\w*language_id)$/', $column ) && in_array( $field['type'], array( 'int', 'bigint' ), true ) )
                     $found[] = "$table.$column";

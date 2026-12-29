@@ -39,6 +39,10 @@ class expStaticRedirects
         $aliases = array();
         foreach ( (array)expKernelTableSchema::tryArrayQuery( $db, 'SELECT id, parent, lang_mask, text, action, is_original, is_alias FROM ezurlalias_ml' ) as $row )
             $aliases[] = array_change_key_case( (array)$row, CASE_LOWER );
+        // after the others: an element gives the text of its main language
+        if ( expExtraLanguageURLAlias::isOn() )
+            foreach ( (array)expKernelTableSchema::tryArrayQuery( $db, 'SELECT id, parent, 0 AS lang_mask, text, action, is_original, is_alias FROM exp_urlalias' ) as $row )
+                $aliases[] = array_change_key_case( (array)$row, CASE_LOWER );
         $wildcards = array();
         foreach ( (array)expKernelTableSchema::tryArrayQuery( $db, 'SELECT source_url, destination_url FROM ezurlwildcard' ) as $row )
             $wildcards[] = array_change_key_case( (array)$row, CASE_LOWER );

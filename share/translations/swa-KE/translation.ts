@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Lugha: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Lugha zaidi ya hizo zinaweza kuongezwa bila mojawapo ya nafasi hizi; wakati hakuna nafasi iliyo wazi, hilo hufanyika lenyewe.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Nafasi</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Iongeze bila mojawapo ya nafasi %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Maudhui, madarasa, hali za vitu na lebo zinaweza kutafsiriwa katika lugha hii kama nyingine yoyote, lakini kamwe haiwi lugha yao kuu. Hili haliwezi kubadilishwa baadaye.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) haikuondolewa: vitu %objects na madarasa %classes bado vina tafsiri ndani yake.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Nafasi zilizobaki kati ya %max; lugha zisizo na nafasi: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>kamwe si lugha kuu</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>bila nafasi</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Haiwezi kuondolewa: rasimu, matoleo ya zamani, hali za vitu, anwani au lebo bado zinaitumia.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Zaidi ya lugha %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Imewashwa</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Inawashwa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Imezimwa</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Haijulikani</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Lugha zinaweza kuongezwa bila mojawapo ya nafasi %max. Maudhui hutafsiriwa na kuonyeshwa katika lugha hizo kama katika lugha nyingine yoyote, lakini haziwezi kuwa lugha kuu ya kitu au darasa. Lugha zilizo na nafasi hubaki kama zilivyo.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform iliyo kwenye hifadhidata hii bado ina jibu la zamani katika akiba yake na inakataa kuhifadhi kwa sasa. Futa akiba yake katika saraka yake, kisha uthibitishe hapa:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Haya yanazuia kuwasha:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Viendelezi na mipangilio inayosoma yenyewe nafasi %max huendelea kufanya kazi na haioni lugha nyingine. Amri hii huviorodhesha:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Inaweza kuzimwa mara lugha hizi %count zitakapoondolewa.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Washa</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Akiba ya Platform imefutwa</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Zima</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Hakuna lugha iliyoongezwa: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) haikuondolewa: rasimu, matoleo ya zamani, hali za vitu, anwani au lebo bado zinaitumia.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Lugha zaidi ya nafasi %max zimezimwa.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Lugha zaidi ya nafasi %max zimewashwa.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Imebaki hatua moja: futa akiba ya Platform, kisha uithibitishe hapa chini.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Hakuna kilichobadilishwa: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Jinsi tarehe, nambari na pesa zinavyoandikwa katika lugha hii, kutoka share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Kitambulisho, bila nafasi</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name haiwezi kuondolewa: hakuna maudhui yaliyochapishwa wala darasa katika lugha hii, lakini rasimu, matoleo ya zamani, hali za vitu, anwani au lebo bado zinaitumia. Ondoa tafsiri hizo kwanza.</translation>
     </message>
 </context>
 <context>
@@ -58852,6 +58968,10 @@ Utahitaji kubadilisha darasa la nodi kwa kutumia utendaji wa kubadilisha nafasi.
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Jina katika %language_name: data inahitajika</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: lugha hii haiwezi kuwa lugha kuu, ichagulie nyingine</translation>
     </message>
 </context>
 <context>
