@@ -133,8 +133,11 @@ final class expLanguageTestDatabase
             return;
         }
         foreach ( array_diff( $tables, array_keys( $missing ) ) as $table )
-            if ( $db->arrayQuery( "SELECT COUNT(*) AS number FROM $table" )[0]['number'] > 0 )
+            if ( $db->arrayQuery( "SELECT COUNT(*) AS amount FROM $table" )[0]['amount'] > 0 )
                 $db->query( "TRUNCATE TABLE $table" );
+        if ( $engine === 'oracle' )
+            foreach ( $db->arrayQuery( "SELECT sequence_name AS name FROM user_sequences WHERE sequence_name NOT LIKE 'ISEQ%'" ) as $row )
+                $db->query( 'ALTER SEQUENCE ' . $row['name'] . ' RESTART START WITH 1' );
     }
 
     private static function parameters( array $own )
