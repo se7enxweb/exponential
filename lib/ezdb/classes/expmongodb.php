@@ -2360,6 +2360,7 @@ class expMongoDB extends eZDBInterface
                 . '(?:WHERE\s+(.+?))?(?:\s+ORDER\s+BY\s+(.+?))?'
                 . '(?:\s+LIMIT\s+(\d+)(?:\s*,\s*(\d+))?)?\s*$/is', $sql, $m )
              && strpos( $m[2], ',' ) === false     // single table only
+             && !preg_match( '/\sFROM\s/i', $m[1] ) // "SELECT id FROM a UNION SELECT id FROM b" is two of them
              && stripos( $sql, ' GROUP BY ' ) === false )
         {
             $selectClause = trim( $m[1] );
@@ -2482,6 +2483,11 @@ class expMongoDB extends eZDBInterface
             if ( $skipRows > 0 && !isset( $options['skip'] ) )
                 $options['skip'] = $skipRows;
 
+            // DISTINCT: each combination of the columns once, and the limit counts those
+            $distinct = $projection && preg_match( '/^\s*SELECT\s+DISTINCT\s/i', $sql ) ? $options : false;
+            if ( $distinct )
+                unset( $options['limit'], $options['skip'] );
+
             // A named column the document lacks reads as the SQL engines read it: the declared default of a NOT
             // NULL column (a document older than the column), else NULL. Without it the row had no such key.
             $missing = array();
@@ -2517,6 +2523,17 @@ class expMongoDB extends eZDBInterface
                 }
             } catch ( Exception $e ) {
                 $this->logError( 'expMongoDB::arrayQuery SELECT failed: ' . $e->getMessage() . ' SQL: ' . substr( $sql, 0, 200 ) );
+            }
+            if ( $distinct )
+            {
+                $different = array();
+                foreach ( $result as $row )
+                {
+                    $values = $row;
+                    ksort( $values );
+                    $different += array( serialize( $values ) => $row );
+                }
+                $result = array_slice( array_values( $different ), $distinct['skip'] ?? 0, $distinct['limit'] ?? null );
             }
             return $result;
         }
@@ -3453,6 +3470,7 @@ class expMongoDB extends eZDBInterface
             return true;
         } catch ( Exception $e ) {
             $this->logError( 'expMongoDB::insert ' . $table . ' ' . $e->getMessage() );
+            $this->recordDriverError( $e );
             return false;
         }
     }
@@ -3496,6 +3514,7 @@ class expMongoDB extends eZDBInterface
             return true;
         } catch ( Exception $e ) {
             $this->logError( 'expMongoDB::upsert ' . $table . ' ' . $e->getMessage() );
+            $this->recordDriverError( $e );
             return false;
         }
     }

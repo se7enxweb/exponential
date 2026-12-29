@@ -12,3 +12,7 @@
   not read from memory again.
 - Fixed: On MongoDB an object state and a state group with several translations are listed once, in the first language of the
   site they have.
+- Fixed: On MongoDB `SELECT DISTINCT` gives each combination of the columns once, and its limit counts those; it gave every
+  row. The import from the comparison of a package counted a language once per attribute.
+- Fixed: On MongoDB a `UNION` within `IN ( ... )` gives its values. It gave none, so that `NOT IN` matched every row.
+- Fixed: On MongoDB an insert or update the server refused leaves its message, as the other calls of the driver do.

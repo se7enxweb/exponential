@@ -9,6 +9,9 @@
  *  MA-02 - ORDER BY an alias sorts by its column
  *  MA-03 - A schema reader made from a connection (expMongoSchema without a .dba schema) lists the database's
  *          collections as tables, instead of none
+ *  MA-04 - SELECT DISTINCT gives each combination of the columns once, and LIMIT counts those
+ *  MA-05 - a UNION is no SELECT from its last table: as a subquery of NOT IN it gave no value, so every row matched
+ *  MA-06 - a write that failed leaves its message, as the other calls of the driver do
  *
  * No server needed: an in-process collection records the find() options and applies the projection.
  *
@@ -55,6 +58,20 @@ class expMongoDBColumnAliasCollection
     }
 }
 
+/** A collection the server refuses to write into */
+class expMongoDBColumnAliasRefusingClient
+{
+    public function selectCollection( $dbName, $collName )
+    {
+        return $this;
+    }
+
+    public function __call( $name, $arguments )
+    {
+        throw new RuntimeException( "$name refused", 121 );
+    }
+}
+
 class expMongoDBColumnAliasClient
 {
     private $collections;
@@ -86,6 +103,9 @@ class expMongoDBColumnAliasClient
 class expMongoDBColumnAliasRecordingDriver extends expMongoDB
 {
     public $stubCollections = array();
+    public $refuses = false;
+    public $fallback = array();
+    public $asked = array();
     public $DB;
 
     public function __construct()
@@ -96,9 +116,17 @@ class expMongoDBColumnAliasRecordingDriver extends expMongoDB
         $this->DB = 'mongo';
     }
 
+    /** the statements that reach the SQL fallback, which has its own test */
+    function sqlFallback( $sql, $params, &$handled )
+    {
+        $handled = true;
+        $this->asked[] = $sql;
+        return $this->fallback;
+    }
+
     public function getClient()
     {
-        return new expMongoDBColumnAliasClient( $this->stubCollections );
+        return $this->refuses ? new expMongoDBColumnAliasRefusingClient() : new expMongoDBColumnAliasClient( $this->stubCollections );
     }
 }
 
@@ -170,5 +198,42 @@ class expMongoDBColumnAliasAndCollectionsTest extends PHPUnit\Framework\TestCase
 
         $given = new expMongoSchema( array( 'instance' => $this->driver(), 'schema' => array( 'eztags' => array( 'fields' => array() ) ) ) );
         $this->assertSame( array( 'eztags' ), array_keys( $given->schema() ), 'a reader given a .dba schema returns that schema' );
+    }
+
+    public function testDistinct()
+    {
+        $db = $this->driver();
+        $db->stubCollections['ezcontentobject_attribute'] = array();
+        foreach ( array( array( 1, 'eng-US' ), array( 2, 'eng-US' ), array( 1, 'ger-DE' ), array( 2, 'ger-DE' ), array( 1, 'eng-US' ) ) as $row )
+            $db->stubCollections['ezcontentobject_attribute'][] = array( 'id' => $row[0], 'version' => 1, 'language_code' => $row[1] );
+        $codes = function ( $sql, $params = array() ) use ( $db ) { return array_column( $db->arrayQuery( $sql, $params ), 'language_code' ); };
+        $this->assertSame( array( 'eng-US', 'ger-DE' ), $codes( 'SELECT DISTINCT language_code FROM ezcontentobject_attribute WHERE version = 1' ) );
+        $this->assertCount( 4, $codes( 'SELECT DISTINCT id, language_code FROM ezcontentobject_attribute' ) );
+        $this->assertCount( 5, $codes( 'SELECT id, language_code FROM ezcontentobject_attribute' ) );
+        $this->assertSame( array( 'ger-DE' ), $codes( 'SELECT DISTINCT language_code FROM ezcontentobject_attribute LIMIT 1, 1' ) );
+        $this->assertSame( array( 'ger-DE' ), $codes( 'SELECT DISTINCT language_code FROM ezcontentobject_attribute', array( 'limit' => 5, 'offset' => 1 ) ) );
+        $this->assertArrayNotHasKey( 'limit', expMongoDBColumnAliasCollection::$lastOptions );
+    }
+
+    public function testAUnionIsNotTheLastTable()
+    {
+        $db = $this->driver();
+        $db->fallback = array( array( 'id' => 7 ) );
+        $union = 'SELECT id FROM ezcontentclass UNION SELECT id FROM ezcontentclass_attribute';
+        $this->assertSame( array( array( 'id' => 7 ) ), $db->arrayQuery( $union ) );
+        $this->assertSame( array( $union ), $db->asked );
+    }
+
+    public function testAFailedWriteLeavesItsMessage()
+    {
+        $db = $this->driver();
+        $db->refuses = true;
+        foreach ( array( 'updateOne' => function () use ( $db ) { return $db->upsert( 'exp_urlalias', array( 'parent' => 1 ), array( 'text' => 'a' ) ); },
+                         'insertOne' => function () use ( $db ) { return $db->insert( 'exp_urlalias', array( 'id' => 1, 'text' => 'a' ) ); } ) as $call => $do )
+        {
+            $db->setError();
+            $this->assertFalse( $do() );
+            $this->assertSame( array( "$call refused", 121 ), array( $db->ErrorMessage, $db->ErrorNumber ) );
+        }
     }
 }
