@@ -2546,7 +2546,7 @@ cf1f756b82696cc5593287e12a635ec2  design/standard/javascript/customtags/text_siz
 62bf1da328cc0110faf4a796acb3de34  design/standard/javascript/exp-outline.js
 182dcec6b7cdc2d92666cbb09c3e078d  design/standard/javascript/exp_anchors.js
 ff23b2b1387845ae5f541b38a7951963  design/standard/javascript/exp_bookmarks.js
-788754d08f5ac395c6597355c6c25c79  design/standard/javascript/exp_direct_upload.js
+c5513c90a56c014fc4fbbc3061c4b0d6  design/standard/javascript/exp_direct_upload.js
 d08783f2daf83aa4a2db1ee9b6d12d3b  design/standard/javascript/exp_image_swap.js
 e6743fb91e31afb7d9ff3af21e2142af  design/standard/javascript/exp_passkey.js
 3e27389cb0e9b7fcbc78aa9f77b83e9f  design/standard/javascript/exp_password_field.js
@@ -5044,7 +5044,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-958a2a3ab830bbefd5d92af0b2212cb5  doc/changelogs/6.0/6.0.15.md
+944c935f5988b2211acf97f9157f7fed  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -9172,7 +9172,7 @@ f086d1c2e5ba69f25b25ccb24037890d  doc/eng-us/features/6.0/custom-tag-library-ci.
 a0d405c4943be339155094bc42efa97c  doc/eng-us/features/6.0/data-tables.md
 038ad003cc7c482d85ba9496eb507bf6  doc/eng-us/features/6.0/debug-output-improvements.md
 3c75965ad82e4b28d309521a6f7cec41  doc/eng-us/features/6.0/default-extension-distribution.md
-9be55704f516e8b3256063e8cf1654cb  doc/eng-us/features/6.0/dfs-s3-backend.md
+11603d8926b4bb7216dc0adb6f9e9eb4  doc/eng-us/features/6.0/dfs-s3-backend.md
 1730c0c8c053e945b465e80b04016d0e  doc/eng-us/features/6.0/dispatch-cluster-file-handler.md
 fe706ad129c921a5ec4d194fa6745051  doc/eng-us/features/6.0/editor-account-approval.md
 8bb25377c53c0d863e0b1ad669e226da  doc/eng-us/features/6.0/environment-settings.md
@@ -16817,7 +16817,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-3c2d9dc0636695e53bcd560da0004b24  doc/eng-us/translation-waves.md
+6b489ed1c96861fc61cac0fa294ef05f  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -28477,7 +28477,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-e5a2bc486528b7bea177b42c75c523de  doc/ger-de/uebersetzungswellen.md
+c5176504011f3d3899e81d2b33b784e7  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -29331,7 +29331,7 @@ e9d30140fbd42f2815532e7daf033609  extension/ezformtoken/README.rst
 d5afc55f60c268bd17b2e7b1602b2bd7  extension/ezformtoken/extension.xml
 d026b4b6493a2fbdafad45ce440bcce2  extension/ezformtoken/settings/debug.ini.append.php
 904cefcac39deefdc471b89751b82a85  extension/ezformtoken/settings/site.ini.append.php
-7e4ffcfb49394fbf93f4ed053173d72c  extension/ezjscore/CHANGELOG
+2cf59111b0f1f68e3498ab542f84376c  extension/ezjscore/CHANGELOG
 0636e73ff0215e8d672dc4c32c317bb3  extension/ezjscore/LICENSE
 d41d8cd98f00b204e9800998ecf8427e  extension/ezjscore/README
 7990697ef6973d796164853626de310f  extension/ezjscore/autoloads/ezjscaccesstemplatefunctions.php
@@ -29345,7 +29345,7 @@ b4bfad8b2ca1ede89f1ebac2864da828  extension/ezjscore/classes/ajaxuploader/ezprel
 086708e7b7c35ad13cbd799aba3cfbbf  extension/ezjscore/classes/ezjsccachemanager.php
 8fa24023960ca540de1c6f051f8f6973  extension/ezjscore/classes/ezjsccssoptimizer.php
 850d8833e4e0e843a9a1b50d9a18755d  extension/ezjscore/classes/ezjscjavascriptoptimizer.php
-8bb959d1f9cba29262c5d64262f2a569  extension/ezjscore/classes/ezjscpacker.php
+5484cee6ffb4d1b2b05ba3472bea6fd3  extension/ezjscore/classes/ezjscpacker.php
 b1fc3cc2d0e269bfc038591848077e6a  extension/ezjscore/classes/ezjscserverfunctions.php
 3f95247124b0deafe05ba39889f39e22  extension/ezjscore/classes/ezjscserverfunctionsajaxuploader.php
 181268324bae7e7ed4ee9fd1c3df39b0  extension/ezjscore/classes/ezjscserverfunctionsjs.php
@@ -31497,7 +31497,7 @@ b8df91e53e71225683183de649a86c05  kernel/datatable/sync.php
 005c6cdafe2ce37518f60b1e963b7dff  kernel/datatable/syncs.php
 bc7e515e28b8d1271292c704f769fa19  kernel/datatable/table.php
 ccc03f8f9b6ad2303384aaf4c6ff7401  kernel/directupload/module.php
-fe0ee81c9223ef235fb0b782eb0c6d27  kernel/directupload/presign.php
+34f29ae9e590dad671103a44e9bf0081  kernel/directupload/presign.php
 a909f91cee4f161adcc0509333a92a0f  kernel/error/module.php
 0cb2e2d720845d73fa1077fb34ca033e  kernel/error/view.php
 99c3870568816c7e1338f0329e64c0cf  kernel/exphelp/asset.php
@@ -35076,7 +35076,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-58ef72ca6fb8e67de0427768c0e98361  tests/test-map.json
+50dd7898d264a6178811050794c00299  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -35198,6 +35198,7 @@ fa56630a88c360ee279af0bba5744453  tests/tests/design/AdminUsedTranslationsTest.p
 96ad57741661a7349643ebe1ceccc547  tests/tests/design/ClassicAdminNarrowWindowTest.php
 ea17f28b84072767e23ca4184b304295  tests/tests/design/CopyrightFooterNoticeTest.php
 1e44dc25b928bd8994552ab6ea2e0cfc  tests/tests/design/DemoModeUserTemplatesTest.php
+dfca49e3bec2a562652ded74a7ce3d17  tests/tests/design/DirectUploadScriptTest.php
 a2241aa25c9f142e964048f33a8a2c07  tests/tests/design/ExtensionInlineScriptsTest.php
 608d90ba6f149cc0d69838ba1a460382  tests/tests/design/FormSubmitButtonDisableTest.php
 2912e4a7664cd2ced7a364bfa39c06c8  tests/tests/design/FrontStylingRulesTest.php
@@ -35220,6 +35221,7 @@ da39d44edb9b616baeea7b08af2c9ae1  tests/tests/design/js/content_search_filters.j
 e7f2cf5bab63f8efd977392d31350c7f  tests/tests/design/js/csp_popupmenu.js
 b24983c34e0ac1bf2b048fd6feb0a26a  tests/tests/design/js/csp_tinymce8.js
 98315311bc4ed172e4b5e80e6cf1c5ec  tests/tests/design/js/csp_tree.js
+3a66722d0781fa8cd009b2ebe1fab9c0  tests/tests/design/js/direct_upload.js
 ea2584f9208c35d5087694b08ebd88aa  tests/tests/design/js/editor_skin.js
 79a0f43af9143ed6fc83eb7cf35ae609  tests/tests/design/js/exphelp.js
 2cd02ee700265f54388571d31c52a9c3  tests/tests/design/js/first_paint.js
