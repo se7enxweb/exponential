@@ -198,7 +198,8 @@
     <div class="a4-fold-body a4-stack">
         <p>{'Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</p>
         {if $language_extra.state|eq( 'pending' )}
-        <p>{'The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:'|i18n( 'design/admin/content/translations' )} <code>php bin/console cache:pool:clear cache.global_clearer</code></p>
+        <p>{'An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:'|i18n( 'design/admin/content/translations' )} <code>php bin/console cache:pool:clear cache.global_clearer</code></p>
+        {if $language_extra.minutes|gt( 0 )}<p>{'The last step can be done in %minutes minutes. Load this page again then.'|i18n( 'design/admin/content/translations',, hash( '%minutes', $language_extra.minutes ) )}</p>{/if}
         {/if}
         {if $language_extra.obstacles|count|gt( 0 )}
         <p><strong>{'This stands against switching on:'|i18n( 'design/admin/content/translations' )}</strong></p>
@@ -214,7 +215,7 @@
             {if $language_extra.state|eq( '' )}
             <button type="submit" class="a4-btn" name="ExtraEnableButton" value="1"{if $language_extra.obstacles|count|gt( 0 )} disabled="disabled"{/if}>{'Switch on'|i18n( 'design/admin/content/translations' )}</button>
             {else}
-            {if $language_extra.state|eq( 'pending' )}<button type="submit" class="a4-btn a4-btn-primary" name="ExtraClearedButton" value="1"{if $language_extra.obstacles|count|gt( 0 )} disabled="disabled"{/if}>{'The cache of the Platform is cleared'|i18n( 'design/admin/content/translations' )}</button>{/if}
+            {if $language_extra.state|eq( 'pending' )}<button type="submit" class="a4-btn a4-btn-primary" name="ExtraClearedButton" value="1"{if or( $language_extra.obstacles|count|gt( 0 ), $language_extra.minutes|gt( 0 ) )} disabled="disabled"{/if}>{if $language_extra.platform}{'The cache of the Platform is cleared'|i18n( 'design/admin/content/translations' )}{else}{'Switch on'|i18n( 'design/admin/content/translations' )}{/if}</button>{/if}
             <button type="submit" class="a4-btn" name="ExtraDisableButton" value="1"{if $language_extra.count|gt( 0 )} disabled="disabled"{/if}>{'Switch off'|i18n( 'design/admin/content/translations' )}</button>
             {/if}
         </form>

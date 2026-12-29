@@ -24,8 +24,9 @@ class Explanguageextra extends \Exponential\Runnable\Command
                              "translated into such a language, but not be created in it: the main language has a place.\n" .
                              "Without an argument the command shows the state, what stands against switching on, and which\n" .
                              "extensions and settings read the 62 places themselves; they do not see the other languages.\n" .
-                             "enable is refused while old software on the same database could lose translations. With a\n" .
-                             "Platform on the database it takes two runs: after the first one clear the cache of the Platform.\n" .
+                             "enable is refused while old software on the same database could lose translations. It takes two\n" .
+                             "runs, at least 6 minutes apart by the clock of the database: a Platform on it can have the old\n" .
+                             "answer that long. If there is one, clear its cache after the first run.\n" .
                              "disable is refused while there is a language without a place.\n" .
                              "\n" .
                              "./console exp:language:extra\n" .
@@ -55,7 +56,8 @@ class Explanguageextra extends \Exponential\Runnable\Command
                 \expExtraLanguageSwitch::disable();
             $files = $action === 'status' ? \expExtraLanguageSwitch::filesReadingMasks( \expExtraLanguageSwitch::directories() ) : array();
             $lines = self::lines( \expExtraLanguageState::read(), $action === 'status' ? \expExtraLanguageSwitch::obstacles() : array(),
-                                  count( \expExtraLanguage::fetchAll() ), $files, !empty( $options['files'] ) );
+                                  count( \expExtraLanguage::fetchAll() ), $files, !empty( $options['files'] ), \expExtraLanguageSwitch::secondsLeft(),
+                                  \expExtraLanguageSwitch::platformRelease() !== '' );
         }
         catch ( \RuntimeException $e )
         {
@@ -75,9 +77,11 @@ class Explanguageextra extends \Exponential\Runnable\Command
      * @param int $count of the languages without a place
      * @param array $files file => number of lines
      * @param bool $named whether each file is named
+     * @param int $left seconds until the second run
+     * @param bool $platform whether a Platform is noted in the database
      * @return string[]
      */
-    public static function lines( $state, array $obstacles, $count, array $files, $named )
+    public static function lines( $state, array $obstacles, $count, array $files, $named, $left = 0, $platform = false )
     {
         $lines = array();
         if ( $state === \expExtraLanguageState::ENABLED )
@@ -85,8 +89,9 @@ class Explanguageextra extends \Exponential\Runnable\Command
         else if ( $state === \expExtraLanguageState::PENDING )
         {
             $lines[] = 'Languages beyond the 62nd: being switched on, none can be added yet';
-            $lines[] = 'Clear the cache of the Platform now, in its directory: php bin/console cache:pool:clear cache.global_clearer';
-            $lines[] = 'Then run: ./console exp:language:extra enable --platform-cache-cleared';
+            $lines[] = ( $platform ? 'Clear' : 'If a Platform uses this database, clear' ) . ' its cache now, in its directory: php bin/console cache:pool:clear cache.global_clearer';
+            $lines[] = ( $left > 0 ? sprintf( 'Then, in %d:%02d minutes, run: ', intdiv( $left, 60 ), $left % 60 ) : 'Then run: ' )
+                     . './console exp:language:extra enable' . ( $platform ? ' --platform-cache-cleared' : '' );
         }
         else
             $lines[] = 'Languages beyond the 62nd: off';

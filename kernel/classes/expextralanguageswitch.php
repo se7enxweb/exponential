@@ -21,6 +21,12 @@ class expExtraLanguageSwitch
     /** The row in ezsite_data in which a Platform that knows these languages notes the release it is */
     const PLATFORM_NAME = 'exp-extra-languages-platform';
 
+    /** The row in ezsite_data with the time of the first step, by the clock of the database */
+    const PENDING_SINCE = 'exp-extra-languages-pending-since';
+
+    /** Seconds between the two steps: a Platform keeps the state for 300 in its cache and for 60 in a running process */
+    const WAIT = 360;
+
     /** The rows in ezsite_data by which a Platform is known, the newest first */
     const PLATFORM_RELEASES = array( 'ibexa-release', 'ezplatform-release' );
 
@@ -73,12 +79,15 @@ class expExtraLanguageSwitch
     }
 
     /**
-     * Switches on. With a Platform on the database this takes two steps, because the Platform keeps the old answer in its
-     * cache: the state is "pending" until the caller says that this cache is cleared. A Platform refuses to save in that
-     * time, and no language can be added yet.
+     * Switches on, in two steps at least WAIT seconds apart. A Platform on the same database keeps the old answer that long
+     * and would save without these languages. After the first step the state is "pending": a Platform that has read it
+     * refuses to save, and no language can be added yet.
      *
-     * @param bool $platformCacheCleared
-     * @throws RuntimeException when something stands against it, or the database cannot be read or written
+     * The wait is for every installation: a Platform that joined a database made by Exponential has no row of its own in
+     * it, so that nothing says for certain that there is none.
+     *
+     * @param bool $platformCacheCleared asked for where a Platform is noted in the database
+     * @throws RuntimeException when something stands against it, the wait is not over, or the database cannot be read or written
      * @return string the state now, expExtraLanguageState::ENABLED or PENDING
      */
     public static function enable( $platformCacheCleared = false )
@@ -89,14 +98,55 @@ class expExtraLanguageSwitch
         $obstacles = self::obstacles();
         if ( $obstacles )
             throw new RuntimeException( implode( '; ', $obstacles ) );
-        // only an answer to the pending state counts: a cache cleared before it can hold the old state again
-        $new = self::platformRelease() === '' || ( $platformCacheCleared && $state === expExtraLanguageState::PENDING ) ? expExtraLanguageState::ENABLED : expExtraLanguageState::PENDING;
-        if ( $new !== $state )
+        if ( $state !== expExtraLanguageState::PENDING )
         {
-            expExtraLanguageState::setValue( expExtraLanguageState::NAME, $new );
+            // a time left by an earlier run must not count, whatever fails in between
+            expExtraLanguageState::setValue( self::PENDING_SINCE, '' );
+            expExtraLanguageState::setValue( expExtraLanguageState::NAME, expExtraLanguageState::PENDING );
             eZContentLanguage::expireCache();
+            self::notePending();
+            return expExtraLanguageState::PENDING;
         }
-        return $new;
+        if ( self::pendingSince() === false )
+            self::notePending();
+        $left = self::secondsLeft();
+        if ( $left > 0 )
+            throw new RuntimeException( sprintf( 'it can be finished in %d:%02d minutes; until then a Platform on this database can still have the old answer and save without these languages', intdiv( $left, 60 ), $left % 60 ) );
+        if ( !$platformCacheCleared && self::platformRelease() !== '' )
+            return expExtraLanguageState::PENDING;
+        expExtraLanguageState::setValue( expExtraLanguageState::NAME, expExtraLanguageState::ENABLED );
+        expExtraLanguageState::setValue( self::PENDING_SINCE, '' );
+        eZContentLanguage::expireCache();
+        return expExtraLanguageState::ENABLED;
+    }
+
+    /**
+     * How long the second step has to wait, by the clock of the database.
+     *
+     * @throws RuntimeException when the database cannot be read
+     * @return int 0 when it can be done now, or when nothing is being switched on
+     */
+    public static function secondsLeft()
+    {
+        if ( expExtraLanguageState::read() !== expExtraLanguageState::PENDING )
+            return 0;
+        $since = self::pendingSince();
+        return $since === false ? self::WAIT : max( 0, $since + self::WAIT - expExtraLanguageState::databaseTime() );
+    }
+
+    /**
+     * @return int|false false without a time that can be right: the clock of the database was set back, or the state is from
+     *                   a version that did not note it
+     */
+    private static function pendingSince()
+    {
+        $since = expExtraLanguageState::value( self::PENDING_SINCE );
+        return ctype_digit( $since ) && (int)$since <= expExtraLanguageState::databaseTime() ? (int)$since : false;
+    }
+
+    private static function notePending()
+    {
+        expExtraLanguageState::setValue( self::PENDING_SINCE, (string)expExtraLanguageState::databaseTime() );
     }
 
     /**
@@ -115,6 +165,7 @@ class expExtraLanguageSwitch
         if ( expExtraLanguage::highestUsedID() )
             throw new RuntimeException( 'the tables of these languages are not empty, although there is none of them; nothing was changed' );
         expExtraLanguageState::setValue( expExtraLanguageState::NAME, '' );
+        expExtraLanguageState::setValue( self::PENDING_SINCE, '' );
         eZContentLanguage::expireCache();
     }
 

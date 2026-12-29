@@ -28,8 +28,9 @@ language takes a free place if there is one, else it is a language without a pla
 translated into such a language, but not be created in it: the main language has a place.
 Without an argument the command shows the state, what stands against switching on, and which
 extensions and settings read the 62 places themselves; they do not see the other languages.
-enable is refused while old software on the same database could lose translations. With a
-Platform on the database it takes two runs: after the first one clear the cache of the Platform.
+enable is refused while old software on the same database could lose translations. It takes two
+runs, at least 6 minutes apart by the clock of the database: a Platform on it can have the old
+answer that long. If there is one, clear its cache after the first run.
 disable is refused while there is a language without a place.
 
 ./console exp:language:extra
