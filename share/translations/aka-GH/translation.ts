@@ -5980,10 +5980,6 @@
         <translation>Wobɛtumi de kasa aka ho a ɛnnya mmeaeɛ %max no mu baako. Wɔkyerɛ emu nsɛm ase kɔ mu na wɔda no adi wɔ mu te sɛ kasa biara mu, nanso entumi nyɛ adeɛ anaa kuo kasa titiriw. Kasa a ɛwɔ beaeɛ no te sɛdeɛ ɛte no ara.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform a ɛwɔ data korabea yi so no da so wɔ mmuaeɛ dedaw no wɔ ne ntɛmkora mu, na ɛmpene sɛ ɛbɛsie adeɛ seesei. Popa ne ntɛmkora wɔ ne fɔlda mu, na afei si so dua wɔ ha:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Nneɛma a ɛsi ho kwan sɛ wobɛbue ne:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Bue</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Wɔapopa Platform no ntɛmkora</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Wɔabue kasa a ɛboro mmeaeɛ %max no so no.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Anammɔn baako aka: popa Platform no ntɛmkora, na afei si so dua wɔ aseɛ ha.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Wɔansesa hwee: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform a ɛwɔ data korabea yi so bɛtumi akura mmuaeɛ dedaw no mmuutuo kakra. Sɛ bi wɔ hɔ a, popa ne ntɛmkora wɔ ne fɔlda mu:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Wobɛtumi ayɛ anammɔn a ɛtwa toɔ no mmuutuo %minutes akyi. San bue krataafa yi saa berɛ no.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Kɔmputa dwumadie foforɔ biara nkyerɛw ngu data korabea yi mu, anaa ɛyɛ nsakraeɛ a ɛnim kasa a ɛboro mmeaeɛ %max no so anaa ɛmpene sɛ ɛsie adeɛ. Wɔapopa ne ntɛmkora.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential foforɔ anaa Platform a ɛnnim kasa yi bɛhwere wɔn nkyerɛaseɛ berɛ a ɛresie adeɛ, na ɛnyɛ ne nyinaa na wobɛtumi ahunu wɔ ha.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Nsakraeɛ a ɛnim wɔn</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Wɔansesa hwee: di kan mia adaka a ɛfa kɔmputa dwumadie foforɔ no ho no.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Anammɔn baako aka. Wobɛtumi ayɛ no mmuutuo %minutes akyi.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     <message>
         <source>List</source>
         <translation>Din krataa</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Emu nsɛm kasa a wɔapaw %language nni hɔ bio. Paw foforɔ.</translation>
     </message>
 </context>
 <context>

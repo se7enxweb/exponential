@@ -5980,10 +5980,6 @@
         <translation>زبان‌ها را می‌توان بدون یکی از %max جا اضافه کرد. محتوا مانند هر زبان دیگری به آن‌ها ترجمه و به آن‌ها نمایش داده می‌شود، اما نمی‌توانند زبان اصلی یک شیء یا کلاس باشند. زبان‌هایی که جا دارند همان‌گونه که هستند می‌مانند.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>نرم‌افزار Platform روی این پایگاه داده هنوز پاسخ قدیمی را در حافظهٔ پنهان خود دارد و در این مدت از ذخیره کردن خودداری می‌کند. حافظهٔ پنهان آن را در دایرکتوری آن پاک کنید، سپس در اینجا تأیید کنید:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>این موارد مانع روشن کردن هستند:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>روشن کردن</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>حافظهٔ پنهان Platform پاک شده است</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>زبان‌های بیشتر از %max جا روشن شده‌اند.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>یک مرحله باقی مانده است: حافظهٔ پنهان Platform را پاک کنید، سپس در زیر تأیید کنید.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>هیچ چیز تغییر نکرد: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ممکن است یک Exponential Platform روی این پایگاه داده تا چند دقیقه پاسخ قدیمی را داشته باشد. اگر چنین نرم‌افزاری وجود دارد، حافظهٔ پنهان آن را در دایرکتوری آن پاک کنید:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>آخرین مرحله را می‌توان %minutes دقیقهٔ دیگر انجام داد. در آن زمان این صفحه را دوباره بارگیری کنید.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>هیچ نرم‌افزار دیگری در این پایگاه داده نمی‌نویسد، یا نسخه‌ای است که زبان‌های بیشتر از %max جا را می‌شناسد یا از ذخیره کردن خودداری می‌کند. حافظهٔ پنهان آن پاک شده است.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>یک Exponential دیگر یا یک Platform که این زبان‌ها را نمی‌شناسد، هنگام ذخیره کردن ترجمه‌های آن‌ها را از دست می‌دهد، و همهٔ این موارد را نمی‌توان در اینجا تشخیص داد.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>کدام نسخه‌ها آن‌ها را می‌شناسند</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>هیچ چیز تغییر نکرد: ابتدا کادر مربوط به نرم‌افزار دیگر را علامت بزنید.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>یک مرحله باقی مانده است. آن را می‌توان %minutes دقیقهٔ دیگر انجام داد.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>فهرست</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>زبان محتوای انتخاب‌شده %language دیگر وجود ندارد. زبان دیگری انتخاب کنید.</translation>
     </message>
 </context>
 <context>

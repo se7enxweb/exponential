@@ -5980,10 +5980,6 @@
         <translation>ენების დამატება შეიძლება %max ადგილიდან ერთ-ერთის გარეშე. შიგთავსი ამ ენებზე ისევე ითარგმნება და ჩანს, როგორც ნებისმიერ სხვა ენაზე, მაგრამ ისინი ვერ იქნება ობიექტის ან კლასის მთავარი ენა. ენები, რომლებსაც ადგილი აქვს, უცვლელი რჩება.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ამ მონაცემთა ბაზაზე მომუშავე Platform ქეშში კვლავ ინახავს ძველ პასუხს და მანამდე უარს ამბობს შენახვაზე. გაასუფთავეთ მისი ქეში მის დირექტორიაში, შემდეგ დაადასტურეთ ეს აქ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ჩართვას ხელს უშლის:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>ჩართვა</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform-ის ქეში გასუფთავებულია</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max ადგილის მიღმა ენები ჩართულია.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>დარჩა ერთი ნაბიჯი: გაასუფთავეთ Platform-ის ქეში, შემდეგ დაადასტურეთ ეს ქვემოთ.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>არაფერი შეცვლილა: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ამ მონაცემთა ბაზაზე მომუშავე Exponential Platform რამდენიმე წუთის განმავლობაში შეიძლება ძველ პასუხს ინახავდეს. თუ ასეთი არსებობს, გაასუფთავეთ მისი ქეში მის დირექტორიაში:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ბოლო ნაბიჯის შესრულება შესაძლებელი იქნება %minutes წუთში. მაშინ ხელახლა ჩატვირთეთ ეს გვერდი.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ამ მონაცემთა ბაზაში სხვა პროგრამული უზრუნველყოფა არ წერს, ან ეს არის ვერსია, რომელიც იცნობს %max ადგილის მიღმა ენებს ან უარს ამბობს შენახვაზე. მისი ქეში გასუფთავებულია.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>სხვა Exponential ან Platform, რომელიც ამ ენებს არ იცნობს, შენახვისას მათ თარგმანებს დაკარგავს, და აქ ყველა ასეთის ამოცნობა ვერ ხერხდება.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>რომელი ვერსიები იცნობს ამ ენებს</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>არაფერი შეცვლილა: ჯერ მონიშნეთ ველი სხვა პროგრამული უზრუნველყოფის შესახებ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>დარჩა ერთი ნაბიჯი. მისი შესრულება შესაძლებელი იქნება %minutes წუთში.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>სია</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>არჩეული შიგთავსის ენა %language აღარ არსებობს. აირჩიეთ სხვა.</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>ས་སྒོ་ %max ལས་གཅིག་ཡང་མེད་པར་སྐད་ཡིག་ཁ་སྐོང་འབད་ཚུགས། སྐད་ཡིག་གཞན་བཟུམ་སྦེ་ ནང་དོན་དེ་ཚུ་ནང་ཡིག་སྒྱུར་འབད་དེ་སྟོནམ་ཨིན། ཨིན་རུང་དེ་ཚུ་དངོས་པོ་ ཡང་ན་ རིགས་ཅིག་གི་སྐད་ཡིག་གཙོ་བོ་སྦེ་བཞག་མི་ཚུགས། ས་སྒོ་ཡོད་པའི་སྐད་ཡིག་ཚུ་ཡོད་པའི་བཟུམ་སྦེ་སྡོདཔ་ཨིན།</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>གནད་སྡུད་མཛོད་འདི་གུ་ཡོད་པའི་ Platform གི་ཀེཤ་ནང་ད་ལྟོ་ཡང་ལན་རྙིངམ་ཡོདཔ་ལས་ དེ་ཚུན་སྲུང་བཞག་ནི་ལུ་ངོས་ལེན་མི་འབད། དེའི་སྣོད་ཐོ་ནང་དེའི་ཀེཤ་གཙང་སྦྲ་འབད་ཞིནམ་ལས་ འདི་ནང་ངེས་བརྟན་འབད་གནང་:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>སྤར་ནི་ལུ་འདི་ཚུ་གིས་བཀག་དོ:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>སྤར།</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform གི་ཀེཤ་གཙང་སྦྲ་འབད་ཡི།</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>ས་སྒོ་ %max ལས་ལྷག་པའི་སྐད་ཡིག་ཚུ་སྤར་ཡོད།</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>གོམ་པ་གཅིག་ལྷག་ཡོད: Platform གི་ཀེཤ་གཙང་སྦྲ་འབད་ཞིནམ་ལས་ འོག་ལུ་ངེས་བརྟན་འབད་གནང་།</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ག་ཅི་ཡང་བསྒྱུར་བཅོས་མ་འབད: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>གནད་སྡུད་མཛོད་འདི་གུ་ཡོད་པའི་ Exponential Platform ཅིག་ནང་ སྐར་མ་དག་པ་ཅིག་གི་རིང་ལུ་ལན་རྙིངམ་ཡོད་འོང་། དེ་བཟུམ་ཅིག་ཡོད་པ་ཅིན་ དེའི་སྣོད་ཐོ་ནང་དེའི་ཀེཤ་གཙང་སྦྲ་འབད་གནང་:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>གོམ་པ་མཐའ་མ་འདི་སྐར་མ་ %minutes གི་ཤུལ་ལས་འབད་ཚུགས། དེའི་སྐབས་ཤོག་ལེབ་འདི་ལོག་མངོན་གསལ་འབད་གནང་།</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>མཉེན་ཆས་གཞན་གང་གིས་ཡང་གནད་སྡུད་མཛོད་འདི་ནང་མི་འབྲི། ཡང་ན་ དེ་ས་སྒོ་ %max ལས་ལྷག་པའི་སྐད་ཡིག་ཚུ་ཤེས་མི་ ཡང་ན་ སྲུང་བཞག་ནི་ལུ་ངོས་ལེན་མི་འབད་བའི་ཐོན་རིམ་ཅིག་ཨིན། དེའི་ཀེཤ་གཙང་སྦྲ་འབད་ཡོད།</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>སྐད་ཡིག་འདི་ཚུ་མི་ཤེས་པའི་ Exponential གཞན་ཅིག་ ཡང་ན་ Platform ཅིག་གིས་སྲུང་བཞག་པའི་སྐབས་ དེ་ཚུའི་ཡིག་སྒྱུར་བརླག་སྟོར་འགྱོ་འོང་། དེ་བཟུམ་ཆ་མཉམ་འདི་ནང་ངོས་འཛིན་འབད་མི་ཚུགས།</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ཐོན་རིམ་ག་ཅི་གིས་དེ་ཚུ་ཤེསཔ་ཨིན་ན།</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ག་ཅི་ཡང་བསྒྱུར་བཅོས་མ་འབད: མཉེན་ཆས་གཞན་གྱི་སྐོར་ལས་ཡོད་པའི་ཚེག་སྒྲོམ་ལུ་ཐོག་མར་རྟགས་བཀལ་གནང་།</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>གོམ་པ་གཅིག་ལྷག་ཡོད། དེ་སྐར་མ་ %minutes གི་ཤུལ་ལས་འབད་ཚུགས།</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ཐོ་ཡིག</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>སེལ་འཐུ་འབད་མི་ནང་དོན་སྐད་ཡིག་ %language ད་ལྟོ་མེད། གཞན་ཅིག་སེལ་འཐུ་འབད་གནང་།</translation>
     </message>
 </context>
 <context>

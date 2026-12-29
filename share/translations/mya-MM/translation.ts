@@ -5980,10 +5980,6 @@
         <translation>နေရာ %max ခုထဲမှ တစ်ခုမျှ မယူဘဲ ဘာသာစကားများကို ထည့်နိုင်သည်။ အကြောင်းအရာကို အခြားဘာသာစကားများကဲ့သို့ ၎င်းတို့သို့ ဘာသာပြန်ပြီး ၎င်းတို့ဖြင့် ပြသသော်လည်း ၎င်းတို့သည် အရာဝတ္ထု သို့မဟုတ် အတန်းအစား၏ အဓိကဘာသာစကား မဖြစ်နိုင်ပါ။ နေရာရှိသော ဘာသာစကားများသည် ယခင်အတိုင်း ရှိနေမည်။</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ဤဒေတာဘေ့စ်ပေါ်ရှိ Platform သည် ၎င်း၏ ကက်ရှ်တွင် အဖြေဟောင်း ရှိနေသေးပြီး ယခုအတောအတွင်း သိမ်းဆည်းခြင်းကို ငြင်းပယ်သည်။ ၎င်း၏ လမ်းကြောင်းတွဲတွင် ၎င်း၏ ကက်ရှ်ကို ရှင်းပါ၊ ထို့နောက် ဤနေရာတွင် အတည်ပြုပါ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>အောက်ပါတို့သည် ဖွင့်ခြင်းကို တားဆီးနေသည်:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>ဖွင့်ရန်</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform ၏ ကက်ရှ်ကို ရှင်းလင်းပြီးပါပြီ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>နေရာ %max ခုထက် ပိုသော ဘာသာစကားများကို ဖွင့်ထားသည်။</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>တစ်ဆင့်သာ ကျန်သည်: Platform ၏ ကက်ရှ်ကို ရှင်းပါ၊ ထို့နောက် အောက်တွင် အတည်ပြုပါ။</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ဘာမျှ မပြောင်းခဲ့ပါ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ဤဒေတာဘေ့စ်ပေါ်ရှိ Exponential Platform တွင် အဖြေဟောင်းသည် မိနစ်အနည်းငယ် ရှိနေနိုင်သည်။ ရှိပါက ၎င်း၏ လမ်းကြောင်းတွဲတွင် ၎င်း၏ ကက်ရှ်ကို ရှင်းပါ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>နောက်ဆုံးအဆင့်ကို နောက် %minutes မိနစ်တွင် လုပ်ဆောင်နိုင်သည်။ ထိုအချိန်တွင် ဤစာမျက်နှာကို ပြန်ဖွင့်ပါ။</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>အခြားဆော့ဖ်ဝဲသည် ဤဒေတာဘေ့စ်သို့ မရေးပါ၊ သို့မဟုတ် ၎င်းသည် နေရာ %max ခုထက် ပိုသော ဘာသာစကားများကို သိသော သို့မဟုတ် သိမ်းဆည်းခြင်းကို ငြင်းပယ်သော ဗားရှင်း ဖြစ်သည်။ ၎င်း၏ ကက်ရှ်ကို ရှင်းလင်းပြီးပါပြီ။</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ဤဘာသာစကားများကို မသိသော အခြား Exponential သို့မဟုတ် Platform သည် သိမ်းဆည်းသည့်အခါ ၎င်းတို့၏ ဘာသာပြန်ချက်များကို ပျောက်ဆုံးစေမည်ဖြစ်ပြီး ၎င်းတို့အားလုံးကို ဤနေရာတွင် မသိရှိနိုင်ပါ။</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>မည်သည့်ဗားရှင်းများက ဤဘာသာစကားများကို သိသနည်း</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ဘာမျှ မပြောင်းခဲ့ပါ: အခြားဆော့ဖ်ဝဲအကြောင်း အကွက်ကို အရင် အမှန်ခြစ်ပါ။</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>တစ်ဆင့်သာ ကျန်သည်။ ၎င်းကို နောက် %minutes မိနစ်တွင် လုပ်ဆောင်နိုင်သည်။</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>စာရင်း</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ရွေးထားသော အကြောင်းအရာဘာသာစကား %language မရှိတော့ပါ။ အခြားတစ်ခုကို ရွေးပါ။</translation>
     </message>
 </context>
 <context>

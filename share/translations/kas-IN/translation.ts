@@ -5980,10 +5980,6 @@
         <translation>زَبان ہیکَن %max جایَو منٛزٕ کُنہِ ورٲے شامِل کرنہٕ یِتھ۔ مَواد چھُ تِمَن منز کُنہِ تہِ بییہِ زَبانہِ ہٕنٛدۍ پٲٹھۍ ترجمہ کرنہٕ تہٕ ہاونہٕ یِوان، مگر تِم ہیکَن نہٕ کُنہِ آبجیکٹٕچ یا کلاسٕچ مَرکٔزی زَبان بٔنِتھ۔ جاے واجِنہِ زَبان چھِ تِتھَے پٲٹھۍ روزان یِتھہٕ پٲٹھۍ چھِ۔</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>یَتھ ڈیٹا بیسَس پیٹھ Platform کِس کیشَس منز چھُ وُنہِ تہِ پرٛون جَواب تہٕ توٚت تام چھُ سُہ محفوظ کرنہٕ نِش اِنکار کران۔ تَمہِ کِس فولڈَرَس منز تَمیُک کیش صاف کٔرِو، پَتہٕ یێتہِ تَصدیٖق کٔرِو:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>چالوٗ کرنَس منز چھِ یِم رُکاوَٹہٕ:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>چالوٗ کٔرِو</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform ہُنٛد کیش چھُ صاف کرنہٕ آمُت</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max جایَو کھۄتہٕ زیادہ زَبانَن ہٕنٛز سَہوٗلِیَت چھیہ چالوٗ۔</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>اکھ قَدَم چھُ باقی: Platform ہُنٛد کیش صاف کٔرِو، پَتہٕ تَل تَصدیٖق کٔرِو۔</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>کٔنہِ چھُنہٕ بَدلاونہٕ آمُت: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>یَتھ ڈیٹا بیسَس پیٹھ ہیکہِ کُنہِ Exponential Platform نِش کینٛژَن مِنٹَن تام پرٛون جَواب ٲسِتھ۔ اَگر تیُتھ کانٛہہ چھُ، تَمہِ کِس فولڈَرَس منز تَمیُک کیش صاف کٔرِو:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ٲخری قَدَم ہیکہِ %minutes مِنٹَو پَتہٕ کرنہٕ یِتھ۔ تیٚلہِ کٔرِو یہِ صَفحہ دوبارہ لوڈ۔</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>بییہِ کانٛہہ سافٹ ویر چھُنہٕ یَتھ ڈیٹا بیسَس منز لیکھان، یا چھُ سُہ تیُتھ ؤرژَن یُس %max جایَو کھۄتہٕ زیادہ زَبان زانان چھُ یا محفوظ کرنہٕ نِش اِنکار کران چھُ۔ تَمیُک کیش چھُ صاف کرنہٕ آمُت۔</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>بییہِ کانٛہہ Exponential یا Platform یُس یِم زَبان چھُنہٕ زانان، راوراوِ محفوظ کرنہٕ وِزِ تِہٕنٛدۍ ترجمہ، تہٕ تیُتھ پرٛتھ اکھ ہیکہِ نہٕ یێتہِ پَرزناونہٕ یِتھ۔</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>کَم ؤرژَن چھِ یِم زَبان زانان</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>کٔنہِ چھُنہٕ بَدلاونہٕ آمُت: گۄڈنیک بییہِ سافٹ ویرٕ مُتلِق باکسَس پیٹھ نِشان لایِو۔</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>اکھ قَدَم چھُ باقی۔ یہِ ہیکہِ %minutes مِنٹَو پَتہٕ کرنہٕ یِتھ۔</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>فِہرِسٹ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ژُنٛمٕژ مَواد زَبان %language چھنہٕ وُنۍ مَوجوٗد۔ بییہِ کانٛہہ ژُنِو۔</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>Puen amestase llingües ensin ocupar ún de los %max sitios. El conteníu tradúzse a elles y amuésase nelles como en cualquier otra llingua, pero nun puen ser la llingua principal d'un oxetu nin d'una clas. Les llingües con sitiu queden como tán.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>La Platform qu'usa esta base de datos entá tien la respuesta antigua na so caché y mentanto niégase a guardar. Llimpia la so caché nel so direutoriu y dempués confírmalo equí:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Esto torga l'activación:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Activar</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>La caché de la Platform ta llimpia</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Les llingües más allá de los %max sitios tán activaes.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Falta un pasu: llimpia la caché de la Platform y dempués confírmalo embaxo.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nun se camudó nada: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Una Exponential Platform qu'use esta base de datos pue tener la respuesta antigua demientres dellos minutos. Si hai una, llimpia la so caché nel so direutoriu:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>L'últimu pasu va poder facese dientro de %minutes minutos. Vuelve cargar esta páxina entós.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nengún otru software escribe nesta base de datos, o ye una versión que conoz les llingües más allá de los %max sitios o que se niega a guardar. Llimpióse la so caché.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Otru Exponential o una Platform que nun conoza estes llingües perdería les sos traducciones al guardar, y equí nun puen reconocese toos.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Qué versiones les conocen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nun se camudó nada: marca primero la caxella sobre l'otru software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Falta un pasu. Va poder facese dientro de %minutes minutos.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
     <message>
         <source>List</source>
         <translation>Llista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>La llingua de conteníu escoyida, %language, yá nun esiste. Escueyi otra.</translation>
     </message>
 </context>
 <context>

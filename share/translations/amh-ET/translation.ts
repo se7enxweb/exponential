@@ -5978,10 +5978,6 @@
         <translation>ቋንቋዎች ከ %max ቦታዎች አንዱን ሳይይዙ ሊጨመሩ ይችላሉ። ይዘት እንደማንኛውም ሌላ ቋንቋ ወደ እነሱ ይተረጎማል፣ በእነሱም ይታያል፣ ነገር ግን የአንድ ነገር ወይም ክፍል ዋና ቋንቋ ሊሆኑ አይችሉም። ቦታ ያላቸው ቋንቋዎች እንዳሉ ይቆያሉ።</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>በዚህ የውሂብ ጎታ ላይ ያለው Platform አሁንም የድሮውን መልስ በመሸጎጫው ውስጥ ይዟል፣ እስከዚያም ማስቀመጥን አይቀበልም። በማውጫው ውስጥ መሸጎጫውን ያጽዱ፣ ከዚያም እዚህ ያረጋግጡ፦</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ማብራትን የሚከለክሉት እነዚህ ናቸው፦</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>አብራ</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>የ Platform መሸጎጫ ጸድቷል</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>ከ %max ቦታዎች በላይ ያሉ ቋንቋዎች በርተዋል።</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>አንድ ደረጃ ይቀራል፦ የ Platform መሸጎጫን ያጽዱ፣ ከዚያም ከታች ያረጋግጡ።</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ምንም አልተቀየረም፦ %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>በዚህ የውሂብ ጎታ ላይ ያለ Exponential Platform ለጥቂት ደቂቃዎች የድሮውን መልስ ሊይዝ ይችላል። ካለ፣ በማውጫው ውስጥ መሸጎጫውን ያጽዱ፦</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>የመጨረሻው ደረጃ ከ %minutes ደቂቃዎች በኋላ ሊከናወን ይችላል። በዚያን ጊዜ ይህን ገጽ እንደገና ይጫኑ።</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ሌላ ሶፍትዌር በዚህ የውሂብ ጎታ ላይ አይጽፍም፣ ወይም ከ %max ቦታዎች በላይ ያሉ ቋንቋዎችን የሚያውቅ ወይም ማስቀመጥን የማይቀበል ስሪት ነው። መሸጎጫው ጸድቷል።</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>እነዚህን ቋንቋዎች የማያውቅ ሌላ Exponential ወይም Platform ሲያስቀምጥ ትርጉሞቻቸውን ያጠፋል፣ ሁሉም ደግሞ እዚህ ሊታወቁ አይችሉም።</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>የትኞቹ ስሪቶች ያውቋቸዋል</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ምንም አልተቀየረም፦ መጀመሪያ ስለ ሌላው ሶፍትዌር ያለውን አመልካች ሳጥን ምልክት ያድርጉ።</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>አንድ ደረጃ ይቀራል። ከ %minutes ደቂቃዎች በኋላ ሊከናወን ይችላል።</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ዝርዝር</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>የተመረጠው የይዘት ቋንቋ %language ከእንግዲህ የለም። ሌላ ይምረጡ።</translation>
     </message>
 </context>
 <context>

@@ -5978,10 +5978,6 @@
         <translation>Hægt er að bæta við tungumálum án þess að nota eitt af plássunum %max. Efni er þýtt á þau og birt á þeim eins og á öðrum tungumálum, en þau geta ekki verið aðaltungumál hlutar eða klasa. Tungumál með pláss haldast óbreytt.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform á þessum gagnagrunni er enn með gamla svarið í skyndiminni sínu og neitar að vista á meðan. Hreinsaðu skyndiminnið í möppu þess og staðfestu það svo hér:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Þetta kemur í veg fyrir að hægt sé að kveikja:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Kveikja</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Skyndiminni Platform hefur verið hreinsað</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Kveikt er á tungumálum umfram plássin %max.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Eitt skref er eftir: hreinsaðu skyndiminni Platform og staðfestu það svo hér fyrir neðan.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Engu var breytt: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform á þessum gagnagrunni getur verið með gamla svarið í nokkrar mínútur. Ef það er til staðar skaltu hreinsa skyndiminnið í möppu þess:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Hægt er að ljúka síðasta skrefinu eftir %minutes mín. Hladdu þessari síðu þá aftur.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Enginn annar hugbúnaður skrifar í þennan gagnagrunn, eða það er útgáfa sem þekkir tungumál umfram plássin %max eða neitar að vista. Skyndiminni hans hefur verið hreinsað.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Annað Exponential eða Platform sem þekkir ekki þessi tungumál myndi glata þýðingum þeirra við vistun, og ekki er hægt að bera kennsl á hvert einasta hér.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Hvaða útgáfur þekkja þau</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Engu var breytt: hakaðu fyrst við reitinn um hinn hugbúnaðinn.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Eitt skref er eftir. Hægt er að ljúka því eftir %minutes mín.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Listi</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Valda efnistungumálið %language er ekki lengur til. Veldu annað.</translation>
     </message>
 </context>
 <context>

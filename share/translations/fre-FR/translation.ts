@@ -5976,10 +5976,6 @@
         <translation>Des langues peuvent être ajoutées sans occuper l'une des %max places. Les contenus y sont traduits et affichés comme dans toute autre langue, mais elles ne peuvent pas être la langue principale d'un objet ou d'une classe. Les langues qui ont une place restent telles quelles.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>La Platform qui utilise cette base de données a encore l'ancienne réponse dans son cache et refuse d'enregistrer en attendant. Videz son cache dans son répertoire, puis confirmez-le ici :</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ce qui empêche l'activation :</translation>
     </message>
@@ -5994,10 +5990,6 @@
     <message>
         <source>Switch on</source>
         <translation>Activer</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Le cache de la Platform est vidé</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6020,12 +6012,36 @@
         <translation>Les langues au-delà des %max places sont activées.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Il reste une étape : videz le cache de la Platform, puis confirmez-le ci-dessous.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Rien n'a été modifié : %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Une Exponential Platform qui utilise cette base de données peut garder l'ancienne réponse pendant quelques minutes. S'il y en a une, videz son cache dans son répertoire :</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>La dernière étape pourra être effectuée dans %minutes minutes. Rechargez alors cette page.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Aucun autre logiciel n'écrit dans cette base de données, ou bien il s'agit d'une version qui connaît les langues au-delà des %max places ou qui refuse d'enregistrer. Son cache a été vidé.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Un autre Exponential ou une Platform qui ne connaît pas ces langues perdrait leurs traductions lors d'un enregistrement, et tous ne peuvent pas être détectés ici.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Quelles versions les connaissent</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Rien n'a été modifié : cochez d'abord la case concernant les autres logiciels.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Il reste une étape. Elle pourra être effectuée dans %minutes minutes.</translation>
     </message>
 </context>
 <context>
@@ -52121,6 +52137,10 @@ Vous devrez changer la classe du nœud à l&apos;aide de la fonction d&apos;éch
     <message>
         <source>You have to have at least one group that the workflow belongs to!</source>
         <translation>Le workflow doit appartenir à au moins un groupe !</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>La langue de contenu choisie, %language, n'existe plus. Choisissez-en une autre.</translation>
     </message>
 </context>
 <context>

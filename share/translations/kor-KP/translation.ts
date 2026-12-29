@@ -5980,10 +5980,6 @@
         <translation>%max개의 자리를 사용하지 않고 언어를 추가할수 있습니다. 콘텐츠는 다른 언어와 마찬가지로 이러한 언어로 번역되고 표시되지만, 이러한 언어는 객체나 클라스의 기본언어가 될수 없습니다. 자리가 있는 언어는 그대로 유지됩니다.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>이 자료기지를 사용하는 Platform의 캐시에 아직 이전 응답이 남아있어 그동안 저장이 거부됩니다. Platform의 등록부에서 캐시를 지운 다음 여기에서 확인하십시오:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>켤수 없는 리유:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>켜기</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform의 캐시를 지웠음</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max개의 자리를 초과하는 언어가 켜져있습니다.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>한 단계가 남았습니다. Platform의 캐시를 지운 다음 아래에서 확인하십시오.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>변경된 내용이 없습니다: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>이 자료기지를 사용하는 Exponential Platform에 몇분동안 이전 응답이 남아있을수 있습니다. 해당하는 경우 그 등록부에서 캐시를 지우십시오:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>마지막 단계는 %minutes분 후에 수행할수 있습니다. 그때 이 페지를 다시 불러오십시오.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>이 자료기지에 쓰는 다른 프로그람이 없거나, 해당 프로그람이 %max개의 자리를 초과하는 언어를 인식하는 판 또는 저장을 거부하는 판입니다. 해당 캐시는 지워졌습니다.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>이러한 언어를 인식하지 못하는 다른 Exponential이나 Platform에서 저장하면 해당 언어의 번역이 손실되며, 여기에서 모두 감지할수 있는것은 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>이러한 언어를 인식하는 판</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>변경된 내용이 없습니다. 먼저 다른 프로그람에 관한 확인란을 선택하십시오.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>한 단계가 남았습니다. %minutes분 후에 수행할수 있습니다.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>목록</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>선택한 콘텐츠언어 %language이(가) 더 이상 존재하지 않습니다. 다른 언어를 선택하십시오.</translation>
     </message>
 </context>
 <context>

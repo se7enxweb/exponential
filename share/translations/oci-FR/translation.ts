@@ -5980,10 +5980,6 @@
         <translation>Se pòdon apondre de lengas sens ocupar una de las %max plaças. Lo contengut i es traduch e afichat coma dins tota autra lenga, mas pòdon pas èsser la lenga principala d'un objècte o d'una classa. Las lengas qu'an una plaça demòran coma son.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>La Platform qu'utiliza aquesta basa de donadas a encara la responsa anciana dins son escondedor e refusa d'enregistrar del temps. Voidatz son escondedor dins son repertòri, puèi confirmatz-o aicí:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Aquò empacha l'activacion:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Activar</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>L'escondedor de la Platform es voidat</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Las lengas al delà de las %max plaças son activadas.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Demòra una etapa: voidatz l'escondedor de la Platform, puèi confirmatz-o çai-jos.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Res es pas estat modificat: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Una Exponential Platform qu'utiliza aquesta basa de donadas pòt aver la responsa anciana pendent qualques minutas. Se n'i a una, voidatz son escondedor dins son repertòri:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>La darrièra etapa se poirà far d'aicí %minutes minutas. Tornatz cargar aquesta pagina alara.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Cap d'autre logicial escriu pas dins aquesta basa de donadas, o es una version que coneis las lengas al delà de las %max plaças o que refusa d'enregistrar. Son escondedor es estat voidat.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Un autre Exponential o una Platform que coneis pas aquestas lengas perdriá lors traduccions en enregistrant, e se pòdon pas totes reconéisser aicí.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Quinas versions las coneisson</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Res es pas estat modificat: marcatz d'en primièr la casa sus l'autre logicial.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Demòra una etapa. Se poirà far d'aicí %minutes minutas.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
     <message>
         <source>List</source>
         <translation>Lista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>La lenga de contengut causida, %language, existís pas mai. Causissètz-ne una autra.</translation>
     </message>
 </context>
 <context>

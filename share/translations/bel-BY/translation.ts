@@ -5980,10 +5980,6 @@
         <translation>Мовы можна дадаваць без аднаго з %max месцаў. Змесціва перакладаецца на іх і паказваецца на іх, як і на любой іншай мове, але яны не могуць быць асноўнай мовай аб'екта або класа. Мовы, якія маюць месца, застаюцца без змен.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform у гэтай базе даных яшчэ мае ў сваім кэшы стары адказ і тым часам адмаўляецца захоўваць. Ачысціце яе кэш у яе каталогу, потым пацвердзіце гэта тут:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Уключэнню перашкаджае наступнае:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Уключыць</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Кэш Platform ачышчаны</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Мовы звыш %max месцаў уключаны.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Застаўся адзін крок: ачысціце кэш Platform, потым пацвердзіце гэта ніжэй.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Нічога не зменена: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform у гэтай базе даных можа яшчэ некалькі хвілін мець стары адказ. Калі яна ёсць, ачысціце яе кэш у яе каталогу:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Апошні крок можна выканаць праз %minutes хв. Тады загрузіце гэту старонку зноў.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ніякая іншая праграма не запісвае ў гэту базу даных, або гэта версія, якая ведае мовы звыш %max месцаў ці адмаўляецца захоўваць. Яе кэш ачышчаны.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Іншы Exponential або Platform, якія не ведаюць гэтых моў, пры захаванні страцілі б іх пераклады, і не кожную такую праграму можна распазнаць тут.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Якія версіі іх ведаюць</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Нічога не зменена: спачатку пастаўце сцяжок пра іншыя праграмы.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Застаўся адзін крок. Яго можна выканаць праз %minutes хв.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Спіс</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Выбранай мовы змесціва %language больш не існуе. Выберыце іншую.</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>Gabhaidh cànanan a chur ris gun aon dhe na %max àite a chleachdadh. Thèid susbaint eadar-theangachadh dhaibh agus a shealltainn annta mar ann an cànan sam bith eile, ach chan urrainn dhaibh a bhith nam prìomh chànan aig oibseact no clas. Fuirichidh na cànanan aig a bheil àite mar a tha iad.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Tha an t-seann fhreagairt fhathast san tasgadan aig Platform air an stòr-dàta seo agus tha e a' diùltadh sàbhaladh aig an àm seo. Falamhaichibh an tasgadan aige sa phasgan aige, an uair sin dearbhaibh an-seo e:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Tha seo a' cur bacadh air a chur air:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Cuir air</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Tha an tasgadan aig Platform air fhalamhachadh</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Tha cànanan a bharrachd air na %max àite air an cur air.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Tha aon cheum air fhàgail: falamhaichibh an tasgadan aig Platform, an uair sin dearbhaibh gu h-ìosal e.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Cha deach dad atharrachadh: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Faodaidh an t-seann fhreagairt a bhith aig Exponential Platform air an stòr-dàta seo fad beagan mhionaidean. Ma tha fear ann, falamhaichibh an tasgadan aige sa phasgan aige:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Gabhaidh an ceum mu dheireadh a dhèanamh an ceann %minutes mionaidean. Luchdaichibh an duilleag seo a-rithist an uair sin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Chan eil bathar-bog sam bith eile a' sgrìobhadh dhan stòr-dàta seo, no 's e tionndadh a th' ann a dh'aithnicheas cànanan a bharrachd air na %max àite no a dhiùltas sàbhaladh. Chaidh an tasgadan aige fhalamhachadh.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Chailleadh Exponential eile no Platform nach aithnich na cànanan seo na h-eadar-theangachaidhean aca nuair a shàbhaileas e, agus cha ghabh a h-uile fear aithneachadh an-seo.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Dè na tionndaidhean a dh'aithnicheas iad</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Cha deach dad atharrachadh: cuiribh comharra sa bhogsa mun bhathar-bog eile an toiseach.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Tha aon cheum air fhàgail. Gabhaidh a dhèanamh an ceann %minutes mionaidean.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
     <message>
         <source>List</source>
         <translation>Liosta</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Chan eil an cànan susbainte a chaidh a thaghadh, %language, ann tuilleadh. Taghaibh fear eile.</translation>
     </message>
 </context>
 <context>

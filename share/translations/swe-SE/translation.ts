@@ -5969,10 +5969,6 @@
         <translation>Språk kan läggas till utan någon av de %max platserna. Innehåll översätts till dem och visas på dem som på alla andra språk, men de kan inte vara huvudspråk för ett objekt eller en klass. Språk med en plats förblir som de är.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Den Platform som använder den här databasen har fortfarande det gamla svaret i sin cache och vägrar att spara under tiden. Töm dess cache i dess katalog och bekräfta det sedan här:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Det här hindrar att det slås på:</translation>
     </message>
@@ -5987,10 +5983,6 @@
     <message>
         <source>Switch on</source>
         <translation>Slå på</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cachen för Platform är tömd</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6013,12 +6005,36 @@
         <translation>Språk utöver de %max platserna är påslagna.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Ett steg återstår: töm cachen för Platform och bekräfta det sedan nedan.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Inget ändrades: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>En Exponential Platform på den här databasen kan ha kvar det gamla svaret i några minuter. Om det finns en, töm dess cache i dess katalog:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Det sista steget kan göras om %minutes minuter. Ladda om den här sidan då.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ingen annan programvara skriver till den här databasen, eller så är det en version som känner till språk utöver de %max platserna eller vägrar att spara. Dess cache har tömts.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>En annan Exponential eller en Platform som inte känner till de här språken skulle förlora deras översättningar när den sparar, och alla kan inte kännas igen här.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Vilka versioner som känner till dem</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Inget ändrades: markera först rutan om den andra programvaran.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Ett steg återstår. Det kan göras om %minutes minuter.</translation>
     </message>
 </context>
 <context>
@@ -52049,6 +52065,10 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>Process list</source>
         <translation>Processlista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Det valda innehållsspråket %language finns inte längre. Välj ett annat.</translation>
     </message>
 </context>
 <context>

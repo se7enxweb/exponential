@@ -6018,10 +6018,6 @@
         <translation>Sprog kan tilføjes uden en af de %max pladser. Indhold oversættes til dem og vises på dem som på ethvert andet sprog, men de kan ikke være hovedsprog for et objekt eller en klasse. Sprog med en plads forbliver, som de er.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Den Platform, der bruger denne database, har stadig det gamle svar i sin cache og afviser at gemme imens. Ryd dens cache i dens mappe, og bekræft det derefter her:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Dette forhindrer, at det slås til:</translation>
     </message>
@@ -6036,10 +6032,6 @@
     <message>
         <source>Switch on</source>
         <translation>Slå til</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cachen for Platform er ryddet</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6062,12 +6054,36 @@
         <translation>Sprog ud over de %max pladser er slået til.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Der er ét trin tilbage: ryd cachen for Platform, og bekræft det derefter nedenfor.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Intet blev ændret: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>En Exponential Platform på denne database kan have det gamle svar i nogle minutter. Hvis der er en, så ryd dens cache i dens mappe:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Det sidste trin kan udføres om %minutes minutter. Genindlæs denne side til den tid.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ingen anden software skriver til denne database, eller det er en version, der kender sprog ud over de %max pladser eller afviser at gemme. Dens cache er blevet ryddet.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>En anden Exponential eller en Platform, der ikke kender disse sprog, ville miste deres oversættelser, når den gemmer, og ikke alle kan genkendes her.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Hvilke versioner der kender dem</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Intet blev ændret: marker først feltet om den anden software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Der er ét trin tilbage. Det kan udføres om %minutes minutter.</translation>
     </message>
 </context>
 <context>
@@ -59611,6 +59627,10 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>List</source>
         <translation>Liste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Det valgte indholdssprog %language findes ikke længere. Vælg et andet.</translation>
     </message>
 </context>
 <context>

@@ -5978,10 +5978,6 @@
         <translation>زبانیں %max جگہوں میں سے کسی جگہ کے بغیر شامل کی جا سکتی ہیں۔ مواد کا ان میں ترجمہ ہوتا ہے اور وہ ان میں کسی بھی دوسری زبان کی طرح دکھایا جاتا ہے، لیکن وہ کسی آبجیکٹ یا کلاس کی بنیادی زبان نہیں ہو سکتیں۔ جن زبانوں کے پاس جگہ ہے وہ ویسی ہی رہتی ہیں۔</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>اس ڈیٹا بیس پر موجود Platform کے کیش میں اب بھی پرانا جواب ہے اور وہ اس دوران محفوظ کرنے سے انکار کرتا ہے۔ اس کی ڈائریکٹری میں اس کا کیش صاف کریں، پھر یہاں اس کی تصدیق کریں:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>آن کرنے میں یہ رکاوٹیں ہیں:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>آن کریں</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform کا کیش صاف کر دیا گیا ہے</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max جگہوں سے زائد زبانیں آن کر دی گئی ہیں۔</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ایک مرحلہ باقی ہے: Platform کا کیش صاف کریں، پھر نیچے اس کی تصدیق کریں۔</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>کچھ تبدیل نہیں کیا گیا: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>اس ڈیٹا بیس پر موجود Exponential Platform کے پاس چند منٹ تک پرانا جواب ہو سکتا ہے۔ اگر ایسا کوئی موجود ہے تو اس کی ڈائریکٹری میں اس کا کیش صاف کریں:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>آخری مرحلہ %minutes منٹ بعد مکمل کیا جا سکتا ہے۔ تب یہ صفحہ دوبارہ لوڈ کریں۔</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>کوئی دوسرا سافٹ ویئر اس ڈیٹا بیس میں نہیں لکھتا، یا وہ ایسا ورژن ہے جو %max جگہوں سے زائد زبانوں کو جانتا ہے یا محفوظ کرنے سے انکار کرتا ہے۔ اس کا کیش صاف کر دیا گیا ہے۔</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>کوئی دوسرا Exponential یا Platform جو ان زبانوں کو نہیں جانتا، محفوظ کرتے وقت ان کے ترجمے کھو دے گا، اور یہاں ہر ایک کو پہچانا نہیں جا سکتا۔</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>کون سے ورژن انہیں جانتے ہیں</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>کچھ تبدیل نہیں کیا گیا: پہلے دوسرے سافٹ ویئر سے متعلق چیک باکس پر نشان لگائیں۔</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ایک مرحلہ باقی ہے۔ اسے %minutes منٹ بعد مکمل کیا جا سکتا ہے۔</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>فہرست</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>مواد کی منتخب کردہ زبان %language اب موجود نہیں ہے۔ کوئی دوسری زبان منتخب کریں۔</translation>
     </message>
 </context>
 <context>

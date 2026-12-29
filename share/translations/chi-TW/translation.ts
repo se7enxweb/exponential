@@ -5978,10 +5978,6 @@
         <translation>新增語言時可以不佔用 %max 個名額。內容可以像其他語言一樣翻譯成這些語言並以這些語言顯示，但它們不能作為物件或類別的主要語言。有名額的語言維持不變。</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>此資料庫上的 Platform 快取中仍是舊的結果，在此期間它會拒絕儲存。請在其目錄中清除其快取，然後在此處確認：</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>以下情況妨礙開啟：</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>開啟</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform 的快取已清除</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>超出 %max 個名額的語言功能已開啟。</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>還差一個步驟：請清除 Platform 的快取，然後在下方確認。</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>未變更任何內容：%reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>此資料庫上的 Exponential Platform 可能在幾分鐘內仍保留舊的結果。如果有，請在其目錄中清除其快取：</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>最後一個步驟可在 %minutes 分鐘後執行。請屆時重新載入此頁面。</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>沒有其他軟體寫入此資料庫，或者該軟體的版本能識別超出 %max 個名額的語言或會拒絕儲存。其快取已清除。</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>如果另一個 Exponential 或 Platform 無法識別這些語言，它在儲存時會遺失這些語言的翻譯，而此處無法識別出每一個這樣的軟體。</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>哪些版本能識別這些語言</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>未變更任何內容：請先勾選有關其他軟體的核取方塊。</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>還差一個步驟。可在 %minutes 分鐘後執行。</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>清單</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>所選的內容語言 %language 已不存在。請選擇另一種語言。</translation>
     </message>
 </context>
 <context>

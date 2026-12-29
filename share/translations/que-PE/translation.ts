@@ -5980,10 +5980,6 @@
         <translation>Simikunata yapayta atikun, %max tiyanamanta mana hukninta hap'ispa. Ukhunqa chay simikunaman t'ikrakun, chaykunapitaq rikuchikun, sapa huk simipi hina, ichaqa mana objetup nitaq t'aqap hatun simin kayta atinkuchu. Tiyanayuq simikunaqa kasqankuman hina qipanku.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Kay willakuna waqaychanapi kaq Platform hinallaraq mawk'a kutichiyta utqay waqaychanpi hap'ichkan, chaykama mana waqaychayta munanchu. Karpetanpi utqay waqaychanta pichay, chaymanta kaypi chiqaqchay:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Kaykunan llamk'achiyta hark'achkan:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Llamk'achiy</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform nisqap utqay waqaychan pichasqaña</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max tiyanamanta aswan simikuna llamk'achisqa kanku.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Huk puriyllam qipan: Platform nisqap utqay waqaychanta pichay, chaymanta uraypi chiqaqchay.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Manan imapas hukchasqachu karqan: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Kay willakuna waqaychanapi kaq Exponential Platform iskay kimsa minutokama mawk'a kutichiyta hap'iyta atin. Huk kaptinqa, karpetanpi utqay waqaychanta pichay:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Qipa puriyta %minutes minuto qipaman ruwayta atikun. Chaypacha kay raphita huktawan kichariy.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Mana huk kamachiypas kay willakuna waqaychanapi qillqanchu, utaq %max tiyanamanta aswan simikunata riqsiq versiyunmi, utaq mana waqaychayta munaqmi. Utqay waqaychan pichasqaña.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Kay simikunata mana riqsiq huk Exponential utaq Platform waqaychaspa t'ikrayninkuta chinkachinman, manataqmi llapantachu kaypi riqsiyta atikun.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Mayqin versiyunkuna riqsinku</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Manan imapas hukchasqachu karqan: ñawpaqta huk kamachiykunamanta kitita unanchay.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Huk puriyllam qipan. %minutes minuto qipaman ruwayta atikun.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
     <message>
         <source>List</source>
         <translation>Sinru</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Akllasqa ukhun simi %language manaña kanchu. Hukta akllay.</translation>
     </message>
 </context>
 <context>

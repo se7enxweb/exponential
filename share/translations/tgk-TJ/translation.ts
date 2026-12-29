@@ -5980,10 +5980,6 @@
         <translation>Забонҳоро бе яке аз %max ҷой илова кардан мумкин аст. Мундариҷа мисли ҳар забони дигар ба онҳо тарҷума ва бо онҳо намоиш дода мешавад, аммо онҳо забони асосии объект ё синф шуда наметавонанд. Забонҳое, ки ҷой доранд, бетағйир мемонанд.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform дар ин пойгоҳи додаҳо ҳанӯз ҷавоби кӯҳнаро дар кэши худ дорад ва дар ин муддат аз захира кардан худдорӣ мекунад. Кэши онро дар ҷузвдони он тоза кунед, баъд инро дар ин ҷо тасдиқ кунед:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ба фаъол кардан инҳо монеъ мешаванд:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Фаъол кардан</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Кэши Platform тоза карда шуд</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Забонҳои берун аз %max ҷой фаъоланд.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Як қадам боқӣ мондааст: кэши Platform-ро тоза кунед, баъд инро дар зер тасдиқ кунед.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Чизе тағйир наёфт: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform дар ин пойгоҳи додаҳо метавонад чанд дақиқа ҷавоби кӯҳнаро дошта бошад. Агар он вуҷуд дошта бошад, кэши онро дар ҷузвдони он тоза кунед:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Қадами охиринро пас аз %minutes дақиқа иҷро кардан мумкин аст. Он вақт ин саҳифаро аз нав бор кунед.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ҳеҷ барномаи дигар ба ин пойгоҳи додаҳо наменависад, ё он версияест, ки забонҳои берун аз %max ҷойро мешиносад ё аз захира кардан худдорӣ мекунад. Кэши он тоза карда шудааст.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential-и дигар ё Platform, ки ин забонҳоро намешиносад, ҳангоми захира кардан тарҷумаҳои онҳоро гум мекунад ва на ҳамаи онҳоро дар ин ҷо муайян кардан мумкин аст.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Кадом версияҳо ин забонҳоро мешиносанд</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Чизе тағйир наёфт: аввал катчаро дар бораи барномаҳои дигар нишон диҳед.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Як қадам боқӣ мондааст. Онро пас аз %minutes дақиқа иҷро кардан мумкин аст.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Рӯйхат</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Забони интихобшудаи мундариҷа %language дигар вуҷуд надорад. Забони дигарро интихоб кунед.</translation>
     </message>
 </context>
 <context>

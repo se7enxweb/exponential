@@ -5980,10 +5980,6 @@
         <translation>تىللارنى %max ئورۇننىڭ بىرىنى ئىشلەتمەي قوشقىلى بولىدۇ. مەزمۇن باشقا تىللارغا ئوخشاشلا ئۇلارغا تەرجىمە قىلىنىدۇ ۋە ئۇلاردا كۆرسىتىلىدۇ، لېكىن ئۇلار ئوبيېكت ياكى تىپنىڭ ئاساسىي تىلى بولالمايدۇ. ئورنى بار تىللار ئەسلىدىكىدەك قالىدۇ.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>بۇ سانداندىكى Platform نىڭ غەملىكىدە يەنىلا كونا جاۋاب بار، شۇڭا ئۇ ھازىرچە ساقلاشنى رەت قىلىدۇ. ئۇنىڭ مۇندەرىجىسىدە غەملىكىنى تازىلاڭ، ئاندىن بۇ يەردە جەزملەڭ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>قوزغىتىشقا توسالغۇ بولۇۋاتقانلار:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>قوزغات</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform نىڭ غەملىكى تازىلاندى</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max ئورۇندىن ئارتۇق تىللار قوزغىتىلدى.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>بىر قەدەم قالدى: Platform نىڭ غەملىكىنى تازىلاڭ، ئاندىن تۆۋەندە جەزملەڭ.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ھېچنېمە ئۆزگەرتىلمىدى: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>بۇ سانداندىكى Exponential Platform دا بىر نەچچە مىنۇت كونا جاۋاب بولۇشى مۇمكىن. ئەگەر ئۇ بار بولسا، ئۇنىڭ مۇندەرىجىسىدە غەملىكىنى تازىلاڭ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ئاخىرقى قەدەمنى %minutes مىنۇتتىن كېيىن ئورۇندىغىلى بولىدۇ. شۇ چاغدا بۇ بەتنى قايتا يۈكلەڭ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>باشقا ھېچقانداق يۇمشاق دېتال بۇ ساندانغا يازمايدۇ، ياكى ئۇ %max ئورۇندىن ئارتۇق تىللارنى تونۇيدىغان ياكى ساقلاشنى رەت قىلىدىغان نەشر. ئۇنىڭ غەملىكى تازىلاندى.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>بۇ تىللارنى تونۇمايدىغان باشقا بىر Exponential ياكى Platform ساقلىغاندا ئۇلارنىڭ تەرجىمىلىرىنى يوقىتىپ قويىدۇ، بۇ يەردە ئۇلارنىڭ ھەممىسىنى تونۇغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>قايسى نەشرلەر ئۇلارنى تونۇيدۇ</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ھېچنېمە ئۆزگەرتىلمىدى: ئاۋۋال باشقا يۇمشاق دېتال ھەققىدىكى رامكىنى بەلگىلەڭ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>بىر قەدەم قالدى. ئۇنى %minutes مىنۇتتىن كېيىن ئورۇندىغىلى بولىدۇ.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>تىزىم</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>تاللانغان مەزمۇن تىلى %language ئەمدى مەۋجۇت ئەمەس. باشقا بىر تىل تاللاڭ.</translation>
     </message>
 </context>
 <context>
