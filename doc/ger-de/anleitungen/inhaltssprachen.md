@@ -614,15 +614,32 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
    `./console exp:upgrade --apply` aus), eine zu alte Extension eztags oder eine zu alte Platform auf derselben
    Datenbank. Er zählt auch die Dateien Ihrer Extensions und Einstellungen, die `language_mask`, `lang_mask` oder
    `language_id` selbst lesen; `--files` nennt sie. Sie arbeiten weiter und sehen die Sprachen ohne Platz nicht.
-3. Führen Sie `./console exp:language:extra enable` aus. Mit einer Platform auf derselben Datenbank sind es zwei Läufe:
-   Leeren Sie nach dem ersten den Cache der Platform, und führen Sie den Befehl dann mit `--platform-cache-cleared`
-   noch einmal aus. Dazwischen lehnt die Platform das Speichern ab.
-4. Fügen Sie die Sprachen unter **Setup > Sprachen** hinzu. Solange Plätze frei sind, bietet das Formular an, die Sprache
+3. Führen Sie `./console exp:language:extra enable` aus. Der Zustand ist jetzt `pending`. Wenn eine Platform dieselbe
+   Datenbank benutzt, leeren Sie deren Cache; der Befehl zeigt, wie.
+4. Warten Sie 6 Minuten, und führen Sie `./console exp:language:extra enable --confirm-other-software` aus. Mit dieser
+   Option bestätigen Sie zweierlei: Keine andere Software schreibt in diese Datenbank, oder es ist eine Version, die
+   Sprachen über die 62. hinaus kennt oder das Speichern verweigert (siehe unten); und ihr Cache ist geleert. Ohne die
+   Option bleibt der Zustand `pending`. Ist in der Datenbank eine Platform vermerkt, genügt auch
+   `--platform-cache-cleared`. Früher schließt der Befehl nicht ab und
+   nennt die restliche Zeit. Er liest die Uhr der Datenbank, nicht die des Webservers. Gewartet wird, weil eine Platform
+   die alte Antwort bis zu 5 Minuten in ihrem Cache und 1 Minute in einem laufenden Prozess behält und bis dahin ohne
+   diese Sprachen speichern könnte. Ohne Platform gilt dasselbe: Eine Platform, die zu einer Datenbank von Exponential
+   dazugekommen ist, hinterlässt dort nichts, woran man sie erkennt.
+5. Fügen Sie die Sprachen unter **Setup > Sprachen** hinzu. Solange Plätze frei sind, bietet das Formular an, die Sprache
    ohne einen der 62 Plätze hinzuzufügen.
 
 `./console exp:language:extra disable` schaltet wieder aus, solange es keine Sprache ohne Platz gibt.
 
-Derselbe Schalter ist unter **Setup > Sprachen**, im Abschnitt **More than 62 languages**. Er nennt, was gegen das
+**Welche andere Software die Datenbank benutzen darf**
+
+| Software | Was sie tut |
+|---|---|
+| Exponential 6.0.15 oder neuer | Kennt diese Sprachen |
+| Ein älteres Exponential | Kennt sie nicht und verliert deren Übersetzungen: nicht einschalten |
+| Exponential Platform und Exponential Platform Legacy | Noch kennt keine veröffentlichte Version diese Sprachen oder verweigert das Speichern: nicht einschalten. Die niedrigsten Versionen stehen hier, sobald sie veröffentlicht sind |
+
+Derselbe Schalter ist unter **Setup > Sprachen**, im Abschnitt **More than 62 languages**, mit einem Kästchen für die
+Bestätigung. Er nennt, was gegen das
 Einschalten spricht; nur der Befehl zählt die Dateien.
 
 **Tun Sie das bei einer solchen Installation nie**
@@ -632,6 +649,9 @@ Einschalten spricht; nur der Befehl zählt die Dateien.
   Version.
 - Das Update eines anderen Produkts ausführen, das die Sprachen neu nummeriert. Es zerstört die Sprachen aller Inhalte,
   mit oder ohne Sprachen über die 62. hinaus.
+- Eine Sicherung nur teilweise einspielen. Spielen Sie `exp_language`, `exp_content_translation`,
+  `exp_class_translation`, `exp_state_translation` und `exp_urlalias` zusammen mit dem Rest ein: Bei MongoDB gilt eine
+  fehlende Collection als leer, und Texte in den Sprachen ohne Platz würden ohne eine Meldung fehlen.
 
 **Was es kostet.** Jede Sprache eines Objekts ist eine Zeile für jedes seiner Felder, in jeder Version. Ein Objekt mit
 20 Feldern in 100 Sprachen hat 2.000 Zeilen in jeder Version; behalten Sie weniger Versionen, wenn Inhalte sehr viele
