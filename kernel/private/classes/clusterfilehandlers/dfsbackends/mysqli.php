@@ -147,6 +147,10 @@ class eZDFSFileHandlerMySQLiBackend implements eZClusterEventNotifier, expDFSFil
         elseif ( self::$dbparams['port'] )
             $serverString .= ':' . self::$dbparams['port'];
 
+        $refused = expTestRunDatabase::serverReason( 'mysql', self::$dbparams['host'], self::$dbparams['port'], '', self::$dbparams['dbname'] );
+        if ( $refused !== null )
+            throw new eZClusterHandlerDBNoConnectionException( '', '', '', $refused );
+
         $maxTries = self::$dbparams['max_connect_tries'];
         $tries = 0;
         eZDebug::accumulatorStart( 'mysql_cluster_connect', 'MySQL Cluster', 'Cluster database connection' );

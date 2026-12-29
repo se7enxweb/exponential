@@ -56,7 +56,7 @@ class expDataTableDescriberTest extends PHPUnit\Framework\TestCase
     {
         if ( !class_exists( 'SQLite3' ) )
             $this->markTestSkipped( 'The SQLite3 extension is not loaded' );
-        $relative = 'var/datatable/t691-dd-' . getmypid() . '.sqlite';
+        $relative = 'var/datatable/test-t691-dd-' . getmypid() . '.sqlite';
         $this->file = eZSys::rootDir() . '/' . $relative;
         expDataConnections::setConnections( array( 't691d' => array( 'engine' => 'sqlite', 'database' => $relative ) ) );
         return expDataConnections::db( 't691d' );

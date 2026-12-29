@@ -317,6 +317,10 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
             self::$dbparams['cache_generation_timeout'] = $siteINI->variable( "ContentSettings", "CacheGenerationTimeout" );
         }
 
+        $refused = expTestRunDatabase::oracleReason( self::$dbparams['dbname'], self::$dbparams['user'] );
+        if ( $refused !== null )
+            throw new eZClusterHandlerDBNoConnectionException( '', '', '', $refused );
+
         if ( !function_exists( 'oci_new_connect' ) )
             throw new eZClusterHandlerDBNoConnectionException( (string)self::$dbparams['dbname'], (string)self::$dbparams['user'], '',
                 "The PHP extension oci8 is not loaded" );

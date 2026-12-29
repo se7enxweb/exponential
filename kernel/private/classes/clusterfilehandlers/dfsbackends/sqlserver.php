@@ -309,6 +309,10 @@ class expDFSFileHandlerSQLServerBackend implements eZClusterEventNotifier, expDF
             self::$dbparams['cache_generation_timeout'] = $siteINI->variable( "ContentSettings", "CacheGenerationTimeout" );
         }
 
+        $refused = expTestRunDatabase::serverReason( 'sqlserver', self::$dbparams['host'], self::$dbparams['port'], '', self::$dbparams['dbname'] );
+        if ( $refused !== null )
+            throw new eZClusterHandlerDBNoConnectionException( '', '', '', $refused );
+
         $settings = expSQLServerDB::settings();
         $layer = expSQLServerTransport::chooseLayer( $settings['Layer'] );
         if ( $layer === null )

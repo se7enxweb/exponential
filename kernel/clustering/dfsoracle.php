@@ -19,6 +19,7 @@ class expDfsOracleClusterGateway extends ezpClusterGateway
 {
     public function connect()
     {
+        $this->refuseInTestRun( expTestRunDatabase::oracleReason( $this->name, $this->user ) );
         if ( !function_exists( 'oci_new_connect' ) )
             throw new RuntimeException( "The Oracle cluster gateway needs the PHP extension oci8" );
         $db = @oci_new_connect( (string)$this->user, (string)$this->password, (string)$this->name, 'AL32UTF8' );

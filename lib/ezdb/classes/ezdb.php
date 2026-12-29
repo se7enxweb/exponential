@@ -268,6 +268,11 @@ class eZDB
             if ( is_string( $databaseImplementation ) && strtolower( trim( $databaseImplementation ) ) === 'odbc' && class_exists( 'expODBCDB' ) )
                 list( $databaseImplementation, $databaseParameters ) = expODBCDB::resolve( $databaseImplementation, $databaseParameters );
 
+            // a process of a test run opens no database the run did not hand over
+            $refused = expTestRunDatabase::reason( $databaseImplementation, $databaseParameters );
+            if ( $refused !== null )
+                throw new eZDBNoConnectionException( $databaseImplementation, $refused, 0 );
+
             $optionArray = array( 'iniFile'       => 'site.ini',
                                   'iniSection'    => 'DatabaseSettings',
                                   'iniVariable'   => 'ImplementationAlias',

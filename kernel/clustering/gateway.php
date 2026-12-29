@@ -7,6 +7,9 @@
  * @package kernel
  */
 
+// the gateways run without the autoloader
+require_once dirname( __DIR__, 2 ) . '/lib/ezdb/classes/exptestrundatabase.php';
+
 /**
  * Basis for a cluster gateway.
  *
@@ -104,6 +107,18 @@ abstract class ezpClusterGateway
      * @throws RuntimeException if connection failed
      */
     abstract public function connect();
+
+    /**
+     * Stops connect() in a process of a test run whose database the run did not hand over (expTestRunDatabase).
+     *
+     * @param string|null $reason why the connection is refused, null when it may be opened
+     * @throws RuntimeException
+     */
+    protected function refuseInTestRun( $reason )
+    {
+        if ( $reason !== null )
+            throw new RuntimeException( $reason );
+    }
 
     /**
      * Fetches file metadata for $filepath

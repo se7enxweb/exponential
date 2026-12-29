@@ -15,6 +15,11 @@ class ezpRestDbConfig implements ezcBaseConfigurationInitializer
     {
         //Ignoring $instance
         $dsn = self::lazyDbHelper();
+        $refused = is_array( $dsn )
+            ? expTestRunDatabase::fileReason( 'sqlite', isset( $dsn['database'] ) ? $dsn['database'] : ':memory:' )
+            : expTestRunDatabase::uriReason( '', $dsn, preg_replace( '#^.*/([^/?]*)(\?.*)?$#s', '$1', $dsn ) );
+        if ( $refused !== null )
+            throw new eZDBNoConnectionException( 'REST', $refused, 0 );
         return ezcDbFactory::create( $dsn );
     }
 

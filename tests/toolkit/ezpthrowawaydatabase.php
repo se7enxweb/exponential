@@ -13,7 +13,8 @@
  *
  * Environment:
  *   EXP_TEST_SITEACCESS      the siteaccess whose settings the tests run with (ezpLiveInstallation::siteAccess())
- *   EXP_TEST_DB_HOST         server of the throwaway databases       default: [DatabaseSettings] Server of the siteaccess
+ *   EXP_TEST_DB_HOST         server of the throwaway databases       needed, or EXP_TEST_DB_SOCKET: a server the run
+ *                                                                    does not name is refused (expTestRunDatabase)
  *   EXP_TEST_DB_PORT         port                                    default: [DatabaseSettings] Port
  *   EXP_TEST_DB_SOCKET       socket                                  default: [DatabaseSettings] Socket (*)
  *   EXP_TEST_DB_USER         user with CREATE and DROP for exp_test_% default: [DatabaseSettings] User

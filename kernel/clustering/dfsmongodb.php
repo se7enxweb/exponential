@@ -29,6 +29,7 @@ class expDfsMongoDBClusterGateway extends ezpClusterGateway
             throw new RuntimeException( "CLUSTER_STORAGE_DB names no MongoDB database" );
 
         list( $uri, $options ) = self::connectionUri( (string)$this->host, $this->port, (string)$this->user, (string)$this->password, $this->database );
+        $this->refuseInTestRun( expTestRunDatabase::uriReason( 'mongodb', $uri, $this->database ) );
         try
         {
             $this->db = new MongoDB\Driver\Manager( $uri, $options );
