@@ -1992,6 +1992,20 @@ WHERE user_id = '" . $userID . "' AND
     }
 
     /**
+     * To be called when a user has got, lost or changed a group: the rights of the user are read again. A policy limited
+     * to Group also compares the groups of the owner of a content, so the content cache of everyone is cleared when such
+     * a policy exists.
+     *
+     * @param int $userID
+     */
+    static public function groupsChanged( $userID )
+    {
+        self::purgeUserCacheByUserId( $userID );
+        if ( eZPersistentObject::count( eZPolicyLimitation::definition(), array( 'identifier' => 'Group' ) ) > 0 )
+            eZContentCacheManager::clearAllContentCache();
+    }
+
+    /**
      * Get User cache from cache file for Anonymous user(usefull for sessionless users)
      *
      * @since 4.4

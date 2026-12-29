@@ -299,4 +299,16 @@ class eZViewCacheUserKeysTest extends PHPUnit\Framework\TestCase
                 $this->assertStringNotContainsString( $hidden, $html );
         }
     }
+
+    public function testAnOwnerInAnotherGroup()
+    {
+        list( $may, $other, $nodeID ) = $this->set( 'Group' );
+        $owner = eZContentObject::fetch( (int)eZContentObjectTreeNode::fetch( $nodeID )->attribute( 'object' )->attribute( 'owner_id' ) );
+        $groupB = (int)eZContentObject::fetch( $other )->attribute( 'main_node' )->attribute( 'parent_node_id' );
+        $this->assertSame( array( 'page', 'refused' ), array( $this->see( $may, $nodeID ), $this->see( $other, $nodeID ) ) );
+        $this->signIn( self::ADMIN );
+        sleep( 1 );
+        $this->assertTrue( eZContentObjectTreeNodeOperations::move( (int)$owner->attribute( 'main_node_id' ), $groupB ) );
+        $this->assertSame( array( 'refused', 'page' ), array( $this->see( $may, $nodeID ), $this->see( $other, $nodeID ) ) );
+    }
 }

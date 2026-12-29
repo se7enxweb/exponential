@@ -1437,7 +1437,7 @@ class eZContentOperationCollection
                     // clear user policy cache if this was a user object
                     if ( in_array( $object->attribute( 'contentclass_id' ), $userClassIDArray ) )
                     {
-                        eZUser::purgeUserCacheByUserId( $object->attribute( 'id' ) );
+                        eZUser::groupsChanged( $object->attribute( 'id' ) );
                     }
 
 
@@ -1753,7 +1753,7 @@ class eZContentOperationCollection
             // clear user policy cache if this was a user object
             if ( in_array( $object->attribute( 'contentclass_id' ), $userClassIdList ) )
             {
-                eZUser::purgeUserCacheByUserId( $object->attribute( 'id' ) );
+                eZUser::groupsChanged( $object->attribute( 'id' ) );
             }
 
             // Give other search engines that the default one a chance to reindex
@@ -1973,12 +1973,12 @@ class eZContentOperationCollection
                 // clear user policy cache if this was a user object
                 if ( in_array( $object->attribute( 'contentclass_id' ), $userClassIDArray ) )
                 {
-                    eZUser::purgeUserCacheByUserId( $object->attribute( 'id' ) );
+                    eZUser::groupsChanged( $object->attribute( 'id' ) );
                 }
 
                 if ( in_array( $selectedObject->attribute( 'contentclass_id' ), $userClassIDArray ) )
                 {
-                    eZUser::purgeUserCacheByUserId( $selectedObject->attribute( 'id' ) );
+                    eZUser::groupsChanged( $selectedObject->attribute( 'id' ) );
                 }
 
                 // modify path string
