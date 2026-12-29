@@ -64,3 +64,38 @@ sort( $late );
 echo "[probe] H $runs listings, nothing within 0.5 s: $empty, output after the exit status: " . count( $late ) . ', ms: ' . json_encode( array( 'median' => $late ? $late[intdiv( count( $late ), 2 )] : null, 'most' => $late ? end( $late ) : null ) ) . "\n";
 echo '[probe] H the pipe at the exit status, when it came later: ' . json_encode( $looks ) . "\n";
 echo '[probe] H the pipe after everything was read: ' . json_encode( $ended ) . "\n";
+
+// Other tools through run() as it is here: is an output ever empty or cut short with exit status 0?
+function rounds( $name, array $command, $stdin, $rounds )
+{
+    $lengths = array();
+    $cut = 0;
+    $whole = null;
+    for ( $i = 0; $i < $rounds; $i++ )
+    {
+        $r = expEncryptionProcess::run( $command, $stdin, array(), null, 60 );
+        $n = $r['code'] === 0 ? strlen( $r['stdout'] ) : 'exit ' . $r['code'];
+        $lengths[$n] = ( $lengths[$n] ?? 0 ) + 1;
+    }
+    echo "[probe] I $name, $rounds rounds, bytes => times: " . json_encode( $lengths ) . "\n";
+}
+foreach ( array( 100, 5000, 84003 ) as $n )
+{
+    rounds( "php, one write of $n bytes", array( PHP_BINARY, '-n', '-r', "fwrite( STDOUT, str_repeat( 'x', $n ) );" ), '', 300 );
+    // the last bytes only when PHP shuts down, after everything else
+    rounds( "php, $n bytes while it shuts down", array( PHP_BINARY, '-n', '-r', "register_shutdown_function( function () { ob_start(); echo str_repeat( 'x', $n ); } );" ), '', 300 );
+}
+$home = $driver->home();
+rounds( 'gpg --export', array( $gpg, '--batch', '--no-tty', '--homedir', $home, '--export', $key->fingerprint ), '', 300 );
+rounds( 'gpg --export --armor', array( $gpg, '--batch', '--no-tty', '--homedir', $home, '--armor', '--export', $key->fingerprint ), '', 300 );
+foreach ( array( 50, 3000, 60000 ) as $n )
+    rounds( "gpg --encrypt $n bytes", array( $gpg, '--batch', '--no-tty', '--homedir', $home, '--trust-model', 'always', '--compress-algo', 'none', '--encrypt', '--recipient', $key->fingerprint ), str_repeat( 'x', $n ), 150 );
+$openssl = expEncryptionProcess::onPath( 'openssl', true );
+if ( $openssl !== '' )
+    foreach ( array( 50, 3000, 60000 ) as $n )
+        rounds( "openssl base64 $n bytes", array( $openssl, 'base64', '-e' ), str_repeat( 'x', $n ), 150 );
+$age = expEncryptionProcess::onPath( 'age', true );
+$keygen = expEncryptionProcess::onPath( 'age-keygen', true );
+if ( $age !== '' && $keygen !== '' && preg_match( '/age1[0-9a-z]+/', implode( ' ', expEncryptionProcess::run( array( $keygen ) ) ), $m ) )
+    foreach ( array( 50, 3000, 60000 ) as $n )
+        rounds( "age $n bytes", array( $age, '-r', $m[0] ), str_repeat( 'x', $n ), 150 );
