@@ -18,6 +18,8 @@
  *  PG-07 - An empty text, a short and a long one without a header come back whole
  *  PG-08 - An output of gpg that is shorter than gpg says, or empty without gpg saying so, is not a decrypted text; an
  *          armored block without its last line is not whole
+ *  PG-10 - A wrong passphrase: the reason is gpg's own message, the same as without the status lines of gpg, and nothing
+ *          of these lines is in it
  *  PG-09 - Windows: the listing of a key is never empty, although gpg writes it after its exit status now and then
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -228,6 +230,44 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( $check::armor( "-----BEGIN PGP MESSAGE-----\n\nabc\n-----END PGP MESSAGE-----\n" ) );
         $this->assertFalse( $check::armor( "-----BEGIN PGP MESSAGE-----\n\nabc\n" ) );
         $this->assertFalse( $check::armor( '' ) );
+    }
+
+    public function testAWrongPassphraseGivesOnlyTheMessageOfGpg()
+    {
+        $driver = new class( self::$base . '/a' ) extends expEncryptionOpenPGPDriver
+        {
+            /** @var bool */
+            public $status = true;
+
+            /** @var string */
+            public $stderr = '';
+
+            protected function gpgWithPassphrase( array $arguments, $stdin, $passphrase )
+            {
+                if ( !$this->status )
+                    $arguments = array_values( array_diff( $arguments, array( '--status-fd', '2' ) ) );
+                $result = parent::gpgWithPassphrase( $arguments, $stdin, $passphrase );
+                $this->stderr = $result['stderr'];
+                return $result;
+            }
+        };
+        $payload = self::$driver->encrypt( 'a text', self::$key, expEncryptionOpenPGPDriver::ALGORITHM, '' );
+        $key = clone self::$key;
+        $key->setSecret( json_encode( array( 'passphrase' => 'not the passphrase' ) + json_decode( self::$key->secret(), true ) ) );
+        $reasons = array();
+        foreach ( array( false, true ) as $status )
+        {
+            $driver->status = $status;
+            $this->assertNull( $driver->decrypt( $payload, $key, expEncryptionOpenPGPDriver::ALGORITHM, '' ) );
+            $this->assertSame( $status, strpos( $driver->stderr, '[GNUPG:]' ) !== false );
+            $reasons[] = $driver->lastError();
+        }
+        $this->assertSame( $reasons[0], $reasons[1] );
+        $this->assertStringContainsString( 'gpg: ', $reasons[1] );
+        $this->assertStringNotContainsString( '[GNUPG:]', $reasons[1] );
+        preg_match_all( '/^\[GNUPG:\] (.*)$/m', $driver->stderr, $m );
+        foreach ( $m[1] as $line )
+            $this->assertStringNotContainsString( trim( $line ), $reasons[1] );
     }
 
     public function testAListingIsNeverEmpty()
