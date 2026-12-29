@@ -53,8 +53,3 @@ Nothing changes on a site until `./console exp:language:extra enable` switches t
   be translated into.
 - Changed: `eZContentClassName::sqlFilter()` returns the new entry `selectField`, the name as a column of the result.
   Queries that select `nameField` and sort by it use `selectField` and `orderBy`.
-
-### Fixed
-
-- Fixed: The standard design's forms of the approval and multiplexer events sent the languages under a name nobody read, so
-  that a choice there was lost.
