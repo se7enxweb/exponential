@@ -31,6 +31,18 @@ class eZContentClassNameList extends eZSerializedObjectNameList
             $languages = $contentClass->attribute( 'languages' );
             $initialLanguageID = $contentClass->attribute( 'initial_language_id' );
 
+            // The names in languages without a bit have a table of their own
+            $extraNames = array();
+            foreach ( $languages as $languageLocale => $language )
+            {
+                if ( $language instanceof eZContentLanguage && $language->isExtra() )
+                {
+                    $extraNames[(int)$language->attribute( 'id' )] = $this->nameByLanguageLocale( $languageLocale );
+                    unset( $languages[$languageLocale] );
+                }
+            }
+            expClassTranslation::store( $classID, $classVersion, $extraNames );
+
             // update existing
             $contentClassNames = eZContentClassName::fetchList( $classID, $classVersion, array_keys( $languages ) );
             foreach ( $contentClassNames as $className )

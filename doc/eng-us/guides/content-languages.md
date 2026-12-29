@@ -32,8 +32,8 @@ practise on content people use; section 9 shows how to try it safely.
   included. The kernel refuses anything else, so removing a language never deletes content.
 - Removing an object's **translation** does delete content, for good: all its fields in that language, in every
   version. Translate first, make the new language the main one, then remove the old translation.
-- An installation holds at most 62 content languages (on 64-bit PHP). Each one is a bit; an object records all its
-  translations in one number.
+- An installation has 62 places for content languages (on 64-bit PHP). Each one is a bit; an object records all its
+  translations in one number. More languages are possible once they are switched on: section 13.
 
 ## Contents
 
@@ -49,6 +49,7 @@ practise on content people use; section 9 shows how to try it safely.
 - [10. Commands for the shell](#10-commands-for-the-shell)
 - [11. Workflows, step by step](#11-workflows-step-by-step)
 - [12. Troubleshooting](#12-troubleshooting)
+- [13. More than 62 languages](#13-more-than-62-languages)
 - [References](#references)
 
 ## 1. Content languages and interface languages
@@ -217,7 +218,7 @@ It translates nothing, and it changes no siteaccess: no visitor sees anything ne
 the next steps: translate content (section 7), and list the language in `SiteLanguageList` (section 5).
 
 Adding a language that already exists does nothing and says *German (ger-DE) is already a content language*. When
-all 62 bits are taken the page says so and adds nothing.
+all 62 bits are taken the page says so and adds nothing, unless more languages are switched on (section 13).
 
 ## 5. Showing a language: SiteLanguageList and siteaccesses
 
@@ -399,6 +400,10 @@ run it again. The texts stored per locale are not part of this. How
 to convert content to another language instead, with the cache list to clear afterwards, is in
 [Content language fallback](../bc/6.0/content-object-fallback-locale.md#removing-eng-gb-from-an-existing-site).
 
+A workflow event that is limited only to languages from the 31st place on, or to languages without a place, has 0 in
+`ezworkflow_event.data_int2`; the languages are in `data_text5`. An older Exponential on the same database, or an
+extension that reads only `data_int2`, takes such an event for one that applies to all languages.
+
 What the page warns about but allows:
 
 - **Siteaccesses that still list it.** After removal they would ask for a language that does not exist; the page
@@ -442,6 +447,7 @@ installation root; add `--allow-root-user` when you run as root.
 | `php bin/php/ezcache.php --clear-tag=ini` | After changing a `SiteLanguageList` or any `[RegionalSettings]` setting |
 | `php bin/php/ezcache.php --clear-tag=content` | After a change to languages or translations, so lists and pages are drawn again (adding or removing a language from the page does this itself) |
 | `./console exp:updateniceurls --update-nodes` or `php bin/php/updateniceurls.php -s admin` | Rebuild the URL aliases of all nodes, for example after many translations were added by a script; aliases are kept per language |
+| `./console exp:language:extra` | More than 62 content languages: the state, what stands against switching on, `enable` and `disable` (section 13) |
 | `./console exp:verify_aliases` | Check the URL alias table; `--fix` repairs what is safe to repair, `--sql` shows the queries |
 | `php bin/php/ezchecktranslation.php ger-DE` | How complete the **interface** translation of a locale is (not content) |
 | `php bin/php/ezgeneratetranslationcache.php` | Build the cache of the interface translation files; `--ts-list` limits it to some locales |
@@ -516,7 +522,7 @@ it on the page, or take it out of the list.
 (section 4).
 
 **"No language was added: this installation already has the most languages it can hold."** All 62 bits are taken.
-Remove a language nothing uses first.
+Remove a language nothing uses first, or switch on more languages (section 13).
 
 **A language appeared that nobody added.** Importing a class package (an extension's install step, or **Setup >
 Packages**) creates every language its class definitions name. That is how `eng-GB` got onto the demonstration
@@ -533,6 +539,72 @@ set `Locale` for the interface, `SiteLanguageList` for content.
 
 **The page looks different on port 8080 than through Apache.** Velocity caches responses and keeps PHP classes
 loaded: run `./console exp:velocity cache clear --apply`, and after an update of the kernel `./console exp:velocity deploy`.
+
+## 13. More than 62 languages
+
+An installation has 62 places for content languages. It can have more when this is switched on: a further language then
+takes a free place if there is one, and is otherwise a language *without a place*. Nobody has to do anything for a site
+with up to 62 languages, and nothing changes there.
+
+**What is different in a language without a place**
+
+- Content is translated into it and never created in it. The **main language** of an object, a class, an object state or
+  a tag always has one of the 62 places. So give the places to the languages content is written in.
+- It cannot be *always available*, because that is the main language.
+- It keeps being a language without a place, also when a place becomes free later.
+- Everything else is the same: `SiteLanguageList`, the editor, versions, URL aliases, states, tags, permissions
+  limited to languages, workflow events, packages, and removing translations and languages.
+- A package that has an object only in languages without a place cannot create this object, because it would have no
+  main language: the import says so and names the languages. An object that is there already gets the translations.
+
+**Switching on**
+
+1. Make a backup.
+2. Run `./console exp:language:extra`. It shows what stands against it: missing tables (run
+   `./console exp:upgrade --apply`), an extension eztags or a Platform on the same database that is too old. It also counts
+   the files of your extensions and settings that read `language_mask`, `lang_mask` or `language_id` themselves; `--files`
+   names them. They keep working and do not see the languages without a place.
+3. Run `./console exp:language:extra enable`. With a Platform on the same database this takes two runs. After the first
+   one the state is `pending`: clear the cache of the Platform, **wait at least 6 minutes**, then run it again with
+   `--platform-cache-cleared`. The Platform keeps the old answer for up to 5 minutes in its cache and for 1 minute in a
+   running process, and could save without these languages until then. Once it knows the new state it refuses to save.
+   The command does not measure this time.
+4. Add the languages on **Setup > Languages**. While places are free, the form offers **Add it without one of the 62
+   places**.
+
+`./console exp:language:extra disable` switches off again while there is no language without a place.
+
+The same switch is on **Setup > Languages**, under **More than 62 languages**. It names what stands against switching on;
+only the command counts the files.
+
+**Never do this on such an installation**
+
+- Connect an older Exponential, or a Platform that does not know these languages, to the database. It takes a version for
+  complete that it saved without them, and their translations are lost in that version.
+- Run the update of another product that numbers the languages anew. It destroys the languages of all content, with or
+  without languages beyond the 62nd.
+- Restore a backup in part. Restore `exp_language`, `exp_content_translation`, `exp_class_translation`,
+  `exp_state_translation` and `exp_urlalias` together with the rest: on MongoDB a collection that is missing counts as
+  empty, and texts in the languages without a place would be missing without a message.
+
+**What it costs.** Each language an object has is a row for each of its fields, in every version. An object with 20
+fields in 100 languages has 2,000 rows in each version; keep fewer versions when content has very many languages.
+
+Measured with 50,000 objects on MariaDB 11.4 and PostgreSQL 16, on a busy server with 4 processor cores:
+
+| | MariaDB | PostgreSQL |
+|---|---|---|
+| A folder of 500 objects sorted by name, siteaccess with 2 languages with a place | 7 ms | 14 ms |
+| The same with 5 more languages without a place | 13 ms | 11 ms |
+| The same with 500 more | 55 ms | 73 ms |
+| All 50,000 objects sorted by name, 2 languages with a place | 0.7 s | 0.09 s |
+| The same with 5 more languages without a place | 1.5 s | less than 0.01 s |
+| The same with 500 more | 8.1 s | 0.04 s |
+| Open an object with 500 translations | 3 ms | 8 ms |
+| Publish an object with 500 translations and 5 fields | 3.5 s | 5.8 s |
+
+So list in `SiteLanguageList` only the languages a siteaccess shows; how many the installation has does not matter for
+its lists.
 
 ## References
 

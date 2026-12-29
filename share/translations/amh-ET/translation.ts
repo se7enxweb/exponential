@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count ቋንቋዎች</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ከእነዚህ በላይ ያሉ ቋንቋዎች ከእነዚህ ቦታዎች አንዱን ሳይይዙ ሊጨመሩ ይችላሉ፤ ነጻ ቦታ በማይኖርበት ጊዜ ይህ በራሱ ይከናወናል።</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ቦታ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ከ %max ቦታዎች አንዱን ሳይይዝ ጨምር</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ይዘት፣ ክፍሎች፣ የነገር ሁኔታዎች እና መለያዎች እንደማንኛውም ሌላ ቋንቋ ወደዚህ ቋንቋ ሊተረጎሙ ይችላሉ፣ ነገር ግን በፍጹም ዋና ቋንቋቸው አይሆንም። ይህ በኋላ ሊቀየር አይችልም።</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) አልተወገደም፦ %objects ነገሮች እና %classes ክፍሎች አሁንም በውስጡ ትርጉም አላቸው።</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>ከ %max ውስጥ የቀሩ ቦታዎች፤ %extra ቋንቋዎች ቦታ የላቸውም</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>በፍጹም ዋና ቋንቋ አይሆንም</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ያለ ቦታ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ሊወገድ አይችልም፦ ረቂቆች፣ የድሮ ስሪቶች፣ የነገር ሁኔታዎች፣ አድራሻዎች ወይም መለያዎች አሁንም ይጠቀሙበታል።</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>ከ %max በላይ ቋንቋዎች</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>በርቷል</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>በመብራት ላይ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ጠፍቷል</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ያልታወቀ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ቋንቋዎች ከ %max ቦታዎች አንዱን ሳይይዙ ሊጨመሩ ይችላሉ። ይዘት እንደማንኛውም ሌላ ቋንቋ ወደ እነሱ ይተረጎማል፣ በእነሱም ይታያል፣ ነገር ግን የአንድ ነገር ወይም ክፍል ዋና ቋንቋ ሊሆኑ አይችሉም። ቦታ ያላቸው ቋንቋዎች እንዳሉ ይቆያሉ።</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>በዚህ የውሂብ ጎታ ላይ ያለው Platform አሁንም የድሮውን መልስ በመሸጎጫው ውስጥ ይዟል፣ እስከዚያም ማስቀመጥን አይቀበልም። በማውጫው ውስጥ መሸጎጫውን ያጽዱ፣ ከዚያም እዚህ ያረጋግጡ፦</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ማብራትን የሚከለክሉት እነዚህ ናቸው፦</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max ቦታዎችን ራሳቸው የሚያነቡ ማራዘሚያዎች እና ቅንብሮች መስራታቸውን ይቀጥላሉ፣ ሌሎቹን ቋንቋዎች ግን አያዩም። ይህ ትዕዛዝ ይዘረዝራቸዋል፦</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>እነዚህ %count ቋንቋዎች ከተወገዱ በኋላ ሊጠፋ ይችላል።</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>አብራ</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>የ Platform መሸጎጫ ጸድቷል</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>አጥፋ</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ምንም ቋንቋ አልተጨመረም፦ %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) አልተወገደም፦ ረቂቆች፣ የድሮ ስሪቶች፣ የነገር ሁኔታዎች፣ አድራሻዎች ወይም መለያዎች አሁንም ይጠቀሙበታል።</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>ከ %max ቦታዎች በላይ ያሉ ቋንቋዎች ጠፍተዋል።</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>ከ %max ቦታዎች በላይ ያሉ ቋንቋዎች በርተዋል።</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>አንድ ደረጃ ይቀራል፦ የ Platform መሸጎጫን ያጽዱ፣ ከዚያም ከታች ያረጋግጡ።</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ምንም አልተቀየረም፦ %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>ቀኖች፣ ቁጥሮች እና ገንዘብ በእሱ እንዴት እንደሚጻፉ፣ ከshare/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>መታወቂያ፣ ያለ ቦታ</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ሊወገድ አይችልም፦ በዚህ ቋንቋ የታተመ ይዘትም ሆነ ክፍል የለም፣ ነገር ግን ረቂቆች፣ የድሮ ስሪቶች፣ የነገር ሁኔታዎች፣ አድራሻዎች ወይም መለያዎች አሁንም ይጠቀሙበታል። መጀመሪያ እነዚያን ትርጉሞች ያስወግዱ።</translation>
     </message>
 </context>
 <context>
@@ -58852,6 +58968,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>በ%language_name ያለው ስም፦ ግብዓት ያስፈልጋል</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name፦ ይህ ቋንቋ ዋና ቋንቋ ሊሆን አይችልም፣ ሌላ ይምረጡ</translation>
     </message>
 </context>
 <context>

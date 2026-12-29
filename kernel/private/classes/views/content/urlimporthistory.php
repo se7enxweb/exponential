@@ -55,6 +55,7 @@ class UrlImportHistory extends \Exponential\Runnable\ModuleView
         switch ( $table )
         {
             case 'ezurlalias_ml':
+            case \expExtraLanguageURLAlias::TABLE:
                 return (string)( isset( $row['action'] ) ? $row['action'] : '' ) . ( !empty( $row['alias_redirects'] ) ? ' (301)' : '' );
             case 'ezurlwildcard':
                 return (string)( isset( $row['destination_url'] ) ? $row['destination_url'] : '' )

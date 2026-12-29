@@ -2759,3 +2759,55 @@ CREATE TABLE exp_encryption_audit (
   KEY exp_encryption_audit_created ( created ),
   KEY exp_encryption_audit_op ( operation, created )
 ) ENGINE=InnoDB;
+-- Languages beyond the 62 of ezcontent_language (exp_language), and what exists in them. Empty until they are switched on.
+CREATE TABLE exp_language (
+  disabled int(11) NOT NULL DEFAULT '0',
+  id bigint(20) NOT NULL DEFAULT '0',
+  locale varchar(20) NOT NULL DEFAULT '',
+  name varchar(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (id),
+  UNIQUE KEY exp_language_locale (locale)
+) ENGINE=InnoDB;
+CREATE TABLE exp_content_translation (
+  contentobject_id int(11) NOT NULL DEFAULT '0',
+  is_edited int(11) NOT NULL DEFAULT '0',
+  language_id bigint(20) NOT NULL DEFAULT '0',
+  version int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (contentobject_id,version,language_id),
+  KEY exp_content_translation_lang (language_id,contentobject_id)
+) ENGINE=InnoDB;
+CREATE TABLE exp_class_translation (
+  contentclass_id int(11) NOT NULL DEFAULT '0',
+  contentclass_version int(11) NOT NULL DEFAULT '0',
+  language_id bigint(20) NOT NULL DEFAULT '0',
+  name varchar(255) NOT NULL DEFAULT '',
+  PRIMARY KEY (contentclass_id,contentclass_version,language_id),
+  KEY exp_class_translation_lang (language_id)
+) ENGINE=InnoDB;
+CREATE TABLE exp_state_translation (
+  description longtext,
+  language_id bigint(20) NOT NULL DEFAULT '0',
+  name varchar(45) NOT NULL DEFAULT '',
+  owner_id int(11) NOT NULL DEFAULT '0',
+  owner_type int(11) NOT NULL DEFAULT '0',
+  PRIMARY KEY (owner_type,owner_id,language_id),
+  KEY exp_state_translation_lang (language_id)
+) ENGINE=InnoDB;
+CREATE TABLE exp_urlalias (
+  action varchar(255) NOT NULL DEFAULT '',
+  action_type varchar(32) NOT NULL DEFAULT '',
+  alias_redirects int(11) NOT NULL DEFAULT '1',
+  id int(11) NOT NULL DEFAULT '0',
+  is_alias int(11) NOT NULL DEFAULT '0',
+  is_original int(11) NOT NULL DEFAULT '0',
+  language_id bigint(20) NOT NULL DEFAULT '0',
+  link int(11) NOT NULL DEFAULT '0',
+  parent int(11) NOT NULL DEFAULT '0',
+  text longtext NOT NULL,
+  text_md5 varchar(32) NOT NULL DEFAULT '',
+  PRIMARY KEY (parent,text_md5,language_id),
+  KEY exp_urlalias_action (action,is_original),
+  KEY exp_urlalias_id (id),
+  KEY exp_urlalias_lang (language_id),
+  KEY exp_urlalias_text (text(32),id,link)
+) ENGINE=InnoDB;

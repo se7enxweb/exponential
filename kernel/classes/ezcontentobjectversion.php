@@ -263,21 +263,30 @@ class eZContentObjectVersion extends eZPersistentObject
      */
     public static function fetchLatestUserDraft( $objectID, $userID, $languageID, $modified = 0 )
     {
+        $conditions = array(
+            'creator_id' => $userID,
+            'contentobject_id' => $objectID,
+            'initial_language_id' => $languageID,
+            'modified' => array( '>', $modified ),
+            'status' => array(
+                array(
+                    eZContentObjectVersion::STATUS_DRAFT,
+                    eZContentObjectVersion::STATUS_INTERNAL_DRAFT
+                )
+            )
+        );
+        $madeFor = expContentTranslation::versionsMadeFor( $objectID, $languageID );
+        if ( $madeFor !== null )
+        {
+            if ( !$madeFor )
+                return null;
+            unset( $conditions['initial_language_id'] );
+            $conditions['version'] = array( $madeFor );
+        }
         $versions = eZPersistentObject::fetchObjectList(
             eZContentObjectVersion::definition(),
             null,
-            array(
-                'creator_id' => $userID,
-                'contentobject_id' => $objectID,
-                'initial_language_id' => $languageID,
-                'modified' => array( '>', $modified ),
-                'status' => array(
-                    array(
-                        eZContentObjectVersion::STATUS_DRAFT,
-                        eZContentObjectVersion::STATUS_INTERNAL_DRAFT
-                    )
-                )
-            ),
+            $conditions,
             array( 'modified' => 'desc' ),
             array( 'offset' => 0, 'length' => 1 ),
             true
@@ -662,7 +671,15 @@ class eZContentObjectVersion extends eZPersistentObject
                             }
                             // Fetch limit mask for limitation list
                             $limitMask = eZContentLanguage::maskByLocale( $limitationArray[$key] );
-                            if ( ( $languageMask & $limitMask ) != 0 )
+                            $extraAccess = null;
+                            if ( eZContentLanguage::extraIDs() )
+                            {
+                                // a draft of a language without a bit names the main language in its column
+                                $madeForID = expContentTranslation::editedID( $this->ContentObjectID, $this->Version );
+                                if ( $madeForID || expExtraLanguage::isExtraID( $language ) )
+                                    $extraAccess = ( $language === false || (int)$language === $madeForID ) && expExtraLanguage::isAllowedBy( $madeForID, $limitationArray[$key] );
+                            }
+                            if ( $extraAccess !== null ? $extraAccess : ( $languageMask & $limitMask ) != 0 )
                             {
                                 $access = 'allowed';
                             }
@@ -1018,6 +1035,7 @@ class eZContentObjectVersion extends eZPersistentObject
             $initialLanguageCode = eZContentObject::defaultLanguage();
         }
 
+        eZContentLanguage::requireMainLanguage( $initialLanguageCode );
         $initialLanguageID = eZContentLanguage::idByLocale( $initialLanguageCode );
 
         $row = array(
@@ -1054,6 +1072,7 @@ class eZContentObjectVersion extends eZPersistentObject
 
                 if ( $db->databaseName() === 'mongo' )
                 {
+                    expContentTranslation::removeVersion( $contentobjectID, $versionNum );
                     // Delete attributes for this version
                     $db->deleteWhere( 'ezcontentobject_attribute', [
                         'contentobject_id' => (int)$contentobjectID,
@@ -1120,6 +1139,7 @@ class eZContentObjectVersion extends eZPersistentObject
                         $attribute->removeThis( $attribute->attribute( 'id' ), $versionNum );
                     }
                 }
+                expContentTranslation::removeVersion( $contentobjectID, $versionNum );
                 $db->query( "DELETE FROM ezcontentobject_link
                          WHERE from_contentobject_id=$contentobjectID AND from_contentobject_version=$versionNum" );
                 $db->query( "DELETE FROM eznode_assignment
@@ -1199,6 +1219,9 @@ class eZContentObjectVersion extends eZPersistentObject
                 {
                     $attribute->removeThis( $attribute->attribute( 'id' ), $versionNum );
                 }
+                $language = eZContentLanguage::fetchByLocale( $languageCode );
+                if ( $language && $language->isExtra() )
+                    expContentTranslation::store( $this->ContentObjectID, $versionNum, $this->languageSet()->without( $language )->extraIDs() );
             }
             catch ( Throwable $e )
             {
@@ -2075,11 +2098,25 @@ class eZContentObjectVersion extends eZPersistentObject
         return (int)$this->attribute( 'language_mask' );
     }
 
+    /**
+     * The languages the version has values in, those of the mask and those without a bit.
+     *
+     * @return expContentLanguageSet
+     */
+    function languageSet()
+    {
+        return expContentLanguageSet::fromMask( $this->languageMask(), expContentTranslation::ids( $this->ContentObjectID, $this->Version ) );
+    }
+
     function updateLanguageMask( $mask = false, $forceStore = true )
     {
         if ( $mask == false )
         {
-            $mask = eZContentLanguage::maskByLocale( $this->translationList( false, false ), true );
+            $codes = $this->translationList( false, false );
+            $mask = eZContentLanguage::maskByLocale( $codes, true );
+            // a version always has values: none is a failed read, which must not remove its languages
+            if ( $codes )
+                expContentTranslation::store( $this->ContentObjectID, $this->Version, expContentLanguageSet::fromLanguages( $codes )->extraIDs() );
         }
 
         $this->setAttribute( 'language_mask', $mask );
@@ -2092,7 +2129,8 @@ class eZContentObjectVersion extends eZPersistentObject
 
     function initialLanguage()
     {
-        return eZContentLanguage::fetch( $this->InitialLanguageID );
+        $editedID = expContentTranslation::editedID( $this->ContentObjectID, $this->Version );
+        return eZContentLanguage::fetch( $editedID ? $editedID : $this->InitialLanguageID );
     }
 
     function initialLanguageCode()

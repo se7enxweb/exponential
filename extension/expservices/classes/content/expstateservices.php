@@ -64,7 +64,7 @@ class expStateServices extends expContentServiceBase
         {
             if ( !$t->hasData() )
                 continue;
-            $l = eZContentLanguage::fetch( (int)$t->attribute( 'language_id' ) & ~1 );
+            $l = eZContentLanguage::fetch( (int)$t->realLanguageID() );
             $out[$l ? $l->attribute( 'locale' ) : (string)$t->attribute( 'language_id' )] = array( 'name' => $t->attribute( 'name' ), 'description' => $t->attribute( 'description' ) );
         }
         return (object)$out;

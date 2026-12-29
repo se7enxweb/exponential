@@ -9,6 +9,8 @@
  *  WL-02  the event applies to versions in its languages, and to no other
  *  WL-03  an event stored as 2147483647 is listed by exp:language:purge-leftovers and never changed, also when no language
  *         was removed; a language with a code goes on holding an event whose other language was removed
+ *  WL-04  the form of an event with the languages every site has is read without the list of languages, so without a
+ *         database; the others need it for their code
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expWorkflowEventLanguagesTest.php
  *
@@ -76,6 +78,16 @@ class expWorkflowEventLanguagesTest extends PHPUnit\Framework\TestCase
     public static function types()
     {
         return array( 'approval' => array( 'eZApproveType', 'event_ezapprove', '' ), 'multiplexer' => array( 'eZMultiplexerType', 'event_ezmultiplexer', '12,90' ) );
+    }
+
+    /** WL-04 */
+    public function testOnlyLanguagesWithACodeNeedTheList()
+    {
+        unset( $GLOBALS['eZContentLanguageList'] );
+        $this->assertSame( array( 1073741830, array() ), expWorkflowEventLanguages::split( array( '2', '4', '1073741824' ) ) );
+        $this->assertArrayNotHasKey( 'eZContentLanguageList', $GLOBALS );
+        $this->assertSame( array( 2, array( 'por-PT' ) ), expWorkflowEventLanguages::split( array( '2', '2147483648' ) ) );
+        $this->assertArrayHasKey( 'eZContentLanguageList', $GLOBALS );
     }
 
     /** WL-01, WL-02 */

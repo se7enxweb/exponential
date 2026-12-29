@@ -29,7 +29,7 @@
 <h2 class="a4-sr-only" id="language-overview-title">{'Overview'|i18n( 'design/admin/content/translations' )}</h2>
 <ul class="a4-figures">
     <li class="a4-figure"><strong>{$language_summary.languages}</strong><span>{'Content languages'|i18n( 'design/admin/content/translations' )}</span></li>
-    <li class="a4-figure"><strong>{$language_summary.free}</strong><span>{'More can be added (at most %max content languages)'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</span></li>
+    <li class="a4-figure"><strong>{$language_summary.free}</strong><span>{if $language_summary.extra|gt(0)}{'Places left of %max; %extra languages have none'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max, '%extra', $language_summary.extra ) )}{else}{'More can be added (at most %max content languages)'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}{/if}</span></li>
     <li class="a4-figure{if $language_summary.attention|gt(0)} is-attention{/if}"><strong>{$language_summary.attention}</strong><span>{'Need a look'|i18n( 'design/admin/content/translations' )}</span></li>
     <li class="a4-figure"><strong>{$language_summary.removable}</strong><span>{'Unused, can be removed'|i18n( 'design/admin/content/translations' )}</span></li>
     <li class="a4-figure is-wide">
@@ -83,7 +83,7 @@
     <dl class="a4-facts">
         <div>
             <dt>{'Objects'|i18n( 'design/admin/content/translations' )}</dt>
-            <dd><strong>{$language.objects}</strong>{if $language.objects|gt(0)} <span class="a4-meta">{'%main in it as main language, %only only in it'|i18n( 'design/admin/content/translations',, hash( '%main', $language.objects_main, '%only', $language.objects_only ) )}</span>{/if}</dd>
+            <dd><strong>{$language.objects}</strong>{if $language.objects|gt(0)} <span class="a4-meta">{if $language.is_extra}{'never as main language'|i18n( 'design/admin/content/translations' )}{else}{'%main in it as main language, %only only in it'|i18n( 'design/admin/content/translations',, hash( '%main', $language.objects_main, '%only', $language.objects_only ) )}{/if}</span>{/if}</dd>
         </div>
         <div>
             <dt>{'Classes'|i18n( 'design/admin/content/translations' )}</dt>
@@ -91,7 +91,7 @@
         </div>
         <div>
             <dt>{'Language ID'|i18n( 'design/admin/content/translations' )}</dt>
-            <dd>{$language.id} <span class="a4-meta">{'bit %bit of the language mask'|i18n( 'design/admin/content/translations',, hash( '%bit', $language.bit ) )}</span></dd>
+            <dd>{$language.id} <span class="a4-meta">{if $language.is_extra}{'without a place'|i18n( 'design/admin/content/translations' )}{else}{'bit %bit of the language mask'|i18n( 'design/admin/content/translations',, hash( '%bit', $language.bit ) )}{/if}</span></dd>
         </div>
         <div class="a4-content-languages-fact-wide">
             <dt>{'Shown by siteaccesses'|i18n( 'design/admin/content/translations' )}</dt>
@@ -118,6 +118,8 @@
     <p class="a4-content-languages-why" id="{$language_card}-why">
     {if $language.removable}
         {if $language.sites|count|gt(0)}{'Can be removed, but %sites still list it: take it out of their SiteLanguageList as well.'|i18n( 'design/admin/content/translations',, hash( '%sites', $language.sites|implode( ', ' ) ) )|wash}{else}{'Can be removed: no object and no class has a translation in it.'|i18n( 'design/admin/content/translations' )}{/if}
+    {elseif $language.blockers|contains( 'other' )}
+        {'Cannot be removed: drafts, old versions, object states, addresses or tags still use it.'|i18n( 'design/admin/content/translations' )}
     {else}
         {'Cannot be removed while %objects objects and %classes classes have a translation in it.'|i18n( 'design/admin/content/translations',, hash( '%objects', $language.objects, '%classes', $language.classes ) )}
     {/if}
@@ -182,6 +184,39 @@
         </div>
         {else}
         <p class="a4-empty">{'No siteaccess is listed in site.ini [SiteAccessSettings] AvailableSiteAccessList.'|i18n( 'design/admin/content/translations' )}</p>
+        {/if}
+    </div>
+</details>
+
+{* Languages without a place in the language mask: the switch, as ./console exp:language:extra (user guide, section 13). *}
+<details class="a4-fold" id="language-extra"{if $language_extra.state|ne( '' )} open="open"{/if}>
+    <summary>
+        <h2 class="a4-h2">{'More than %max languages'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</h2>
+        <span class="a4-meta">{if $language_extra.state|eq( 'enabled' )}{'Switched on'|i18n( 'design/admin/content/translations' )}{elseif $language_extra.state|eq( 'pending' )}{'Being switched on'|i18n( 'design/admin/content/translations' )}{elseif $language_extra.state|eq( '' )}{'Switched off'|i18n( 'design/admin/content/translations' )}{else}{'Unknown'|i18n( 'design/admin/content/translations' )}{/if}</span>
+    </summary>
+    <div class="a4-fold-body a4-stack">
+        <p>{'Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )}</p>
+        {if $language_extra.state|eq( 'pending' )}
+        <p>{'The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:'|i18n( 'design/admin/content/translations' )} <code>php bin/console cache:pool:clear cache.global_clearer</code></p>
+        {/if}
+        {if $language_extra.obstacles|count|gt( 0 )}
+        <p><strong>{'This stands against switching on:'|i18n( 'design/admin/content/translations' )}</strong></p>
+        <ul>{foreach $language_extra.obstacles as $language_obstacle}<li>{$language_obstacle|wash}</li>{/foreach}</ul>
+        {elseif $language_extra.state|eq( '' )}
+        <p class="a4-meta">{'Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:'|i18n( 'design/admin/content/translations',, hash( '%max', $language_summary.max ) )} <code>./console exp:language:extra --files</code></p>
+        {/if}
+        {if $language_extra.count|gt( 0 )}
+        <p class="a4-meta">{'It can be switched off once these %count languages are removed.'|i18n( 'design/admin/content/translations',, hash( '%count', $language_extra.count ) )}</p>
+        {/if}
+        {if $language_extra.state|ne( 'unknown' )}
+        <form action={$module.functions.translations.uri|ezurl} method="post" class="a4-actions">
+            {if $language_extra.state|eq( '' )}
+            <button type="submit" class="a4-btn" name="ExtraEnableButton" value="1"{if $language_extra.obstacles|count|gt( 0 )} disabled="disabled"{/if}>{'Switch on'|i18n( 'design/admin/content/translations' )}</button>
+            {else}
+            {if $language_extra.state|eq( 'pending' )}<button type="submit" class="a4-btn a4-btn-primary" name="ExtraClearedButton" value="1"{if $language_extra.obstacles|count|gt( 0 )} disabled="disabled"{/if}>{'The cache of the Platform is cleared'|i18n( 'design/admin/content/translations' )}</button>{/if}
+            <button type="submit" class="a4-btn" name="ExtraDisableButton" value="1"{if $language_extra.count|gt( 0 )} disabled="disabled"{/if}>{'Switch off'|i18n( 'design/admin/content/translations' )}</button>
+            {/if}
+        </form>
         {/if}
     </div>
 </details>

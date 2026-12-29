@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Kieliä: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Tätä useampia kieliä voi lisätä ilman tällaista paikkaa; kun yhtään paikkaa ei ole vapaana, näin tapahtuu automaattisesti.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Paikka</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Lisää se käyttämättä yhtäkään %max paikasta</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Sisältöä, luokkia, objektien tiloja ja asiasanoja voi kääntää tälle kielelle kuten muillekin kielille, mutta se ei ole koskaan niiden pääkieli. Tätä ei voi muuttaa myöhemmin.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Kieltä %name (%locale) ei poistettu: objekteilla (%objects) ja luokilla (%classes) on yhä käännös tällä kielellä.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Paikkoja jäljellä (yhteensä %max); kieliä ilman paikkaa: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ei koskaan pääkielenä</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ilman paikkaa</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ei voi poistaa: luonnokset, vanhat versiot, objektien tilat, osoitteet tai asiasanat käyttävät sitä vielä.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Yli %max kieltä</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Käytössä</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Otetaan käyttöön</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Pois käytöstä</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Tuntematon</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Kieliä voi lisätä käyttämättä yhtäkään %max paikasta. Sisältöä käännetään niille ja näytetään niillä kuten muillakin kielillä, mutta ne eivät voi olla objektin tai luokan pääkieli. Kielet, joilla on paikka, pysyvät ennallaan.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Tätä tietokantaa käyttävällä Platform-järjestelmällä on vielä vanha vastaus välimuistissaan, ja se kieltäytyy sillä välin tallentamasta. Tyhjennä sen välimuisti sen hakemistossa ja vahvista se sitten tässä:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Tämä estää käyttöönoton:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Laajennukset ja asetukset, jotka lukevat itse nämä %max paikkaa, toimivat edelleen eivätkä näe muita kieliä. Tämä komento luettelee ne:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Sen voi poistaa käytöstä, kun nämä %count kieltä on poistettu.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ota käyttöön</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform-järjestelmän välimuisti on tyhjennetty</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Poista käytöstä</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Kieltä ei lisätty: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kieltä %name (%locale) ei poistettu: luonnokset, vanhat versiot, objektien tilat, osoitteet tai asiasanat käyttävät sitä vielä.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Kielet yli %max paikan ovat pois käytöstä.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Kielet yli %max paikan ovat käytössä.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Yksi vaihe on jäljellä: tyhjennä Platform-järjestelmän välimuisti ja vahvista se sitten alla.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Mitään ei muutettu: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Miten päivämäärät, luvut ja rahasummat kirjoitetaan tällä kielellä (share/locale)</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Tunnus, ilman paikkaa</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Kieltä %name ei voi poistaa: sillä ei ole julkaistua sisältöä eikä luokkia, mutta luonnokset, vanhat versiot, objektien tilat, osoitteet tai asiasanat käyttävät sitä vielä. Poista ensin nämä käännökset.</translation>
     </message>
 </context>
 <context>
@@ -58812,6 +58928,10 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Nimi kielellä %language_name: pakollinen</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: tämä kieli ei voi olla pääkieli, valitse pääkieleksi toinen kieli</translation>
     </message>
 </context>
 <context>

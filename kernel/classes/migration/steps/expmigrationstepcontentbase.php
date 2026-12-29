@@ -271,7 +271,7 @@ abstract class expMigrationStepContentBase extends expMigrationStepTypeBase
             $language = eZContentObject::defaultLanguage();
             if ( !eZContentLanguage::fetchByLocale( $language ) )
             {
-                $top = eZContentLanguage::topPriorityLanguage();
+                $top = eZContentLanguage::topPriorityMainLanguage();
                 if ( $top instanceof eZContentLanguage )
                     $language = $top->attribute( 'locale' );
             }

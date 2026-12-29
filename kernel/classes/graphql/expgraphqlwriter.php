@@ -808,7 +808,7 @@ class expGraphQLWriter
         }
         if ( $object instanceof eZContentObject )
             return (string)$object->attribute( 'initial_language_code' );
-        $top = eZContentLanguage::topPriorityLanguage();
+        $top = eZContentLanguage::topPriorityMainLanguage();
         return $top instanceof eZContentLanguage ? (string)$top->attribute( 'locale' ) : 'eng-GB';
     }
 

@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Mitauro: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Mitauro inopfuura iyi inogona kuwedzerwa isina imwe yenzvimbo idzi; kana pasina nzvimbo yasara, izvozvo zvinoitika zvega.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Nzvimbo</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Uwedzere usina imwe yenzvimbo %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Zvirimo, makirasi, mamiriro ezvinhu nematigi zvinogona kushandurirwa mumutauro uyu semune mumwe upi neupi, asi hauzombovi mutauro mukuru wazvo. Izvi hazvigoni kuchinjwa gare gare.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) haubvisiwe: zvinhu: %objects nemakirasi: %classes achine shanduro mawo.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Nzvimbo dzasara pa %max; mitauro isina nzvimbo: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>hauzombovi mutauro mukuru</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>usina nzvimbo</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Haugoni kubviswa: madhirafiti, mavhezheni ekare, mamiriro ezvinhu, makero kana matigi zvichiri kuushandisa.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Mitauro inopfuura %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Yakabatidzwa</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Iri kubatidzwa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Yakadzimwa</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Hazvizivikanwi</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Mitauro inogona kuwedzerwa isina imwe yenzvimbo %max. Zvirimo zvinoshandurirwa nekuratidzwa mumitauro iyi semune mumwe mutauro upi neupi, asi haigoni kuva mutauro mukuru wechinhu kana wekirasi. Mitauro ine nzvimbo inoramba yakadaro.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform iri padhatabhesi iyi ichine mhinduro yekare mu cache yayo uye parizvino inoramba kuchengetedza. Chenesai cache yayo mudhairekitori rayo, mobva masimbisa pano:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Izvi zvinodzivisa kubatidza:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Zviwedzero nezvigadziriso zvinozviverengera nzvimbo %max zvinoramba zvichishanda uye hazvioni mimwe mitauro. Murayiro uyu unozvironda:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Inogona kudzimwa kana mitauro iyi %count yabviswa.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Batidza</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Cache ye Platform yacheneswa</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Dzima</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Hapana mutauro wakawedzerwa: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) hauna kubviswa: madhirafiti, mavhezheni ekare, mamiriro ezvinhu, makero kana matigi zvichiri kuushandisa.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Mitauro inopfuura nzvimbo %max yakadzimwa.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Mitauro inopfuura nzvimbo %max yakabatidzwa.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Chasara nhanho imwe: chenesai cache ye Platform, mobva masimbisa pazasi.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Hapana chakachinjwa: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Mazuva, nhamba nemari zvinonyorwa sei mawo, kubva mu share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, usina nzvimbo</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name haugoni kubviswa: hapana zvirimo zvakabudiswa kana kirasi zviri mumutauro uyu, asi madhirafiti, mavhezheni ekare, mamiriro ezvinhu, makero kana matigi zvichiri kuushandisa. Tangai mabvisa shanduro idzodzo.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Zita mu %language_name: zvinodiwa kuiswa</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: mutauro uyu haugoni kuva mutauro mukuru, sarudzai mumwe</translation>
     </message>
 </context>
 <context>

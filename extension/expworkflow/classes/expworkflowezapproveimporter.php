@@ -40,6 +40,10 @@ class expWorkflowEzApproveImporter implements expWorkflowImporter
             $item = "event {$id}";
 
             $languages = $this->languages( $in, (int) ( $data['data_int2'] ?? 0 ), $source, $item, $result );
+            // languages the mask cannot hold (more than 62 of them) are stored by their code
+            $codes = in_array( (string) ( $event['type'] ?? '' ), array( 'ezapprove', 'event_ezapprove' ), true ) ? expWorkflowKernelImportSource::languageCodes( $data ) : array();
+            if ( $codes )
+                $languages = array_values( array_unique( array_merge( array_diff( $languages, array( '' ) ), $codes ) ) );
             $this->reportUnsupported( $event, $data, $source, $item, $result );
 
             $name = expWorkflowImportRunner::identifier( $source, $id );

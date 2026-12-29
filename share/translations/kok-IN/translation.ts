@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count भास</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>हांचे परस चड भासो अशे जागे बगर जोडूं येतात; एकूय जाग मोकळी नासतना हें आपशींच जाता.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>जाग</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ती %max जाग्यांतली एकूय घेनासतना जोडात</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>आशय, वर्ग, ऑब्जेक्ट स्थिती आनी टॅग हांचें तातूंत हेर खंयचेय भाशे भशेन भाशांतर करूं येता, पूण ती केन्नाच तांची मुखेल भास नासता. हें उपरांत बदलूंक येना.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) काडली ना: %objects ऑब्जेक्टांक आनी %classes वर्गांक अजूनय हातूंत भाशांतर आसा.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max मदल्यो उरिल्ल्यो जागे; %extra भाशांक जाग ना</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>मुखेल भास म्हणून केन्नाच न्हय</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>जागे बगर</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>काडूंक येना: मसुदे, पोरन्यो आवृत्त्यो, ऑब्जेक्ट स्थिती, पत्ते वा टॅग अजून ही भास वापरतात.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max परस चड भासो</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>चालू केलां</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>चालू करतात</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>बंद केलां</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>अज्ञात</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max जाग्यांतली एकूय घेनासतना भासो जोडूं येतात. हेर खंयचेय भाशे भशेन आशयाचें तांतूंत भाशांतर जाता आनी तो तांतूंत दाखयतात, पूण त्यो ऑब्जेक्टाची वा वर्गाची मुखेल भास जावंक शकनात. जाग आशिल्ल्यो भासो आसात तश्योच उरतात.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>ह्या डेटाबेसा वयल्या Platform च्या कॅशांत अजून पोरनी जाप आसा आनी तो मेरेन तें जतन करपाक न्हयकार दिता. ताचे डिरेक्टरींत ताचो कॅश सोपो करात, मागीर हांगा ताची पुष्टी करात:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>चालू करपाक ह्यो आडखळी आसात:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>जे विस्तार आनी सेटिंग्ज %max जागे स्वता वाचतात, ते काम करीत रावतात आनी तांकां हेर भासो दिसनात. ही कमांड तांची वळेरी दाखयता:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ह्यो %count भासो काडल्या उपरांत तें बंद करूं येता.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>चालू करात</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform चो कॅश सोपो केला</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>बंद करात</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>कसलीच भास जोडली ना: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) काडली ना: मसुदे, पोरन्यो आवृत्त्यो, ऑब्जेक्ट स्थिती, पत्ते वा टॅग अजून ही भास वापरतात.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max जाग्यां परस चड भाशांची सुविधा बंद आसा.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max जाग्यां परस चड भाशांची सुविधा चालू आसा.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>एक पावल उरलां: Platform चो कॅश सोपो करात, मागीर सकयल ताची पुष्टी करात.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>कांयच बदललें ना: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>तातूंत तारखो, संख्या आनी चलन कशें बरयतात, share/locale तल्यान</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, जागे बगर</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name काडूंक येना: हे भाशेंत प्रकाशीत आशय ना आनी वर्गूय ना, पूण मसुदे, पोरन्यो आवृत्त्यो, ऑब्जेक्ट स्थिती, पत्ते वा टॅग अजून ती वापरतात. पयलीं तीं भाशांतरां काडात.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name भितरलें नांव: इनपुट गरजेचें</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ही भास मुखेल भास जावंक शकना, ते खातीर दुसरी भास निवडात</translation>
     </message>
 </context>
 <context>

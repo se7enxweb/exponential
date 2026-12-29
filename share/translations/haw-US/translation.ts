@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ʻōlelo</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Hiki ke hoʻohui ʻia nā ʻōlelo ʻē aʻe ma waho o ia mau ʻōlelo me ka loaʻa ʻole o kekahi o kēia mau wahi; ke ʻole he wahi kaʻawale, hana ʻia ia me ke kauoha ʻole ʻia.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Wahi</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Hoʻohui me ka loaʻa ʻole o kekahi o nā wahi %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Hiki ke unuhi ʻia ka ʻike, nā papa, nā kūlana mea a me nā lepili i kēia ʻōlelo e like me nā ʻōlelo ʻē aʻe, akā ʻaʻole loa ia e lilo i ʻōlelo nui no lākou. ʻAʻole hiki ke hoʻololi ʻia kēia ma hope.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>ʻAʻole i wehe ʻia ʻo %name (%locale): he unuhi ko nā mea he %objects a me nā papa he %classes ma loko.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Nā wahi i koe o ka %max; nā ʻōlelo wahi ʻole: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ʻaʻole loa ma ke ʻano he ʻōlelo nui</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>wahi ʻole</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ʻAʻole hiki ke wehe ʻia: ke hoʻohana nei nō nā kāmua, nā mana kahiko, nā kūlana mea, nā helu wahi a i ʻole nā lepili iā ia.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>ʻOi aku ma mua o nā ʻōlelo %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Ua hoʻā ʻia</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ke hoʻā ʻia nei</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ua hoʻopio ʻia</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ʻIke ʻole ʻia</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Hiki ke hoʻohui ʻia nā ʻōlelo me ka loaʻa ʻole o kekahi o nā wahi %max. Unuhi ʻia ka ʻike i ia mau ʻōlelo a hōʻike ʻia ma ia mau ʻōlelo e like me nā ʻōlelo ʻē aʻe, akā ʻaʻole hiki iā lākou ke lilo i ʻōlelo nui no kekahi mea a papa paha. ʻAʻole loli nā ʻōlelo i loaʻa ka wahi.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Aia nō ka pane kahiko i loko o ke ahu o ka Platform ma kēia waihona ʻikepili a ke hōʻole nei ia i ka mālama ʻana i kēia manawa. E hoʻomaʻemaʻe i kāna ahu ma kāna waihona, a laila e hōʻoia ma ʻaneʻi:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ʻO kēia nā mea e keʻakeʻa nei i ka hoʻā ʻana:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Hana mau nā pākuʻi a me nā hoʻonohonoho e heluhelu ponoʻī ana i nā wahi %max a ʻaʻole lākou e ʻike i nā ʻōlelo ʻē aʻe. Papa helu kēia kauoha iā lākou:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Hiki ke hoʻopio ʻia ke wehe ʻia kēia mau ʻōlelo %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Hoʻā</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Ua hoʻomaʻemaʻe ʻia ke ahu o ka Platform</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Hoʻopio</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ʻAʻohe ʻōlelo i hoʻohui ʻia: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ʻAʻole i wehe ʻia ʻo %name (%locale): ke hoʻohana nei nō nā kāmua, nā mana kahiko, nā kūlana mea, nā helu wahi a i ʻole nā lepili iā ia.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Ua hoʻopio ʻia nā ʻōlelo ma waho o nā wahi %max.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Ua hoʻā ʻia nā ʻōlelo ma waho o nā wahi %max.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Hoʻokahi hana i toe: e hoʻomaʻemaʻe i ke ahu o ka Platform, a laila e hōʻoia ma lalo nei.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ʻAʻohe mea i hoʻololi ʻia: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Pehea e kākau ʻia ai nā lā, nā helu a me ke kālā ma loko, mai share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, wahi ʻole</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>ʻAʻole hiki ke wehe ʻia ʻo %name: ʻaʻohe ʻike i hoʻopuka ʻia a ʻaʻohe papa ma kēia ʻōlelo, akā ke hoʻohana nei nō nā kāmua, nā mana kahiko, nā kūlana mea, nā helu wahi a i ʻole nā lepili iā ia. E wehe i kēlā mau unuhi i mua.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Inoa ma %language_name: koi ʻia ka hoʻokomo</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ʻaʻole hiki i kēia ʻōlelo ke lilo i ʻōlelo nui, e koho i kekahi ʻōlelo ʻē aʻe</translation>
     </message>
 </context>
 <context>

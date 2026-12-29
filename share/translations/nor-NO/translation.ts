@@ -5802,6 +5802,22 @@
         <source>%count languages</source>
         <translation>%count språk</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Språk utover dem kan legges til uten en av disse plassene; når ingen er ledig, skjer det av seg selv.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Plass</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Legg det til uten en av de %max plassene</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Innhold, klasser, objekttilstander og tagger kan oversettes til det som til alle andre språk, men det er aldri hovedspråket deres. Dette kan ikke endres senere.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -6141,6 +6157,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ble ikke fjernet: %objects objekter og %classes klasser har fortsatt en oversettelse på det.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Ledige plasser av %max; %extra språk har ingen</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>aldri som hovedspråk</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>uten plass</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kan ikke fjernes: utkast, gamle versjoner, objekttilstander, adresser eller tagger bruker det fortsatt.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Flere enn %max språk</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Slått på</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Slås på</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Slått av</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ukjent</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Språk kan legges til uten en av de %max plassene. Innhold oversettes til dem og vises på dem som på alle andre språk, men de kan ikke være hovedspråket til et objekt eller en klasse. Språk med en plass forblir som de er.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Den Platform som bruker denne databasen, har fortsatt det gamle svaret i cachen sin og nekter å lagre imens. Tøm cachen i katalogen dens, og bekreft det deretter her:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Dette hindrer at det slås på:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Utvidelser og innstillinger som selv leser de %max plassene, fungerer fortsatt og ser ikke de andre språkene. Denne kommandoen viser dem i en liste:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Det kan slås av når disse %count språkene er fjernet.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Slå på</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Cachen til Platform er tømt</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Slå av</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ingen språk ble lagt til: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ble ikke fjernet: utkast, gamle versjoner, objekttilstander, adresser eller tagger bruker det fortsatt.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Språk utover de %max plassene er slått av.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Språk utover de %max plassene er slått på.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Ett trinn gjenstår: tøm cachen til Platform, og bekreft det deretter nedenfor.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ingenting ble endret: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6467,6 +6575,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Hvordan datoer, tall og penger skrives på det, fra share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, uten plass</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kan ikke fjernes: ikke noe publisert innhold og ingen klasse finnes på det, men utkast, gamle versjoner, objekttilstander, adresser eller tagger bruker det fortsatt. Fjern de oversettelsene først.</translation>
     </message>
 </context>
 <context>
@@ -60105,6 +60221,10 @@ Du må endre klassen til noden ved hjelp av byttefunksjonen.</translation>
     <message>
         <source>Identifier: identifiers starting with &quot;ez&quot; are reserved.</source>
         <translation>Identifikator: Identifikatorer som begynner med &quot;ez&quot; er reservert og kan ikke brukes.</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: dette språket kan ikke være hovedspråket, velg et annet som hovedspråk</translation>
     </message>
 </context>
 <context>

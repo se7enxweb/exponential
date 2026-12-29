@@ -60,7 +60,10 @@ class eZContentObjectStateLanguage extends eZPersistentObject
      */
     public static function fetchByState( $id )
     {
-        return eZPersistentObject::fetchObjectList( eZContentObjectStateLanguage::definition(), null, array( 'contentobject_state_id' => $id ) );
+        $translations = eZPersistentObject::fetchObjectList( eZContentObjectStateLanguage::definition(), null, array( 'contentobject_state_id' => $id ) );
+        foreach ( expStateTranslation::fetch( expStateTranslation::STATE, array( $id ) )[(int)$id] ?? array() as $languageID => $row )
+            $translations[] = new eZContentObjectStateLanguage( array( 'contentobject_state_id' => $id, 'language_id' => $languageID ) + $row );
+        return $translations;
     }
 
     /**
@@ -94,7 +97,7 @@ class eZContentObjectStateLanguage extends eZPersistentObject
      */
     public function language()
     {
-        return eZContentLanguage::fetch( $this->LanguageID & ~1 );
+        return eZContentLanguage::fetch( $this->realLanguageID() );
     }
 
     /**
@@ -114,7 +117,8 @@ class eZContentObjectStateLanguage extends eZPersistentObject
      */
     public function realLanguageID()
     {
-        return $this->LanguageID & ~1;
+        // an extra language has an odd id and no bits in it
+        return expExtraLanguage::isExtraID( $this->LanguageID ) ? (int)$this->LanguageID : $this->LanguageID & ~1;
     }
 }
 ?>

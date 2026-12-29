@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ภาษา</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>สามารถเพิ่มภาษาที่เกินจากนี้ได้โดยไม่ใช้ที่เหล่านี้ เมื่อไม่มีที่ว่างเหลือ ระบบจะทำเช่นนั้นโดยอัตโนมัติ.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ที่</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>เพิ่มโดยไม่ใช้ที่ใดใน %max ที่</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>สามารถแปลเนื้อหา คลาส สภาวะออบเจ็กต์ และแท็กเป็นภาษานี้ได้เหมือนภาษาอื่น แต่ภาษานี้จะไม่เป็นภาษาหลักของสิ่งเหล่านั้น ไม่สามารถเปลี่ยนแปลงข้อนี้ได้ในภายหลัง.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>ไม่ได้นำ %name (%locale) ออก: %objects ออบเจ็กต์และ %classes คลาสยังคงมีคำแปลในภาษานี้.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>จำนวนที่ที่เหลือจาก %max ที่ มี %extra ภาษาที่ไม่มีที่</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ไม่ใช้เป็นภาษาหลัก</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ไม่มีที่</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ไม่สามารถนำออกได้: ฉบับร่าง เวอร์ชันเก่า สภาวะออบเจ็กต์ ที่อยู่ หรือแท็กยังใช้ภาษานี้อยู่.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>มากกว่า %max ภาษา</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>เปิดใช้งานแล้ว</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>กำลังเปิดใช้งาน</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ปิดใช้งานแล้ว</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ไม่ทราบ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>สามารถเพิ่มภาษาได้โดยไม่ใช้ที่ใดใน %max ที่ เนื้อหาจะแปลเป็นภาษาเหล่านี้และแสดงในภาษาเหล่านี้ได้เหมือนภาษาอื่น แต่ภาษาเหล่านี้ไม่สามารถเป็นภาษาหลักของออบเจ็กต์หรือคลาสได้ ภาษาที่มีที่จะยังคงเป็นเหมือนเดิม.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform บนฐานข้อมูลนี้ยังมีคำตอบเดิมอยู่ในแคชและไม่ยอมบันทึกในระหว่างนี้ กรุณาล้างแคชของ Platform ในไดเรกทอรีของ Platform แล้วยืนยันที่นี่:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>สิ่งต่อไปนี้ทำให้ยังเปิดใช้งานไม่ได้:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>ส่วนขยายและการตั้งค่าที่อ่านที่ทั้ง %max นั้นด้วยตัวเองจะยังทำงานต่อไปและไม่เห็นภาษาอื่น คำสั่งนี้จะแสดงรายการเหล่านั้น:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>สามารถปิดใช้งานได้เมื่อนำ %count ภาษานี้ออกแล้ว.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>เปิดใช้งาน</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>ล้างแคชของ Platform แล้ว</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ปิดใช้งาน</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ไม่ได้เพิ่มภาษา: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ไม่ได้นำ %name (%locale) ออก: ฉบับร่าง เวอร์ชันเก่า สภาวะออบเจ็กต์ ที่อยู่ หรือแท็กยังใช้ภาษานี้อยู่.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>ภาษาที่เกินจำนวน %max ที่ ถูกปิดใช้งานแล้ว.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>ภาษาที่เกินจำนวน %max ที่ ถูกเปิดใช้งานแล้ว.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>เหลืออีกหนึ่งขั้นตอน: ล้างแคชของ Platform แล้วยืนยันด้านล่าง.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ไม่มีการเปลี่ยนแปลงใด: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>รูปแบบการเขียนวันที่ ตัวเลข และเงินในภาษานี้ จาก share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID ไม่มีที่</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>ไม่สามารถนำ %name ออกได้: ไม่มีเนื้อหาที่เผยแพร่แล้วและไม่มีคลาสในภาษานี้ แต่ฉบับร่าง เวอร์ชันเก่า สภาวะออบเจ็กต์ ที่อยู่ หรือแท็กยังใช้ภาษานี้อยู่ กรุณานำคำแปลเหล่านั้นออกก่อน.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>ชื่อใน %language_name: จำเป็นต้องป้อนข้อมูล</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ภาษานี้ไม่สามารถเป็นภาษาหลักได้ กรุณาเลือกภาษาอื่นเป็นภาษาหลัก</translation>
     </message>
 </context>
 <context>

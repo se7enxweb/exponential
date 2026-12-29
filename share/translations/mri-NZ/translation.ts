@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Reo: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ka taea te tāpiri i ētahi atu reo i tua atu i ērā, me te kore e whai i tētahi o ēnei wāhi; ki te kore he wāhi e wātea ana, ka pērā aunoa.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Wāhi</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Tāpiritia me te kore e whai i tētahi o ngā wāhi %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Ka taea te whakamāori ngā ihirangi, ngā karaehe, ngā tūāhua ahanoa me ngā tūtohu ki tēnei reo pērā i ētahi atu reo, engari kāore rawa ia e noho hei reo matua mō ērā. Kāore e taea tēnei te whakarerekē ā muri ake.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Kāore a %name (%locale) i tangohia: he whakamāoritanga tonu tō ngā ahanoa %objects me ngā karaehe %classes i roto.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Ngā wāhi e toe ana o te %max; reo kāore he wāhi: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>kāore rawa hei reo matua</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>kāore he wāhi</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kāore e taea te tango: kei te whakamahia tonutia e ngā hukihuki, ngā putanga tawhito, ngā tūāhua ahanoa, ngā wāhitau, ngā tūtohu rānei.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Neke atu i te %max reo</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Kua whakahohea</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Kei te whakahohea</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Kua whakawetohia</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Kāore i te mōhiotia</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Ka taea te tāpiri reo me te kore e whai i tētahi o ngā wāhi %max. Ka whakamāoritia ngā ihirangi ki aua reo, ka whakaaturia hoki i aua reo pērā i ētahi atu reo, engari kāore e taea e aua reo te noho hei reo matua mō tētahi ahanoa, karaehe rānei. Ka noho tonu ngā reo whai wāhi ki tō rātou āhua o nāianei.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Kei te keteroki tonu o te Platform i tēnei pātengi raraunga te whakautu tawhito, ā, kāore ia e whakaae ki te tiaki i tēnei wā. Ūkuitia tana keteroki i tana whaiaronga, kātahi ka whakaū i konei:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ko ēnei ngā mea e ārai ana i te whakahohe:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ka mahi tonu ngā toronga me ngā tautuhinga e pānui ana i ngā wāhi %max, ā, kāore rātou e kite i ērā atu reo. Ka whakarārangi tēnei whakahau i a rātou:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Ka taea te whakaweto ina tangohia ēnei reo e %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Whakahohe</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Kua ūkuitia te keteroki o te Platform</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Whakaweto</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Kāore he reo i tāpiritia: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kāore a %name (%locale) i tangohia: kei te whakamahia tonutia e ngā hukihuki, ngā putanga tawhito, ngā tūāhua ahanoa, ngā wāhitau, ngā tūtohu rānei.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Kua whakawetohia ngā reo i tua atu i ngā wāhi %max.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Kua whakahohea ngā reo i tua atu i ngā wāhi %max.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Kotahi anō te tāhiratanga: ūkuitia te keteroki o te Platform, kātahi ka whakaū i raro nei.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Kāore he mea i whakarerekētia: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Te āhua o te tuhi i ngā rā, ngā tau me te moni i roto, mai i share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, kāore he wāhi</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Kāore e taea te tango a %name: kāore he ihirangi kua whakaputaina, kāore hoki he karaehe i tēnei reo, engari kei te whakamahia tonutia e ngā hukihuki, ngā putanga tawhito, ngā tūāhua ahanoa, ngā wāhitau, ngā tūtohu rānei. Tangohia aua whakamāoritanga i te tuatahi.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Ingoa i %language_name: e hiahiatia ana he tāurunga</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: kāore e taea e tēnei reo te noho hei reo matua, kōwhiria tētahi atu</translation>
     </message>
 </context>
 <context>

@@ -230,9 +230,15 @@ class expUrlMapKernelEnvironment implements expUrlMapEnvironment
     {
         $rows = self::aliasPathRows( $path );
         $last = end( $rows );
-        if ( !$last || $last['row'] === null || (string)$last['row']['action'] === 'nop:' )
-            return null;
-        $row = $last['row'];
+        $row = $last ? $last['row'] : null;
+        if ( $row === null || (string)$row['action'] === 'nop:' )
+        {
+            // an address or alias in a language without a bit
+            $extra = self::extraRowsAt( $path );
+            if ( !$extra )
+                return null;
+            $row = reset( $extra );
+        }
         $row['page'] = !(int)$row['is_alias'] && strpos( (string)$row['action'], 'eznode:' ) === 0;
         return $row;
     }
@@ -274,6 +280,54 @@ class expUrlMapKernelEnvironment implements expUrlMapEnvironment
                 break;
             $parent = (int)$row['link'];
         }
+        return $out;
+    }
+
+    /**
+     * The rows of exp_urlalias (languages without a bit) for the last element of a path, by their key.
+     *
+     * @param string $path
+     * @return array[] parent:text_md5:language_id => every column, numbers as int
+     */
+    public static function extraRowsAt( $path )
+    {
+        $elements = expExtraLanguageURLAlias::isOn() ? self::aliasElements( $path ) : array();
+        $text = array_pop( $elements );
+        if ( $text === null )
+            return array();
+        $parent = 0;
+        foreach ( $elements as $element )
+        {
+            $row = self::aliasRow( $parent, md5( eZURLAliasML::strtolower( $element ) ) );
+            $rows = $row !== null ? array( $row ) : expExtraLanguageURLAlias::at( $parent, $element );
+            if ( !$rows )
+                return array();
+            $parent = (int)$rows[0]['link'];
+        }
+        $out = array();
+        foreach ( expExtraLanguageURLAlias::at( $parent, $text ) as $row )
+            $out[$row['parent'] . ':' . $row['text_md5'] . ':' . $row['language_id']] = self::extraRow( $row );
+        return $out;
+    }
+
+    /**
+     * A row of exp_urlalias, or null.
+     *
+     * @param string $key parent:text_md5:language_id
+     * @return array|null
+     */
+    public static function extraRowOfKey( $key )
+    {
+        list( $parent, $md5, $languageID ) = explode( ':', (string)$key, 3 ) + array( 1 => '', 2 => 0 );
+        $rows = expExtraLanguageURLAlias::find( array( 'parent' => $parent, 'text_md5' => $md5, 'language_id' => $languageID ) );
+        return $rows ? self::extraRow( $rows[0] ) : null;
+    }
+
+    private static function extraRow( array $row )
+    {
+        $out = array();
+        foreach ( expExtraLanguageURLAlias::definition()['fields'] as $name => $field )
+            $out[$name] = $field['datatype'] === 'integer' ? (int)$row[$name] : (string)$row[$name];
         return $out;
     }
 

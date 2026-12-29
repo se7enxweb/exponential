@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Kasa %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Wobɛtumi de kasa a ɛboro saa so aka ho a ɛnnya mmeaeɛ yi mu baako; sɛ beaeɛ biara nni hɔ a, ɛno yɛ ne ho.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Beaeɛ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Fa ka ho a ɛnnya mmeaeɛ %max no mu baako</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Wobɛtumi akyerɛ emu nsɛm, akuo, adeɛ tebea ne nsɛnkyerɛnne ase akɔ mu te sɛ kasa biara, nanso ɛnyɛ wɔn kasa titiriw da. Worentumi nsesa yei akyire yi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Wɔanyi %name (%locale) fi mu: adeɛ %objects ne kuo %classes da so wɔ nkyerɛaseɛ wɔ mu.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Mmeaeɛ a aka wɔ %max mu; kasa %extra nni bi</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ɛnyɛ kasa titiriw da</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>enni beaeɛ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Wontumi nyi mfi mu: draft, nsakraeɛ dedaw, adeɛ tebea, adrɛse anaa nsɛnkyerɛnne da so de di dwuma.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Kasa a ɛboro %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Wɔabue</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Wɔrebue</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wɔato mu</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Wonnim</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Wobɛtumi de kasa aka ho a ɛnnya mmeaeɛ %max no mu baako. Wɔkyerɛ emu nsɛm ase kɔ mu na wɔda no adi wɔ mu te sɛ kasa biara mu, nanso entumi nyɛ adeɛ anaa kuo kasa titiriw. Kasa a ɛwɔ beaeɛ no te sɛdeɛ ɛte no ara.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform a ɛwɔ data korabea yi so no da so wɔ mmuaeɛ dedaw no wɔ ne ntɛmkora mu, na ɛmpene sɛ ɛbɛsie adeɛ seesei. Popa ne ntɛmkora wɔ ne fɔlda mu, na afei si so dua wɔ ha:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Nneɛma a ɛsi ho kwan sɛ wobɛbue ne:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ntrɛmu ne nhyehyɛeɛ a ɛno ara kenkan mmeaeɛ %max no kɔ so yɛ adwuma, na ɛnhunu kasa a aka no. Ahyɛdeɛ nsɛm yi kyerɛ wɔn din:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Wobɛtumi ato mu berɛ a wɔayi kasa %count yi afi mu.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Bue</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Wɔapopa Platform no ntɛmkora</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>To mu</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Wɔamfa kasa biara anka ho: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Wɔanyi %name (%locale) amfi mu: draft, nsakraeɛ dedaw, adeɛ tebea, adrɛse anaa nsɛnkyerɛnne da so de di dwuma.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Wɔato kasa a ɛboro mmeaeɛ %max no so no mu.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Wɔabue kasa a ɛboro mmeaeɛ %max no so no.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Anammɔn baako aka: popa Platform no ntɛmkora, na afei si so dua wɔ aseɛ ha.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Wɔansesa hwee: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Sɛdeɛ wɔkyerɛw da, nɔma ne sika wɔ mu, firi share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, enni beaeɛ</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Wontumi nyi %name mfi mu: emu nsɛm a wɔatintim anaa kuo biara nni mu, nanso draft, nsakraeɛ dedaw, adeɛ tebea, adrɛse anaa nsɛnkyerɛnne da so de di dwuma. Yi saa nkyerɛaseɛ no fi mu kane.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Din a ɛwɔ %language_name mu: ɛhia sɛ wɔde bi hyɛ mu</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: kasa yi ntumi nyɛ kasa titiriw, paw foforɔ ma no</translation>
     </message>
 </context>
 <context>

@@ -69,16 +69,19 @@ class expUrlMapExporter
         $db = eZDB::instance();
         $types = $withNodeAliases ? "action_type <> 'nop'" : "action_type NOT IN ( 'nop', 'eznode' )";
         $list = $db->arrayQuery( "SELECT * FROM ezurlalias_ml WHERE is_alias = 1 AND is_original = 1 AND $types ORDER BY id" );
+        $list = is_array( $list ) ? $list : array();
+        if ( expExtraLanguageURLAlias::isOn() )
+            $list = array_merge( $list, (array)$db->arrayQuery( "SELECT * FROM exp_urlalias WHERE is_alias = 1 AND is_original = 1 AND $types ORDER BY id" ) );
         $rows = array();
-        foreach ( is_array( $list ) ? $list : array() as $row )
+        foreach ( $list as $row )
         {
-            $element = new eZURLAliasML( $row );
+            list( $element ) = eZURLAliasML::objects( array( $row ) );
             $path = '/' . trim( (string)$element->getPath(), '/' );
             $action = (string)$row['action'];
             $nodeId = (int)eZURLAliasML::nodeIDFromAction( $action );
             $target = $nodeId ? 'node:' . $nodeId : '/' . ltrim( (string)eZURLAliasML::actionToUrl( $action ), '/' );
             $kind = (int)$row['alias_redirects'] ? expUrlMapRow::KIND_REDIRECT : expUrlMapRow::KIND_ALIAS;
-            $locales = self::locales( (int)$row['lang_mask'] );
+            $locales = isset( $row['language_id'] ) ? array( eZContentLanguage::fetch( (int)$row['language_id'] )->attribute( 'locale' ) ) : self::locales( (int)$row['lang_mask'] );
             if ( $language !== '' )
                 $locales = in_array( $language, $locales, true ) ? array( $language ) : array();
             foreach ( $locales ?: ( $language === '' ? array( '' ) : array() ) as $locale )
@@ -157,7 +160,7 @@ class expUrlMapExporter
         $out = array();
         foreach ( eZContentLanguage::fetchList() as $language )
         {
-            if ( $mask & (int)$language->attribute( 'id' ) )
+            if ( $mask & $language->mask() )
                 $out[] = (string)$language->attribute( 'locale' );
         }
         return $out;
