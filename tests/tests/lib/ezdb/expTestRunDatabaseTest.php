@@ -9,6 +9,9 @@
  */
 class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
 {
+    /** How every refusal begins; expAccessImportLiveTest tells a refusal from a missing reader by this text */
+    const REFUSAL = expTestRunDatabase::VARIABLE . ' is set';
+
     private $saved = array();
     private $directory;
 
@@ -88,7 +91,7 @@ class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
     public function testServers( $allowed, $engine, $host, $port, $socket, $database )
     {
         $reason = expTestRunDatabase::reason( $engine, array( 'server' => $host, 'port' => $port, 'socket' => $socket, 'database' => $database, 'user' => 'siteuser' ) );
-        $allowed ? $this->assertNull( $reason ) : $this->assertStringContainsString( expTestRunDatabase::VARIABLE, (string)$reason );
+        $allowed ? $this->assertNull( $reason ) : $this->assertStringStartsWith( self::REFUSAL, (string)$reason );
     }
 
     public static function strings(): array
@@ -135,7 +138,7 @@ class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
     public function testConnectionStrings( $allowed, $method, $arguments )
     {
         $reason = call_user_func_array( array( 'expTestRunDatabase', $method ), $arguments );
-        $allowed ? $this->assertNull( $reason ) : $this->assertStringContainsString( expTestRunDatabase::VARIABLE, (string)$reason );
+        $allowed ? $this->assertNull( $reason ) : $this->assertStringStartsWith( self::REFUSAL, (string)$reason );
         $this->assertStringNotContainsString( 'cret', (string)$reason );
         $this->assertStringNotContainsString( 'siteuser', (string)$reason );
     }
@@ -194,7 +197,7 @@ class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
             $refused[] = "$root/var/tmp/dangling.db";
         }
         foreach ( $refused as $file )
-            $this->assertNotNull( expTestRunDatabase::fileReason( 'sqlite', $file ), $file );
+            $this->assertStringStartsWith( self::REFUSAL, (string)expTestRunDatabase::fileReason( 'sqlite', $file ), $file );
         $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', '/srv/tests/exp_test.db' ), 'a test name outside' );
     }
 
