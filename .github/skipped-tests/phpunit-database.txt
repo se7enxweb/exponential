@@ -1,0 +1,20 @@
+# Database tests, every testsuite, on MySQL or PostgreSQL
+#
+# The skipped tests this job may have, by reason (.github/scripts/skipped_tests.php). More fail the job. Raise a number
+# only when the new tests cannot run here, and say why in the commit; a lower one is always welcome.
+
+# They work on the content of an installed site, and no job of GitHub has one: run them in an installation made for tests
+# (doc/eng-us/bc/6.0/love/TESTING.md)
+713 an installed site
+
+# As in the jobs without a database server
+112 an extension or a program
+
+# The live tests of the other engines: each engine has a job of its own
+671 a server or a service
+
+# Tests for Windows, for Oracle, for root, or with a locale the runner does not have
+15 another system or user
+
+# As in the jobs without a database server, and two for a constant another test defined
+6 other

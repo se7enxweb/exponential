@@ -1,0 +1,20 @@
+# PHPUnit, testsuite kernel-classes, without a database server
+#
+# The skipped tests this job may have, by reason (.github/scripts/skipped_tests.php). More fail the job. Raise a number
+# only when the new tests cannot run here, and say why in the commit; a lower one is always welcome.
+
+# They work on the content of an installed site, and no job of GitHub has one: run them in an installation made for tests
+# (doc/eng-us/bc/6.0/love/TESTING.md)
+225 an installed site
+
+# The AWS SDK, oci8, age, LibreOffice; the AWS SDK alone is 53
+96 an extension or a program
+
+# The DFS and cluster tests have jobs of their own with their servers
+152 a server or a service
+
+# Tests for Windows, for root, or with a locale the runner does not have
+10 another system or user
+
+# A directory beside the installation; a class another test defined
+2 other

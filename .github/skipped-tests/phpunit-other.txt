@@ -1,0 +1,17 @@
+# PHPUnit, every other testsuite, without a database server
+#
+# The skipped tests this job may have, by reason (.github/scripts/skipped_tests.php). More fail the job. Raise a number
+# only when the new tests cannot run here, and say why in the commit; a lower one is always welcome.
+
+# They work on the content of an installed site, and no job of GitHub has one: run them in an installation made for tests
+# (doc/eng-us/bc/6.0/love/TESTING.md)
+488 an installed site
+
+# APCu on the command line, the development tools, ezprestapi
+10 an extension or a program
+
+# The live tests of the database engines: each engine has a job of its own
+515 a server or a service
+
+# No map template; a class another test loaded
+2 other

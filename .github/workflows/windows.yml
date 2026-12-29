@@ -100,6 +100,7 @@ jobs:
       # One step per suite, each with its own time limit and an event log (every test's start and end): a test that
       # hangs stops its step, not the job, and the step "PHPUnit events" names it, with the failed tests
       - name: DB-less PHPUnit suites (security, upgrade-smoke)
+        id: tests
         shell: bash
         timeout-minutes: 10
         env:
@@ -153,6 +154,12 @@ jobs:
           # the gpg of Git for Windows comes first in this shell: the driver has to pass it over
           "$RUNNER_TEMP/tools-gnupg/bin/gpg" --version | head -n 1
           php vendor/bin/phpunit --colors=always --display-skipped --log-events-text "$RUNNER_TEMP/events-encryption.txt" --group encryption
+
+      # A skipped test is green: more of them than .github/skipped-tests knows fail the job
+      - name: Count the skipped tests
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        shell: bash
+        run: php .github/scripts/skipped_tests.php .github/skipped-tests/windows.txt "$RUNNER_TEMP"/events-{smoke,kernel-classes,lib,encryption}.txt
 
       - name: PHPUnit events
         if: always()
