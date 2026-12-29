@@ -64,8 +64,9 @@ Voreinstellung brach `mongod` ab, während `mongorestore` die Indizes eines Sich
 Was sich zwischen den Engines unterscheidet, ist so gewollt und wird als solches geprüft: PostgreSQL und SQLite nehmen
 eine gescheiterte Migration vollständig zurück, Schemaänderungen eingeschlossen; MySQL/MariaDB nehmen die Zeilen
 zurück, behalten aber eine Tabelle, die eine gescheiterte Migration angelegt hat (eine Schemaänderung wird sofort
-festgeschrieben); MongoDB hat keine Transaktionen, was eine gescheiterte Migration oder ein Stapel geschrieben hat,
-bleibt also, und die Wiederherstellung nach einem Fehler kommt aus dem Sicherungspunkt. Oracle (hier 26ai Free, über
+festgeschrieben); ein einzelner MongoDB-Server (standalone) hat keine Transaktionen, was eine gescheiterte Migration
+oder ein Stapel geschrieben hat, bleibt also, und die Wiederherstellung nach einem Fehler kommt aus dem
+Sicherungspunkt; auf einem Replica Set nimmt MongoDB die Daten zurück und behält die Collections, wie Oracle. Oracle (hier 26ai Free, über
 die Erweiterung ezoracle, die das Test-Toolkit für eine DSN `oracle://` lädt) nimmt die Zeilen einer gescheiterten
 Migration zurück und behält ihre Schemaänderungen, wie MySQL/MariaDB; anders als dort wird auch eine Zeile
 zurückgenommen, die nach einem `CREATE TABLE` geschrieben wurde, weil die Schemaänderung für sich festgeschrieben wird

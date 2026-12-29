@@ -61,8 +61,9 @@ rebuilt the indexes of a caption (`--ulimit nofile=64000:64000`).
 
 What differs between engines is intended and checked as such: PostgreSQL and SQLite undo a failed migration
 completely, schema changes included; MySQL/MariaDB undo the rows but keep a table a failed migration created (a
-schema change commits at once); MongoDB has no transactions, so what a failed migration or batch wrote stays, and
-the restore after a failure comes from the caption. Oracle (26ai Free here, through the extension ezoracle, which the
+schema change commits at once); a standalone MongoDB server has no transactions, so what a failed migration or batch
+wrote stays, and the restore after a failure comes from the caption; on a replica set MongoDB undoes the data and keeps
+the collections, like Oracle. Oracle (26ai Free here, through the extension ezoracle, which the
 test toolkit loads for an `oracle://` DSN) undoes the rows of a failed migration and keeps its schema changes, like
 MySQL/MariaDB; unlike MySQL/MariaDB a row written after a `CREATE TABLE` is undone too, because the schema change
 commits by itself and the transaction goes on. Oracle has no built-in dump or restore: a run goes on without a caption,

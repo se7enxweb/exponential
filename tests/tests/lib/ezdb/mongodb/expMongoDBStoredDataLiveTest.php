@@ -11,6 +11,9 @@
  *        corrects the unique index of an earlier run, runs on an installed database, and can run again
  *  SD-L5 the upgrade step 6.0.15-mongodb-corrections: the index, the counters and the texts of an existing site
  *  SD-L6 an INSERT without an id gets one also where the collection has no index named PRIMARY
+ *  SD-L7 DELETE FROM a table without a WHERE empties it (the cleanup() of the kernel's classes)
+ *  SD-L8 a unique index on a column that may be NULL allows several rows without a value and refuses the same value
+ *        twice: the installer, CREATE TABLE, create_indexes.js and the upgrade step; a search still uses it
  *
  * Needs a MongoDB server: EXP_TEST_MONGO_URI (a mongodb:// connection string). SD-L4 also needs the MongoDB shell:
  * EXP_TEST_MONGOSH, the command that starts it ("mongosh", "docker exec <container> mongosh"). Everything is written
@@ -118,6 +121,18 @@ class expMongoDBStoredDataLiveTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( $handler->insertSchema( array( 'schema' => true, 'data' => (bool)$data ) ) );
     }
 
+    /** SD-L7 */
+    public function testADeleteWithoutAWhereEmptiesTheTable()
+    {
+        $this->collection( 'ezsearch_word' )->insertMany( array( array( 'id' => 1, 'word' => 'one' ), array( 'id' => 2, 'word' => 'two' ) ) );
+        $this->assertTrue( $this->db->query( 'DELETE FROM ezsearch_word' ) );
+        $this->assertSame( 0, $this->collection( 'ezsearch_word' )->countDocuments() );
+        // a WHERE that cannot be read still deletes nothing
+        $this->collection( 'ezsearch_word' )->insertOne( array( 'id' => 1, 'word' => 'one' ) );
+        $this->assertFalse( $this->db->query( 'DELETE FROM ezsearch_word WHERE' ) );
+        $this->assertSame( 1, $this->collection( 'ezsearch_word' )->countDocuments() );
+    }
+
     /** SD-L1 */
     public function testANewKeywordOfAnImportedDatabaseGetsAnIdNotInUse()
     {
@@ -202,7 +217,7 @@ class expMongoDBStoredDataLiveTest extends PHPUnit\Framework\TestCase
         $shell = trim( (string)getenv( 'EXP_TEST_MONGOSH' ) );
         if ( $shell === '' )
             $this->markTestSkipped( 'EXP_TEST_MONGOSH is not set (the command that starts the MongoDB shell)' );
-        $uri = 'mongodb://127.0.0.1:27017/' . $this->db->DB;
+        $uri = 'mongodb://127.0.0.1:' . ( $this->db->Port ? $this->db->Port : 27017 ) . '/' . $this->db->DB;
         exec( $shell . ' ' . escapeshellarg( $uri ) . ' --quiet --eval ' . escapeshellarg( file_get_contents( 'bin/mongodb/create_indexes.js' ) ) . ' 2>&1', $output, $status );
         $this->assertSame( 0, $status, implode( "\n", $output ) );
         return implode( "\n", $output );
@@ -255,13 +270,14 @@ class expMongoDBStoredDataLiveTest extends PHPUnit\Framework\TestCase
         $this->collection( 'ezkeyword' )->insertOne( array( 'id' => 500, 'keyword' => 2024, 'class_id' => 2 ) );
         $this->collection( 'ezsequence' )->insertMany( array( array( '_id' => 'ezkeyword', 'seq' => 3 ), array( '_id' => 'ezurlalias_ml', 'seq' => 200 ) ) );
         $this->collection( 'ezcollab_notification_rule' )->insertOne( array( 'id' => 1, 'user_id' => 14, 'collab_identifier' => 'x' ) );
+        $this->collection( 'ezcontentobject' )->createIndex( array( 'remote_id' => 1 ), array( 'unique' => true, 'name' => 'ezcontentobject_remote_id' ) );
         $context = new expUpgradeContext( $this->db, true );
         $step = new expUpgradeStepMongoDBCorrections();
         $this->assertSame( expUpgradeStep::MISSING, $step->detect( $context )['effect'] );
-        $this->assertCount( 4, $step->plan( $context ), implode( "\n", $step->plan( $context ) ) );
+        $this->assertCount( 5, $step->plan( $context ), implode( "\n", $step->plan( $context ) ) );
         // the dry run changed nothing
         $this->assertSame( 3, $this->counter( 'ezkeyword' ) );
-        $this->assertCount( 4, $step->apply( $context ) );
+        $this->assertCount( 5, $step->apply( $context ) );
         $this->assertSame( array( 500, 200 ), array( $this->counter( 'ezkeyword' ), $this->counter( 'ezurlalias_ml' ) ) );
         $this->assertSame( '2024', $this->document( 'ezkeyword', array( 'id' => 500 ) )['keyword'] );
         $this->assertSame( '2024', $this->document( 'ezurlalias_ml', array( 'id' => 90 ) )['text'] );
@@ -269,6 +285,58 @@ class expMongoDBStoredDataLiveTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 14, $this->document( 'ezcollab_notification_rule', array( 'id' => 1 ) )['user_id'] );
         $this->assertFalse( $this->indexes( 'ezurlalias_ml' )['{"id":1}'] );
         $this->assertSame( expUpgradeStep::PRESENT, $step->detect( $context )['effect'] );
+        $this->assertRemoteIdIndex();
+    }
+
+    /** Rows without a remote id are stored, the same remote id twice is refused, and the search uses the index */
+    private function assertRemoteIdIndex()
+    {
+        $objects = $this->collection( 'ezcontentobject' );
+        $objects->insertMany( array( array( 'id' => 9001 ), array( 'id' => 9002 ), array( 'id' => 9003, 'remote_id' => null ),
+                                     array( 'id' => 9004, 'remote_id' => null ), array( 'id' => 9005, 'remote_id' => 'abc' ) ) );
+        try
+        {
+            $objects->insertOne( array( 'id' => 9006, 'remote_id' => 'abc' ) );
+            $this->fail( 'the same remote id was stored twice' );
+        }
+        catch ( MongoDB\Driver\Exception\BulkWriteException $e )
+        {
+            $this->assertStringContainsString( 'ezcontentobject_remote_id', $e->getMessage() );
+        }
+        $plan = json_encode( $this->db->getClient()->selectDatabase( $this->db->DB )->command( array(
+            'explain' => array( 'find' => 'ezcontentobject', 'filter' => array( 'remote_id' => 'abc' ) ) ) )->toArray() );
+        $this->assertStringContainsString( 'IXSCAN', $plan );
+        $this->assertSame( array( '9005' ), array_map( 'strval', array_column( $this->db->arrayQuery( "SELECT id FROM ezcontentobject WHERE remote_id = 'abc'" ), 'id' ) ) );
+    }
+
+    /** SD-L8 */
+    public function testTheInstallerAllowsSeveralObjectsWithoutARemoteId()
+    {
+        $this->install( array( 'ezcontentobject' ), array() );
+        $this->assertRemoteIdIndex();
+    }
+
+    /** SD-L8 */
+    public function testTheIndexScriptReplacesThePlainIndexOfTheRemoteId()
+    {
+        $this->collection( 'ezcontentobject' )->createIndex( array( 'remote_id' => 1 ), array( 'unique' => true, 'name' => 'ezcontentobject_remote_id' ) );
+        $this->assertStringContainsString( 'Dropped the unique index ezcontentobject_remote_id', $this->runIndexScript() );
+        $this->assertStringNotContainsString( 'Dropped', $this->runIndexScript() );
+        $this->assertRemoteIdIndex();
+    }
+
+    /** SD-L8: an existing plain index of the same name is no error of CREATE TABLE IF NOT EXISTS */
+    public function testCreateTableAllowsSeveralRowsWithoutAValue()
+    {
+        $sql = 'CREATE TABLE IF NOT EXISTS exp_sd_part ( id int(11) NOT NULL auto_increment, code varchar(20) DEFAULT NULL, rank int(11), PRIMARY KEY ( id ), UNIQUE KEY code ( code ), UNIQUE KEY rank ( rank ) )';
+        $this->assertTrue( $this->db->query( $sql ) );
+        $this->assertTrue( $this->db->query( $sql ) );
+        $this->assertTrue( $this->db->insert( 'exp_sd_part', array( 'id' => 1 ) ) );
+        $this->assertTrue( $this->db->insert( 'exp_sd_part', array( 'id' => 2 ) ) );
+        $this->assertTrue( $this->db->insert( 'exp_sd_part', array( 'id' => 3, 'code' => 'a', 'rank' => -5 ) ) );
+        $this->assertFalse( $this->db->insert( 'exp_sd_part', array( 'id' => 4, 'code' => 'b', 'rank' => -5 ) ) );
+        $this->collection( 'exp_sd_old' )->createIndex( array( 'code' => 1 ), array( 'unique' => true, 'name' => 'code' ) );
+        $this->assertTrue( $this->db->query( 'CREATE TABLE IF NOT EXISTS exp_sd_old ( id int(11) NOT NULL, code varchar(20) DEFAULT NULL, UNIQUE KEY code ( code ) )' ) );
     }
 
     /** SD-L6 */

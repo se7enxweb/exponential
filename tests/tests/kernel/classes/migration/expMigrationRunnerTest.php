@@ -386,7 +386,7 @@ class expMigrationRunnerTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'full', expMigrationContext::transactionModeOf( 'sqlite' ) );
         $this->assertSame( 'data', expMigrationContext::transactionModeOf( 'mysql' ) );
         $this->assertSame( 'data', expMigrationContext::transactionModeOf( 'oracle' ) );
-        $this->assertSame( 'none', expMigrationContext::transactionModeOf( 'mongodb' ) );
+        $this->assertSame( 'none', expMigrationContext::transactionModeOf( 'mongodb' ), 'a server not asked, or a standalone one' );
 
         foreach ( array( 'sqlite' => 'full', 'mysql' => 'data', 'mongodb' => 'none' ) as $engine => $mode )
         {

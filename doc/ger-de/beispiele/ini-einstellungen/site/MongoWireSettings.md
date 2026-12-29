@@ -2,14 +2,14 @@
 title: site.ini [MongoWireSettings]
 audience: developer, admin
 category: examples
-summary: "Die Einstellungen von [MongoWireSettings] in site.ini: Profile, TLS, TLSCAFile, ReplicaSet, RetryWrites, AuthSource, ReadPreference, URIOptions"
-keywords: Einstellung, site.ini, MongoWireSettings, INI, setting, Profile, TLS, TLSCAFile, ReplicaSet, RetryWrites, AuthSource, ReadPreference, URIOptions
+summary: "Die Einstellungen von [MongoWireSettings] in site.ini: Profile, TLS, TLSCAFile, ReplicaSet, RetryWrites, Transactions, AuthSource, ReadPreference, URIOptions"
+keywords: Einstellung, site.ini, MongoWireSettings, INI, setting, Profile, TLS, TLSCAFile, ReplicaSet, RetryWrites, Transactions, AuthSource, ReadPreference, URIOptions
 type: generated
 generated: exp:help:examples
 ---
 # site.ini [MongoWireSettings]
 
-Der Block `[MongoWireSettings]` von `settings/site.ini`, mit 8 Einstellung(en).
+Der Block `[MongoWireSettings]` von `settings/site.ini`, mit 9 Einstellung(en).
 
 > Datenbanken, die das MongoDB-Wire-Protokoll sprechen (expMongoDB mit einem Profil, expMongoWireProfile):  
 > DatabaseImplementation=mongodb (expMongoDB), ferretdb (expFerretDB), documentdb (expDocumentDB), cosmosdb  
@@ -90,6 +90,22 @@ Standard: leer.
 # settings/override/site.ini.append.php
 [MongoWireSettings]
 RetryWrites=
+*/ ?>
+```
+
+## Transactions
+
+> Echte Transaktionen (begin, commit, rollback) brauchen ein Replica Set, eines mit einem einzigen Mitglied genügt, oder  
+> einen Sharded Cluster, MongoDB 4.4 oder neuer. leer: genutzt, wo der Server sie hat, nicht mit FerretDB, DocumentDB und  
+> Cosmos DB; enabled: auch mit diesen; disabled: nie, jede Anweisung wird sofort gespeichert wie auf einem einzelnen Server  
+
+Standard: leer.
+
+```ini
+<?php /* #?ini charset="utf-8"?
+# settings/override/site.ini.append.php
+[MongoWireSettings]
+Transactions=
 */ ?>
 ```
 

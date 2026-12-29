@@ -265,7 +265,7 @@ class expMongoDB extends eZDBInterface
         if ( !class_exists( 'eZINI' ) )
             return $settings;
         $ini = eZINI::instance();
-        foreach ( array( 'TLS', 'TLSCAFile', 'ReplicaSet', 'AuthSource', 'ReadPreference', 'RetryWrites', 'URIOptions' ) as $key )
+        foreach ( array( 'TLS', 'TLSCAFile', 'ReplicaSet', 'AuthSource', 'ReadPreference', 'RetryWrites', 'Transactions', 'URIOptions' ) as $key )
             if ( $ini->hasVariable( 'MongoWireSettings', $key ) )
                 $settings[$key] = $ini->variable( 'MongoWireSettings', $key );
         return $settings;
@@ -409,7 +409,7 @@ class expMongoDB extends eZDBInterface
         $results = false;
         try {
             $filter = $this->translateConditions( is_array($condition) ? $condition : [] );
-            $doc = $this->getClient()->selectCollection( $dbName, $table )->findOne($filter);
+            $doc = $this->collection( $table )->findOne($filter);
             $results = $doc === null ? [] : $doc->getArrayCopy();
         } catch (Exception $e) {
             $this->logError('expMongoDB::findOne ' . $e->getMessage());
@@ -1947,7 +1947,7 @@ class expMongoDB extends eZDBInterface
                 return false;
             }
 
-            $collection = $this->getClient()->selectCollection( $dbName, $table );
+            $collection = $this->collection( $table );
 
             // CONCAT and bitwise expressions both need the document in hand
             // before the new value can be worked out.
@@ -2041,6 +2041,7 @@ class expMongoDB extends eZDBInterface
             {
                 $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::query UPDATE failed: ' . $e->getMessage() . ' SQL: ' . substr( $sql, 0, 200 ) );
+                $this->writeFailed( $e );
                 return false;
             }
             return true;
@@ -2083,7 +2084,7 @@ class expMongoDB extends eZDBInterface
 
             try
             {
-                $collection = $this->getClient()->selectCollection( $this->DB, $table );
+                $collection = $this->collection( $table );
                 $documents = $this->applyAutoIncrementBatch( $table, $documents );
                 $documents = self::toBsonSafe( $documents );
                 if ( count( $documents ) === 1 )
@@ -2096,6 +2097,7 @@ class expMongoDB extends eZDBInterface
                 $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::query INSERT failed: ' . $e->getMessage()
                     . ' SQL: ' . substr( $sql, 0, 200 ) );
+                $this->writeFailed( $e );
                 return false;
             }
             return true;
@@ -2136,7 +2138,7 @@ class expMongoDB extends eZDBInterface
                 }
                 if ( $documents )
                 {
-                    $collection = $this->getClient()->selectCollection( $this->DB, $table );
+                    $collection = $this->collection( $table );
                     foreach ( array_chunk( $documents, 1000 ) as $chunk )
                         $collection->insertMany( self::toBsonSafe( $this->applyAutoIncrementBatch( $table, $chunk ) ) );
                 }
@@ -2145,18 +2147,20 @@ class expMongoDB extends eZDBInterface
             {
                 $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::query INSERT ... SELECT failed: ' . $e->getMessage() . ' SQL: ' . substr( $sql, 0, 200 ) );
+                $this->writeFailed( $e );
                 return false;
             }
             return true;
         }
 
-        // --- DELETE FROM table WHERE conditions ---
-        if ( preg_match( '/^\s*DELETE\s+FROM\s+([\w]+)\s+WHERE\s+(.+)$/is', $sql, $m ) )
+        // --- DELETE FROM table WHERE conditions, and DELETE FROM table (the cleanup() of the kernel's classes) ---
+        if ( preg_match( '/^\s*DELETE\s+FROM\s+(\w+)\s*;?\s*$/i', $sql, $m )
+             || preg_match( '/^\s*DELETE\s+FROM\s+([\w]+)\s+WHERE\s+(.+)$/is', $sql, $m ) )
         {
-            $table    = trim( $m[1] );
-            $whereSql = trim( $m[2] );
-            $filter = $this->parseWhereClause( $whereSql, $table );
-            if ( $filter === false || empty( $filter ) )
+            $table = trim( $m[1] );
+            $all = !isset( $m[2] );
+            $filter = $all ? array() : $this->parseWhereClause( trim( $m[2] ), $table );
+            if ( $filter === false || ( !$all && empty( $filter ) ) )
             {
                 $this->logError( 'expMongoDB::query DELETE refused, its WHERE could not be translated: '
                     . substr( $sql, 0, 200 ) );
@@ -2164,12 +2168,13 @@ class expMongoDB extends eZDBInterface
             }
             try
             {
-                $this->getClient()->selectCollection( $dbName, $table )->deleteMany( $filter );
+                $this->collection( $table )->deleteMany( $filter );
             }
             catch ( Exception $e )
             {
                 $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::query DELETE failed: ' . $e->getMessage() );
+                $this->writeFailed( $e );
                 return false;
             }
             return true;
@@ -2229,9 +2234,8 @@ class expMongoDB extends eZDBInterface
 
             try
             {
-                $client = $this->getClient();
                 $keys = array();
-                $cursor = $client->selectCollection( $dbName, $right )->find(
+                $cursor = $this->collection( $right )->find(
                     $joinedWhere, array( 'projection' => array( $joinColumns[$rightAlias] => 1 ) ) );
                 foreach ( $cursor as $row )
                 {
@@ -2242,7 +2246,7 @@ class expMongoDB extends eZDBInterface
                 if ( !$keys )
                     return true;
 
-                $client->selectCollection( $dbName, $left )->updateMany(
+                $this->collection( $left )->updateMany(
                     array( $joinColumns[$leftAlias] => array( '$in' => $keys ) ),
                     array( '$set' => self::toBsonSafe( $setFields ) ) );
             }
@@ -2251,6 +2255,7 @@ class expMongoDB extends eZDBInterface
                 $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::query JOIN UPDATE failed: ' . $e->getMessage()
                     . ' SQL: ' . substr( $sql, 0, 300 ) );
+                $this->writeFailed( $e );
                 return false;
             }
             return true;
@@ -2261,13 +2266,14 @@ class expMongoDB extends eZDBInterface
         {
             try
             {
-                $this->getClient()->selectCollection( $dbName, trim( $m[1] ) )->deleteMany( array() );
+                $this->collection( trim( $m[1] ) )->deleteMany( array() );
             }
             catch ( Exception $e )
             {
                 $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::query TRUNCATE failed: ' . $e->getMessage()
                     . ' SQL: ' . substr( $sql, 0, 300 ) );
+                $this->writeFailed( $e );
                 return false;
             }
             return true;
@@ -2279,13 +2285,14 @@ class expMongoDB extends eZDBInterface
         {
             try
             {
-                $this->getClient()->selectCollection( $dbName, trim( $m[1] ) )->drop();
+                $this->collection( trim( $m[1] ) )->drop();
             }
             catch ( Exception $e )
             {
                 $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::query DROP TABLE failed: ' . $e->getMessage()
                     . ' SQL: ' . substr( $sql, 0, 300 ) );
+                $this->writeFailed( $e );
                 return false;
             }
             return true;
@@ -2303,7 +2310,8 @@ class expMongoDB extends eZDBInterface
             $tableName = trim( $m[1] );
             try
             {
-                $collection = $this->getClient()->selectCollection( $dbName, $tableName );
+                $collection = $this->collection( $tableName );
+                $nullable = self::parseCreateTableNullable( $m[2] );
                 foreach ( self::parseCreateTableIndexes( $m[2] ) as $indexName => $index )
                 {
                     $keyDoc = array();
@@ -2316,7 +2324,7 @@ class expMongoDB extends eZDBInterface
 
                     // Re-issuing an identical index is a no-op in MongoDB, which
                     // is what IF NOT EXISTS has to mean here.
-                    $collection->createIndex( $keyDoc, $options );
+                    $this->createTableIndex( $collection, $keyDoc, $options, $nullable );
                 }
                 // A database whose sort needs an index on the field (Cosmos DB): one per column
                 foreach ( self::sortIndexes( $this->wireProfile(), self::parseCreateTableColumns( $m[2] ),
@@ -2328,6 +2336,7 @@ class expMongoDB extends eZDBInterface
                 $this->recordDriverError( $e );
                 $this->logError( 'expMongoDB::query CREATE TABLE failed: ' . $e->getMessage()
                     . ' SQL: ' . substr( $sql, 0, 300 ) );
+                $this->writeFailed( $e );
                 return false;
             }
             $this->AutoIncrementFields = array();
@@ -2504,7 +2513,7 @@ class expMongoDB extends eZDBInterface
 
             $result = [];
             try {
-                $cursor = $this->getClient()->selectCollection( $dbName, $table )->find( $filter, $options );
+                $cursor = $this->collection( $table )->find( $filter, $options );
                 foreach ( $cursor as $doc )
                 {
                     $row = $doc->getArrayCopy();
@@ -2778,7 +2787,7 @@ class expMongoDB extends eZDBInterface
 
         try
         {
-            $collection = $this->getClient()->selectCollection( $this->DB, $table );
+            $collection = $this->collection( $table );
             $documents = array();
             foreach ( $collection->find( $filter ) as $document )
                 $documents[] = $document;
@@ -2841,6 +2850,7 @@ class expMongoDB extends eZDBInterface
         catch ( Exception $e )
         {
             $this->logError( 'expMongoDB::fallbackUpdate ' . $table . ' failed: ' . $e->getMessage() );
+            $this->writeFailed( $e );
             return false;
         }
         return true;
@@ -2938,7 +2948,7 @@ class expMongoDB extends eZDBInterface
         {
             try
             {
-                $collection = $this->getClient()->selectCollection( $this->DB, $table );
+                $collection = $this->collection( $table );
                 $count = $collection->estimatedDocumentCount();
                 if ( $count > $maxRows )
                 {
@@ -3190,7 +3200,7 @@ class expMongoDB extends eZDBInterface
         try
         {
             $rows = iterator_to_array(
-                $this->getClient()->selectCollection( $this->DB, $table )->aggregate( $pipeline ) );
+                $this->collection( $table )->aggregate( $pipeline ) );
         }
         catch ( Exception $e )
         {
@@ -3287,7 +3297,7 @@ class expMongoDB extends eZDBInterface
 
         try
         {
-            $cursor = $this->getClient()->selectCollection( $this->DB, $table )
+            $cursor = $this->collection( $table )
                 ->find( $find['filter'], $find['options'] );
             foreach ( $cursor as $document )
                 $results[] = $document->getArrayCopy();
@@ -3341,7 +3351,7 @@ class expMongoDB extends eZDBInterface
             $this->startTimer();
         }
         try {
-            $cursor = $this->getClient()->selectCollection( $dbName, $table )->aggregate($pipeline);
+            $cursor = $this->collection( $table )->aggregate($pipeline);
             foreach ( $cursor as $doc ) {
                 $results[] = $doc->getArrayCopy();
             }
@@ -3370,7 +3380,7 @@ class expMongoDB extends eZDBInterface
     {
         try
         {
-            return (int) $this->getClient()->selectCollection( $this->DB, $table )
+            return (int) $this->collection( $table )
                 ->countDocuments( $this->forServer( $this->translateConditions( $conds ) ) );
         }
         catch ( Exception $e )
@@ -3389,7 +3399,7 @@ class expMongoDB extends eZDBInterface
             $options['projection'] = $projection;
         try {
             $filter = $this->forServer( $this->translateConditions( $conds ) );
-            $cursor = $this->getClient()->selectCollection( $dbName, $table )->find( $filter, $options );
+            $cursor = $this->collection( $table )->find( $filter, $options );
             $results = [];
             foreach ( $cursor as $doc ) {
                 $results[] = $doc->getArrayCopy();
@@ -3466,11 +3476,12 @@ class expMongoDB extends eZDBInterface
         $this->fallbackInvalidate();
         try {
             $doc = $this->applyAutoIncrement( $table, $doc );
-            $this->getClient()->selectCollection( $dbName, $table )->insertOne( self::toBsonSafe( $doc ) );
+            $this->collection( $table )->insertOne( self::toBsonSafe( $doc ) );
             return true;
         } catch ( Exception $e ) {
             $this->logError( 'expMongoDB::insert ' . $table . ' ' . $e->getMessage() );
             $this->recordDriverError( $e );
+            $this->writeFailed( $e );
             return false;
         }
     }
@@ -3506,7 +3517,7 @@ class expMongoDB extends eZDBInterface
             // { $set: [] }, which is what this used to send.
             $update = $setDoc ? [ '$set' => $setDoc ] : [ '$setOnInsert' => $filter ];
 
-            $this->getClient()->selectCollection( $dbName, $table )->updateOne(
+            $this->collection( $table )->updateOne(
                 $filter,
                 $update,
                 [ 'upsert' => true ]
@@ -3515,6 +3526,7 @@ class expMongoDB extends eZDBInterface
         } catch ( Exception $e ) {
             $this->logError( 'expMongoDB::upsert ' . $table . ' ' . $e->getMessage() );
             $this->recordDriverError( $e );
+            $this->writeFailed( $e );
             return false;
         }
     }
@@ -3527,7 +3539,7 @@ class expMongoDB extends eZDBInterface
     {
         $dbName = $this->DB;
         try {
-            $cursor = $this->getClient()->selectCollection( $dbName, $table )->aggregate( [
+            $cursor = $this->collection( $table )->aggregate( [
                 [ '$group' => [ '_id' => null, 'maxVal' => [ '$max' => '$' . $column ] ] ],
             ] );
             $rows = iterator_to_array( $cursor );
@@ -3542,30 +3554,156 @@ class expMongoDB extends eZDBInterface
     function lock( $table ) {}
     function unlock() {}
 
+    /** @var expMongoDBTransaction|null the open transaction, null where the server has none */
+    protected $Transaction = null;
+
+    /** @var array[] transactionSupport() per connection URI, asked once per process */
+    private static $TransactionSupport = array();
+
     /**
-     * No-op: MongoDB does not require an explicit BEGIN statement.
-     * The base class eZDBInterface::begin() manages the transaction counter
-     * and calls this method when it actually needs to start a transaction.
+     * Whether begin() starts a real transaction. MongoDB has them on a replica set (one of a single member is enough) and
+     * on a sharded cluster, not on a standalone server: there every statement is stored at once, as before 6.0.15.
+     * [MongoWireSettings] Transactions=disabled switches them off; =enabled uses them also with a database whose
+     * profile has none.
+     *
+     * @return array active (bool), topology (replicaset, sharded, standalone, ''), reason ('' when active, else
+     *               setting, profile, standalone, version or unknown)
+     */
+    public function transactionSupport()
+    {
+        $settings = self::wireSettings();
+        $setting = isset( $settings['Transactions'] ) ? strtolower( trim( (string)$settings['Transactions'] ) ) : '';
+        $key = $this->clientUri();
+        if ( !isset( self::$TransactionSupport[$key] ) )
+        {
+            $hello = array();
+            // hello since 4.4.2, isMaster on every version
+            foreach ( array( 'hello', 'isMaster' ) as $command )
+            {
+                try
+                {
+                    foreach ( $this->getClient()->selectDatabase( 'admin' )->command( array( $command => 1 ) ) as $answer )
+                        $hello = is_object( $answer ) && method_exists( $answer, 'getArrayCopy' ) ? $answer->getArrayCopy() : (array)$answer;
+                    break;
+                }
+                catch ( Exception $e )
+                {
+                    $hello = null;
+                }
+            }
+            if ( $hello === null )
+                return array( 'active' => false, 'topology' => '', 'reason' => 'unknown' );
+            self::$TransactionSupport[$key] = $hello;
+        }
+        return expMongoWireProfile::transactions( $this->wireProfile(), self::$TransactionSupport[$key], $setting );
+    }
+
+    /**
+     * A collection as the statements of this driver use it: inside the open transaction when there is one.
+     *
+     * @param string $table
+     * @return MongoDB\Collection|expMongoDBTransactionCollection
+     */
+    public function collection( $table )
+    {
+        if ( $this->Transaction && !$this->Transaction->isOwn() )
+            $this->Transaction = null;
+        return $this->Transaction ? new expMongoDBTransactionCollection( $this, $this->Transaction, $table )
+                                  : $this->getClient()->selectCollection( $this->DB, $table );
+    }
+
+    /**
+     * Stores what the open transaction wrote and goes on with a new one: to be called before an index or a collection is
+     * made or dropped, which cannot be part of a transaction and would wait for it. MySQL does the same by itself.
+     */
+    public function commitForDefinition()
+    {
+        if ( !$this->Transaction )
+            return;
+        $this->commitQuery();
+        $this->beginQuery();
+    }
+
+    /**
+     * Starts a transaction where the server has them. Called by eZDBInterface::begin() for the outermost begin() only.
      */
     function beginQuery()
     {
+        $this->Transaction = null;
+        $support = $this->transactionSupport();
+        if ( !$support['active'] )
+            return true;
+        try
+        {
+            $this->Transaction = new expMongoDBTransaction( $this->getClient(), $this->DB );
+        }
+        catch ( Exception $e )
+        {
+            $this->logError( 'expMongoDB::beginQuery ' . $e->getMessage() );
+            return false;
+        }
         return true;
     }
 
     /**
-     * No-op: MongoDB auto-commits single operations.
+     * Stores the transaction. When that fails nothing of it is stored, and the failure is reported as a failed
+     * statement is on the SQL engines: eZDBInterface::commit() does not look at the result.
      */
     function commitQuery()
     {
+        $transaction = $this->Transaction;
+        $this->Transaction = null;
+        if ( !$transaction || !$transaction->isOwn() )
+            return true;
+        $this->fallbackInvalidate();
+        try
+        {
+            $transaction->commit();
+            return true;
+        }
+        catch ( Exception $e )
+        {
+            $transaction->abort();
+            $this->logError( 'expMongoDB::commitQuery ' . $e->getMessage() );
+            $this->RecordError = true;
+            $this->recordDriverError( $e );
+            // The base class has closed the transaction already; reportError() ends the request only inside one
+            $this->TransactionCounter = 1;
+            $this->reportError();
+            return false;
+        }
+    }
+
+    /**
+     * Drops what the transaction wrote. Without transactions (standalone server) there is nothing to roll back.
+     */
+    function rollbackQuery()
+    {
+        $transaction = $this->Transaction;
+        $this->Transaction = null;
+        if ( $transaction )
+        {
+            $transaction->abort();
+            $this->fallbackInvalidate();
+            // Their collections may be gone with the transaction
+            $this->AutoIncrementFields = array();
+        }
         return true;
     }
 
     /**
-     * No-op: nothing to roll back in auto-commit mode.
+     * A write the server refused inside a real transaction rolls everything back and ends the request, as on the SQL
+     * engines: going on would store the rest without it. Outside a transaction, on a standalone server, and where the
+     * caller switched the error handling off, the caller only gets false, as before.
+     *
+     * @param Throwable $e
      */
-    function rollbackQuery()
+    protected function writeFailed( $e )
     {
-        return true;
+        if ( !$this->Transaction || !$this->RecordError )
+            return;
+        $this->recordDriverError( $e );
+        $this->reportError();
     }
 
     function deleteWhere( $table, $filter )
@@ -3573,11 +3711,12 @@ class expMongoDB extends eZDBInterface
         $dbName = $this->DB;
         $this->fallbackInvalidate();
         try {
-            $this->getClient()->selectCollection( $dbName, $table )->deleteMany( $filter );
+            $this->collection( $table )->deleteMany( $filter );
             return true;
         } catch ( Exception $e ) {
             $this->logError( 'expMongoDB::deleteWhere ' . $table . ' ' . $e->getMessage() );
             $this->recordDriverError( $e );
+            $this->writeFailed( $e );
             return false;
         }
     }
@@ -3604,6 +3743,9 @@ class expMongoDB extends eZDBInterface
         try {
             foreach ( $this->getClient()->selectDatabase( $dbName )->listCollectionNames() as $name )
                 $names[] = $name;
+            // A collection the open transaction made is in no list yet
+            if ( $this->Transaction )
+                $names = array_values( array_unique( array_merge( $names, $this->Transaction->collections() ) ) );
         } catch ( Exception $e ) {
             $this->logError( 'expMongoDB::listCollectionNames ' . $e->getMessage() );
         }
@@ -3651,7 +3793,7 @@ class expMongoDB extends eZDBInterface
         $hasPrimary = false;
         try
         {
-            foreach ( $this->getClient()->selectCollection( $this->DB, $table )->listIndexes() as $index )
+            foreach ( $this->collection( $table )->listIndexes() as $index )
             {
                 if ( $index->getName() !== 'PRIMARY' )
                     continue;
@@ -3825,6 +3967,26 @@ class expMongoDB extends eZDBInterface
     }
 
     /**
+     * The highest value of a column, for a new counter: of the rows everybody sees, and of the ones the open transaction
+     * has stored.
+     *
+     * @param string $table
+     * @param string $column
+     * @return int
+     */
+    private function highestValue( $table, $column )
+    {
+        $collections = array( $this->getClient()->selectCollection( $this->DB, $table ) );
+        if ( $this->Transaction )
+            $collections[] = $this->collection( $table );
+        $highest = 0;
+        foreach ( $collections as $collection )
+            foreach ( $collection->aggregate( array( array( '$group' => array( '_id' => null, 'maxVal' => array( '$max' => '$' . $column ) ) ) ) ) as $row )
+                $highest = max( $highest, isset( $row['maxVal'] ) ? (int)$row['maxVal'] : 0 );
+        return $highest;
+    }
+
+    /**
      * Reserve $count consecutive sequence values and return the last of them.
      * Seeds the counter the same way nextAtomicID() does.
      */
@@ -3841,11 +4003,7 @@ class expMongoDB extends eZDBInterface
 
             if ( $seedTable !== null && $collection->findOne( array( '_id' => $counterName ) ) === null )
             {
-                $cursor = $this->getClient()->selectCollection( $this->DB, $seedTable )->aggregate( array(
-                    array( '$group' => array( '_id' => null, 'maxVal' => array( '$max' => '$' . $seedColumn ) ) ),
-                ) );
-                $rows = iterator_to_array( $cursor );
-                $seed = ( !empty( $rows ) && isset( $rows[0]['maxVal'] ) ) ? (int)$rows[0]['maxVal'] : 0;
+                $seed = $this->highestValue( $seedTable, $seedColumn );
                 $collection->updateOne( array( '_id' => $counterName ),
                     array( '$setOnInsert' => array( 'seq' => $seed ) ), array( 'upsert' => true ) );
             }
@@ -3892,11 +4050,7 @@ class expMongoDB extends eZDBInterface
             // If counter does not exist yet, seed it from the current max in the real collection
             $existing = $col->findOne( [ '_id' => $counterName ] );
             if ( $existing === null && $seedTable !== null ) {
-                $cursor = $this->getClient()->selectCollection( $dbName, $seedTable )->aggregate( [
-                    [ '$group' => [ '_id' => null, 'maxVal' => [ '$max' => '$' . $seedColumn ] ] ],
-                ] );
-                $rows   = iterator_to_array( $cursor );
-                $seed   = ( !empty( $rows ) && isset( $rows[0]['maxVal'] ) ) ? (int)$rows[0]['maxVal'] : 0;
+                $seed = $this->highestValue( $seedTable, $seedColumn );
                 $col->updateOne(
                     [ '_id' => $counterName ],
                     [ '$setOnInsert' => [ 'seq' => $seed ] ],
@@ -4042,10 +4196,11 @@ class expMongoDB extends eZDBInterface
         $dbName = $this->DB;
         $this->fallbackInvalidate();
         try {
-            $this->getClient()->selectCollection( $dbName, $table )->updateOne( $filter, $update );
+            $this->collection( $table )->updateOne( $filter, $update );
             return true;
         } catch ( \Exception $e ) {
             $this->logError( 'expMongoDB::mongoUpdateOne ' . $table . ' ' . $e->getMessage() );
+            $this->writeFailed( $e );
             return false;
         }
     }
@@ -4058,11 +4213,12 @@ class expMongoDB extends eZDBInterface
         $dbName = $this->DB;
         $this->fallbackInvalidate();
         try {
-            $this->getClient()->selectCollection( $dbName, $table )->updateMany( $filter, $update );
+            $this->collection( $table )->updateMany( $filter, $update );
             return true;
         } catch ( \Exception $e ) {
             $this->logError( 'expMongoDB::mongoUpdateMany ' . $table . ' ' . $e->getMessage() );
             $this->recordDriverError( $e );
+            $this->writeFailed( $e );
             return false;
         }
     }
@@ -4075,10 +4231,11 @@ class expMongoDB extends eZDBInterface
         $dbName = $this->DB;
         $this->fallbackInvalidate();
         try {
-            $this->getClient()->selectCollection( $dbName, $table )->deleteOne( $filter );
+            $this->collection( $table )->deleteOne( $filter );
             return true;
         } catch ( \Exception $e ) {
             $this->logError( 'expMongoDB::mongoDeleteOne ' . $table . ' ' . $e->getMessage() );
+            $this->writeFailed( $e );
             return false;
         }
     }
@@ -4124,7 +4281,7 @@ class expMongoDB extends eZDBInterface
             return false;
         $dbName = $this->DB;
         try {
-            $this->getClient()->selectCollection( $dbName, $relationName )->drop();
+            $this->collection( $relationName )->drop();
             return true;
         } catch ( \Exception $e ) {
             $this->logError( 'expMongoDB::removeRelation ' . $relationName . ' ' . $e->getMessage() );
@@ -4507,6 +4664,82 @@ class expMongoDB extends eZDBInterface
             if ( !isset( $leading[$column] ) )
                 $extra['exp_sort_' . $column] = array( $column => 1 );
         return $extra;
+    }
+
+    /**
+     * The columns of the body of a CREATE TABLE that may be NULL and have no other default, as uniqueIndexFilter() reads
+     * them.
+     *
+     * @param string $body
+     * @return array column => array( 'type' => 'varchar' or 'int' ); a column that is neither text nor number is left out
+     */
+    static function parseCreateTableNullable( $body )
+    {
+        $nullable = array();
+        foreach ( self::splitSqlList( $body ) as $clause )
+        {
+            $clause = trim( $clause );
+            if ( preg_match( '/^(PRIMARY|UNIQUE|KEY|INDEX|CONSTRAINT|FOREIGN|CHECK|FULLTEXT|SPATIAL)\b/i', $clause )
+              || !preg_match( '/^[`"]?(\w+)[`"]?\s+(\w+)/', $clause, $m )
+              || preg_match( '/\bNOT\s+NULL\b|\bPRIMARY\s+KEY\b|\bAUTO_INCREMENT\b|\bSERIAL\b|\bDEFAULT\s+(?!NULL\b)/i', $clause ) )
+                continue;
+            if ( preg_match( '/char|text/i', $m[2] ) )
+                $nullable[$m[1]] = array( 'type' => 'varchar' );
+            elseif ( preg_match( '/int|decimal|numeric|float|double|real/i', $m[2] ) )
+                $nullable[$m[1]] = array( 'type' => 'int' );
+        }
+        return $nullable;
+    }
+
+    /**
+     * What a unique index covers, so that several rows may have no value, as in SQL: MongoDB counts a missing or null
+     * value as a value and allows it once. Every column that may be NULL gets the condition that it has a value, written
+     * as a range, which a search for one value lies in, so that the index still answers it. The Exponential Platform makes
+     * the same index in a shared database. Pure.
+     *
+     * @param string[] $fields the columns of the index
+     * @param array $columns column => array( 'type', 'not_null', 'default' ) as a .dba file or declaredColumns() has them
+     * @return array the partialFilterExpression, empty when no column may be NULL
+     */
+    static function uniqueIndexFilter( array $fields, array $columns )
+    {
+        $filter = array();
+        foreach ( $fields as $field )
+            if ( isset( $columns[$field]['type'] ) && empty( $columns[$field]['not_null'] ) && !isset( $columns[$field]['default'] )
+                 && $columns[$field]['type'] !== 'auto_increment' )
+                $filter[$field] = array( '$gte' => preg_match( '/char|text/', $columns[$field]['type'] ) ? '' : -INF );
+        return $filter;
+    }
+
+    /**
+     * Makes an index of a table. An index of that name that an earlier version made without the condition of
+     * uniqueIndexFilter() stays (the upgrade step 6.0.15-mongodb-corrections replaces it), and a database that has no
+     * partial indexes gets the plain one.
+     *
+     * @param MongoDB\Collection|expMongoDBTransactionCollection $collection
+     * @param array $keyDoc
+     * @param array $options name, unique
+     * @param array $columns see uniqueIndexFilter()
+     */
+    function createTableIndex( $collection, array $keyDoc, array $options, array $columns )
+    {
+        $filter = !empty( $options['unique'] ) && $options['name'] !== 'PRIMARY' ? self::uniqueIndexFilter( array_keys( $keyDoc ), $columns ) : array();
+        if ( $filter )
+        {
+            try
+            {
+                $collection->createIndex( $keyDoc, $options + array( 'partialFilterExpression' => $filter ) );
+                return;
+            }
+            catch ( Exception $e )
+            {
+                // 85 IndexOptionsConflict, 86 IndexKeySpecsConflict
+                $profile = $this->wireProfile();
+                if ( !in_array( (int)$e->getCode(), array( 85, 86 ), true ) && $profile['name'] === 'mongodb' )
+                    throw $e;
+            }
+        }
+        $collection->createIndex( $keyDoc, $options );
     }
 
     static function parseCreateTableIndexes( $body )
@@ -4981,8 +5214,9 @@ class expMongoDB extends eZDBInterface
      */
     function close()
     {
+        $this->rollbackQuery();
         if ( self::$ClientsPid === getmypid() )
-            unset( self::$Clients[self::connectionUri( $this->Server, $this->Port, $this->User, $this->Password, $this->DB )] );
+            unset( self::$Clients[$this->clientUri()] );
         $this->IsConnected = false;
     }
 }
