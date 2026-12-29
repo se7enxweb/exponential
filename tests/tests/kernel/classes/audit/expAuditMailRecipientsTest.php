@@ -63,6 +63,8 @@ class expAuditMailRecipientsTest extends PHPUnit\Framework\TestCase
                 $script->startup();
                 $script->setUseSiteAccess( 'admin' );
                 $script->initialize();
+                // PHP's errors are the test runner's (see ezpLiveInstallation::startKernel())
+                eZDebug::setHandleType( eZDebug::HANDLE_NONE );
                 eZExecution::setCleanExit();
             }
             ezpLiveInstallation::installedSiteDatabase();

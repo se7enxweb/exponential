@@ -44,6 +44,8 @@ class ezpTestSuite extends PHPUnit_Framework_TestSuite
 
             self::$script->startup();
             self::$script->initialize();
+            // PHP's errors are the test runner's (see ezpLiveInstallation::startKernel())
+            eZDebug::setHandleType( eZDebug::HANDLE_NONE );
 
             // Avoids Fatal error: eZ Publish did not finish its request if die() is used.
             eZExecution::setCleanExit();
