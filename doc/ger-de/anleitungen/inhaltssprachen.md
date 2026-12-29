@@ -632,6 +632,9 @@ Einschalten spricht; nur der Befehl zählt die Dateien.
   Version.
 - Das Update eines anderen Produkts ausführen, das die Sprachen neu nummeriert. Es zerstört die Sprachen aller Inhalte,
   mit oder ohne Sprachen über die 62. hinaus.
+- Eine Sicherung nur teilweise einspielen. Spielen Sie `exp_language`, `exp_content_translation`,
+  `exp_class_translation`, `exp_state_translation` und `exp_urlalias` zusammen mit dem Rest ein: Bei MongoDB gilt eine
+  fehlende Collection als leer, und Texte in den Sprachen ohne Platz würden ohne eine Meldung fehlen.
 
 **Was es kostet.** Jede Sprache eines Objekts ist eine Zeile für jedes seiner Felder, in jeder Version. Ein Objekt mit
 20 Feldern in 100 Sprachen hat 2.000 Zeilen in jeder Version; behalten Sie weniger Versionen, wenn Inhalte sehr viele

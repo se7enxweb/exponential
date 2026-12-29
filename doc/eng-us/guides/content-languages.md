@@ -581,6 +581,9 @@ only the command counts the files.
   complete that it saved without them, and their translations are lost in that version.
 - Run the update of another product that numbers the languages anew. It destroys the languages of all content, with or
   without languages beyond the 62nd.
+- Restore a backup in part. Restore `exp_language`, `exp_content_translation`, `exp_class_translation`,
+  `exp_state_translation` and `exp_urlalias` together with the rest: on MongoDB a collection that is missing counts as
+  empty, and texts in the languages without a place would be missing without a message.
 
 **What it costs.** Each language an object has is a row for each of its fields, in every version. An object with 20
 fields in 100 languages has 2,000 rows in each version; keep fewer versions when content has very many languages.
