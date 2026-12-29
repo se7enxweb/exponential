@@ -52,6 +52,12 @@ class eZRemoveTranslationFilesTest extends expImageSiteTestCase
 
     public function tearDown(): void
     {
+        // PHPUnit also cleans up after a skipped setUp(), and there is no database then
+        if ( $this->main === null )
+        {
+            parent::tearDown();
+            return;
+        }
         if ( $this->folderNodeID && eZContentObjectTreeNode::fetch( $this->folderNodeID ) )
             eZContentOperationCollection::deleteObject( array( $this->folderNodeID ), false );
         if ( $this->class )
