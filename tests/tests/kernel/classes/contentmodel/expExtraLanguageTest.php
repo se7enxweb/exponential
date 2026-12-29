@@ -471,7 +471,7 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
             new RecursiveDirectoryIterator( self::root() . '/kernel', FilesystemIterator::SKIP_DOTS ), function ( $file ) { return !$file->isLink(); } ) ), '/\.php$/' );
         foreach ( $files as $file )
         {
-            $path = substr( $file->getPathname(), strlen( self::root() ) + 1 );
+            $path = str_replace( '\\', '/', substr( $file->getPathname(), strlen( self::root() ) + 1 ) );
             if ( $path === 'kernel/classes/ezcontentlanguage.php' )
                 continue;
             $code = '';

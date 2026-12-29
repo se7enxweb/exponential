@@ -123,7 +123,7 @@ class expExtraLanguageSwitch
      * see the other languages.
      *
      * @param string[] $directories
-     * @return array file => number of lines, sorted by name
+     * @return array file => number of lines, sorted by name; with / on Windows as well
      */
     public static function filesReadingMasks( array $directories )
     {
@@ -141,7 +141,7 @@ class expExtraLanguageSwitch
             {
                 $lines = preg_grep( self::PATTERN, (array)@file( $file->getPathname() ) );
                 if ( $lines )
-                    $out[$file->getPathname()] = count( $lines );
+                    $out[str_replace( '\\', '/', $file->getPathname() )] = count( $lines );
             }
         }
         ksort( $out );
