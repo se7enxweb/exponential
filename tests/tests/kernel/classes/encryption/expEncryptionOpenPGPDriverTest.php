@@ -110,7 +110,8 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
             $this->assertStringContainsString( '(protected-private-key', (string)base64_decode( $file, true ), 'never a key file in the clear' );
         }
         $listed = $this->gpgCli( self::$driver->home(), array( '--with-colons', '--list-keys', $key->fingerprint ) );
-        $this->assertMatchesRegularExpression( '/^pub:[^:]*:255:22:/m', $listed['stdout'], 'Ed25519 primary' );
+        $this->assertSame( 0, $listed['code'], $listed['stderr'] );
+        $this->assertMatchesRegularExpression( '/^pub:[^:]*:255:22:/m', $listed['stdout'], 'Ed25519 primary: ' . $listed['stderr'] );
         $this->assertMatchesRegularExpression( '/^sub:[^:]*:255:18:.*:e:/m', $listed['stdout'], 'Curve25519 encryption subkey' );
     }
 
@@ -121,7 +122,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
         $stored = $service->encrypt( 'OpenPGP Wert äöü', array( 'key' => self::$key, 'context' => 'cca:9' ) );
         $this->assertStringStartsWith( '$expenc$1$openpgp$openpgp$' . self::$key->id . '$cca:9$$', $stored );
         $fresh = new expEncryption( $service->registry(), $service->keyStore() );
-        $this->assertSame( 'OpenPGP Wert äöü', $fresh->decrypt( $stored, array( 'context' => 'cca:9' ) ) );
+        $this->assertSame( 'OpenPGP Wert äöü', $fresh->decrypt( $stored, array( 'context' => 'cca:9' ) ), self::$driver->lastError() );
         $fresh = new expEncryption( $service->registry(), $service->keyStore() );
         $this->assertNull( $fresh->decrypt( $stored, array( 'context' => 'cca:10' ) ) );
         $this->assertNull( $fresh->decrypt( str_replace( '$cca:9$', '$cca:10$', $stored ) ) );
@@ -141,7 +142,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
         $this->assertSame( "for any OpenPGP program\n", $out['stdout'] );
         $made = $this->gpgCli( self::$driver->home(), array( '--trust-model', 'always', '--recipient', self::$key->fingerprint, '--encrypt' ), 'made by gpg' );
         $this->assertSame( 0, $made['code'], $made['stderr'] );
-        $this->assertSame( 'made by gpg', self::$driver->decrypt( $made['stdout'], self::$key, 'openpgp', '' ) );
+        $this->assertSame( 'made by gpg', self::$driver->decrypt( $made['stdout'], self::$key, 'openpgp', '' ), self::$driver->lastError() );
     }
 
     /** PG-04 */
@@ -165,7 +166,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
         $copy->setSecret( self::$key->secret() );
         $payload = self::$driver->encrypt( 'cluster', self::$key, 'openpgp', 'h' );
         $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'taken from the secret part: ' . $node->lastError() );
-        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'again, with the key in its keyring' );
+        $this->assertSame( 'cluster', $node->decrypt( $payload, $copy, 'openpgp', 'h' ), 'again, with the key in its keyring: ' . $node->lastError() );
         $expected = array_keys( json_decode( self::$key->secret(), true )['agent_keys'] );
         $written = array_map( function ( $file ) { return basename( $file, '.key' ); }, glob( $node->home() . '/private-keys-v1.d/*.key' ) );
         sort( $expected );
@@ -179,7 +180,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
         $this->assertSame( $userKey->fingerprint, $imported->fingerprint );
         $this->assertNull( $imported->secret() );
         $sealed = self::$driver->encrypt( 'only the user reads this', $imported, 'openpgp', '' );
-        $this->assertSame( 'only the user reads this', $user->decrypt( $sealed, $userKey, 'openpgp', '' ) );
+        $this->assertSame( 'only the user reads this', $user->decrypt( $sealed, $userKey, 'openpgp', '' ), $user->lastError() );
         $this->assertNull( self::$driver->decrypt( $sealed, self::$key, 'openpgp', '' ), 'the site cannot' );
         $this->expectException( RuntimeException::class );
         self::$driver->importPublicKey( 'not a key' );
@@ -190,7 +191,7 @@ class expEncryptionOpenPGPDriverTest extends PHPUnit\Framework\TestCase
     {
         $marker = 'PLAINTEXT-MARKER-' . bin2hex( random_bytes( 6 ) );
         $payload = self::$driver->encrypt( $marker, self::$key, 'openpgp', 'h' );
-        $this->assertSame( $marker, self::$driver->decrypt( $payload, self::$key, 'openpgp', 'h' ) );
+        $this->assertSame( $marker, self::$driver->decrypt( $payload, self::$key, 'openpgp', 'h' ), self::$driver->lastError() );
         foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( self::$base, FilesystemIterator::SKIP_DOTS ) ) as $file )
         {
             if ( $file->isFile() && $file->getSize() < 10000000 )
