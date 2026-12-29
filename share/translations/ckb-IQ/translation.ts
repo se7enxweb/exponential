@@ -5980,10 +5980,6 @@
         <translation>دەتوانرێت زمان بەبێ یەکێک لە %max شوێنەکە زیاد بکرێت. ناوەڕۆک وەک هەر زمانێکی تر بۆیان وەردەگێڕدرێت و پێیان پیشان دەدرێت، بەڵام ناتوانن ببنە زمانی سەرەکیی ئۆبجێکتێک یان پۆلێک. ئەو زمانانەی شوێنیان هەیە وەک خۆیان دەمێننەوە.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>بەرنامەی Platform لەسەر ئەم بنکەدراوەیە هێشتا وەڵامە کۆنەکەی لە کاشەکەیدا هەیە و تا ئەو کاتە پاشەکەوتکردن ڕەت دەکاتەوە. کاشەکەی لە بوخچەکەیدا پاک بکەنەوە، پاشان لێرە پشتڕاستی بکەنەوە:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ئەمانە ڕێگرن لە چالاککردن:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>چالاککردن</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>کاشی Platform پاک کراوەتەوە</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>زمانەکانی زیاتر لە %max شوێنەکە چالاک کراون.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>یەک هەنگاو ماوە: کاشی Platform پاک بکەنەوە، پاشان لە خوارەوە پشتڕاستی بکەنەوە.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>هیچ شتێک نەگۆڕدرا: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>لەوانەیە Exponential Platform لەسەر ئەم بنکەدراوەیە بۆ چەند خولەکێک وەڵامە کۆنەکەی هەبێت. ئەگەر دانەیەک هەیە، کاشەکەی لە بوخچەکەیدا پاک بکەنەوە:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>دوا هەنگاو دەتوانرێت دوای %minutes خولەک ئەنجام بدرێت. ئەو کاتە ئەم پەڕەیە دووبارە بار بکەنەوە.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>هیچ نەرمەکاڵایەکی تر لەم بنکەدراوەیەدا نانووسێت، یان وەشانێکە کە زمانەکانی زیاتر لە %max شوێنەکە دەناسێت یان پاشەکەوتکردن ڕەت دەکاتەوە. کاشەکەی پاک کراوەتەوە.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>هەر دامەزراندنێکی تری Exponential یان Platform کە ئەم زمانانە نەناسێت، لە کاتی پاشەکەوتکردندا وەرگێڕانەکانیان لەدەست دەدات، و لێرە ناتوانرێت هەموویان بناسرێنەوە.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>کام وەشانانە دەیانناسن</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>هیچ شتێک نەگۆڕدرا: سەرەتا چوارگۆشەی تایبەت بە نەرمەکاڵای تر نیشان بکەن.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>یەک هەنگاو ماوە. دەتوانرێت دوای %minutes خولەک ئەنجام بدرێت.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>لیست</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>زمانی ناوەڕۆکی هەڵبژێردراو %language چیتر بوونی نییە. زمانێکی تر هەڵبژێرن.</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>You fit add languages without one of di %max places. Dem dey translate content enter dem and show am for dem like for any other language, but dem no fit be di main language of object or class. Languages wey get place go stay as dem be.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Di Platform wey dey dis database still get di old answer for im cache and e no gree save for now. Clear im cache for im directory, den confirm am here:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Na dis things no gree make dem switch am on:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Switch am on</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Dem don clear di cache of di Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Dem don switch on languages wey pass di %max places.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>One step remain: clear di cache of di Platform, den confirm am below.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Dem no change anything: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform wey dey dis database fit still get di old answer for some minutes. If one dey, clear im cache for im directory:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>You fit do di last step after %minutes minutes. Load dis page again dat time.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>No other software dey write to dis database, or na version wey sabi languages wey pass di %max places or wey no gree save. Dem don clear im cache.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Another Exponential or Platform wey no sabi dis languages go lose their translations when e save, and no be every one dem fit recognize here.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Which versions sabi dem</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Dem no change anything: tick di box about di other software first.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>One step remain. You fit do am after %minutes minutes.</translation>
     </message>
 </context>
 <context>
@@ -59243,6 +59259,10 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>List</source>
         <translation>List</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Di content language %language wey dem choose no dey again. Choose another one.</translation>
     </message>
 </context>
 <context>

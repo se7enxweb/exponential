@@ -5980,10 +5980,6 @@
         <translation>Eblas aldoni lingvojn sen unu el la %max lokoj. Enhavo estas tradukata en ilin kaj montrata en ili kiel en ĉiu alia lingvo, sed ili ne povas esti la ĉefa lingvo de objekto aŭ klaso. Lingvoj kun loko restas tiaj, kiaj ili estas.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>La Platform, kiu uzas ĉi tiun datumbazon, ankoraŭ havas la malnovan respondon en sia kaŝmemoro kaj dume rifuzas konservi. Malplenigu ĝian kaŝmemoron en ĝia dosierujo, poste konfirmu tion ĉi tie:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Jen kio malhelpas la ŝaltadon:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Ŝalti</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>La kaŝmemoro de la Platform estas malplenigita</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Lingvoj preter la %max lokoj estas ŝaltitaj.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Restas unu paŝo: malplenigu la kaŝmemoron de la Platform, poste konfirmu tion sube.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nenio estis ŝanĝita: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform, kiu uzas ĉi tiun datumbazon, povas havi la malnovan respondon dum kelkaj minutoj. Se tia ekzistas, malplenigu ĝian kaŝmemoron en ĝia dosierujo:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>La lasta paŝo eblos post %minutes minutoj. Tiam reŝargu ĉi tiun paĝon.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Neniu alia programaro skribas al ĉi tiu datumbazo, aŭ ĝi estas versio, kiu konas lingvojn preter la %max lokoj aŭ rifuzas konservi. Ĝia kaŝmemoro estis malplenigita.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Alia Exponential aŭ Platform, kiu ne konas ĉi tiujn lingvojn, perdus iliajn tradukojn dum konservado, kaj ne ĉiu povas esti rekonita ĉi tie.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kiuj versioj konas ilin</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nenio estis ŝanĝita: unue marku la skatolon pri la alia programaro.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Restas unu paŝo. Ĝi eblos post %minutes minutoj.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>List</source>
         <translation>Listo</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>La elektita enhava lingvo %language ne plu ekzistas. Elektu alian.</translation>
     </message>
 </context>
 <context>

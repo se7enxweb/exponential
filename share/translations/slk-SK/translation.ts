@@ -5978,10 +5978,6 @@
         <translation>Jazyky možno pridávať bez jedného z %max miest. Obsah sa do nich prekladá a zobrazuje sa v nich ako v každom inom jazyku, ale nemôžu byť hlavným jazykom objektu ani triedy. Jazyky s miestom zostávajú bez zmeny.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform v tejto databáze má vo svojej vyrovnávacej pamäti ešte starú odpoveď a zatiaľ odmieta ukladať. Vymažte jej vyrovnávaciu pamäť v jej adresári a potom to tu potvrďte:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Zapnutiu bráni:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Zapnúť</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Vyrovnávacia pamäť Platform je vymazaná</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Jazyky nad rámec %max miest sú zapnuté.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Zostáva jeden krok: vymažte vyrovnávaciu pamäť Platform a potom to nižšie potvrďte.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nič sa nezmenilo: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform v tejto databáze môže mať ešte niekoľko minút starú odpoveď. Ak ju používate, vymažte jej vyrovnávaciu pamäť v jej adresári:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Posledný krok možno vykonať o %minutes min. Potom túto stránku znova načítajte.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Žiadny iný softvér do tejto databázy nezapisuje, alebo ide o verziu, ktorá pozná jazyky nad rámec %max miest alebo odmieta ukladať. Jej vyrovnávacia pamäť bola vymazaná.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Iný Exponential alebo Platform, ktorý tieto jazyky nepozná, by pri ukladaní stratil ich preklady, a nie každý tu možno rozpoznať.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ktoré verzie ich poznajú</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nič sa nezmenilo: najprv začiarknite políčko o inom softvéri.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Zostáva jeden krok. Možno ho vykonať o %minutes min.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
     <message>
         <source>List</source>
         <translation>Zoznam</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Vybraný jazyk obsahu %language už neexistuje. Vyberte iný.</translation>
     </message>
 </context>
 <context>

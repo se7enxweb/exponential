@@ -5980,10 +5980,6 @@
         <translation>Ka taea te tāpiri reo me te kore e whai i tētahi o ngā wāhi %max. Ka whakamāoritia ngā ihirangi ki aua reo, ka whakaaturia hoki i aua reo pērā i ētahi atu reo, engari kāore e taea e aua reo te noho hei reo matua mō tētahi ahanoa, karaehe rānei. Ka noho tonu ngā reo whai wāhi ki tō rātou āhua o nāianei.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Kei te keteroki tonu o te Platform i tēnei pātengi raraunga te whakautu tawhito, ā, kāore ia e whakaae ki te tiaki i tēnei wā. Ūkuitia tana keteroki i tana whaiaronga, kātahi ka whakaū i konei:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ko ēnei ngā mea e ārai ana i te whakahohe:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Whakahohe</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Kua ūkuitia te keteroki o te Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Kua whakahohea ngā reo i tua atu i ngā wāhi %max.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Kotahi anō te tāhiratanga: ūkuitia te keteroki o te Platform, kātahi ka whakaū i raro nei.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Kāore he mea i whakarerekētia: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Tērā pea kei tētahi Exponential Platform i tēnei pātengi raraunga te whakautu tawhito mō ētahi meneti. Mehemea kei reira tētahi, ūkuitia tana keteroki i tana whaiaronga:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Ka taea te tāhiratanga whakamutunga ā ngā meneti e %minutes. Utaina anōtia tēnei whārangi i taua wā.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Kāore he pūmanawa atu e tuhi ana ki tēnei pātengi raraunga, he putanga rānei e mōhio ana ki ngā reo i tua atu i ngā wāhi %max, kāore rānei e whakaae ki te tiaki. Kua ūkuitia tana keteroki.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ki te tiaki tētahi atu Exponential, tētahi Platform rānei kāore e mōhio ana ki ēnei reo, ka ngaro ngā whakamāoritanga o aua reo, ā, kāore e taea te kite i ia mea pērā i konei.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ko ēhea putanga e mōhio ana ki ēnei reo</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Kāore he mea i whakarerekētia: tohua i te tuatahi te pouaka mō ērā atu pūmanawa.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Kotahi anō te tāhiratanga. Ka taea ā ngā meneti e %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Me whakarerekē koe i te karaehe o te pona mā te whakamahi i te āhei whakawhit
     <message>
         <source>List</source>
         <translation>Rārangi</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Kāore anō te reo ihirangi i kōwhiria, a %language, i te noho. Kōwhiria tētahi atu.</translation>
     </message>
 </context>
 <context>

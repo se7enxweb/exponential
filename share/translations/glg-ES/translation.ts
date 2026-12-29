@@ -5980,10 +5980,6 @@
         <translation>Pódense engadir idiomas sen ocupar un dos %max sitios. O contido tradúcese a eles e móstrase neles como en calquera outro idioma, pero non poden ser o idioma principal dun obxecto nin dunha clase. Os idiomas con sitio quedan como están.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>A Platform que usa esta base de datos aínda ten a resposta antiga na súa caché e mentres tanto négase a gardar. Baleire a súa caché no seu directorio e despois confírmeo aquí:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Isto impide a activación:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Activar</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>A caché da Platform está baleira</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Os idiomas máis alá dos %max sitios están activados.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Falta un paso: baleire a caché da Platform e despois confírmeo abaixo.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Non se cambiou nada: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Unha Exponential Platform que use esta base de datos pode ter a resposta antiga durante algúns minutos. Se hai unha, baleire a súa caché no seu directorio:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>O último paso poderase facer dentro de %minutes minutos. Volva cargar esta páxina entón.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ningún outro software escribe nesta base de datos, ou é unha versión que coñece os idiomas máis alá dos %max sitios ou que se nega a gardar. Baleirouse a súa caché.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Outro Exponential ou unha Platform que non coñeza estes idiomas perdería as súas traducións ao gardar, e aquí non se poden recoñecer todos.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Que versións os coñecen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Non se cambiou nada: marque primeiro a caixa sobre o outro software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Falta un paso. Poderase facer dentro de %minutes minutos.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Terá que cambiar a clase do nodo coa función de intercambio.</translation>
     <message>
         <source>List</source>
         <translation>Lista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>O idioma de contido escollido, %language, xa non existe. Escolla outro.</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>Bahasa boleh ditambah tanpa salah satu daripada %max tempat. Kandungan diterjemahkan ke dalam bahasa tersebut dan dipaparkan dalam bahasa tersebut seperti dalam bahasa lain, tetapi bahasa tersebut tidak boleh menjadi bahasa utama sesuatu objek atau kelas. Bahasa yang mempunyai tempat kekal seperti sedia ada.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform pada pangkalan data ini masih menyimpan jawapan lama dalam cache dan enggan menyimpan buat sementara waktu. Kosongkan cache Platform itu dalam direktorinya, kemudian sahkan di sini:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Perkara berikut menghalang ciri ini daripada dihidupkan:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Hidupkan</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cache Platform telah dikosongkan</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Bahasa yang melebihi %max tempat telah dihidupkan.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Tinggal satu langkah lagi: kosongkan cache Platform, kemudian sahkan di bawah.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Tiada apa-apa yang diubah: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform pada pangkalan data ini mungkin masih menyimpan jawapan lama selama beberapa minit. Jika ada, kosongkan cache Platform itu dalam direktorinya:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Langkah terakhir boleh dilakukan dalam masa %minutes minit. Muatkan semula halaman ini pada waktu itu.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Tiada perisian lain yang menulis ke pangkalan data ini, atau perisian itu ialah versi yang mengenali bahasa yang melebihi %max tempat atau enggan menyimpan. Cache perisian itu telah dikosongkan.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential lain atau Platform yang tidak mengenali bahasa-bahasa ini akan menghilangkan terjemahannya semasa menyimpan, dan tidak semuanya dapat dikenal pasti di sini.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Versi yang mengenali bahasa-bahasa ini</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Tiada apa-apa yang diubah: tandakan kotak tentang perisian lain dahulu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Tinggal satu langkah lagi. Langkah ini boleh dilakukan dalam masa %minutes minit.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Anda perlu menukar kelas nod tersebut dengan menggunakan fungsi tukar ganti.</tr
     <message>
         <source>List</source>
         <translation>Senarai</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Bahasa kandungan %language yang dipilih tidak lagi wujud. Pilih bahasa lain.</translation>
     </message>
 </context>
 <context>

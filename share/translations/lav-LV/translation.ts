@@ -5978,10 +5978,6 @@
         <translation>Valodas var pievienot bez vienas no %max vietām. Saturu tajās tulko un rāda tāpat kā jebkurā citā valodā, bet tās nevar būt objekta vai klases galvenā valoda. Valodas, kurām ir vieta, paliek nemainītas.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform, kas izmanto šo datu bāzi, kešatmiņā joprojām glabā veco atbildi un pagaidām atsakās saglabāt. Notīriet tās kešatmiņu tās direktorijā, pēc tam apstipriniet to šeit:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ieslēgšanu kavē:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Ieslēgt</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform kešatmiņa ir notīrīta</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Valodas ārpus %max vietām ir ieslēgtas.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Atlicis viens solis: notīriet Platform kešatmiņu, pēc tam apstipriniet to tālāk.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nekas netika mainīts: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform, kas izmanto šo datu bāzi, vēl dažas minūtes var glabāt veco atbildi. Ja tāda ir, notīriet tās kešatmiņu tās direktorijā:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Pēdējo soli varēs veikt pēc %minutes min. Tad ielādējiet šo lapu vēlreiz.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Neviena cita programmatūra neraksta šajā datu bāzē, vai arī tā ir versija, kas pazīst valodas ārpus %max vietām vai atsakās saglabāt. Tās kešatmiņa ir notīrīta.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Cita Exponential vai Platform instalācija, kas šīs valodas nepazīst, saglabājot zaudētu to tulkojumus, un ne katru no tām šeit var atpazīt.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kuras versijas tās pazīst</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nekas netika mainīts: vispirms atzīmējiet izvēles rūtiņu par citu programmatūru.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Atlicis viens solis. To varēs veikt pēc %minutes min.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>List</source>
         <translation>Saraksts</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Izvēlētā satura valoda %language vairs nepastāv. Izvēlieties citu.</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>ቋንቋታት ሓደ ካብ %max ቦታታት ከይሓዙ ክውሰኹ ይኽእሉ። ትሕዝቶ ከም ኣብ ዝኾነ ካልእ ቋንቋ ናብኣቶም ይትርጎምን ብኣቶም ይርአን፣ ግን ቀንዲ ቋንቋ ናይ ሓደ ኣቕሓ ወይ ክፍሊ ክኾኑ ኣይክእሉን። ቦታ ዘለዎም ቋንቋታት ከምዘለዉዎ ይጸንሑ።</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>እቲ ኣብዚ ዳታቤዝ ዘሎ Platform ገና ኣረጊት መልሲ ኣብ ካሽኡ ኣለዎ፣ ክሳብ ሽዑ ድማ ምቕማጥ ይኣቢ። ኣብ ማህደሩ ካሽኡ ኣጽርዩ፣ ድሕሪኡ ኣብዚ ኣረጋግጹ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>እዚኦም ንምውላዕ ይኽልክሉ:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>ወልዕ</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>ካሽ ናይ Platform ጸሪዩ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>ካብ %max ቦታታት ንላዕሊ ዘለዉ ቋንቋታት ተወሊዖም።</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ሓደ ስጉምቲ ተሪፉ: ካሽ ናይ Platform ኣጽርዩ፣ ድሕሪኡ ኣብ ታሕቲ ኣረጋግጹ።</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ዋላ ሓደ ኣይተቐየረን: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ኣብዚ ዳታቤዝ ዘሎ Exponential Platform ንሒደት ደቓይቕ ኣረጊት መልሲ ክህልዎ ይኽእል። እንተሃልዩ፣ ኣብ ማህደሩ ካሽኡ ኣጽርዩ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>እቲ ናይ መወዳእታ ስጉምቲ ድሕሪ %minutes ደቓይቕ ክፍጸም ይኽእል። ሽዑ ነዚ ገጽ ዳግም ጽዓኑ።</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ካልእ ሶፍትዌር ናብዚ ዳታቤዝ ኣይጽሕፍን፣ ወይ ካብ %max ቦታታት ንላዕሊ ዘለዉ ቋንቋታት ዝፈልጥ ወይ ምቕማጥ ዝኣቢ ሕታም እዩ። ካሽኡ ጸሪዩ።</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ነዞም ቋንቋታት ዘይፈልጥ ካልእ Exponential ወይ Platform ከቐምጥ ከሎ ትርጉማቶም መጥፍአ፣ ኩሎም ድማ ኣብዚ ክልለዩ ኣይክእሉን።</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ኣየኖት ሕታማት ይፈልጥዎም</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ዋላ ሓደ ኣይተቐየረን: ቅድም ነቲ ብዛዕባ ካልእ ሶፍትዌር ዘሎ ሳጹን ምልክት ግበሩ።</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ሓደ ስጉምቲ ተሪፉ። ድሕሪ %minutes ደቓይቕ ክፍጸም ይኽእል።</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ዝርዝር</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>እቲ ዝተመርጸ ቋንቋ ትሕዝቶ %language ድሕሪ ደጊም የለን። ካልእ ምረጹ።</translation>
     </message>
 </context>
 <context>

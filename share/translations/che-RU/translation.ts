@@ -5980,10 +5980,6 @@
         <translation>Меттанаш %max меттигах цхьаъ йоцуш тӀетоха йиш ю. Чулацам царна тӀе а гочбо, цаьрца гойту а, муьлххачу а кхечу маттахь санна, амма уьш объектан я классан коьрта мотт хила йиш яц. Меттиг йолу меттанаш шаьш ма-дарра дуьсу.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ХӀокху хаамийн базехь йолчу Platform кэшехь хӀинца а шира жоп ду, цундела цо хӀинца Ӏалаш ца до. Цуьнан каталогехь цуьнан кэш цӀанйе, тӀаккха иза кхузахь тӀечӀагӀде:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Латорна дуьхьал дерг:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Лато</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform кэш цӀанйина</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max меттигал сов долу меттанаш латийна ду.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Цхьа гӀулч йисна: Platform кэш цӀанйе, тӀаккха иза лахахь тӀечӀагӀде.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ХӀумма а ца хийцина: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ХӀокху хаамийн базехь йолчу Exponential Platform масех минотехь шира жоп хила тарло. Иза елахь, цуьнан каталогехь цуьнан кэш цӀанйе:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ТӀаьххьара гӀулч %minutes минот яьлча ян йиш ю. ТӀаккха хӀара агӀо юха чуяккха.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Кхечу цхьана а программо хӀокху хаамийн базе ца язйо, я иза %max меттигал сов долу меттанаш девзаш йолу я Ӏалаш ца деш йолу верси ю. Цуьнан кэш цӀанйина.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ХӀара меттанаш ца девзачу кхечу Exponential я Platform программо Ӏалашдеш церан гочдарш дойъур ду, ткъа уьш массо а кхузахь йовза йиш яц.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ХӀара меттанаш муьлхачу версешна девза</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ХӀумма а ца хийцина: хьалха кхечу программех лаьцна билгало йилла.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Цхьа гӀулч йисна. Иза %minutes минот яьлча ян йиш ю.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>МогӀам</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Хаьржина чулацаман мотт %language кхин бац. Кхин мотт харжа.</translation>
     </message>
 </context>
 <context>

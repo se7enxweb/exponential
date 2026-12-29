@@ -5978,10 +5978,6 @@
         <translation>Es poden afegir idiomes sense ocupar cap dels %max llocs. El contingut s'hi tradueix i s'hi mostra com en qualsevol altre idioma, però no poden ser l'idioma principal d'un objecte ni d'una classe. Els idiomes amb lloc es queden com estan.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>La Platform que utilitza aquesta base de dades encara té la resposta antiga a la memòria cau i mentrestant es nega a desar. Buida'n la memòria cau al seu directori i després confirma-ho aquí:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Això impedeix l'activació:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Activa</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>La memòria cau de la Platform és buida</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Els idiomes més enllà dels %max llocs estan activats.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Només falta un pas: buida la memòria cau de la Platform i després confirma-ho a sota.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>No s'ha canviat res: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Una Exponential Platform que utilitzi aquesta base de dades pot tenir la resposta antiga durant uns minuts. Si n'hi ha una, buida'n la memòria cau al seu directori:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>L'últim pas es podrà fer d'aquí a %minutes minuts. Torna a carregar aquesta pàgina llavors.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Cap altre programari no escriu en aquesta base de dades, o bé és una versió que coneix els idiomes més enllà dels %max llocs o que es nega a desar. Se n'ha buidat la memòria cau.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Un altre Exponential o una Platform que no conegui aquests idiomes en perdria les traduccions en desar, i aquí no es poden reconèixer tots.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Quines versions els coneixen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>No s'ha canviat res: marca primer la casella sobre l'altre programari.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Només falta un pas. Es podrà fer d'aquí a %minutes minuts.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
     <message>
         <source>List</source>
         <translation>Llista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>L'idioma de contingut triat, %language, ja no existeix. Tria'n un altre.</translation>
     </message>
 </context>
 <context>

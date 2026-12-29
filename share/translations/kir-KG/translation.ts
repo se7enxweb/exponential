@@ -5980,10 +5980,6 @@
         <translation>Тилдерди %max орундун бирисиз кошууга болот. Мазмун аларга башка тилдердегидей эле которулат жана аларда көрсөтүлөт, бирок алар объекттин же класстын негизги тили боло албайт. Орду бар тилдер ошол бойдон калат.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Бул маалымат базасындагы Platform кэшинде дагы эле эски жооп турат, ошондуктан ал азырынча сактоодон баш тартат. Platform каталогунда анын кэшин тазалаңыз, андан кийин муну бул жерде ырастаңыз:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Иштетүүгө булар тоскоол болууда:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Иштетүү</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform кэши тазаланды</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max орундан тышкары тилдер иштетилген.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Бир кадам калды: Platform кэшин тазалаңыз, андан кийин муну төмөндө ырастаңыз.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Эч нерсе өзгөртүлгөн жок: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Бул маалымат базасындагы Exponential Platform бир нече мүнөт эски жоопту сактап турушу мүмкүн. Ал бар болсо, анын каталогунда кэшин тазалаңыз:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Акыркы кадамды %minutes мүнөттөн кийин аткарууга болот. Ошондо бул баракты кайра жүктөңүз.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Бул маалымат базасына башка эч кандай программалык камсыздоо жазбайт же ал %max орундан тышкары тилдерди билген же сактоодон баш тарткан версия. Анын кэши тазаланган.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Бул тилдерди билбеген башка Exponential же Platform сактаганда алардын котормолорун жоготот жана андайлардын баарын эле бул жерде аныктоо мүмкүн эмес.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Бул тилдерди кайсы версиялар билет</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Эч нерсе өзгөртүлгөн жок: адегенде башка программалык камсыздоо жөнүндөгү кутучаны белгилеңиз.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Бир кадам калды. Аны %minutes мүнөттөн кийин аткарууга болот.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Тизме</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Тандалган мазмун тили %language мындан ары жок. Башкасын тандаңыз.</translation>
     </message>
 </context>
 <context>

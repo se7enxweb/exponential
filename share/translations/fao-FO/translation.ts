@@ -5980,10 +5980,6 @@
         <translation>Mál kunnu leggjast afturat uttan eitt av teimum %max plássunum. Innihald verður umsett til tey og víst á teimum eins og á øðrum málum, men tey kunnu ikki vera høvuðsmálið hjá einum luti ella einum flokki. Mál við plássi verða verandi, sum tey eru.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Tann Platform, sum er á hesum dátugrunninum, hevur enn gamla svarið í skjótgoymslu síni og noktar at goyma ímeðan. Tøm skjótgoymsluna í mappu hennara og vátta tað síðan her:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Hetta forðar fyri, at tað kann tendrast:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Tendra</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Skjótgoymslan hjá Platform er tømd</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Mál út um tey %max plássini eru tendrað.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Eitt stig er eftir: tøm skjótgoymsluna hjá Platform og vátta tað síðan niðanfyri.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Einki varð broytt: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Ein Exponential Platform á hesum dátugrunninum kann hava gamla svarið í nakrar minuttir. Er ein til, so tøm skjótgoymsluna í mappu hennara:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Seinasta stigið kann gerast um %minutes minuttir. Les síðuna inn av nýggjum tá.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Eingin annar ritbúnaður skrivar til henda dátugrunnin, ella er tað ein útgáva, sum kennir mál út um tey %max plássini ella noktar at goyma. Skjótgoymsla hennara er tømd.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ein onnur Exponential ella ein Platform, sum ikki kennir hesi málini, hevði mist umsetingar teirra, tá hon goymir, og ikki allar kunnu kennast aftur her.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Hvørjar útgávur kenna tey</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Einki varð broytt: merk fyrst teigin um hin ritbúnaðin.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Eitt stig er eftir. Tað kann gerast um %minutes minuttir.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Tú mást broyta flokkin hjá knútanum við býtisfunktiónini.</translation>
     <message>
         <source>List</source>
         <translation>Listi</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Valda innihaldsmálið %language er ikki longur til. Vel eitt annað.</translation>
     </message>
 </context>
 <context>

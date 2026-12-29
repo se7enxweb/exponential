@@ -5978,10 +5978,6 @@
         <translation>A lè fi àwọn èdè kún un láìlo ọ̀kan nínú àyè %max. A ń túmọ̀ àkóónú sí wọn, a sì ń fi hàn nínú wọn bí ti èdè mìíràn, ṣùgbọ́n wọn kò lè jẹ́ èdè pàtàkì ohun tàbí kíláàsì. Àwọn èdè tó ní àyè wà bí wọ́n ṣe wà.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform tó wà lórí ibùdó dátà yìí ṣì ní ìdáhùn àtijọ́ nínú kásẹ̀ rẹ̀, ó sì ń kọ̀ láti fi nǹkan pamọ́ ní báyìí. Ẹ pa kásẹ̀ rẹ̀ rẹ́ nínú àtòjọ fáìlì rẹ̀, lẹ́yìn náà kí ẹ jẹ́rìí sí i níbí:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Àwọn nǹkan yìí ni kò jẹ́ kí a lè tan án:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Tan án</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>A ti pa kásẹ̀ Platform rẹ́</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>A ti tan àwọn èdè tó kọjá àyè %max.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Ìgbésẹ̀ kan ló kù: ẹ pa kásẹ̀ Platform rẹ́, lẹ́yìn náà kí ẹ jẹ́rìí sí i nísàlẹ̀.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>A kò yí nǹkan kan padà: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform tó wà lórí ibùdó dátà yìí lè ní ìdáhùn àtijọ́ fún ìṣẹ́jú díẹ̀. Bí ọ̀kan bá wà, ẹ pa kásẹ̀ rẹ̀ rẹ́ nínú àtòjọ fáìlì rẹ̀:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>A lè ṣe ìgbésẹ̀ tó kẹ́yìn lẹ́yìn ìṣẹ́jú %minutes. Ẹ tún ojú ìwé yìí ṣí nígbà náà.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Kò sí sọ́fítíwia mìíràn tó ń kọ nǹkan sí ibùdó dátà yìí, tàbí ó jẹ́ ẹ̀dà tó mọ àwọn èdè tó kọjá àyè %max tàbí tó ń kọ̀ láti fi nǹkan pamọ́. A ti pa kásẹ̀ rẹ̀ rẹ́.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential mìíràn tàbí Platform tí kò mọ àwọn èdè wọ̀nyí yóò sọ ìtúmọ̀ wọn nù nígbà tó bá ń fi nǹkan pamọ́, kì í sì í ṣe gbogbo wọn ni a lè dá mọ̀ níbí.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Àwọn ẹ̀dà tó mọ̀ wọ́n</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>A kò yí nǹkan kan padà: ẹ kọ́kọ́ ṣàmì sí àpótí tó sọ nípa sọ́fítíwia mìíràn.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Ìgbésẹ̀ kan ló kù. A lè ṣe é lẹ́yìn ìṣẹ́jú %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Àtòjọ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Èdè àkóónú tí a yàn, %language, kò sí mọ́. Ẹ yan òmíràn.</translation>
     </message>
 </context>
 <context>

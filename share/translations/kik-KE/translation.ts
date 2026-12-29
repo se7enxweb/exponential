@@ -5980,10 +5980,6 @@
         <translation>Thiomi no ciongererũo itarĩ na handũ hamwe ha %max. Ũhoro ũtaũragwo na ũkoonanio na thiomi icio o ta rũthiomi rũngĩ o ruothe, no itingĩtuĩka rũthiomi rũnene rwa kĩndũ kana rwa kĩrathi. Thiomi irĩa irĩ na handũ itigaraga o ũrĩa irĩ.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform ĩrĩa ĩrĩ kĩigĩro-inĩ gĩkĩ kĩa data no ĩrĩ na macookio ma tene kĩigĩro-inĩ kĩayo kĩa ihenya, na rĩu nĩ ĩraregana na kũiga. Theria kĩigĩro kĩayo kĩa ihenya thĩinĩ wa foda yayo, ũcooke ũtĩkĩrie haha:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Maũndũ maya nĩ maragiria kũhingũra:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Hingũra</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Kĩigĩro kĩa ihenya kĩa Platform nĩ gĩtheretio</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Thiomi makĩria ma handũ %max nĩ hingũrĩtwo.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Gũtigaire ikinya rĩmwe: theria kĩigĩro kĩa ihenya kĩa Platform, ũcooke ũtĩkĩrie haha thĩ.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Gũtirĩ kĩndũ kĩacenjirũo: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform ĩrĩa ĩrĩ kĩigĩro-inĩ gĩkĩ kĩa data no ĩkorwo na macookio ma tene ndagĩka nini. Angĩkorwo ĩrĩ ho, theria kĩigĩro kĩayo kĩa ihenya thĩinĩ wa foda yayo:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Ikinya rĩa mũthia no rĩĩkwo thuutha wa ndagĩka %minutes. Hingũra ũrũa ũyũ rĩngĩ hĩndĩ ĩyo.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Gũtirĩ borogaramu ĩngĩ ĩrandĩka kĩigĩro-inĩ gĩkĩ kĩa data, kana nĩ ũrutwo ũrĩa ũũĩ thiomi makĩria ma handũ %max kana ũrĩa ũreganaga na kũiga. Kĩigĩro kĩayo kĩa ihenya nĩ gĩtheretio.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential ĩngĩ kana Platform ĩtooĩ thiomi ici no ĩte ũtaũri wacio rĩrĩa ĩkũiga, na ti ciothe ingĩmenyeka haha.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Irutwo irĩa ciũĩ thiomi icio</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Gũtirĩ kĩndũ kĩacenjirũo: amba ũhinyĩrĩrie kĩbũrũ kĩa ũhoro wa borogaramu iria ingĩ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Gũtigaire ikinya rĩmwe. No rĩĩkwo thuutha wa ndagĩka %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     <message>
         <source>List</source>
         <translation>Mũhari</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Rũthiomi rwa ũhoro rũrĩa rwathuurirũo %language rũtirĩ ho rĩngĩ. Thuura rũngĩ.</translation>
     </message>
 </context>
 <context>

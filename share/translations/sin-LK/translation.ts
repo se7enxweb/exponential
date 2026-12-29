@@ -5980,10 +5980,6 @@
         <translation>ඉඩ %max න් එකක් නොමැතිව භාෂා එක් කළ හැක. වෙනත් ඕනෑම භාෂාවක මෙන් අන්තර්ගතය ඒවාට පරිවර්තනය කර ඒවායින් පෙන්වනු ලැබේ, නමුත් ඒවාට වස්තුවක හෝ පන්තියක ප්‍රධාන භාෂාව විය නොහැක. ඉඩක් ඇති භාෂා තිබෙන පරිදිම පවතී.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>මෙම දත්ත සමුදායේ ඇති Platform හි හැඹිලියේ තවමත් පැරණි පිළිතුර ඇති අතර ඒ අතරතුර එය සුරැකීම ප්‍රතික්ෂේප කරයි. එහි නාමාවලියේදී එහි හැඹිලිය හිස් කර, ඉන්පසු එය මෙහි තහවුරු කරන්න:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ක්‍රියාත්මක කිරීමට මේවා බාධා වේ:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>ක්‍රියාත්මක කරන්න</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform හි හැඹිලිය හිස් කර ඇත</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>ඉඩ %max ට ඔබ්බෙන් වූ භාෂා ක්‍රියාත්මක කර ඇත.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>එක් පියවරක් ඉතිරිව ඇත: Platform හි හැඹිලිය හිස් කර, ඉන්පසු එය පහතින් තහවුරු කරන්න.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>කිසිවක් වෙනස් නොකරන ලදී: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>මෙම දත්ත සමුදායේ ඇති Exponential Platform එකක විනාඩි කිහිපයක් පැරණි පිළිතුර තිබිය හැක. එවැන්නක් තිබේ නම්, එහි නාමාවලියේදී එහි හැඹිලිය හිස් කරන්න:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>අවසාන පියවර විනාඩි %minutes කට පසු කළ හැක. එවිට මෙම පිටුව නැවත පූරණය කරන්න.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>වෙනත් කිසිදු මෘදුකාංගයක් මෙම දත්ත සමුදායට නොලියයි, නැතහොත් එය ඉඩ %max ට ඔබ්බෙන් වූ භාෂා දන්නා හෝ සුරැකීම ප්‍රතික්ෂේප කරන අනුවාදයකි. එහි හැඹිලිය හිස් කර ඇත.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>මෙම භාෂා නොදන්නා වෙනත් Exponential එකකට හෝ Platform එකකට සුරැකීමේදී ඒවායේ පරිවර්තන අහිමි වනු ඇත, එවැනි සෑම එකක්ම මෙහිදී හඳුනාගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ඒවා දන්නා අනුවාද මොනවාද</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>කිසිවක් වෙනස් නොකරන ලදී: පළමුව වෙනත් මෘදුකාංග පිළිබඳ කොටුව ටික් කරන්න.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>එක් පියවරක් ඉතිරිව ඇත. එය විනාඩි %minutes කට පසු කළ හැක.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ලැයිස්තුව</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>තෝරාගත් අන්තර්ගත භාෂාව %language තවදුරටත් නොපවතී. වෙනත් එකක් තෝරන්න.</translation>
     </message>
 </context>
 <context>

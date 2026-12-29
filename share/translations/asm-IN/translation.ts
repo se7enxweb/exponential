@@ -5980,10 +5980,6 @@
         <translation>%max টা ঠাইৰ এটাও নোলোৱাকৈ ভাষা যোগ কৰিব পাৰি। আন যিকোনো ভাষাৰ দৰেই সমল সেইবোৰলৈ অনুবাদ কৰা হয় আৰু সেইবোৰত দেখুওৱা হয়, কিন্তু সেইবোৰ কোনো বস্তু বা শ্ৰেণীৰ মুখ্য ভাষা হ'ব নোৱাৰে। ঠাই থকা ভাষাবোৰ যেনেকৈ আছে তেনেকৈয়ে থাকে।</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>এই ডাটাবেছৰ Platform ৰ কেচত এতিয়াও পুৰণি উত্তৰটো আছে আৰু তেতিয়ালৈকে ই সঞ্চয় কৰিবলৈ অস্বীকাৰ কৰে। ইয়াৰ ডাইৰেক্টৰীত ইয়াৰ কেচ পৰিষ্কাৰ কৰক, তাৰ পিছত ইয়াত সেয়া নিশ্চিত কৰক:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>অন কৰাত এইবোৰে বাধা দিছে:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>অন কৰক</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform ৰ কেচ পৰিষ্কাৰ কৰা হ'ল</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max টা ঠাইৰ বাহিৰৰ ভাষাবোৰ অন কৰা হ'ল।</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>এটা পদক্ষেপ বাকী আছে: Platform ৰ কেচ পৰিষ্কাৰ কৰক, তাৰ পিছত তলত সেয়া নিশ্চিত কৰক।</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>একো সলনি কৰা হোৱা নাই: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>এই ডাটাবেছত থকা কোনো Exponential Platform ত কেইমিনিটমানলৈ পুৰণি উত্তৰটো থাকিব পাৰে। তেনে এটা থাকিলে, তাৰ ডাইৰেক্টৰীত তাৰ কেচ পৰিষ্কাৰ কৰক:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>শেষৰ পদক্ষেপটো %minutes মিনিটৰ পিছত কৰিব পাৰি। তেতিয়া এই পৃষ্ঠাটো পুনৰ ল'ড কৰক।</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>আন কোনো ছফ্টৱেৰে এই ডাটাবেছত নিলিখে, বা সেয়া এনে এটা সংস্কৰণ যিয়ে %max টা ঠাইৰ বাহিৰৰ ভাষাবোৰ জানে বা সঞ্চয় কৰিবলৈ অস্বীকাৰ কৰে। তাৰ কেচ পৰিষ্কাৰ কৰা হৈছে।</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>এই ভাষাবোৰ নজনা আন কোনো Exponential বা Platform এ সঞ্চয় কৰাৰ সময়ত এইবোৰৰ অনুবাদ হেৰুৱাব, আৰু ইয়াত তাৰ প্ৰতিটোকে চিনাক্ত কৰিব নোৱাৰি।</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>কোনবোৰ সংস্কৰণে এইবোৰ জানে</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>একো সলনি কৰা হোৱা নাই: প্ৰথমে আন ছফ্টৱেৰৰ বিষয়ে থকা বাকচটো টিক কৰক।</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>এটা পদক্ষেপ বাকী আছে। ইয়াক %minutes মিনিটৰ পিছত কৰিব পাৰি।</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>তালিকা</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>বাছনি কৰা সমলৰ ভাষা %language আৰু নাই। আন এটা বাছনি কৰক।</translation>
     </message>
 </context>
 <context>

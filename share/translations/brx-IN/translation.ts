@@ -5980,10 +5980,6 @@
         <translation>%max थाननि मोनसेबो गैयालासे रावफोरखौ जोरावनो हायो. गुबुन रावबादिनो बिषयबस्तुखौ बे रावफोराव अनुबाद खालामनाय आरो दिन्थिनाय जायो, नाथाय बेफोरा मोनसेबो बस्तु एबा क्लासनि मुख्य राव जानो हाया. थान थानाय रावफोरा दं बायदिनो थायो.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>बे डेटाबेसआव थानाय Platform नि क्यासआव दासिमबो गोजाम फिननाय दं आरो बे समसिम बेयो रैखा खालामनो नागारो. बेनि फोल्डारआव बेनि क्यासखौ सिन्द्राय खालाम, बेनि उनाव बेयाव थार खालाम:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>चालु खालामनायाव बे हेंथाफोर दं:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>चालु खालाम</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform नि क्यासखौ सिन्द्राय खालामनाय जाबाय</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max थाननिख्रुइ बांसिन रावनि खाबुआ चालु दं.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>मोनसे आगान आद्रा दं: Platform नि क्यासखौ सिन्द्राय खालाम, बेनि उनाव गाहायाव थार खालाम.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>मुङैबो सोलायनाय जायाखै: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>बे डेटाबेसआव थानाय Exponential Platform आव खायसे मिनिटसिम गोजाम फिननाय थानो हागौ. जुदि एरैबा दं, अब्ला बेनि फोल्डारआव बेनि क्यासखौ सिन्द्राय खालाम:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>जोबथा आगानखौ %minutes मिनिटनि उनाव खालामनो हागोन. अब्ला बे फोथाखौ फिन ल’ड खालाम.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>गुबुन मोनसेबो सफ्टवेरआ बे डेटाबेसआव लिरा, एबा बेयो एरैबा भार्सन जाय %max थाननिख्रुइ बांसिन रावफोरखौ मिथियो एबा रैखा खालामनो नागारो. बेनि क्यासखौ सिन्द्राय खालामनाय जाबाय.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>बे रावफोरखौ मिथियि गुबुन Exponential एबा Platform आ रैखा खालामनाय समाव बेफोरनि अनुबादफोरखौ खोमागोन, आरो एरैबा गासैखौबो बेयाव सिनायनो हाया.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>बबे भार्सनफोरा बे रावफोरखौ मिथियो</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>मुङैबो सोलायनाय जायाखै: सिगां गुबुन सफ्टवेरनि सोमोन्दै थानाय बक्सआव चिन्हा खालाम.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>मोनसे आगान आद्रा दं. बेखौ %minutes मिनिटनि उनाव खालामनो हागोन.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>तालिका</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>सायख्रानाय बिषयबस्तु राव %language आ दा गैया. गुबुन मोनसे सायख्रा.</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>भाषा %max स्थान मे सँ कोनोक बिना जोड़ल जा सकैत अछि। ओहि मे सामग्रीक अनुवाद कोनो आन भाषा जकाँ होइत अछि आ ओहिना देखाओल जाइत अछि, मुदा ओ कोनो ऑब्जेक्ट वा वर्गक मुख्य भाषा नहि भ' सकैत अछि। स्थान बला भाषा जहिना अछि तहिना रहैत अछि।</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>एहि डेटाबेस परक Platform क कैश मे एखनो पुरान उत्तर अछि आ ता धरि ओ सहेजबा सँ मना करैत अछि। ओकर डायरेक्टरी मे ओकर कैश साफ़ करू, फेर एतय एकर पुष्टि करू:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>चालू करबा मे ई सभ बाधा अछि:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>चालू करू</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform क कैश साफ़ क' देल गेल अछि</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max स्थान सँ बेसी भाषाक सुविधा चालू अछि।</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>एकटा चरण शेष अछि: Platform क कैश साफ़ करू, फेर नीचाँ एकर पुष्टि करू।</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>किछु नहि बदलल गेल: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>एहि डेटाबेस परक कोनो Exponential Platform लग किछु मिनट धरि पुरान उत्तर रहि सकैत अछि। जँ एहन कोनो अछि, तँ ओकर डायरेक्टरी मे ओकर कैश साफ़ करू:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>अन्तिम चरण %minutes मिनटक बाद कयल जा सकैत अछि। तखन ई पृष्ठ फेर लोड करू।</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>कोनो आन सॉफ़्टवेयर एहि डेटाबेस मे नहि लिखैत अछि, वा ओ एहन संस्करण अछि जे %max स्थान सँ बेसी भाषा केँ जनैत अछि वा सहेजबा सँ मना करैत अछि। ओकर कैश साफ़ क' देल गेल अछि।</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>कोनो आन Exponential वा Platform जे एहि भाषा सभ केँ नहि जनैत अछि, सहेजबा काल एकर अनुवाद सभ गमा देत, आ एहन प्रत्येक केँ एतय चिन्हल नहि जा सकैत अछि।</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>कोन संस्करण एहि भाषा सभ केँ जनैत अछि</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>किछु नहि बदलल गेल: पहिने आन सॉफ़्टवेयर बला बॉक्स पर चिह्न लगाउ।</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>एकटा चरण शेष अछि। ई %minutes मिनटक बाद कयल जा सकैत अछि।</translation>
     </message>
 </context>
 <context>
@@ -59243,6 +59259,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>सूची</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>चुनल गेल सामग्री भाषा %language आब नहि अछि। कोनो आन चुनू।</translation>
     </message>
 </context>
 <context>

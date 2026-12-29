@@ -5980,10 +5980,6 @@
         <translation>ניתן להוסיף שפות ללא אחד מ־%max המקומות. תוכן מתורגם אליהן ומוצג בהן כמו בכל שפה אחרת, אך הן אינן יכולות להיות השפה הראשית של אובייקט או של מחלקה. שפות שיש להן מקום נשארות כפי שהן.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ה־Platform שעל מסד נתונים זה עדיין מחזיק את התשובה הישנה במטמון שלו ובינתיים מסרב לשמור. יש לנקות את המטמון שלו בתיקייה שלו, ואז לאשר זאת כאן:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>אלה מונעים את ההפעלה:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>הפעלה</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>המטמון של ה־Platform נוקה</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>שפות מעבר ל־%max המקומות מופעלות.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>נותר שלב אחד: יש לנקות את המטמון של ה־Platform, ואז לאשר זאת למטה.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>דבר לא שונה: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ייתכן ש־Exponential Platform שעל מסד נתונים זה יחזיק את התשובה הישנה במשך כמה דקות. אם יש כזה, יש לנקות את המטמון שלו בתיקייה שלו:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ניתן יהיה לבצע את השלב האחרון בעוד %minutes דקות. יש לטעון אז את הדף הזה מחדש.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>שום תוכנה אחרת אינה כותבת למסד נתונים זה, או שזו גרסה שמכירה שפות מעבר ל־%max המקומות או מסרבת לשמור. המטמון שלה נוקה.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential אחר או Platform שאינו מכיר את השפות האלה יאבד את התרגומים שלהן בעת השמירה, ולא ניתן לזהות כאן כל אחד מהם.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>אילו גרסאות מכירות אותן</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>דבר לא שונה: יש לסמן תחילה את התיבה בנוגע לתוכנה האחרת.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>נותר שלב אחד. ניתן יהיה לבצע אותו בעוד %minutes דקות.</translation>
     </message>
 </context>
 <context>
@@ -59176,6 +59192,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>רשימה</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>שפת התוכן שנבחרה %language כבר אינה קיימת. יש לבחור שפה אחרת.</translation>
     </message>
 </context>
 <context>

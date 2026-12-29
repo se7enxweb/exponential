@@ -5980,10 +5980,6 @@
         <translation>%max ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱢᱤᱫᱴᱟᱝ ᱦᱚᱸ ᱵᱮᱜᱚᱨ ᱯᱟᱨᱥᱤ ᱠᱚ ᱡᱚᱲᱟᱣ ᱫᱟᱲᱮᱭᱟᱜ ᱟ᱾ ᱮᱴᱟᱜ ᱯᱟᱨᱥᱤ ᱞᱮᱠᱟ ᱨᱮᱫ ᱫᱚ ᱚᱱᱟ ᱠᱚ ᱨᱮ ᱛᱚᱨᱡᱚᱢᱟ ᱟᱨ ᱩᱫᱩᱜ ᱦᱩᱭᱩᱜᱼᱟ, ᱢᱮᱱᱠᱷᱟᱱ ᱚᱱᱟ ᱠᱚ ᱫᱚ ᱡᱟᱦᱟᱱ ᱡᱤᱱᱤᱥ ᱟᱨᱵᱟᱝ ᱠᱞᱟᱥ ᱨᱮᱭᱟᱜ ᱢᱩᱞ ᱯᱟᱨᱥᱤ ᱵᱟᱝ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱟ᱾ ᱴᱷᱟᱶ ᱢᱮᱱᱟᱜ ᱯᱟᱨᱥᱤ ᱠᱚ ᱡᱮᱞᱮᱠᱟ ᱢᱮᱱᱟᱜᱼᱟ ᱚᱱᱠᱟ ᱜᱮ ᱛᱟᱦᱮᱸᱱᱟ᱾</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ᱱᱚᱶᱟ ᱰᱟᱴᱟᱵᱮᱥ ᱨᱮᱭᱟᱜ Platform ᱟᱜ ᱠᱮᱥ ᱨᱮ ᱱᱤᱛ ᱦᱚᱸ ᱢᱟᱨᱮ ᱛᱮᱞᱟ ᱢᱮᱱᱟᱜᱼᱟ ᱟᱨ ᱚᱱᱟ ᱦᱟᱹᱵᱤᱡ ᱨᱟᱠᱷᱟᱣ ᱵᱟᱝ ᱟ᱾ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱯᱷᱚᱞᱰᱟᱨ ᱨᱮ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱠᱮᱥ ᱪᱟᱯᱷ ᱢᱮ, ᱛᱟᱭᱚᱢ ᱱᱚᱸᱰᱮ ᱯᱷᱮᱰᱟᱛ ᱢᱮ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ᱪᱟᱹᱞᱩ ᱨᱮ ᱱᱚᱶᱟ ᱵᱟᱫᱷᱟ ᱠᱚ ᱢᱮᱱᱟᱜᱼᱟ:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>ᱪᱟᱹᱞᱩ ᱢᱮ</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform ᱟᱜ ᱠᱮᱥ ᱪᱟᱯᱷ ᱟᱠᱟᱫᱼᱟ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱯᱟᱨᱥᱤ ᱨᱮᱭᱟᱜ ᱥᱩᱵᱤᱫᱷᱟ ᱪᱟᱹᱞᱩ ᱢᱮᱱᱟᱜᱼᱟ᱾</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ᱢᱤᱫ ᱯᱟᱦᱴᱟ ᱛᱟᱦᱮᱸᱱᱟ: Platform ᱟᱜ ᱠᱮᱥ ᱪᱟᱯᱷ ᱢᱮ, ᱛᱟᱭᱚᱢ ᱞᱟᱛᱟᱨ ᱨᱮ ᱯᱷᱮᱰᱟᱛ ᱢᱮ᱾</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ᱪᱮᱫᱚᱜ ᱵᱟᱝ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱫᱼᱟ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ᱱᱚᱶᱟ ᱰᱟᱴᱟᱵᱮᱥ ᱨᱮᱭᱟᱜ Exponential Platform ᱴᱷᱮᱱ ᱛᱤᱱᱟᱹᱜ ᱜᱟᱱ ᱢᱤᱱᱤᱴ ᱦᱟᱹᱵᱤᱡ ᱢᱟᱨᱮ ᱛᱮᱞᱟ ᱛᱟᱦᱮᱸ ᱫᱟᱲᱮᱭᱟᱜ ᱟ᱾ ᱡᱩᱫᱤ ᱱᱚᱝᱠᱟᱱ ᱢᱮᱱᱟᱜᱼᱟ, ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱯᱷᱚᱞᱰᱟᱨ ᱨᱮ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱠᱮᱥ ᱪᱟᱯᱷ ᱢᱮ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ᱢᱩᱪᱟᱹᱫ ᱯᱟᱦᱴᱟ ᱫᱚ %minutes ᱢᱤᱱᱤᱴ ᱛᱟᱭᱚᱢ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱟ᱾ ᱚᱱᱟ ᱡᱚᱠᱷᱟᱡ ᱱᱚᱶᱟ ᱯᱷᱚᱛᱟ ᱫᱚᱦᱲᱟ ᱞᱚᱰ ᱢᱮ᱾</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ᱮᱴᱟᱜ ᱪᱮᱫᱚᱜ ᱥᱚᱯᱷᱴᱣᱮᱨ ᱱᱚᱶᱟ ᱰᱟᱴᱟᱵᱮᱥ ᱨᱮ ᱵᱟᱝ ᱚᱞᱟ, ᱟᱨᱵᱟᱝ ᱚᱱᱟ ᱫᱚ ᱱᱚᱝᱠᱟᱱ ᱵᱷᱟᱨᱥᱚᱱ ᱠᱟᱱᱟ ᱚᱠᱟ ᱫᱚ %max ᱴᱷᱟᱶ ᱠᱷᱚᱱ ᱵᱟᱹᱲᱛᱤ ᱯᱟᱨᱥᱤ ᱵᱟᱰᱟᱭᱟ ᱟᱨᱵᱟᱝ ᱨᱟᱠᱷᱟᱣ ᱵᱟᱝ ᱟ᱾ ᱚᱱᱟ ᱨᱮᱭᱟᱜ ᱠᱮᱥ ᱪᱟᱯᱷ ᱟᱠᱟᱫᱼᱟ᱾</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ᱮᱴᱟᱜ Exponential ᱟᱨᱵᱟᱝ Platform ᱚᱠᱟ ᱫᱚ ᱱᱚᱶᱟ ᱯᱟᱨᱥᱤ ᱠᱚ ᱵᱟᱝ ᱵᱟᱰᱟᱭᱟ, ᱨᱟᱠᱷᱟᱣ ᱡᱚᱠᱷᱟᱡ ᱚᱱᱟ ᱠᱚᱣᱟᱜ ᱛᱚᱨᱡᱚᱢᱟ ᱟᱫᱟ, ᱟᱨ ᱱᱚᱝᱠᱟᱱ ᱡᱚᱛᱚ ᱫᱚ ᱱᱚᱸᱰᱮ ᱪᱤᱱᱦᱟᱹ ᱵᱟᱝ ᱫᱟᱲᱮᱭᱟᱜ ᱟ᱾</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ᱚᱠᱟ ᱵᱷᱟᱨᱥᱚᱱ ᱠᱚ ᱱᱚᱶᱟ ᱯᱟᱨᱥᱤ ᱠᱚ ᱵᱟᱰᱟᱭᱟ</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ᱪᱮᱫᱚᱜ ᱵᱟᱝ ᱵᱚᱫᱚᱞ ᱟᱠᱟᱫᱼᱟ: ᱯᱷᱤᱱᱟᱹ ᱮᱴᱟᱜ ᱥᱚᱯᱷᱴᱣᱮᱨ ᱵᱟᱵᱚᱛ ᱵᱚᱠᱥ ᱪᱤᱱᱦᱟᱹ ᱢᱮ᱾</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ᱢᱤᱫ ᱯᱟᱦᱴᱟ ᱛᱟᱦᱮᱸᱱᱟ᱾ ᱱᱚᱶᱟ ᱫᱚ %minutes ᱢᱤᱱᱤᱴ ᱛᱟᱭᱚᱢ ᱦᱩᱭ ᱫᱟᱲᱮᱭᱟᱜ ᱟ᱾</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ᱞᱤᱥᱴᱤ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ᱵᱟᱪᱷᱟᱣ ᱟᱠᱟᱫ ᱨᱮᱫ ᱯᱟᱨᱥᱤ %language ᱱᱤᱛ ᱫᱚ ᱵᱟᱹᱱᱩᱜᱼᱟ᱾ ᱮᱴᱟᱜ ᱵᱟᱪᱷᱟᱣ ᱢᱮ᱾</translation>
     </message>
 </context>
 <context>

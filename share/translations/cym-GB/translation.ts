@@ -5980,10 +5980,6 @@
         <translation>Gellir ychwanegu ieithoedd heb ddefnyddio un o'r %max lle. Caiff cynnwys ei gyfieithu iddynt a'i ddangos ynddynt fel mewn unrhyw iaith arall, ond ni allant fod yn brif iaith gwrthrych na dosbarth. Mae'r ieithoedd sydd â lle yn aros fel y maent.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Mae'r hen ateb yn dal yn storfa Platform ar y gronfa ddata hon, ac mae'n gwrthod cadw yn y cyfamser. Cliriwch ei storfa yn ei gyfeiriadur, yna cadarnhewch hynny yma:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Mae hyn yn rhwystro troi ymlaen:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Troi ymlaen</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Mae storfa Platform wedi'i chlirio</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Mae ieithoedd y tu hwnt i'r %max lle wedi'u troi ymlaen.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Mae un cam ar ôl: cliriwch storfa Platform, yna cadarnhewch hynny isod.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Ni newidiwyd dim: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Gall yr hen ateb fod gan Exponential Platform ar y gronfa ddata hon am rai munudau. Os oes un, cliriwch ei storfa yn ei gyfeiriadur:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Gellir gwneud y cam olaf ymhen %minutes munud. Llwythwch y dudalen hon eto bryd hynny.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nid oes meddalwedd arall yn ysgrifennu i'r gronfa ddata hon, neu mae'n fersiwn sy'n adnabod ieithoedd y tu hwnt i'r %max lle neu'n gwrthod cadw. Mae ei storfa wedi'i chlirio.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Byddai Exponential arall neu Platform nad yw'n adnabod yr ieithoedd hyn yn colli eu cyfieithiadau wrth gadw, ac ni ellir adnabod pob un yma.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Pa fersiynau sy'n eu hadnabod</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ni newidiwyd dim: ticiwch y blwch am y feddalwedd arall yn gyntaf.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Mae un cam ar ôl. Gellir ei wneud ymhen %minutes munud.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
     <message>
         <source>List</source>
         <translation>Rhestr</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Nid yw'r iaith cynnwys a ddewiswyd, %language, yn bodoli mwyach. Dewiswch un arall.</translation>
     </message>
 </context>
 <context>

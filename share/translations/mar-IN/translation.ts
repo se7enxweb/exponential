@@ -5978,10 +5978,6 @@
         <translation>भाषा %max जागांपैकी एकही न वापरता जोडता येतात. इतर कोणत्याही भाषेप्रमाणे आशयाचे त्यांच्यात भाषांतर केले जाते आणि तो त्यांच्यात दाखवला जातो, परंतु त्या एखाद्या ऑब्जेक्टची किंवा वर्गाची मुख्य भाषा होऊ शकत नाहीत. जागा असलेल्या भाषा आहेत तशाच राहतात.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>या डेटाबेसवरील Platform च्या कॅशेमध्ये अजूनही जुने उत्तर आहे आणि तोपर्यंत ते जतन करण्यास नकार देते. त्याच्या डिरेक्टरीमध्ये त्याचा कॅशे साफ करा, नंतर येथे त्याची पुष्टी करा:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>चालू करण्यात हे अडथळे आहेत:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>चालू करा</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform चा कॅशे साफ केला आहे</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max जागांपेक्षा अधिक भाषांची सुविधा चालू आहे.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>एक पायरी बाकी आहे: Platform चा कॅशे साफ करा, नंतर खाली त्याची पुष्टी करा.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>काहीही बदलले नाही: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>या डेटाबेसवरील एखाद्या Exponential Platform कडे काही मिनिटे जुने उत्तर असू शकते. असे एखादे असल्यास, त्याच्या डिरेक्टरीमध्ये त्याचा कॅशे साफ करा:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>शेवटची पायरी %minutes मिनिटांनंतर करता येईल. तेव्हा हे पृष्ठ पुन्हा लोड करा.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>दुसरे कोणतेही सॉफ्टवेअर या डेटाबेसमध्ये लिहीत नाही, किंवा ती अशी आवृत्ती आहे जी %max जागांपलीकडील भाषा ओळखते किंवा जतन करण्यास नकार देते. तिचा कॅशे साफ केला आहे.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>या भाषा न ओळखणारे दुसरे Exponential किंवा Platform जतन करताना त्यांची भाषांतरे गमावेल, आणि असे प्रत्येक येथे ओळखता येत नाही.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>कोणत्या आवृत्त्या या भाषा ओळखतात</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>काहीही बदलले नाही: प्रथम इतर सॉफ्टवेअरबद्दलचा चेकबॉक्स निवडा.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>एक पायरी बाकी आहे. ती %minutes मिनिटांनंतर करता येईल.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>सूची</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>निवडलेली आशय भाषा %language आता अस्तित्वात नाही. दुसरी निवडा.</translation>
     </message>
 </context>
 <context>

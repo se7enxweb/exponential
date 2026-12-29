@@ -5980,10 +5980,6 @@
         <translation>สามารถเพิ่มภาษาได้โดยไม่ใช้ที่ใดใน %max ที่ เนื้อหาจะแปลเป็นภาษาเหล่านี้และแสดงในภาษาเหล่านี้ได้เหมือนภาษาอื่น แต่ภาษาเหล่านี้ไม่สามารถเป็นภาษาหลักของออบเจ็กต์หรือคลาสได้ ภาษาที่มีที่จะยังคงเป็นเหมือนเดิม.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform บนฐานข้อมูลนี้ยังมีคำตอบเดิมอยู่ในแคชและไม่ยอมบันทึกในระหว่างนี้ กรุณาล้างแคชของ Platform ในไดเรกทอรีของ Platform แล้วยืนยันที่นี่:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>สิ่งต่อไปนี้ทำให้ยังเปิดใช้งานไม่ได้:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>เปิดใช้งาน</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>ล้างแคชของ Platform แล้ว</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>ภาษาที่เกินจำนวน %max ที่ ถูกเปิดใช้งานแล้ว.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>เหลืออีกหนึ่งขั้นตอน: ล้างแคชของ Platform แล้วยืนยันด้านล่าง.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ไม่มีการเปลี่ยนแปลงใด: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform บนฐานข้อมูลนี้อาจยังมีคำตอบเดิมอยู่อีกสองสามนาที หากมี กรุณาล้างแคชของ Platform ในไดเรกทอรีของ Platform:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>สามารถทำขั้นตอนสุดท้ายได้ในอีก %minutes นาที กรุณาโหลดหน้านี้อีกครั้งเมื่อถึงเวลานั้น.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ไม่มีซอฟต์แวร์อื่นเขียนลงฐานข้อมูลนี้ หรือซอฟต์แวร์นั้นเป็นเวอร์ชันที่รู้จักภาษาที่เกินจำนวน %max ที่ หรือไม่ยอมบันทึก และได้ล้างแคชของซอฟต์แวร์นั้นแล้ว.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential อื่นหรือ Platform ที่ไม่รู้จักภาษาเหล่านี้จะทำให้คำแปลของภาษาเหล่านี้สูญหายเมื่อบันทึก และไม่สามารถตรวจพบได้ครบทุกตัวที่นี่.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>เวอร์ชันใดบ้างที่รู้จักภาษาเหล่านี้</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ไม่มีการเปลี่ยนแปลงใด: กรุณาทำเครื่องหมายในช่องเกี่ยวกับซอฟต์แวร์อื่นก่อน.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>เหลืออีกหนึ่งขั้นตอน สามารถทำได้ในอีก %minutes นาที.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>รายการ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ภาษาของเนื้อหา %language ที่เลือกไว้ไม่มีอยู่แล้ว กรุณาเลือกภาษาอื่น.</translation>
     </message>
 </context>
 <context>

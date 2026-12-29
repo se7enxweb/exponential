@@ -5980,10 +5980,6 @@
         <translation>ສາມາດເພີ່ມພາສາໄດ້ໂດຍບໍ່ໃຊ້ບ່ອນໃດໃນ %max ບ່ອນ. ເນື້ອຫາຈະແປເປັນພາສາເຫຼົ່ານີ້ ແລະ ສະແດງໃນພາສາເຫຼົ່ານີ້ຄືກັບພາສາອື່ນ, ແຕ່ພາສາເຫຼົ່ານີ້ບໍ່ສາມາດເປັນພາສາຫຼັກຂອງອອບເຈັກ ຫຼື ຄລາສໄດ້. ພາສາທີ່ມີບ່ອນຍັງຄົງເປັນຄືເກົ່າ.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform ໃນຖານຂໍ້ມູນນີ້ຍັງມີຄຳຕອບເກົ່າຢູ່ໃນແຄຊ ແລະ ປະຕິເສດການບັນທຶກໃນລະຫວ່າງນີ້. ກະລຸນາລ້າງແຄຊຂອງ Platform ໃນໄດເຣັກທໍຣີຂອງມັນ, ແລ້ວຢືນຢັນຢູ່ທີ່ນີ້:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ສິ່ງຕໍ່ໄປນີ້ເຮັດໃຫ້ຍັງບໍ່ສາມາດເປີດໄດ້:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>ເປີດ</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>ແຄຊຂອງ Platform ຖືກລ້າງແລ້ວ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>ພາສາທີ່ເກີນ %max ບ່ອນຖືກເປີດແລ້ວ.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ຍັງເຫຼືອອີກໜຶ່ງຂັ້ນຕອນ: ລ້າງແຄຊຂອງ Platform, ແລ້ວຢືນຢັນຂ້າງລຸ່ມ.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ບໍ່ມີຫຍັງຖືກປ່ຽນແປງ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform ໃນຖານຂໍ້ມູນນີ້ອາດຍັງມີຄຳຕອບເກົ່າຢູ່ອີກສອງສາມນາທີ. ຖ້າມີ, ກະລຸນາລ້າງແຄຊຂອງມັນໃນໄດເຣັກທໍຣີຂອງມັນ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ສາມາດເຮັດຂັ້ນຕອນສຸດທ້າຍໄດ້ໃນອີກ %minutes ນາທີ. ກະລຸນາໂຫຼດໜ້ານີ້ອີກຄັ້ງໃນເວລານັ້ນ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ບໍ່ມີຊອບແວອື່ນຂຽນໃສ່ຖານຂໍ້ມູນນີ້, ຫຼື ມັນເປັນເວີຊັນທີ່ຮູ້ຈັກພາສາທີ່ເກີນ %max ບ່ອນ ຫຼື ປະຕິເສດການບັນທຶກ. ແຄຊຂອງມັນຖືກລ້າງແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential ອື່ນ ຫຼື Platform ທີ່ບໍ່ຮູ້ຈັກພາສາເຫຼົ່ານີ້ຈະເຮັດໃຫ້ຄຳແປຂອງພາສາເຫຼົ່ານີ້ສູນຫາຍເມື່ອບັນທຶກ, ແລະ ບໍ່ສາມາດກວດພົບໄດ້ທຸກອັນຢູ່ທີ່ນີ້.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ເວີຊັນໃດແດ່ທີ່ຮູ້ຈັກພາສາເຫຼົ່ານີ້</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ບໍ່ມີຫຍັງຖືກປ່ຽນແປງ: ກະລຸນາໝາຍກ່ອງກ່ຽວກັບຊອບແວອື່ນກ່ອນ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ຍັງເຫຼືອອີກໜຶ່ງຂັ້ນຕອນ. ສາມາດເຮັດໄດ້ໃນອີກ %minutes ນາທີ.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ລາຍການ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ພາສາເນື້ອຫາ %language ທີ່ເລືອກໄວ້ບໍ່ມີຢູ່ແລ້ວ. ກະລຸນາເລືອກພາສາອື່ນ.</translation>
     </message>
 </context>
 <context>

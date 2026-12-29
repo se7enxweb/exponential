@@ -5978,10 +5978,6 @@
         <translation>Iilwimi zinokongezwa ngaphandle kwenye yeendawo ezingama-%max. Umxholo uguqulelwa uze uboniswe ngazo njengangalo naluphi na olunye ulwimi, kodwa azinakuba lulwimi oluphambili lwento okanye lweklasi. Iilwimi ezinendawo zihlala zinjalo.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>I-Platform ekolu gcino-datha isenempendulo endala kwikheshi yayo kwaye okwangoku iyala ukugcina. Cocani ikheshi yayo kuvimba wayo wamafayile, nize niqinisekise apha:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Oku kuthintela ukuvula:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Vula</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Ikheshi ye-Platform icociwe</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Iilwimi ezingaphaya kweendawo ezingama-%max zivuliwe.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Kusele inyathelo elinye: cocani ikheshi ye-Platform, nize nikuqinisekise ngezantsi.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Akukho kutshintshiweyo: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>I-Exponential Platform ekolu gcino-datha inokuba nempendulo endala kangangemizuzu embalwa. Ukuba ikho, cocani ikheshi yayo kuvimba wayo wamafayile:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Inyathelo lokugqibela lingenziwa emva kwemizuzu engama-%minutes. Layishani eli phepha kwakhona ngelo xesha.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Akukho software yimbi ibhala kolu gcino-datha, okanye yinguqulo eyazi iilwimi ezingaphaya kweendawo ezingama-%max okanye eyala ukugcina. Ikheshi yayo icociwe.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Enye i-Exponential okanye i-Platform engazaziyo ezi lwimi ingalahlekelwa ziinguqulelo zazo xa igcina, kwaye ayizizo zonke ezinokuqatshelwa apha.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Zeziphi iinguqulo ezizaziyo</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Akukho kutshintshiweyo: khethani kuqala ibhokisi yokukhetha emalunga nenye isoftware.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Kusele inyathelo elinye. Lingenziwa emva kwemizuzu engama-%minutes.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
     <message>
         <source>List</source>
         <translation>Uluhlu</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ulwimi lomxholo olukhethiweyo %language alusekho. Khethani olunye.</translation>
     </message>
 </context>
 <context>

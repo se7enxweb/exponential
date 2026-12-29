@@ -5980,10 +5980,6 @@
         <translation>Hiki ke hoʻohui ʻia nā ʻōlelo me ka loaʻa ʻole o kekahi o nā wahi %max. Unuhi ʻia ka ʻike i ia mau ʻōlelo a hōʻike ʻia ma ia mau ʻōlelo e like me nā ʻōlelo ʻē aʻe, akā ʻaʻole hiki iā lākou ke lilo i ʻōlelo nui no kekahi mea a papa paha. ʻAʻole loli nā ʻōlelo i loaʻa ka wahi.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Aia nō ka pane kahiko i loko o ke ahu o ka Platform ma kēia waihona ʻikepili a ke hōʻole nei ia i ka mālama ʻana i kēia manawa. E hoʻomaʻemaʻe i kāna ahu ma kāna waihona, a laila e hōʻoia ma ʻaneʻi:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ʻO kēia nā mea e keʻakeʻa nei i ka hoʻā ʻana:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Hoʻā</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Ua hoʻomaʻemaʻe ʻia ke ahu o ka Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Ua hoʻā ʻia nā ʻōlelo ma waho o nā wahi %max.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Hoʻokahi hana i toe: e hoʻomaʻemaʻe i ke ahu o ka Platform, a laila e hōʻoia ma lalo nei.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ʻAʻohe mea i hoʻololi ʻia: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Aia paha ka pane kahiko i loko o kekahi Exponential Platform ma kēia waihona ʻikepili no kekahi mau minuke. Inā aia kekahi, e hoʻomaʻemaʻe i kāna ahu ma kāna waihona:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Hiki ke hana ʻia ka hana hope loa ma hope o nā minuke %minutes. E hoʻouka hou i kēia ʻaoʻao i ia manawa.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ʻAʻohe polokalamu ʻē aʻe e kākau ana i kēia waihona ʻikepili, a i ʻole he mana ia i ʻike i nā ʻōlelo ma waho o nā wahi %max a i ʻole e hōʻole ana i ka mālama ʻana. Ua hoʻomaʻemaʻe ʻia kāna ahu.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Inā mālama kekahi Exponential ʻē aʻe a i ʻole kekahi Platform i ʻike ʻole i kēia mau ʻōlelo, e nalowale nā unuhi o ia mau ʻōlelo, a ʻaʻole hiki ke ʻike ʻia nā mea like ʻole a pau ma ʻaneʻi.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ʻO nā mana hea ka i ʻike i kēia mau ʻōlelo</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ʻAʻohe mea i hoʻololi ʻia: e kaha mua i ka pahu e pili ana i nā polokalamu ʻē aʻe.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Hoʻokahi hana i toe. Hiki ke hana ʻia ma hope o nā minuke %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Pono ʻoe e hoʻololi i ka papa o ka hīpuʻu ma o ka hana hoʻololi.</translati
     <message>
         <source>List</source>
         <translation>Papa helu</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ʻAʻole i loaʻa hou ka ʻōlelo ʻike i koho ʻia, ʻo %language. E koho i kekahi ʻōlelo ʻē aʻe.</translation>
     </message>
 </context>
 <context>

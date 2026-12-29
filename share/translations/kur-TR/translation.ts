@@ -5978,10 +5978,6 @@
         <translation>Ziman dikarin bêyî yek ji %max cihan werin zêdekirin. Naverok wekî her zimanekî din bo wan tê wergerandin û bi wan tê nîşandan, lê ew nikarin bibin zimanê sereke yê heyberekê an çînekê. Zimanên ku cihê wan heye wekî xwe dimînin.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform a li ser vê danegehê hê jî bersiva kevn di cache ya xwe de digire û heta wê demê tomarkirinê red dike. Cache ya wê di pelrêça wê de paqij bikin, paşê li vir piştrast bikin:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ev li pêşiya çalakkirinê asteng in:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Çalak kirin</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cache ya Platform hate paqijkirin</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Zimanên ji %max cihan zêdetir hatine çalakkirin.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Gavek maye: cache ya Platform paqij bikin, paşê li jêr piştrast bikin.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Tiştek nehate guhertin: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Dibe ku Exponential Platform a li ser vê danegehê çend deqeyan bersiva kevn bigire. Heke yek hebe, cache ya wê di pelrêça wê de paqij bikin:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Gava dawî dikare piştî %minutes deqeyan were kirin. Wê demê vê rûpelê dîsa bar bikin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Tu nermalava din li vê danegehê nanivîse, an jî ew guhertoyek e ku zimanên ji %max cihan zêdetir nas dike an tomarkirinê red dike. Cache ya wê hatiye paqijkirin.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential eke din an Platform eke ku van zimanan nas nake, dê dema tomarkirinê wergerên wan winda bike, û li vir ne her yek ji wan dikare were naskirin.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kîjan guherto wan nas dikin</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Tiştek nehate guhertin: pêşî qutiya li ser nermalava din nîşan bikin.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Gavek maye. Ew dikare piştî %minutes deqeyan were kirin.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ Divê hûn çîna girêkê bi fonksiyona guhertina çînê (swap) biguherînin.<
     <message>
         <source>List</source>
         <translation>Lîste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Zimanê naverokê yê hilbijartî %language êdî tune ye. Yekî din hilbijêrin.</translation>
     </message>
 </context>
 <context>

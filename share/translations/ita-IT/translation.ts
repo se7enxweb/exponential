@@ -5976,10 +5976,6 @@
         <translation>Si possono aggiungere lingue che non occupano uno dei %max posti. I contenuti vengono tradotti e mostrati in queste lingue come in qualsiasi altra, ma esse non possono essere la lingua principale di un oggetto o di una classe. Le lingue che hanno un posto restano come sono.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>La Platform che usa questo database ha ancora la vecchia risposta nella sua cache e nel frattempo rifiuta di salvare. Svuota la sua cache nella sua directory, poi confermalo qui:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ecco che cosa impedisce l'attivazione:</translation>
     </message>
@@ -5994,10 +5990,6 @@
     <message>
         <source>Switch on</source>
         <translation>Attiva</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>La cache della Platform è stata svuotata</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6020,12 +6012,36 @@
         <translation>Le lingue oltre i %max posti sono attivate.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Manca un passaggio: svuota la cache della Platform, poi confermalo qui sotto.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Non è stato modificato nulla: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Una Exponential Platform che usa questo database può avere ancora la vecchia risposta per alcuni minuti. Se ce n'è una, svuota la sua cache nella sua directory:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>L'ultimo passaggio potrà essere eseguito tra %minutes minuti. Ricarica allora questa pagina.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nessun altro software scrive in questo database, oppure si tratta di una versione che conosce le lingue oltre i %max posti o che rifiuta di salvare. La sua cache è stata svuotata.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Un altro Exponential o una Platform che non conosce queste lingue ne perderebbe le traduzioni al momento del salvataggio, e non tutti possono essere riconosciuti qui.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Quali versioni le conoscono</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Non è stato modificato nulla: spunta prima la casella relativa agli altri software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Manca un passaggio. Potrà essere eseguito tra %minutes minuti.</translation>
     </message>
 </context>
 <context>
@@ -52153,6 +52169,10 @@ Devi cambiare la classe del nodo usando la funzione di scambio.</translation>
     <message>
         <source>Process list</source>
         <translation>Lista dei processi</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>La lingua dei contenuti scelta, %language, non esiste più. Scegline un'altra.</translation>
     </message>
 </context>
 <context>

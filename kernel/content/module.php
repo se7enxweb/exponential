@@ -496,6 +496,7 @@ $ViewList['translations'] = array(
                                                             'TranslationLocale' => 'TranslationLocale',
                                                             'WithoutPlace' => 'WithoutPlace' ),
                                        'Remove' => array( 'SelectedTranslationList' => 'DeleteIDArray' ),
+                                       'ExtraCleared' => array( 'Confirmed' => 'ExtraConfirmed' ),
                                        'Confirm' => array( 'ConfirmList' => 'ConfirmTranlationID' ) ),
     'params' => array( 'TranslationID' ) );
 

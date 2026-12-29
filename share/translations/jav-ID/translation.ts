@@ -5980,10 +5980,6 @@
         <translation>Basa bisa ditambahake tanpa salah siji saka %max panggonan. Isi diterjemahake menyang basa kuwi lan ditampilake nganggo basa kuwi kaya ing basa liyane, nanging basa kuwi ora bisa dadi basa utama objek utawa kelas. Basa sing duwe panggonan tetep kaya saiki.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform ing basis data iki isih nyimpen wangsulan lawas ing cache lan sauntara iki nolak nyimpen. Resiki cache Platform kuwi ing foldere, banjur konfirmasi ing kene:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Iki sing ngalangi supaya bisa diurupake:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Urupake</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cache Platform wis diresiki</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Basa sing ngluwihi %max panggonan wis diurupake.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Isih ana siji langkah: resiki cache Platform, banjur konfirmasi ing ngisor.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Ora ana sing diowahi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform ing basis data iki bisa uga isih nyimpen wangsulan lawas nganti sawetara menit. Yen ana, resiki cache Platform kuwi ing foldere:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Langkah pungkasan bisa ditindakake %minutes menit maneh. Bukak maneh kaca iki ing wektu kuwi.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ora ana piranti lunak liya sing nulis menyang basis data iki, utawa versine wis ngerti basa sing ngluwihi %max panggonan utawa nolak nyimpen. Cache piranti lunak kuwi wis diresiki.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential liya utawa Platform sing ora ngerti basa-basa iki bakal ngilangake terjemahane nalika nyimpen, lan ora kabeh bisa ditepungi ing kene.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Versi endi sing ngerti basa-basa iki</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ora ana sing diowahi: centhang disik kothak bab piranti lunak liya.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Isih ana siji langkah. Langkah iki bisa ditindakake %minutes menit maneh.</translation>
     </message>
 </context>
 <context>
@@ -59243,6 +59259,10 @@ Panjenengan kudu ngowahi kelas simpul kasebut nganggo fungsi tukar.</translation
     <message>
         <source>List</source>
         <translation>Dhaptar</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Basa isi %language sing dipilih wis ora ana. Pilih basa liyane.</translation>
     </message>
 </context>
 <context>

@@ -5978,10 +5978,6 @@
         <translation>Diller %max yerden biri olmadan eklenebilir. İçerik bu dillere diğer dillerde olduğu gibi çevrilir ve bu dillerde gösterilir, ancak bu diller bir nesnenin veya sınıfın ana dili olamaz. Yeri olan diller olduğu gibi kalır.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Bu veritabanındaki Platform eski yanıtı hâlâ önbelleğinde tutuyor ve bu süre içinde kaydetmeyi reddediyor. Platform dizininde önbelleği temizleyin, ardından bunu burada onaylayın:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Açmaya engel olanlar:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Aç</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform önbelleği temizlendi</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max yerin dışındaki diller açık.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Bir adım kaldı: Platform önbelleğini temizleyin, ardından bunu aşağıda onaylayın.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Hiçbir şey değiştirilmedi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Bu veritabanındaki bir Exponential Platform birkaç dakika boyunca eski yanıtı tutabilir. Böyle bir kurulum varsa kendi dizininde önbelleğini temizleyin:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Son adım %minutes dakika sonra atılabilir. O zaman bu sayfayı yeniden yükleyin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Bu veritabanına başka hiçbir yazılım yazmıyor veya yazan yazılım, %max yerin dışındaki dilleri bilen ya da kaydetmeyi reddeden bir sürüm. Önbelleği temizlendi.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Bu dilleri bilmeyen başka bir Exponential veya bir Platform, kaydettiğinde bu dillerdeki çevirileri kaybeder ve bunların hepsi burada tanınamaz.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Bu dilleri hangi sürümler biliyor</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Hiçbir şey değiştirilmedi: önce diğer yazılımla ilgili kutuyu işaretleyin.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Bir adım kaldı. Bu adım %minutes dakika sonra atılabilir.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ Düğümün sınıfını değiştirme işlevini kullanarak değiştirmeniz gerek
     <message>
         <source>List</source>
         <translation>Liste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Seçilen içerik dili %language artık yok. Başka bir dil seçin.</translation>
     </message>
 </context>
 <context>

@@ -5978,10 +5978,6 @@
         <translation>Μπορούν να προστεθούν γλώσσες χωρίς μία από τις %max θέσεις. Το περιεχόμενο μεταφράζεται και εμφανίζεται σε αυτές όπως σε κάθε άλλη γλώσσα, αλλά δεν μπορούν να είναι η κύρια γλώσσα ενός αντικειμένου ή μιας κλάσης. Οι γλώσσες με θέση μένουν όπως είναι.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Το Platform σε αυτή τη βάση δεδομένων έχει ακόμη την παλιά απάντηση στην προσωρινή του μνήμη και στο μεταξύ αρνείται την αποθήκευση. Εκκαθαρίστε την προσωρινή του μνήμη στον κατάλογό του και, στη συνέχεια, επιβεβαιώστε το εδώ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Αυτά εμποδίζουν την ενεργοποίηση:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Ενεργοποίηση</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Η προσωρινή μνήμη του Platform εκκαθαρίστηκε</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Οι γλώσσες πέρα από τις %max θέσεις είναι ενεργοποιημένες.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Απομένει ένα βήμα: εκκαθαρίστε την προσωρινή μνήμη του Platform και, στη συνέχεια, επιβεβαιώστε το παρακάτω.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Δεν άλλαξε τίποτα: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Ένα Exponential Platform σε αυτή τη βάση δεδομένων μπορεί να έχει την παλιά απάντηση για μερικά λεπτά. Αν υπάρχει, εκκαθαρίστε την προσωρινή του μνήμη στον κατάλογό του:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Το τελευταίο βήμα μπορεί να γίνει σε %minutes λεπτά. Φορτώστε τότε ξανά αυτή τη σελίδα.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Κανένα άλλο λογισμικό δεν γράφει σε αυτή τη βάση δεδομένων ή είναι έκδοση που γνωρίζει τις γλώσσες πέρα από τις %max θέσεις ή αρνείται την αποθήκευση. Η προσωρινή του μνήμη έχει εκκαθαριστεί.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ένα άλλο Exponential ή ένα Platform που δεν γνωρίζει αυτές τις γλώσσες θα έχανε τις μεταφράσεις τους κατά την αποθήκευση, και δεν μπορούν να αναγνωριστούν όλα εδώ.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ποιες εκδόσεις τις γνωρίζουν</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Δεν άλλαξε τίποτα: επιλέξτε πρώτα το πλαίσιο για το άλλο λογισμικό.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Απομένει ένα βήμα. Μπορεί να γίνει σε %minutes λεπτά.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Λίστα</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Η επιλεγμένη γλώσσα περιεχομένου %language δεν υπάρχει πλέον. Επιλέξτε μια άλλη.</translation>
     </message>
 </context>
 <context>
