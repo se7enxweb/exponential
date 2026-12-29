@@ -50,6 +50,68 @@ class expEncryptionProcessTest extends PHPUnit\Framework\TestCase
         }
     }
 
+    /** EP-06: a program that ends right after its last write, while its output is still being read */
+    public function testAProgramThatEndsAtOnce()
+    {
+        $code = 'stream_get_contents( STDIN ); fwrite( STDOUT, str_repeat( "x", 84003 ) );';
+        foreach ( array( 10, 5000 ) as $length )
+            for ( $i = 0; $i < 10; $i++ )
+            {
+                $result = expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', $code ), str_repeat( 'i', $length ), array(), null, 50 );
+                $this->assertSame( array( 0, 84003 ), array( $result['code'], strlen( $result['stdout'] ) ), "input of $length bytes, run $i" );
+            }
+    }
+
+    /** EP-07: many small writes while the output is read */
+    public function testManySmallWrites()
+    {
+        $code = 'for ( $i = 0; $i < 20000; $i++ ) fwrite( STDOUT, sprintf( "%07d", $i ) );';
+        $expected = '';
+        for ( $i = 0; $i < 20000; $i++ )
+            $expected .= sprintf( '%07d', $i );
+        for ( $i = 0; $i < 3; $i++ )
+            $this->assertTrue( $expected === expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', $code ), '', array(), null, 50 )['stdout'], "run $i" );
+    }
+
+    /** EP-08: a program that ends without reading a long input */
+    public function testAnInputThatIsNotRead()
+    {
+        $result = expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', 'echo "no"; exit( 5 );' ), str_repeat( 'i', 1000000 ), array(), null, 50 );
+        $this->assertSame( array( 5, 'no' ), array( $result['code'], $result['stdout'] ) );
+    }
+
+    /** EP-09: a program of the POSIX layer of Git for Windows gets a long input through a second process */
+    public function testALongInputWithoutASocket()
+    {
+        $cat = (string)getenv( 'ProgramFiles' ) . '\\Git\\usr\\bin\\cat.exe';
+        if ( DIRECTORY_SEPARATOR !== '\\' || !is_file( $cat ) )
+            $this->markTestSkipped( 'needs Git for Windows' );
+        $this->assertTrue( expEncryptionProcess::isEmulated( $cat ) );
+        $data = str_repeat( "0123456789abcd\r\n", 40000 );
+        $result = expEncryptionProcess::run( array( $cat ), $data, array(), null, 50 );
+        $this->assertSame( 0, $result['code'], $result['stderr'] );
+        $this->assertTrue( $data === $result['stdout'], strlen( $result['stdout'] ) . ' bytes' );
+    }
+
+    /** EP-10: an output that cannot be read to its end is an exception, not a short result */
+    public function testAnOutputThatEndsEarly()
+    {
+        if ( DIRECTORY_SEPARATOR === '\\' )
+            $this->markTestSkipped( 'stream_select() is not used on Windows' );
+        // stream_select() takes no descriptor above 1023
+        $open = array();
+        while ( count( $open ) < 1100 && ( $file = @fopen( __FILE__, 'r' ) ) )
+            $open[] = $file;
+        if ( count( $open ) < 1100 )
+        {
+            $open = array();
+            $this->markTestSkipped( 'needs more than 1100 open files' );
+        }
+        $this->expectException( RuntimeException::class );
+        $this->expectExceptionMessage( 'ended early' );
+        expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', 'echo "text";' ), '', array(), null, 50 );
+    }
+
     /** EP-03 */
     public function testTheTimeLimit()
     {

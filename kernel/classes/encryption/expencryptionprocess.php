@@ -13,11 +13,15 @@
  * through pipes (stdin, and on systems other than Windows further descriptors such as 3), the result comes back on
  * stdout. Reading and writing are interleaved (stream_select()), so a large text never blocks the tool.
  *
- * On Windows PHP can neither wait for an anonymous pipe nor read one without blocking: a program that reads its input
- * to the end and this class waited for each other, and no timeout ended it. There an input that fits into the pipe
- * (PIPE_SIZE) is written and closed first, and the output is read as it arrives (collect()). For a longer input the
- * descriptors are local socket pairs, which stream_select() knows; some programs (node) refuse those, and programs of
- * the POSIX layer of Git for Windows (isEmulated()) cannot read a socket as stdin and get a pipe for that one.
+ * On Windows PHP can neither wait for an anonymous pipe nor read one without blocking, so there only what has arrived is
+ * read, until the program has ended (collect()). The output never comes through a local socket pair: a program that ends
+ * right after its last write resets the connection, and what was not read yet is lost although the exit status is 0.
+ * An input that fits into the pipe (PIPE_SIZE) is written and closed first. A longer one goes through a socket pair,
+ * which can be written without blocking (PHP 8.0). Where that is not possible, on PHP 7.4 and for programs of the POSIX
+ * layer of Git for Windows (isEmulated()), a second PHP process takes the whole input into its memory and hands it on
+ * (feeder()).
+ *
+ * An output that could not be read to its end is an exception, never a short result.
  *
  *   $result = expEncryptionProcess::run( array( 'gpg', '--batch', '--decrypt' ), $payload, array( 3 => $passphrase ) );
  *   // array( 'code' => 0, 'stdout' => ..., 'stderr' => ... )
@@ -37,7 +41,7 @@ class expEncryptionProcess
      * @param array|null $env the environment (null: the process's)
      * @param int $timeout seconds
      * @return array code, stdout, stderr
-     * @throws RuntimeException when the program cannot be started
+     * @throws RuntimeException when the program cannot be started, takes too long or its output ended early
      */
     public static function run( array $command, $stdin = '', array $inputs = array(), ?array $env = null, $timeout = 60 )
     {
@@ -46,28 +50,14 @@ class expEncryptionProcess
         if ( $inputs && self::isWindows() )
             throw new RuntimeException( 'expEncryptionProcess: more input pipes than stdin are not available on Windows' );
         $spec = array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) );
-        // Windows: descriptor 0 is a pipe that cannot be waited for, written in small blocks
-        $blockingInput = false;
-        $small = self::isWindows() && strlen( (string)$stdin ) <= self::PIPE_SIZE;
-        if ( self::isWindows() && !$small )
-        {
-            $blockingInput = self::isEmulated( (string)$command[0] );
-            $spec = array( 0 => $blockingInput ? $spec[0] : array( 'socket' ), 1 => array( 'socket' ), 2 => array( 'socket' ) );
-        }
+        if ( self::isWindows() )
+            return self::runOnWindows( $command, (string)$stdin, $env, $timeout );
         foreach ( array_keys( $inputs ) as $fd )
             $spec[(int)$fd] = array( 'pipe', 'r' );
         $pipes = array();
         $process = @proc_open( array_map( 'strval', $command ), $spec, $pipes, null, $env );
         if ( !is_resource( $process ) )
             throw new RuntimeException( 'expEncryptionProcess: ' . basename( (string)$command[0] ) . ' could not be started' );
-        if ( $small )
-        {
-            if ( (string)$stdin !== '' )
-                @fwrite( $pipes[0], (string)$stdin );
-            fclose( $pipes[0] );
-            unset( $pipes[0] );
-            return self::collect( $process, $pipes, basename( (string)$command[0] ), $timeout );
-        }
         $writes = array( 0 => (string)$stdin );
         foreach ( $inputs as $fd => $data )
             $writes[(int)$fd] = (string)$data;
@@ -76,7 +66,7 @@ class expEncryptionProcess
             stream_set_blocking( $pipe, false );
         $deadline = microtime( true ) + $timeout;
         $interrupted = 0;
-        $exitCode = null;
+        $cut = false;
         while ( true )
         {
             $read = array();
@@ -106,28 +96,8 @@ class expEncryptionProcess
                 proc_close( $process );
                 throw new RuntimeException( 'expEncryptionProcess: ' . basename( (string)$command[0] ) . " took longer than $timeout s" );
             }
-            if ( $blockingInput && $write )
-            {
-                $write = array();
-                $written = @fwrite( $pipes[0], substr( $writes[0], 0, self::PIPE_SIZE ) );
-                $writes[0] = $written === false || $written === 0 ? '' : (string)substr( $writes[0], $written );
-                if ( !$read )
-                    continue;
-            }
             $except = null;
-            $ready = @stream_select( $read, $write, $except, 0, $blockingInput && isset( $pipes[0] ) ? 0 : 200000 );
-            if ( $ready === 0 && self::isWindows() )
-            {
-                // The program has ended and nothing is left to read: a process it started in the background
-                // (gpg-agent) may hold its output open for as long as it runs
-                $status = proc_get_status( $process );
-                if ( !$status['running'] )
-                {
-                    $exitCode = $status['exitcode'];
-                    break;
-                }
-                continue;
-            }
+            $ready = @stream_select( $read, $write, $except, 0, 200000 );
             if ( $ready === false )
             {
                 // A signal that reaches this process while it waits (any signal with a handler, for example with
@@ -141,6 +111,7 @@ class expEncryptionProcess
                     usleep( 10000 );
                     continue;
                 }
+                $cut = true;
                 break;
             }
             $interrupted = 0;
@@ -167,29 +138,139 @@ class expEncryptionProcess
         foreach ( $pipes as $pipe )
             @fclose( $pipe );
         $code = proc_close( $process );
-        // before PHP 8.3 proc_close() gives -1 once proc_get_status() has seen the end
-        if ( $exitCode !== null )
-            $code = $exitCode;
+        if ( $cut )
+            throw self::endedEarly( basename( (string)$command[0] ), $out );
         return array( 'code' => (int)$code, 'stdout' => $out[1], 'stderr' => $out[2] );
     }
 
     /**
-     * The output of a program whose input is written: Windows, where a pipe cannot be waited for. Only what has arrived
-     * is read (the size of the pipe), until the program ends; a process it leaves in the background does not count.
+     * run() on Windows.
+     *
+     * @param string[] $command
+     * @param string $stdin
+     * @param array|null $env
+     * @param int $timeout seconds
+     * @return array code, stdout, stderr
+     * @throws RuntimeException
+     */
+    private static function runOnWindows( array $command, $stdin, $env, $timeout )
+    {
+        $name = basename( (string)$command[0] );
+        $spec = array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) );
+        $feeder = null;
+        if ( strlen( $stdin ) > self::PIPE_SIZE )
+        {
+            if ( PHP_VERSION_ID >= 80000 && !self::isEmulated( (string)$command[0] ) )
+                $spec[0] = array( 'socket' );
+            else
+            {
+                $feeder = self::feeder( $name );
+                $spec[0] = $feeder['output'];
+            }
+        }
+        $pipes = array();
+        $process = @proc_open( array_map( 'strval', $command ), $spec, $pipes, null, $env );
+        if ( $feeder )
+        {
+            // the program alone holds the feeder's output now
+            fclose( $feeder['output'] );
+            $pipes[0] = $feeder['input'];
+        }
+        if ( !is_resource( $process ) )
+        {
+            if ( $feeder )
+            {
+                fclose( $feeder['input'] );
+                proc_terminate( $feeder['process'] );
+                proc_close( $feeder['process'] );
+            }
+            throw new RuntimeException( "expEncryptionProcess: $name could not be started" );
+        }
+        $input = $pipes[0];
+        unset( $pipes[0] );
+        if ( $spec[0] === array( 'socket' ) )
+            stream_set_blocking( $input, false );
+        else
+        {
+            // a pipe that takes the whole input, or the feeder, which reads to the end before it writes
+            for ( $done = 0, $length = strlen( $stdin ); $done < $length; $done += $written )
+            {
+                $written = @fwrite( $input, substr( $stdin, $done, 65536 ) );
+                if ( !$written )
+                    break;
+            }
+            fclose( $input );
+            $input = null;
+        }
+        try
+        {
+            return self::collect( $process, $pipes, $name, $timeout, $input, $stdin );
+        }
+        finally
+        {
+            if ( $feeder )
+            {
+                // still there only when the program ended without reading its input
+                proc_terminate( $feeder['process'] );
+                proc_close( $feeder['process'] );
+            }
+        }
+    }
+
+    /**
+     * Windows: a PHP process that reads its input to the end and then writes it to its output, the input of a program
+     * that gets no socket. The text stays in memory and in pipes.
+     *
+     * @param string $name the program it is for, for the message
+     * @return array process, input, output
+     * @throws RuntimeException without a PHP command line
+     */
+    private static function feeder( $name )
+    {
+        $php = '';
+        $places = PHP_SAPI === 'cli' ? array( PHP_BINARY ) : array( dirname( PHP_BINARY ) . '\\php.exe', dirname( (string)php_ini_loaded_file() ) . '\\php.exe',
+                                                                     PHP_BINDIR . '\\php.exe', self::onPath( 'php' ) );
+        foreach ( $places as $place )
+        {
+            if ( $place !== '' && @is_file( $place ) )
+            {
+                $php = $place;
+                break;
+            }
+        }
+        $pipes = array();
+        $process = $php === '' ? false
+            : @proc_open( array( $php, '-n', '-r', 'fwrite( STDOUT, stream_get_contents( STDIN ) );' ),
+                          array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'file', 'NUL', 'w' ) ), $pipes );
+        if ( !is_resource( $process ) )
+            throw new RuntimeException( "expEncryptionProcess: an input of more than " . self::PIPE_SIZE . " bytes for $name needs the PHP command line (php.exe) here, and it was not found" );
+        return array( 'process' => $process, 'input' => $pipes[0], 'output' => $pipes[1] );
+    }
+
+    /**
+     * The output of a program on Windows, where a pipe cannot be waited for. Only what has arrived is read (the size of
+     * the pipe), until the program ends; a process it leaves in the background does not count.
      *
      * @param resource $process
      * @param array $pipes 1 => stdout, 2 => stderr
      * @param string $name the program, for the message
      * @param int $timeout seconds
+     * @param resource|null $input a socket the rest of the input is written to meanwhile
+     * @param string $stdin that input
      * @return array code, stdout, stderr
-     * @throws RuntimeException when the time is over
+     * @throws RuntimeException when the time is over or an output cannot be read to its end
      */
-    private static function collect( $process, array $pipes, $name, $timeout )
+    private static function collect( $process, array $pipes, $name, $timeout, $input = null, $stdin = '' )
     {
         $out = array( 1 => '', 2 => '' );
+        // without PHP's own buffer: it may take more than was asked for, and the size of the pipe does not show that
+        foreach ( $pipes as $pipe )
+            stream_set_read_buffer( $pipe, 0 );
         $deadline = microtime( true ) + $timeout;
         $pause = 1000;
         $exitCode = null;
+        $cut = false;
+        $sent = 0;
         while ( true )
         {
             // asked before the pipes are read: what the program wrote before its end is not lost
@@ -200,17 +281,36 @@ class expEncryptionProcess
                     $exitCode = $status['exitcode'];
             }
             $arrived = false;
+            if ( $input !== null )
+            {
+                $written = $sent < strlen( $stdin ) ? @fwrite( $input, substr( $stdin, $sent, 65536 ) ) : false;
+                if ( $written )
+                {
+                    $sent += $written;
+                    $arrived = true;
+                }
+                // all written, or the program takes no more
+                if ( $written === false || $exitCode !== null )
+                {
+                    fclose( $input );
+                    $input = null;
+                }
+            }
             foreach ( $pipes as $fd => $pipe )
             {
                 $stat = @fstat( $pipe );
                 if ( !$stat || $stat['size'] < 1 )
                     continue;
                 $chunk = fread( $pipe, min( 65536, $stat['size'] ) );
-                if ( $chunk !== false && $chunk !== '' )
+                if ( $chunk === false || $chunk === '' )
                 {
-                    $out[$fd] .= $chunk;
-                    $arrived = true;
+                    $cut = true;
+                    unset( $pipes[$fd] );
+                    @fclose( $pipe );
+                    continue;
                 }
+                $out[$fd] .= $chunk;
+                $arrived = true;
             }
             if ( $exitCode !== null && !$arrived )
                 break;
@@ -223,12 +323,26 @@ class expEncryptionProcess
             if ( !$arrived )
                 usleep( $pause );
         }
+        if ( $input !== null )
+            @fclose( $input );
         foreach ( $pipes as $pipe )
             @fclose( $pipe );
         proc_close( $process );
         if ( $exitCode === null )
             throw new RuntimeException( "expEncryptionProcess: $name took longer than $timeout s" );
+        if ( $cut )
+            throw self::endedEarly( $name, $out );
         return array( 'code' => (int)$exitCode, 'stdout' => $out[1], 'stderr' => $out[2] );
+    }
+
+    /**
+     * @param string $name
+     * @param array $out 1 => stdout, 2 => stderr, as far as they were read
+     * @return RuntimeException
+     */
+    private static function endedEarly( $name, array $out )
+    {
+        return new RuntimeException( "expEncryptionProcess: the output of $name ended early (" . strlen( $out[1] ) . ' bytes, ' . strlen( $out[2] ) . ' of messages)' );
     }
 
     /**
