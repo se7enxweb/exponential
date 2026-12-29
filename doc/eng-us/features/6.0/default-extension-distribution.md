@@ -68,6 +68,7 @@ the checkouts.
 | 2 Nov 2024 | 6.0.6 | `ezupdate` added |
 | 13 May 2025 | 6.0.9 | `ezprestapi` 1.2 added: create, read, update and delete content through a REST API (since 1.2.6 the one extension for REST API v1 and v2; the root `composer.json` of 6.0.15 requires `ezprestapi ~1.2.6` and no longer `ezprestapiprovider`, see [REST API v1 and v2](../../guides/rest-api-v1-and-v2.md)) |
 | 13 Aug 2025 | 6.0.10 | `sevenx_themes_simple` added so the default theme is always distributed |
+| 29 Dec 2026 | 6.0.15 | `exp_matrix` (Exponential Matrix, files in S3 compatible storage) added; it is installed but not activated |
 
 Some entries moved between `suggest` and `require` later: today `ezoracle` and `git_manager` are in `require`, while
 `ezauthorize`, `ezownerchange`, `bcurlaliaswithdash` and `sevenx_valkey` are still only suggestions. Since then the

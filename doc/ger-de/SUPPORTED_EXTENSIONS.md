@@ -26,12 +26,13 @@ Eine Installation erhält ihre Standarderweiterungen über Composer, in zwei Tei
 
 ### Exponential 6.0.15 (main, in Entwicklung)
 
-Der Kernel verlangt diese se7enxweb-Pakete (49):
+Der Kernel verlangt diese se7enxweb-Pakete (53):
 
 bcgooglesitemaps, bcwebsitestatistics, birthday, enhancedezbinaryfile, enhancedselection2, exp_app_store,
-exp_request_shield, exponential-legacy-installer, expui, ezautosave, ezdemo, ezflow, ezgmaplocation, ezie, ezmbpaex,
-ezmultiupload, ezoracle, ezpaypal, ezprestapi, ezstarrating, ezupdate, ezurlmultisite, ezwebin, hcaptcha, ngclasslist,
-owsimpleoperator, powercontent, recaptcha, sevenx_themes_simple, swark, tron, xrowmetadata und die 17
+exp_find, exp_matrix, exp_proxy_purge, exp_request_shield, exponential-legacy-installer, expui, ezautosave, ezdemo,
+ezflow, ezgmaplocation, ezie, ezmbpaex, ezmultiupload, ezoracle, ezpaypal, ezprestapi, ezstarrating, ezupdate,
+ezurlmultisite, ezwebin, hcaptcha, ngclasslist, owsimpleoperator, powercontent, recaptcha, sevenx-themes-react,
+sevenx_themes_simple, swark, tron, xrowmetadata und die 17
 Komponentenbibliotheken expcomponents-archive, -authentication, -base, -cache, -configuration, -console-tools,
 -database, -debug, -event-log, -feed, -image-conversion, -mail, -mvc-tools, -persistent-object, -signal-slot,
 -system-information und -webdav.
