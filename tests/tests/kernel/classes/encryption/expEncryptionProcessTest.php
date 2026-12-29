@@ -11,6 +11,8 @@
  *  EP-11 - A program that reads only the beginning of a long input: exit status 0 is an exception, another one is kept
  *  EP-12 - Windows: the same for a program that gets its input through a second process
  *  EP-13 - A program that takes a long input slowly gets all of it
+ *  EP-14 - A KMS unwrap command that ignores its input works each time, a wrap command that leaves some of it is refused
+ *  EP-15 - Without an input there is nothing a program can leave
  *  EP-04 - Windows: a process the program leaves in the background does not hold run() up
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -111,6 +113,43 @@ class expEncryptionProcessTest extends PHPUnit\Framework\TestCase
     {
         $code = 'usleep( 1500000 ); $n = 0; while ( !feof( STDIN ) ) $n += strlen( (string)fread( STDIN, 65536 ) ); echo $n;';
         $this->assertSame( '8000000', expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', $code ), str_repeat( 'i', 8000000 ), array(), null, 50 )['stdout'] );
+    }
+
+    /** EP-14 */
+    public function testKmsCommandsThatDoNotReadTheirInput()
+    {
+        $secret = base64_encode( 'the secret part' );
+        $program = array( PHP_BINARY, '-n', '-r', "echo '$secret';" );
+        if ( DIRECTORY_SEPARATOR !== '\\' && is_executable( '/bin/echo' ) )
+            $program = array( '/bin/echo', $secret ); // ends before or after the input is written
+        expEncryptionKmsCommandProvider::$commandsForTest = array( 'wrap' => $program, 'unwrap' => $program );
+        try
+        {
+            $kms = new expEncryptionKmsCommandProvider();
+            $good = 0;
+            for ( $i = 0; $i < 200; $i++ )
+                $good += $kms->unwrap( 'wrapped', 'key' ) === 'the secret part' ? 1 : 0;
+            $this->assertSame( 200, $good );
+            // more than a pipe or a socket takes: some of it is left each time
+            $this->assertSame( 'the secret part', $kms->unwrap( str_repeat( 'w', 8000000 ), 'key' ) );
+            $this->expectException( RuntimeException::class );
+            $this->expectExceptionMessage( 'did not take its whole input' );
+            $kms->wrap( str_repeat( 's', 8000000 ), 'key' );
+        }
+        finally
+        {
+            expEncryptionKmsCommandProvider::$commandsForTest = null;
+        }
+    }
+
+    /** EP-15 */
+    public function testNoInput()
+    {
+        $program = array( PHP_BINARY, '-n', '-r', 'echo "done";' );
+        if ( DIRECTORY_SEPARATOR !== '\\' && is_executable( '/bin/echo' ) )
+            $program = array( '/bin/echo', '-n', 'done' );
+        for ( $i = 0; $i < 50; $i++ )
+            $this->assertSame( array( 0, 'done' ), array_values( array_slice( expEncryptionProcess::run( $program ), 0, 2 ) ), "run $i" );
     }
 
     /** EP-09: a program of the POSIX layer of Git for Windows gets a long input through a second process */

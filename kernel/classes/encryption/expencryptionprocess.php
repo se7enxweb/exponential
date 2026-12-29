@@ -23,7 +23,8 @@
  *
  * An output that could not be read to its end is an exception, never a short result. So is a program that reports success
  * without having taken its whole input: what it encrypted then is only the beginning. (What a pipe or a socket has taken
- * counts as handed over; whether the program read it from there cannot be seen.)
+ * counts as handed over; whether the program read it from there cannot be seen.) INPUT_MAY_BE_LEFT is for a command that
+ * need not read its input.
  *
  *   $result = expEncryptionProcess::run( array( 'gpg', '--batch', '--decrypt' ), $payload, array( 3 => $passphrase ) );
  *   // array( 'code' => 0, 'stdout' => ..., 'stderr' => ... )
@@ -36,17 +37,22 @@ class expEncryptionProcess
     /** Bytes an anonymous pipe of Windows takes without a reader */
     const PIPE_SIZE = 4096;
 
+    /** For run(): success counts although the program did not take its whole input */
+    const INPUT_MAY_BE_LEFT = true;
+
     /**
      * @param string[] $command the program and its arguments
      * @param string $stdin
      * @param array $inputs descriptor => data, more input pipes (not on Windows)
      * @param array|null $env the environment (null: the process's)
      * @param int $timeout seconds
+     * @param bool $inputMayBeLeft INPUT_MAY_BE_LEFT for a command that need not read its input; never for one that
+     *                             encrypts, decrypts or signs it
      * @return array code, stdout, stderr
      * @throws RuntimeException when the program cannot be started, takes too long, its output ended early, or it reports
      *                          success without having taken its whole input
      */
-    public static function run( array $command, $stdin = '', array $inputs = array(), ?array $env = null, $timeout = 60 )
+    public static function run( array $command, $stdin = '', array $inputs = array(), ?array $env = null, $timeout = 60, $inputMayBeLeft = false )
     {
         if ( !function_exists( 'proc_open' ) )
             throw new RuntimeException( 'expEncryptionProcess: proc_open() is disabled' );
@@ -54,7 +60,7 @@ class expEncryptionProcess
             throw new RuntimeException( 'expEncryptionProcess: more input pipes than stdin are not available on Windows' );
         $spec = array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) );
         if ( self::isWindows() )
-            return self::runOnWindows( $command, (string)$stdin, $env, $timeout );
+            return self::runOnWindows( $command, (string)$stdin, $env, $timeout, $inputMayBeLeft );
         foreach ( array_keys( $inputs ) as $fd )
             $spec[(int)$fd] = array( 'pipe', 'r' );
         $pipes = array();
@@ -146,7 +152,7 @@ class expEncryptionProcess
         $code = proc_close( $process );
         if ( $cut )
             throw self::endedEarly( basename( (string)$command[0] ), $out );
-        if ( $missing && $code === 0 )
+        if ( $missing && $code === 0 && !$inputMayBeLeft )
             throw self::notAllTaken( basename( (string)$command[0] ), $missing );
         return array( 'code' => (int)$code, 'stdout' => $out[1], 'stderr' => $out[2] );
     }
@@ -158,10 +164,11 @@ class expEncryptionProcess
      * @param string $stdin
      * @param array|null $env
      * @param int $timeout seconds
+     * @param bool $inputMayBeLeft
      * @return array code, stdout, stderr
      * @throws RuntimeException
      */
-    private static function runOnWindows( array $command, $stdin, $env, $timeout )
+    private static function runOnWindows( array $command, $stdin, $env, $timeout, $inputMayBeLeft )
     {
         $name = basename( (string)$command[0] );
         $spec = array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) );
@@ -215,7 +222,7 @@ class expEncryptionProcess
         try
         {
             $result = self::collect( $process, $pipes, $name, $timeout, $input, $stdin, $missing );
-            if ( $feeder && !$missing && $result['code'] === 0 )
+            if ( $feeder && !$missing && $result['code'] === 0 && !$inputMayBeLeft )
                 $missing = self::feederRest( $feeder['process'], strlen( $stdin ) );
         }
         finally
@@ -227,7 +234,7 @@ class expEncryptionProcess
                 proc_close( $feeder['process'] );
             }
         }
-        if ( $missing && $result['code'] === 0 )
+        if ( $missing && $result['code'] === 0 && !$inputMayBeLeft )
             throw self::notAllTaken( $name, $missing );
         return $result;
     }

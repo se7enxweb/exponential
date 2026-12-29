@@ -12,3 +12,4 @@
   ended early". Before, the part that was read counted as the result.
 - Fixed: When an encryption tool reports success without having taken its whole input, the operation fails with "did not
   take its whole input", on every system. Before, a text encrypted only in part could count as the result.
+  An `UnwrapCommand[]` of `encryption.ini [KmsCommandSettings]` may still ignore its input.
