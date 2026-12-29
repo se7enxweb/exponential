@@ -18,6 +18,8 @@
  * A database that is a file is allowed in var/tmp of the installation, unless its settings name that file. In
  * var/datatable, the directory external connections read files from, it needs a test name; elsewhere in the installation
  * it is refused. Outside it has to be in the system's directory for temporary files or have a test name. Links are followed first. What cannot be read is refused.
+ * The database file of a test installation is allowed as a server is: the run hands over that very file
+ * (EXP_TEST_RUN_FILES) and the file itself has a test name. A file without one stays refused, handed over or not.
  *
  * The settings of the installation are read from its files (siteDatabases()), so what a test sets for itself does not
  * change them. Settings that a program computes, or an include outside settings/ and extension/, are not seen.
@@ -46,6 +48,9 @@ class expTestRunDatabase
 
     /** Databases of the run without a test name, separated by spaces */
     const NAMES = 'EXP_TEST_RUN_NAMES';
+
+    /** The database files the run hands over, separated by spaces: rawurlencoded absolute paths */
+    const FILES = 'EXP_TEST_RUN_FILES';
 
     /** Databases of a server that hold no site */
     const SERVER_DATABASES = array( 'postgres', 'template1', 'master', 'tempdb', 'information_schema', 'admin' );
@@ -326,6 +331,12 @@ class expTestRunDatabase
         $path = self::realPath( $file );
         if ( $path === null )
             return self::refusal( $engine, '', 'a file that cannot be read' );
+        // the name of the file the links lead to, not of a directory above it
+        $hasTestName = self::isTestName( pathinfo( $path, PATHINFO_FILENAME ) );
+        if ( $hasTestName )
+            foreach ( self::words( self::FILES ) as $handedOver )
+                if ( $path === self::realPath( rawurldecode( $handedOver ) ) )
+                    return null;
         foreach ( self::siteDatabases() as $site )
             foreach ( $site['files'] as $named )
                 if ( $path === self::realPath( $named ) )
@@ -333,10 +344,10 @@ class expTestRunDatabase
         foreach ( self::installations() as $root )
             if ( self::isInside( $path, $root ) )
                 return self::isInside( $path, "$root/var/tmp" )
-                       || ( self::isInside( $path, "$root/var/datatable" ) && self::isTestName( pathinfo( $path, PATHINFO_FILENAME ) ) ) ? null
+                       || ( self::isInside( $path, "$root/var/datatable" ) && $hasTestName ) ? null
                      : self::refusal( $engine, basename( $path ), 'a file of the installation outside var/tmp' );
         $temporary = self::realPath( sys_get_temp_dir() );
-        if ( ( $temporary !== null && self::isInside( $path, $temporary ) ) || self::isTestName( pathinfo( $path, PATHINFO_FILENAME ) ) )
+        if ( ( $temporary !== null && self::isInside( $path, $temporary ) ) || $hasTestName )
             return null;
         return self::refusal( $engine, basename( $path ), 'a file outside the directory for temporary files, without a test name' );
     }
@@ -670,7 +681,7 @@ class expTestRunDatabase
         $database = preg_match( '/^[A-Za-z0-9_.:\/\\\\ -]{1,200}$/D', $database ) ? "'$database'" : ( $database === '' ? '(none named)' : '(name not shown)' );
         return self::VARIABLE . " is set: this process belongs to a test run, and the $engine database $database ($where) was not handed over by the run. "
              . 'No connection was opened. Name a database server for tests with --dsn (tests/runtests.php) or EXP_TEST_DB_HOST and EXP_TEST_DB_PORT, '
-             . 'or EXP_TEST_DB_SOCKET, or the variable of the engine; the database needs a test name.';
+             . 'or EXP_TEST_DB_SOCKET, or the variable of the engine, or a database file with EXP_TEST_DB_FILE; the database needs a test name.';
     }
 
     /**

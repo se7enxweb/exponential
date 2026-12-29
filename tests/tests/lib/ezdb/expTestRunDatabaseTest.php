@@ -37,11 +37,12 @@ class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
     }
 
     /** The variables of a run that started in the made-up installation */
-    private function startRun( $servers, $names = '' )
+    private function startRun( $servers, $names = '', array $files = array() )
     {
         putenv( expTestRunDatabase::VARIABLE . '=' . $this->directory );
         putenv( expTestRunDatabase::SERVERS . '=' . $servers );
         putenv( expTestRunDatabase::NAMES . '=' . $names );
+        putenv( expTestRunDatabase::FILES . '=' . implode( ' ', array_map( 'rawurlencode', $files ) ) );
     }
 
     /** The settings of the made-up installation; a directory of its own, as they are read once */
@@ -202,6 +203,80 @@ class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
         foreach ( $refused as $file )
             $this->assertStringStartsWith( self::REFUSAL, (string)expTestRunDatabase::fileReason( 'sqlite', $file ), $file );
         $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', '/srv/tests/exp_test.db' ), 'a test name outside' );
+    }
+
+    /** The database file of an installation made for tests: its settings name it, and the run hands it over */
+    public function testAFileTheRunHandsOver()
+    {
+        $directory = "$this->directory/var/storage/sqlite3";
+        $this->settings( 'site.ini', "[DatabaseSettings]\nDatabase=exp_test.db" );
+        $this->settings( 'file.ini', "[eZDFSClusteringSettings]\nDBName=$directory/dfs test.db" );
+        foreach ( array( 'exp_test.db', 'dfs test.db', 'other_test.db' ) as $name )
+            touch( "$directory/$name" );
+        $this->assertRefused( "$directory/exp_test.db", 'not handed over' );
+
+        $this->startRun( '', '', array( "$directory/exp_test.db", "$directory/dfs test.db" ) );
+        $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', "$directory/exp_test.db" ) );
+        $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', "$directory/dfs test.db" ) );
+        $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', "$directory/../sqlite3/./exp_test.db" ) );
+        $this->assertRefused( "$directory/other_test.db", 'another file next to it' );
+
+        $before = getcwd();
+        chdir( $directory );
+        try
+        {
+            $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', 'exp_test.db' ), 'a relative path' );
+            $this->assertRefused( 'other_test.db', 'a relative path to another file' );
+        }
+        finally
+        {
+            chdir( $before );
+        }
+        $this->startRun( '', '', array( "$directory/../../storage/sqlite3/exp_test.db" ) );
+        $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', "$directory/exp_test.db" ), 'handed over with ..' );
+    }
+
+    /** The test name is the one of the file, and a file of a site without one stays refused */
+    public function testAHandedOverFileWithoutATestNameStaysRefused()
+    {
+        $directory = "$this->directory/var/storage/sqlite3/exp_test";
+        mkdir( $directory );
+        $this->settings( 'site.ini', "[DatabaseSettings]\nDatabase=$directory/site.db" );
+        touch( "$directory/site.db" );
+        touch( "$directory/contest.db" );
+        $files = array( "$directory/site.db", "$directory/contest.db" );
+        $this->startRun( '', '', $files );
+        foreach ( $files as $file )
+            $this->assertRefused( $file, $file );
+        // the directory itself hands over nothing in it
+        touch( "$directory/one_test.db" );
+        $this->startRun( '', '', array( $directory ) );
+        $this->assertRefused( "$directory/one_test.db", 'a file below' );
+
+        if ( !@symlink( "$directory/site.db", "$directory/link_test.db" ) )
+            $this->markTestSkipped( 'this system makes no symbolic links here' );
+        $this->startRun( '', '', array( "$directory/link_test.db" ) );
+        $this->assertRefused( "$directory/link_test.db", 'a link with a test name to the file of the site' );
+        $this->assertRefused( "$directory/site.db", 'the file behind the link' );
+        // a link to a handed over file with a test name is that file
+        symlink( "$directory/one_test.db", "$directory/link.db" );
+        $this->startRun( '', '', array( "$directory/one_test.db" ) );
+        $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', "$directory/link.db" ) );
+        $this->startRun( '', '', array( "$directory/link.db" ) );
+        $this->assertNull( expTestRunDatabase::fileReason( 'sqlite', "$directory/one_test.db" ) );
+    }
+
+    public function testTheRunHandsOverTheFilesItNames()
+    {
+        $this->assertSame( array(), expTestDatabaseGuard::files( array( 'EXP_TEST_SQLSERVER_PASSWORD_FILE' => '/run/secret_test', 'EXP_TEST_DB_FILE' => ' ' ) ) );
+        $this->assertSame( array( '%2Fsrv%2Fmy%20site%2Fexp_test.db', rawurlencode( getcwd() . '/var/dfs_test.db' ) ), expTestDatabaseGuard::files( array(
+            'EXP_TEST_DB_FILE' => '/srv/my site/exp_test.db', 'EXP_TEST_DFS_FILE' => 'var/dfs_test.db' ) ) );
+        $this->assertSame( array( rawurlencode( 'C:\\site\\exp_test.db' ) ), expTestDatabaseGuard::files( array( 'EXP_TEST_DB_FILE' => 'C:\\site\\exp_test.db' ) ) );
+    }
+
+    private function assertRefused( $file, $message )
+    {
+        $this->assertStringStartsWith( self::REFUSAL, (string)expTestRunDatabase::fileReason( 'sqlite', $file ), $message );
     }
 
     public function testTheListOfNamesDoesNotCountOnTheServerOfASite()
