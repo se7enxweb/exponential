@@ -167,6 +167,11 @@ jobs:
         run: |
           for f in "$RUNNER_TEMP"/events-*.txt; do
             [ -f "$f" ] || continue
+            # PHPUnit 10 (PHP 8.1) writes every assertion with its values, line breaks included: 4 GB that nobody reads.
+            # Skipped from there to the next event, a line such as "Test Finished (...)"
+            LC_ALL=C awk '/^Assertion Succeeded/ { skip = 1; next }
+              /^[A-Z][A-Za-z]+( [A-Z][A-Za-z]+)+( \(|\r?$)/ { skip = 0 }
+              !skip' "$f" > "$f.short" && mv -f "$f.short" "$f"
             echo "=== $(basename "$f"): $(grep -c 'Test Prepared' "$f") tests started, $(grep -c 'Test Finished' "$f") finished"
             # no failed test is no match: grep's exit status 1 must not fail this report (the suites' steps fail)
             { grep -E 'Test (Failed|Errored)' "$f" || true; } | cut -c1-400 | head -80

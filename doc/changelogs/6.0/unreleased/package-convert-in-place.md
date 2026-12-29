@@ -12,3 +12,8 @@
   (`eZPackage::exportToArchive()`).
 - Fixed: A PDF with keywords or a table of contents is written without the notice "Only variables should be passed by
   reference".
+
+### Updated
+
+- Updated: The Windows jobs with PHP 8.1 keep their PHPUnit event logs without the passed assertions, as PHPUnit 11 and
+  newer write them: a few MB in place of 566 MB for each run.
