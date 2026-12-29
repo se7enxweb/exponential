@@ -193,7 +193,10 @@ class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
             $refused[] = "$root/var/tmp/link/test.db";
             symlink( "$root/var/tmp/live.db", "$root/var/tmp/other.db" );
             $refused[] = "$root/var/tmp/other.db";
+            // Windows makes no link to a file that is not there: its target goes afterwards
+            touch( "$root/nowhere.db" );
             symlink( "$root/nowhere.db", "$root/var/tmp/dangling.db" );
+            unlink( "$root/nowhere.db" );
             $refused[] = "$root/var/tmp/dangling.db";
         }
         foreach ( $refused as $file )
