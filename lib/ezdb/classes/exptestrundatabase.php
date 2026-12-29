@@ -22,6 +22,9 @@
  * The settings of the installation are read from its files (siteDatabases()), so what a test sets for itself does not
  * change them. Settings that a program computes, or an include outside settings/ and extension/, are not seen.
  *
+ * Every way to a second server is refused as well: hostaddr and service of PostgreSQL, a failover partner of SQL Server,
+ * a data source name of ODBC, and the variables with which a client library replaces the named host (CLIENT_VARIABLES).
+ *
  * The variables are read from the environment of the process, never from a request: getenv() is called with local_only,
  * so what a web server or FastCGI passes along is not seen.
  *
@@ -60,6 +63,12 @@ class expTestRunDatabase
         'mongodb' => array( 'mongodb', 'ferret', 'documentdb', 'docdb', 'cosmos' ),
         'oracle' => array( 'oracle' ), 'sqlserver' => array( 'sqlserver', 'mssql', 'sqlsrv' ), 'firebird' => array( 'firebird' ), 'db2' => array( 'db2' ),
     );
+
+    /** Keywords of connection strings, without spaces and underscores, that lead to a server besides the named one or instead of it */
+    const SECOND_SERVER = array( 'hostaddr', 'service', 'servicefile', 'failoverpartner', 'dsn', 'filedsn', 'datasource', 'address', 'addr', 'networkaddress' );
+
+    /** kind of server => variables its client library reads itself and that win over the host of the connection */
+    const CLIENT_VARIABLES = array( 'postgresql' => array( 'PGHOSTADDR', 'PGSERVICE' ), 'sqlserver' => array( 'TDSHOST', 'TDSPORT' ) );
 
     /** Engines of [DatabaseSettings] ImplementationAlias that open a file */
     const FILE_ENGINES = array( 'sqlite', 'sqlite3', 'ezsqlite', 'ezsqlite3', 'duckdb', 'msaccess', 'access' );
@@ -129,8 +138,14 @@ class expTestRunDatabase
         if ( !self::isActive() )
             return null;
         $kind = self::kind( $engine );
+        $second = self::clientVariable( $kind );
+        if ( $second !== '' )
+            return self::refusal( $engine, $database, "the environment variable $second names another server" );
         $host = trim( (string)$host );
         $socket = trim( (string)$socket );
+        // libpq takes this port when none is given
+        if ( $kind === 'postgresql' && in_array( trim( (string)$port ), array( '', '0' ), true ) )
+            $port = getenv( 'PGPORT', true );
         if ( $kind === 'mysql' )
         {
             // eZMySQLiDB's prefix of a persistent connection
@@ -167,9 +182,18 @@ class expTestRunDatabase
     {
         if ( !self::isActive() )
             return null;
+        $scheme = (string)parse_url( trim( (string)$uri ), PHP_URL_SCHEME );
+        $second = self::clientVariable( self::kind( $scheme !== '' ? $scheme : $engine ) );
+        if ( $second !== '' )
+            return self::refusal( $engine, $database, "the environment variable $second names another server" );
         $addresses = self::addressesOfUri( $uri, self::kind( $engine ) );
         if ( count( $addresses ) === 0 )
             return self::refusal( $engine, $database, 'a server that cannot be read' );
+        // options of the string: ?host= and ?hostaddr= of PostgreSQL
+        if ( preg_match_all( '/[?&]([^=&]+)=/', (string)$uri, $options ) )
+            foreach ( $options[1] as $name )
+                if ( self::isSecondServer( rawurldecode( $name ) ) || strtolower( rawurldecode( $name ) ) === 'host' )
+                    return self::refusal( $engine, $database, 'a second server in the connection string' );
         foreach ( $addresses as $address )
         {
             $reason = self::verdict( $engine, $address, $address, $database );
@@ -215,7 +239,12 @@ class expTestRunDatabase
         $colon = strpos( $dsn, ':' );
         $driver = $colon === false ? '' : strtolower( substr( $dsn, 0, $colon ) );
         $rest = $colon === false ? '' : substr( $dsn, $colon + 1 );
+        // pdo_pgsql separates with a space as well
+        if ( $driver === 'pgsql' )
+            $rest = preg_replace( '/\s+(?=[a-z_]+\s*=)/i', ';', $rest );
         $values = self::keywords( $rest );
+        if ( strncmp( $driver, 'sqlite', 6 ) !== 0 && self::hasSecondServer( $rest ) )
+            return self::refusal( $driver, '', 'a second server in the connection string' );
         $get = function ( array $names ) use ( $values )
         {
             foreach ( $names as $name )
@@ -231,8 +260,6 @@ class expTestRunDatabase
             case 'mysql':
                 return self::serverReason( 'mysql', $get( array( 'host' ) ), $get( array( 'port' ) ), $get( array( 'unix_socket' ) ), $get( array( 'dbname' ) ) );
             case 'pgsql':
-                // pdo_pgsql separates with a space as well
-                $values = self::keywords( preg_replace( '/\s+(?=[a-z_]+=)/i', ';', $rest ) );
                 return self::serverReason( 'postgresql', isset( $values['host'] ) ? $values['host'] : '', isset( $values['port'] ) ? $values['port'] : '', '',
                                            isset( $values['dbname'] ) ? $values['dbname'] : '' );
             case 'oci':
@@ -270,6 +297,11 @@ class expTestRunDatabase
             return self::fileReason( 'odbc', $values['dbq'] );
         if ( strpos( $odbcDriver, 'sqlite' ) !== false )
             return self::fileReason( 'odbc', $database );
+        // psqlodbc uses libpq, FreeTDS reads its own variables
+        $kind = $driver === 'sqlsrv' || $driver === 'dblib' || preg_match( '/sql server|freetds|tds/', $odbcDriver ) ? 'sqlserver' : ( preg_match( '/postgres|psql/', $odbcDriver ) ? 'postgresql' : '' );
+        $second = self::clientVariable( $kind );
+        if ( $second !== '' )
+            return self::refusal( $driver, $database, "the environment variable $second names another server" );
         $address = self::addressOfKeywords( $values, $driver === 'sqlsrv' || $driver === 'dblib' || strpos( $odbcDriver, 'sql server' ) !== false ? 'sqlserver' : '' );
         // DSN=name and the like: the server is in a file of the machine
         if ( $address === null )
@@ -405,6 +437,49 @@ class expTestRunDatabase
     }
 
     /**
+     * Whether a connection string names a second server: a keyword of SECOND_SERVER, or a keyword of the server twice. Which
+     * of two counts differs between the drivers.
+     *
+     * @param string $string
+     * @return bool
+     */
+    private static function hasSecondServer( $string )
+    {
+        $names = array();
+        if ( preg_match_all( '/\s*([^=;]+?)\s*=\s*(?:\{(?:[^}]|\}\})*\}|[^;]*)\s*(?:;|$)/', (string)$string, $matches ) )
+            $names = array_map( 'strtolower', $matches[1] );
+        // Service is the port of an Informix server
+        $informix = preg_match( '/driver\s*=[^;]*informix/i', (string)$string ) === 1;
+        foreach ( $names as $name )
+            if ( self::isSecondServer( $name ) && !( $informix && $name === 'service' ) )
+                return true;
+        foreach ( array_count_values( $names ) as $name => $count )
+            if ( $count > 1 && in_array( $name, array( 'server', 'host', 'hostname', 'servernode', 'exahost', 'port', 'unix_socket', 'database', 'dbname' ), true ) )
+                return true;
+        return false;
+    }
+
+    private static function isSecondServer( $keyword )
+    {
+        return in_array( preg_replace( '/[\s_]+/', '', strtolower( (string)$keyword ) ), self::SECOND_SERVER, true );
+    }
+
+    /**
+     * The variable of the environment that sends the client library to a server besides the named one.
+     *
+     * @param string $kind
+     * @return string its name, '' when none is set
+     */
+    private static function clientVariable( $kind )
+    {
+        if ( isset( self::CLIENT_VARIABLES[$kind] ) )
+            foreach ( self::CLIENT_VARIABLES[$kind] as $name )
+                if ( (string)getenv( $name, true ) !== '' )
+                    return $name;
+        return '';
+    }
+
+    /**
      * host:port in the form of EXP_TEST_RUN_SERVERS.
      *
      * @param string $host
@@ -455,6 +530,9 @@ class expTestRunDatabase
     {
         if ( !self::isHandedOver( $address ) )
             return self::refusal( $engine, $database, $where );
+        // a quote or a semicolon ends the name in a connection string, and a second server can follow
+        if ( preg_match( '/[\'"=;{}]/', (string)$database ) || ( strpos( (string)$database, '\\' ) !== false && self::kind( $engine ) !== 'firebird' ) )
+            return self::refusal( $engine, $database, "$where, a database name with characters of a connection string" );
         return self::isAllowedName( $database, $address ) ? null : self::refusal( $engine, $database, "$where, a database without a test name" );
     }
 

@@ -111,6 +111,20 @@ class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
             array( true, 'dsnReason', array( 'odbc:Driver={ODBC Driver 18 for SQL Server};Server=127.0.0.1,33999;Database=exp_sqlserver_test' ) ),
             array( true, 'dsnReason', array( 'odbc:Driver={PostgreSQL Unicode};Server=db.example;Port=5432;Database=test' ) ),
             array( false, 'dsnReason', array( 'odbc:DSN=site' ) ),
+            // a second server beside the one handed over
+            array( false, 'dsnReason', array( 'pgsql:host=db.example;hostaddr=10.0.0.1;dbname=test' ) ),
+            array( false, 'dsnReason', array( 'pgsql:host=db.example port=5432 dbname=test hostaddr = 10.0.0.1' ) ),
+            array( false, 'dsnReason', array( 'pgsql:service=site;host=db.example;dbname=test' ) ),
+            array( false, 'dsnReason', array( 'pgsql:host=db.example;host=live.example;host=db.example;dbname=test' ) ),
+            array( false, 'dsnReason', array( 'sqlsrv:Server=127.0.0.1,33999;Failover_Partner=live.example;Database=exp_test' ) ),
+            array( false, 'dsnReason', array( 'odbc:Driver={ODBC Driver 18 for SQL Server};Server=127.0.0.1,33999;Failover Partner={live.example};Database=exp_test' ) ),
+            array( false, 'dsnReason', array( 'odbc:DSN=site;Server=127.0.0.1,33999;Database=exp_test' ) ),
+            array( false, 'dsnReason', array( 'odbc:Driver={ODBC Driver 18 for SQL Server};Server=live.example;Server=127.0.0.1,33999;Database=exp_test' ) ),
+            array( false, 'uriReason', array( 'postgresql', 'postgresql://db.example:5432/test?hostaddr=10.0.0.1', 'test' ) ),
+            array( false, 'uriReason', array( 'postgresql', 'postgresql://db.example:5432/test?host=live.example', 'test' ) ),
+            array( true, 'uriReason', array( 'postgresql', 'postgresql://db.example:5432/test?sslmode=require', 'test' ) ),
+            array( false, 'serverReason', array( 'postgresql', 'db.example', 5432, '', "test' hostaddr='10.0.0.1" ) ),
+            array( false, 'serverReason', array( 'sqlserver', '127.0.0.1', 33999, '', 'test;Failover_Partner=live.example' ) ),
             array( false, 'dsnReason', array( 'odbc:Driver={PostgreSQL Unicode};Server=db.example;Port=5432;Database=site' ) ),
             array( true, 'dsnReason', array( 'sqlite::memory:' ) ),
             array( false, 'dsnReason', array( 'uri:file:///srv/dsn' ) ),
@@ -124,6 +138,38 @@ class expTestRunDatabaseTest extends PHPUnit\Framework\TestCase
         $allowed ? $this->assertNull( $reason ) : $this->assertStringContainsString( expTestRunDatabase::VARIABLE, (string)$reason );
         $this->assertStringNotContainsString( 'cret', (string)$reason );
         $this->assertStringNotContainsString( 'siteuser', (string)$reason );
+    }
+
+    /** libpq and FreeTDS read these themselves; they win over the host the run handed over */
+    public function testVariablesOfTheClientLibraries()
+    {
+        $postgresql = array( array( 'serverReason', array( 'postgresql', 'db.example', 5432, '', 'test' ) ), array( 'dsnReason', array( 'pgsql:host=db.example;port=5432;dbname=test' ) ),
+                             array( 'dsnReason', array( 'odbc:Driver={PostgreSQL Unicode};Server=db.example;Port=5432;Database=test' ) ),
+                             array( 'uriReason', array( 'postgresql', 'postgresql://db.example:5432/test', 'test' ) ) );
+        $sqlserver = array( array( 'serverReason', array( 'sqlserver', '127.0.0.1', 33999, '', 'test' ) ), array( 'dsnReason', array( 'dblib:host=127.0.0.1:33999;dbname=test' ) ) );
+        foreach ( array( 'PGHOSTADDR' => $postgresql, 'PGSERVICE' => $postgresql, 'TDSHOST' => $sqlserver, 'TDSPORT' => $sqlserver ) as $variable => $connections )
+        {
+            foreach ( $connections as $connection )
+            {
+                list( $method, $arguments ) = $connection;
+                $before = getenv( $variable );
+                putenv( $variable );
+                $without = call_user_func_array( array( 'expTestRunDatabase', $method ), $arguments );
+                putenv( "$variable=elsewhere" );
+                $with = call_user_func_array( array( 'expTestRunDatabase', $method ), $arguments );
+                putenv( $before === false ? $variable : "$variable=$before" );
+                $this->assertNull( $without, "$method without $variable" );
+                $this->assertStringContainsString( $variable, (string)$with, $method );
+                $this->assertStringNotContainsString( 'elsewhere', (string)$with );
+            }
+        }
+        $before = getenv( 'PGPORT' );
+        putenv( 'PGPORT=5433' );
+        $other = expTestRunDatabase::serverReason( 'postgresql', 'db.example', '', '', 'test' );
+        $given = expTestRunDatabase::serverReason( 'postgresql', 'db.example', 5432, '', 'test' );
+        putenv( $before === false ? 'PGPORT' : "PGPORT=$before" );
+        $this->assertStringContainsString( 'db.example:5433', (string)$other );
+        $this->assertNull( $given );
     }
 
     public function testFiles()

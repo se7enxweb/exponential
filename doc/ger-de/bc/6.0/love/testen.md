@@ -53,6 +53,10 @@ EXP_TEST_DB_HOST=127.0.0.1 EXP_TEST_DB_USER=tester EXP_TEST_DB_PASSWORD=... \
   php vendor/bin/phpunit --group database tests/tests/kernel/content/eZAuditLocationTest.php
 ```
 
+Auch eine Verbindung, die zu einem zweiten Server führen kann, wird abgelehnt: `hostaddr` oder `service` von
+PostgreSQL, ein Failover-Partner von SQL Server, ein Datenquellenname (`DSN=`) von ODBC und die Variablen `PGHOSTADDR`,
+`PGSERVICE`, `TDSHOST` und `TDSPORT`, die die Client-Bibliotheken selbst lesen.
+
 Eine Datenbankdatei (SQLite, DuckDB) darf in `var/tmp` der Installation oder im Verzeichnis des Systems für temporäre
 Dateien liegen, sonst außerhalb der Installation mit einem Testnamen. Auch in `var/datatable`, wo externe
 Datenverbindungen ihre Dateien lesen, braucht sie einen Testnamen. Der Rest der Installation wird abgelehnt, ebenso
