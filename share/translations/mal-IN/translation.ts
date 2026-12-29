@@ -679,6 +679,18 @@
         <translation>എൻക്രിപ്റ്റ് ചെയ്യുക</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>എൻക്രിപ്റ്റ് ഒരിക്കൽ ഓഫാക്കിയാൽ ഈ ഡാറ്റാടൈപ്പിനായി വീണ്ടും ഓണാക്കാൻ കഴിയില്ല.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ഡാറ്റാടൈപ്പിന്റെ മൂല്യങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്യാൻ കഴിയില്ല.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>എൻക്രിപ്റ്റ് ചെയ്യുക (ഈ ഡാറ്റാടൈപ്പിന് സാധ്യമല്ല)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>കൃത്യമായ പൊരുത്തം മാത്രം</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ആട്രിബ്യൂട്ട് ഐഡന്റിഫയർ ആവർത്തിച്ചിരിക്കുന്നു</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ഈ ഡാറ്റാടൈപ്പിന്റെ മൂല്യങ്ങൾ എൻക്രിപ്റ്റ് ചെയ്യാൻ കഴിയില്ല. ക്ലാസ് സംരക്ഷിച്ചിട്ടില്ല.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -679,6 +679,18 @@
         <translation>Šifruj</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Kada se Šifruj isključi, za ovaj tip podataka ne može ponovo da se uključi.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Vrednosti tipa podataka &lt;%datatype_name&gt; ne mogu se šifrovati.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Šifruj (nije moguće za ovaj tip podataka)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Samo tačno podudaranje</translation>
     </message>
@@ -55675,6 +55687,10 @@ vaš nalog.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>duplirani identifikator atributa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Vrednosti ovog tipa podataka ne mogu se šifrovati. Klasa nije sačuvana.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

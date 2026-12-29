@@ -679,6 +679,18 @@
         <translation>Fihla ngekhodi</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Uma u-Fihla ngekhodi esecishiwe, akakwazi ukuvulwa futhi kulolu hlobo lwedatha.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Amanani ohlobo lwedatha &lt;%datatype_name&gt; awakwazi ukufihlwa ngekhodi.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Fihla ngekhodi (akunakwenzeka kulolu hlobo lwedatha)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Okufanayo ncamashi kuphela</translation>
     </message>
@@ -55715,6 +55727,10 @@ isebenze i-akhawunti yenu.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>isihlonzi sesici esiphindiwe</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Amanani alolu hlobo lwedatha awakwazi ukufihlwa ngekhodi. Isigaba asilondoloziwe.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

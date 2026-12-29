@@ -645,6 +645,18 @@
         <translation>Crittografa</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Una volta disattivato Crittografa, non è possibile riattivarlo per questo tipo di dato.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>I valori del datatype &lt;%datatype_name&gt; non possono essere crittografati.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Crittografa (non possibile per questo tipo di dato)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Solo corrispondenza esatta</translation>
     </message>
@@ -48742,6 +48754,10 @@ per attivare il tuo account.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>attributo identificatore duplicato</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>I valori di questo tipo di dato non possono essere crittografati. La classe non è stata salvata.</translation>
     </message>
     <message>
         <source>Press &quot;Cancel&quot; to safely exit this operation.</source>

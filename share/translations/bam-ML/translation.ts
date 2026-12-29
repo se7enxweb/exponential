@@ -681,6 +681,18 @@
         <translation>Gundoya</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ni Gundoya fagara, a tɛ se ka mɛnɛ tuguni nin kunnafoni suguya ye.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; kunnafoni suguya hakɛw tɛ se ka gundoya.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Gundoya (a tɛ se ka kɛ nin kunnafoni suguya la)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Bɛnni tigitigi dɔrɔn</translation>
     </message>
@@ -55736,6 +55748,10 @@ konti da bila baara la.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>atiribi taamasere bɛ kɛ siɲɛ fila</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Nin kunnafoni suguya hakɛw tɛ se ka gundoya. Kilasi ma mara.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

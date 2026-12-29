@@ -679,6 +679,18 @@
         <translation>Criptigh</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Nuair atá Criptigh múchta, ní féidir é a chur ar siúl arís don chineál sonraí seo.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Ní féidir luachanna an chineáil sonraí &lt;%datatype_name&gt; a chriptiú.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Criptigh (ní féidir don chineál sonraí seo)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Meaitseáil chruinn amháin</translation>
     </message>
@@ -55675,6 +55687,10 @@ do chuntas a ghníomhachtú.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>aitheantóir aitreabúide dúblach</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Ní féidir luachanna an chineáil sonraí seo a chriptiú. Níor sábháladh an aicme.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

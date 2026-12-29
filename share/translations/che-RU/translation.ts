@@ -681,6 +681,18 @@
         <translation>Шифр ян</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>«Шифр ян» дӀаяйича, хӀокху хаамийн тайпанна юха хьалаяккха йиш яц.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; хаамийн тайпанан маьӀнаш шифр ян йиш яц.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Шифр ян (хӀокху хаамийн тайпанна йиш яц)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Нийса цхьаьнакхетар бен ца лаьцна</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>атрибутан идентификатор юха а ю</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ХӀокху хаамийн тайпанан маьӀнаш шифр ян йиш яц. Класс Ӏалашйина яц.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

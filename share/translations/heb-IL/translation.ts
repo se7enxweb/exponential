@@ -681,6 +681,18 @@
         <translation>הצפנה</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>לאחר כיבוי ההצפנה, לא ניתן להפעיל אותה שוב לסוג נתונים זה.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>לא ניתן להצפין את הערכים של סוג הנתונים &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>הצפנה (לא אפשרית לסוג נתונים זה)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>התאמה מדויקת בלבד</translation>
     </message>
@@ -55677,6 +55689,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>מזהה מאפיין כפול</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>לא ניתן להצפין את הערכים של סוג נתונים זה. המחלקה לא נשמרה.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

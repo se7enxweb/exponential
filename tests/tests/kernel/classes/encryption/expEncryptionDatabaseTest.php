@@ -8,6 +8,8 @@
  *  ED-02 - The name attribute of the folder class with Encrypt on: the stored row is an envelope of its context, read
  *          back decrypted in a new request, with an empty sort key; exact match by the blind index
  *  ED-03 - The audit rows and the key rows of the run hold no value and no secret part
+ *  ED-04 - A matrix field with Encrypt on from before it was refused for its datatype: Encrypt cannot be turned on for it
+ *          anew, its stored value stays for a user who may not see it, and stays readable
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -103,6 +105,55 @@ class expEncryptionDatabaseTest extends ezpDatabaseTestCase
         $this->assertStringNotContainsString( 'akte 4711', $all );
         $key = expEncryption::instance()->keyStore()->get( expEncryptionEnvelope::describe( $rows[0]['data_text'] )['key'] );
         $this->assertStringNotContainsString( base64_encode( (string)$key->secret() ), $all );
+    }
+
+    /** ED-04 */
+    public function testDatatypeNotMadeForEncryption()
+    {
+        $id = (int)$this->folderName()->attribute( 'id' );
+        $db = eZDB::instance();
+        $db->query( "UPDATE ezcontentclass_attribute SET data_type_string = 'ezmatrix' WHERE id = $id" );
+        unset( $GLOBALS['eZContentClassAttributeCache'] );
+        expEncryption::$settingsForTest = array( 'ContentSettings' => array( 'StringBackedDatatypes' => array( 'ezstring', 'ezmatrix' ) ) );
+        expEncryptionContent::reset();
+        try
+        {
+            $this->assertFalse( expEncryptionAttributeSettings::store( $id, 0, array( 'enabled' => true ) ) );
+            $this->assertFalse( expEncryptionAttributeSettings::isEnabled( $id ) );
+            $row = new expEncryptionSetting( array( 'scope' => expEncryptionSetting::SCOPE_CLASS_ATTRIBUTE, 'ref_id' => $id, 'version' => 0 ) );
+            $row->setAttribute( 'settings', json_encode( array( 'enabled' => true, 'search' => 'none', 'cache' => '' ) ) );
+            $row->setAttribute( 'modified', 1 );
+            $row->setAttribute( 'modifier_id', 14 );
+            $row->store();
+            expEncryptionAttributeSettings::reset();
+            $value = '<?xml version="1.0" encoding="utf-8"?>' . "\n<ezmatrix><name>Akte 4711 äöü</name></ezmatrix>\n";
+            $attribute = new eZContentObjectAttribute( array( 'id' => null, 'contentobject_id' => 990002, 'version' => 1, 'language_code' => 'eng-GB',
+                                                              'language_id' => 2, 'contentclassattribute_id' => $id, 'data_type_string' => 'ezmatrix',
+                                                              'data_text' => '', 'data_int' => null, 'data_float' => 0.0, 'sort_key_string' => '',
+                                                              'sort_key_int' => 0, 'attribute_original_id' => 0 ) );
+            $attribute->setAttribute( 'data_text', $value );
+            $attribute->storeData();
+            $attributeID = (int)$attribute->attribute( 'id' );
+            $query = "SELECT data_text FROM ezcontentobject_attribute WHERE id = $attributeID AND version = 1";
+            $stored = $db->arrayQuery( $query )[0]['data_text'];
+            $this->assertStringStartsWith( '$expenc$', $stored );
+            expEncryption::resetRequest();
+            expEncryptionAccess::$deciderForTest = function () { return false; };
+            $read = eZContentObjectAttribute::fetch( $attributeID, 1 );
+            $this->assertSame( '', $read->attribute( 'data_text' ) );
+            $read->setAttribute( 'data_text', '<?xml version="1.0" encoding="utf-8"?>' . "\n<ezmatrix><name/></ezmatrix>\n" );
+            $read->storeData();
+            $this->assertSame( $stored, $db->arrayQuery( $query )[0]['data_text'] );
+            expEncryption::resetRequest();
+            expEncryptionAccess::$deciderForTest = function () { return true; };
+            $this->assertSame( $value, eZContentObjectAttribute::fetch( $attributeID, 1 )->attribute( 'data_text' ) );
+        }
+        finally
+        {
+            expEncryption::$settingsForTest = null;
+            expEncryptionContent::reset();
+            unset( $GLOBALS['eZContentClassAttributeCache'] );
+        }
     }
 }
 

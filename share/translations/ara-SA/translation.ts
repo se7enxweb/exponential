@@ -679,6 +679,18 @@
         <translation>تشفير</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>بعد إيقاف «تشفير» لا يمكن تشغيله مرة أخرى لنوع البيانات هذا.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>لا يمكن تشفير قيم نوع البيانات &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>تشفير (غير ممكن لنوع البيانات هذا)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>تطابق تام فقط</translation>
     </message>
@@ -55675,6 +55687,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>معرّف سمة مكرر</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>لا يمكن تشفير قيم نوع البيانات هذا. لم تُحفظ الفئة.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

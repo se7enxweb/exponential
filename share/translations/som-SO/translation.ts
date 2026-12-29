@@ -679,6 +679,18 @@
         <translation>Sir-geli</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Marka Sir-geli la damiyo, dib looma shidi karo nooca xogtan.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Qiimayaasha nooca xogta &lt;%datatype_name&gt; lama sir-gelin karo.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Sir-geli (uma suurtogalaan nooca xogtan)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Kaliya isku-mid sax ah</translation>
     </message>
@@ -55715,6 +55727,10 @@ hawlgeliso akoonkaaga.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>aqoonsiga sifada oo labalaab ah</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Qiimayaasha nooca xogtan lama sir-gelin karo. Fasalka lama kaydin.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

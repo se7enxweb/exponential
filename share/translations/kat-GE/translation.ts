@@ -681,6 +681,18 @@
         <translation>დაშიფვრა</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>დაშიფვრის გამორთვის შემდეგ მისი ხელახლა ჩართვა ამ მონაცემთა ტიპისთვის შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>მონაცემთა ტიპის &lt;%datatype_name&gt; მნიშვნელობების დაშიფვრა შეუძლებელია.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>დაშიფვრა (ამ მონაცემთა ტიპისთვის შეუძლებელია)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>მხოლოდ ზუსტი დამთხვევა</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ატრიბუტის იდენტიფიკატორი დუბლირებულია</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ამ მონაცემთა ტიპის მნიშვნელობების დაშიფვრა შეუძლებელია. კლასი არ შეინახა.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

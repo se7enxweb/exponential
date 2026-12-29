@@ -30,6 +30,18 @@
  *  EC-14 - The same user stores the field as the form shows it (an XML text without content, an image without a file, also
  *          with an alternative text), or makes a new version or a translation: the stored envelope stays; a value typed
  *          in replaces it, and a user who may decrypt can empty it
+ *  EC-15 - Encrypt cannot be turned on for a datatype that was not made for it, also when a site lists it: not in the
+ *          settings, not by the class edit form, not by a class draft from before; the class edit says so
+ *  EC-16 - A class attribute of such a datatype that had Encrypt on before keeps it: the values stay readable, a form saved
+ *          by a user who may not see them changes nothing, new values are encrypted, a new key reaches them, the command
+ *          encrypts no plain value; turned off, it decrypts, and cannot be turned on again
+ *          The class edit view does not store a class that asks for Encrypt and says why; the command says how many plain
+ *          values it leaves alone and ends with exit code 1
+ *  EC-18 - An object relation list that a user may not see: a saved form keeps the relations of the version, also those of
+ *          another translation; with the right they follow the list
+ *  EC-19 - A draft of an account stored encrypted is applied and cleared by whoever publishes it
+ *  EC-17 - A value still stored encrypted is not lost or decrypted by the way when Encrypt was turned off or the site took
+ *          the datatype off its list
  *  EC-10 - rotateSiteKey(): a new active site key, the old one retired, every value encrypted again with the new key
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -93,7 +105,9 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
                          'ezuser', 'ezuser_setting', 'ezuservisit', 'ezbasket', 'ezcontent_language', 'ezcontentobject', 'ezcontentobject_tree', 'ezcontentclass', 'ezcontentclass_name', 'ezuser_role', 'ezrole',
                          'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey',
                          // the links of an XML text, the files of an image
-                         'ezurl', 'ezurl_object_link', 'ezimagefile', 'ezcontentobject_name' );
+                         'ezurl', 'ezurl_object_link', 'ezimagefile', 'ezcontentobject_name',
+                         // the relations of an object relation list, the draft of an account
+                         'ezcontentobject_link', 'ezcontentobject_version' );
         $this->assertTrue( expKernelTableSchema::install( $tables, $this->db, $schema, $messages ), implode( '; ', $messages ) );
         $this->db->query( "INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( 2, 'eng-GB', 'English (United Kingdom)', 0 )" );
         // the languages of this database, set as fetchList() sets them but without writing the language cache file:
@@ -469,6 +483,428 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $this->assertNotSame( $stored, $this->row( $attribute->attribute( 'id' ) )['data_text'] );
         $this->newRequest();
         $this->assertSame( self::EMPTY_XML, eZContentObjectAttribute::fetch( $attribute->attribute( 'id' ), 1 )->attribute( 'data_text' ) );
+    }
+
+    /** The datatypes that were not made for encryption: type, a value, the value of an empty field */
+    public static function unsuitedValues()
+    {
+        $x = '<?xml version="1.0" encoding="utf-8"?>' . "\n";
+        $option = function ( $root, $value ) use ( $x ) {
+            return $x . "<$root><name>Case 4711</name><options>" . ( $value === '' ? '' : "<option id=\"0\" additional_price=\"\">$value</option>" ) . "</options></$root>\n";
+        };
+        $matrix = function ( $cell ) use ( $x ) {
+            return $x . '<ezmatrix><name/><columns number="1"><column num="0" id="a">A</column></columns><rows number="1"/><c>' . $cell . "</c></ezmatrix>\n";
+        };
+        return array(
+            'ezauthor' => array( 'ezauthor', $x . '<ezauthor><authors><author id="0" name="Case 4711" email="case@example.com"/></authors></ezauthor>' . "\n",
+                                 $x . "<ezauthor><authors/></ezauthor>\n" ),
+            'ezmatrix' => array( 'ezmatrix', $matrix( 'Case 4711' ), $matrix( '' ) ),
+            'ezoption' => array( 'ezoption', $option( 'ezoption', 'Case 4711' ), $option( 'ezoption', '' ) ),
+            'ezmultioption' => array( 'ezmultioption', $x . "<ezmultioption option_counter=\"0\"><name>Case 4711</name><multioptions/></ezmultioption>\n",
+                                      $x . "<ezmultioption option_counter=\"0\"><name/><multioptions/></ezmultioption>\n" ),
+            'ezmultioption2' => array( 'ezmultioption2', $x . "<ezmultioption2 option_counter=\"0\"><name>Case 4711</name><optiongroups/></ezmultioption2>\n",
+                                       $x . "<ezmultioption2 option_counter=\"0\"><name/><optiongroups/></ezmultioption2>\n" ),
+            'ezrangeoption' => array( 'ezrangeoption', $x . "<ezrangeoption start_value=\"1\" stop_value=\"4711\" step_value=\"1\"><name>Case</name></ezrangeoption>\n",
+                                      $x . "<ezrangeoption start_value=\"0\" stop_value=\"0\" step_value=\"0\"><name/></ezrangeoption>\n" ),
+            'ezobjectrelationlist' => array( 'ezobjectrelationlist',
+                                             $x . "<related-objects><relation-list><relation-item priority=\"1\" contentobject-id=\"4711\"/></relation-list></related-objects>\n",
+                                             $x . "<related-objects><relation-list/></related-objects>\n" ),
+            'ezprice' => array( 'ezprice', '3,1', ',' ),
+            'ezmultiprice' => array( 'ezmultiprice', '3,1', ',' ) );
+    }
+
+    /** A class attribute of a datatype, which the site lists; with Encrypt on as a site had it before it was refused */
+    private function unsuitedClassAttribute( $type, $enabledBefore )
+    {
+        $list = array_merge( array( 'ezstring', 'ezuser' ), array_keys( self::unsuitedValues() ) );
+        expEncryption::$settingsForTest = array( 'ContentSettings' => array( 'StringBackedDatatypes' => $list ) );
+        expEncryptionContent::reset();
+        foreach ( array( 0, 1 ) as $version )
+            $this->db->query( "INSERT INTO ezcontentclass_attribute ( id, version, contentclass_id, identifier, data_type_string, placement, is_searchable, can_translate, serialized_name_list )
+                               VALUES ( 505, $version, 90, 'unsuited', '$type', 5, 1, 1, 'a:1:{s:6:\"eng-GB\";s:8:\"Unsuited\";}' )" );
+        if ( $enabledBefore )
+            $this->settingsRow( 0, true );
+        return eZContentClassAttribute::fetch( 505, true, 1 );
+    }
+
+    /** The settings of the class attribute 505 as a kernel before this change wrote them */
+    private function settingsRow( $version, $enabled )
+    {
+        $row = new expEncryptionSetting( array( 'scope' => expEncryptionSetting::SCOPE_CLASS_ATTRIBUTE, 'ref_id' => 505, 'version' => $version ) );
+        $row->setAttribute( 'settings', json_encode( array( 'enabled' => $enabled, 'search' => 'none', 'cache' => '' ) ) );
+        $row->setAttribute( 'modified', 1 );
+        $row->setAttribute( 'modifier_id', 14 );
+        $row->store();
+        expEncryptionAttributeSettings::reset();
+    }
+
+    /** The class edit form posted for the class attribute 505: array( whether it was refused, whether settings were stored ) */
+    private function postClassEdit( eZContentClassAttribute $classAttribute, $checked )
+    {
+        $http = eZHTTPTool::instance();
+        try
+        {
+            $http->setPostVariable( 'ContentAttribute_exp_encrypt_exists', array( 505 => 1 ) );
+            if ( $checked )
+                $http->setPostVariable( 'ContentAttribute_exp_encrypt_checked', array( 505 => 505 ) );
+            $dataType = $classAttribute->dataType();
+            return array( $dataType->isClassAttributeEncryptionRefused( $http, $classAttribute ),
+                          $dataType->fetchClassAttributeEncryptionHTTPInput( $http, 'ContentClass', $classAttribute ) );
+        }
+        finally
+        {
+            unset( $_POST['ContentAttribute_exp_encrypt_exists'], $_POST['ContentAttribute_exp_encrypt_checked'] );
+        }
+    }
+
+    public static function unsuitedDatatypes()
+    {
+        $types = array( 'ezuser' => array( 'ezuser' ) );
+        foreach ( self::unsuitedValues() as $type => $values )
+            $types[$type] = array( $type );
+        return $types;
+    }
+
+    /** EC-15 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'unsuitedDatatypes' )]
+    public function testEncryptCannotBeTurnedOnForAnUnsuitedDatatype( $type )
+    {
+        $classAttribute = $this->unsuitedClassAttribute( $type, false );
+        $dataType = $classAttribute->dataType();
+        $this->assertFalse( $dataType->attribute( 'is_encryptable' ), 'no checkbox' );
+        $this->assertTrue( $dataType->attribute( 'is_encryption_refused' ), 'the class edit says so' );
+        foreach ( array( 0, 1 ) as $version )
+        {
+            $this->assertFalse( expEncryptionAttributeSettings::store( 505, $version, array( 'enabled' => true ) ), "version $version" );
+            $this->assertNull( expEncryptionSetting::fetchFor( 'class_attribute', 505, $version ), "nothing written for version $version" );
+        }
+        $this->assertSame( array( true, false ), $this->postClassEdit( $classAttribute, true ), 'a form opened before' );
+        $this->assertSame( array( false, true ), $this->postClassEdit( $classAttribute, false ), 'without Encrypt the form is fine' );
+        $this->settingsRow( 1, true );
+        eZContentClassAttribute::fetch( 505, true, 1 )->storeVersioned( 0 );
+        $this->assertFalse( expEncryptionAttributeSettings::isEnabled( 505 ), 'a class draft from before' );
+        $value = 'plain value';
+        $this->assertSame( $value, $this->row( $this->attribute( $value, 1006, 1, 505, $type )->attribute( 'id' ) )['data_text'] );
+    }
+
+    /** EC-15 */
+    public function testEncryptIsNotRefusedForTheOtherDatatypes()
+    {
+        foreach ( array( 'ezstring', 'eztext', 'ezemail', 'ezisbn', 'ezxmltext' ) as $type )
+        {
+            $this->assertTrue( eZDataType::create( $type )->attribute( 'is_encryptable' ), $type );
+            $this->assertFalse( eZDataType::create( $type )->attribute( 'is_encryption_refused' ), $type );
+        }
+        $this->assertFalse( eZDataType::create( 'ezinteger' )->attribute( 'is_encryption_refused' ), 'not offered, as before' );
+    }
+
+    /** EC-16 */
+    #[\PHPUnit\Framework\Attributes\DataProvider( 'unsuitedValues' )]
+    public function testUnsuitedDatatypeEncryptedBeforeKeepsItsValue( $type, $value, $empty )
+    {
+        $classAttribute = $this->unsuitedClassAttribute( $type, true );
+        $id = $this->attribute( $value, 1006, 1, 505, $type )->attribute( 'id' );
+        $stored = $this->row( $id )['data_text'];
+        $this->assertStringStartsWith( '$expenc$', $stored, 'the values of the field are still encrypted' );
+        $this->newRequest();
+        $this->allowed = false;
+        foreach ( array( '', $empty, $value ) as $posted )
+        {
+            $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+            $this->assertSame( '', $attribute->attribute( 'data_text' ) );
+            $attribute->setAttribute( 'data_text', $posted );
+            $attribute->storeData();
+            $this->assertSame( $stored, $this->row( $id )['data_text'], 'the stored envelope is untouched' );
+        }
+        $this->newRequest();
+        $this->allowed = true;
+        $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+        $this->assertSame( $value, $attribute->attribute( 'data_text' ), 'readable with the right' );
+        $attribute->setAttribute( 'data_text', $empty );
+        $attribute->storeData();
+        $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'] );
+        $this->assertNotSame( $stored, $this->row( $id )['data_text'], 'who may see the value can empty it' );
+
+        // the class edit: stored again with Encrypt on, turned off, not on again
+        $this->assertSame( array( false, true ), $this->postClassEdit( $classAttribute, true ) );
+        $classAttribute->storeVersioned( 0 );
+        $this->assertTrue( expEncryptionAttributeSettings::isEnabled( 505 ) );
+        $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'] );
+        $this->assertSame( array( false, true ), $this->postClassEdit( $classAttribute, false ) );
+        $classAttribute->storeVersioned( 0 );
+        $this->assertSame( $empty, $this->row( $id )['data_text'], 'decrypted, because Encrypt was turned off' );
+        $this->assertSame( array( true, false ), $this->postClassEdit( $classAttribute, true ) );
+    }
+
+    /** EC-16: through the edit form of the datatype, as the kernel fetches and stores it */
+    public function testAuthorsPostedByAUserWhoCannotDecryptReplaceNothing()
+    {
+        $this->unsuitedClassAttribute( 'ezauthor', true );
+        $id = $this->attribute( self::unsuitedValues()['ezauthor'][1], 1006, 1, 505, 'ezauthor' )->attribute( 'id' );
+        $stored = $this->row( $id )['data_text'];
+        $this->newRequest();
+        $this->allowed = false;
+        $http = eZHTTPTool::instance();
+        $base = 'ContentObjectAttribute';
+        $names = array( $base . '_data_author_id_' . $id => array( '0' ), $base . '_data_author_name_' . $id => array( '' ), $base . '_data_author_email_' . $id => array( '' ) );
+        $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+        try
+        {
+            foreach ( $names as $name => $posted )
+                $http->setPostVariable( $name, $posted );
+            $attribute->fetchInput( $http, $base );
+            $attribute->store();
+        }
+        finally
+        {
+            foreach ( $names as $name => $posted )
+                unset( $_POST[$name] );
+        }
+        $this->assertSame( $stored, $this->row( $id )['data_text'] );
+    }
+
+    /** EC-16 */
+    public function testReencryptOfAnUnsuitedDatatype()
+    {
+        $value = self::unsuitedValues()['ezmatrix'][1];
+        $this->unsuitedClassAttribute( 'ezmatrix', false );
+        $plain = $this->attribute( $value, 1006, 1, 505, 'ezmatrix' )->attribute( 'id' );
+        $this->settingsRow( 0, true );
+        $id = $this->attribute( $value, 1007, 1, 505, 'ezmatrix' )->attribute( 'id' );
+        $stored = $this->row( $id )['data_text'];
+        $this->newRequest();
+        foreach ( array( false, true ) as $apply )
+        {
+            $report = expEncryptionReencrypt::classAttribute( 505, $apply );
+            $this->assertSame( array( 'encrypt', 1, 0, 0, 1, 0 ),
+                               array( $report['target'], $report['refused'], $report['pending'], $report['changed'], $report['current'], $report['failed'] ) );
+        }
+        $this->assertSame( $value, $this->row( $plain )['data_text'], 'the command encrypts nothing new' );
+        $this->assertSame( $stored, $this->row( $id )['data_text'] );
+        expEncryptionReencrypt::rotateSiteKey();
+        $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'] );
+        $this->assertNotSame( $stored, $this->row( $id )['data_text'], 'encrypted again with the new key' );
+        $this->newRequest();
+        $this->assertSame( $value, eZContentObjectAttribute::fetch( $id, 1 )->attribute( 'data_text' ) );
+    }
+
+    /** EC-17 */
+    public function testValueStillEncryptedAfterEncryptWasTurnedOffIsNotLost()
+    {
+        foreach ( array( array( self::CLASS_ATTRIBUTE, 'ezstring', 'Patient record 4711', '' ),
+                         array( 505, 'ezmatrix', self::unsuitedValues()['ezmatrix'][1], self::unsuitedValues()['ezmatrix'][2] ) ) as $case )
+        {
+            list( $classAttributeID, $type, $value, $empty ) = $case;
+            if ( $classAttributeID === 505 )
+                $this->unsuitedClassAttribute( $type, true );
+            $id = $this->attribute( $value, 1006, 1, $classAttributeID, $type )->attribute( 'id' );
+            $stored = $this->row( $id )['data_text'];
+            // turned off, with more values than the class edit rewrites at once
+            $this->assertTrue( expEncryptionAttributeSettings::store( $classAttributeID, 0, array( 'enabled' => false ) ) );
+            $this->newRequest();
+            $this->allowed = false;
+            $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+            $attribute->setAttribute( 'data_text', $empty );
+            $attribute->setAttribute( 'sort_key_string', 'something' );
+            $attribute->storeData();
+            $this->assertSame( $stored, $this->row( $id )['data_text'], $type );
+            $this->assertSame( '', (string)$this->row( $id )['sort_key_string'], $type );
+            $this->newRequest();
+            $this->allowed = true;
+            $this->assertSame( 1, expEncryptionReencrypt::classAttribute( $classAttributeID, true )['changed'] );
+            $this->assertSame( $value, $this->row( $id )['data_text'], 'the command decrypts it' );
+        }
+    }
+
+    /** EC-17 */
+    public function testDatatypeTakenOffTheListDecryptsNothing()
+    {
+        $value = self::unsuitedValues()['ezmatrix'][1];
+        $empty = self::unsuitedValues()['ezmatrix'][2];
+        $this->unsuitedClassAttribute( 'ezmatrix', true );
+        $id = $this->attribute( $value, 1006, 1, 505, 'ezmatrix' )->attribute( 'id' );
+        $stored = $this->row( $id )['data_text'];
+        expEncryption::$settingsForTest = array( 'ContentSettings' => array( 'StringBackedDatatypes' => array( 'ezstring' ) ) );
+        expEncryptionContent::reset();
+        $this->newRequest();
+        $this->allowed = false;
+        $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+        $attribute->setAttribute( 'data_text', $empty );
+        $attribute->storeData();
+        $this->assertSame( $stored, $this->row( $id )['data_text'], 'without the right' );
+        $this->newRequest();
+        $this->allowed = true;
+        expEncryptionReencrypt::rotateSiteKey();
+        $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'], 'a new key' );
+        $this->newRequest();
+        $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+        $this->assertSame( $value, $attribute->attribute( 'data_text' ) );
+        $attribute->setAttribute( 'data_text', $empty );
+        $attribute->storeData();
+        $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'], 'a new value of who may see it' );
+    }
+
+    /** EC-15: kernel/class/edit, the part that reads the posted attributes */
+    public function testTheClassEditDoesNotStoreAClassThatAsksForEncrypt()
+    {
+        $classAttribute = $this->unsuitedClassAttribute( 'ezmatrix', false );
+        $view = ( new ReflectionClass( 'Exponential\View\Kernel\ContentClass\Edit' ) )->newInstanceWithoutConstructor();
+        $method = new ReflectionMethod( $view, 'fetchAttributeInput' );
+        $http = eZHTTPTool::instance();
+        $has = true;
+        $attributes = array( $classAttribute );
+        foreach ( array( false, true ) as $asks )
+        {
+            $attribute = $dataType = $key = null;
+            $datatypeValidation = array();
+            $validation = array( 'processed' => false, 'attributes' => array() );
+            $canStore = true;
+            try
+            {
+                $http->setPostVariable( 'ContentAttribute_exp_encrypt_exists', array( 505 => 1 ) );
+                if ( $asks )
+                    $http->setPostVariable( 'ContentAttribute_exp_encrypt_checked', array( 505 => 505 ) );
+                $method->invokeArgs( $view, array( &$has, &$attributes, &$attribute, &$dataType, &$http, &$datatypeValidation, &$key, &$validation, &$canStore ) );
+            }
+            finally
+            {
+                unset( $_POST['ContentAttribute_exp_encrypt_exists'], $_POST['ContentAttribute_exp_encrypt_checked'] );
+            }
+            $this->assertSame( !$asks, $canStore );
+            $this->assertSame( $asks, $validation['processed'] );
+            $this->assertCount( $asks ? 1 : 0, $validation['attributes'] );
+        }
+        $this->assertSame( array( 'unsuited', 505 ), array( $validation['attributes'][0]['identifier'], (int)$validation['attributes'][0]['id'] ) );
+        $this->assertStringContainsString( 'cannot be encrypted', $validation['attributes'][0]['reason']['text'] );
+        $this->assertFalse( expEncryptionAttributeSettings::forClassAttribute( 505, 1 )['enabled'] );
+    }
+
+    /** EC-16: exp:encryption:reencrypt */
+    public function testTheCommandSaysWhatItLeavesAlone()
+    {
+        $this->unsuitedClassAttribute( 'ezmatrix', false );
+        $this->attribute( self::unsuitedValues()['ezmatrix'][1], 1006, 1, 505, 'ezmatrix' );
+        $command = new class() extends \Exponential\Command\Kernel\Expencryption {
+            public $lines = array( 'output' => array(), 'error' => array() );
+            public $codes = array();
+            public function __construct() {}
+            public function output( $text = false, $addEOL = true ) { $this->lines['output'][] = $text; }
+            public function error( $text = false, $addEOL = true ) { $this->lines['error'][] = $text; }
+            public function shutdown( $exitCode = false, $exitText = false ) { $this->codes[] = $exitCode; }
+            public function rewrite( $id ) { return $this->reencrypt( array( 'class-attribute' => $id, 'apply' => true ) ); }
+        };
+        $this->assertSame( 0, $command->rewrite( self::CLASS_ATTRIBUTE ) );
+        $this->assertSame( array(), $command->lines['error'] );
+        $this->settingsRow( 0, true );
+        $this->assertSame( 1, $command->rewrite( 505 ) );
+        $this->assertSame( array( 0, 1 ), $command->codes );
+        $this->assertCount( 1, $command->lines['error'] );
+        $this->assertStringStartsWith( '1 plain values are not encrypted: the datatype of class attribute 505 ', $command->lines['error'][0] );
+    }
+
+    /** The relations of a version of the object 1006 through the class attribute 505 */
+    private function relations()
+    {
+        $rows = $this->db->arrayQuery( 'SELECT to_contentobject_id FROM ezcontentobject_link WHERE from_contentobject_id = 1006 AND from_contentobject_version = 1
+                                        AND contentclassattribute_id = 505 ORDER BY to_contentobject_id' );
+        return array_map( 'intval', array_column( $rows, 'to_contentobject_id' ) );
+    }
+
+    private function relationList( $ids )
+    {
+        $items = '';
+        foreach ( $ids as $n => $id )
+            $items .= '<relation-item priority="' . ( $n + 1 ) . '" contentobject-id="' . $id . '" contentobject-version="1" is-modified="0"/>';
+        return '<?xml version="1.0" encoding="utf-8"?>' . "\n<related-objects><relation-list>$items</relation-list></related-objects>\n";
+    }
+
+    /** An object 1006 with an encrypted relation list to the given objects, and their relations */
+    private function relationListAttribute( $ids )
+    {
+        $this->unsuitedClassAttribute( 'ezobjectrelationlist', true );
+        $this->db->query( "INSERT INTO ezcontentclass ( id, version, identifier, serialized_name_list, is_container ) VALUES ( 90, 0, 'note', 'a:1:{s:6:\"eng-GB\";s:4:\"Note\";}', 0 )" );
+        foreach ( array( 1006, 4711, 4712, 4713 ) as $id )
+        {
+            $this->db->query( "INSERT INTO ezcontentobject ( id, current_version, contentclass_id, section_id, owner_id, status, name, language_mask, initial_language_id ) VALUES ( $id, 1, 90, 1, 14, 1, 'x', 2, 2 )" );
+            $this->db->query( "INSERT INTO ezcontentobject_name ( contentobject_id, content_version, content_translation, real_translation, language_id, name ) VALUES ( $id, 1, 'eng-GB', 'eng-GB', 2, 'x' )" );
+            $this->db->query( "INSERT INTO ezcontentobject_version ( id, contentobject_id, version, status, creator_id, initial_language_id, language_mask ) VALUES ( $id, $id, 1, 1, 14, 2, 2 )" );
+        }
+        $attribute = $this->attribute( $this->relationList( $ids ), 1006, 1, 505, 'ezobjectrelationlist' );
+        foreach ( $ids as $id )
+            eZContentObject::fetch( 1006 )->addContentObjectRelation( $id, 1, 505, eZContentObject::RELATION_ATTRIBUTE );
+        $this->assertSame( $ids, $this->relations() );
+        $this->newRequest();
+        return $attribute->attribute( 'id' );
+    }
+
+    /** EC-18 */
+    public function testRelationsOfAListThatCannotBeSeenStay()
+    {
+        $id = $this->relationListAttribute( array( 4711, 4712 ) );
+        $stored = $this->row( $id )['data_text'];
+        $this->allowed = false;
+        foreach ( array( array(), array( 4713 ) ) as $posted )
+        {
+            $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+            $content = $attribute->content();
+            $this->assertSame( array(), $content['relation_list'], 'the form shows no relation' );
+            foreach ( $posted as $objectID )
+                $content['relation_list'][] = $attribute->dataType()->appendObject( $objectID, 1, $attribute );
+            $attribute->setContent( $content );
+            $attribute->store();
+            $this->assertSame( array( 4711, 4712 ), $this->relations(), 'the relations of the version stay' );
+            $this->assertSame( $stored, $this->row( $id )['data_text'] );
+        }
+
+        $this->newRequest();
+        $this->allowed = true;
+        $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+        $content = $attribute->content();
+        $this->assertCount( 2, $content['relation_list'] );
+        array_shift( $content['relation_list'] );
+        $content['relation_list'][] = $attribute->dataType()->appendObject( 4713, 2, $attribute );
+        $attribute->setContent( $content );
+        $attribute->store();
+        $this->assertSame( array( 4712, 4713 ), $this->relations(), 'with the right they follow the list' );
+    }
+
+    /** EC-18: a translation from before Encrypt was turned on, next to an encrypted one */
+    public function testRelationsOfAnotherTranslationThatCannotBeSeenStay()
+    {
+        $id = $this->relationListAttribute( array( 4711 ) );
+        $this->db->query( "INSERT INTO ezcontentobject_attribute ( id, contentobject_id, version, language_code, language_id, contentclassattribute_id, data_type_string, data_text, sort_key_string, sort_key_int, attribute_original_id )
+                           VALUES ( " . ( $id + 1 ) . ", 1006, 1, 'ger-DE', 4, 505, 'ezobjectrelationlist', '" . $this->db->escapeString( $this->relationList( array( 4712 ) ) ) . "', '', 0, 0 )" );
+        $this->allowed = false;
+        $attribute = eZContentObjectAttribute::fetch( $id + 1, 1 );
+        $this->assertCount( 1, $attribute->content()['relation_list'], 'this one can be seen' );
+        $attribute->store();
+        $this->assertSame( array( 4711, 4712 ), $this->relations() );
+    }
+
+    /** EC-19 */
+    public function testADraftOfAnAccountIsAppliedByWhoeverPublishesIt()
+    {
+        foreach ( array( true, false ) as $n => $allowed )
+        {
+            $user = 1010 + $n;
+            if ( $n === 0 )
+                $this->unsuitedClassAttribute( 'ezuser', true );
+            $this->db->query( "INSERT INTO ezuser ( contentobject_id, login, email, password_hash, password_hash_type ) VALUES ( $user, 'before$n', 'account$n@example.com', 'x', 2 )" );
+            $this->db->query( "INSERT INTO ezuser_setting ( user_id, is_enabled, max_login ) VALUES ( $user, 1, 0 )" );
+            $draft = json_encode( array( 'login' => "after$n", 'password_hash' => 'x', 'email' => "account$n@example.com", 'password_hash_type' => 2 ) );
+            $this->allowed = true;
+            $id = $this->attribute( $draft, $user, 1, 505, 'ezuser' )->attribute( 'id' );
+            $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'] );
+            $this->newRequest();
+            unset( $GLOBALS['eZUserObject_' . $user] );
+            $this->allowed = $allowed;
+            $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+            $this->assertSame( $allowed ? $draft : '', $attribute->attribute( 'data_text' ) );
+            $attribute->dataType()->onPublish( $attribute, null, array() );
+            $what = $allowed ? 'with the right' : 'without the right';
+            $this->assertSame( "after$n", $this->db->arrayQuery( "SELECT login FROM ezuser WHERE contentobject_id = $user" )[0]['login'], $what );
+            $this->assertSame( '', (string)$this->row( $id )['data_text'], "$what: the draft is cleared" );
+        }
     }
 
     /** EC-05 */

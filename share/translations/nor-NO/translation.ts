@@ -695,6 +695,18 @@
         <translation>Krypter</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Når Krypter er slått av, kan det ikke slås på igjen for denne datatypen.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Verdiene til datatypen &lt;%datatype_name&gt; kan ikke krypteres.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Krypter (ikke mulig for denne datatypen)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Bare eksakt treff</translation>
     </message>
@@ -56961,6 +56973,10 @@ kontoen din.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>dobbel attributtidentifikator</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Verdiene til denne datatypen kan ikke krypteres. Klassen ble ikke lagret.</translation>
     </message>
     <message>
         <source>Press &quot;Cancel&quot; to safely exit this operation.</source>

@@ -681,6 +681,18 @@
         <translation>خُفیہ کٔرِو</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>اَکہِ پھِرِ خُفیہ بَند کرنہٕ پَتہٕ ہیٚکہِ نہٕ یہِ یَتھ ڈیٹا قِسمَس خٲطرٕ دُبارٕ چالوٗ کرنہٕ یِتھ۔</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ڈیٹا قِسمٕچ قیمتہٕ ہیٚکَن نہٕ خُفیہ کرنہٕ یِتھ۔</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>خُفیہ کٔرِو (یَتھ ڈیٹا قِسمَس خٲطرٕ مُمکِن نہٕ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>صِرف بِلکُل مُطابِق</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>وَصفَس ہٕنز شَناخت دوبارٕ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>یَتھ ڈیٹا قِسمٕچ قیمتہٕ ہیٚکَن نہٕ خُفیہ کرنہٕ یِتھ۔ کلاس گوو نہٕ محفوظ۔</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

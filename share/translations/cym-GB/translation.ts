@@ -681,6 +681,18 @@
         <translation>Amgryptio</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Unwaith y bydd Amgryptio wedi&apos;i ddiffodd, ni ellir ei droi ymlaen eto ar gyfer y math hwn o ddata.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Ni ellir amgryptio gwerthoedd y math o ddata &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Amgryptio (ddim yn bosibl ar gyfer y math hwn o ddata)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Cyfateb union yn unig</translation>
     </message>
@@ -55736,6 +55748,10 @@ eich cyfrif.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>dynodydd priodoledd dyblyg</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Ni ellir amgryptio gwerthoedd y math hwn o ddata. Ni chadwyd y dosbarth.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

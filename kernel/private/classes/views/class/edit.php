@@ -238,7 +238,7 @@ class Edit extends \Exponential\Runnable\ModuleView
 
         // Fetch HTTP input
         $datatypeValidation = array();
-        $this->fetchAttributeInput( $contentClassHasInput, $attributes, $attribute, $dataType, $http, $datatypeValidation, $key );
+        $this->fetchAttributeInput( $contentClassHasInput, $attributes, $attribute, $dataType, $http, $datatypeValidation, $key, $validation, $canStore );
 
         // Store version 0 and discard version 1
         if ( ( $__return = $this->storeClass( $http, $canStore, $class, $validation, $Result, $Module, $ClassID, $EditLanguage, $attributes ) ) !== $this )
@@ -1056,7 +1056,7 @@ class Edit extends \Exponential\Runnable\ModuleView
     /**
      * Part of run(), moved here unchanged (#207 stage 6); run()'s variables are passed by reference.
      */
-    protected function fetchAttributeInput( &$contentClassHasInput, &$attributes, &$attribute, &$dataType, &$http, &$datatypeValidation, &$key )
+    protected function fetchAttributeInput( &$contentClassHasInput, &$attributes, &$attribute, &$dataType, &$http, &$datatypeValidation, &$key, &$validation, &$canStore )
     {
         if ( $contentClassHasInput )
         {
@@ -1066,7 +1066,20 @@ class Edit extends \Exponential\Runnable\ModuleView
                 {
                     $dataType->fetchClassAttributeHTTPInput( $http, 'ContentClass', $attribute );
                     // the "Encrypt" checkbox of the attribute (expEncryption), for every datatype that supports it
-                    $dataType->fetchClassAttributeEncryptionHTTPInput( $http, 'ContentClass', $attribute );
+                    if ( $dataType->isClassAttributeEncryptionRefused( $http, $attribute ) )
+                    {
+                        $validation['processed'] = true;
+                        $validation['attributes'][] = array(
+                            'identifier' => $attribute->attribute( 'identifier' ),
+                            'name' => $attribute->attribute( 'name' ),
+                            'id' => $attribute->attribute( 'id' ),
+                            'reason' => array( 'text' => \ezpI18n::tr( 'kernel/class', 'The values of this datatype cannot be encrypted. The class was not stored.' ) ) );
+                        $canStore = false;
+                    }
+                    else
+                    {
+                        $dataType->fetchClassAttributeEncryptionHTTPInput( $http, 'ContentClass', $attribute );
+                    }
                 }
                 else
                 {

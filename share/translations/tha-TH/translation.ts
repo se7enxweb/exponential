@@ -681,6 +681,18 @@
         <translation>เข้ารหัส</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>เมื่อปิด เข้ารหัส แล้ว จะไม่สามารถเปิดอีกครั้งสำหรับชนิดข้อมูลนี้ได้.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>ค่าของชนิดข้อมูล &lt;%datatype_name&gt; ไม่สามารถเข้ารหัสได้.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>เข้ารหัส (ใช้กับชนิดข้อมูลนี้ไม่ได้)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>ตรงกันทุกตัวเท่านั้น</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ตัวระบุแอตทริบิวต์ซ้ำกัน</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ค่าของชนิดข้อมูลนี้ไม่สามารถเข้ารหัสได้ ไม่ได้บันทึกคลาส.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

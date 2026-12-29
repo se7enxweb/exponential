@@ -679,6 +679,18 @@
         <translation>এনক্রিপ্ট করুন</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>একবার এনক্রিপ্ট বন্ধ হলে এই ডেটা টাইপের জন্য তা আর চালু করা যায় না।</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ডেটা টাইপের মান এনক্রিপ্ট করা যায় না।</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>এনক্রিপ্ট করুন (এই ডেটা টাইপের জন্য সম্ভব নয়)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>শুধু হুবহু মিল</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>অ্যাট্রিবিউটের শনাক্তকারী পুনরাবৃত্ত হয়েছে</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>এই ডেটা টাইপের মান এনক্রিপ্ট করা যায় না। ক্লাসটি সংরক্ষণ করা হয়নি।</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

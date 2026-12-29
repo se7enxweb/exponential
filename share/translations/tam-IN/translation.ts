@@ -679,6 +679,18 @@
         <translation>குறியாக்கு</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>குறியாக்கு ஒருமுறை முடக்கப்பட்டால், இந்தத் தரவு வகைக்கு அதை மீண்டும் இயக்க முடியாது.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; தரவு வகையின் மதிப்புகளைக் குறியாக்கம் செய்ய முடியாது.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>குறியாக்கு (இந்தத் தரவு வகைக்கு இயலாது)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>சரியான பொருத்தம் மட்டும்</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>பண்பின் அடையாளங்காட்டி நகலாக உள்ளது</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>இந்தத் தரவு வகையின் மதிப்புகளைக் குறியாக்கம் செய்ய முடியாது. வகுப்பு சேமிக்கப்படவில்லை.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

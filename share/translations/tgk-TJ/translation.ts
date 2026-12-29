@@ -681,6 +681,18 @@
         <translation>Рамзгузорӣ</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Пас аз хомӯш кардани Рамзгузорӣ онро барои ин навъи додаҳо дубора фаъол кардан мумкин нест.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Қиматҳои навъи додаҳои &lt;%datatype_name&gt; рамзгузорӣ карда намешаванд.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Рамзгузорӣ (барои ин навъи додаҳо имконнопазир аст)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Танҳо мувофиқати дақиқ</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>муайянкунандаи такрории хосият</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Қиматҳои ин навъи додаҳо рамзгузорӣ карда намешаванд. Синф захира нашуд.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

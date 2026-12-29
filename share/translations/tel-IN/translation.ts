@@ -679,6 +679,18 @@
         <translation>ఎన్‌క్రిప్ట్ చేయండి</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>ఎన్‌క్రిప్ట్‌ను ఒకసారి ఆపివేస్తే, ఈ డేటా రకానికి దాన్ని మళ్లీ ఆన్ చేయడం సాధ్యం కాదు.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; డేటా రకం విలువలను ఎన్‌క్రిప్ట్ చేయడం సాధ్యం కాదు.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>ఎన్‌క్రిప్ట్ చేయండి (ఈ డేటా రకానికి సాధ్యం కాదు)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>ఖచ్చితమైన సరిపోలిక మాత్రమే</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>లక్షణ ఐడెంటిఫైయర్ నకిలీ అయింది</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ఈ డేటా రకం విలువలను ఎన్‌క్రిప్ట్ చేయడం సాధ్యం కాదు. క్లాస్ సేవ్ చేయబడలేదు.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

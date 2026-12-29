@@ -679,6 +679,18 @@
         <translation>Šifrovať</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Keď je voľba Šifrovať vypnutá, pre tento typ údajov ju nie je možné znova zapnúť.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Hodnoty typu údajov &lt;%datatype_name&gt; nie je možné šifrovať.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Šifrovať (pre tento typ údajov nie je možné)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Iba presná zhoda</translation>
     </message>
@@ -55675,6 +55687,10 @@ svoje konto.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>duplicitný identifikátor atribútu</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Hodnoty tohto typu údajov nie je možné šifrovať. Trieda nebola uložená.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -681,6 +681,18 @@
         <translation>Siba</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Siba bw&apos;emala okuggyibwako, tesobola kuddamu kuteekebwako ku kika kino ekya data.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Emiwendo gy&apos;ekika kya data &lt;%datatype_name&gt; tegisobola kusibibwa.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Siba (tekisoboka ku kika kino ekya data)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Ebikwatagana ddala byokka</translation>
     </message>
@@ -55736,6 +55748,10 @@ akawunti yo.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ekimanyisa ky'ekikula kiddiŋŋanyiziddwa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Emiwendo gy&apos;ekika kino ekya data tegisobola kusibibwa. Kiraasi teyaterekebwa.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

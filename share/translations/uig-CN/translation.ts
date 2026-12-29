@@ -681,6 +681,18 @@
         <translation>شىفىرلا</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>شىفىرلا تاقالغاندىن كېيىن، بۇ سانلىق مەلۇمات تىپى ئۈچۈن ئۇنى قايتا ئاچقىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; سانلىق مەلۇمات تىپىنىڭ قىممەتلىرىنى شىفىرلىغىلى بولمايدۇ.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>شىفىرلا (بۇ سانلىق مەلۇمات تىپى ئۈچۈن مۇمكىن ئەمەس)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>پەقەت تامامەن ماس كېلىشى</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>خاسلىق بەلگىلىگۈچى تەكرارلانغان</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>بۇ سانلىق مەلۇمات تىپىنىڭ قىممەتلىرىنى شىفىرلىغىلى بولمايدۇ. تىپ ساقلانمىدى.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

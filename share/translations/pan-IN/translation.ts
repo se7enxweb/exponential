@@ -679,6 +679,18 @@
         <translation>ਇਨਕ੍ਰਿਪਟ ਕਰੋ</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>ਇੱਕ ਵਾਰ ਇਨਕ੍ਰਿਪਟ ਬੰਦ ਹੋਣ &apos;ਤੇ ਇਸ ਡਾਟਾ ਕਿਸਮ ਲਈ ਇਸਨੂੰ ਮੁੜ ਚਾਲੂ ਨਹੀਂ ਕੀਤਾ ਜਾ ਸਕਦਾ।</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ਡਾਟਾ ਕਿਸਮ ਦੇ ਮੁੱਲ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ।</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>ਇਨਕ੍ਰਿਪਟ ਕਰੋ (ਇਸ ਡਾਟਾ ਕਿਸਮ ਲਈ ਸੰਭਵ ਨਹੀਂ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>ਸਿਰਫ਼ ਸਟੀਕ ਮੇਲ</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ਗੁਣ ਦਾ ਪਛਾਣਕਰਤਾ ਦੁਹਰਾਇਆ ਗਿਆ ਹੈ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ਇਸ ਡਾਟਾ ਕਿਸਮ ਦੇ ਮੁੱਲ ਇਨਕ੍ਰਿਪਟ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕਦੇ। ਕਲਾਸ ਸੰਭਾਲੀ ਨਹੀਂ ਗਈ।</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

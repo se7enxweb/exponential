@@ -681,6 +681,18 @@
         <translation>Encriptar</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Cura che Encriptar è deactivà, na po quai betg pli vegnir activà per quest tip da datas.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Las valurs dal tip da datas &lt;%datatype_name&gt; na pon betg vegnir encriptadas.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Encriptar (betg pussaivel per quest tip da datas)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Mo correspundenza exacta</translation>
     </message>
@@ -55736,6 +55748,10 @@ Voss conto.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identificatur d'attribut dubel</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Las valurs da quest tip da datas na pon betg vegnir encriptadas. La classa n&apos;è betg vegnida memorisada.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

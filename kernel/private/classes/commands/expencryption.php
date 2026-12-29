@@ -330,12 +330,16 @@ class Expencryption extends \Exponential\Runnable\Command
                 $this->output( "  $done of $total" );
         } );
         if ( $this->format === 'json' )
-            return $this->json( array( 'mode' => 'reencrypt' ) + $report, $report['failed'] ? 1 : 0 );
+            return $this->json( array( 'mode' => 'reencrypt' ) + $report, $report['failed'] || $report['refused'] ? 1 : 0 );
         $this->output( sprintf( '%s class attribute %d (%s): %d values, %d to change, %d changed, %d already right, %d failed',
                                 $report['apply'] ? 'Rewrote' : 'Dry run (--apply writes):', $id, $report['target'], $report['total'], $report['pending'],
                                 $report['changed'], $report['current'], $report['failed'] ) );
-        $this->shutdown( $report['failed'] ? 1 : 0 );
-        return $report['failed'] ? 1 : 0;
+        if ( $report['refused'] )
+            $this->error( sprintf( '%d plain values are not encrypted: the datatype of class attribute %d is not made for encryption. Values that are encrypted already stay encrypted and readable.',
+                                   $report['refused'], $id ) );
+        $code = $report['failed'] || $report['refused'] ? 1 : 0;
+        $this->shutdown( $code );
+        return $code;
     }
 
     protected function shop( $action, array $options )

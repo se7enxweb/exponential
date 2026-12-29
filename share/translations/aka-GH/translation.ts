@@ -681,6 +681,18 @@
         <translation>Hintaw</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Sɛ wodum Hintaw a, worentumi nsɔ bio mma saa data su yi.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Wontumi mfa &lt;%datatype_name&gt; data su no botaeɛ nhintaw.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Hintaw (ɛnyɛ yie mma saa data su yi)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Deɛ ɛhyia pɛpɛɛpɛ nkoaa</translation>
     </message>
@@ -55736,6 +55748,10 @@ wo akawnt.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>su no nsɛnkyerɛnne yɛ mmienu</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Wontumi mfa saa data su yi botaeɛ nhintaw. Wɔansie kuo no.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

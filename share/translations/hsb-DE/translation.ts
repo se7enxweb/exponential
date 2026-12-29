@@ -681,6 +681,18 @@
         <translation>Koděrować</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Hdyž je Koděrować wupinjene, njehodźi so za tutón datowy typ zaso zapinać.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Hódnoty datoweho typa &lt;%datatype_name&gt; njehodźa so koděrować.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Koděrować (za tutón datowy typ móžno njeje)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Jenož eksaktne wotpowědniki</translation>
     </message>
@@ -55736,6 +55748,10 @@ Waše konto aktiwizowali.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>dwójny identifikator atributa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Hódnoty tutoho datoweho typa njehodźa so koděrować. Klasa njeje so składowała.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

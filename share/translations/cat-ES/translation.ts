@@ -679,6 +679,18 @@
         <translation>Xifra</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Un cop desactivat Xifra, no es pot tornar a activar per a aquest tipus de dades.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Els valors del tipus de dades &lt;%datatype_name&gt; no es poden xifrar.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Xifra (no és possible per a aquest tipus de dades)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Només coincidència exacta</translation>
     </message>
@@ -55675,6 +55687,10 @@ el teu compte.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identificador d&apos;atribut duplicat</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Els valors d&apos;aquest tipus de dades no es poden xifrar. No s&apos;ha desat la classe.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

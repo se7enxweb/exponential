@@ -52,6 +52,30 @@ X.509-Zertifikate (EC P-256 oder RSA-3072 mit AES-256-GCM, Signaturen).
 Die erste Verschlüsselung ohne Schlüssel erzeugt den **Site-Schlüssel** (sodium) und legt seinen geheimen Teil in den
 Geheimnisspeicher; `exp:encryption:status` zeigt dann einen Hinweis, den Schlüssel des Speichers zu sichern.
 
+### Welche Datentypen sich verschlüsseln lassen
+
+| Datentypen | Verschlüsseln |
+|---|---|
+| Textzeile (`ezstring`), Textblock (`eztext`), E-Mail (`ezemail`), ISBN (`ezisbn`), XML-Block (`ezxmltext`) | Ja, ohne weitere Einstellung |
+| Bild (`ezimage`) | Wenn eine Site es in `encryption.ini [ContentSettings] StringBackedDatatypes[]` aufführt. Verschlüsselt wird, was das Attribut speichert (Namen, Alternativtext, Größen), nicht die Bilddateien |
+| Autoren (`ezauthor`), Matrix (`ezmatrix`), Optionen (`ezoption`, `ezmultioption`, `ezmultioption2`, `ezrangeoption`), Objektrelationen (`ezobjectrelationlist`), Preise (`ezprice`, `ezmultiprice`) | Nein, auch wenn eine Site sie aufführt. Ein leeres Feld dieser Datentypen wird ebenfalls als Wert gespeichert und lässt sich deshalb nicht von einem neuen unterscheiden; Relationen und Beträge stehen außerdem noch an anderen Stellen, die Verschlüsseln nicht erreicht |
+| Benutzerkonto (`ezuser`) | Nein, auch wenn eine Site es aufführt. Das Konto steht in einer eigenen Tabelle, die Verschlüsseln nicht erreicht; das Attribut enthält es nur, solange eine Version ein Entwurf ist, und das Veröffentlichen muss es lesen können |
+| Alles andere (Zahlen, Daten, Dateien, ...) | Wird nicht angeboten |
+
+Der Klasseneditor zeigt bei den Datentypen der dritten und vierten Zeile an, dass Verschlüsseln nicht möglich ist.
+
+**Ein Attribut eines solchen Datentyps, bei dem Verschlüsseln schon eingeschaltet ist,** behält es:
+
+- Seine Werte bleiben verschlüsselt, und wer `encryption/decrypt` hat, liest und ändert sie wie bisher. Auch neue Werte
+  werden verschlüsselt.
+- Speichert jemand ohne `encryption/decrypt` das Formular, bleibt der gespeicherte Wert, wie er ist, auch wenn etwas
+  eingegeben wurde. Die Relationen einer Objektrelationsliste bleiben mit ihm erhalten. Bei einem
+  Benutzerkonto ist ein abgesendetes Konto wie bisher ein neuer Entwurf; ein verschlüsselt gespeicherter Entwurf wird
+  wirksam, egal wer ihn veröffentlicht.
+- `exp:encryption:reencrypt` verschlüsselt keine weiteren Klartextwerte davon, nennt ihre Anzahl und endet mit dem
+  Exit-Code 1. Ein neuer Schlüssel erreicht die verschlüsselten Werte weiterhin.
+- Ist Verschlüsseln einmal ausgeschaltet, werden die Werte entschlüsselt, und es lässt sich nicht wieder einschalten.
+
 ## Einen verschlüsselten Wert finden
 
 Ein Attribut im Suchmodus **Nur exakte Treffer** hält einen schlüsselabhängigen Hash seines Werts in seinem
@@ -110,6 +134,9 @@ aktiver Job-Warteschlange (expqueue) ver- oder entschlüsselt ein Hintergrundjob
 Fortschritt unter Einstellungen > Job-Warteschlange) jede Version, jeden Entwurf und jede Übersetzung; ohne sie erledigt
 das Speichern der Klasse es sofort für bis zu `[PerformanceSettings] SyncLimit` Werte (1000) und vermerkt im Protokoll,
 was für mehr auszuführen ist.
+
+Ein Wert, der nach dem Ausschalten noch verschlüsselt gespeichert ist, bleibt erhalten, wenn jemand das Formular
+speichert, der ihn nicht sehen darf; der Befehl entschlüsselt ihn.
 
 ```bash
 ./console exp:encryption:keys:rotate     # ein neuer Site-Schlüssel; der alte stillgelegt (er entschlüsselt weiter); jeder Wert neu verschlüsselt
@@ -311,6 +338,9 @@ function decryptStoredString( $contentObjectAttribute, $field, $stored );// der 
 function encryptionSortKey( $contentObjectAttribute, $plain );           // '' oder der Blind-Index
 function isEmptyStoredString( $contentObjectAttribute, $field, $plain ); // standardmäßig $plain === ''
 ```
+
+Die Datentypen in `expEncryptionContent::UNSUITED_DATATYPES` werden nie neu verschlüsselt, unabhängig von der Liste
+(`eZDataType::refusesNewEncryption()`).
 
 `isEmptyStoredString()` sagt, wie ein leeres Feld des Datentyps gespeichert wird (`ezxmltext`: ein Text ohne Inhalt;
 `ezimage`: ein Bild ohne Datei). Wer den verschlüsselten Wert nicht sehen darf, bekommt ein leeres Feld, und dessen

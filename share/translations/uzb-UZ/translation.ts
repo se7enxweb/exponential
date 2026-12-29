@@ -681,6 +681,18 @@
         <translation>Shifrlash</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Shifrlash oʻchirilgandan keyin bu maʼlumot turi uchun uni qayta yoqib boʻlmaydi.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; maʼlumot turining qiymatlarini shifrlab boʻlmaydi.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Shifrlash (bu maʼlumot turi uchun mumkin emas)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Faqat aniq moslik</translation>
     </message>
@@ -55736,6 +55748,10 @@ shu xatdagi yoʻriqnomaga amal qiling.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>atribut identifikatori takrorlangan</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Bu maʼlumot turining qiymatlarini shifrlab boʻlmaydi. Sinf saqlanmadi.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

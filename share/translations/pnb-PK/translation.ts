@@ -681,6 +681,18 @@
         <translation>انکرپٹ کرو</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>اک واری انکرپٹ بند ہو جاوے تے ایس ڈیٹا دی قسم لئی فیر چالو نہیں کیتا جا سکدا۔</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ڈیٹا دی قسم دے مُل انکرپٹ نہیں کیتے جا سکدے۔</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>انکرپٹ کرو (ایس ڈیٹا دی قسم لئی ممکن نہیں)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>صرف پورا میل</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>خاصیت دا شناخت کار دہرایا گیا اے</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ایس ڈیٹا دی قسم دے مُل انکرپٹ نہیں کیتے جا سکدے۔ کلاس محفوظ نہیں کیتی گئی۔</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

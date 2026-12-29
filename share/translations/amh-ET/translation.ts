@@ -679,6 +679,18 @@
         <translation>መስጠር</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>መስጠር አንዴ ከጠፋ ለዚህ የውሂብ ዓይነት እንደገና ሊበራ አይችልም።</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>የ&lt;%datatype_name&gt; የውሂብ ዓይነት እሴቶች ሊመሰጠሩ አይችሉም።</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>መስጠር (ለዚህ የውሂብ ዓይነት አይቻልም)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>ትክክለኛ ተዛማጅ ብቻ</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>የተባዛ የባህሪ መለያ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>የዚህ የውሂብ ዓይነት እሴቶች ሊመሰጠሩ አይችሉም። ክፍሉ አልተቀመጠም።</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

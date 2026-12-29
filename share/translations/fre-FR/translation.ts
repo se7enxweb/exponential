@@ -645,6 +645,18 @@
         <translation>Chiffrer</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Une fois Chiffrer désactivé, il n&apos;est plus possible de le réactiver pour ce type de données.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Les valeurs du type de données &lt;%datatype_name&gt; ne peuvent pas être chiffrées.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Chiffrer (impossible pour ce type de données)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Correspondance exacte uniquement</translation>
     </message>
@@ -48718,6 +48730,10 @@ votre compte.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identifiant de l&apos;attribut dupliqué</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Les valeurs de ce type de données ne peuvent pas être chiffrées. La classe n&apos;a pas été enregistrée.</translation>
     </message>
     <message>
         <source>Press &quot;Cancel&quot; to safely exit this operation.</source>

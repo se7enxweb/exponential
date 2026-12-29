@@ -31,6 +31,19 @@
  */
 class expEncryptionContent
 {
+    /**
+     * Datatypes whose values are never newly encrypted, also when a site lists them in [ContentSettings]
+     * StringBackedDatatypes[]: Encrypt cannot be turned on for them. A class attribute that has it on already keeps it.
+     *
+     *   true   the datatype stores something for an empty field too (an XML document, the VAT type of a price), so a form
+     *          saved by a user who may not see the value cannot be told from a new value: the stored one stays
+     *   false  ezuser: data_text holds the account only while a version is a draft and is '' otherwise; the account itself
+     *          is in the table ezuser, and publishing has to read the draft, whoever publishes
+     */
+    const UNSUITED_DATATYPES = array( 'ezauthor' => true, 'ezmatrix' => true, 'ezoption' => true, 'ezmultioption' => true,
+                                      'ezmultioption2' => true, 'ezrangeoption' => true, 'ezobjectrelationlist' => true,
+                                      'ezprice' => true, 'ezmultiprice' => true, 'ezuser' => false );
+
     /** @var array|null datatype string => true, of [ContentSettings] StringBackedDatatypes */
     protected static $stringBacked = null;
 
@@ -114,6 +127,18 @@ class expEncryptionContent
     }
 
     /**
+     * Whether Encrypt cannot be turned on for a datatype (UNSUITED_DATATYPES).
+     *
+     * @param string $dataTypeString
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function refusesNewEncryption( $dataTypeString )
+    {
+        return isset( self::UNSUITED_DATATYPES[(string)$dataTypeString] );
+    }
+
+    /**
      * Whether new values of an object attribute are stored encrypted.
      *
      * @param eZContentObjectAttribute $attribute
@@ -146,41 +171,43 @@ class expEncryptionContent
      */
     public static function beforeStore( eZContentObjectAttribute $attribute )
     {
-        $dataType = $attribute->dataType();
-        if ( !self::isEncrypted( $attribute ) )
-        {
-            // Encrypt was turned off and the value is still stored encrypted: the sort key (made by the datatype from
-            // the decrypted value) must not keep the value either
-            if ( expEncryptionEnvelope::looksLike( $attribute->rawAttribute( 'data_text' ) ) )
-            {
-                $attribute->setAttribute( 'sort_key_string', '' );
-                $attribute->setAttribute( 'sort_key_int', 0 );
-            }
+        $encrypts = self::isEncrypted( $attribute );
+        if ( !$encrypts && !self::isProtected( $attribute ) )
             return;
-        }
+        $dataType = $attribute->dataType();
+        // Encrypt is on and the value is stored encrypted, but the site took the datatype off its list: not decrypted by
+        // the way
+        if ( !$encrypts && $dataType instanceof eZDataType )
+            $encrypts = expEncryption::enabled() && expEncryptionAttributeSettings::isEnabled( (int)$attribute->attribute( 'contentclassattribute_id' ) );
         $settings = self::settings( $attribute );
         $plainForSort = null;
-        foreach ( $dataType->encryptedStorageFields( $attribute ) as $field )
+        foreach ( $dataType instanceof eZDataType ? $dataType->encryptedStorageFields( $attribute ) : array() as $field )
         {
             $raw = $attribute->rawAttribute( $field );
             if ( !is_string( $raw ) || expEncryptionEnvelope::looksLike( $raw ) )
                 continue;
             // an editor who cannot see the value posted an empty field: the stored value stays. The datatype knows what
-            // its empty value is (an XML text without content, an image without a file)
+            // its empty value is (an XML text without content, an image without a file); where an empty field cannot be
+            // told from a new value, the stored one stays in any case. Also while Encrypt is off already
             $stored = $attribute->storedEnvelope( $field );
-            if ( $stored !== null && !self::maySee( $attribute, $stored ) && $dataType->isEmptyStoredString( $attribute, $field, $raw ) )
+            if ( $stored !== null && !self::maySee( $attribute, $stored )
+                 && ( !empty( self::UNSUITED_DATATYPES[$dataType->isA()] ) || $dataType->isEmptyStoredString( $attribute, $field, $raw ) ) )
             {
                 $attribute->setAttribute( $field, $stored );
                 continue;
             }
-            if ( $raw === '' )
+            if ( $raw === '' || !$encrypts )
                 continue;
             $attribute->setAttribute( $field, $dataType->encryptStoredString( $attribute, $field, $raw ) );
             if ( $plainForSort === null )
                 $plainForSort = $raw;
         }
+        // Encrypt was turned off: the sort key of a value still stored encrypted (made by the datatype from the decrypted
+        // value) must not keep the value either; a value now stored plain keeps its own
+        if ( !$encrypts && !expEncryptionEnvelope::looksLike( $attribute->rawAttribute( 'data_text' ) ) )
+            return;
         $sortKey = '';
-        if ( $settings['search'] === 'blind' )
+        if ( $encrypts && $settings['search'] === 'blind' )
         {
             if ( $plainForSort === null && expEncryptionEnvelope::looksLike( $attribute->rawAttribute( 'data_text' ) ) )
             {
@@ -275,6 +302,33 @@ class expEncryptionContent
     public static function maySee( eZContentObjectAttribute $attribute, $stored )
     {
         return expEncryption::instance()->isOwn( $stored ) || expEncryptionAccess::canDecryptObject( (int)$attribute->attribute( 'contentobject_id' ) );
+    }
+
+    /**
+     * Whether an object attribute holds an encrypted value that the current user may not see (it reads as '').
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isHidden( eZContentObjectAttribute $attribute )
+    {
+        $stored = $attribute->storedEnvelope( 'data_text' );
+        return $stored !== null && !self::maySee( $attribute, $stored );
+    }
+
+    /**
+     * data_text for work of the kernel that has to be done whoever is signed in; never for output.
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @return string
+     * @since 6.0.15
+     */
+    public static function textForKernel( eZContentObjectAttribute $attribute )
+    {
+        return (string)expEncryptionAccess::asSystem( function () use ( $attribute ) {
+            return $attribute->attribute( 'data_text' );
+        } );
     }
 
     /**

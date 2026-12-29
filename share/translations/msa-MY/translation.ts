@@ -681,6 +681,18 @@
         <translation>Sulitkan</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Setelah Sulitkan dimatikan, ia tidak boleh dihidupkan semula untuk jenis data ini.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Nilai jenis data &lt;%datatype_name&gt; tidak boleh disulitkan.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Sulitkan (tidak mungkin untuk jenis data ini)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Padanan tepat sahaja</translation>
     </message>
@@ -55736,6 +55748,10 @@ akaun anda.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>pengecam atribut berganda</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Nilai jenis data ini tidak boleh disulitkan. Kelas tidak disimpan.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

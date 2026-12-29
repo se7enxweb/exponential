@@ -681,6 +681,18 @@
         <translation>Hoʻopili</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ke pio ka Hoʻopili, ʻaʻole hiki ke hoʻā hou ʻia no kēia ʻano ʻikepili.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>ʻAʻole hiki ke hoʻopili ʻia nā waiwai o ka ʻano ʻikepili &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Hoʻopili (ʻaʻole hiki no kēia ʻano ʻikepili)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Ke kūlike pololei wale nō</translation>
     </message>
@@ -55736,6 +55748,10 @@ i kāu moʻokāki.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>hōʻailona hiʻohiʻona pālua</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ʻAʻole hiki ke hoʻopili ʻia nā waiwai o kēia ʻano ʻikepili. ʻAʻole i mālama ʻia ka papa.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

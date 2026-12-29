@@ -679,6 +679,18 @@
         <translation>Zoo ezo</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ozugbo agbanyụrụ Zoo ezo, enweghị ike ịgbanye ya ọzọ maka ụdị data a.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Enweghị ike izo ụkpụrụ nke ụdị data &lt;%datatype_name&gt; ezo.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Zoo ezo (ọ gaghị ekwe omume maka ụdị data a)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Naanị ihe kwekọrọ kpọmkwem</translation>
     </message>
@@ -55715,6 +55727,10 @@ akaụntụ gị rụọ ọrụ.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>njirimara nke Njirimara okpukpu abụọ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Enweghị ike izo ụkpụrụ nke ụdị data a ezo. Echekwaghị klasị ahụ.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

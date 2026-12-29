@@ -682,6 +682,18 @@
         <translation>Cryptare</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Postquam Cryptare exstinctum est, huic generi datorum iterum accendi non potest.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Valores generis datorum &lt;%datatype_name&gt; cryptari non possunt.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Cryptare (huic generi datorum fieri non potest)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Congruentia exacta tantum</translation>
     </message>
@@ -55678,6 +55690,10 @@ rationem tuam activeres.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identificator attributi duplicatus</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Valores huius generis datorum cryptari non possunt. Classis servata non est.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -679,6 +679,18 @@
         <translation>Ikkripta</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ladarba Ikkripta tintefa, ma tistax terġa&apos; tinxtegħel għal dan it-tip ta&apos; dejta.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Il-valuri tat-tip ta&apos; dejta &lt;%datatype_name&gt; ma jistgħux jiġu kriptati.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Ikkripta (mhux possibbli għal dan it-tip ta&apos; dejta)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Qbil eżatt biss</translation>
     </message>
@@ -55675,6 +55687,10 @@ il-kont tiegħek.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identifikatur doppju tal-attribut</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Il-valuri ta&apos; dan it-tip ta&apos; dejta ma jistgħux jiġu kriptati. Il-klassi ma ġietx issalvata.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

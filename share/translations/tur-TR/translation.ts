@@ -679,6 +679,18 @@
         <translation>Şifrele</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Şifrele bir kez kapatıldığında bu veri türü için yeniden açılamaz.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; veri türünün değerleri şifrelenemez.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Şifrele (bu veri türü için mümkün değil)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Yalnızca tam eşleşme</translation>
     </message>
@@ -55715,6 +55727,10 @@ o e-postadaki yönergeleri izleyin.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>yinelenen öznitelik tanımlayıcısı</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Bu veri türünün değerleri şifrelenemez. Sınıf kaydedilmedi.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

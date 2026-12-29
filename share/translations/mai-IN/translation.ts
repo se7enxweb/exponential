@@ -681,6 +681,18 @@
         <translation>एन्क्रिप्ट करू</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>एक बेर एन्क्रिप्ट बन्द भेला पर एहि डेटा प्रकारक लेल ओकरा फेर चालू नहि कयल जा सकैत अछि।</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; डेटा प्रकारक मान एन्क्रिप्ट नहि कयल जा सकैत अछि।</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>एन्क्रिप्ट करू (एहि डेटा प्रकारक लेल सम्भव नहि)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>केवल सटीक मिलान</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>विशेषता क दोहरा पहिचानकर्ता</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>एहि डेटा प्रकारक मान एन्क्रिप्ट नहि कयल जा सकैत अछि। वर्ग सहेजल नहि गेल।</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

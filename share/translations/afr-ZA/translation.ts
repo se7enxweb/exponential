@@ -679,6 +679,18 @@
         <translation>Enkripteer</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Sodra Enkripteer af is, kan dit nie weer vir hierdie datatipe aangeskakel word nie.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Die waardes van die &lt;%datatype_name&gt;-datatipe kan nie geënkripteer word nie.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Enkripteer (nie moontlik vir hierdie datatipe nie)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Slegs presiese passing</translation>
     </message>
@@ -55675,6 +55687,10 @@ u rekening te aktiveer.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>dupliseer attribuutidentifiseerder</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Die waardes van hierdie datatipe kan nie geënkripteer word nie. Die klas is nie gestoor nie.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

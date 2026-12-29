@@ -681,6 +681,18 @@
         <translation>এনক্রিপ্ট তৌবা</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>এনক্রিপ্ট অমুক্তা থিংলবা মতুংদা ডেটা মরীক অসিগীদমক অমুক হন্না হাংদোকপা য়াদে.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ডেটা মরীক অসিগী মানশিং এনক্রিপ্ট তৌবা য়াদে.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>এনক্রিপ্ট তৌবা (ডেটা মরীক অসিগীদমক য়াদে)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>চপ মান্নবা খক্তা</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>এট্রিবিউটকী পরিচয় ইনা পীরে</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ডেটা মরীক অসিগী মানশিং এনক্রিপ্ট তৌবা য়াদে. ক্লাস অসি থমখিদে.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

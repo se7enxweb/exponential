@@ -24,12 +24,13 @@ An installation gets its default extensions from Composer, in two parts:
 
 ### Exponential 6.0.15 (main, in development)
 
-The kernel requires these se7enxweb packages (49):
+The kernel requires these se7enxweb packages (53):
 
 bcgooglesitemaps, bcwebsitestatistics, birthday, enhancedezbinaryfile, enhancedselection2, exp_app_store,
-exp_request_shield, exponential-legacy-installer, expui, ezautosave, ezdemo, ezflow, ezgmaplocation, ezie, ezmbpaex,
-ezmultiupload, ezoracle, ezpaypal, ezprestapi, ezstarrating, ezupdate, ezurlmultisite, ezwebin, hcaptcha, ngclasslist,
-owsimpleoperator, powercontent, recaptcha, sevenx_themes_simple, swark, tron, xrowmetadata, and the 17
+exp_find, exp_matrix, exp_proxy_purge, exp_request_shield, exponential-legacy-installer, expui, ezautosave, ezdemo,
+ezflow, ezgmaplocation, ezie, ezmbpaex, ezmultiupload, ezoracle, ezpaypal, ezprestapi, ezstarrating, ezupdate,
+ezurlmultisite, ezwebin, hcaptcha, ngclasslist, owsimpleoperator, powercontent, recaptcha, sevenx-themes-react,
+sevenx_themes_simple, swark, tron, xrowmetadata, and the 17
 component libraries expcomponents-archive, -authentication, -base, -cache, -configuration, -console-tools, -database,
 -debug, -event-log, -feed, -image-conversion, -mail, -mvc-tools, -persistent-object, -signal-slot, -system-information
 and -webdav.

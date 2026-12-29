@@ -681,6 +681,18 @@
         <translation>ⵙⵙⵏⵜⵍ</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>ⵎⴽ ⵉⵅⵙⵉ ⵙⵙⵏⵜⵍ, ⵓⵔ ⵉⵖⵉⵢ ⴰⴷ ⵉⵜⵜⵓⵔⵖ ⴷⴰⵖ ⵉ ⵓⵏⴰⵡ ⴰⴷ ⵏ ⵉⵙⴼⴽⴰ.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>ⴰⵣⴰⵍⵏ ⵏ ⵓⵏⴰⵡ ⵏ ⵉⵙⴼⴽⴰ &lt;%datatype_name&gt; ⵓⵔ ⵖⵉⵢⵏ ⴰⴷ ⵜⵜⵓⵙⵙⵏⵜⵍⵏ.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>ⵙⵙⵏⵜⵍ (ⵓⵔ ⵉⵖⵉⵢ ⵉ ⵓⵏⴰⵡ ⴰⴷ ⵏ ⵉⵙⴼⴽⴰ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>ⴰⵎⵙⴰⵙⴰ ⴰⵎⵣⵔⵉⵢ ⵖⴰⵙ</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ⴰⵙⵓⵍⴰⵢ ⵏ ⵡⴰⵢⵍⴰ ⵉⵜⵜⵓⵙⵏⵖⵍⵏ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ⴰⵣⴰⵍⵏ ⵏ ⵓⵏⴰⵡ ⴰⴷ ⵏ ⵉⵙⴼⴽⴰ ⵓⵔ ⵖⵉⵢⵏ ⴰⴷ ⵜⵜⵓⵙⵙⵏⵜⵍⵏ. ⴰⵙⵎⵉⵍ ⵓⵔ ⵉⵜⵜⵓⵃⴹⵓ.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

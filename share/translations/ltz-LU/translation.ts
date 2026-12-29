@@ -681,6 +681,18 @@
         <translation>Verschlësselen</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Wann Verschlësselen eemol aus ass, kann et fir dësen Datentyp net méi ageschalt ginn.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>D&apos;Wäerter vum Datentyp &lt;%datatype_name&gt; kënnen net verschlësselt ginn.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Verschlësselen (net méiglech fir dësen Datentyp)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Just exakt Iwwereneestëmmung</translation>
     </message>
@@ -55736,6 +55748,10 @@ E-Mail-Adress geschéckt. Follegt den Instruktiounen an där E-Mail, fir
     <message>
         <source>duplicate attribute identifier</source>
         <translation>duebelen Attribut-Identifiant</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>D&apos;Wäerter vun dësem Datentyp kënnen net verschlësselt ginn. D&apos;Klass gouf net gespäichert.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

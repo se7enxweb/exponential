@@ -681,6 +681,18 @@
         <translation>Шыфраваць</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Калі «Шыфраваць» выключана, для гэтага тыпу даных яго нельга ўключыць зноў.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Значэнні тыпу даных &lt;%datatype_name&gt; нельга зашыфраваць.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Шыфраваць (немагчыма для гэтага тыпу даных)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Толькі дакладнае супадзенне</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>паўторны ідэнтыфікатар атрыбута</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Значэнні гэтага тыпу даных нельга зашыфраваць. Клас не захаваны.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

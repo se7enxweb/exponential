@@ -679,6 +679,18 @@
         <translation>Skoděrowaś</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Gaž Skoděrowaś jo wušaltowane, njedajo se za toś ten datowy typ zasej zašaltowaś.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Gódnoty datowego typa &lt;%datatype_name&gt; njedaju se skoděrowaś.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Skoděrowaś (njejo móžno za toś ten datowy typ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Jano eksaktne wótpowědowanje</translation>
     </message>
@@ -55675,6 +55687,10 @@ Wašo konto aktiwěrowali.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>dwójny identifikator atributa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Gódnoty toś togo datowego typa njedaju se skoděrowaś. Klasa njejo se składowała.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

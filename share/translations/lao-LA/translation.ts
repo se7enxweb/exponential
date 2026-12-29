@@ -681,6 +681,18 @@
         <translation>ເຂົ້າລະຫັດ</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>ເມື່ອປິດ ເຂົ້າລະຫັດ ແລ້ວ ຈະບໍ່ສາມາດເປີດຄືນໃໝ່ສຳລັບປະເພດຂໍ້ມູນນີ້ໄດ້.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>ຄ່າຂອງປະເພດຂໍ້ມູນ &lt;%datatype_name&gt; ບໍ່ສາມາດເຂົ້າລະຫັດໄດ້.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>ເຂົ້າລະຫັດ (ບໍ່ສາມາດໃຊ້ກັບປະເພດຂໍ້ມູນນີ້)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>ກົງກັນທຸກຕົວເທົ່ານັ້ນ</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ຕົວລະບຸຄຸນລັກສະນະຊ້ຳກັນ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ຄ່າຂອງປະເພດຂໍ້ມູນນີ້ບໍ່ສາມາດເຂົ້າລະຫັດໄດ້. ຄລາສບໍ່ໄດ້ຖືກບັນທຶກ.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

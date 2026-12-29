@@ -681,6 +681,18 @@
         <translation>Zifratu</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Zifratu desaktibatu ondoren, ezin da berriro aktibatu datu-mota honetarako.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; datu-motaren balioak ezin dira zifratu.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Zifratu (ezin da datu-mota honetan)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Bat-etortze zehatza soilik</translation>
     </message>
@@ -55736,6 +55748,10 @@ aktibatzeko.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>atributuaren identifikatzaile bikoiztua</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Datu-mota honen balioak ezin dira zifratu. Klasea ez da gorde.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

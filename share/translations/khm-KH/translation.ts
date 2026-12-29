@@ -681,6 +681,18 @@
         <translation>អ៊ិនគ្រីប</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>នៅពេលបិទ អ៊ិនគ្រីប ហើយ មិនអាចបើកវាឡើងវិញសម្រាប់ប្រភេទទិន្នន័យនេះបានទេ។</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>តម្លៃនៃប្រភេទទិន្នន័យ &lt;%datatype_name&gt; មិនអាចអ៊ិនគ្រីបបានទេ។</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>អ៊ិនគ្រីប (មិនអាចធ្វើបានសម្រាប់ប្រភេទទិន្នន័យនេះ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>តែការផ្គូផ្គងពិតប្រាកដប៉ុណ្ណោះ</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>អត្តសញ្ញាណលក្ខណៈស្ទួន</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>តម្លៃនៃប្រភេទទិន្នន័យនេះមិនអាចអ៊ិនគ្រីបបានទេ។ ថ្នាក់មិនត្រូវបានរក្សាទុកទេ។</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -681,6 +681,18 @@
         <translation>کۆدکردن</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>کاتێک کۆدکردن کوژێنرایەوە، بۆ ئەم جۆری داتایە ناتوانرێت دووبارە دابگیرسێنرێتەوە.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>بەهاکانی جۆری داتای &lt;%datatype_name&gt; ناتوانرێت کۆد بکرێن.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>کۆدکردن (بۆ ئەم جۆری داتایە ناکرێت)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>تەنها هاوتایی تەواو</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ناسێنەری دووبارەی تایبەتمەندی</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>بەهاکانی ئەم جۆری داتایە ناتوانرێت کۆد بکرێن. پۆلەکە پاشەکەوت نەکرا.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

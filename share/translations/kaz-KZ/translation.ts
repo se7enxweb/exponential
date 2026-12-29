@@ -681,6 +681,18 @@
         <translation>Шифрлау</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Шифрлау өшірілгеннен кейін бұл деректер түрі үшін оны қайта қосу мүмкін емес.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; деректер түрінің мәндерін шифрлау мүмкін емес.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Шифрлау (бұл деректер түрі үшін мүмкін емес)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Тек дәл сәйкестік</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>атрибут идентификаторы қайталануда</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Бұл деректер түрінің мәндерін шифрлау мүмкін емес. Класс сақталмады.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

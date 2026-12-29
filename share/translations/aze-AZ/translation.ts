@@ -681,6 +681,18 @@
         <translation>Şifrələ</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Şifrələ söndürüldükdən sonra bu verilən tipi üçün yenidən yandırıla bilməz.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; verilən tipinin dəyərləri şifrələnə bilməz.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Şifrələ (bu verilən tipi üçün mümkün deyil)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Yalnız dəqiq uyğunluq</translation>
     </message>
@@ -55736,6 +55748,10 @@ həmin məktubdakı göstərişlərə əməl edin.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>təkrarlanan atribut identifikatoru</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Bu verilən tipinin dəyərləri şifrələnə bilməz. Sinif yadda saxlanılmadı.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

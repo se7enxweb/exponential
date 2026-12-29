@@ -681,6 +681,18 @@
         <translation>ሕብኣ</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>ሕብኣ ምስ ጠፍአ፡ ነዚ ዓይነት ዳታ ዳግማይ ክውላዕ ኣይከኣልን እዩ።</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>ዋጋታት ናይቲ ዓይነት ዳታ &lt;%datatype_name&gt; ክሕብኡ ኣይክእሉን እዮም።</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>ሕብኣ (ነዚ ዓይነት ዳታ ኣይከኣልን)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>ልክዕ ምስምማዕ ጥራይ</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ዝተደገመ መለለዪ ባህርይ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ዋጋታት ናይዚ ዓይነት ዳታ ክሕብኡ ኣይክእሉን እዮም። እቲ ክፍሊ ኣይተቐመጠን።</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -645,6 +645,18 @@
         <translation>Szyfruj</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Po wyłączeniu opcji Szyfruj nie można jej ponownie włączyć dla tego typu danych.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Wartości typu danych &lt;%datatype_name&gt; nie można zaszyfrować.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Szyfruj (niemożliwe dla tego typu danych)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Tylko dokładne dopasowanie</translation>
     </message>
@@ -48571,6 +48583,10 @@ ze wskazówkami zawartymi w tej wiadomości.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>zduplikowany identyfikator atrybutu</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Wartości tego typu danych nie można zaszyfrować. Klasa nie została zapisana.</translation>
     </message>
     <message>
         <source>Remove classes</source>

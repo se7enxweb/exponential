@@ -681,6 +681,18 @@
         <translation>Crioptaich</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Aon uair ’s gu bheil Crioptaich dheth, cha ghabh a chur air a-rithist airson an t-seòrsa dàta seo.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Cha ghabh luachan an t-seòrsa dàta &lt;%datatype_name&gt; a chrioptachadh.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Crioptaich (cha ghabh sin dèanamh leis an t-seòrsa dàta seo)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Co-fhreagairt cheart a-mhàin</translation>
     </message>
@@ -55736,6 +55748,10 @@ ur cunntas a ghnìomhachadh.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>aithnichear buaidh dùblaichte</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Cha ghabh luachan an t-seòrsa dàta seo a chrioptachadh. Cha deach an clas a shàbhaladh.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -681,6 +681,18 @@
         <translation>Encrypt am</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Once Encrypt am don off, you no fit on am again for dis datatype.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>You no fit encrypt di values of di &lt;%datatype_name&gt; datatype.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Encrypt am (e no dey possible for dis datatype)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Na only exact match</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>attribute identifier don repeat</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>You no fit encrypt di values of dis datatype. Dem no save di class.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

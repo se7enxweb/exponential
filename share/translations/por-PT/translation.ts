@@ -679,6 +679,18 @@
         <translation>Encriptar</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Depois de desativar Encriptar, não é possível voltar a ativá-lo para este tipo de dados.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Os valores do tipo de dados &lt;%datatype_name&gt; não podem ser encriptados.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Encriptar (não é possível para este tipo de dados)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Apenas correspondência exata</translation>
     </message>
@@ -55675,6 +55687,10 @@ a conta.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identificador de atributo duplicado</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Os valores deste tipo de dados não podem ser encriptados. A classe não foi guardada.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -681,6 +681,18 @@
         <translation>এনক্ৰিপ্ট কৰক</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>এবাৰ এনক্ৰিপ্ট বন্ধ কৰিলে এই ডাটাৰ প্ৰকাৰৰ বাবে পুনৰ আৰম্ভ কৰিব নোৱাৰি।</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ডাটাৰ প্ৰকাৰৰ মানবোৰ এনক্ৰিপ্ট কৰিব নোৱাৰি।</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>এনক্ৰিপ্ট কৰক (এই ডাটাৰ প্ৰকাৰৰ বাবে সম্ভৱ নহয়)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>কেৱল সঠিক মিল</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>বৈশিষ্ট্যৰ চিনাক্তকাৰী পুনৰাবৃত্তি হৈছে</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>এই ডাটাৰ প্ৰকাৰৰ মানবোৰ এনক্ৰিপ্ট কৰিব নোৱাৰি। শ্ৰেণীটো সঞ্চয় কৰা নহ&apos;ল।</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

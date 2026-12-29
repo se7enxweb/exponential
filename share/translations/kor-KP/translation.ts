@@ -681,6 +681,18 @@
         <translation>암호화</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>암호화를 끄면 이 자료형에서는 다시 켤수 없습니다.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; 자료형의 값은 암호화할수 없습니다.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>암호화 (이 자료형에는 할수 없음)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>정확히 일치하는것만</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>중복된 속성 식별자</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>이 자료형의 값은 암호화할수 없습니다. 클라스가 저장되지 않았습니다.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>
