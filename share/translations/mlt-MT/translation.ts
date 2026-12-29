@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Lingwi: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Lingwi oħra lil hinn minnhom jistgħu jiżdiedu mingħajr wieħed minn dawn il-postijiet; meta ma jkun hemm l-ebda post liberu, dan iseħħ waħdu.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Post</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Żidha mingħajr ma tuża wieħed minn %max post</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Il-kontenut, il-klassijiet, l-istati tal-oġġetti u t-tikketti jistgħu jiġu tradotti fiha bħal f'kull lingwa oħra, iżda qatt ma tkun il-lingwa ewlenija tagħhom. Dan ma jistax jinbidel aktar tard.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ma tneħħietx: oġġetti (%objects) u klassijiet (%classes) għad għandhom traduzzjoni fiha.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Postijiet li fadal minn %max; lingwi mingħajr post: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>qatt bħala lingwa ewlenija</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>mingħajr post</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ma tistax titneħħa: abbozzi, verżjonijiet qodma, stati tal-oġġetti, indirizzi jew tikketti għadhom jużawha.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Aktar minn %max lingwa</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Mixgħul</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Qed jinxtegħel</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Mitfi</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Mhux magħruf</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Il-lingwi jistgħu jiżdiedu mingħajr ma jużaw wieħed minn %max post. Il-kontenut jiġi tradott fihom u jintwera bihom bħal f'kull lingwa oħra, iżda ma jistgħux ikunu l-lingwa ewlenija ta' oġġett jew ta' klassi. Il-lingwi li għandhom post jibqgħu kif inhuma.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Il-Platform fuq din il-bażi tad-dejta għad għandu r-risposta l-qadima fil-cache tiegħu u sadanittant jirrifjuta li jsalva. Battal il-cache tiegħu fid-direttorju tiegħu, imbagħad ikkonferma dan hawn:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Dan ifixkel l-ixgħil:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>L-estensjonijiet u l-issettjar li jaqraw huma stess lil %max post jibqgħu jaħdmu u ma jarawx il-lingwi l-oħra. Dan il-kmand jelenkahom:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Jista' jintefa ladarba jitneħħew dawn il-lingwi: %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ixgħel</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Il-cache tal-Platform tbattal</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Itfi</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ma żdiedet l-ebda lingwa: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ma tneħħietx: abbozzi, verżjonijiet qodma, stati tal-oġġetti, indirizzi jew tikketti għadhom jużawha.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Il-lingwi lil hinn minn %max post huma mitfija.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Il-lingwi lil hinn minn %max post huma mixgħula.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Fadal pass wieħed: battal il-cache tal-Platform, imbagħad ikkonferma dan hawn taħt.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ma nbidel xejn: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kif jinkitbu d-dati, in-numri u l-flus f&apos;din il-lingwa, minn share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, mingħajr post</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ma tistax titneħħa: fiha m'hemm l-ebda kontenut ippubblikat u l-ebda klassi, iżda abbozzi, verżjonijiet qodma, stati tal-oġġetti, indirizzi jew tikketti għadhom jużawha. L-ewwel neħħi dawk it-traduzzjonijiet.</translation>
     </message>
 </context>
 <context>
@@ -58812,6 +58928,10 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Isem bil-lingwa %language_name: meħtieġ input</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: din il-lingwa ma tistax tkun il-lingwa ewlenija, agħżel oħra minflokha</translation>
     </message>
 </context>
 <context>

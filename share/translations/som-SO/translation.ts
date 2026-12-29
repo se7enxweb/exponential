@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count luqadood</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Luqadaha ka baxsan kuwaas waxaa lagu dari karaa iyada oo aan mid ka mid ah meelahan la siin; marka aanay meel bannaan jirin, taasi iskeed ayay u dhacdaa.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Meel</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ku dar iyada oo aan la siin mid ka mid ah %max meelood</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Nuxurka, fasallada, xaaladaha shayga iyo tagyada waa loo tarjumi karaa sida luqad kasta oo kale, laakiin weligeed ma noqoto luqaddooda ugu weyn. Tan hadhow lama beddeli karo.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) lagama saarin: %objects shay iyo %classes fasal weli waxay ku leeyihiin tarjumaad.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Meelaha ka haray %max; luqadaha aan meel lahayn: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>weligeed ma noqoto luqadda ugu weyn</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>aan meel lahayn</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Lama saari karo: qabyo, noocyo hore, xaaladaha shayga, cinwaanno ama tagyo ayaa weli isticmaalaya.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>In ka badan %max luqadood</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Waa la shiday</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Waa la shidayaa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Waa la damiyay</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Aan la aqoon</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Luqado waa lagu dari karaa iyada oo aan la siin mid ka mid ah %max meelood. Nuxurka waa loo tarjumaa waana lagu muujiyaa sida luqad kasta oo kale, laakiin ma noqon karaan luqadda ugu weyn ee shay ama fasal. Luqadaha meesha leh sidooda ayay ahaanayaan.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform-ka ku jira kaydkan xogta weli jawaabtii hore ayaa ugu jirta cache-kiisa, inta ka horraysana wuu diidayaa inuu wax kaydiyo. Ka nadiifi cache-kiisa tusihiisa, kaddib halkan ku xaqiiji:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Waxyaabahan ayaa shidista hor taagan:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Kordhinnada iyo dejinta iyagu akhriya %max meelood way sii shaqeeyaan mana arkaan luqadaha kale. Amarkan ayaa liis gareeya:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Waa la damin karaa marka %count luqadood oo kuwan ah la saaro.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Shid</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Cache-ka Platform waa la nadiifiyay</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Dami</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Luqad lagama darin: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) lama saarin: qabyo, noocyo hore, xaaladaha shayga, cinwaanno ama tagyo ayaa weli isticmaalaya.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Luqadaha ka baxsan %max meelood waa la damiyay.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Luqadaha ka baxsan %max meelood waa la shiday.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Hal tallaabo ayaa harsan: nadiifi cache-ka Platform, kaddib hoos ku xaqiiji.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Waxba lama beddelin: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Sida taariikhaha, tirooyinka iyo lacagta loogu qoro, laga soo qaaday share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Aqoonsi, aan meel lahayn</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name lama saari karo: nuxur la daabacay iyo fasal midna kuma jiro luqaddan, laakiin qabyo, noocyo hore, xaaladaha shayga, cinwaanno ama tagyo ayaa weli isticmaalaya. Marka hore ka saar tarjumaadahaas.</translation>
     </message>
 </context>
 <context>
@@ -58852,6 +58968,10 @@ Waxaad u baahan doontaa inaad beddesho fasalka Node-ka adigoo isticmaalaya shaqa
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Magaca %language_name: waa loo baahan yahay gelin</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: luqaddani ma noqon karto luqadda ugu weyn, u dooro mid kale</translation>
     </message>
 </context>
 <context>

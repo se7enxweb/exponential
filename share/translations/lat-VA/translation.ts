@@ -5589,6 +5589,22 @@
         <source>%count languages</source>
         <translation>Linguae: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ultra has aliae linguae addi possunt, quae nullum ex his locis occupant; cum nullus locus liber est, id sua sponte fit.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Locus</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Addere sine ullo ex %max locis</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Contenta, classes, status rerum et pittacia in hanc linguam sicut in quamlibet aliam verti possunt, sed numquam est lingua principalis eorum. Hoc postea mutari non potest.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5924,6 +5940,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) remota non est: res (%objects) et classes (%classes) adhuc translationem in ea habent.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Loci reliqui ex %max; linguae sine loco: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>numquam ut lingua principalis</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>sine loco</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Removeri non potest: adumbrationes, versiones veteres, status rerum, inscriptiones URL aut pittacia ea adhuc utuntur.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Plus quam %max linguae</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Activatum</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Activatur</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Inactivatum</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ignotum</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Linguae sine ullo ex %max locis addi possunt. Contenta in eas vertuntur et in eis ostenduntur sicut in qualibet alia lingua, sed lingua principalis rei aut classis esse non possunt. Linguae quae locum habent manent ut sunt.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Systema Platform quod hac basi datorum utitur responsum vetus adhuc in promptuario suo habet et interim servare recusat. Promptuarium eius in directorio eius purga, deinde hic id confirma:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Haec activationem impediunt:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Extensiones et optiones quae ipsae %max locos legunt operari pergunt nec alias linguas vident. Hoc mandatum eas enumerat:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Inactivari poterit cum hae linguae remotae erunt (%count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activare</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Promptuarium systematis Platform purgatum est</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Inactivare</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Nulla lingua addita est: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Lingua %name (%locale) remota non est: adumbrationes, versiones veteres, status rerum, inscriptiones URL aut pittacia ea adhuc utuntur.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Linguae ultra %max locos inactivatae sunt.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Linguae ultra %max locos activatae sunt.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Unus gradus restat: promptuarium systematis Platform purga, deinde id infra confirma.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nihil mutatum est: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6250,6 +6358,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Quomodo dies, numeri et pecunia in ea scribantur, ex share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, sine loco</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Lingua %name removeri non potest: nulla contenta publicata neque ulla classis ea utuntur, sed adumbrationes, versiones veteres, status rerum, inscriptiones URL aut pittacia ea adhuc utuntur. Primum has translationes remove.</translation>
     </message>
 </context>
 <context>
@@ -58815,6 +58931,10 @@ Classem nodi functione permutandi mutare debebis.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Nomen in lingua %language_name: inserendum est</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: haec lingua principalis esse non potest, aliam ad hoc elige</translation>
     </message>
 </context>
 <context>

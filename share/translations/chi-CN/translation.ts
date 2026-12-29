@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count 种语言</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>超出部分的语言可以不占用这些名额而添加；没有空余名额时会自动如此处理。</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>名额</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>添加时不占用 %max 个名额</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>内容、类、对象状态和标签可以像翻译成其他语言一样翻译成此语言，但它永远不会是它们的主语言。此设置以后无法更改。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>未移除 %name (%locale)：仍有 %objects 个对象和 %classes 个类含有该语言的翻译。</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>剩余名额（共 %max 个）；%extra 种语言没有名额</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>永不作为主语言</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>无名额</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>无法移除：草稿、旧版本、对象状态、网址或标签仍在使用它。</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>超过 %max 种语言</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>已开启</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>正在开启</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>已关闭</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>添加语言时可以不占用 %max 个名额。内容可以像其他语言一样翻译成这些语言并以这些语言显示，但它们不能作为对象或类的主语言。有名额的语言保持不变。</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>此数据库上的 Platform 缓存中仍是旧的结果，在此期间它会拒绝保存。请在其目录中清除其缓存，然后在此处确认：</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>以下情况妨碍开启：</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>自行读取 %max 个名额的扩展和设置会继续工作，但看不到其他语言。此命令可列出它们：</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>移除这 %count 种语言后即可关闭。</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>开启</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform 的缓存已清除</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>未添加语言：%reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>未移除 %name (%locale)：草稿、旧版本、对象状态、网址或标签仍在使用它。</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>超出 %max 个名额的语言功能已关闭。</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>超出 %max 个名额的语言功能已开启。</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>还差一步：请清除 Platform 的缓存，然后在下方确认。</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>未更改任何内容：%reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>日期、数字和货币在该语言中的书写方式，取自 share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>无名额，ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>无法移除 %name：没有已发布的内容或类使用它，但草稿、旧版本、对象状态、网址或标签仍在使用它。请先移除这些翻译。</translation>
     </message>
 </context>
 <context>
@@ -58852,6 +58968,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name 中的名称：必须输入</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name：此语言不能作为主语言，请为其选择另一种语言</translation>
     </message>
 </context>
 <context>

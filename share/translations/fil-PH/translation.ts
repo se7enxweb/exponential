@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count wika</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Maaaring idagdag ang mga wikang lampas dito nang walang isa sa mga puwang na ito; kapag wala nang bakanteng puwang, kusa itong nangyayari.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Puwang</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Idagdag ito nang walang isa sa %max puwang</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Maaaring isalin sa wikang ito ang nilalaman, mga class, mga estado ng object at mga tag tulad ng sa iba pang wika, ngunit hindi ito kailanman magiging pangunahing wika ng mga ito. Hindi na ito mababago sa ibang pagkakataon.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Hindi naalis ang %name (%locale): may salin pa rito ang %objects object at %classes class.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Mga natitirang puwang sa %max; %extra wika ang walang puwang</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>hindi kailanman bilang pangunahing wika</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>walang puwang</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Hindi maaalis: ginagamit pa ito ng mga draft, lumang bersyon, estado ng object, address o tag.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Higit sa %max wika</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Naka-on</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ino-on</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Naka-off</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Hindi alam</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Maaaring magdagdag ng mga wika nang walang isa sa %max puwang. Isinasalin sa mga ito at ipinapakita sa mga ito ang nilalaman tulad ng sa iba pang wika, ngunit hindi maaaring maging pangunahing wika ng isang object o class ang mga ito. Walang magbabago sa mga wikang may puwang.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Nasa cache pa ng Platform sa database na ito ang lumang sagot at tumatanggi muna itong mag-save. I-clear ang cache nito sa direktoryo nito, pagkatapos ay kumpirmahin ito rito:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ito ang mga humahadlang sa pag-on:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Patuloy na gagana ang mga extension at setting na sila mismo ang bumabasa sa %max puwang, at hindi nila nakikita ang iba pang wika. Inililista ang mga ito ng command na ito:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Maaari itong i-off kapag naalis na ang %count wikang ito.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>I-on</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Na-clear na ang cache ng Platform</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>I-off</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Walang naidagdag na wika: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Hindi inalis ang %name (%locale): ginagamit pa ito ng mga draft, lumang bersyon, estado ng object, address o tag.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Naka-off na ang mga wikang lampas sa %max puwang.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Naka-on na ang mga wikang lampas sa %max puwang.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Isang hakbang na lang: i-clear ang cache ng Platform, pagkatapos ay kumpirmahin ito sa ibaba.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Walang binago: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kung paano isinusulat dito ang mga petsa, numero at pera, mula sa share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, walang puwang</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Hindi maaalis ang %name: walang na-publish na nilalaman at walang class sa wikang ito, ngunit ginagamit pa ito ng mga draft, lumang bersyon, estado ng object, address o tag. Alisin muna ang mga saling iyon.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Pangalan sa %language_name: kailangan ng input</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: hindi maaaring maging pangunahing wika ang wikang ito, pumili ng iba para dito</translation>
     </message>
 </context>
 <context>

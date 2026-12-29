@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count lengas</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Se pòdon apondre mai de lengas qu'ocupan pas cap d'aquestas plaças; quand n'i a pas cap de liura, aquò se fa automaticament.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Plaça</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>L'apondre sens ocupar una de las %max plaças</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Lo contengut, las classas, los estats d'objècte e las etiquetas se pòdon traduire dins aquesta lenga coma dins tota autra, mas es pas jamai lor lenga principala. Aquò se pòt pas modificar mai tard.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) es pas estada levada : %objects objèctes e %classes classas an encara una traduccion dins aquesta lenga.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Plaças liuras sus %max; %extra lengas n'an pas cap</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>pas jamai coma lenga principala</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>sens plaça</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Se pòt pas levar: de borrolhons, de versions ancianas, d'estats d'objècte, d'adreças URL o d'etiquetas l'utilizan encara.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Mai de %max lengas</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Activacion en cors</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Desactivat</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconegut</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Se pòdon apondre de lengas sens ocupar una de las %max plaças. Lo contengut i es traduch e afichat coma dins tota autra lenga, mas pòdon pas èsser la lenga principala d'un objècte o d'una classa. Las lengas qu'an una plaça demòran coma son.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>La Platform qu'utiliza aquesta basa de donadas a encara la responsa anciana dins son escondedor e refusa d'enregistrar del temps. Voidatz son escondedor dins son repertòri, puèi confirmatz-o aicí:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Aquò empacha l'activacion:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Las extensions e los paramètres que legisson eles meteisses las %max plaças contunhan de foncionar e veson pas las autras lengas. Aquesta comanda ne dona la lista:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Se poirà desactivar quand aquestas %count lengas seràn levadas.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>L'escondedor de la Platform es voidat</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Desactivar</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Cap de lenga es pas estada aponduda: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>La lenga %name (%locale) es pas estada levada: de borrolhons, de versions ancianas, d'estats d'objècte, d'adreças URL o d'etiquetas l'utilizan encara.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Las lengas al delà de las %max plaças son desactivadas.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Las lengas al delà de las %max plaças son activadas.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Demòra una etapa: voidatz l'escondedor de la Platform, puèi confirmatz-o çai-jos.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Res es pas estat modificat: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Cossí las datas, los nombres e las sòmas d'argent s'i escrivon, d'aprèp share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, sens plaça</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>La lenga %name se pòt pas levar: cap de contengut publicat ni cap de classa l'utiliza pas, mas de borrolhons, de versions ancianas, d'estats d'objècte, d'adreças URL o d'etiquetas l'utilizan encara. Levatz d'en primièr aquelas traduccions.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Nom en %language_name: picada obligatòria</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: aquesta lenga pòt pas èsser la lenga principala, causissètz-ne una autra per aquò</translation>
     </message>
 </context>
 <context>

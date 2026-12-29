@@ -5589,6 +5589,22 @@
         <source>%count languages</source>
         <translation>%count Hol</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Daqmeyvam lo'be'bogh latlh Holmey chellaH vay'; pagh Daq chIm tu'lu'chugh, nIteb qaS wanI'vam.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Daq</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>yIchel, 'ach %max Daq wa' yInobQo'</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>latlh Holmey rur Holvam: HolvamDaq De', buvmey, Doch Dotlhmey, permey je mughlaH vay', 'ach not Hol'a' moj Holvam. not wIvvam choHlaH vay'.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5924,6 +5940,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) teqlu&apos;be&apos;: DaH Holvetlh mughghach ghaj %objects Doch %classes buv je.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Daqmey chIm (Hoch: %max); Daq Hutlh %extra Hol</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>not Hol'a' moj</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>Daq Hutlh</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>teqlaHbe' vay': Holvam lulo'taH nabmey, chovnatlhmey ngo', Doch Dotlhmey, URL pongmey, permey joq.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max Hol, latlh Holmey je</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>chu'lu'ta'</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>chu'lu'taH</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>chu'Ha'lu'ta'</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Sovlu'be'</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max Daq Hutlhbogh Holmey chellaH vay'. latlh Holmey rur: HolmeyvamDaq De' mughlu' 'ej 'anglu', 'ach Doch Hol'a' buv Hol'a' joq mojlaHbe' bIH. Daq ghajbogh Holmey choHbe'lu'.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>De' ngo' ngaStaH De' pa'vam lo'bogh Platform De' polwI', 'ej DaH De' polQo' Platform. ghItlh pa'DajDaq De' polwI'Daj yIchImmoH, ghIq naDev yI'ol:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>chu'meH mIw lubot Dochmeyvam:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>QaptaH %max Daq laDbogh chelwI'mey DuHmey je, 'ach latlh Holmey luleghbe'. tetlhchaj 'ang ra'ghachvam:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>%count Holvam teqlu'pu'DI', chu'Ha'laH vay'.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>yIchu'</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform De' polwI' chImmoHlu'ta'</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>yIchu'Ha'</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>pagh Hol chellu': %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) teqlu'be': Holvam lulo'taH nabmey, chovnatlhmey ngo', Doch Dotlhmey, URL pongmey, permey joq.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max Daq Hutlhbogh Holmey chu'Ha'lu'ta'.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max Daq Hutlhbogh Holmey chu'lu'ta'.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>wa' mIw 'ay' ratlh: Platform De' polwI' yIchImmoH, ghIq bIngDaq yI'ol.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>pagh choHlu': %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6250,6 +6358,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>HolvetlhDaq chay&apos; ghItlhlu&apos; jajmey, mI&apos;mey, Huch je; share/locale ghItlh pa&apos;vo&apos;</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, Daq Hutlh</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name teqlaHbe' vay': HolvamDaq pagh De' 'anglu'ta'bogh tu'lu' 'ej pagh buv tu'lu', 'ach Holvam lulo'taH nabmey, chovnatlhmey ngo', Doch Dotlhmey, URL pongmey, permey joq. wa'DIch mughghachmeyvetlh tIteq.</translation>
     </message>
 </context>
 <context>
@@ -58815,6 +58931,10 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name Hol pong: poQlu&apos;</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: Hol'a' mojlaHbe' Holvam, latlh yIwIv</translation>
     </message>
 </context>
 <context>

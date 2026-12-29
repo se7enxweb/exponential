@@ -5564,6 +5564,22 @@
         <source>%count languages</source>
         <translation>Jazyky: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Jazyky nad tento počet lze přidat bez takového místa; když žádné není volné, děje se to automaticky.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Místo</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Přidat bez jednoho z %max míst</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Obsah, třídy, stavy objektů a štítky lze do tohoto jazyka překládat jako do každého jiného, ale nikdy není jejich hlavním jazykem. Později to nelze změnit.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5903,6 +5919,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) nebyl odstraněn: překlad v něm stále mají objekty (%objects) a třídy (%classes).</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Volná místa z %max; jazyky bez místa: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nikdy jako hlavní jazyk</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>bez místa</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nelze odstranit: stále ho používají koncepty, staré verze, stavy objektů, adresy nebo štítky.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Více než %max jazyků</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Zapnuto</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Zapíná se</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Vypnuto</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Neznámé</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Jazyky lze přidávat bez jednoho z %max míst. Obsah se do nich překládá a zobrazuje se v nich jako v každém jiném jazyce, ale nemohou být hlavním jazykem objektu ani třídy. Jazyky s místem zůstávají beze změny.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform v této databázi má ve své mezipaměti ještě starou odpověď a zatím odmítá ukládat. Vymažte její mezipaměť v jejím adresáři a potom to zde potvrďte:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Zapnutí brání:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Rozšíření a nastavení, která sama čtou %max míst, fungují dál a ostatní jazyky nevidí. Jejich seznam vypíše tento příkaz:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Vypnout to bude možné po odstranění těchto jazyků (%count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Zapnout</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Mezipaměť Platform je vymazána</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Vypnout</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Žádný jazyk nebyl přidán: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Jazyk %name (%locale) nebyl odstraněn: stále ho používají koncepty, staré verze, stavy objektů, adresy nebo štítky.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Jazyky nad rámec %max míst jsou vypnuty.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Jazyky nad rámec %max míst jsou zapnuty.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Zbývá jeden krok: vymažte mezipaměť Platform a potom to níže potvrďte.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nic nebylo změněno: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6229,6 +6337,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Jak se v něm zapisují data, čísla a peníze, ze share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, bez místa</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Jazyk %name nelze odstranit: není v něm žádný publikovaný obsah ani žádná třída, ale stále ho používají koncepty, staré verze, stavy objektů, adresy nebo štítky. Nejprve odstraňte tyto překlady.</translation>
     </message>
 </context>
 <context>
@@ -51757,6 +51873,10 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Název v jazyce %language_name: povinný údaj</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: tento jazyk nemůže být hlavním jazykem, vyberte pro to jiný</translation>
     </message>
 </context>
 <context>

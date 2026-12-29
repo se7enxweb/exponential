@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ភាសា</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ភាសាលើសពីនេះអាចត្រូវបានបន្ថែមដោយមិនប្រើកន្លែងណាមួយក្នុងចំណោមកន្លែងទាំងនេះ។ នៅពេលគ្មានកន្លែងទំនេរ វាកើតឡើងដោយស្វ័យប្រវត្តិ។</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>កន្លែង</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>បន្ថែមវាដោយមិនប្រើកន្លែងណាមួយក្នុងចំណោម %max កន្លែង</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>មាតិកា ថ្នាក់ ស្ថានភាពវត្ថុ និងស្លាក អាចបកប្រែជាភាសានេះបានដូចភាសាផ្សេងទៀតដែរ ប៉ុន្តែវាមិនដែលជាភាសាចម្បងរបស់ពួកវាទេ។ ចំណុចនេះមិនអាចផ្លាស់ប្តូរនៅពេលក្រោយបានទេ។</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) មិនត្រូវបានដកចេញទេ: %objects វត្ថុ និង %classes ថ្នាក់នៅតែមានការបកប្រែក្នុងវា។</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>កន្លែងនៅសល់ក្នុងចំណោម %max កន្លែង; ភាសា %extra គ្មានកន្លែងទេ</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>មិនដែលជាភាសាចម្បង</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>គ្មានកន្លែង</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>មិនអាចដកចេញបានទេ: សេចក្តីព្រាង កំណែចាស់ ស្ថានភាពវត្ថុ អាសយដ្ឋាន ឬស្លាក នៅតែប្រើវា។</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>ច្រើនជាង %max ភាសា</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>បានបើក</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>កំពុងបើក</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>បានបិទ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>មិនស្គាល់</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ភាសាអាចត្រូវបានបន្ថែមដោយមិនប្រើកន្លែងណាមួយក្នុងចំណោម %max កន្លែង។ មាតិកាត្រូវបានបកប្រែ និងបង្ហាញជាភាសាទាំងនោះដូចភាសាផ្សេងទៀតដែរ ប៉ុន្តែភាសាទាំងនោះមិនអាចជាភាសាចម្បងរបស់វត្ថុ ឬថ្នាក់បានទេ។ ភាសាដែលមានកន្លែងនៅដដែល។</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform នៅលើមូលដ្ឋានទិន្នន័យនេះនៅមានចម្លើយចាស់ក្នុងឃ្លាំងសម្ងាត់របស់វា ហើយបដិសេធការរក្សាទុកក្នុងពេលនេះ។ សូមសម្អាតឃ្លាំងសម្ងាត់របស់វានៅក្នុងថតរបស់វា បន្ទាប់មកបញ្ជាក់នៅទីនេះ:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ចំណុចខាងក្រោមរារាំងការបើក:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>ផ្នែកបន្ថែម និងការកំណត់ដែលអានកន្លែងទាំង %max ដោយខ្លួនឯង នៅតែដំណើរការ ហើយមើលមិនឃើញភាសាផ្សេងទៀតទេ។ ពាក្យបញ្ជានេះរាយពួកវា:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>វាអាចបិទបាន នៅពេលភាសាទាំង %count នេះត្រូវបានដកចេញ។</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>បើក</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>ឃ្លាំងសម្ងាត់របស់ Platform ត្រូវបានសម្អាតហើយ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>បិទ</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>គ្មានភាសាណាត្រូវបានបន្ថែមទេ: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) មិនត្រូវបានដកចេញទេ: សេចក្តីព្រាង កំណែចាស់ ស្ថានភាពវត្ថុ អាសយដ្ឋាន ឬស្លាក នៅតែប្រើវា។</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>ភាសាលើសពី %max កន្លែងត្រូវបានបិទ។</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>ភាសាលើសពី %max កន្លែងត្រូវបានបើក។</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>នៅសល់ជំហានមួយ: សម្អាតឃ្លាំងសម្ងាត់របស់ Platform បន្ទាប់មកបញ្ជាក់នៅខាងក្រោម។</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>គ្មានអ្វីត្រូវបានផ្លាស់ប្តូរទេ: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>របៀបសរសេរកាលបរិច្ឆេទ លេខ និងលុយក្នុងភាសានេះ ពី share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID គ្មានកន្លែង</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name មិនអាចដកចេញបានទេ: គ្មានមាតិកាដែលបានបោះពុម្ពផ្សាយ និងគ្មានថ្នាក់ណាជាភាសានេះទេ ប៉ុន្តែសេចក្តីព្រាង កំណែចាស់ ស្ថានភាពវត្ថុ អាសយដ្ឋាន ឬស្លាក នៅតែប្រើវា។ សូមដកការបកប្រែទាំងនោះចេញជាមុនសិន។</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>ឈ្មោះក្នុង %language_name: ត្រូវការការបញ្ចូល</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ភាសានេះមិនអាចជាភាសាចម្បងបានទេ សូមជ្រើសរើសភាសាផ្សេងជាភាសាចម្បង</translation>
     </message>
 </context>
 <context>

@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count زبان</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>زبان‌های بیشتر از آن را می‌توان بدون یکی از این جاها اضافه کرد؛ وقتی هیچ جایی آزاد نباشد، این کار خودبه‌خود انجام می‌شود.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>جا</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>افزودن آن بدون یکی از %max جا</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>محتوا، کلاس‌ها، وضعیت‌های شیء و برچسب‌ها را می‌توان مانند هر زبان دیگری به آن ترجمه کرد، اما هرگز زبان اصلی آن‌ها نیست. این را بعداً نمی‌توان تغییر داد.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) برداشته نشد: %objects شیء و %classes کلاس هنوز ترجمه‌ای به این زبان دارند.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>جاهای باقی‌مانده از %max؛ %extra زبان جا ندارند</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>هرگز به‌عنوان زبان اصلی</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>بدون جا</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>قابل برداشتن نیست: پیش‌نویس‌ها، نسخه‌های قدیمی، وضعیت‌های شیء، نشانی‌ها یا برچسب‌ها هنوز از آن استفاده می‌کنند.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>بیش از %max زبان</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>روشن</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>در حال روشن شدن</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>خاموش</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نامشخص</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>زبان‌ها را می‌توان بدون یکی از %max جا اضافه کرد. محتوا مانند هر زبان دیگری به آن‌ها ترجمه و به آن‌ها نمایش داده می‌شود، اما نمی‌توانند زبان اصلی یک شیء یا کلاس باشند. زبان‌هایی که جا دارند همان‌گونه که هستند می‌مانند.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>نرم‌افزار Platform روی این پایگاه داده هنوز پاسخ قدیمی را در حافظهٔ پنهان خود دارد و در این مدت از ذخیره کردن خودداری می‌کند. حافظهٔ پنهان آن را در دایرکتوری آن پاک کنید، سپس در اینجا تأیید کنید:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>این موارد مانع روشن کردن هستند:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>افزونه‌ها و تنظیماتی که خودشان %max جا را می‌خوانند به کار خود ادامه می‌دهند و زبان‌های دیگر را نمی‌بینند. این دستور آن‌ها را فهرست می‌کند:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>پس از برداشتن این %count زبان می‌توان آن را خاموش کرد.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>روشن کردن</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>حافظهٔ پنهان Platform پاک شده است</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>خاموش کردن</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>هیچ زبانی اضافه نشد: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) برداشته نشد: پیش‌نویس‌ها، نسخه‌های قدیمی، وضعیت‌های شیء، نشانی‌ها یا برچسب‌ها هنوز از آن استفاده می‌کنند.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>زبان‌های بیشتر از %max جا خاموش شده‌اند.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>زبان‌های بیشتر از %max جا روشن شده‌اند.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>یک مرحله باقی مانده است: حافظهٔ پنهان Platform را پاک کنید، سپس در زیر تأیید کنید.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>هیچ چیز تغییر نکرد: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>نحوهٔ نوشتن تاریخ‌ها، اعداد و مبالغ پولی به این زبان، از share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>شناسه، بدون جا</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name قابل برداشتن نیست: هیچ محتوای منتشرشده و هیچ کلاسی به این زبان نیست، اما پیش‌نویس‌ها، نسخه‌های قدیمی، وضعیت‌های شیء، نشانی‌ها یا برچسب‌ها هنوز از آن استفاده می‌کنند. ابتدا آن ترجمه‌ها را بردارید.</translation>
     </message>
 </context>
 <context>
@@ -58852,6 +58968,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>نام به زبان %language_name: ورود مقدار الزامی است</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: این زبان نمی‌تواند زبان اصلی باشد، زبان دیگری برای آن انتخاب کنید</translation>
     </message>
 </context>
 <context>

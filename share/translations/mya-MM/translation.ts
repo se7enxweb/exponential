@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>ဘာသာစကား %count ခု</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ဤထက်ပိုသော ဘာသာစကားများကို ဤနေရာများထဲမှ တစ်ခုမျှ မယူဘဲ ထည့်နိုင်သည်၊ နေရာလွတ် မရှိလျှင် ထိုသို့ အလိုအလျောက် ဖြစ်သည်။</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>နေရာ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>နေရာ %max ခုထဲမှ တစ်ခုမျှ မယူဘဲ ထည့်ရန်</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>အကြောင်းအရာ၊ အတန်းအစားများ၊ အရာဝတ္ထု အခြေအနေများနှင့် တဂ်များကို အခြားဘာသာစကားများကဲ့သို့ ဤဘာသာစကားသို့ ဘာသာပြန်နိုင်သော်လည်း ၎င်းသည် မည်သည့်အခါမျှ အဓိကဘာသာစကား မဖြစ်ပါ။ ဤအချက်ကို နောက်ပိုင်းတွင် ပြောင်း၍ မရပါ။</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ကို မဖယ်ရှားခဲ့ပါ - အရာဝတ္ထု %objects ခုနှင့် အတန်းအစား %classes ခုတွင် ၎င်းဖြင့် ဘာသာပြန်ချက် ရှိနေသေးသည်။</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>နေရာ %max ခုအနက် ကျန်သောနေရာများ၊ ဘာသာစကား %extra ခုတွင် နေရာမရှိပါ</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>မည်သည့်အခါမျှ အဓိကဘာသာစကားအဖြစ် မသုံးပါ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>နေရာမရှိ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ဖယ်ရှား၍ မရပါ: မူကြမ်းများ၊ ဗားရှင်းဟောင်းများ၊ အရာဝတ္ထု အခြေအနေများ၊ လိပ်စာများ သို့မဟုတ် တဂ်များက ၎င်းကို အသုံးပြုနေဆဲ ဖြစ်သည်။</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>ဘာသာစကား %max ခုထက် ပိုသည်</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ဖွင့်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ဖွင့်နေသည်</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ပိတ်ထားသည်</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>မသိ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>နေရာ %max ခုထဲမှ တစ်ခုမျှ မယူဘဲ ဘာသာစကားများကို ထည့်နိုင်သည်။ အကြောင်းအရာကို အခြားဘာသာစကားများကဲ့သို့ ၎င်းတို့သို့ ဘာသာပြန်ပြီး ၎င်းတို့ဖြင့် ပြသသော်လည်း ၎င်းတို့သည် အရာဝတ္ထု သို့မဟုတ် အတန်းအစား၏ အဓိကဘာသာစကား မဖြစ်နိုင်ပါ။ နေရာရှိသော ဘာသာစကားများသည် ယခင်အတိုင်း ရှိနေမည်။</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>ဤဒေတာဘေ့စ်ပေါ်ရှိ Platform သည် ၎င်း၏ ကက်ရှ်တွင် အဖြေဟောင်း ရှိနေသေးပြီး ယခုအတောအတွင်း သိမ်းဆည်းခြင်းကို ငြင်းပယ်သည်။ ၎င်း၏ လမ်းကြောင်းတွဲတွင် ၎င်း၏ ကက်ရှ်ကို ရှင်းပါ၊ ထို့နောက် ဤနေရာတွင် အတည်ပြုပါ:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>အောက်ပါတို့သည် ဖွင့်ခြင်းကို တားဆီးနေသည်:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>နေရာ %max ခုကို ကိုယ်တိုင် ဖတ်သော တိုးချဲ့မှုများနှင့် ဆက်တင်များသည် ဆက်လက် အလုပ်လုပ်ပြီး အခြားဘာသာစကားများကို မမြင်ပါ။ ဤအမိန့်သည် ၎င်းတို့ကို စာရင်းပြုစုပေးသည်:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ဤဘာသာစကား %count ခုကို ဖယ်ရှားပြီးလျှင် ပိတ်နိုင်သည်။</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ဖွင့်ရန်</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform ၏ ကက်ရှ်ကို ရှင်းလင်းပြီးပါပြီ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ပိတ်ရန်</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ဘာသာစကား မထည့်ခဲ့ပါ: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ကို မဖယ်ရှားခဲ့ပါ: မူကြမ်းများ၊ ဗားရှင်းဟောင်းများ၊ အရာဝတ္ထု အခြေအနေများ၊ လိပ်စာများ သို့မဟုတ် တဂ်များက ၎င်းကို အသုံးပြုနေဆဲ ဖြစ်သည်။</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>နေရာ %max ခုထက် ပိုသော ဘာသာစကားများကို ပိတ်ထားသည်။</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>နေရာ %max ခုထက် ပိုသော ဘာသာစကားများကို ဖွင့်ထားသည်။</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>တစ်ဆင့်သာ ကျန်သည်: Platform ၏ ကက်ရှ်ကို ရှင်းပါ၊ ထို့နောက် အောက်တွင် အတည်ပြုပါ။</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ဘာမျှ မပြောင်းခဲ့ပါ: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>၎င်းတွင် ရက်စွဲများ၊ နံပါတ်များနှင့် ငွေကြေးကို မည်သို့ ရေးသည်၊ share/locale မှ</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID၊ နေရာမရှိ</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ကို ဖယ်ရှား၍ မရပါ: ဤဘာသာစကားဖြင့် ထုတ်ဝေပြီး အကြောင်းအရာနှင့် အတန်းအစား မရှိသော်လည်း မူကြမ်းများ၊ ဗားရှင်းဟောင်းများ၊ အရာဝတ္ထု အခြေအနေများ၊ လိပ်စာများ သို့မဟုတ် တဂ်များက ၎င်းကို အသုံးပြုနေဆဲ ဖြစ်သည်။ ထိုဘာသာပြန်ချက်များကို အရင်ဖယ်ရှားပါ။</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name ရှိ အမည်: ထည့်သွင်းမှု လိုအပ်သည်</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ဤဘာသာစကားသည် အဓိကဘာသာစကား မဖြစ်နိုင်ပါ၊ အခြားဘာသာစကားတစ်ခုကို ရွေးပါ</translation>
     </message>
 </context>
 <context>

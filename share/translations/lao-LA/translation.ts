@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ພາສາ</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ສາມາດເພີ່ມພາສາທີ່ເກີນຈາກນີ້ໄດ້ໂດຍບໍ່ໃຊ້ບ່ອນເຫຼົ່ານີ້; ເມື່ອບໍ່ມີບ່ອນຫວ່າງ, ສິ່ງນີ້ຈະເກີດຂຶ້ນໂດຍອັດຕະໂນມັດ.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ບ່ອນ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ເພີ່ມໂດຍບໍ່ໃຊ້ບ່ອນໃດໃນ %max ບ່ອນ</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ເນື້ອຫາ, ຄລາສ, ສະພາວະອອບເຈັກ ແລະ ແທັກສາມາດແປເປັນພາສານີ້ໄດ້ຄືກັບພາສາອື່ນ, ແຕ່ພາສານີ້ຈະບໍ່ເປັນພາສາຫຼັກຂອງພວກມັນ. ບໍ່ສາມາດປ່ຽນແປງສິ່ງນີ້ໃນພາຍຫຼັງໄດ້.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ບໍ່ໄດ້ຖືກເອົາອອກ: %objects ອອບເຈັກ ແລະ %classes ຄລາສຍັງມີການແປໃນພາສານີ້.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>ບ່ອນທີ່ຍັງເຫຼືອຈາກ %max ບ່ອນ; %extra ພາສາບໍ່ມີບ່ອນ</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ບໍ່ໃຊ້ເປັນພາສາຫຼັກ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ບໍ່ມີບ່ອນ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ບໍ່ສາມາດເອົາອອກໄດ້: ສະບັບຮ່າງ, ເວີຊັນເກົ່າ, ສະພາວະອອບເຈັກ, ທີ່ຢູ່ ຫຼື ແທັກຍັງໃຊ້ພາສານີ້ຢູ່.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>ຫຼາຍກວ່າ %max ພາສາ</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ເປີດແລ້ວ</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ກຳລັງເປີດ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ປິດແລ້ວ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ບໍ່ຮູ້ຈັກ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ສາມາດເພີ່ມພາສາໄດ້ໂດຍບໍ່ໃຊ້ບ່ອນໃດໃນ %max ບ່ອນ. ເນື້ອຫາຈະແປເປັນພາສາເຫຼົ່ານີ້ ແລະ ສະແດງໃນພາສາເຫຼົ່ານີ້ຄືກັບພາສາອື່ນ, ແຕ່ພາສາເຫຼົ່ານີ້ບໍ່ສາມາດເປັນພາສາຫຼັກຂອງອອບເຈັກ ຫຼື ຄລາສໄດ້. ພາສາທີ່ມີບ່ອນຍັງຄົງເປັນຄືເກົ່າ.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform ໃນຖານຂໍ້ມູນນີ້ຍັງມີຄຳຕອບເກົ່າຢູ່ໃນແຄຊ ແລະ ປະຕິເສດການບັນທຶກໃນລະຫວ່າງນີ້. ກະລຸນາລ້າງແຄຊຂອງ Platform ໃນໄດເຣັກທໍຣີຂອງມັນ, ແລ້ວຢືນຢັນຢູ່ທີ່ນີ້:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ສິ່ງຕໍ່ໄປນີ້ເຮັດໃຫ້ຍັງບໍ່ສາມາດເປີດໄດ້:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>ສ່ວນຂະຫຍາຍ ແລະ ການຕັ້ງຄ່າທີ່ອ່ານ %max ບ່ອນນັ້ນເອງຍັງເຮັດວຽກຕໍ່ໄປ ແລະ ບໍ່ເຫັນພາສາອື່ນ. ຄຳສັ່ງນີ້ສະແດງລາຍການຂອງພວກມັນ:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ສາມາດປິດໄດ້ເມື່ອເອົາ %count ພາສານີ້ອອກແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ເປີດ</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>ແຄຊຂອງ Platform ຖືກລ້າງແລ້ວ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ປິດ</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ບໍ່ມີພາສາໃດຖືກເພີ່ມ: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ບໍ່ໄດ້ຖືກເອົາອອກ: ສະບັບຮ່າງ, ເວີຊັນເກົ່າ, ສະພາວະອອບເຈັກ, ທີ່ຢູ່ ຫຼື ແທັກຍັງໃຊ້ພາສານີ້ຢູ່.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>ພາສາທີ່ເກີນ %max ບ່ອນຖືກປິດແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>ພາສາທີ່ເກີນ %max ບ່ອນຖືກເປີດແລ້ວ.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>ຍັງເຫຼືອອີກໜຶ່ງຂັ້ນຕອນ: ລ້າງແຄຊຂອງ Platform, ແລ້ວຢືນຢັນຂ້າງລຸ່ມ.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ບໍ່ມີຫຍັງຖືກປ່ຽນແປງ: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>ວິທີຂຽນວັນທີ, ຕົວເລກ ແລະ ເງິນໃນພາສານີ້ ຈາກ share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ບໍ່ມີບ່ອນ</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ບໍ່ສາມາດເອົາອອກໄດ້: ບໍ່ມີເນື້ອຫາທີ່ເຜີຍແຜ່ແລ້ວ ແລະ ບໍ່ມີຄລາສໃນພາສານີ້, ແຕ່ສະບັບຮ່າງ, ເວີຊັນເກົ່າ, ສະພາວະອອບເຈັກ, ທີ່ຢູ່ ຫຼື ແທັກຍັງໃຊ້ພາສານີ້ຢູ່. ກະລຸນາເອົາຄຳແປເຫຼົ່ານັ້ນອອກກ່ອນ.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>ຊື່ໃນ %language_name: ຈຳເປັນຕ້ອງປ້ອນ</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ພາສານີ້ບໍ່ສາມາດເປັນພາສາຫຼັກໄດ້, ກະລຸນາເລືອກພາສາອື່ນເປັນພາສາຫຼັກ</translation>
     </message>
 </context>
 <context>

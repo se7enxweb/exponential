@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count भाशां</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>इंʼदे कोला बद्ध भाशां ऐसे कुसै थाह्र दे बगैर जोड़ियां जाई सकदियां न; जिसलै कोई थाह्र खाली नेईं होंदा, तां एह् अपने आप होंदा ऐ।</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>थाह्र</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>इसी %max थाह्रें चा कुसै दे बगैर जोड़ो</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>सामग्री, क्लासें, ऑब्जेक्ट हालतें ते टैगें दा अनुवाद इस च कुसै बी होर भाशा आंगर कीता जाई सकदा ऐ, पर एह् कदें बी उंʼदी मुक्खी भाशा नेईं होंदी। इसी बाद च बदलेआ नेईं जाई सकदा।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) नेईं कड्ढी गेई: %objects ऑब्जेक्टें ते %classes क्लासें दा हून बी इस च अनुवाद ऐ।</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max चा बाकी थाह्र; %extra भाशाएं कोल कोई थाह्र नेईं</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>मुक्खी भाशा दे रूप च कदें नेईं</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>बगैर थाह्र दे</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>कड्ढी नेईं जाई सकदी: मसौदे, पराने संस्करण, ऑब्जेक्ट हालतां, पते जां टैग अजें बी इसी इस्तेमाल करदे न।</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max थमां बद्ध भाशां</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>चालू कीता गेआ</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>चालू कीता जा करदा ऐ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>बंद कीता गेआ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>अनजान</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>भाशां %max थाह्रें चा कुसै दे बगैर जोड़ियां जाई सकदियां न। सामग्री दा उंʼदे च अनुवाद कुसै बी होर भाशा आंगर होंदा ऐ ते उʼआं गै दस्सी जंदी ऐ, पर ओह् कुसै ऑब्जेक्ट जां क्लास दी मुक्खी भाशा नेईं होई सकदियां। थाह्र आह्लियां भाशां जिʼयां न उʼआं गै रौंह्दियां न।</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>इस डेटाबेस पर मौजूद Platform दे कैश च अजें बी पराना जवाब ऐ ते उसलै तकर ओह् सहेजने थमां इन्कार करदा ऐ। उसदे फोल्डर च उसदा कैश साफ करो, फरी इत्थें इसदी पुष्टि करो:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>चालू करने च एह् रकावटां न:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>जेह्ड़े एक्सटेंशन ते सेटिंग %max थाह्रें गी आपूं पढ़दे न, ओह् कम्म करदे रौंह्दे न ते होरनें भाशाएं गी नेईं दिखदे। एह् कमांड उंʼदी सूची दसदी ऐ:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>इʼनें %count भाशाएं गी कड्ढने परैंत्त इसी बंद कीता जाई सकदा ऐ।</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>चालू करो</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform दा कैश साफ करी दित्ता गेआ ऐ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>बंद करो</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>कोई भाशा नेईं जोड़ी गेई: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) नेईं कड्ढी गेई: मसौदे, पराने संस्करण, ऑब्जेक्ट हालतां, पते जां टैग अजें बी इसी इस्तेमाल करदे न।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max थाह्रें थमां बद्ध भाशाएं दी सुविधा बंद ऐ।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max थाह्रें थमां बद्ध भाशाएं दी सुविधा चालू ऐ।</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>इक कदम बाकी ऐ: Platform दा कैश साफ करो, फरी थल्लै इसदी पुष्टि करो।</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>किश बी नेईं बदलेआ: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>इस भाशा च तरीकां, संख्यां ते पैसे किʼयां लिखे जंदे न, share/locale थमां</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, बगैर थाह्र दे</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name गी कड्ढेआ नेईं जाई सकदा: इस च कोई प्रकाशत सामग्री ते कोई क्लास नेईं ऐ, पर मसौदे, पराने संस्करण, ऑब्जेक्ट हालतां, पते जां टैग अजें बी इसी इस्तेमाल करदे न। पैह्लें ओह् अनुवाद कड्ढो।</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name च नांऽ: इनपुट जरूरी ऐ</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: एह् भाशा मुक्खी भाशा नेईं होई सकदी, इसदे आस्तै कोई होर भाशा चुनो</translation>
     </message>
 </context>
 <context>

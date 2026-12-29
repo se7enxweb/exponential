@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count bahasa</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Bahasa di luar jumlah itu dapat ditambahkan tanpa salah satu tempat ini; jika tidak ada tempat yang kosong, hal itu terjadi dengan sendirinya.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Tempat</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Tambahkan tanpa salah satu dari %max tempat</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Konten, kelas, keadaan objek, dan tag dapat diterjemahkan ke bahasa ini seperti ke bahasa lain, tetapi bahasa ini tidak pernah menjadi bahasa utamanya. Hal ini tidak dapat diubah nanti.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) tidak dihapus: %objects objek dan %classes kelas masih memiliki terjemahan di dalamnya.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Sisa tempat dari %max; %extra bahasa tidak memiliki tempat</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>tidak pernah sebagai bahasa utama</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>tanpa tempat</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Tidak dapat dihapus: draf, versi lama, keadaan objek, alamat, atau tag masih menggunakannya.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Lebih dari %max bahasa</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Diaktifkan</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Sedang diaktifkan</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Dinonaktifkan</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Tidak diketahui</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Bahasa dapat ditambahkan tanpa salah satu dari %max tempat. Konten diterjemahkan ke bahasa tersebut dan ditampilkan dalam bahasa tersebut seperti dalam bahasa lain, tetapi bahasa tersebut tidak dapat menjadi bahasa utama suatu objek atau kelas. Bahasa yang memiliki tempat tetap seperti semula.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform pada basis data ini masih menyimpan jawaban lama di cache-nya dan sementara itu menolak menyimpan. Bersihkan cache-nya di direktorinya, lalu konfirmasikan di sini:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Hal berikut menghalangi pengaktifan:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ekstensi dan pengaturan yang membaca sendiri %max tempat tersebut tetap berfungsi dan tidak melihat bahasa lainnya. Perintah ini menampilkan daftarnya:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Fitur ini dapat dinonaktifkan setelah %count bahasa ini dihapus.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aktifkan</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Cache Platform telah dibersihkan</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Nonaktifkan</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Tidak ada bahasa yang ditambahkan: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) tidak dihapus: draf, versi lama, keadaan objek, alamat, atau tag masih menggunakannya.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Bahasa di luar %max tempat telah dinonaktifkan.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Bahasa di luar %max tempat telah diaktifkan.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Tinggal satu langkah: bersihkan cache Platform, lalu konfirmasikan di bawah.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Tidak ada yang diubah: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Cara penulisan tanggal, angka, dan uang dalam bahasa ini, dari share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, tanpa tempat</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name tidak dapat dihapus: tidak ada konten yang diterbitkan maupun kelas dalam bahasa ini, tetapi draf, versi lama, keadaan objek, alamat, atau tag masih menggunakannya. Hapus terjemahan tersebut terlebih dahulu.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Anda perlu mengubah kelas simpul tersebut menggunakan fungsi tukar.</translation
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Nama dalam %language_name: wajib diisi</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: bahasa ini tidak dapat menjadi bahasa utama, pilih bahasa lain untuk itu</translation>
     </message>
 </context>
 <context>

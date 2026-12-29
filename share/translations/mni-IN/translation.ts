@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>লোন্ %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>মসিদগী হেনবা লোন্শিং অসিগুম্বা মফম অমা য়াওদনা যোগ তৌবা য়াই; মফম অমত্তা হাংদবা মতমদা মসি মশানা তৌই.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>মফম</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>মসি %max মফমগী মনুংদা অমত্তা লৌদনা যোগ তৌবা</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>কন্টেন্ট, ক্লাস, অবজেক্ট স্টেট অমসুং ট্যাগশিং অতোপ্পা লোন্গুম্না মসিদা অনুবাদ তৌবা য়াই, অদুবু মসি মখোয়গী মরুওইবা লোন্ কৈদৌনুংদসু ওইদে. মসি মতুংদা হোংদোকপা য়াদে.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) থোক্কনদ্রে: অবজেক্ট %objects অদুগা ক্লাস %classes দা ঙাইদনা মখোয়দা অনুবাদ লৈ.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max গী মনুংদা লেমহৌরিবা মফমশিং; লোন্ %extra দা মফম লৈতে</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>মরুওইবা লোন্ ওইনা কৈদৌনুংদসু নত্তে</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>মফম য়াওদবা</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>থোক্কনবা য়াদে: ড্রাফ্ট, অরিবা ভর্সন, অবজেক্ট স্টেট, ঠিকানা নত্রগা ট্যাগশিংনা মসি হৌজিকসু ব্যবহার তৌরি.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max দগী হেনবা লোন্শিং</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>চালু তৌরে</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>চালু তৌরি</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>বন্দ তৌরে</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>খঙদ্রবা</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max মফমগী মনুংদা অমত্তা লৌদনা লোন্শিং যোগ তৌবা য়াই. অতোপ্পা লোন্গুম্না কন্টেন্ট মখোয়দা অনুবাদ তৌই অমসুং উৎলি, অদুবু মখোয় অবজেক্ট নত্রগা ক্লাস অমগী মরুওইবা লোন্ ওইবা য়াদে. মফম লৈবা লোন্শিং লৈরিবা অদুগুম্না লৈ.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>ডেটাবেজ অসিদা লৈবা Platform গী কেশতা হৌজিকসু অরিবা পাউখুম লৈরি অমসুং মতম অসিদা মসিনা থম্বা য়াদে. মসিগী ডাইরেক্টরিদা মসিগী কেশ ফাহনবিয়ু, মতুংদা মফম অসিদা কনফর্ম তৌবিয়ু:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>চালু তৌবদা অথিংবশিং অসি লৈ:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max মফম মশানা পাবা এক্সটেন্সন অমসুং সেটিংশিংনা থবক তৌদুনা লৈ অমসুং অতোপ্পা লোন্শিং উদে. কমান্দ অসিনা মখোয়গী তালিকা উৎলি:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>লোন্ %count অসি থোক্কনরবা মতুংদা মসি বন্দ তৌবা য়াই.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>চালু তৌবা</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform গী কেশ ফাহনখ্রে</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>বন্দ তৌবা</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>লোন্ অমসু যোগ তৌদ্রে: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) থোক্কনদ্রে: ড্রাফ্ট, অরিবা ভর্সন, অবজেক্ট স্টেট, ঠিকানা নত্রগা ট্যাগশিংনা মসি হৌজিকসু ব্যবহার তৌরি.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max মফমদগী হেনবা লোন্শিংগী খুদোংচাবা বন্দ তৌরে.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max মফমদগী হেনবা লোন্শিংগী খুদোংচাবা চালু তৌরে.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>খোঙথাং অমা লেমহৌরি: Platform গী কেশ ফাহনবিয়ু, মতুংদা মখাদা কনফর্ম তৌবিয়ু.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>করিসু হোংদোকখিদে: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>মখোয়দা তারিখ, সংখ্যা অদুগা পৈসা করম্না ইয়েক্তরি, share/locale দগী</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, মফম য়াওদবা</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name থোক্কনবা য়াদে: লোন্ অসিদা প্রকাশ তৌরবা কন্টেন্ট অমসুং ক্লাস অমত্তা লৈতে, অদুবু ড্রাফ্ট, অরিবা ভর্সন, অবজেক্ট স্টেট, ঠিকানা নত্রগা ট্যাগশিংনা মসি হৌজিকসু ব্যবহার তৌরি. হান্না অনুবাদ অদুশিং থোক্কনবিয়ু.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name দা মমিং: ইনপুট ঙমবনি</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: লোন্ অসি মরুওইবা লোন্ ওইবা য়াদে, মসিগীদমক অতোপ্পা লোন্ অমা সিলেক্ট তৌবিয়ু</translation>
     </message>
 </context>
 <context>
