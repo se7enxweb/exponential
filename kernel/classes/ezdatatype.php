@@ -270,7 +270,7 @@ class eZDataType
     */
     function attributes()
     {
-        return array_merge( array_keys( $this->Attributes ), array( 'is_encryptable' ) );
+        return array_merge( array_keys( $this->Attributes ), array( 'is_encryptable', 'is_encryption_refused' ) );
     }
 
     /*!
@@ -278,7 +278,7 @@ class eZDataType
     */
     function hasAttribute( $attr )
     {
-        return isset( $this->Attributes[$attr] ) || $attr === 'is_encryptable';
+        return isset( $this->Attributes[$attr] ) || $attr === 'is_encryptable' || $attr === 'is_encryption_refused';
     }
 
     /*!
@@ -293,7 +293,12 @@ class eZDataType
         // whether the class edit offers the "Encrypt" checkbox (expEncryption)
         if ( $attr === 'is_encryptable' )
         {
-            return $this->isEncryptionSupported();
+            return $this->isEncryptionSupported() && !$this->refusesNewEncryption();
+        }
+        // whether the class edit says that Encrypt is not possible for the datatype
+        if ( $attr === 'is_encryption_refused' )
+        {
+            return $this->refusesNewEncryption();
         }
 
         eZDebug::writeError( "Attribute '$attr' does not exist", __METHOD__ );
@@ -1265,6 +1270,36 @@ class eZDataType
     function encryptionSortKey( $contentObjectAttribute, $plain )
     {
         return expEncryptionContent::sortKey( $contentObjectAttribute, $plain );
+    }
+
+    /**
+     * Whether Encrypt cannot be turned on for this datatype (expEncryptionContent::UNSUITED_DATATYPES). Values that are
+     * stored encrypted already are not touched by this.
+     *
+     * @return bool
+     * @since 6.0.15
+     */
+    function refusesNewEncryption()
+    {
+        return class_exists( 'expEncryptionContent' ) && expEncryptionContent::refusesNewEncryption( $this->DataTypeString );
+    }
+
+    /**
+     * Whether the class edit form asks for Encrypt where it cannot be turned on (a form opened before, an older design):
+     * the class edit then says so and does not store the class.
+     *
+     * @param eZHTTPTool $http
+     * @param eZContentClassAttribute $classAttribute
+     * @return bool
+     * @since 6.0.15
+     */
+    function isClassAttributeEncryptionRefused( $http, $classAttribute )
+    {
+        if ( !$this->refusesNewEncryption() || !$http->hasPostVariable( 'ContentAttribute_exp_encrypt_checked' ) )
+            return false;
+        $checked = (array)$http->postVariable( 'ContentAttribute_exp_encrypt_checked' );
+        $id = $classAttribute->attribute( 'id' );
+        return isset( $checked[$id] ) && !expEncryptionAttributeSettings::mayEnable( $id, $this->DataTypeString );
     }
 
     /**

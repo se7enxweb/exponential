@@ -394,6 +394,10 @@ class eZUserType extends eZDataType
 
         // Publishing draft's content
         $serializedDraft = $contentObjectAttribute->attribute( 'data_text' );
+        // A draft stored encrypted (expEncryption) is applied whoever publishes the version
+        $hidden = class_exists( 'expEncryptionContent' ) && expEncryptionContent::isHidden( $contentObjectAttribute );
+        if ( $hidden )
+            $serializedDraft = expEncryptionContent::textForKernel( $contentObjectAttribute );
 
         if ( !empty( $serializedDraft ) )
         {
@@ -464,7 +468,10 @@ class eZUserType extends eZDataType
 
             // Clear draft info
             $contentObjectAttribute->setAttribute( 'data_text', '' );
-            $contentObjectAttribute->store();
+            if ( $hidden )
+                expEncryptionAccess::asSystem( function () use ( $contentObjectAttribute ) { $contentObjectAttribute->store(); } );
+            else
+                $contentObjectAttribute->store();
         }
     }
 

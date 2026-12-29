@@ -19,7 +19,7 @@ Bearbeiten Sie `settings/encryption.ini` nie selbst: Ein Update ersetzt die Date
 
 ## StringBackedDatatypes
 
-> Datentypen, die einen einfachen String in data\_text halten: Die Checkbox "Encrypt" funktioniert für sie ohne Datentyp-Code  
+> Datentypen, die einen einfachen String in data\_text halten: Die Checkbox "Encrypt" funktioniert für sie ohne Datentyp-Code (nicht möglich für ezauthor, ezmatrix, ezoption, ezmultioption, ezmultioption2, ezrangeoption, ezobjectrelationlist, ezprice, ezmultiprice und ezuser, auch wenn sie hier stehen)  
 
 Standard: eine Liste mit 5: `ezstring`, `eztext`, `ezemail`, `ezisbn`, `ezxmltext`.
 
