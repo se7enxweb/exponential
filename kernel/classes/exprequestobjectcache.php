@@ -51,7 +51,7 @@ class expRequestObjectCache
     const DEFAULT_MAX_AGE = 30;
 
     /** The tables whose writes make the kept rows stale. */
-    const WRITE_TABLES = '/\b(?:ezcontentobject\w*|ezcontentclass\w*|ezcobj_state\w*|ezurl|ezurl_object_link|ezuser|ezcontent_language|ezsection|eznode_assignment)\b/i';
+    const WRITE_TABLES = '/\b(?:ezcontentobject\w*|ezcontentclass\w*|ezcobj_state\w*|ezurl|ezurl_object_link|ezuser|ezcontent_language|exp_language|exp_(?:content|class|state)_translation|ezsection|eznode_assignment)\b/i';
 
     /** Statement verbs that never change rows. */
     const READ_VERBS = '/^\s*\(?\s*(?:SELECT|SHOW|DESCRIBE|DESC|EXPLAIN|SET|BEGIN|START|COMMIT|ROLLBACK|SAVEPOINT|RELEASE|PRAGMA|USE|ANALYZE|CHECK|CHECKSUM|FLUSH|OPTIMIZE|VACUUM)\b/i';

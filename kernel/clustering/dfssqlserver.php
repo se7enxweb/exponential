@@ -76,6 +76,7 @@ class expDfsSQLServerClusterGateway extends ezpClusterGateway
 
     public function connect()
     {
+        $this->refuseInTestRun( expTestRunDatabase::serverReason( 'sqlserver', $this->host, $this->port, '', $this->name ) );
         self::loadDriver();
         $options = array();
         foreach ( array( 'layer' => 'CLUSTER_SQLSERVER_LAYER', 'odbc_driver' => 'CLUSTER_SQLSERVER_ODBC_DRIVER', 'encrypt' => 'CLUSTER_SQLSERVER_ENCRYPT',

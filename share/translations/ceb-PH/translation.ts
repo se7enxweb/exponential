@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ka pinulongan</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ang mga pinulongan nga labaw niini mahimong idugang nga walay usa niining mga lugar; kon wala nay bakanteng lugar, mahitabo kana sa iyang kaugalingon.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Lugar</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Idugang kini nga walay usa sa %max ka lugar</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Ang sulod, mga klase, mga kahimtang sa butang ug mga tag mahimong hubaron niini nga pinulongan sama sa uban, apan dili gayod kini mahimong panguna nga pinulongan nila. Dili na kini mausab sa ulahi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Wala makuha ang %name (%locale): %objects ka butang ug %classes ka klase adunay pa gihapong hubad niini.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Nahibiling mga lugar sa %max; %extra ka pinulongan ang walay lugar</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>dili gayod isip panguna nga pinulongan</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>walay lugar</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Dili makuha: gigamit pa kini sa mga draft, daang bersyon, kahimtang sa butang, adres o tag.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Labaw sa %max ka pinulongan</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Gipasiga</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ginapasiga pa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Gipalong</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Wala mailhi</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Mahimong idugang ang mga pinulongan nga walay usa sa %max ka lugar. Ang sulod hubaron ug ipakita niini nga mga pinulongan sama sa uban, apan dili sila mahimong panguna nga pinulongan sa usa ka butang o klase. Ang mga pinulongan nga adunay lugar magpabilin nga ingon niana.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Mao kini ang nakababag sa pagpasiga:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ang mga extension ug mga setting nga sila mismo ang mobasa sa %max ka lugar magpadayon sa paglihok ug dili makakita sa ubang mga pinulongan. Kini nga sugo naglista kanila:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Mahimo kining palongon kon makuha na kining %count ka pinulongan.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Pasigaa</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Palonga</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Walay pinulongan nga nadugang: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Wala makuha ang %name (%locale): gigamit pa kini sa mga draft, daang bersyon, kahimtang sa butang, adres o tag.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Gipalong ang mga pinulongan nga labaw sa %max ka lugar.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Gipasiga ang mga pinulongan nga labaw sa %max ka lugar.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Walay giusab: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Ang usa ka Exponential Platform niini nga database mahimong aduna pay daang tubag sulod sa pipila ka minuto. Kon aduna man, limpyohi ang cache niini sa direktoryo niini:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Ang kataposang lakang mahimong buhaton human sa %minutes ka minuto. I-load pag-usab kini nga panid nianang orasa.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Walay laing software nga mosulat niini nga database, o kini usa ka bersyon nga nakaila sa mga pinulongan nga labaw sa %max ka lugar o dili motipig. Nalimpyohan na ang cache niini.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ang laing Exponential o usa ka Platform nga wala makaila niini nga mga pinulongan makawala sa ilang mga hubad kon kini motipig, ug dili tanan mailhan dinhi.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Unsang mga bersyon ang nakaila niini nga mga pinulongan</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Walay giusab: lagyi una og tsek ang kahon bahin sa laing software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Usa na lang ka lakang. Mahimo kining buhaton human sa %minutes ka minuto.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Unsaon pagsulat niini sa mga petsa, numero ug kwarta, gikan sa share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, walay lugar</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Dili makuha ang %name: walay na-publish nga sulod ug walay klase niini nga pinulongan, apan gigamit pa kini sa mga draft, daang bersyon, kahimtang sa butang, adres o tag. Kuhaa una kadto nga mga hubad.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
         <source>Name in %language_name: input required</source>
         <translation>Ngalan sa %language_name: gikinahanglan ang input</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: kini nga pinulongan dili mahimong panguna nga pinulongan, pagpili og lain alang niini</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     <message>
         <source>List</source>
         <translation>Lista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ang gipili nga pinulongan sa sulod nga %language wala na. Pagpili og lain.</translation>
     </message>
 </context>
 <context>

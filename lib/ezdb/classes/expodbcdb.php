@@ -118,6 +118,13 @@ class expODBCDB extends expPDODB
             throw new eZDBNoConnectionException( $this->maskedDSN(), $this->ErrorMessage, $this->ErrorNumber );
         }
 
+        $refused = expTestRunDatabase::dsnReason( 'odbc:' . $this->ConnectionString, $this->User );
+        if ( $refused !== null )
+        {
+            $this->IsConnected = false;
+            throw new eZDBNoConnectionException( 'ODBC', $refused, 0 );
+        }
+
         $attempts = max( 1, (int)$this->connectRetryCount() + 1 );
         for ( $attempt = 1; $attempt <= $attempts && $this->PDO === null; ++$attempt )
         {

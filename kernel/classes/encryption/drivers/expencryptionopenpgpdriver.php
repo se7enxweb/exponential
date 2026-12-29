@@ -427,6 +427,8 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
     protected function agentKeyFiles( $fingerprint )
     {
         $listed = $this->gpg( array( '--with-colons', '--with-keygrip', '--list-secret-keys', $fingerprint ) );
+        // gpg before 2.1, without --with-keygrip, never gets here: it does not know --pinentry-mode (gpgWithPassphrase())
+        // either and has made no key
         if ( !preg_match_all( '/^grp:+([0-9A-F]{40}):/m', $listed['stdout'], $m ) )
             throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg does not list the new key (exit ' . $listed['code'] . '): ' . self::firstError( $listed['stderr'] ) );
         $files = array();

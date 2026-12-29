@@ -440,6 +440,13 @@ class eZSQLite3DB extends eZDBInterface
         $waitTime = $this->connectRetryWaitTime();
         $numAttempts = 1;
         $fullPath = self::filePath( $fileName );
+        $refused = expTestRunDatabase::fileReason( 'sqlite', $fullPath );
+        if ( $refused !== null )
+        {
+            $this->IsConnected = false;
+            throw new eZDBNoConnectionException( 'sqlite', $refused, 0 );
+        }
+
         $directoryPath = dirname( $fullPath );
         while ( ( $connection == false || $error !== 0 ) && $numAttempts <= $maxAttempts )
         {

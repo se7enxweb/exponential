@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Indimi %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Indimi zirenga izo zirashobora kwongerwako zidafise na kimwe muri ibi bibanza; igihe ata kibanza gisigaye, ivyo biba ubwavyo.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Ikibanza</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Kurwongerako rudafise na kimwe mu bibanza %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Ibirimwo, ubwoko, ingene ibintu vimeze n'utwarango birashobora guhindurwa muri urwo rurimi nk'urundi rwose, ariko ntirwigera ruba ururimi rwavyo nyamukuru. Ibi ntibishobora guhindurwa mu nyuma.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ntiyakuweho: ibintu %objects n'ubwoko %classes biracafise ubuhinduzi murwo.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Ibibanza bisigaye kuri %max; indimi zidafise ikibanza: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ntirwigera ruba ururimi nyamukuru</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ata kibanza rufise</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ntirushobora gukurwaho: imishinga, verisiyo za kera, ingene ibintu vimeze, aderese canke utwarango biracarukoresha.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Indimi zirenga %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Vyatsijwe</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Biriko biratswa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Vyazimijwe</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ntivyizwi</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Indimi zirashobora kwongerwako zidafise na kimwe mu bibanza %max. Ibirimwo birahindurwa muri izo ndimi kandi bikerekanwa muri zo nko mu rundi rurimi rwose, ariko ntizishobora kuba ururimi nyamukuru rw'ikintu canke rw'ubwoko. Indimi zifise ikibanza ziguma uko ziri.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ibi birabuza kwatsa:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ivyongerwako n'ingene vyateguwe bisoma ubwavyo ibibanza %max birabandanya gukora kandi ntibibona izindi ndimi. Iri tegeko rirabishira ku rutonde:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Birashobora kuzimywa izi ndimi %count zimaze gukurwaho.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Kwatsa</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Kuzimya</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Nta rurimi rwongeweko: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ntirwakuweho: imishinga, verisiyo za kera, ingene ibintu vimeze, aderese canke utwarango biracarukoresha.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Indimi zirenga ibibanza %max zazimijwe.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Indimi zirenga ibibanza %max zatsijwe.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nta co cahindutse: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform iri kuri ubu bubiko bw'amakuru irashobora kumarana inyishu ya kera iminota mikeyi. Nimba ihari, musukure ububiko bwayo bw'igihe gito mu bubiko bwayo bw'amadosiye:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Intambwe ya nyuma irashobora gukorwa mu minota %minutes. Ico gihe musubire mwugurure uru rupapuro.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nta yindi porogaramu yandika muri ubu bubiko bw'amakuru, canke ni verisiyo izi indimi zirenga ibibanza %max canke yanka kubika. Ububiko bwayo bw'igihe gito bwasukuwe.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Iyindi Exponential canke Platform itazi izi ndimi yotakaza ubuhinduzi bwazo igihe ibika, kandi si zose zishobora kumenyekana hano.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Verisiyo zizi izo ndimi</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nta co cahindutse: mubanze mukande ku kadasanduku kerekeye izindi porogaramu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Hasigaye intambwe imwe. Irashobora gukorwa mu minota %minutes.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Ingene amatariki, imibare n'amafaranga vyandikwa muri urwo rurimi, bivuye muri share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Inomero y'ururimi, ata kibanza</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ntirushobora gukurwaho: nta birimwo vyasohowe canke ubwoko biri muri urwo rurimi, ariko imishinga, verisiyo za kera, ingene ibintu vimeze, aderese canke utwarango biracarukoresha. Mubanze mukureho ubwo buhinduzi.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Mukeneye guhindura ubwoko bw'ihuriro mukoresheje igikorwa co guhinduranya.</tran
         <source>Name in %language_name: input required</source>
         <translation>Izina mu rurimi %language_name: hakenewe ivyinjijwe</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: uru rurimi ntirushobora kuba ururimi nyamukuru, muhitemwo urundi</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Mukeneye guhindura ubwoko bw'ihuriro mukoresheje igikorwa co guhinduranya.</tran
     <message>
         <source>List</source>
         <translation>Urutonde</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ururimi rw'ibirimwo rwahiswemwo %language ntirukiriho. Muhitemwo urundi.</translation>
     </message>
 </context>
 <context>

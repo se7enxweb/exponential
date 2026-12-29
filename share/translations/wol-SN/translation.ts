@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count làkk</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Mën nañu yokk yeneen làkk yu weesu yooyu te duñu jël benn ci bérab yii; bu amatul bérab bu féex, loolu dafay am ci boppam.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Bérab</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Yokk ko te du jël benn ci %max bérab yi</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Mën nañu tekki li ci biir, klaas yi, xaalaatu objee yi ak taag yi ci làkk wii ni ci weneen làkk, waaye du mës a nekk seen làkk bu mag. Loolu mënuñu ko soppi ginnaaw bi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) dindiwu ñu ko: %objects objee ak %classes klaas am nañu tekki ci moom ba tey.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Bérab yi des ci %max; %extra làkk amuñu bérab</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>du mës a nekk làkk bu mag bi</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>amul bérab</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Mënuñu ko dindi: ay brouyoŋ, wersiyoŋ yu yàgg, xaalaatu objee, adrees walla taag ñoo ngi koy jëfandikoo ba tey.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Lu ëpp %max làkk</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Taal nañu ko</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ñu ngi koy taal</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Fey nañu ko</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Xamuñu ko</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Mën nañu yokk ay làkk te duñu jël benn ci %max bérab yi. Dañuy tekki li ci biir ci ñoom te wone ko ci ñoom ni ci bépp làkk, waaye mënuñu nekk làkk bu mag bu objee walla bu klaas. Làkk yi am bérab dañuy des ni ñu mel.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Lii mooy tere ñu taal ko:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Yokkute yi ak tànneef yi jàng seen bopp %max bérab yi dañuy wéy di dox, waaye duñu gis yeneen làkk yi. Komànd bii da leen di lim:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Mën nañu ko fey bu ñu dindee %count làkk yii.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Taal</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Fey</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Benn làkk yokkuwu ñu ko: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Dindiwuñu %name (%locale): ay brouyoŋ, wersiyoŋ yu yàgg, xaalaatu objee, adrees walla taag ñoo ngi koy jëfandikoo ba tey.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Fey nañu làkk yi weesu %max bérab yi.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Taal nañu làkk yi weesu %max bérab yi.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Soppiwuñu dara: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform bu nekk ci dénkukaayu done bii mën na am tontu bu yàgg bi ci ay simili. Bu amee benn, setalal kaasam ci dosieem:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Mën nañu def ngelaw bu mujj bi ginnaaw %minutes simili. Yebaatal xët wii booba.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Amul beneen prograam buy bind ci dénkukaayu done bii, walla mu nekk wersiyoŋ bu xam làkk yi weesu %max bérab yi walla buy gàntu denc. Setal nañu kaasam.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Beneen Exponential walla Platform bu xamul làkk yii dina ñàkk seen tekki buy denc, te du ñépp lañu mën a xàmmee fii.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Wersiyoŋ yi leen xam</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Soppiwuñu dara: tànnal kaas bi jëm ci yeneen prograam yi ndax jiitu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Benn ngelaw des na. Mën nañu ko def ginnaaw %minutes simili.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Ni ñuy bind bés yi, limi ak xaalis ci moom, ci share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, amul bérab</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Mënuñu dindi %name: amul benn li ci biir bu ñu siiwal walla benn klaas ci moom, waaye ay brouyoŋ, wersiyoŋ yu yàgg, xaalaatu objee, adrees walla taag ñoo ngi koy jëfandikoo ba tey. Dindil tekki yooyu ndax jiitu.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Tur bi ci %language_name: war nga ko bind</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: làkk wii mënul nekk làkk bu mag bi, tànnal ko weneen</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>List</source>
         <translation>Lim</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Làkku li ci biir bi ñu tànnoon, %language, amatul. Tànnal weneen.</translation>
     </message>
 </context>
 <context>

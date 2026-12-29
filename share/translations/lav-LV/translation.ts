@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Valodas: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Papildu valodas var pievienot arī bez šīm vietām; ja neviena vieta nav brīva, tas notiek automātiski.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Vieta</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Pievienot to bez vienas no %max vietām</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Saturu, klases, objektu stāvokļus un tagus tajā var tulkot tāpat kā jebkurā citā valodā, bet tā nekad nav to galvenā valoda. Vēlāk to nevar mainīt.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Valoda %name (%locale) netika noņemta: objektiem (%objects) un klasēm (%classes) joprojām ir tulkojums šajā valodā.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Atlikušās vietas no %max; valodas bez vietas: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nekad kā galvenā valoda</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>bez vietas</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nevar noņemt: to joprojām izmanto melnraksti, vecas versijas, objektu stāvokļi, adreses vai tagi.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Vairāk nekā %max valodas</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Ieslēgts</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Tiek ieslēgts</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Izslēgts</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nezināms</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Valodas var pievienot bez vienas no %max vietām. Saturu tajās tulko un rāda tāpat kā jebkurā citā valodā, bet tās nevar būt objekta vai klases galvenā valoda. Valodas, kurām ir vieta, paliek nemainītas.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ieslēgšanu kavē:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Paplašinājumi un iestatījumi, kas paši nolasa %max vietas, turpina darboties, bet pārējās valodas neredz. Šī komanda tos uzskaita:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>To varēs izslēgt, kad šīs valodas būs noņemtas (valodu skaits: %count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ieslēgt</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Izslēgt</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Neviena valoda netika pievienota: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) netika noņemta: to joprojām izmanto melnraksti, vecas versijas, objektu stāvokļi, adreses vai tagi.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Valodas ārpus %max vietām ir izslēgtas.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Valodas ārpus %max vietām ir ieslēgtas.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nekas netika mainīts: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform, kas izmanto šo datu bāzi, vēl dažas minūtes var glabāt veco atbildi. Ja tāda ir, notīriet tās kešatmiņu tās direktorijā:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Pēdējo soli varēs veikt pēc %minutes min. Tad ielādējiet šo lapu vēlreiz.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Neviena cita programmatūra neraksta šajā datu bāzē, vai arī tā ir versija, kas pazīst valodas ārpus %max vietām vai atsakās saglabāt. Tās kešatmiņa ir notīrīta.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Cita Exponential vai Platform instalācija, kas šīs valodas nepazīst, saglabājot zaudētu to tulkojumus, un ne katru no tām šeit var atpazīt.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kuras versijas tās pazīst</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nekas netika mainīts: vispirms atzīmējiet izvēles rūtiņu par citu programmatūru.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Atlicis viens solis. To varēs veikt pēc %minutes min.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kā šajā valodā tiek rakstīti datumi, skaitļi un naudas summas, no share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, bez vietas</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name nevar noņemt: šajā valodā nav ne publicēta satura, ne klašu, bet to joprojām izmanto melnraksti, vecas versijas, objektu stāvokļi, adreses vai tagi. Vispirms noņemiet šos tulkojumus.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Nosaukums valodā %language_name: jāievada vērtība</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: šī valoda nevar būt galvenā valoda, izvēlieties tai citu valodu</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>List</source>
         <translation>Saraksts</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Izvēlētā satura valoda %language vairs nepastāv. Izvēlieties citu.</translation>
     </message>
 </context>
 <context>

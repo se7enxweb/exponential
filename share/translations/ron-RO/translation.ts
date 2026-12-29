@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Limbi: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Pe lângă acestea pot fi adăugate și alte limbi, care nu ocupă niciunul dintre aceste locuri; când nu mai este niciun loc liber, acest lucru se întâmplă automat.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Loc</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Adăugare fără a ocupa un loc din cele %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Conținutul, clasele, stările obiectelor și etichetele pot fi traduse în această limbă ca în oricare alta, dar ea nu este niciodată limba lor principală. Acest lucru nu poate fi modificat ulterior.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) nu a fost eliminată: încă au o traducere în această limbă obiecte (%objects) și clase (%classes).</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Locuri rămase din %max; limbi fără loc: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>niciodată ca limbă principală</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>fără loc</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nu poate fi eliminată: este încă folosită de ciorne, versiuni vechi, stări ale obiectelor, adrese URL sau etichete.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Limbi: peste %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Se activează</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Dezactivat</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Necunoscut</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Pot fi adăugate limbi care nu ocupă un loc din cele %max. Conținutul este tradus și afișat în ele ca în orice altă limbă, dar ele nu pot fi limba principală a unui obiect sau a unei clase. Limbile care au un loc rămân așa cum sunt.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Activarea este împiedicată de:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Extensiile și setările care citesc direct cele %max locuri funcționează în continuare și nu văd celelalte limbi. Această comandă le enumeră:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Dezactivarea va fi posibilă după eliminarea acestor limbi (%count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activare</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Dezactivare</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Nu a fost adăugată nicio limbă: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Limba %name (%locale) nu a fost eliminată: este încă folosită de ciorne, versiuni vechi, stări ale obiectelor, adrese URL sau etichete.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Limbile care depășesc cele %max locuri sunt dezactivate.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Limbile care depășesc cele %max locuri sunt activate.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nu a fost modificat nimic: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Un sistem Exponential Platform care folosește această bază de date poate avea răspunsul vechi timp de câteva minute. Dacă există unul, goliți memoria cache a acestuia în directorul său:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Ultimul pas va putea fi efectuat peste câteva minute (%minutes). Reîncărcați atunci această pagină.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Niciun alt software nu scrie în această bază de date sau este o versiune care cunoaște limbile ce depășesc cele %max locuri ori care refuză să salveze. Memoria cache a acestuia a fost golită.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Un alt sistem Exponential sau Platform care nu cunoaște aceste limbi ar pierde traducerile lor la salvare și nu toate aceste sisteme pot fi recunoscute aici.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ce versiuni le cunosc</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nu a fost modificat nimic: bifați mai întâi caseta despre celălalt software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Mai rămâne un pas. Va putea fi efectuat peste câteva minute (%minutes).</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Cum se scriu datele, numerele și sumele de bani în această limbă, conform share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, fără loc</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Limba %name nu poate fi eliminată: nu este folosită de niciun conținut publicat și de nicio clasă, dar este încă folosită de ciorne, versiuni vechi, stări ale obiectelor, adrese URL sau etichete. Eliminați mai întâi aceste traduceri.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
         <source>Name in %language_name: input required</source>
         <translation>Nume în %language_name: este necesară o valoare</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: această limbă nu poate fi limba principală, alegeți alta în acest scop</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
     <message>
         <source>List</source>
         <translation>Listă</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Limba de conținut aleasă, %language, nu mai există. Alegeți alta.</translation>
     </message>
 </context>
 <context>

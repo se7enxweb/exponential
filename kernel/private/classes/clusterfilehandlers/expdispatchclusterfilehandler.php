@@ -170,6 +170,43 @@ class expDispatchClusterFileHandler implements eZClusterFileHandlerInterface
         return $handlers;
     }
 
+    /**
+     * Closes the connections of both sides: every handler that has a disconnect() (the database of eZDFSFileHandler).
+     * The next use of a side makes a new handler, which connects again. A side that fails does not keep the other
+     * one open; its error is passed on at the end.
+     *
+     * @throws Throwable
+     */
+    public function disconnect()
+    {
+        $failure = null;
+        foreach ( self::handlerClasses() as $class )
+        {
+            // answered here: __call() needs an instance with a path
+            if ( !method_exists( $class, 'disconnect' ) )
+                continue;
+            try
+            {
+                self::sideHandler( $class )->disconnect();
+            }
+            catch ( Throwable $e )
+            {
+                if ( $failure === null )
+                    $failure = $e;
+            }
+        }
+        self::$globals = array();
+        if ( $failure !== null )
+            throw $failure;
+    }
+
+    /** @return string[] the classes of the two sides (one when both sides use the same class) */
+    public static function handlerClasses()
+    {
+        $settings = self::settings();
+        return array_values( array_unique( array( $settings['storage'], $settings['cache'] ) ) );
+    }
+
     /** @return eZClusterFileHandlerInterface the instance's handler; an instance without a path has none */
     protected function own()
     {

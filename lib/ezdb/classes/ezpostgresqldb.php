@@ -113,6 +113,13 @@ class eZPostgreSQLDB extends eZDBInterface
      */
     protected function connect()
     {
+        $refused = expTestRunDatabase::serverReason( 'postgresql', $this->Server, $this->Port, '', $this->DB );
+        if ( $refused !== null )
+        {
+            $this->IsConnected = false;
+            throw new eZDBNoConnectionException( 'postgresql', $refused, 0 );
+        }
+
         $connectString = self::connectString( $this->Server, $this->Port, $this->DB, $this->User, $this->Password );
         $persistent = eZINI::instance()->variable( 'DatabaseSettings', 'UsePersistentConnection' ) == 'enabled' && function_exists( 'pg_pconnect' );
         if ( $persistent )
@@ -1245,6 +1252,12 @@ class eZPostgreSQLDB extends eZDBInterface
      */
     protected function connectReplica()
     {
+        $refused = expTestRunDatabase::serverReason( 'postgresql', $this->SlaveServer, $this->SlavePort, '', $this->SlaveDB );
+        if ( $refused !== null )
+        {
+            eZDebug::writeWarning( $refused, __METHOD__ );
+            return false;
+        }
         $connectString = self::connectString( $this->SlaveServer, $this->SlavePort, $this->SlaveDB, $this->SlaveUser,
                                               $this->SlavePassword ) . " connect_timeout='2'";
         $oldHandling = eZDebug::setHandleType( eZDebug::HANDLE_EXCEPTION );

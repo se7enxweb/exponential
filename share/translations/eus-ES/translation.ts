@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count hizkuntza</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Horiez gain, leku horietako bat hartzen ez duten hizkuntza gehiago gehi daitezke; leku librerik ez dagoenean, hori automatikoki gertatzen da.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Lekua</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Gehitu %max lekuetako bat hartu gabe</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Edukia, klaseak, objektuen egoerak eta etiketak hizkuntza honetara itzul daitezke, beste edozeinetara bezala, baina ez da inoiz haien hizkuntza nagusia izango. Hau ezin da geroago aldatu.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ez da kendu: %objects objektuk eta %classes klasek oraindik itzulpena dute hizkuntza horretan.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Libre dauden lekuak, guztira %max izanik; %extra hizkuntzak ez dute lekurik</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>inoiz ez hizkuntza nagusi gisa</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>lekurik gabe</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ezin da kendu: zirriborroek, bertsio zaharrek, objektuen egoerek, URL helbideek edo etiketek oraindik erabiltzen dute.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max hizkuntza baino gehiago</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Aktibatuta</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Aktibatzen ari da</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Desaktibatuta</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ezezaguna</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Hizkuntzak gehi daitezke %max lekuetako bat hartu gabe. Edukia hizkuntza horietara itzultzen da eta haietan erakusten da, beste edozein hizkuntzatan bezala, baina ezin dira objektu edo klase baten hizkuntza nagusia izan. Lekua duten hizkuntzak dauden bezala geratzen dira.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Honek aktibatzea eragozten du:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max lekuak zuzenean irakurtzen dituzten hedapenek eta ezarpenek funtzionatzen jarraitzen dute, eta ez dituzte beste hizkuntzak ikusten. Komando honek haien zerrenda erakusten du:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>%count hizkuntza hauek kendu ondoren desaktibatu ahal izango da.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aktibatu</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Desaktibatu</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ez da hizkuntzarik gehitu: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ez da kendu: zirriborroek, bertsio zaharrek, objektuen egoerek, URL helbideek edo etiketek oraindik erabiltzen dute.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max lekuez gaindiko hizkuntzak desaktibatuta daude.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max lekuez gaindiko hizkuntzak aktibatuta daude.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ez da ezer aldatu: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Datu-base hau erabiltzen duen Exponential Platform sistema batek erantzun zaharra izan dezake minutu batzuetan. Halakorik badago, garbitu haren cachea haren direktorioan:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Azken urratsa %minutes minutu barru egin ahal izango da. Kargatu berriro orri hau orduan.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Beste ezein softwarek ez du datu-base honetan idazten, edo %max lekuez gaindiko hizkuntzak ezagutzen dituen edo gordetzeari uko egiten dion bertsio bat da. Haren cachea garbitu da.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Hizkuntza hauek ezagutzen ez dituen beste Exponential edo Platform sistema batek haien itzulpenak galduko lituzke gordetzean, eta hemen ezin dira guztiak antzeman.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Zein bertsiok ezagutzen dituzten</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ez da ezer aldatu: markatu lehenik beste softwareari buruzko laukia.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Urrats bat falta da. %minutes minutu barru egin ahal izango da.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Datak, zenbakiak eta dirua nola idazten diren hizkuntza horretan, share/locale karpetatik</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>IDa, lekurik gabe</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ezin da kendu: argitaratutako edukirik eta klaserik ez dago hizkuntza horretan, baina zirriborroek, bertsio zaharrek, objektuen egoerek, URL helbideek edo etiketek oraindik erabiltzen dute. Kendu lehenik itzulpen horiek.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Izena (%language_name): sarrera beharrezkoa da</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: hizkuntza hau ezin da hizkuntza nagusia izan, aukeratu beste bat horretarako</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Nodoaren klasea aldatu beharko duzu trukatze-funtzioa erabiliz.</translation>
     <message>
         <source>List</source>
         <translation>Zerrenda</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Aukeratutako %language eduki-hizkuntza ez dago jada. Aukeratu beste bat.</translation>
     </message>
 </context>
 <context>

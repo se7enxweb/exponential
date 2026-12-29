@@ -35,7 +35,7 @@
     <li class="a4-figure"><strong>{$language.objects_main}</strong><span>{'Of them in it as main language'|i18n( 'design/admin/content/translationview' )}</span></li>
     <li class="a4-figure"><strong>{$language.objects_only}</strong><span>{'Only in this language'|i18n( 'design/admin/content/translationview' )}</span></li>
     <li class="a4-figure"><strong>{$language.classes}</strong><span>{'Classes with a name in it'|i18n( 'design/admin/content/translationview' )}</span></li>
-    <li class="a4-figure"><strong>{$translation.id}</strong><span>{'ID, bit %bit of the language mask'|i18n( 'design/admin/content/translationview',, hash( '%bit', $language.bit ) )}</span></li>
+    <li class="a4-figure"><strong>{$translation.id}</strong><span>{if $language.is_extra}{'ID, without a place'|i18n( 'design/admin/content/translationview' )}{else}{'ID, bit %bit of the language mask'|i18n( 'design/admin/content/translationview',, hash( '%bit', $language.bit ) )}{/if}</span></li>
 </ul>
 </section>
 
@@ -59,6 +59,8 @@
 {if $language.sites|count|gt(0)}<p>{'%sites still list it: take it out of their SiteLanguageList as well, or they will list a language that does not exist.'|i18n( 'design/admin/content/translationview',, hash( '%sites', $language.sites|implode( ', ' ) ) )|wash}</p>{/if}
 {if $is_interface}<p>{'It is the language this administration interface runs in, so it is not removed from here.'|i18n( 'design/admin/content/translationview' )}</p>{/if}
 </div>
+{elseif $language.blockers|contains( 'other' )}
+<div class="a4-notice is-info"><p>{'%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.'|i18n( 'design/admin/content/translationview',, hash( '%name', $language.name ) )|wash}</p></div>
 {else}
 <div class="a4-notice is-info">
 <p>{'%name cannot be removed while %objects objects and %classes classes have a translation in it; the kernel refuses it. To take it out of use without losing anything:'|i18n( 'design/admin/content/translationview',, hash( '%name', $language.name, '%objects', $language.objects, '%classes', $language.classes ) )|wash}</p>

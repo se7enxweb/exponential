@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Cànanan: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Gabhaidh barrachd chànanan a chur ris às aonais aon dhe na h-àiteachan seo; nuair nach eil gin saor, tachraidh sin leis fhèin.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Àite</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Cuir ris e gun aon dhe na %max àite a chleachdadh</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Gabhaidh susbaint, clasaichean, staidean oibseict agus tagaichean eadar-theangachadh dha mar chànan sam bith eile, ach cha bhi e na phrìomh chànan aca idir. Cha ghabh seo atharrachadh an dèidh làimhe.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Cha deach %name (%locale) a thoirt air falbh: tha eadar-theangachadh ann fhathast aig %objects oibseactan agus %classes clasaichean.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Àiteachan air fhàgail à %max; cànanan gun àite: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>gun a bhith na phrìomh chànan idir</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>gun àite</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Cha ghabh a thoirt air falbh: tha dreachdan, seann tionndaidhean, staidean oibseict, seòlaidhean no tagaichean ga chleachdadh fhathast.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Barrachd air %max cànan</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Air a chur air</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ga chur air</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Air a chur dheth</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Neo-aithnichte</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Gabhaidh cànanan a chur ris gun aon dhe na %max àite a chleachdadh. Thèid susbaint eadar-theangachadh dhaibh agus a shealltainn annta mar ann an cànan sam bith eile, ach chan urrainn dhaibh a bhith nam prìomh chànan aig oibseact no clas. Fuirichidh na cànanan aig a bheil àite mar a tha iad.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Tha seo a' cur bacadh air a chur air:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Cumaidh leudachain agus roghainnean a leughas na %max àite iad fhèin orra ag obair agus chan fhaic iad na cànanan eile. Nì an àithne seo liosta dhiubh:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Gabhaidh a chur dheth nuair a bhios na cànanan seo air an toirt air falbh. Àireamh: %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Cuir air</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Cuir dheth</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Cha deach cànan a chur ris: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Cha deach %name (%locale) a thoirt air falbh: tha dreachdan, seann tionndaidhean, staidean oibseict, seòlaidhean no tagaichean ga chleachdadh fhathast.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Tha cànanan a bharrachd air na %max àite air an cur dheth.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Tha cànanan a bharrachd air na %max àite air an cur air.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Cha deach dad atharrachadh: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Faodaidh an t-seann fhreagairt a bhith aig Exponential Platform air an stòr-dàta seo fad beagan mhionaidean. Ma tha fear ann, falamhaichibh an tasgadan aige sa phasgan aige:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Gabhaidh an ceum mu dheireadh a dhèanamh an ceann %minutes mionaidean. Luchdaichibh an duilleag seo a-rithist an uair sin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Chan eil bathar-bog sam bith eile a' sgrìobhadh dhan stòr-dàta seo, no 's e tionndadh a th' ann a dh'aithnicheas cànanan a bharrachd air na %max àite no a dhiùltas sàbhaladh. Chaidh an tasgadan aige fhalamhachadh.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Chailleadh Exponential eile no Platform nach aithnich na cànanan seo na h-eadar-theangachaidhean aca nuair a shàbhaileas e, agus cha ghabh a h-uile fear aithneachadh an-seo.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Dè na tionndaidhean a dh'aithnicheas iad</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Cha deach dad atharrachadh: cuiribh comharra sa bhogsa mun bhathar-bog eile an toiseach.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Tha aon cheum air fhàgail. Gabhaidh a dhèanamh an ceann %minutes mionaidean.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Mar a thèid cinn-latha, àireamhan agus airgead a sgrìobhadh ann, o share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, gun àite</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Cha ghabh %name toirt air falbh: chan eil susbaint fhoillsichte no clas sam bith ann, ach tha dreachdan, seann tionndaidhean, staidean oibseict, seòlaidhean no tagaichean ga chleachdadh fhathast. Thoiribh air falbh na h-eadar-theangachaidhean sin an toiseach.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Ainm ann an %language_name: feumar cur-a-steach</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: chan urrainn dhan chànan seo a bhith na phrìomh chànan, taghaibh fear eile na àite</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Feumaidh sibh clas an nòd atharrachadh leis a' ghnìomh iomlaid.</translation>
     <message>
         <source>List</source>
         <translation>Liosta</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Chan eil an cànan susbainte a chaidh a thaghadh, %language, ann tuilleadh. Taghaibh fear eile.</translation>
     </message>
 </context>
 <context>

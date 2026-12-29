@@ -62,7 +62,10 @@ class eZContentObjectStateGroupLanguage extends eZPersistentObject
      */
     public static function fetchByGroup( $id )
     {
-        return eZPersistentObject::fetchObjectList( eZContentObjectStateGroupLanguage::definition(), null, array( 'contentobject_state_group_id' => $id ) );
+        $translations = eZPersistentObject::fetchObjectList( eZContentObjectStateGroupLanguage::definition(), null, array( 'contentobject_state_group_id' => $id ) );
+        foreach ( expStateTranslation::fetch( expStateTranslation::GROUP, array( $id ) )[(int)$id] ?? array() as $languageID => $row )
+            $translations[] = new eZContentObjectStateGroupLanguage( array( 'contentobject_state_group_id' => $id, 'language_id' => $languageID, 'real_language_id' => $languageID ) + $row );
+        return $translations;
     }
 
     /**

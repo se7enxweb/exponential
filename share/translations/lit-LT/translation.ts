@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Kalbos: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Daugiau kalbų galima pridėti ir be šių vietų; kai laisvų nebelieka, tai vyksta savaime.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Vieta</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Pridėti ją be vienos iš %max vietų</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Turinį, klases, objektų būsenas ir žymas galima versti į ją kaip į bet kurią kitą kalbą, bet ji niekada nebūna jų pagrindinė kalba. Vėliau to pakeisti negalima.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) nepašalinta: %objects objektų ir %classes klasių vis dar turi vertimą šia kalba.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Likusios vietos iš %max; kalbos be vietos: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>niekada kaip pagrindinė kalba</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>be vietos</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Pašalinti negalima: ją vis dar naudoja juodraščiai, senos versijos, objektų būsenos, adresai arba žymos.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Daugiau nei %max kalbos</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Įjungta</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Įjungiama</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Išjungta</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nežinoma</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Kalbas galima pridėti be vienos iš %max vietų. Turinys į jas verčiamas ir jomis rodomas kaip ir bet kuria kita kalba, bet jos negali būti pagrindinė objekto ar klasės kalba. Vietą turinčios kalbos lieka tokios, kokios yra.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Įjungti trukdo:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Plėtiniai ir nustatymai, kurie patys skaito %max vietas, veikia toliau, bet kitų kalbų nemato. Ši komanda juos išvardija:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Išjungti bus galima, kai šios kalbos bus pašalintos (kalbų skaičius: %count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Įjungti</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Išjungti</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Kalba nepridėta: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) nepašalinta: ją vis dar naudoja juodraščiai, senos versijos, objektų būsenos, adresai arba žymos.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Kalbos be vienos iš %max vietų išjungtos.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Kalbos be vienos iš %max vietų įjungtos.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Niekas nebuvo pakeista: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Šią duomenų bazę naudojanti Exponential Platform dar kelias minutes gali turėti seną atsakymą. Jei tokia yra, išvalykite jos talpyklą jos kataloge:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Paskutinį žingsnį bus galima atlikti po %minutes min. Tada įkelkite šį puslapį iš naujo.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Jokia kita programinė įranga nerašo į šią duomenų bazę arba tai yra versija, kuri pažįsta kalbas be vienos iš %max vietų arba atsisako įrašyti. Jos talpykla išvalyta.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Kita Exponential arba Platform, kuri nepažįsta šių kalbų, įrašydama prarastų jų vertimus, ir ne kiekvieną galima čia atpažinti.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kurios versijos jas pažįsta</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Niekas nebuvo pakeista: pirmiausia pažymėkite žymimąjį langelį apie kitą programinę įrangą.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Liko vienas žingsnis. Jį bus galima atlikti po %minutes min.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kaip joje rašomos datos, skaičiai ir pinigų sumos, pagal share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, be vietos</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name pašalinti negalima: šia kalba nėra jokio publikuoto turinio ir jokios klasės, bet ją vis dar naudoja juodraščiai, senos versijos, objektų būsenos, adresai arba žymos. Pirmiausia pašalinkite tuos vertimus.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Pavadinimas (%language_name): būtina įvesti reikšmę</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ši kalba negali būti pagrindinė, pasirinkite tam kitą kalbą</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
     <message>
         <source>List</source>
         <translation>Sąrašas</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Pasirinktos turinio kalbos %language nebėra. Pasirinkite kitą.</translation>
     </message>
 </context>
 <context>

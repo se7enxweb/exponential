@@ -19,7 +19,11 @@
 
 class expApiI18nOperations implements expApiOperationProvider
 {
-    /** The version states that count as an edit of a translation: published and archived. */
+    /**
+     * The version states that count as an edit of a translation: published and archived.
+     *
+     * @deprecated since 6.0.15, not used any more: see expContentLanguageStates::lastEdited()
+     */
     const EDIT_STATES = array( 1, 3 );
 
     public function set()
@@ -139,15 +143,15 @@ class expApiI18nOperations implements expApiOperationProvider
         if ( !$object instanceof eZContentObject || !$object->attribute( 'status' ) || !$object->canRead()
              || $catalogue->classByIdentifier( (string)$object->attribute( 'class_identifier' ) ) === null )
             throw new expApiProblem( 404, 'There is no content ' . (int)$input['contentId'] . ' this request may read.' );
-        $db = eZDB::instance();
         $edits = array();
-        foreach ( (array)$db->arrayQuery( 'SELECT initial_language_id, MAX(modified) AS modified FROM ezcontentobject_version WHERE contentobject_id = '
-                                          . (int)$object->attribute( 'id' ) . ' AND status IN (' . implode( ', ', self::EDIT_STATES ) . ') GROUP BY initial_language_id' ) as $row )
-        {
-            $language = eZContentLanguage::fetch( (int)$row['initial_language_id'] );
-            if ( $language instanceof eZContentLanguage )
-                $edits[(string)$language->attribute( 'locale' )] = (int)$row['modified'];
-        }
+        $objectIDs = array( $object->attribute( 'id' ) );
+        foreach ( expContentLanguageStates::lastEdited( $objectIDs, null, expContentTranslation::editedVersions( $objectIDs ) ) as $times )
+            foreach ( $times as $languageID => $time )
+            {
+                $language = eZContentLanguage::fetch( $languageID );
+                if ( $language instanceof eZContentLanguage )
+                    $edits[(string)$language->attribute( 'locale' )] = $time;
+            }
         $names = array();
         foreach ( (array)$object->languages() as $locale => $language )
             $names[(string)$locale] = (string)$object->name( false, (string)$locale );
@@ -200,8 +204,7 @@ class expApiI18nOperations implements expApiOperationProvider
         $counts = array();
         foreach ( $languages as $language )
         {
-            $id = (int)$language->attribute( 'id' );
-            $rows = $db->arrayQuery( "SELECT COUNT(*) AS n $from AND " . $db->bitAnd( 'o.language_mask', $id ) . ' > 0' );
+            $rows = $db->arrayQuery( "SELECT COUNT(*) AS n $from AND " . $language->objectSQL( 'o' ) );
             $counts[(string)$language->attribute( 'locale' )] = isset( $rows[0]['n'] ) ? (int)$rows[0]['n'] : 0;
         }
         return self::coverageOf( $subtree, isset( $total[0]['n'] ) ? (int)$total[0]['n'] : 0, $counts );

@@ -287,5 +287,29 @@ class expAccessImportTest extends PHPUnit\Framework\TestCase
             $this->assertStringContainsString( 'MDBTools', $e->getMessage() );
         }
     }
+
+    /** The live test must fail and not skip on a refusal: its text has to reach the caller of the reader factory */
+    public function testARefusalOfTheTestRunReachesTheCaller()
+    {
+        if ( !extension_loaded( 'pdo_odbc' ) && !extension_loaded( 'odbc' ) )
+            $this->markTestSkipped( 'This PHP has neither PDO_ODBC nor the odbc extension' );
+        $before = getenv( expTestRunDatabase::VARIABLE );
+        putenv( expTestRunDatabase::VARIABLE . '=' . expDataTableTestLoader::root() );
+        $message = '';
+        try
+        {
+            // a file of the installation; it is refused before any driver is asked
+            expAccessReader::create( __FILE__, 'odbc' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $message = $e->getMessage();
+        }
+        finally
+        {
+            putenv( $before === false ? expTestRunDatabase::VARIABLE : expTestRunDatabase::VARIABLE . "=$before" );
+        }
+        $this->assertStringContainsString( expTestRunDatabase::VARIABLE . ' is set', $message );
+    }
 }
 ?>

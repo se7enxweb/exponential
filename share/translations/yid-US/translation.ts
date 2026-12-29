@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count שפּראַכן</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>נאָך שפּראַכן קען מען צוגעבן אָן איינעם פֿון די ערטער; אַז קיין אָרט איז ניט פֿרייַ, געשעט עס פֿון זיך אַליין.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>אָרט</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>צוגעבן זי אָן איינעם פֿון די %max ערטער</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>אינהאַלט, קלאַסן, אָביעקט־צושטאַנדן און עטיקעטן קען מען איבערזעצן אויף איר ווי אויף יעדער אַנדערער שפּראַך, אָבער זי איז קיין מאָל ניט זייער הויפּטשפּראַך. דאָס קען מען שפּעטער ניט ענדערן.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) איז ניט אַוועקגענומען געוואָרן: %objects אָביעקטן און %classes קלאַסן האָבן נאָך אַן איבערזעצונג דערין.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>פֿרייַע ערטער פֿון %max; %extra שפּראַכן האָבן ניט קיין אָרט</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>קיין מאָל ניט ווי הויפּטשפּראַך</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>אָן אַן אָרט</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>מען קען זי ניט אַוועקנעמען: שׂרטוטים, אַלטע ווערסיעס, אָביעקט־צושטאַנדן, אַדרעסן אָדער עטיקעטן ניצן זי נאָך.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>מער ווי %max שפּראַכן</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>אָנגעשאַלטן</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ווערט אָנגעשאַלטן</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>אויסגעשאַלטן</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>אומבאַקאַנט</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>שפּראַכן קען מען צוגעבן אָן איינעם פֿון די %max ערטער. אינהאַלט ווערט איבערגעזעצט אויף זיי און געוויזן אין זיי ווי אין יעדער אַנדערער שפּראַך, אָבער זיי קענען ניט זייַן די הויפּטשפּראַך פֿון אַן אָביעקט אָדער אַ קלאַס. שפּראַכן מיט אַן אָרט בלייַבן ווי זיי זענען.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>דאָס שטערט דעם אָנשאַלטן:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>פֿאַרברייטערונגען און באַשטימונגען וואָס לייענען אַליין די %max ערטער אַרבעטן ווייַטער און זעען ניט די אַנדערע שפּראַכן. די קאָמאַנדע רעכנט זיי אויס:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>מען קען עס אויסשאַלטן ווען די %count שפּראַכן זענען אַוועקגענומען.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>אָנשאַלטן</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>אויסשאַלטן</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>קיין שפּראַך איז ניט צוגעגעבן געוואָרן: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) איז ניט אַוועקגענומען געוואָרן: שׂרטוטים, אַלטע ווערסיעס, אָביעקט־צושטאַנדן, אַדרעסן אָדער עטיקעטן ניצן זי נאָך.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>שפּראַכן איבער די %max ערטער זענען אויסגעשאַלטן.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>שפּראַכן איבער די %max ערטער זענען אָנגעשאַלטן.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>גאָרנישט איז ניט געענדערט געוואָרן: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>אַן Exponential Platform אויף דער דאַטנבאַזע קען נאָך עטלעכע מינוט האָבן דעם אַלטן ענטפֿער. אויב ס'איז דאָ אַזאַ, ליידיקט אויס איר קאַש אין איר מאַפּע:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>דעם לעצטן שריט קען מען טאָן אין %minutes מינוט אַרום. לאָדט דעמאָלט ווידער די זייַט.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>קיין אַנדער ווייכוואַרג שרייַבט ניט אין דער דאַטנבאַזע, אָדער עס איז אַ ווערסיע וואָס קען שפּראַכן איבער די %max ערטער אָדער זאָגט זיך אָפּ אויפֿצוהיטן. איר קאַש איז אויסגעליידיקט געוואָרן.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>אַן אַנדער Exponential אָדער אַ Platform וואָס קען ניט די שפּראַכן וואָלט פֿאַרלוירן זייערע איבערזעצונגען בייַם אויפֿהיטן, און ניט יעדע קען מען דאָ דערקענען.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>וועלכע ווערסיעס קענען זיי</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>גאָרנישט איז ניט געענדערט געוואָרן: צייכנט פֿריִער אָן דאָס קעסטל וועגן דעם אַנדערן ווייכוואַרג.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ס'בלייַבט נאָך איין שריט. מען קען אים טאָן אין %minutes מינוט אַרום.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>ווי אַזוי מען שרייַבט דערין דאַטעס, נומערן און געלט, פֿון share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, אָן אַן אָרט</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>מען קען ניט אַוועקנעמען %name: קיין פֿאַרעפֿנטלעכטער אינהאַלט און קיין קלאַס איז ניטאָ אין איר, אָבער שׂרטוטים, אַלטע ווערסיעס, אָביעקט־צושטאַנדן, אַדרעסן אָדער עטיקעטן ניצן זי נאָך. נעמט פֿריִער אַוועק די איבערזעצונגען.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>נאָמען אין %language_name : מען מוז עפּעס אייַנגעבן</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: די שפּראַך קען ניט זייַן די הויפּטשפּראַך, קלייַבט אויס אַן אַנדערע דערפֿאַר</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>רשימה</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>די אויסגעקליבענע אינהאַלט־שפּראַך %language עקזיסטירט מער ניט. קלייַבט אויס אַן אַנדערע.</translation>
     </message>
 </context>
 <context>

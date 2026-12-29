@@ -181,8 +181,7 @@ class expTranslationServices extends expContentServiceBase
         $out = array();
         foreach ( (array)eZContentLanguage::fetchList() as $l )
         {
-            $mask = (int)$l->attribute( 'id' );
-            $c = (int)$db->arrayQuery( "SELECT COUNT(*) AS cnt FROM ezcontentobject_tree t, ezcontentobject o WHERE t.path_string LIKE '$path%' AND t.node_id = t.main_node_id AND o.id = t.contentobject_id AND ( o.language_mask & $mask ) > 0" )[0]['cnt'];
+            $c = (int)$db->arrayQuery( "SELECT COUNT(*) AS cnt FROM ezcontentobject_tree t, ezcontentobject o WHERE t.path_string LIKE '$path%' AND t.node_id = t.main_node_id AND o.id = t.contentobject_id AND " . $l->objectSQL( 'o' ) )[0]['cnt'];
             $out[$l->attribute( 'locale' )] = $c;
         }
         return self::ok( $out, array( 'objects' => $total ) );

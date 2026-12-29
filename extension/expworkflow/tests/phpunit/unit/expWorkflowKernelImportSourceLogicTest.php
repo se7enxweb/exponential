@@ -31,5 +31,9 @@ class expWorkflowKernelImportSourceLogicTest extends TestCase
         $row = array( 'data_text1' => '1,2', 'data_text2' => ' ', 'data_text5' => '5', 'data_int2' => 3 );
         $this->assertSame( array( 'section', 'class', 'language' ), expWorkflowKernelImportSource::multiplexerConditions( $row ) );
         $this->assertSame( array(), expWorkflowKernelImportSource::multiplexerConditions( array( 'data_int2' => 1 ) ) );
+        // languages the mask cannot hold are codes behind the classes
+        $this->assertSame( array( 'language' ), expWorkflowKernelImportSource::multiplexerConditions( array( 'data_text5' => 'gsw-CH,ita-IT' ) ) );
+        $this->assertSame( array( 'class', 'language' ), expWorkflowKernelImportSource::multiplexerConditions( array( 'data_text5' => '5,gsw-CH' ) ) );
+        $this->assertSame( array( 'gsw-CH' ), expWorkflowKernelImportSource::languageCodes( array( 'data_text5' => '-1,5,gsw-CH' ) ) );
     }
 }

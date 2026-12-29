@@ -68,7 +68,7 @@ class Translation extends \Exponential\Runnable\ModuleView
                 $newInitialLanguageID = $module->actionParameter( 'InitialLanguageID' );
 
                 $language = \eZContentLanguage::fetch( $newInitialLanguageID );
-                if ( $language )
+                if ( $language && !$language->isExtra() )
                 {
                     $class->setAttribute( 'initial_language_id', $newInitialLanguageID );
                     $class->setAlwaysAvailableLanguageID( $newInitialLanguageID );

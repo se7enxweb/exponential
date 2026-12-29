@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Nkóta %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Nkóta oyo eleki yango ekoki kobakisama kozanga moko ya bisika oyo; soki esika moko te etikali, yango esalemaka yango moko.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Esika</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Bakisá yango kozanga moko ya bisika %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Makambo, bakalasi, ba-ezalela ya biloko mpe bilembo ekoki kobongolama na lokóta yango lokola na lokóta mosusu nyɔ́nsɔ, kasi ekozala ata moke te lokóta na yango ya liboso. Likambo oyo ekoki kobongwana te na nsima.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) elongolami te: biloko %objects mpe bakalasi %classes ezali naino na libongoli na yango.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Bisika oyo etikali na %max; nkóta oyo ezangi esika: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ata moke te lokóta ya liboso</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ezangi esika</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ekoki kolongolama te: bibrouillon, ba-version ya kala, ba-ezalela ya biloko, ba-adresi to bilembo ezali naino kosalela yango.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Nkóta koleka %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Epelisami</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ezali kopelisama</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ebomami</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Eyebani te</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Nkóta ekoki kobakisama kozanga moko ya bisika %max. Makambo ebongolamaka mpe emonisamaka na nkóta yango lokola na lokóta mosusu nyɔ́nsɔ, kasi ekoki kozala lokóta ya liboso ya eloko to ya kalasi te. Nkóta oyo ezali na esika etikalaka ndenge ezali.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Makambo oyo ezali kopekisa kopelisa:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ba-extension mpe bibongiseli oyo etángaka yango moko bisika %max ekokoba kosala mpe emonaka nkóta mosusu te. Commande oyo epesaka liste na yango:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Ekoki kobomama ntango nkóta oyo %count ekolongolama.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Pelisá</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Bomá</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Lokóta moko te ebakisami: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) elongolami te: bibrouillon, ba-version ya kala, ba-ezalela ya biloko, ba-adresi to bilembo ezali naino kosalela yango.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Nkóta oyo eleki bisika %max ebomami.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Nkóta oyo eleki bisika %max epelisami.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Eloko ebongwani te: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform oyo ezali na base de données oyo ekoki kozala na eyano ya kala na boumeli ya mwa miniti. Soki ezali, pɛtɔlá cache na yango na dossier na yango:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Etape ya nsuka ekoki kosalema nsima ya miniti %minutes. Fungolá lokasa oyo lisusu na ntángo wana.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Logiciel mosusu te ekomaka na base de données oyo, to ezali version oyo eyebi nkóta oyo eleki bisika %max to oyo eboyaka kobomba. Cache na yango epɛtɔlami.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential mosusu to Platform oyo eyebi nkóta oyo te ekobungisa mabongoli na yango ntango ekobomba, mpe nyɔ́nsɔ te ekoki koyebana awa.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ba-version nini eyebi yango</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Eloko ebongwani te: ponà liboso case oyo etali ba-logiciel mosusu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Etape moko etikali. Ekoki kosalema nsima ya miniti %minutes.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Ndenge bakomaka bamokɔ́lɔ, motango mpe mbongo na yango, uta na share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ezangi esika</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ekoki kolongolama te: makambo oyo ebimisami to kalasi moko te ezali na lokóta yango, kasi bibrouillon, ba-version ya kala, ba-ezalela ya biloko, ba-adresi to bilembo ezali naino kosalela yango. Longolá mabongoli wana liboso.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Nkómbó na %language_name: makambo esengeli</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: lokóta oyo ekoki kozala lokóta ya liboso te, ponà mosusu</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
     <message>
         <source>List</source>
         <translation>Liste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Lokóta ya makambo oyo eponamaki %language ezali lisusu te. Ponà mosusu.</translation>
     </message>
 </context>
 <context>

@@ -135,7 +135,7 @@ class expPDODBTest extends PHPUnit\Framework\TestCase
         $password = 'Sup3rS3cret!x';
         try
         {
-            new expPDODB( array( 'pdo_dsn' => 'sqlite:/nonexistent-t691-dir/sub/x.db;password=' . $password, 'pdo_driver' => 'sqlite',
+            new expPDODB( array( 'pdo_dsn' => 'sqlite:/nonexistent-t691-dir/sub/test.db;password=' . $password, 'pdo_driver' => 'sqlite',
                                  'user' => 'reader', 'password' => $password ) );
             $this->fail( 'a connection to a file in a missing directory' );
         }

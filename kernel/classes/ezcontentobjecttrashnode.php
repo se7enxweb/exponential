@@ -568,9 +568,11 @@ class eZContentObjectTrashNode extends eZContentObjectTreeNode
         }
 
         // the name in the most prioritized language the object has, as eZContentLanguage::sqlFilter() picks it
+        $languageInfo = eZContentObjectTreeNode::mongoLanguageInfo();
+        $extraInfo = !empty( $languageInfo['extra'] ) ? $languageInfo : false;
         $languageIDs = array();
         $mask = 1;
-        foreach ( eZContentLanguage::prioritizedLanguages() as $language )
+        foreach ( $extraInfo ? array() : eZContentLanguage::prioritizedLanguages() as $language )
         {
             $languageIDs[] = (int)$language->attribute( 'id' );
             $mask += (int)$language->attribute( 'id' );
@@ -587,8 +589,11 @@ class eZContentObjectTrashNode extends eZContentObjectTreeNode
         $pipeline[] = array( '$lookup' => array( 'from' => 'ezcontentobject', 'localField' => 'contentobject_id',
                                                  'foreignField' => 'id', 'as' => '_obj' ) );
         $pipeline[] = array( '$unwind' => '$_obj' );
-        $pipeline[] = array( '$match' => array( '$expr' => array( '$gt' => array( array( '$bitAnd' => array(
-            array( '$convert' => array( 'input' => '$_obj.language_mask', 'to' => 'long', 'onError' => 0, 'onNull' => 0 ) ), $mask ) ), 0 ) ) ) );
+        if ( $extraInfo )
+            $pipeline = array_merge( $pipeline, eZContentObjectTreeNode::mongoLanguageStages( $extraInfo, '_obj.' ) );
+        else
+            $pipeline[] = array( '$match' => array( '$expr' => array( '$gt' => array( array( '$bitAnd' => array(
+                array( '$convert' => array( 'input' => '$_obj.language_mask', 'to' => 'long', 'onError' => 0, 'onNull' => 0 ) ), $mask ) ), 0 ) ) ) );
         if ( isset( $params['ClassIDList'] ) && is_array( $params['ClassIDList'] ) && $params['ClassIDList'] )
             $pipeline[] = array( '$match' => array( '_obj.contentclass_id' => array( '$in' => array_values( array_map( 'intval', $params['ClassIDList'] ) ) ) ) );
         $pipeline[] = array( '$lookup' => array( 'from' => 'ezcontentclass', 'let' => array( 'cid' => '$_obj.contentclass_id' ),
@@ -599,7 +604,7 @@ class eZContentObjectTrashNode extends eZContentObjectTreeNode
         $pipeline[] = array( '$unwind' => '$_cls' );
         $pipeline[] = array( '$lookup' => array( 'from' => 'ezcontentobject_name',
                                                  'let' => array( 'oid' => '$contentobject_id', 'ver' => '$contentobject_version' ),
-                                                 'pipeline' => array( array( '$match' => array( '$expr' => array( '$and' => array(
+                                                 'pipeline' => $extraInfo ? eZContentObjectTreeNode::mongoNameLookupPipeline( $extraInfo ) : array( array( '$match' => array( '$expr' => array( '$and' => array(
                                                      array( '$eq' => array( '$contentobject_id', '$$oid' ) ),
                                                      array( '$eq' => array( '$content_version', '$$ver' ) ) ) ) ) ),
                                                      array( '$addFields' => array( '_rank' => $rank ) ),

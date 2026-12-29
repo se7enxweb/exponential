@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count भाषाः</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>एताभ्यः अधिकाः भाषाः एतादृशं स्थानं विना योजयितुं शक्यन्ते; यदा किमपि स्थानं रिक्तं नास्ति तदा तत् स्वयमेव भवति।</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>स्थानम्</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max स्थानेषु एकमपि विना एतां योजयतु</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>विषयवस्तु, वर्गाः, पदार्थावस्थाः सङ्केतपदानि च अन्यभाषासु इव अस्याम् अपि अनुवदितुं शक्यन्ते, किन्तु एषा कदापि तेषां मुख्यभाषा न भवति। एतत् पश्चात् परिवर्तयितुं न शक्यते।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) न अपसारिता: %objects पदार्थानां %classes वर्गाणां च अद्यापि अस्यां अनुवादः अस्ति।</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max स्थानेषु अवशिष्टानि; %extra भाषाणां स्थानं नास्ति</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>मुख्यभाषारूपेण कदापि न</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>स्थानं विना</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>अपसारयितुं न शक्यते: प्रारूपाणि, पुरातनसंस्करणानि, पदार्थावस्थाः, सङ्केताः सङ्केतपदानि वा इदानीमपि एताम् उपयुञ्जते।</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max भाषाभ्यः अधिकाः भाषाः</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>सक्रियीकृतम्</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>सक्रियीक्रियते</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>निष्क्रियीकृतम्</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>अज्ञातम्</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max स्थानेषु एकमपि विना भाषाः योजयितुं शक्यन्ते। विषयवस्तु अन्यभाषासु इव तासु अनूद्यते दर्श्यते च, किन्तु ताः पदार्थस्य वर्गस्य वा मुख्यभाषाः भवितुं न शक्नुवन्ति। स्थानयुक्ताः भाषाः यथापूर्वं तिष्ठन्ति।</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>सक्रियीकरणे एते बाधकाः सन्ति:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>ये विस्ताराः विन्यासाः च %max स्थानानि स्वयं पठन्ति ते कार्यं कुर्वन्ति एव, अन्याः भाषाः तु न पश्यन्ति। एषः आदेशः तान् सूचीकरोति:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>एतासां %count भाषाणाम् अपसारणानन्तरं तत् निष्क्रियं कर्तुं शक्यते।</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>सक्रियीकरणम्</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>निष्क्रियीकरणम्</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>कापि भाषा न योजिता: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) न अपसारिता: प्रारूपाणि, पुरातनसंस्करणानि, पदार्थावस्थाः, सङ्केताः सङ्केतपदानि वा इदानीमपि एताम् उपयुञ्जते।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max स्थानेभ्यः अधिकानां भाषाणां सुविधा निष्क्रिया अस्ति।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max स्थानेभ्यः अधिकानां भाषाणां सुविधा सक्रिया अस्ति।</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>किमपि न परिवर्तितम्: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>अस्मिन् दत्तांशकोशे स्थितस्य Exponential Platform इत्यस्य समीपे कतिपयनिमेषान् यावत् पुरातनम् उत्तरं भवितुम् अर्हति। यदि तादृशम् अस्ति तर्हि तस्य सञ्चिकाधान्यां तस्य सञ्चयस्मृतिं शुद्धीकरोतु:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>अन्तिमः सोपानः %minutes निमेषेभ्यः परं कर्तुं शक्यते। तदा एतत् पृष्ठं पुनः उद्घाटयतु।</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>अन्यः कोऽपि तन्त्रांशः अस्मिन् दत्तांशकोशे न लिखति, अथवा तस्य संस्करणं %max स्थानेभ्यः अधिकाः भाषाः जानाति संरक्षणं न अङ्गीकरोति वा। तस्य सञ्चयस्मृतिः शुद्धा कृता।</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>यत् अन्यत् Exponential अथवा Platform एताः भाषाः न जानाति तत् संरक्षणकाले तासाम् अनुवादान् नाशयेत्, तादृशं सर्वम् अत्र अभिज्ञातुं न शक्यते।</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>कानि संस्करणानि एताः भाषाः जानन्ति</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>किमपि न परिवर्तितम्: प्रथमम् अन्यतन्त्रांशविषयिकां चयनपेटिकां चिह्नयतु।</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>एकः सोपानः अवशिष्टः। सः %minutes निमेषेभ्यः परं कर्तुं शक्यते।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>अस्यां दिनाङ्काः सङ्ख्याः धनं च कथं लिख्यन्ते, share/locale तः</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, स्थानं विना</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name अपसारयितुं न शक्यते: अस्यां भाषायां किमपि प्रकाशितं विषयवस्तु कोऽपि वर्गः वा नास्ति, किन्तु प्रारूपाणि, पुरातनसंस्करणानि, पदार्थावस्थाः, सङ्केताः सङ्केतपदानि वा इदानीमपि एताम् उपयुञ्जते। प्रथमं तान् अनुवादान् अपसारयतु।</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name इत्यस्यां नाम: निवेशः आवश्यकः</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: एषा भाषा मुख्यभाषा भवितुं न शक्नोति, तदर्थम् अन्यां भाषां चिनोतु</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>सूचिः</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>चिता विषयवस्तुभाषा %language इदानीं न विद्यते। अन्यां चिनोतु।</translation>
     </message>
 </context>
 <context>

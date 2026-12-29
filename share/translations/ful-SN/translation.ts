@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Ɗemɗe %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ɗemɗe ɓurtuɗe ɗeen ina mbaawi ɓeydeede tawa njogaaki hay gooto e ɗee nokkuuji; so nokku ɓolo heddaaki, ɗuum waɗata ko hoore mum.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Nokku</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ɓeydu ɗum tawa jogaaki hay gooto e nokkuuji %max ɗii</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Loowdi, sifaaji, ngonkaaji geɗe e maandeeji ina mbaawi fireede e maggal hono ɗemngal goɗngal fof, kono ngal laatotaako abada ɗemngal majji mawngal. Ɗuum waawaa wayleede caggal ɗuum.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ittaaka: geɗe %objects e sifaaji %classes ngoodi firo nder mayre fahin.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Nokkuuji keddiiɗi e %max; ɗemɗe %extra ngalaa nokku</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>laatotaako abada ɗemngal mawngal</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>alaa nokku</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ittataa: daartooli, yamreeji kiiɗɗi, ngonkaaji geɗe, ñiiɓirɗe walla maandeeji ina kuutoroo ngal haa jooni.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Ɗemɗe ɓurɗe %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Huuɓnaama</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ina huuɓnee jooni</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ñifaama</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Anndaaka</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Ɗemɗe ina mbaawi ɓeydeede tawa njogaaki hay gooto e nokkuuji %max ɗii. Loowdi ina firee e majje, ina hollee e majje hono e ɗemngal goɗngal fof, kono ɗe mbaawaa laataade ɗemngal mawngal huunde walla sifaa. Ɗemɗe jogiiɗe nokku keddoto ko no ngonirnoo nii.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ɗum ɗoo ina haɗa huuɓnude ɗum:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ɓeydaaji e teelte jangooje nokkuuji %max ɗii e hoore mum en ina njokka gollude, kono nji'ataa ɗemɗe goɗɗe ɗee. Ndee yamiroore ina limta ɗi:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Ina waawi ñifeede so ɗee ɗemɗe %count ittaama.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Huuɓnu</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Ñif</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Alaa ɗemngal ɓeydaama: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ittaaka: daartooli, yamreeji kiiɗɗi, ngonkaaji geɗe, ñiiɓirɗe walla maandeeji ina kuutoroo ngal haa jooni.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Ɗemɗe ɓurtuɗe nokkuuji %max ɗii ñifaama.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Ɗemɗe ɓurtuɗe nokkuuji %max ɗii huuɓnaama.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Huunde waylaaka: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform gonɗo e ndee base de données ina waawi jogaade jaabawol kiiɗngol ngol e nder minitaaji seeɗa. So gooto ina woodi, laɓɓin cache makko e dossier makko:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Jahal cakkitiingal ina waawi waɗeede caggal minit %minutes. Loow hello ngoo kadi e oon waktu.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Alaa logiciel goɗɗo binndoowo e ndee base de données, walla ko yamre anndunde ɗemɗe ɓurtuɗe nokkuuji %max ɗii walla salotoonde mooftude. Cache mum laɓɓinaama.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential goɗɗo walla Platform mo anndaa ɗee ɗemɗe maa majjin pirooji majje so ina moofta, tee wonaa fof mbaawi anndeede ɗoo.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Yamreeji annduɗi ɗe</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Huunde waylaaka: maandu adan kaaso logiciel goɗɗo oo.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Heddii jahal gooto. Ina waawi waɗeede caggal minit %minutes.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>No ñalɗi, limle e kaalis winndetee nder mayre, diga share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, alaa nokku</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ittataa: alaa loowdi yaltinaandi walla sifaa gonɗo e maggal, kono daartooli, yamreeji kiiɗɗi, ngonkaaji geɗe, ñiiɓirɗe walla maandeeji ina kuutoroo ngal haa jooni. Itt ɗiin pirooji adan.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Innde e %language_name: naatnugol ina haani</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ngal ɗemngal waawaa laataade ɗemngal mawngal, suɓano ɗum ɗemngal goɗngal</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
     <message>
         <source>List</source>
         <translation>Doggol</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ɗemngal loowdi suɓaangal %language alaa kadi. Suɓo goɗngal.</translation>
     </message>
 </context>
 <context>

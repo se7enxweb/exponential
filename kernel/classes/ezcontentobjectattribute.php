@@ -328,7 +328,7 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
             $languageCode = eZContentObject::defaultLanguage();
         }
 
-        $languageID = eZContentLanguage::idByLocale( $languageCode );
+        $languageID = eZContentLanguage::maskByLocale( $languageCode );
 
         $row = array(
             "id" => null,
@@ -1097,7 +1097,7 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
             }
             $tmp->setAttribute( 'id', $id );
             $tmp->setAttribute( 'language_code', $newLanguageCode );
-            $tmp->setAttribute( 'language_id', eZContentLanguage::idByLocale( $newLanguageCode ) );
+            $tmp->setAttribute( 'language_id', eZContentLanguage::maskByLocale( $newLanguageCode ) );
         }
 
         $db = eZDB::instance();
@@ -1130,7 +1130,8 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
     */
     function translateTo( $languageCode, $updateLanguageMask = true )
     {
-        $languageID = eZContentLanguage::idByLocale( $languageCode );
+        // 0 for a language without a bit, which gets a row in exp_content_translation below
+        $languageID = eZContentLanguage::maskByLocale( $languageCode );
 
         $tmp = clone $this;
         $tmp->setAttribute( 'id', null );
@@ -1150,6 +1151,9 @@ class eZContentObjectAttribute extends eZPersistentObject implements expPersiste
             {
                 $version = $tmp->objectVersion();
                 $version->updateLanguageMask( (int) $version->languageMask() | (int) $languageID, false );
+                $language = eZContentLanguage::fetchByLocale( $languageCode );
+                if ( $language && $language->isExtra() )
+                    expContentTranslation::add( $tmp->attribute( 'contentobject_id' ), $currentVersionNumber, $language->attribute( 'id' ) );
             }
         }
         catch ( Throwable $e )

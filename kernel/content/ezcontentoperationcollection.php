@@ -252,6 +252,7 @@ class eZContentOperationCollection
                 return array( 'published' => (int)$object->attribute( 'published' ) > 0 && (int)$object->attribute( 'status' ) == eZContentObject::STATUS_PUBLISHED,
                               'version' => (int)$object->attribute( 'current_version' ),
                               'language_mask' => (int)$object->attribute( 'language_mask' ),
+                              'extra_languages' => $object->languageSet()->extraIDs(),
                               'modified' => (int)$object->attribute( 'modified' ) );
             } );
         }
@@ -357,8 +358,8 @@ class eZContentOperationCollection
      */
     static protected function auditPublished( $object, $version, array $before )
     {
-        $languagesBefore = $before['published'] ? expAuditHook::languages( $before['language_mask'] ) : array();
-        $languagesAfter = expAuditHook::languages( $object->attribute( 'language_mask' ) );
+        $languagesBefore = $before['published'] ? expAuditHook::languages( $before['language_mask'], isset( $before['extra_languages'] ) ? $before['extra_languages'] : array() ) : array();
+        $languagesAfter = expAuditHook::languages( $object->attribute( 'language_mask' ), $object->languageSet()->extraIDs() );
         $mainNodeID = (int)$object->attribute( 'main_node_id' );
         $target = $mainNodeID ? array( 'type' => 'node', 'id' => $mainNodeID ) : null;
         $objectDesc = expAuditHook::object( $object ) + array( 'version' => (int)$version->attribute( 'version' ) );
@@ -1199,29 +1200,44 @@ class eZContentOperationCollection
         }
         $publishedVersion = $object->version( $publishedVersionNum );
         $publishedVersionTranslations = $publishedVersion->translations();
-        $publishedLanguages = eZContentLanguage::languagesByMask( $object->attribute( 'language_mask' ) );
-        $publishedLanguageCodes = array_keys( $publishedLanguages );
+        $publishedLanguageCodes = $object->languageSet()->codes();
 
         $version = $object->version( $versionNum );
-        $versionTranslationList = array_keys( eZContentLanguage::languagesByMask( $version->attribute( 'language_mask' ) ) );
+        $versionTranslationList = $version->languageSet()->codes();
 
-        foreach ( $publishedVersionTranslations as $translation )
+        // An object with languages without a bit can have hundreds of translations: one transaction for all of their
+        // fields instead of one for each field
+        $db = $object->languageSet()->extraIDs() ? eZDB::instance() : null;
+        if ( $db )
+            $db->begin();
+        try
         {
-            $translationLanguageCode = $translation->attribute( 'language_code' );
-            if ( in_array( $translationLanguageCode, $versionTranslationList )
-                || !in_array( $translationLanguageCode, $publishedLanguageCodes ) )
+            foreach ( $publishedVersionTranslations as $translation )
             {
-                continue;
+                $translationLanguageCode = $translation->attribute( 'language_code' );
+                if ( in_array( $translationLanguageCode, $versionTranslationList )
+                    || !in_array( $translationLanguageCode, $publishedLanguageCodes ) )
+                {
+                    continue;
+                }
+
+                foreach ( $translation->objectAttributes() as $attribute )
+                {
+                    $clonedAttribute = $attribute->cloneContentObjectAttribute( $versionNum, $publishedVersionNum, $objectID );
+                    $clonedAttribute->sync();
+                }
             }
 
-            foreach ( $translation->objectAttributes() as $attribute )
-            {
-                $clonedAttribute = $attribute->cloneContentObjectAttribute( $versionNum, $publishedVersionNum, $objectID );
-                $clonedAttribute->sync();
-            }
+            $version->updateLanguageMask();
         }
-
-        $version->updateLanguageMask();
+        catch ( Throwable $e )
+        {
+            if ( $db && $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
+        }
+        if ( $db )
+            $db->commit();
     }
 
     /*!
@@ -2299,7 +2315,7 @@ class eZContentOperationCollection
         $language = eZContentLanguage::fetch( $newInitialLanguageID );
         // The main language must be a translation the object has; otherwise its name would be emptied.
         if ( $language and !$language->attribute( 'disabled' )
-             and ( (int)$object->attribute( 'language_mask' ) & (int)$language->attribute( 'id' ) ) )
+             and !$language->isExtra() and $object->languageSet()->has( $language ) )
         {
             // Audit (doc/eng-us/bc/6.0/audit.md, content.object.initial_language)
             if ( class_exists( 'expAuditHook' ) && $object->attribute( 'initial_language_id' ) != $newInitialLanguageID )
@@ -2388,7 +2404,7 @@ class eZContentOperationCollection
             return array( 'status' => true );
         }
         $auditLanguagesBefore = class_exists( 'expAuditHook' ) && expAuditHook::on( 'content.object.translation.remove' )
-                                ? expAuditHook::languages( $object->attribute( 'language_mask' ) ) : null;
+                                ? expAuditHook::languages( $object->attribute( 'language_mask' ), $object->languageSet()->extraIDs() ) : null;
 
         $auditRemoved = array();
         foreach( $languageIDArray as $languageID )
@@ -2415,7 +2431,7 @@ class eZContentOperationCollection
                 return array( 'object' => expAuditHook::object( $object ),
                               'target' => array( 'type' => 'language', 'id' => implode( ',', $locales ) ),
                               'before' => array( 'languages' => $auditLanguagesBefore ),
-                              'after' => array( 'languages' => $object ? expAuditHook::languages( $object->attribute( 'language_mask' ) ) : array() ) );
+                              'after' => array( 'languages' => $object ? expAuditHook::languages( $object->attribute( 'language_mask' ), $object->languageSet()->extraIDs() ) : array() ) );
             } );
 
         // Nothing removed, nothing to re-index or to clear.

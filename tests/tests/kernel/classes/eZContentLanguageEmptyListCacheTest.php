@@ -126,9 +126,11 @@ class eZContentLanguageEmptyListCacheTest extends PHPUnit\Framework\TestCase
     {
         $db = $this->database( self::ENGLISH );
         eZContentLanguage::fetchList();
+        $reads = $db->reads;
         $this->forget();
         clearstatcache();
         self::assertSame( array( 2 ), array_keys( eZContentLanguage::fetchList() ) );
-        self::assertSame( 1, $db->reads );
+        self::assertSame( 2, $reads, 'the languages, and whether extra languages are switched on' );
+        self::assertSame( $reads, $db->reads, 'nothing is read when the file is there' );
     }
 }

@@ -39,12 +39,12 @@ class expSQLServerSchemaLiveTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( $master->query( "CREATE DATABASE [$name]" ), (string)$master->errorMessage() );
         $master->close();
         $this->db = expSQLServerTestKit::liveDriver( array(), array( 'database' => $name ) );
-        $this->assertInstanceOf( 'expSQLServerDB', $this->db );
+        $this->assertInstanceOf( 'expSQLServerDB', $this->db, is_string( $this->db ) ? $this->db : '' );
     }
 
     protected function tearDown(): void
     {
-        if ( $this->db )
+        if ( $this->db instanceof expSQLServerDB )
             $this->db->close();
         $master = expSQLServerTestKit::liveDriver( array(), array( 'database' => 'master' ) );
         if ( $master instanceof expSQLServerDB )

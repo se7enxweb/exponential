@@ -153,9 +153,16 @@ class eZContentObjectStateGroup extends eZPersistentObject
             $rows = $db->arrayQuery( $sql, array( 'limit' => $limit, 'offset' => $offset ) );
         }
 
+        $shown = array();
+        foreach ( $rows as $row )
+            $shown[(int)$row['id']] = (int)$row['language_id'] & ~1;
+        $better = expStateTranslation::better( expStateTranslation::GROUP, $shown );
+
         $stateGroups = array();
         foreach ( $rows as $row )
         {
+            if ( isset( $better[(int)$row['id']] ) )
+                $row = array( 'real_language_id' => $better[(int)$row['id']]['language_id'] ) + $better[(int)$row['id']] + $row;
             $stateGroup = new eZContentObjectStateGroup( $row );
             $stateGroupLanguage = new eZContentObjectStateGroupLanguage( $row );
             $stateGroup->setLanguageObject( $stateGroupLanguage );
@@ -301,7 +308,7 @@ class eZContentObjectStateGroup extends eZPersistentObject
             $allTranslations = array();
             foreach ( $this->translations() as $translation )
             {
-                $languageID = $translation->attribute( 'language_id' ) & ~1;
+                $languageID = expExtraLanguage::isExtraID( $translation->attribute( 'language_id' ) ) ? $translation->realLanguageID() : $translation->attribute( 'language_id' ) & ~1;
                 $allTranslations[$languageID] = $translation;
             }
 
@@ -371,7 +378,7 @@ class eZContentObjectStateGroup extends eZPersistentObject
      */
     public function languages()
     {
-        return isset( $this->LanguageMask ) ? eZContentLanguage::prioritizedLanguagesByMask( $this->LanguageMask ) : array();
+        return isset( $this->LanguageMask ) ? expStateTranslation::languages( expStateTranslation::GROUP, $this->ID, $this->LanguageMask ) : array();
     }
 
     /**
@@ -407,12 +414,15 @@ class eZContentObjectStateGroup extends eZPersistentObject
         $db->begin();
         try
         {
+            $wrong = expStateTranslation::wrongMainLanguage( $this->DefaultLanguageID, $this->allTranslations() );
+            if ( $wrong )
+                throw new InvalidArgumentException( $wrong->attribute( 'locale' ) . ' cannot be the main language of an object state group' );
 
             $languageMask = 1;
             // set language mask and always available bits
             foreach ( $this->AllTranslations as $translation )
             {
-                if ( $translation->hasData() )
+                if ( $translation->hasData() && !expExtraLanguage::isExtraID( $translation->attribute( 'real_language_id' ) ) )
                 {
                     $languageID = $translation->attribute( 'real_language_id' );
                     if ( empty( $this->DefaultLanguageID ) )
@@ -439,9 +449,12 @@ class eZContentObjectStateGroup extends eZPersistentObject
             eZPersistentObject::storeObject( $this, $fieldFilters );
 
             // store or remove translations
+            expStateTranslation::store( expStateTranslation::GROUP, $this->ID, $this->AllTranslations );
             foreach ( $this->AllTranslations as $translation )
             {
-                if ( !$translation->hasData() )
+                if ( expExtraLanguage::isExtraID( $translation->attribute( 'real_language_id' ) ) )
+                    $translation->setAttribute( 'contentobject_state_group_id', $this->ID );
+                else if ( !$translation->hasData() )
                 {
                     // the name and description are empty
                     // so the translation needs to be removed if it was stored before
@@ -554,6 +567,13 @@ class eZContentObjectStateGroup extends eZPersistentObject
             }
         }
 
+        $wrong = expStateTranslation::wrongMainLanguage( $this->DefaultLanguageID, $this->allTranslations() );
+        if ( $wrong )
+        {
+            $isValid = false;
+            $messages[] = ezpI18n::tr( 'kernel/state/edit', '%language_name: this language cannot be the main language, choose another one for it', null, array( '%language_name' => $wrong->attribute( 'locale_object' )->attribute( 'intl_language_name' ) ) );
+        }
+
         if ( $translationsWithData == 0 )
         {
             $isValid = false;
@@ -621,6 +641,7 @@ class eZContentObjectStateGroup extends eZPersistentObject
                 eZContentObjectState::removeByID( $state->attribute( 'id' ) );
             }
             eZPersistentObject::removeObject( eZContentObjectStateGroupLanguage::definition(), array( 'contentobject_state_group_id' => $id ) );
+            expStateTranslation::remove( expStateTranslation::GROUP, $id );
             eZPersistentObject::removeObject( eZContentObjectStateGroup::definition(), array( 'id' => $id ) );
             // the group's StateGroup_<identifier> limitation goes with it, as store() adds it
             eZExpiryHandler::instance()->setTimestamp( 'state-limitations', time() );

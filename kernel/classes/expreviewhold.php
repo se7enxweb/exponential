@@ -293,7 +293,7 @@ class expReviewHold
         $done = array();
         if ( $locale === null )
         {
-            $top = eZContentLanguage::topPriorityLanguage();
+            $top = eZContentLanguage::topPriorityMainLanguage();
             $locale = $top instanceof eZContentLanguage ? (string)$top->attribute( 'locale' ) : 'eng-GB';
         }
         $group = self::group();

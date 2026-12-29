@@ -110,7 +110,9 @@ class Translations extends \Exponential\Runnable\ModuleView
                 $locale = \eZLocale::instance( $translationLocale );
                 if ( $locale->isValid() )
                 {
-                    $translation = \eZContentLanguage::addLanguage( $locale->localeCode(), $translationName );
+                    // the box is there only when languages beyond the 62 are switched on; addLanguage() refuses it otherwise
+                    $withoutPlace = $Module->hasActionParameter( 'WithoutPlace' ) && (bool) $Module->actionParameter( 'WithoutPlace' );
+                    $translation = \eZContentLanguage::addLanguage( $locale->localeCode(), $translationName, $withoutPlace );
                     if ( $translation )
                     {
                         \ezpEvent::getInstance()->notify( 'content/translations/cache', array( $translation->attribute( 'id' ) ) );
@@ -122,7 +124,7 @@ class Translations extends \Exponential\Runnable\ModuleView
                     {
                         // addLanguage() refuses when every bit of the language mask is taken, or when the free ones
                         // still carry content of removed languages.
-                        $full = count( \eZContentLanguage::fetchList() ) >= \eZContentLanguage::maxCount();
+                        $full = self::usedPlaces( \eZContentLanguage::fetchList() ) >= \eZContentLanguage::maxCount();
                         $feedback[] = array( 'ok' => false,
                                              'message' => !$full ? \ezpI18n::tr( self::I18N, 'No language was added: %reason', null, array( '%reason' => \eZContentLanguage::addLanguageError() ) )
                                                         : \ezpI18n::tr( self::I18N, 'No language was added: this installation already has the most content languages it can hold (%max). Remove a language that no object or class uses to free a place.', null,
@@ -178,7 +180,10 @@ class Translations extends \Exponential\Runnable\ModuleView
                     else
                     {
                         $feedback[] = array( 'ok' => false,
-                                             'message' => \ezpI18n::tr( self::I18N, '%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.', null,
+                                             'message' => $objects === 0 && $classes === 0
+                                                        ? \ezpI18n::tr( self::I18N, '%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.', null,
+                                                                        array( '%name' => $name, '%locale' => $localeCode ) )
+                                                        : \ezpI18n::tr( self::I18N, '%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.', null,
                                                                         array( '%name' => $name, '%locale' => $localeCode, '%objects' => $objects, '%classes' => $classes ) ) );
                     }
                 }
@@ -193,6 +198,10 @@ class Translations extends \Exponential\Runnable\ModuleView
             $db->commit();
             \ezpEvent::getInstance()->notify( 'content/translations/cache', array( $seletedIDList ) );
         }
+
+        foreach ( array( 'ExtraEnable', 'ExtraCleared', 'ExtraDisable' ) as $extraAction )
+            if ( $Module->isCurrentAction( $extraAction ) )
+                $feedback[] = self::switchExtra( $extraAction, $Module->hasActionParameter( 'Confirmed' ) && (bool) $Module->actionParameter( 'Confirmed' ) );
 
         $defaultLocale = (string) \eZINI::instance()->variable( 'RegionalSettings', 'ContentObjectLocale' );
         $interfaceLocale = (string) \eZLocale::instance()->localeCode();
@@ -227,11 +236,12 @@ class Translations extends \Exponential\Runnable\ModuleView
         $availableTranslations = \eZContentLanguage::fetchList( true );
 
         // Every language is counted for the overview; only the page's own are drawn.
+        $extraUsage = \expExtraLanguage::usage();
         $rows = array();
         $locales = array();
         foreach ( $availableTranslations as $language )
         {
-            $rows[] = self::overviewRow( self::languageArray( $language ), self::languageCounts( $language->attribute( 'id' ) ),
+            $rows[] = self::overviewRow( self::languageArray( $language ), self::languageCounts( $language->attribute( 'id' ), $extraUsage ),
                                          $siteMap, $defaultLocale, $interfaceLocale );
             $locales[] = $language->attribute( 'locale' );
         }
@@ -247,6 +257,7 @@ class Translations extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'language_rows', $pageRows );
         $tpl->setVariable( 'language_summary', self::summary( $rows, \eZContentLanguage::maxCount(), $defaultLocale ) );
         $tpl->setVariable( 'site_languages', self::siteLanguageTable( $siteLists, $locales ) );
+        $tpl->setVariable( 'language_extra', self::extraSwitch() );
         $tpl->setVariable( 'language_feedback', $feedback );
         $tpl->setVariable( 'few_objects', self::FEW_OBJECTS );
         $tpl->setVariable( 'translation_count', $pageCount );
@@ -276,13 +287,86 @@ class Translations extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'custom_locale', $customLocale );
         $tpl->setVariable( 'locale_choices', self::localeChoices( self::installedLocales(), $existing ) );
         $tpl->setVariable( 'existing_locales', $existing );
-        $tpl->setVariable( 'language_slots', array( 'used' => count( $existing ), 'max' => \eZContentLanguage::maxCount() ) );
+        $tpl->setVariable( 'language_slots', array( 'used' => self::usedPlaces( \eZContentLanguage::fetchList() ), 'max' => \eZContentLanguage::maxCount() ) );
+        $tpl->setVariable( 'more_languages', self::moreLanguages() );
+        $tpl->setVariable( 'without_place', $Module->hasActionParameter( 'WithoutPlace' ) && (bool) $Module->actionParameter( 'WithoutPlace' ) );
         $Result['content'] = $tpl->fetch( 'design:content/translationnew.tpl' );
         $Result['path'] = array( array( 'text' => \ezpI18n::tr( 'kernel/content', 'Translation' ),
                                         'url' => false ),
                                  array( 'text' => 'New',
                                         'url' => false ) );
         return $this->viewResult( $Result, null );
+    }
+
+    /** Whether languages beyond the 62 with a bit can be added; no when the database does not say it. */
+    private static function moreLanguages()
+    {
+        try
+        {
+            return \expExtraLanguageState::isEnabled();
+        }
+        catch ( \RuntimeException $e )
+        {
+            \eZDebug::writeError( $e->getMessage(), __METHOD__ );
+            return false;
+        }
+    }
+
+    /**
+     * Switches the languages beyond the 62nd on or off, as ./console exp:language:extra does.
+     *
+     * @param string $action ExtraEnable, ExtraCleared (the second step) or ExtraDisable
+     * @param bool $confirmed with ExtraCleared: whether the box for the other software on the database is ticked
+     * @return array what to show: 'ok' and 'message'
+     */
+    public static function switchExtra( $action, $confirmed = false )
+    {
+        try
+        {
+            if ( $action === 'ExtraDisable' )
+            {
+                \expExtraLanguageSwitch::disable();
+                $message = \ezpI18n::tr( self::I18N, 'Languages beyond the %max places are switched off.', null, array( '%max' => \eZContentLanguage::maxCount() ) );
+            }
+            else if ( \expExtraLanguageSwitch::enable( false, $action === 'ExtraCleared' && $confirmed ) === \expExtraLanguageState::ENABLED )
+                $message = \ezpI18n::tr( self::I18N, 'Languages beyond the %max places are switched on.', null, array( '%max' => \eZContentLanguage::maxCount() ) );
+            else if ( $action === 'ExtraCleared' )
+                return array( 'ok' => false, 'message' => \ezpI18n::tr( self::I18N, 'Nothing was changed: tick the box about the other software first.' ) );
+            else
+                $message = \ezpI18n::tr( self::I18N, 'One step is left. It can be done in %minutes minutes.', null, array( '%minutes' => (int)ceil( \expExtraLanguageSwitch::secondsLeft() / 60 ) ) );
+            return array( 'ok' => true, 'message' => $message );
+        }
+        catch ( \RuntimeException $e )
+        {
+            return array( 'ok' => false, 'message' => \ezpI18n::tr( self::I18N, 'Nothing was changed: %reason', null, array( '%reason' => $e->getMessage() ) ) );
+        }
+    }
+
+    /**
+     * The state of the languages beyond the 62nd, for the page.
+     *
+     * @return array 'state' ('', 'pending', 'enabled', or 'unknown' when it cannot be read), 'obstacles' (string[]), 'count' of these languages,
+     *               'minutes' until the second step, 'platform' whether one is noted in the database
+     */
+    public static function extraSwitch()
+    {
+        try
+        {
+            $state = \expExtraLanguageState::read();
+            return array( 'state' => $state, 'obstacles' => $state === \expExtraLanguageState::ENABLED ? array() : \expExtraLanguageSwitch::obstacles(),
+                          'count' => $state === '' ? 0 : count( \expExtraLanguage::fetchAll() ),
+                          'minutes' => (int)ceil( \expExtraLanguageSwitch::secondsLeft() / 60 ), 'platform' => \expExtraLanguageSwitch::platformRelease() !== '' );
+        }
+        catch ( \RuntimeException $e )
+        {
+            return array( 'state' => 'unknown', 'obstacles' => array( $e->getMessage() ), 'count' => 0, 'minutes' => 0, 'platform' => false );
+        }
+    }
+
+    /** How many of the languages have one of the places, a bit. */
+    private static function usedPlaces( array $languages )
+    {
+        return count( array_filter( $languages, function ( $language ) { return !$language->isExtra(); } ) );
     }
 
     // ---- Helpers on plain arrays: no database, no settings ----------------------------------------------------
@@ -355,6 +439,9 @@ class Translations extends \Exponential\Runnable\ModuleView
             $blockers[] = 'objects';
         if ( $classes > 0 )
             $blockers[] = 'classes';
+        // a language without a bit: its drafts, old versions, states, addresses and tags keep it too
+        if ( !$blockers && !empty( $counts['in_use'] ) )
+            $blockers[] = 'other';
 
         // Allowed by the kernel, but worth a second thought.
         $warnings = array();
@@ -373,6 +460,8 @@ class Translations extends \Exponential\Runnable\ModuleView
             $hint = 'unlisted_content';
         else if ( $unlisted && $classes > 0 )
             $hint = 'unlisted_classes';
+        else if ( $blockers === array( 'other' ) )
+            $hint = '';
         else if ( $unlisted )
             $hint = 'unlisted_empty';
         else if ( $few )
@@ -391,6 +480,7 @@ class Translations extends \Exponential\Runnable\ModuleView
         return array(
             'id' => (int) $language['id'],
             'bit' => self::bitPosition( $language['id'] ),
+            'is_extra' => !empty( $language['is_extra'] ),
             'name' => $name,
             'locale' => $locale,
             'country' => (string) ( $language['country'] ?? '' ),
@@ -419,7 +509,8 @@ class Translations extends \Exponential\Runnable\ModuleView
      */
     public static function summary( array $rows, $maxCount, $defaultLocale )
     {
-        $summary = array( 'languages' => count( $rows ), 'max' => (int) $maxCount, 'free' => max( 0, (int) $maxCount - count( $rows ) ),
+        $extra = count( array_filter( array_column( $rows, 'is_extra' ) ) );
+        $summary = array( 'languages' => count( $rows ), 'extra' => $extra, 'max' => (int) $maxCount, 'free' => max( 0, (int) $maxCount - count( $rows ) + $extra ),
                           'attention' => 0, 'removable' => 0, 'unlisted' => 0, 'default_locale' => (string) $defaultLocale, 'default_name' => '' );
         foreach ( $rows as $row )
         {
@@ -528,6 +619,7 @@ class Translations extends \Exponential\Runnable\ModuleView
         $locale = $language->localeObject();
         $valid = $locale && $locale->isValid();
         return array( 'id' => (int) $language->attribute( 'id' ),
+                      'is_extra' => $language->isExtra(),
                       'name' => (string) $language->attribute( 'name' ),
                       'locale' => (string) $language->attribute( 'locale' ),
                       'country' => $valid ? (string) $locale->attribute( 'country_name' ) : '',
@@ -537,15 +629,23 @@ class Translations extends \Exponential\Runnable\ModuleView
 
     /**
      * How many objects have a translation in the language, have it as their main language, or have nothing else;
-     * and how many classes have it.
+     * and how many classes have it. A language without a bit is never the main one, and so never the only one; what
+     * else uses it is 'in_use'.
+     *
+     * @param array|null $extraUsage expExtraLanguage::usage(), when the page counts more than one language
      */
-    public static function languageCounts( $languageID )
+    public static function languageCounts( $languageID, $extraUsage = null )
     {
         $language = \eZContentLanguage::fetch( $languageID );
         if ( !$language )
             return array( 'objects' => 0, 'objects_main' => 0, 'objects_only' => 0, 'classes' => 0 );
 
         $languageID = (int) $languageID;
+        if ( $language->isExtra() )
+            return ( $extraUsage ?? \expExtraLanguage::usage() )[$languageID] + array( 'objects_main' => 0, 'objects_only' => 0 );
+
+        // The mask of an object does not name its languages without a bit
+        $withExtra = (bool) \eZContentLanguage::extraIDs();
         $db = \eZDB::instance();
         if ( $db->databaseName() === 'mongo' )
         {
@@ -555,13 +655,25 @@ class Translations extends \Exponential\Runnable\ModuleView
             };
             $main = $count( array( 'initial_language_id' => $languageID ) );
             $only = $count( array( 'language_mask' => array( '$in' => array( $languageID, $languageID + 1 ) ) ) );
+            if ( $withExtra )
+            {
+                $rows = $db->aggregate( 'exp_content_translation', array(
+                    array( '$lookup' => array( 'from' => 'ezcontentobject', 'localField' => 'contentobject_id', 'foreignField' => 'id', 'as' => '_obj' ) ),
+                    array( '$unwind' => '$_obj' ),
+                    array( '$match' => array( '_obj.language_mask' => array( '$in' => array( $languageID, $languageID + 1 ) ),
+                                              '$expr' => array( '$eq' => array( '$version', '$_obj.current_version' ) ) ) ),
+                    array( '$group' => array( '_id' => '$contentobject_id' ) ),
+                    array( '$count' => 'count' ) ) );
+                $only -= !empty( $rows ) ? (int) $rows[0]['count'] : 0;
+            }
         }
         else
         {
             $rows = $db->arrayQuery( "SELECT COUNT(*) AS count FROM ezcontentobject WHERE initial_language_id = $languageID" );
             $main = (int) $rows[0]['count'];
             // Bit 0 is the always-available flag, so "only this language" is the id with or without it.
-            $rows = $db->arrayQuery( "SELECT COUNT(*) AS count FROM ezcontentobject WHERE language_mask IN ( $languageID, " . ( $languageID + 1 ) . " )" );
+            $rows = $db->arrayQuery( "SELECT COUNT(*) AS count FROM ezcontentobject WHERE language_mask IN ( $languageID, " . ( $languageID + 1 ) . " )" .
+                ( $withExtra ? ' AND NOT EXISTS ( SELECT 1 FROM exp_content_translation t WHERE t.contentobject_id = ezcontentobject.id AND t.version = ezcontentobject.current_version )' : '' ) );
             $only = (int) $rows[0]['count'];
         }
 
@@ -580,7 +692,24 @@ class Translations extends \Exponential\Runnable\ModuleView
         $languageID = (int) $languageID;
         $limit = max( 1, (int) $limit );
         $db = \eZDB::instance();
-        if ( $db->databaseName() === 'mongo' )
+        if ( \expExtraLanguage::isExtraID( $languageID ) )
+        {
+            if ( $db->databaseName() === 'mongo' )
+                $rows = $db->aggregate( 'exp_content_translation', array(
+                    array( '$match' => array( 'language_id' => $languageID ) ),
+                    array( '$lookup' => array( 'from' => 'ezcontentobject', 'localField' => 'contentobject_id', 'foreignField' => 'id', 'as' => '_obj' ) ),
+                    array( '$unwind' => '$_obj' ),
+                    array( '$match' => array( '$expr' => array( '$eq' => array( '$version', '$_obj.current_version' ) ) ) ),
+                    array( '$sort' => array( '_obj.modified' => -1, '_obj.id' => -1 ) ),
+                    array( '$limit' => $limit ),
+                    array( '$project' => array( '_id' => 0, 'id' => '$_obj.id' ) ),
+                ) );
+            else
+                $rows = $db->arrayQuery( "SELECT o.id AS id, o.modified AS modified FROM ezcontentobject o, exp_content_translation t
+                                          WHERE t.language_id = $languageID AND o.id = t.contentobject_id AND o.current_version = t.version
+                                          ORDER BY o.modified DESC, o.id DESC", array( 'limit' => $limit ) );
+        }
+        else if ( $db->databaseName() === 'mongo' )
         {
             $rows = $db->aggregate( 'ezcontentobject', array(
                 array( '$match' => array( '$expr' => array( '$gt' => array( array( '$bitAnd' => array( '$language_mask', $languageID ) ), 0 ) ) ) ),
@@ -605,6 +734,9 @@ class Translations extends \Exponential\Runnable\ModuleView
             $languages = array();
             foreach ( \eZContentLanguage::decodeLanguageMask( (int) $object->attribute( 'language_mask' ), true )['language_list'] ?? array() as $locale )
                 $languages[] = $locale;
+            foreach ( $object->languageSet()->languages() as $language )
+                if ( $language->isExtra() )
+                    $languages[] = (string) $language->attribute( 'locale' );
             $objects[] = array( 'id' => (int) $object->attribute( 'id' ),
                                 'name' => (string) $object->attribute( 'name' ),
                                 'class_name' => (string) $object->attribute( 'class_name' ),
@@ -627,12 +759,14 @@ class Translations extends \Exponential\Runnable\ModuleView
     public static function classesInLanguage( $languageID )
     {
         $languageID = (int) $languageID;
+        $language = \eZContentLanguage::fetch( $languageID );
+        $extraCode = $language && $language->isExtra() ? (string) $language->attribute( 'locale' ) : false;
         $classes = array();
         foreach ( array( \eZContentClass::VERSION_STATUS_DEFINED, \eZContentClass::VERSION_STATUS_TEMPORARY, \eZContentClass::VERSION_STATUS_MODIFIED ) as $status )
         {
             foreach ( (array) \eZContentClass::fetchList( $status, true ) as $class )
             {
-                if ( ( (int) $class->attribute( 'language_mask' ) & $languageID ) === 0 )
+                if ( $extraCode !== false ? !$class->NameList->hasNameInLocale( $extraCode ) : ( (int) $class->attribute( 'language_mask' ) & $languageID ) === 0 )
                     continue;
                 $initial = \eZContentLanguage::fetch( $class->attribute( 'initial_language_id' ) );
                 $classes[] = array( 'id' => (int) $class->attribute( 'id' ),

@@ -394,9 +394,13 @@ class expVelocityEnginesTest extends ezpTestCase
     public function testTheWarmUpClosesTheClusterAndValkeyConnectionsBeforeTheFork()
     {
         $source = file_get_contents( dirname( __DIR__, 4 ) . '/kernel/private/classes/commands/velocity-warmup.php' );
-        $this->assertNotFalse( strpos( $source, '$__cluster->disconnect()' ) );
-        $this->assertNotFalse( strpos( $source, '$__redis->close()' ) );
-        $this->assertNotFalse( strpos( $source, '$__prop->setValue(null)' ) );
+        // what each of them closes: expClusterConnectionsBeforeForkTest
+        $cluster = strpos( $source, 'self::closeClusterConnections();' );
+        $cache = strpos( $source, 'self::closeCacheServerConnections();' );
+        $report = strpos( $source, 'self::reportOpenClusterConnections();' );
+        $this->assertNotFalse( $cluster );
+        $this->assertGreaterThan( $cluster, $cache );
+        $this->assertGreaterThan( $cache, $report );
     }
 
     /**

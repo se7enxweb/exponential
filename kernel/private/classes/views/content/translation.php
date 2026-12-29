@@ -62,7 +62,7 @@ class Translation extends \Exponential\Runnable\ModuleView
             return 'missing';
         }
         $language = \eZContentLanguage::fetch( (int)$languageID );
-        if ( !$language || !( (int)$object->attribute( 'language_mask' ) & (int)$language->attribute( 'id' ) ) )
+        if ( !$language || $language->isExtra() || !$object->languageSet()->has( $language ) )
         {
             return 'missing';
         }

@@ -723,6 +723,9 @@ class expModuleExtensionWizard extends expExtensionWizard
 
         try
         {
+            $refused = expTestRunDatabase::dsnReason( $dsn, $settings['db_user'] );
+            if ( $refused !== null )
+                throw new RuntimeException( $refused );
             $pdo = new PDO( $dsn, $settings['db_user'], $settings['db_password'],
                             array( PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                                    PDO::ATTR_TIMEOUT => 10 ) );

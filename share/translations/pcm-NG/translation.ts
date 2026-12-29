@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count languages</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>You fit add languages wey pass dem without one of dis places; when no place dey free again, e go happen by itself.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Di place</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Add am without one of di %max places</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>You fit translate content, classes, object states and tags enter am like any other language, but e no go ever be their main language. You no fit change dis one later.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Dem no comot %name (%locale): %objects objects and %classes classes still get translation inside am.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Places wey remain out of %max; %extra languages no get any</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>no fit ever be main language</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>e no get place</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>You no fit comot am: drafts, old versions, object states, addresses or tags still dey use am.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Languages wey pass %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Dem don switch am on</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Dem dey switch am on now</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Dem don switch am off</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Dem no know am</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>You fit add languages without one of di %max places. Dem dey translate content enter dem and show am for dem like for any other language, but dem no fit be di main language of object or class. Languages wey get place go stay as dem be.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Na dis things no gree make dem switch am on:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Extensions and settings wey dey read di %max places by themselves go still dey work, but dem no dey see di other languages. Dis command go list dem:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>You fit switch am off once dem don comot dis %count languages.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Switch am on</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Switch am off</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Dem no add any language: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Dem no comot %name (%locale): drafts, old versions, object states, addresses or tags still dey use am.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Dem don switch off languages wey pass di %max places.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Dem don switch on languages wey pass di %max places.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Dem no change anything: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform wey dey dis database fit still get di old answer for some minutes. If one dey, clear im cache for im directory:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>You fit do di last step after %minutes minutes. Load dis page again dat time.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>No other software dey write to dis database, or na version wey sabi languages wey pass di %max places or wey no gree save. Dem don clear im cache.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Another Exponential or Platform wey no sabi dis languages go lose their translations when e save, and no be every one dem fit recognize here.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Which versions sabi dem</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Dem no change anything: tick di box about di other software first.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>One step remain. You fit do am after %minutes minutes.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>How dem dey write dates, numbers and money inside am, from share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, e no get place</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>You no fit comot %name: no published content and no class dey inside am, but drafts, old versions, object states, addresses or tags still dey use am. Comot those translations first.</translation>
     </message>
 </context>
 <context>
@@ -58882,6 +59014,10 @@ You go need change di class of di node wit di swap functionality.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Name for %language_name: you must put input</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: dis language no fit be di main language, choose another one for am</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59123,6 +59259,10 @@ You go need change di class of di node wit di swap functionality.</translation>
     <message>
         <source>List</source>
         <translation>List</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Di content language %language wey dem choose no dey again. Choose another one.</translation>
     </message>
 </context>
 <context>

@@ -354,6 +354,10 @@ class expDFSFileHandlerSQLiteBackend implements eZClusterEventNotifier, expDFSFi
                 "[eZDFSClusteringSettings] DBName names no SQLite database file" );
         }
 
+        $refused = expTestRunDatabase::fileReason( 'sqlite', $file );
+        if ( $refused !== null )
+            throw new eZClusterHandlerDBNoConnectionException( '', '', '', $refused );
+
         $lockTimeout = max( 1, (int)self::$dbparams['lock_timeout'] );
         $maxTries = max( 1, (int)self::$dbparams['max_connect_tries'] );
         $tries = 0;

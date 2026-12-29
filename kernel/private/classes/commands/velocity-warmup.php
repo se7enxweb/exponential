@@ -378,59 +378,15 @@ class VelocityWarmup extends \Exponential\Runnable\Command
         // socket. On a cluster the first worker to close it (or the server ending an idle connection) left every
         // other worker failing each uncached page with "server closed the connection unexpectedly". Disconnected
         // here, each worker connects on its first use.
-        if (class_exists('eZClusterFileHandler', false)) {
-            try {
-                $__cluster = \eZClusterFileHandler::instance();
-                if (is_object($__cluster) and method_exists($__cluster, 'disconnect')) {
-                    $__cluster->disconnect();
-                }
-            } catch (\Throwable $e) {}
-            unset($__cluster);
-        }
+        self::closeClusterConnections();
 
         // Every Redis/Valkey connection a class keeps in a static property (a Valkey cache handler's own client,
-        // directly or as a property of the instance): closed and the static emptied, so each worker opens its own.
+        // directly, in an array or as a property of the instance): closed and taken out, so each worker opens its own.
         // Shared by every worker, one socket hung uncached pages until the worker was killed.
-        if (class_exists('Redis', false)) {
-            foreach (get_declared_classes() as $__class) {
-                try {
-                    $__rc = new \ReflectionClass($__class);
-                    if ($__rc->isInternal()) {
-                        continue;
-                    }
-                    foreach ($__rc->getProperties(\ReflectionProperty::IS_STATIC) as $__prop) {
-                        if ($__prop->getDeclaringClass()->getName() !== $__class) {
-                            continue;
-                        }
-                        if (PHP_VERSION_ID < 80100) {
-                            if ( PHP_VERSION_ID < 80100 ) $__prop->setAccessible(true);
-                        }
-                        if (!$__prop->isInitialized()) {
-                            continue;
-                        }
-                        $__value = $__prop->getValue();
-                        $__held = array();
-                        if ($__value instanceof \Redis) {
-                            $__held[] = $__value;
-                        } elseif (is_object($__value)) {
-                            foreach ((array) $__value as $__inner) {
-                                if ($__inner instanceof \Redis) {
-                                    $__held[] = $__inner;
-                                }
-                            }
-                        }
-                        if (!$__held) {
-                            continue;
-                        }
-                        foreach ($__held as $__redis) {
-                            try { $__redis->close(); } catch (\Throwable $e) {}
-                        }
-                        try { $__prop->setValue(null); } catch (\Throwable $e) {}
-                    }
-                } catch (\Throwable $e) {}
-            }
-            unset($__class, $__rc, $__prop, $__value, $__held, $__inner, $__redis);
-        }
+        self::closeCacheServerConnections();
+
+        // What none of the steps above could close is named in the server's log, never passed over.
+        self::reportOpenClusterConnections();
 
         // Every other global the render left. A pool worker removes the globals a
         // request added before its next request, keeping only the server's own and
@@ -470,6 +426,92 @@ class VelocityWarmup extends \Exponential\Runnable\Command
         if ($__warmupFailure !== null) {
             throw $__warmupFailure;
         }
+    }
+
+    /**
+     * Closes the connections of the cluster file handlers before the workers are forked. A failure is logged.
+     */
+    public static function closeClusterConnections()
+    {
+        if (!class_exists('eZClusterFileHandler', false)) {
+            return;
+        }
+        try {
+            \eZClusterFileHandler::preFork();
+        } catch (\Throwable $e) {
+            self::serverLog('a cluster file handler could not be disconnected: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Closes the Redis/Valkey connections (also to a cluster) kept in the static properties of the loaded classes and
+     * takes them out: from an array only the connections, any other property that holds one is emptied.
+     */
+    public static function closeCacheServerConnections()
+    {
+        $isConnection = function ($value) {
+            return $value instanceof \Redis || $value instanceof \RedisCluster;
+        };
+        foreach (get_declared_classes() as $class) {
+            try {
+                $reflection = new \ReflectionClass($class);
+                if ($reflection->isInternal()) {
+                    continue;
+                }
+                foreach ($reflection->getProperties(\ReflectionProperty::IS_STATIC) as $property) {
+                    if ($property->getDeclaringClass()->getName() !== $class) {
+                        continue;
+                    }
+                    if (PHP_VERSION_ID < 80100) {
+                        $property->setAccessible(true);
+                    }
+                    if (!$property->isInitialized()) {
+                        continue;
+                    }
+                    $value = $property->getValue();
+                    if (!is_object($value) && !is_array($value)) {
+                        continue;
+                    }
+                    $held = array_filter($isConnection($value) ? array($value) : (array) $value, $isConnection);
+                    if (!$held) {
+                        continue;
+                    }
+                    foreach ($held as $connection) {
+                        try { $connection->close(); } catch (\Throwable $e) {}
+                    }
+                    try { $property->setValue(null, is_array($value) ? array_diff_key($value, $held) : null); } catch (\Throwable $e) {}
+                }
+            } catch (\Throwable $e) {}
+        }
+    }
+
+    /**
+     * Logs every cluster file handler that still holds a connection: the workers would share it, and the first one
+     * to close it would break it for all others.
+     *
+     * @return string[] the classes of those handlers
+     */
+    public static function reportOpenClusterConnections()
+    {
+        if (!class_exists('eZClusterFileHandler', false)) {
+            return array();
+        }
+        try {
+            $open = \eZClusterFileHandler::openConnections();
+        } catch (\Throwable $e) {
+            self::serverLog('the connections of the cluster file handlers could not be checked: ' . $e->getMessage());
+            return array();
+        }
+        foreach ($open as $class) {
+            self::serverLog("$class still holds a connection every worker will share: it needs a disconnect() method that closes it");
+        }
+        return $open;
+    }
+
+    /** One line for the server's log (not var/log: the parent may run as another user than the site) */
+    private static function serverLog($message)
+    {
+        error_log('velocity-warmup: ' . $message);
     }
 
     /**

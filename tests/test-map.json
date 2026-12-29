@@ -3762,7 +3762,8 @@
       "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
     ],
     "kernel/private/classes/clusterfilehandlers/expdispatchclusterfilehandler.php": [
-      "tests/tests/kernel/classes/clusterfilehandlers/expDispatchClusterFileHandlerTest.php"
+      "tests/tests/kernel/classes/clusterfilehandlers/expDispatchClusterFileHandlerTest.php",
+      "tests/tests/kernel/classes/clusterfilehandlers/expClusterConnectionsBeforeForkTest.php"
     ],
     "lib/ezutils/classes/expexpirystorage.php": [
       "tests/tests/lib/ezutils/expExpiryStorageTest.php"

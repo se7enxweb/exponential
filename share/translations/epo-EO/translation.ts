@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count lingvoj</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Krom ili eblas aldoni pliajn lingvojn, kiuj ne okupas iun el ĉi tiuj lokoj; kiam neniu loko estas libera, tio okazas aŭtomate.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Loko</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Aldoni ĝin sen unu el la %max lokoj</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Enhavo, klasoj, statoj de objektoj kaj etikedoj povas esti tradukitaj en ĉi tiun lingvon kiel en ĉiun alian, sed ĝi neniam estas ilia ĉefa lingvo. Tio ne povas esti ŝanĝita poste.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ne estis forprenita: %objects objektoj kaj %classes klasoj ankoraŭ havas tradukon en ĝi.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Restantaj lokoj el %max; %extra lingvoj havas neniun</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>neniam kiel ĉefa lingvo</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>sen loko</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ne eblas forpreni ĝin: malnetoj, malnovaj versioj, statoj de objektoj, URL-adresoj aŭ etikedoj ankoraŭ uzas ĝin.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Pli ol %max lingvoj</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Ŝaltita</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ŝaltado okazas</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Malŝaltita</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nekonata</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Eblas aldoni lingvojn sen unu el la %max lokoj. Enhavo estas tradukata en ilin kaj montrata en ili kiel en ĉiu alia lingvo, sed ili ne povas esti la ĉefa lingvo de objekto aŭ klaso. Lingvoj kun loko restas tiaj, kiaj ili estas.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Jen kio malhelpas la ŝaltadon:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Etendaĵoj kaj agordoj, kiuj mem legas la %max lokojn, plu funkcias kaj ne vidas la aliajn lingvojn. Ĉi tiu komando listigas ilin:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Eblos malŝalti ĝin, kiam ĉi tiuj %count lingvoj estos forprenitaj.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ŝalti</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Malŝalti</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Neniu lingvo estis aldonita: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>La lingvo %name (%locale) ne estis forprenita: malnetoj, malnovaj versioj, statoj de objektoj, URL-adresoj aŭ etikedoj ankoraŭ uzas ĝin.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Lingvoj preter la %max lokoj estas malŝaltitaj.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Lingvoj preter la %max lokoj estas ŝaltitaj.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nenio estis ŝanĝita: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform, kiu uzas ĉi tiun datumbazon, povas havi la malnovan respondon dum kelkaj minutoj. Se tia ekzistas, malplenigu ĝian kaŝmemoron en ĝia dosierujo:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>La lasta paŝo eblos post %minutes minutoj. Tiam reŝargu ĉi tiun paĝon.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Neniu alia programaro skribas al ĉi tiu datumbazo, aŭ ĝi estas versio, kiu konas lingvojn preter la %max lokoj aŭ rifuzas konservi. Ĝia kaŝmemoro estis malplenigita.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Alia Exponential aŭ Platform, kiu ne konas ĉi tiujn lingvojn, perdus iliajn tradukojn dum konservado, kaj ne ĉiu povas esti rekonita ĉi tie.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kiuj versioj konas ilin</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nenio estis ŝanĝita: unue marku la skatolon pri la alia programaro.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Restas unu paŝo. Ĝi eblos post %minutes minutoj.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kiel datoj, nombroj kaj mono estas skribataj en ĝi, el share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, sen loko</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>La lingvo %name ne povas esti forprenita: neniu publikigita enhavo kaj neniu klaso uzas ĝin, sed malnetoj, malnovaj versioj, statoj de objektoj, URL-adresoj aŭ etikedoj ankoraŭ uzas ĝin. Unue forprenu tiujn tradukojn.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Nomo en %language_name: enigo necesas</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ĉi tiu lingvo ne povas esti la ĉefa lingvo, elektu alian por tio</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Vi devos ŝanĝi la klason de la nodo per la interŝanĝa funkcio.</translation>
     <message>
         <source>List</source>
         <translation>Listo</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>La elektita enhava lingvo %language ne plu ekzistas. Elektu alian.</translation>
     </message>
 </context>
 <context>

@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count idiomes</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Es poden afegir més idiomes que no ocupen cap d'aquests llocs; quan no en queda cap de lliure, això passa automàticament.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Lloc</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Afegeix-lo sense ocupar cap dels %max llocs</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>El contingut, les classes, els estats d'objecte i les etiquetes es poden traduir a aquest idioma com a qualsevol altre, però mai no n'és l'idioma principal. Això no es pot canviar més endavant.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>No s&apos;ha tret %name (%locale): %objects objectes i %classes classes hi tenen encara una traducció.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Llocs lliures de %max; %extra idiomes no en tenen cap</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>mai com a idioma principal</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>sense lloc</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>No es pot treure: encara l'utilitzen esborranys, versions antigues, estats d'objecte, adreces URL o etiquetes.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Més de %max idiomes</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Activat</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>S'està activant</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Desactivat</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconegut</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Es poden afegir idiomes sense ocupar cap dels %max llocs. El contingut s'hi tradueix i s'hi mostra com en qualsevol altre idioma, però no poden ser l'idioma principal d'un objecte ni d'una classe. Els idiomes amb lloc es queden com estan.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Això impedeix l'activació:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Les extensions i els paràmetres que llegeixen directament els %max llocs continuen funcionant i no veuen els altres idiomes. Aquesta ordre en mostra la llista:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Es podrà desactivar quan s'hagin tret aquests %count idiomes.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activa</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Desactiva</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>No s'ha afegit cap idioma: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>No s'ha tret %name (%locale): encara l'utilitzen esborranys, versions antigues, estats d'objecte, adreces URL o etiquetes.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Els idiomes més enllà dels %max llocs estan desactivats.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Els idiomes més enllà dels %max llocs estan activats.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>No s'ha canviat res: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Una Exponential Platform que utilitzi aquesta base de dades pot tenir la resposta antiga durant uns minuts. Si n'hi ha una, buida'n la memòria cau al seu directori:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>L'últim pas es podrà fer d'aquí a %minutes minuts. Torna a carregar aquesta pàgina llavors.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Cap altre programari no escriu en aquesta base de dades, o bé és una versió que coneix els idiomes més enllà dels %max llocs o que es nega a desar. Se n'ha buidat la memòria cau.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Un altre Exponential o una Platform que no conegui aquests idiomes en perdria les traduccions en desar, i aquí no es poden reconèixer tots.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Quines versions els coneixen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>No s'ha canviat res: marca primer la casella sobre l'altre programari.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Només falta un pas. Es podrà fer d'aquí a %minutes minuts.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Com s&apos;hi escriuen les dates, els números i els imports, segons share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, sense lloc</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>No es pot treure %name: no l'utilitza cap contingut publicat ni cap classe, però encara l'utilitzen esborranys, versions antigues, estats d'objecte, adreces URL o etiquetes. Treu primer aquestes traduccions.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
         <source>Name in %language_name: input required</source>
         <translation>Nom en %language_name: cal introduir-lo</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: aquest idioma no pot ser l'idioma principal, tria'n un altre per a això</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
     <message>
         <source>List</source>
         <translation>Llista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>L'idioma de contingut triat, %language, ja no existeix. Tria'n un altre.</translation>
     </message>
 </context>
 <context>

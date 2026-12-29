@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>fiteny %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Azo ampiana ny fiteny mihoatra an'ireo na dia tsy mahazo iray amin'ireto toerana ireto aza; raha tsy misy toerana malalaka intsony dia mandeha ho azy izany.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Toerana</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ampio tsy mila iray amin'ireo toerana %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Azo adika amin'ity fiteny ity toy ny amin'ny fiteny hafa ny votoaty, ny kilasy, ny toetry ny zavatra ary ny tenifototra, fa tsy ho fiteny fototr'ireo mihitsy izy. Tsy azo ovaina intsony izany any aoriana.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Tsy nesorina ny %name (%locale): zavatra %objects sy kilasy %classes no mbola manana fandikana ao aminy.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Toerana sisa amin'ny %max; fiteny %extra no tsy manana toerana</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>tsy ho fiteny fototra mihitsy</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>tsy misy toerana</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Tsy azo esorina: mbola ampiasain'ny drafitra, dikan-teny taloha, toetry ny zavatra, adiresy na tenifototra izy.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Fiteny mihoatra ny %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Nalefa</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Eo am-pandefasana</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Natsahatra</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Tsy fantatra</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Azo ampiana ny fiteny tsy mila iray amin'ireo toerana %max. Adika amin'ireo fiteny ireo sy aseho amin'ireo ny votoaty toy ny amin'ny fiteny hafa rehetra, fa tsy afaka ny ho fiteny fototry ny zavatra na kilasy ireo. Tsy miova ny fiteny manana toerana.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ireto no misakana ny fandefasana:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Mbola mandeha ihany ny fanitarana sy fikirana mamaky mivantana ireo toerana %max ary tsy mahita ny fiteny hafa. Ity baiko ity no manao lisitra azy ireo:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Azo atsahatra izy rehefa voaesotra ireto fiteny %count ireto.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Alefaso</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Atsaharo</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Tsy nisy fiteny nampiana: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Tsy nesorina ny %name (%locale): mbola ampiasain'ny drafitra, dikan-teny taloha, toetry ny zavatra, adiresy na tenifototra izy.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Natsahatra ny fiteny mihoatra ny toerana %max.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Nalefa ny fiteny mihoatra ny toerana %max.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Tsy nisy novaina: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Mety mbola hanana ny valiny taloha mandritra ny minitra vitsivitsy ny Exponential Platform amin'ity tahiry angona ity. Raha misy izany, diovy ny tahiry vonjimaikany ao amin'ny lahatahiriny:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Azo atao afaka %minutes minitra ny dingana farany. Avereno sokafana amin'izay ity pejy ity.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Tsy misy rindrambaiko hafa manoratra ao amin'ity tahiry angona ity, na dikan-teny mahalala ny fiteny mihoatra ny toerana %max na mandà tsy hitahiry izy. Voadio ny tahiry vonjimaikany.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ny Exponential hafa na ny Platform tsy mahalala ireto fiteny ireto dia hahavery ny fandikana amin'ireo rehefa mitahiry, ary tsy izy rehetra no azo fantarina eto.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Dikan-teny inona avy no mahalala ireto fiteny ireto</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Tsy nisy novaina: asio marika aloha ny boaty momba ny rindrambaiko hafa.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Mbola misy dingana iray. Azo atao afaka %minutes minitra izy.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Ny fomba fanoratana ny daty, isa ary vola ao aminy, avy amin'ny share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, tsy misy toerana</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Tsy azo esorina ny %name: tsy misy votoaty navoaka na kilasy amin'ity fiteny ity, fa mbola ampiasain'ny drafitra, dikan-teny taloha, toetry ny zavatra, adiresy na tenifototra izy. Esory aloha ireo fandikana ireo.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
         <source>Name in %language_name: input required</source>
         <translation>Anarana amin'ny %language_name: ilaina ny fampidirana</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: tsy afaka ny ho fiteny fototra ity fiteny ity, misafidiana fiteny hafa ho amin'izany</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
     <message>
         <source>List</source>
         <translation>Lisitra</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Tsy misy intsony ny fiteny votoaty voafidy %language. Misafidiana fiteny hafa.</translation>
     </message>
 </context>
 <context>

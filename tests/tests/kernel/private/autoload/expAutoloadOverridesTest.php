@@ -251,7 +251,7 @@ PHP
         );
         $command = array_merge( array( PHP_BINARY, "$this->root/runner.php", $platform ? 'platform' : 'composer' ), $classes );
         $process = proc_open( $command, array( 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes, $this->root,
-                              array( 'PATH' => (string)getenv( 'PATH' ) ) );
+                              expTestChildEnvironment::with( array( 'PATH' => (string)getenv( 'PATH' ) ) ) );
         $output = stream_get_contents( $pipes[1] );
         $errors = stream_get_contents( $pipes[2] );
         fclose( $pipes[1] );

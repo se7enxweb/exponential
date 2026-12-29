@@ -72,17 +72,23 @@ class eZContentClassName extends eZPersistentObject
 
      \param languageTable Name of the table containing the attribute with bitmaps, e.g. ezcontentclass
      \param languageListTable Name of the table containing the attribute with language id.
+
+     nameField is the name as an expression, selectField the same as the column 'name' of a result, and orderBy what
+     to sort a result with that column by. All three are the column ezcontentclass_name.name unless the siteaccess
+     has a language of exp_language.
     */
     static function sqlFilter( $languageTable = 'ezcontentclass' )
     {
         $def = eZContentClassName::definition();
         $languageListTable = $def['name'];
-        $sqlFilter = array( 'nameField' => "$languageListTable.name",
+        $extraName = eZContentLanguage::classNameSQL( $languageTable );
+        $sqlFilter = array( 'nameField' => $extraName ? $extraName : "$languageListTable.name",
+                            'selectField' => $extraName ? "$extraName AS name" : "$languageListTable.name",
                             'from' => "$languageListTable",
                             'where' => "$languageTable.id = $languageListTable.contentclass_id AND
                                         $languageTable.version = $languageListTable.contentclass_version AND " .
                                         eZContentLanguage::sqlFilter( $languageListTable, $languageTable ),
-                            'orderBy' => "$languageListTable.name" );
+                            'orderBy' => $extraName ? 'name' : "$languageListTable.name" );
 
         return $sqlFilter;
     }
@@ -94,12 +100,13 @@ class eZContentClassName extends eZPersistentObject
     {
         $def = eZContentClassName::definition();
         $languageListTable = $def['name'];
-        $sqlFilter = array( 'nameField' => ", $languageListTable.name",
+        $extraName = eZContentLanguage::classNameSQL( $languageTable );
+        $sqlFilter = array( 'nameField' => $extraName ? ", $extraName AS name" : ", $languageListTable.name",
                             'from' => ", $languageListTable",
                             'where' => "AND $languageTable.id = $languageListTable.contentclass_id AND
                                         $languageTable.version = $languageListTable.contentclass_version AND " .
                                         eZContentLanguage::sqlFilter( $languageListTable, $languageTable ),
-                            'orderBy' => "$languageListTable.name" );
+                            'orderBy' => $extraName ? 'name' : "$languageListTable.name" );
 
         return $sqlFilter;
     }
@@ -122,6 +129,7 @@ class eZContentClassName extends eZPersistentObject
         try
         {
 
+            expClassTranslation::removeVersion( $contentClassID, $contentClassVersion );
             $sql = "DELETE FROM ezcontentclass_name WHERE contentclass_id = $contentClassID AND contentclass_version = $contentClassVersion";
             $db->query( $sql );
 

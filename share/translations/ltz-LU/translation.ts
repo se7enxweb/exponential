@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count Sproochen</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Weider Sprooche kënnen ouni eng vun dëse Plazen derbäigesat ginn; wa keng Plaz fräi ass, geschitt dat vum selwen.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Plaz</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ouni eng vun den %max Plazen derbäisetzen</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Inhalt, Klassen, Objetszoustänn an Tags kënnen an dës Sprooch iwwersat ginn ewéi an all aner, mee si ass ni hir Haaptsprooch. Dat kann duerno net méi geännert ginn.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) gouf net ewechgeholl: %objects Objeten a %classes Klassen hunn nach eng Iwwersetzung doran.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Fräi Plaze vun %max; %extra Sproochen hu keng</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ni als Haaptsprooch</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ouni Plaz</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kann net ewechgeholl ginn: Entwërf, al Versiounen, Objetszoustänn, Adressen oder Tags benotzen dës Sprooch nach.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Méi wéi %max Sproochen</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Ageschalt</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Gëtt ageschalt</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Ausgeschalt</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Onbekannt</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Sprooche kënnen ouni eng vun den %max Plazen derbäigesat ginn. Inhalt gëtt an dës Sproochen iwwersat an an hinne gewisen ewéi an all anerer, mee si kënnen net d'Haaptsprooch vun engem Objet oder enger Klass sinn. Sprooche mat enger Plaz bleiwen, wéi se sinn.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Dat hei steet dem Aschalten am Wee:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Extensiounen an Astellungen, déi d'%max Plaze selwer liesen, funktionéiere weider a gesinn déi aner Sproochen net. Dëse Kommando lëscht se op:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Et kann ausgeschalt ginn, soubal dës %count Sproochen ewechgeholl sinn.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aschalten</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Ausschalten</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Et gouf keng Sprooch derbäigesat: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) gouf net ewechgeholl: Entwërf, al Versiounen, Objetszoustänn, Adressen oder Tags benotzen dës Sprooch nach.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Sproochen iwwer déi %max Plazen eraus sinn ausgeschalt.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Sproochen iwwer déi %max Plazen eraus sinn ageschalt.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Et gouf näischt geännert: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Eng Exponential Platform op dëser Datebank kann nach e puer Minutten déi al Äntwert hunn. Wann et eng gëtt, maacht hire Cache an hirem Verzeechnes eidel:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>De leschte Schrëtt kann an %minutes Minutte gemaach ginn. Luet dës Säit dann nei.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Keng aner Software schreift an dës Datebank, oder et ass eng Versioun, déi Sproochen iwwer déi %max Plazen eraus kennt oder refuséiert ze späicheren. Hire Cache gouf eidelgemaach.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Eng aner Exponential oder eng Platform, déi dës Sproochen net kennt, géif hir Iwwersetzunge beim Späichere verléieren, an net all Installatioun kann hei erkannt ginn.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Wéi eng Versiounen dës Sprooche kennen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Et gouf näischt geännert: Markéiert fir d'éischt d'Késchtchen iwwer déi aner Software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Et fehlt nach een Schrëtt. E kann an %minutes Minutte gemaach ginn.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Wéi Datum, Zuelen a Geldbeträg doran geschriwwe ginn, aus share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ouni Plaz</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kann net ewechgeholl ginn: kee publizéierten Inhalt a keng Klass ass an dëser Sprooch, mee Entwërf, al Versiounen, Objetszoustänn, Adressen oder Tags benotze se nach. Huelt fir d'éischt dës Iwwersetzungen ewech.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Numm op %language_name: Aginn ass obligatoresch</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: dës Sprooch kann net d'Haaptsprooch sinn, wielt eng aner dofir</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>List</source>
         <translation>Lëscht</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Déi gewielten Inhaltssprooch %language gëtt et net méi. Wielt eng aner.</translation>
     </message>
 </context>
 <context>

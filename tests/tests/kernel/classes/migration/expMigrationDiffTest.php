@@ -174,6 +174,7 @@ class expMigrationDiffTest extends PHPUnit\Framework\TestCase
                     CREATE TABLE ezcobj_state (id INTEGER, group_id INTEGER, identifier TEXT, priority INTEGER);
                     CREATE TABLE ezcobj_state_language (contentobject_state_id INTEGER, name TEXT, description TEXT);
                     CREATE TABLE ezcontent_language (id INTEGER, locale TEXT, name TEXT);
+                    CREATE TABLE ezsite_data (name TEXT, value TEXT);
                     CREATE TABLE ezcontentobject_tree (node_id INTEGER, parent_node_id INTEGER, contentobject_id INTEGER, path_string TEXT, depth INTEGER,
                         main_node_id INTEGER, remote_id TEXT);
                     CREATE TABLE ezcontentobject (id INTEGER, remote_id TEXT, modified INTEGER, current_version INTEGER, section_id INTEGER, status INTEGER);' );

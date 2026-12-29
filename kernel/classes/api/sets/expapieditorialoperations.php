@@ -1498,7 +1498,7 @@ class expApiEditorialOperations implements expApiOperationEventProvider
                     eZContentOperationCollection::removeTranslation( $id, array( $languageId ) );
                 eZContentObject::clearCache( array( $id ) );
                 $fresh = eZContentObject::fetch( $id );
-                if ( $status === expGraphQLWriter::DONE && $fresh instanceof eZContentObject && ( (int)$fresh->attribute( 'language_mask' ) & $languageId ) )
+                if ( $status === expGraphQLWriter::DONE && $fresh instanceof eZContentObject && $fresh->languageSet()->has( (int)$languageId ) )
                     throw new expGraphQLError( expGraphQLMessage::tr( 'Internal server error' ), expGraphQLError::INTERNAL );
                 return array( 'status' => $status, 'contentId' => $id, 'nodeId' => $nodeId > 0 ? $nodeId : null, 'version' => null );
             } ) );
