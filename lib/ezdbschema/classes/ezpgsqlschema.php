@@ -561,6 +561,15 @@ class eZPgsqlSchema extends eZDBSchemaInterface
 
     function parseDefault( $default, &$autoinc )
     {
+        if ( $default === null )
+            return null;
+
+        // a number of a wider type: '0'::bigint, (0)::real, '-1'::integer
+        if ( preg_match( "@^\\(?'?(-?[0-9]+(?:\\.[0-9]+)?)'?\\)?::(?:bigint|integer|smallint|real|numeric)$@", $default, $matches ) )
+        {
+            return $matches[1];
+        }
+
         if ( preg_match( "@^NULL::.*@", $default, $matches ) )
         {
             return null;
