@@ -436,6 +436,10 @@ Exit-Code 1 und nennt, was bis dahin erledigt wurde; führen Sie ihn dann noch e
 andere Sprache umwandeln, samt der Liste der danach zu leerenden Caches, steht unter
 [Rückfallsprache für Inhalte](../bc/6.0/ersatz-locale-fuer-inhaltsobjekte.md#eng-gb-aus-einer-bestehenden-website-entfernen).
 
+Ein Workflow-Ereignis, das nur auf Sprachen ab dem 31. Platz oder auf Sprachen ohne Platz beschränkt ist, hat in
+`ezworkflow_event.data_int2` eine 0; die Sprachen stehen in `data_text5`. Ein älteres Exponential an derselben Datenbank
+oder eine Erweiterung, die nur `data_int2` liest, hält ein solches Ereignis für eines, das für alle Sprachen gilt.
+
 Wovor die Seite warnt, was sie aber zulässt:
 
 - **Siteaccesses, die die Sprache noch führen.** Nach dem Entfernen würden sie eine Sprache verlangen, die es nicht
