@@ -62,6 +62,19 @@ its settings name, also in `var/tmp`. The settings are read from the files in `s
 `settings/siteaccess` and the extensions; a name that a program computes is not seen, so keep no site database in
 `var/tmp`.
 
+An installation made for tests may keep its database file anywhere: the run hands over that very file with
+`EXP_TEST_DB_FILE`, and the one of its cluster (eZDFS on SQLite) with `EXP_TEST_DFS_FILE`. The file itself needs a test
+name, a directory above it does not count, and links are followed first. A file without a test name stays refused, also
+when it is handed over. Name it without an ending (`exp_test`), and the tests that write to the site run too:
+
+```sh
+EXP_TEST_DB_FILE=var/storage/sqlite3/exp_test php vendor/bin/phpunit --testsuite kernel-datatypes
+```
+
+GitHub's jobs have no installed site, so these tests are skipped there. `.github/skipped-tests/` holds the known number
+of skipped tests per job and suite with the reasons; a job fails when more are skipped. Raise a number only when the new
+tests cannot run in that job, and say why.
+
 A test that starts a process with a list of variables of its own passes it through `expTestChildEnvironment::with()`,
 which adds the ones of the test run (`expTestRunDatabaseChildTest` checks it). A process without them looks like the
 site itself and opens its database. A program that is not PHP (`mysql`, `mongosh`) is not checked either.
