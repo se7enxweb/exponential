@@ -3746,7 +3746,11 @@
       "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
     ],
     "kernel/directupload/*": [
-      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
+      "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php",
+      "tests/tests/design/DirectUploadScriptTest.php"
+    ],
+    "design/standard/javascript/exp_direct_upload.js": [
+      "tests/tests/design/DirectUploadScriptTest.php"
     ],
     "kernel/private/classes/cronjobs/directuploadcleanup.php": [
       "tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDirectUploadTest.php"
