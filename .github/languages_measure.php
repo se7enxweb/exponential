@@ -94,12 +94,12 @@ $queries = function () {
              AND ezcontentobject_name.content_version = ezcontentobject_tree.contentobject_version';
     return array(
         'folder of 500, by name' => array( "SELECT ezcontentobject_tree.node_id, ezcontentobject_name.name FROM $tables WHERE ezcontentobject_tree.parent_node_id = 107 AND $join AND $name AND $object ORDER BY ezcontentobject_name.name", 25 ),
-        'folder of 500, count' => array( "SELECT COUNT( DISTINCT ezcontentobject_tree.node_id ) AS number FROM ezcontentobject_tree, ezcontentobject WHERE ezcontentobject_tree.parent_node_id = 107 AND ezcontentobject.id = ezcontentobject_tree.contentobject_id AND $object", 1 ),
+        'folder of 500, count' => array( "SELECT COUNT( DISTINCT ezcontentobject_tree.node_id ) AS amount FROM ezcontentobject_tree, ezcontentobject WHERE ezcontentobject_tree.parent_node_id = 107 AND ezcontentobject.id = ezcontentobject_tree.contentobject_id AND $object", 1 ),
         'whole tree, by name' => array( "SELECT ezcontentobject_tree.node_id, ezcontentobject_name.name FROM $tables WHERE $join AND $name AND $object ORDER BY ezcontentobject_name.name", 25 ),
         'whole tree, by field' => array( "SELECT ezcontentobject_tree.node_id FROM ezcontentobject_tree, ezcontentobject, ezcontentobject_attribute WHERE ezcontentobject.id = ezcontentobject_tree.contentobject_id AND ezcontentobject.status = 1
              AND ezcontentobject_attribute.contentobject_id = ezcontentobject.id AND ezcontentobject_attribute.version = ezcontentobject.current_version AND ezcontentobject_attribute.contentclassattribute_id = 501
              AND $attribute AND $object ORDER BY ezcontentobject_attribute.sort_key_string", 25 ),
-        'whole tree, count' => array( "SELECT COUNT( DISTINCT ezcontentobject_tree.node_id ) AS number FROM ezcontentobject_tree, ezcontentobject WHERE ezcontentobject.id = ezcontentobject_tree.contentobject_id AND $object", 1 ),
+        'whole tree, count' => array( "SELECT COUNT( DISTINCT ezcontentobject_tree.node_id ) AS amount FROM ezcontentobject_tree, ezcontentobject WHERE ezcontentobject.id = ezcontentobject_tree.contentobject_id AND $object", 1 ),
     );
 };
 $sites = array( '2 with a bit' => array( 'ger-DE', 'eng-US' ), '2 + 1 extra' => array( $codes[0], 'ger-DE', 'eng-US' ), '2 + 5 extra' => array_merge( array_slice( $codes, 0, 5 ), array( 'ger-DE', 'eng-US' ) ),
@@ -172,5 +172,5 @@ $step = function ( $name, $call ) use ( $db, $say, $engine ) {
 $step( "open the object with $many languages", function () use ( $id ) { return count( eZContentObject::fetch( $id )->allLanguages() ); } );
 $version = $step( 'a draft in the last language', function () use ( $id, $codes, $many ) { return (int)eZContentObject::fetch( $id )->createNewVersionIn( $codes[$many - 1], 'eng-US' )->attribute( 'version' ); } );
 $step( 'publish it', function () use ( $publish, $version ) { $publish( $version ); } );
-$say( 'rows of the version: ' . $db->arrayQuery( "SELECT COUNT(*) AS number FROM ezcontentobject_attribute WHERE contentobject_id = $id AND version = $version" )[0]['number'] . ' fields, '
-      . $db->arrayQuery( "SELECT COUNT(*) AS number FROM exp_content_translation WHERE contentobject_id = $id AND version = $version" )[0]['number'] . ' languages without a bit' );
+$say( 'rows of the version: ' . $db->arrayQuery( "SELECT COUNT(*) AS amount FROM ezcontentobject_attribute WHERE contentobject_id = $id AND version = $version" )[0]['amount'] . ' fields, '
+      . $db->arrayQuery( "SELECT COUNT(*) AS amount FROM exp_content_translation WHERE contentobject_id = $id AND version = $version" )[0]['amount'] . ' languages without a bit' );
