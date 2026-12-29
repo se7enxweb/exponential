@@ -5978,10 +5978,6 @@
         <translation>Kalbas galima pridėti be vienos iš %max vietų. Turinys į jas verčiamas ir jomis rodomas kaip ir bet kuria kita kalba, bet jos negali būti pagrindinė objekto ar klasės kalba. Vietą turinčios kalbos lieka tokios, kokios yra.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Šią duomenų bazę naudojančios Platform talpykloje vis dar yra senas atsakymas, todėl ji kol kas atsisako įrašyti. Išvalykite jos talpyklą jos kataloge, tada patvirtinkite tai čia:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Įjungti trukdo:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Įjungti</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform talpykla išvalyta</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Kalbos be vienos iš %max vietų įjungtos.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Liko vienas žingsnis: išvalykite Platform talpyklą, tada patvirtinkite tai toliau.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Niekas nebuvo pakeista: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Šią duomenų bazę naudojanti Exponential Platform dar kelias minutes gali turėti seną atsakymą. Jei tokia yra, išvalykite jos talpyklą jos kataloge:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Paskutinį žingsnį bus galima atlikti po %minutes min. Tada įkelkite šį puslapį iš naujo.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Jokia kita programinė įranga nerašo į šią duomenų bazę arba tai yra versija, kuri pažįsta kalbas be vienos iš %max vietų arba atsisako įrašyti. Jos talpykla išvalyta.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Kita Exponential arba Platform, kuri nepažįsta šių kalbų, įrašydama prarastų jų vertimus, ir ne kiekvieną galima čia atpažinti.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Kurios versijos jas pažįsta</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Niekas nebuvo pakeista: pirmiausia pažymėkite žymimąjį langelį apie kitą programinę įrangą.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Liko vienas žingsnis. Jį bus galima atlikti po %minutes min.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Turesite pakeisti mazgo klasę naudodami sukeitimo funkciją.</translation>
     <message>
         <source>List</source>
         <translation>Sąrašas</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Pasirinktos turinio kalbos %language nebėra. Pasirinkite kitą.</translation>
     </message>
 </context>
 <context>

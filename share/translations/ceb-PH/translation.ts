@@ -5980,10 +5980,6 @@
         <translation>Mahimong idugang ang mga pinulongan nga walay usa sa %max ka lugar. Ang sulod hubaron ug ipakita niini nga mga pinulongan sama sa uban, apan dili sila mahimong panguna nga pinulongan sa usa ka butang o klase. Ang mga pinulongan nga adunay lugar magpabilin nga ingon niana.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Ang Platform niini nga database aduna pay daang tubag sa cache niini ug dili una motipig. Limpyohi ang cache niini sa direktoryo niini, unya kumpirmaha kini dinhi:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Mao kini ang nakababag sa pagpasiga:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Pasigaa</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Nalimpyohan na ang cache sa Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Gipasiga ang mga pinulongan nga labaw sa %max ka lugar.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Usa na lang ka lakang: limpyohi ang cache sa Platform, unya kumpirmaha kini sa ubos.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Walay giusab: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Ang usa ka Exponential Platform niini nga database mahimong aduna pay daang tubag sulod sa pipila ka minuto. Kon aduna man, limpyohi ang cache niini sa direktoryo niini:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Ang kataposang lakang mahimong buhaton human sa %minutes ka minuto. I-load pag-usab kini nga panid nianang orasa.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Walay laing software nga mosulat niini nga database, o kini usa ka bersyon nga nakaila sa mga pinulongan nga labaw sa %max ka lugar o dili motipig. Nalimpyohan na ang cache niini.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ang laing Exponential o usa ka Platform nga wala makaila niini nga mga pinulongan makawala sa ilang mga hubad kon kini motipig, ug dili tanan mailhan dinhi.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Unsang mga bersyon ang nakaila niini nga mga pinulongan</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Walay giusab: lagyi una og tsek ang kahon bahin sa laing software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Usa na lang ka lakang. Mahimo kining buhaton human sa %minutes ka minuto.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Kinahanglan nimong usbon ang klase sa node gamit ang swap functionality.</transl
     <message>
         <source>List</source>
         <translation>Lista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ang gipili nga pinulongan sa sulod nga %language wala na. Pagpili og lain.</translation>
     </message>
 </context>
 <context>

@@ -5978,10 +5978,6 @@
         <translation>Kieliä voi lisätä käyttämättä yhtäkään %max paikasta. Sisältöä käännetään niille ja näytetään niillä kuten muillakin kielillä, mutta ne eivät voi olla objektin tai luokan pääkieli. Kielet, joilla on paikka, pysyvät ennallaan.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Tätä tietokantaa käyttävällä Platform-järjestelmällä on vielä vanha vastaus välimuistissaan, ja se kieltäytyy sillä välin tallentamasta. Tyhjennä sen välimuisti sen hakemistossa ja vahvista se sitten tässä:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Tämä estää käyttöönoton:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Ota käyttöön</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform-järjestelmän välimuisti on tyhjennetty</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Kielet yli %max paikan ovat käytössä.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Yksi vaihe on jäljellä: tyhjennä Platform-järjestelmän välimuisti ja vahvista se sitten alla.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Mitään ei muutettu: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Tätä tietokantaa käyttävällä Exponential Platform -järjestelmällä voi olla vanha vastaus muutaman minuutin ajan. Jos sellainen on, tyhjennä sen välimuisti sen hakemistossa:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Viimeisen vaiheen voi tehdä %minutes minuutin kuluttua. Lataa tämä sivu silloin uudelleen.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Mikään muu ohjelmisto ei kirjoita tähän tietokantaan, tai se on versio, joka tuntee kielet yli %max paikan tai kieltäytyy tallentamasta. Sen välimuisti on tyhjennetty.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Toinen Exponential tai Platform, joka ei tunne näitä kieliä, menettäisi niiden käännökset tallentaessaan, eikä jokaista voida tunnistaa tässä.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Mitkä versiot tuntevat ne</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Mitään ei muutettu: valitse ensin muuta ohjelmistoa koskeva valintaruutu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Yksi vaihe on jäljellä. Sen voi tehdä %minutes minuutin kuluttua.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Solmun luokka on vaihdettava vaihtotoiminnolla.</translation>
     <message>
         <source>List</source>
         <translation>Luettelo</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Valittua sisällön kieltä %language ei ole enää olemassa. Valitse toinen.</translation>
     </message>
 </context>
 <context>

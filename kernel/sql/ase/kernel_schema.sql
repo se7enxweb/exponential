@@ -2732,8 +2732,6 @@ CREATE INDEX exp_urlalias_id ON exp_urlalias (id)
 go
 CREATE INDEX exp_urlalias_lang ON exp_urlalias (language_id)
 go
-CREATE INDEX exp_urlalias_text ON exp_urlalias (text, id, link)
-go
 
 CREATE TABLE exp_encryption_key (
   algorithm UNIVARCHAR(48) DEFAULT '' NOT NULL,

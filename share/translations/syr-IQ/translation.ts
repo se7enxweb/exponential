@@ -5980,10 +5980,6 @@
         <translation>ܡܨܝܐ ܕܡܬܬܘܣܦܝܢ ܠܫ̈ܢܐ ܕܠܐ ܚܕܐ ܡܢ %max ܕܘܟ̈ܝܬܐ. ܡܠܝܘܬܐ ܡܬܬܪܓܡܐ ܠܗܘܢ ܘܡܬܚܘܝܐ ܒܗܘܢ ܐܝܟ ܒܟܠ ܠܫܢܐ ܐܚܪܢܐ، ܐܠܐ ܠܐ ܡܨܝܢ ܕܗܘܝܢ ܠܫܢܐ ܪܫܝܐ ܕܨܒܘܬܐ ܐܘ ܕܙܢܐ. ܠܫ̈ܢܐ ܕܐܝܬ ܠܗܘܢ ܕܘܟܬܐ ܦܝܫܝܢ ܐܝܟ ܕܐܝܬܝܗܘܢ.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ܠ Platform ܕܥܠ ܗܢܐ ܒܝܬ ܝܕ̈ܥܬܐ ܥܕܟܝܠ ܐܝܬ ܠܗ ܦܘܢܝܐ ܥܬܝܩܐ ܒܣܝܡܬܐ ܕܝܠܗ، ܘܥܕܡܐ ܠܗܝܕܝܢ ܟܠܐ ܠܢܛܪܐ. ܣܘܪܩܘ ܠܣܝܡܬܐ ܕܝܠܗ ܒܬܝܩܐ ܕܝܠܗ، ܘܒܬܪ ܗܕܐ ܫܪܪܘ ܗܪܟܐ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ܗܠܝܢ ܩܝܡܝܢ ܠܘܩܒܠ ܡܦܥܠܢܘܬܐ:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>ܡܦܥܠܐ</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>ܣܝܡܬܐ ܕܝܠ Platform ܐܫܬܪܩܬ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>ܠܫ̈ܢܐ ܝܬܝܪ ܡܢ %max ܕܘܟ̈ܝܬܐ ܐܬܦܥܠܘ.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ܚܕ ܕܪܓܐ ܒܩܝ: ܣܘܪܩܘ ܠܣܝܡܬܐ ܕܝܠ Platform، ܘܒܬܪ ܗܕܐ ܫܪܪܘ ܠܬܚܬ.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ܠܐ ܐܫܬܚܠܦ ܡܕܡ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ܡܨܝܐ ܕ Exponential Platform ܕܥܠ ܗܢܐ ܒܝܬ ܝܕ̈ܥܬܐ ܐܝܬ ܠܗ ܦܘܢܝܐ ܥܬܝܩܐ ܠܡܕܝ ܟܡܐ ܩܛܝ̈ܢܬܐ. ܐܢ ܐܝܬ ܚܕ، ܣܘܪܩܘ ܠܣܝܡܬܐ ܕܝܠܗ ܒܬܝܩܐ ܕܝܠܗ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ܕܪܓܐ ܐܚܪܝܐ ܡܨܐ ܕܡܬܥܒܕ ܒܬܪ %minutes ܩܛܝ̈ܢܬܐ. ܗܝܕܝܢ ܦܬܘܚܘ ܬܘܒ ܠܗܕܐ ܦܐܬܐ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ܠܝܬ ܣܘܦܛܘܝܪ ܐܚܪܢܐ ܕܟܬܒ ܒܗܢܐ ܒܝܬ ܝܕ̈ܥܬܐ، ܐܘ ܐܝܬܘܗܝ ܡܦܩܬܐ ܕܝܕܥܐ ܠܫ̈ܢܐ ܝܬܝܪ ܡܢ %max ܕܘܟ̈ܝܬܐ ܐܘ ܟܠܝܐ ܠܢܛܪܐ. ܣܝܡܬܐ ܕܝܠܗ ܐܫܬܪܩܬ.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ܚܕ Exponential ܐܚܪܢܐ ܐܘ ܚܕ Platform ܕܠܐ ܝܕܥ ܠܗܠܝܢ ܠܫ̈ܢܐ ܡܘܒܕ ܠܬܘܪ̈ܓܡܐ ܕܝܠܗܘܢ ܟܕ ܢܛܪ، ܘܠܐ ܡܨܝܐ ܕܟܠ ܚܕ ܡܢܗܘܢ ܡܫܬܘܕܥ ܗܪܟܐ.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ܐܝܠܝܢ ܡܦ̈ܩܬܐ ܝܕܥܝܢ ܠܗܘܢ</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ܠܐ ܐܫܬܚܠܦ ܡܕܡ: ܣܡܘ ܩܕܡ ܣܡܢܐ ܒܬܝܒܘܬܐ ܕܥܠ ܣܘܦܛܘܝܪ ܐܚܪܢܐ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ܚܕ ܕܪܓܐ ܒܩܝ. ܡܨܐ ܕܡܬܥܒܕ ܒܬܪ %minutes ܩܛܝ̈ܢܬܐ.</translation>
     </message>
 </context>
 <context>
@@ -59243,6 +59259,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ܪܫܝܡܬܐ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ܠܫܢܐ ܕܡܠܝܘܬܐ ܓܒܝܐ %language ܠܝܬܘܗܝ ܝܬܝܪ. ܓܒܘܢ ܐܚܪܢܐ.</translation>
     </message>
 </context>
 <context>

@@ -564,17 +564,29 @@ with up to 62 languages, and nothing changes there.
    `./console exp:upgrade --apply`), an extension eztags or a Platform on the same database that is too old. It also counts
    the files of your extensions and settings that read `language_mask`, `lang_mask` or `language_id` themselves; `--files`
    names them. They keep working and do not see the languages without a place.
-3. Run `./console exp:language:extra enable`. With a Platform on the same database this takes two runs. After the first
-   one the state is `pending`: clear the cache of the Platform, **wait at least 6 minutes**, then run it again with
-   `--platform-cache-cleared`. The Platform keeps the old answer for up to 5 minutes in its cache and for 1 minute in a
-   running process, and could save without these languages until then. Once it knows the new state it refuses to save.
-   The command does not measure this time.
-4. Add the languages on **Setup > Languages**. While places are free, the form offers **Add it without one of the 62
+3. Run `./console exp:language:extra enable`. The state is `pending` now. If a Platform uses the same database, clear its
+   cache; the command shows how.
+4. Wait 6 minutes and run `./console exp:language:extra enable --confirm-other-software`. With this option you confirm two
+   things: no other software writes to this database, or it is a version that knows languages beyond the 62nd or refuses to
+   save (see below); and its cache has been cleared. Without it the state stays `pending`. Where a Platform is noted in the
+   database, `--platform-cache-cleared` is enough as well. The command refuses to finish earlier and says how long is left. It reads the clock of the
+   database, not that of the web server. The wait is there because a Platform keeps the old answer for up to 5 minutes in
+   its cache and for 1 minute in a running process, and could save without these languages until then. It is the same
+   without a Platform: one that joined a database made by Exponential leaves no sign there by which it can be told.
+5. Add the languages on **Setup > Languages**. While places are free, the form offers **Add it without one of the 62
    places**.
 
 `./console exp:language:extra disable` switches off again while there is no language without a place.
 
-The same switch is on **Setup > Languages**, under **More than 62 languages**. It names what stands against switching on;
+**Which other software may use the database**
+
+| Software | What it does |
+|---|---|
+| Exponential 6.0.15 or later | Knows these languages |
+| An older Exponential | Does not know them and loses their translations: do not switch on |
+| Exponential Platform and Exponential Platform Legacy | No released version knows these languages or refuses to save yet: do not switch on. The lowest versions are named here as soon as they are released |
+
+The same switch is on **Setup > Languages**, under **More than 62 languages**, with a box to tick for the confirmation. It names what stands against switching on;
 only the command counts the files.
 
 **Never do this on such an installation**

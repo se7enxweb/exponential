@@ -5980,10 +5980,6 @@
         <translation>ٻوليون %max جاين مان ڪنهن جاءِ کان سواءِ شامل ڪري سگهجن ٿيون. مواد جو انهن ۾ ترجمو ٿئي ٿو ۽ اهو انهن ۾ ڪنهن به ٻي ٻوليءَ وانگر ڏيکاريو وڃي ٿو، پر اهي ڪنهن شيءِ يا ڪلاس جي مکيه ٻولي نٿيون ٿي سگهن. جن ٻولين وٽ جاءِ آهي اهي جيئن آهن تيئن رهن ٿيون.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>هن ڊيٽابيس تي Platform جي ڪيش ۾ اڃا تائين پراڻو جواب آهي ۽ اهو ان دوران محفوظ ڪرڻ کان انڪار ڪري ٿو. ان جي ڊائريڪٽري ۾ ان جو ڪيش صاف ڪريو، پوءِ هتي ان جي تصديق ڪريو:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>چالو ڪرڻ ۾ هي رڪاوٽون آهن:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>چالو ڪريو</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform جو ڪيش صاف ڪيو ويو آهي</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max جاين کان وڌيڪ ٻوليون چالو ڪيل آهن.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>هڪ قدم باقي آهي: Platform جو ڪيش صاف ڪريو، پوءِ هيٺ ان جي تصديق ڪريو.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ڪجهه به تبديل نه ڪيو ويو: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>هن ڊيٽابيس تي Exponential Platform وٽ ڪجهه منٽن تائين پراڻو جواب ٿي سگهي ٿو. جيڪڏهن اهڙو ڪو آهي ته ان جي ڊائريڪٽري ۾ ان جو ڪيش صاف ڪريو:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>آخري قدم %minutes منٽن کان پوءِ ڪري سگهجي ٿو. تڏهن هي صفحو ٻيهر لوڊ ڪريو.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ڪو ٻيو سافٽويئر هن ڊيٽابيس ۾ نٿو لکي، يا اهو اهڙو ورزن آهي جيڪو %max جاين کان وڌيڪ ٻولين کي سڃاڻي ٿو يا محفوظ ڪرڻ کان انڪار ڪري ٿو. ان جو ڪيش صاف ڪيو ويو آهي.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ڪو ٻيو Exponential يا Platform جيڪو هنن ٻولين کي نٿو سڃاڻي، محفوظ ڪرڻ وقت انهن جا ترجما وڃائي ڇڏيندو، ۽ هتي هر هڪ کي سڃاڻي نٿو سگهجي.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ڪهڙا ورزن انهن کي سڃاڻن ٿا</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ڪجهه به تبديل نه ڪيو ويو: پهرين ٻئي سافٽويئر بابت چيڪ باڪس تي نشان هڻو.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>هڪ قدم باقي آهي. اهو %minutes منٽن کان پوءِ ڪري سگهجي ٿو.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>فهرست</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>مواد جي چونڊيل ٻولي %language هاڻي موجود ناهي. ٻي ٻولي چونڊيو.</translation>
     </message>
 </context>
 <context>

@@ -5978,10 +5978,6 @@
         <translation>ભાષાઓ %max જગ્યાઓમાંથી કોઈ પણ વિના ઉમેરી શકાય છે. અન્ય કોઈપણ ભાષાની જેમ સામગ્રીનો તેમાં અનુવાદ થાય છે અને તે તેમાં બતાવવામાં આવે છે, પરંતુ તે કોઈ ઑબ્જેક્ટ કે ક્લાસની મુખ્ય ભાષા બની શકતી નથી. જગ્યા ધરાવતી ભાષાઓ જેમ છે તેમ જ રહે છે.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>આ ડેટાબેઝ પરના Platform ના કૅશમાં હજુ પણ જૂનો જવાબ છે અને ત્યાં સુધી તે સાચવવાનો ઇનકાર કરે છે. તેની ડિરેક્ટરીમાં તેનો કૅશ સાફ કરો, પછી અહીં તેની પુષ્ટિ કરો:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ચાલુ કરવામાં આ અવરોધો છે:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>ચાલુ કરો</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform નો કૅશ સાફ કરી દેવાયો છે</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max જગ્યાઓથી વધુ ભાષાઓની સુવિધા ચાલુ છે.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>એક પગલું બાકી છે: Platform નો કૅશ સાફ કરો, પછી નીચે તેની પુષ્ટિ કરો.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>કંઈ બદલાયું નથી: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>આ ડેટાબેઝ પરના કોઈ Exponential Platform પાસે થોડી મિનિટો સુધી જૂનો જવાબ હોઈ શકે છે. જો આવું કોઈ હોય, તો તેની ડિરેક્ટરીમાં તેનો કૅશ સાફ કરો:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>છેલ્લું પગલું %minutes મિનિટ પછી કરી શકાશે. ત્યારે આ પૃષ્ઠ ફરીથી લોડ કરો.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>અન્ય કોઈ સૉફ્ટવેર આ ડેટાબેઝમાં લખતું નથી, અથવા તે એવી આવૃત્તિ છે જે %max જગ્યાઓથી વધુ ભાષાઓને ઓળખે છે અથવા સાચવવાનો ઇનકાર કરે છે. તેનો કૅશ સાફ કરી દેવાયો છે.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>આ ભાષાઓને ન ઓળખતું બીજું Exponential કે Platform સાચવતી વખતે તેમના અનુવાદો ગુમાવી દેશે, અને આવા દરેકને અહીં ઓળખી શકાતા નથી.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>કઈ આવૃત્તિઓ આ ભાષાઓને ઓળખે છે</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>કંઈ બદલાયું નથી: પહેલાં અન્ય સૉફ્ટવેર વિશેના ચેકબૉક્સ પર ટિક કરો.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>એક પગલું બાકી છે. તે %minutes મિનિટ પછી કરી શકાશે.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>સૂચિ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>પસંદ કરેલી સામગ્રીની ભાષા %language હવે અસ્તિત્વમાં નથી. બીજી પસંદ કરો.</translation>
     </message>
 </context>
 <context>

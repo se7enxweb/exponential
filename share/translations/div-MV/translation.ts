@@ -5980,10 +5980,6 @@
         <translation>%max ތަނުގެ ތެރެއިން ތަނަކާ ނުލައި ބަސްތައް އިތުރުކުރެވޭނެ. އެހެން ބަސްބަހަށް ފަދައިން ކޮންޓެންޓް އެ ބަސްތަކަށް ތަރުޖަމާކުރެވި އެ ބަސްތަކުން ދައްކާނެ، ނަމަވެސް އެއީ އޮބްޖެކްޓެއްގެ ނުވަތަ ކްލާހެއްގެ މައި ބަހަކަށް ނުވެވޭނެ. ތަނެއް އޮންނަ ބަސްތައް ހުރި ގޮތަށް ހުންނާނެ.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>މި ޑޭޓާބޭހުގައިވާ Platform ގެ ކޭޝްގައި އަދިވެސް ވަނީ ކުރީގެ ޖަވާބު، އަދި އެހާ ހިނދަކު ރައްކާކުރުން އެއިން ދެކޮޅުހަދާ. އޭގެ ފޯލްޑަރުގައި އޭގެ ކޭޝް ސާފުކޮށް، ދެން މިތަނުގައި އެކަން ކަށަވަރުކުރައްވާ:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ޖެއްސުމަށް މި ކަންތައްތައް ހުރަސްއަޅާ:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>ޖައްސާ</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform ގެ ކޭޝް ސާފުކުރެވިއްޖެ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max ތަނުގެ އިތުރުގެ ބަސްތައް ވަނީ ޖައްސާފައި.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>އެއް ފިޔަވަޅު ބާކީއެބައޮތް: Platform ގެ ކޭޝް ސާފުކޮށް، ދެން ތިރީގައި އެކަން ކަށަވަރުކުރައްވާ.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>އެއްވެސް އެއްޗެއް ބަދަލުކުރެވިފައެއް ނުވޭ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>މި ޑޭޓާބޭހުގައިވާ Exponential Platform އެއްގައި މަދު މިނެޓްކޮޅަކަށް ކުރީގެ ޖަވާބު ހުރެދާނެ. އެފަދަ އެއްޗެއް އޮތް ނަމަ، އޭގެ ފޯލްޑަރުގައި އޭގެ ކޭޝް ސާފުކުރައްވާ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>އެންމެ ފަހު ފިޔަވަޅު %minutes މިނެޓް ފަހުން އެޅޭނެ. އޭރުން މި ޞަފްޙާ އަލުން ލޯޑްކުރައްވާ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>އެހެން އެއްވެސް ސޮފްޓްވެއަރަކުން މި ޑޭޓާބޭހަށް ނުލިޔޭ، ނުވަތަ އެއީ %max ތަނުގެ އިތުރުގެ ބަސްތައް އެނގޭ ނުވަތަ ރައްކާކުރުން ދެކޮޅުހަދާ ވާޖަނެއް. އޭގެ ކޭޝް ވަނީ ސާފުކުރެވިފައި.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>މި ބަސްތައް ނޭނގޭ އެހެން Exponential އަކުން ނުވަތަ Platform އަކުން ރައްކާކުރާއިރު އެ ބަސްތަކުގެ ތަރުޖަމާތައް ގެއްލޭނެ، އަދި އެފަދަ ކޮންމެ އެއްޗެއް މިތަނަކުން ނުދެނެގަނެވޭނެ.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>މި ބަސްތައް އެނގެނީ ކޮން ވާޖަންތަކަކަށް</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>އެއްވެސް އެއްޗެއް ބަދަލުކުރެވިފައެއް ނުވޭ: ފުރަތަމަ އެހެން ސޮފްޓްވެއަރާ ބެހޭ ބޮކުހުގައި ފާހަގަ ޖަހާ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>އެއް ފިޔަވަޅު ބާކީއެބައޮތް. އެ ފިޔަވަޅު %minutes މިނެޓް ފަހުން އެޅޭނެ.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ލިސްޓް</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ހިޔާރުކުރެވިފައިވާ ކޮންޓެންޓް ބަސް %language މިހާރު ނެތް. އެހެން ބަހެއް ހިޔާރުކުރައްވާ.</translation>
     </message>
 </context>
 <context>

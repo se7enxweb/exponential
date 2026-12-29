@@ -5980,10 +5980,6 @@
         <translation>Woate ŋu atsɔ gbewo akpe ɖe eŋu teƒe %max dometɔ aɖeke manɔmee. Woɖea emenuwo gɔme ɖe wo me eye woɖea wo fiana le wo me abe le gbe bubu ɖesiaɖe me ene, gake womate ŋu anye nu alo hatsotso ƒe gbe vevitɔ o. Gbe siwo si teƒe le la nɔa anyi abe ale si wole ene.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Ŋuɖoɖo xoxoa gale Platform si le nyatakakadzraɖoƒe sia dzi ƒe kase me, eye wògbea nudzadzraɖo fifia. Ŋlɔ eƒe kase ɖa le eƒe faɛldzraɖoƒe, ekema nàɖo kpe edzi le afisia:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Nu siawo xe mɔ na dɔwɔwɔ ƒe gɔmedzedze:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Na wòawɔ dɔ</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Woŋlɔ Platform la ƒe kase ɖa</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Wona gbe siwo wu teƒe %max la le dɔ wɔm.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Afɔɖeɖe ɖeka susɔ: ŋlɔ Platform la ƒe kase ɖa, ekema nàɖo kpe edzi le ete.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Wometrɔ naneke o: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Ŋuɖoɖo xoxoa ate ŋu anɔ Exponential Platform si le nyatakakadzraɖoƒe sia dzi si miniti ʋɛ aɖewo. Ne ɖeka li la, ŋlɔ eƒe kase ɖa le eƒe faɛldzraɖoƒe:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Woate ŋu awɔ afɔɖeɖe mamlɛtɔ le miniti %minutes megbe. Gbugbɔ axa sia ʋu ɣemaɣi.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Kɔmpiuta dɔwɔnu bubu aɖeke meŋlɔa nu ɖe nyatakakadzraɖoƒe sia o, alo enye ʋɛsiɔn si nya gbe siwo wu teƒe %max la alo gbea nudzadzraɖo. Woŋlɔ eƒe kase ɖa.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential bubu alo Platform si menya gbe siawo o la abu woƒe gbegɔmeɖeɖewo ne ele nu dzram ɖo, eye menye wo katã woate ŋu adze sii le afisia o.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ʋɛsiɔn siwo nya wo</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Wometrɔ naneke o: de dzesi aɖaka si ku ɖe kɔmpiuta dɔwɔnu bubuawo ŋu gbã.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Afɔɖeɖe ɖeka susɔ. Woate ŋu awɔe le miniti %minutes megbe.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <message>
         <source>List</source>
         <translation>Lisiti</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Emenu ƒe gbe si wotia, %language, megali o. Tia bubu.</translation>
     </message>
 </context>
 <context>

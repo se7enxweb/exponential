@@ -5980,10 +5980,6 @@
         <translation>Basa tiasa ditambahkeun tanpa salah sahiji tina %max tempat. Eusi ditarjamahkeun kana basa éta sareng ditémbongkeun dina basa éta sapertos dina basa séjén, tapi basa éta teu tiasa jadi basa utama hiji objék atanapi kelas. Basa nu gaduh tempat tetep sapertos ayeuna.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform dina basis data ieu masih kénéh nyimpen jawaban lami dina cache sareng samentawis ieu nolak nyimpen. Beresihan cache Platform éta dina mapna, lajeng konfirmasi di dieu:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ieu nu ngahalangan pikeun ngahurungkeun:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Hurungkeun</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cache Platform parantos diberesihan</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Basa nu ngaleuwihan %max tempat parantos dihurungkeun.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Kantun hiji léngkah deui: beresihan cache Platform, lajeng konfirmasi di handap.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Euweuh nu dirobih: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform dina basis data ieu tiasa waé masih kénéh nyimpen jawaban lami salami sababaraha menit. Upami aya, beresihan cache Platform éta dina mapna:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Léngkah pamungkas tiasa dilakukeun %minutes menit deui. Muat deui kaca ieu dina waktos éta.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Euweuh parangkat lunak séjén nu nulis ka basis data ieu, atanapi vérsina mikawanoh basa nu ngaleuwihan %max tempat atanapi nolak nyimpen. Cache parangkat lunak éta parantos diberesihan.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential séjén atanapi Platform nu teu mikawanoh basa-basa ieu bakal ngaleungitkeun tarjamahanana nalika nyimpen, sareng henteu sadayana tiasa dipikawanoh di dieu.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Vérsi mana nu mikawanoh basa-basa ieu</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Euweuh nu dirobih: centang heula kotak ngeunaan parangkat lunak séjén.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Kantun hiji léngkah deui. Léngkah ieu tiasa dilakukeun %minutes menit deui.</translation>
     </message>
 </context>
 <context>
@@ -59243,6 +59259,10 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
     <message>
         <source>List</source>
         <translation>Daptar</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Basa eusi %language nu dipilih parantos euweuh. Pilih basa séjén.</translation>
     </message>
 </context>
 <context>

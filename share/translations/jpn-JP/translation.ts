@@ -5978,10 +5978,6 @@
         <translation>%max 個の枠を使わずに言語を追加できます。コンテンツは他の言語と同じようにその言語に翻訳され、表示されますが、その言語をオブジェクトやクラスのメイン言語にすることはできません。枠のある言語はそのまま変わりません。</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>このデータベースを使用する Platform のキャッシュにまだ古い応答が残っており、その間は保存が拒否されます。Platform のディレクトリでキャッシュをクリアしてから、ここで確認してください:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>有効にできない理由:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>有効にする</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform のキャッシュをクリアしました</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max 個の枠を超える言語は有効になっています。</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>残りの手順は 1 つです。Platform のキャッシュをクリアしてから、下で確認してください。</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>何も変更されませんでした: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>このデータベースを使用する Exponential Platform には、数分間、古い応答が残っていることがあります。該当する場合は、そのディレクトリでキャッシュをクリアしてください:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>最後の手順は %minutes 分後に実行できます。その時にこのページをもう一度読み込んでください。</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>このデータベースに書き込むソフトウェアは他にありません。または、そのソフトウェアは %max 個の枠を超える言語を認識するか、保存を拒否するバージョンです。そのキャッシュはクリア済みです。</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>これらの言語を認識しない他の Exponential や Platform が保存を行うと、これらの言語の翻訳が失われます。また、ここですべてを検出できるわけではありません。</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>これらの言語を認識するバージョン</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>何も変更されませんでした。先に、他のソフトウェアに関するチェックボックスをオンにしてください。</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>残りの手順は 1 つです。%minutes 分後に実行できます。</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>一覧</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>選択したコンテンツ言語 %language はもう存在しません。別の言語を選択してください。</translation>
     </message>
 </context>
 <context>

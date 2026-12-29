@@ -171,5 +171,7 @@ class eZUserCacheRoleChangeTest extends PHPUnit\Framework\TestCase
         $result = eZUser::generateUserCacheForFile( false, 14 );
         $this->assertIsArray( $result );
         $this->assertTrue( $result['store'] );
+        $this->assertSame( 'mark', array_key_first( $result['content'] ), 'the mark is at the start of the file' );
+        $this->assertMatchesRegularExpression( '/^[0-9a-f]{16}$/', $result['content']['mark'] );
     }
 }

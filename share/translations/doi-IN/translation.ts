@@ -5980,10 +5980,6 @@
         <translation>भाशां %max थाह्रें चा कुसै दे बगैर जोड़ियां जाई सकदियां न। सामग्री दा उंʼदे च अनुवाद कुसै बी होर भाशा आंगर होंदा ऐ ते उʼआं गै दस्सी जंदी ऐ, पर ओह् कुसै ऑब्जेक्ट जां क्लास दी मुक्खी भाशा नेईं होई सकदियां। थाह्र आह्लियां भाशां जिʼयां न उʼआं गै रौंह्दियां न।</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>इस डेटाबेस पर मौजूद Platform दे कैश च अजें बी पराना जवाब ऐ ते उसलै तकर ओह् सहेजने थमां इन्कार करदा ऐ। उसदे फोल्डर च उसदा कैश साफ करो, फरी इत्थें इसदी पुष्टि करो:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>चालू करने च एह् रकावटां न:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>चालू करो</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform दा कैश साफ करी दित्ता गेआ ऐ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max थाह्रें थमां बद्ध भाशाएं दी सुविधा चालू ऐ।</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>इक कदम बाकी ऐ: Platform दा कैश साफ करो, फरी थल्लै इसदी पुष्टि करो।</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>किश बी नेईं बदलेआ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>इस डेटाबेस पर मौजूद कुसै Exponential Platform कोल किश मिंटें तक पराना जवाब होई सकदा ऐ। जेकर ऐसा कोई ऐ, तां उसदे फोल्डर च उसदा कैश साफ करो:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>आखरी कदम %minutes मिंटें बाद कीता जाई सकदा ऐ। उसलै एह् सफा फी लोड करो।</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>कोई होर सॉफ्टवेयर इस डेटाबेस च नेईं लिखदा, जां ओह् ऐसा संस्करण ऐ जेह्ड़ा %max थाह्रें थमां बद्ध भाशाएं गी जानदा ऐ जां सहेजने थमां इन्कार करदा ऐ। उसदा कैश साफ करी दित्ता गेआ ऐ।</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>कोई होर Exponential जां Platform जेह्ड़ा इʼनें भाशाएं गी नेईं जानदा, सहेजदे बेल्लै इंʼदे अनुवाद गुआई देग, ते ऐसे हर इक गी इत्थें पन्छानेआ नेईं जाई सकदा।</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>केह्ड़े संस्करण इʼनें भाशाएं गी जानदे न</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>किश बी नेईं बदलेआ: पैह्लें होर सॉफ्टवेयर आह्ले बाक्स पर निशान लाओ।</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>इक कदम बाकी ऐ। एह् %minutes मिंटें बाद कीता जाई सकदा ऐ।</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>सूची</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>चुनी गेदी सामग्री भाशा %language हुन मौजूद नेईं ऐ। कोई होर चुनो।</translation>
     </message>
 </context>
 <context>

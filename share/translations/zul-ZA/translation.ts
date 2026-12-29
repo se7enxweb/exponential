@@ -5978,10 +5978,6 @@
         <translation>Izilimi zingengezwa ngaphandle kwenye yezindawo ezingu-%max. Okuqukethwe kuhunyushelwa kuzo futhi kuboniswe ngazo njenganganoma yiluphi olunye ulimi, kodwa azinakuba ulimi olukhulu lwento noma lwesigaba. Izilimi ezinendawo zihlala zinjalo.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>I-Platform ekule dathabheyisi isenempendulo endala enqolobaneni yayo futhi okwamanje iyenqaba ukugcina. Sulani inqolobane yayo ohlelweni lwayo lwamafayela, bese nikuqinisekisa lapha:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Lokhu kuvimbela ukuvula:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Vula</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Inqolobane ye-Platform isuliwe</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Izilimi ezingaphezu kwezindawo ezingu-%max zivuliwe.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Kusele isinyathelo esisodwa: sulani inqolobane ye-Platform, bese nikuqinisekisa ngezansi.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Akukho okushintshiwe: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>I-Exponential Platform ekule dathabheyisi ingaba nempendulo endala imizuzu embalwa. Uma ikhona, sulani inqolobane yayo ohlelweni lwayo lwamafayela:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Isinyathelo sokugcina singenziwa emva kwemizuzu engu-%minutes. Layishani leli khasi futhi ngaleso sikhathi.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ayikho enye isofthiwe ebhala kule dathabheyisi, noma iyinguqulo eyazi izilimi ezingaphezu kwezindawo ezingu-%max noma eyenqaba ukugcina. Inqolobane yayo isuliwe.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Enye i-Exponential noma i-Platform engazazi lezi zilimi ingalahlekelwa ukuhumusha kwazo lapho igcina, futhi akuzona zonke ezingabonwa lapha.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Yiziphi izinguqulo ezizaziyo</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Akukho okushintshiwe: qalani ngokuthikha ibhokisi elimayelana nenye isofthiwe.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Kusele isinyathelo esisodwa. Singenziwa emva kwemizuzu engu-%minutes.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ Kuzodingeka nishintshe isigaba sendawo yomsuka ngokusebenzisa umsebenzi wokushin
     <message>
         <source>List</source>
         <translation>Uhlu</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ulimi lokuqukethwe olukhethiwe %language alusekho. Khethani olunye.</translation>
     </message>
 </context>
 <context>

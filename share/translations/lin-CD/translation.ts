@@ -5980,10 +5980,6 @@
         <translation>Nkóta ekoki kobakisama kozanga moko ya bisika %max. Makambo ebongolamaka mpe emonisamaka na nkóta yango lokola na lokóta mosusu nyɔ́nsɔ, kasi ekoki kozala lokóta ya liboso ya eloko to ya kalasi te. Nkóta oyo ezali na esika etikalaka ndenge ezali.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform oyo ezali na base de données oyo ezali naino na eyano ya kala na cache na yango mpe ezali koboya kobomba na ntángo oyo. Pɛtɔlá cache na yango na dossier na yango, sima ndimisá yango awa:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Makambo oyo ezali kopekisa kopelisa:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Pelisá</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Cache ya Platform epɛtɔlami</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Nkóta oyo eleki bisika %max epelisami.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Etape moko etikali: pɛtɔlá cache ya Platform, sima ndimisá yango na nse.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Eloko ebongwani te: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform oyo ezali na base de données oyo ekoki kozala na eyano ya kala na boumeli ya mwa miniti. Soki ezali, pɛtɔlá cache na yango na dossier na yango:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Etape ya nsuka ekoki kosalema nsima ya miniti %minutes. Fungolá lokasa oyo lisusu na ntángo wana.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Logiciel mosusu te ekomaka na base de données oyo, to ezali version oyo eyebi nkóta oyo eleki bisika %max to oyo eboyaka kobomba. Cache na yango epɛtɔlami.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential mosusu to Platform oyo eyebi nkóta oyo te ekobungisa mabongoli na yango ntango ekobomba, mpe nyɔ́nsɔ te ekoki koyebana awa.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ba-version nini eyebi yango</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Eloko ebongwani te: ponà liboso case oyo etali ba-logiciel mosusu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Etape moko etikali. Ekoki kosalema nsima ya miniti %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Osengeli kobongola kalasi ya nœud na kosalela mosala ya swap.</translation>
     <message>
         <source>List</source>
         <translation>Liste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Lokóta ya makambo oyo eponamaki %language ezali lisusu te. Ponà mosusu.</translation>
     </message>
 </context>
 <context>

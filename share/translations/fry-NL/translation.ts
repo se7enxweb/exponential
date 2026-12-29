@@ -5980,10 +5980,6 @@
         <translation>Talen kinne sûnder ien fan de %max plakken tafoege wurde. Ynhâld wurdt deryn oerset en toand lykas yn elke oare taal, mar se kinne net de haadtaal fan in objekt of in klasse wêze. Talen mei in plak bliuwe sa't se binne.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>It Platform op dizze databank hat it âlde antwurd noch yn syn buffer en wegeret yntusken te bewarjen. Leegje de buffer yn de map fan it Platform en befêstigje it dan hjir:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Dit stiet it ynskeakeljen yn 'e wei:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Ynskeakelje</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>De buffer fan it Platform is leegd</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Talen boppe de %max plakken binne ynskeakele.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Der is noch ien stap: leegje de buffer fan it Platform en befêstigje it dan hjirûnder.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Der is neat wizige: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>In Exponential Platform op dizze databank kin it âlde antwurd noch in pear minuten hawwe. As der ien is, leegje dan de buffer yn de map dêrfan:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>De lêste stap kin oer %minutes minuten dien wurde. Laad dizze side dan opnij.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Gjin oare software skriuwt nei dizze databank, of it is in ferzje dy't talen boppe de %max plakken ken of wegeret te bewarjen. De buffer dêrfan is leegd.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>In oare Exponential of in Platform dat dizze talen net ken, soe by it bewarjen de oersettingen dêrfan ferlieze, en net elke ynstallaasje kin hjir werkend wurde.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Hokker ferzjes dizze talen kenne</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Der is neat wizige: slút earst it fakje oer de oare software oan.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Der is noch ien stap. Dy kin oer %minutes minuten dien wurde.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
     <message>
         <source>List</source>
         <translation>List</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>De keazen ynhâldstaal %language bestiet net mear. Kies in oare.</translation>
     </message>
 </context>
 <context>

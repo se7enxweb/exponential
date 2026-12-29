@@ -5978,10 +5978,6 @@
         <translation>Enwere ike itinye asụsụ na-enweghị otu n'ime ohere %max. A na-atụgharị ọdịnaya n'ime ha ma na-egosi ya na ha dịka n'asụsụ ọ bụla ọzọ, mana ha enweghị ike ịbụ asụsụ bụ isi nke ihe ma ọ bụ klasị. Asụsụ ndị nwere ohere na-anọ ka ha dị.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform nọ n'ebe nchekwa data a ka nwere azịza ochie na cache ya, ọ na-ajụkwa ichekwa ihe ugbu a. Hichapụ cache ya na ndekọ ya, wee kwenye ya ebe a:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ihe ndị a na-egbochi ịgbanye ya:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Gbanye</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Ehichapụla cache nke Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Agbanyere asụsụ ndị gafere ohere %max.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Otu nzọụkwụ fọdụrụ: hichapụ cache nke Platform, wee kwenye ya n'okpuru.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Agbanweghị ihe ọ bụla: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform nọ n'ebe nchekwa data a nwere ike inwe azịza ochie ruo nkeji ole na ole. Ọ bụrụ na e nwere otu, hichapụ cache ya na ndekọ ya:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Enwere ike ime nzọụkwụ ikpeazụ ka nkeji %minutes gachara. Bugharịa ibe a mgbe ahụ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Enweghị sọftwia ọzọ na-ede n'ebe nchekwa data a, ma ọ bụ na ọ bụ ụdị maara asụsụ ndị gafere ohere %max ma ọ bụ na-ajụ ichekwa. Ehichapụla cache ya.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential ọzọ ma ọ bụ Platform na-amaghị asụsụ ndị a ga-atụfu ntụgharị ha mgbe ọ na-echekwa, ọ bụghịkwa ha niile ka enwere ike ịmata ebe a.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ụdị ndị maara ha</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Agbanweghị ihe ọ bụla: buru ụzọ pịa igbe nhọrọ gbasara sọftwia ndị ọzọ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Otu nzọụkwụ fọdụrụ. Enwere ike ime ya ka nkeji %minutes gachara.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ Ichọrọ ịgbanwe klasị nke nọdụ ahụ site n&apos;iji ọrụ mgbanwe.
     <message>
         <source>List</source>
         <translation>Ndepụta</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Asụsụ ọdịnaya ahọpụtara %language adịghịzi. Họrọ asụsụ ọzọ.</translation>
     </message>
 </context>
 <context>

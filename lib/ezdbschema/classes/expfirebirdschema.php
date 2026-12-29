@@ -291,7 +291,7 @@ class expFirebirdSchema extends eZDBSchemaInterface
         $fields = $tableDef['fields'];
         $budget = $this->maxKeyBytes();
         $lengths = array();
-        foreach ( isset( $tableDef['indexes'] ) ? $tableDef['indexes'] : array() as $index => $def )
+        foreach ( $this->textIndexes( $table, $tableDef ) as $index => $def )
         {
             $names = array();
             foreach ( $def['fields'] as $fieldDef )

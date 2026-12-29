@@ -5981,10 +5981,6 @@
         <translation>מציא דמתתוספין לשנא דלא חדא מן %max דוכיתא. מליותא מתתרגמא להון ומתחויא בהון איך בכל לשנא אחרנא, אלא לא מצין דהוין לשנא רשיא דצבותא או דזנא. לשנא דאית להון דוכתא פישין איך דאיתיהון.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ל Platform דעל הנא בית ידעתא עדכיל אית לה פוניא עתיקא בסימתא דילה, ועדמא להידין כלא לנטרא. סורקו לסימתא דילה בתיקא דילה, ובתר הדא שררו הרכא:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>הלין קימין לוקבל מפעלנותא:</translation>
     </message>
@@ -5999,10 +5995,6 @@
     <message>
         <source>Switch on</source>
         <translation>מפעלא</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>סימתא דיל Platform אשתרקת</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6025,12 +6017,36 @@
         <translation>לשנא יתיר מן %max דוכיתא אתפעלו.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>חד דרגא בקי: סורקו לסימתא דיל Platform, ובתר הדא שררו לתחת.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>לא אשתחלף מדם: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>מציא ד Exponential Platform דעל הנא בית ידעתא אית לה פוניא עתיקא למדי כמא קטינתא. אן אית חד, סורקו לסימתא דילה בתיקא דילה:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>דרגא אחריא מצא דמתעבד בתר %minutes קטינתא. הידין פתוחו תוב להדא פאתא.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>לית סופטויר אחרנא דכתב בהנא בית ידעתא, או איתוהי מפקתא דידעא לשנא יתיר מן %max דוכיתא או כליא לנטרא. סימתא דילה אשתרקת.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>חד Exponential אחרנא או חד Platform דלא ידע להלין לשנא מובד לתורגמא דילהון כד נטר, ולא מציא דכל חד מנהון משתודע הרכא.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>אילין מפקתא ידעין להון</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>לא אשתחלף מדם: סמו קדם סמנא בתיבותא דעל סופטויר אחרנא.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>חד דרגא בקי. מצא דמתעבד בתר %minutes קטינתא.</translation>
     </message>
 </context>
 <context>
@@ -59244,6 +59260,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>רשימתא</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>לשנא דמליותא גביא %language ליתוהי יתיר. גבון אחרנא.</translation>
     </message>
 </context>
 <context>

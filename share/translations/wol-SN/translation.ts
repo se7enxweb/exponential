@@ -5980,10 +5980,6 @@
         <translation>Mën nañu yokk ay làkk te duñu jël benn ci %max bérab yi. Dañuy tekki li ci biir ci ñoom te wone ko ci ñoom ni ci bépp làkk, waaye mënuñu nekk làkk bu mag bu objee walla bu klaas. Làkk yi am bérab dañuy des ni ñu mel.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform bi ci dénkukaayu done bii dafa am ba tey tontu bu yàgg bi ci kaasam, te léegi dafay gàntu denc. Setalal kaasam ci dosieem, ba noppi dëggal ko fii:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Lii mooy tere ñu taal ko:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Taal</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Setal nañu kaasu Platform bi</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Taal nañu làkk yi weesu %max bérab yi.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Benn ngelaw des na: setalal kaasu Platform bi, ba noppi dëggal ko ci suuf.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Soppiwuñu dara: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform bu nekk ci dénkukaayu done bii mën na am tontu bu yàgg bi ci ay simili. Bu amee benn, setalal kaasam ci dosieem:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Mën nañu def ngelaw bu mujj bi ginnaaw %minutes simili. Yebaatal xët wii booba.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Amul beneen prograam buy bind ci dénkukaayu done bii, walla mu nekk wersiyoŋ bu xam làkk yi weesu %max bérab yi walla buy gàntu denc. Setal nañu kaasam.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Beneen Exponential walla Platform bu xamul làkk yii dina ñàkk seen tekki buy denc, te du ñépp lañu mën a xàmmee fii.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Wersiyoŋ yi leen xam</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Soppiwuñu dara: tànnal kaas bi jëm ci yeneen prograam yi ndax jiitu.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Benn ngelaw des na. Mën nañu ko def ginnaaw %minutes simili.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>List</source>
         <translation>Lim</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Làkku li ci biir bi ñu tànnoon, %language, amatul. Tànnal weneen.</translation>
     </message>
 </context>
 <context>

@@ -5980,10 +5980,6 @@
         <translation>%max মফমগী মনুংদা অমত্তা লৌদনা লোন্শিং যোগ তৌবা য়াই. অতোপ্পা লোন্গুম্না কন্টেন্ট মখোয়দা অনুবাদ তৌই অমসুং উৎলি, অদুবু মখোয় অবজেক্ট নত্রগা ক্লাস অমগী মরুওইবা লোন্ ওইবা য়াদে. মফম লৈবা লোন্শিং লৈরিবা অদুগুম্না লৈ.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ডেটাবেজ অসিদা লৈবা Platform গী কেশতা হৌজিকসু অরিবা পাউখুম লৈরি অমসুং মতম অসিদা মসিনা থম্বা য়াদে. মসিগী ডাইরেক্টরিদা মসিগী কেশ ফাহনবিয়ু, মতুংদা মফম অসিদা কনফর্ম তৌবিয়ু:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>চালু তৌবদা অথিংবশিং অসি লৈ:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>চালু তৌবা</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform গী কেশ ফাহনখ্রে</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>%max মফমদগী হেনবা লোন্শিংগী খুদোংচাবা চালু তৌরে.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>খোঙথাং অমা লেমহৌরি: Platform গী কেশ ফাহনবিয়ু, মতুংদা মখাদা কনফর্ম তৌবিয়ু.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>করিসু হোংদোকখিদে: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ডেটাবেজ অসিদা লৈবা Exponential Platform দা মিনিট খরগী ওইনা অরিবা পাউখুম লৈবা য়াই. অসিগুম্বা অমা লৈরবদি, মসিগী ডাইরেক্টরিদা মসিগী কেশ ফাহনবিয়ু:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>অরোইবা খোঙথাং %minutes মিনিটগী মতুংদা তৌবা য়াগনি. মতম অদুদা পেজ অসি অমুক লোদ তৌবিয়ু.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>অতোপ্পা সোফ্টৱের অমত্তনা ডেটাবেজ অসিদা ইদে, নত্রগা মসি %max মফমদগী হেনবা লোন্শিং খঙবা নত্রগা থম্বা য়াদবা ভর্সন অমনি. মসিগী কেশ ফাহনখ্রে.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>লোন্ অসিশিং খঙদবা অতোপ্পা Exponential নত্রগা Platform অমনা থম্বা মতমদা মখোয়গী অনুবাদশিং মাংহনগনি, অমসুং অসিগুম্বা খুদিংমক মফম অসিদা মশক খঙবা য়াদে.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>করম্বা ভর্সনশিংনা লোন্ অসিশিং খঙই</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>করিসু হোংদোকখিদে: হান্না অতোপ্পা সোফ্টৱেরগী বক্সদা টিক তৌবিয়ু.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>খোঙথাং অমা লেমহৌরি. মসি %minutes মিনিটগী মতুংদা তৌবা য়াগনি.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>তালিকা</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>সিলেক্ট তৌরবা কন্টেন্ট লোন্ %language হৌজিক লৈত্রে. অতোপ্পা অমা সিলেক্ট তৌবিয়ু.</translation>
     </message>
 </context>
 <context>

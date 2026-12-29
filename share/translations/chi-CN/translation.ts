@@ -5978,10 +5978,6 @@
         <translation>添加语言时可以不占用 %max 个名额。内容可以像其他语言一样翻译成这些语言并以这些语言显示，但它们不能作为对象或类的主语言。有名额的语言保持不变。</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>此数据库上的 Platform 缓存中仍是旧的结果，在此期间它会拒绝保存。请在其目录中清除其缓存，然后在此处确认：</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>以下情况妨碍开启：</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>开启</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform 的缓存已清除</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>超出 %max 个名额的语言功能已开启。</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>还差一步：请清除 Platform 的缓存，然后在下方确认。</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>未更改任何内容：%reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>此数据库上的 Exponential Platform 可能在几分钟内仍保留旧的结果。如果有，请在其目录中清除其缓存：</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>最后一步可在 %minutes 分钟后执行。请届时重新加载此页面。</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>没有其他软件写入此数据库，或者该软件的版本能识别超出 %max 个名额的语言或会拒绝保存。其缓存已清除。</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>如果另一个 Exponential 或 Platform 不能识别这些语言，它在保存时会丢失这些语言的翻译，而此处无法识别出每一个这样的软件。</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>哪些版本能识别这些语言</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>未更改任何内容：请先勾选有关其他软件的复选框。</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>还差一步。可在 %minutes 分钟后执行。</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>列表</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>所选的内容语言 %language 已不存在。请选择另一种语言。</translation>
     </message>
 </context>
 <context>

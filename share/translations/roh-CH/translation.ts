@@ -5980,10 +5980,6 @@
         <translation>Linguas pon vegnir agiuntadas senza in dals %max plazs. Cuntegn vegn translatà e mussà en quellas sco en mintga autra lingua, ma ellas na pon betg esser la lingua principala d'in object u d'ina classa. Linguas cun in plaz restan sco quai ch'ellas èn.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>La Platform sin questa banca da datas ha anc la resposta veglia en sia memoria intermediara e refusa intant da memorisar. Svidai sia memoria intermediara en ses ordinatur e confermai quai lura qua:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Quai impedescha l'activaziun:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Activar</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>La memoria intermediara da la Platform è svidada</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Linguas sur ils %max plazs ora èn activadas.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>In pass manca anc: svidai la memoria intermediara da la Platform e confermai quai lura sutvart.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>I n'è vegnì midà nagut: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Ina Exponential Platform sin questa banca da datas po anc avair la resposta veglia durant intginas minutas. Sch'i dat ina, svidai sia memoria intermediara en ses ordinatur:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>L'ultim pass po vegnir fatg en %minutes minutas. Chargiai lura questa pagina danovamain.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nagina autra software na scriva en questa banca da datas, u i sa tracta d'ina versiun ch'enconuscha linguas sur ils %max plazs ora u che refusa da memorisar. Sia memoria intermediara è vegnida svidada.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>In'autra Exponential u ina Platform che n'enconuscha betg questas linguas perdess lur translaziuns cun memorisar, e betg mintgina po vegnir enconuschida qua.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Tge versiuns che las enconuschan</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>I n'è vegnì midà nagut: marcai l'emprim la chascha davart l'autra software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>In pass manca anc. El po vegnir fatg en %minutes minutas.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Vus stuais midar la classa dal nod cun la funcziun da barat.</translation>
     <message>
         <source>List</source>
         <translation>Glista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>La lingua da cuntegn tschernida %language n'exista betg pli. Tschernai in'autra.</translation>
     </message>
 </context>
 <context>

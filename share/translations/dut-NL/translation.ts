@@ -5977,10 +5977,6 @@
         <translation>Talen kunnen zonder een van de %max plaatsen worden toegevoegd. Inhoud wordt erin vertaald en getoond zoals in elke andere taal, maar ze kunnen niet de hoofdtaal van een object of een klasse zijn. Talen met een plaats blijven zoals ze zijn.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Het Platform op deze database heeft het oude antwoord nog in zijn cache en weigert intussen op te slaan. Leeg de cache in de map van het Platform en bevestig het daarna hier:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Dit staat het inschakelen in de weg:</translation>
     </message>
@@ -5995,10 +5991,6 @@
     <message>
         <source>Switch on</source>
         <translation>Inschakelen</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>De cache van het Platform is geleegd</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6021,12 +6013,36 @@
         <translation>Talen boven de %max plaatsen zijn ingeschakeld.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Er is nog één stap: leeg de cache van het Platform en bevestig het daarna hieronder.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Er is niets gewijzigd: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Een Exponential Platform op deze database kan het oude antwoord nog enkele minuten hebben. Als er een is, leeg dan de cache in de map ervan:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>De laatste stap kan over %minutes minuten worden uitgevoerd. Laad deze pagina dan opnieuw.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Er schrijft geen andere software naar deze database, of het is een versie die talen boven de %max plaatsen kent of weigert op te slaan. De cache ervan is geleegd.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Een andere Exponential of een Platform dat deze talen niet kent, zou bij het opslaan de vertalingen ervan verliezen, en niet elke installatie kan hier worden herkend.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Welke versies deze talen kennen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Er is niets gewijzigd: vink eerst het vakje over de andere software aan.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Er is nog één stap. Die kan over %minutes minuten worden uitgevoerd.</translation>
     </message>
 </context>
 <context>
@@ -51971,6 +51987,10 @@ Je moet de klasse van de node wijzigen met de wisselfunctie.</translation>
     <message>
         <source>Process list</source>
         <translation>Proceslijst</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>De gekozen inhoudstaal %language bestaat niet meer. Kies een andere.</translation>
     </message>
 </context>
 <context>

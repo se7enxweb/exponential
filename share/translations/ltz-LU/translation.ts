@@ -5980,10 +5980,6 @@
         <translation>Sprooche kënnen ouni eng vun den %max Plazen derbäigesat ginn. Inhalt gëtt an dës Sproochen iwwersat an an hinne gewisen ewéi an all anerer, mee si kënnen net d'Haaptsprooch vun engem Objet oder enger Klass sinn. Sprooche mat enger Plaz bleiwen, wéi se sinn.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>D'Platform op dëser Datebank huet déi al Äntwert nach an hirem Cache a refuséiert esou laang ze späicheren. Maacht hire Cache an hirem Verzeechnes eidel a bestätegt et dann hei:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Dat hei steet dem Aschalten am Wee:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Aschalten</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>De Cache vun der Platform ass eidelgemaach</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Sproochen iwwer déi %max Plazen eraus sinn ageschalt.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Et fehlt nach een Schrëtt: Maacht de Cache vun der Platform eidel a bestätegt et dann hei drënner.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Et gouf näischt geännert: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Eng Exponential Platform op dëser Datebank kann nach e puer Minutten déi al Äntwert hunn. Wann et eng gëtt, maacht hire Cache an hirem Verzeechnes eidel:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>De leschte Schrëtt kann an %minutes Minutte gemaach ginn. Luet dës Säit dann nei.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Keng aner Software schreift an dës Datebank, oder et ass eng Versioun, déi Sproochen iwwer déi %max Plazen eraus kennt oder refuséiert ze späicheren. Hire Cache gouf eidelgemaach.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Eng aner Exponential oder eng Platform, déi dës Sproochen net kennt, géif hir Iwwersetzunge beim Späichere verléieren, an net all Installatioun kann hei erkannt ginn.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Wéi eng Versiounen dës Sprooche kennen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Et gouf näischt geännert: Markéiert fir d'éischt d'Késchtchen iwwer déi aner Software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Et fehlt nach een Schrëtt. E kann an %minutes Minutte gemaach ginn.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Dir musst d'Klass vum Knuet mat der Tauschfunktioun änneren.</translation>
     <message>
         <source>List</source>
         <translation>Lëscht</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Déi gewielten Inhaltssprooch %language gëtt et net méi. Wielt eng aner.</translation>
     </message>
 </context>
 <context>

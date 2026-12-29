@@ -5978,10 +5978,6 @@
         <translation>Il-lingwi jistgħu jiżdiedu mingħajr ma jużaw wieħed minn %max post. Il-kontenut jiġi tradott fihom u jintwera bihom bħal f'kull lingwa oħra, iżda ma jistgħux ikunu l-lingwa ewlenija ta' oġġett jew ta' klassi. Il-lingwi li għandhom post jibqgħu kif inhuma.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Il-Platform fuq din il-bażi tad-dejta għad għandu r-risposta l-qadima fil-cache tiegħu u sadanittant jirrifjuta li jsalva. Battal il-cache tiegħu fid-direttorju tiegħu, imbagħad ikkonferma dan hawn:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Dan ifixkel l-ixgħil:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>Ixgħel</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Il-cache tal-Platform tbattal</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>Il-lingwi lil hinn minn %max post huma mixgħula.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Fadal pass wieħed: battal il-cache tal-Platform, imbagħad ikkonferma dan hawn taħt.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Ma nbidel xejn: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform fuq din il-bażi tad-dejta jista' jkollu r-risposta l-qadima għal ftit minuti. Jekk hemm wieħed, battal il-cache tiegħu fid-direttorju tiegħu:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>L-aħħar pass jista' jsir fi żmien %minutes min. Imbagħad erġa' tella' din il-paġna.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>L-ebda softwer ieħor ma jikteb f'din il-bażi tad-dejta, jew inkella huwa verżjoni li taf il-lingwi lil hinn minn %max post jew li tirrifjuta li ssalva. Il-cache tiegħu tbattal.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential ieħor jew Platform li ma jafx dawn il-lingwi jitlef it-traduzzjonijiet tagħhom meta jsalva, u mhux kull wieħed jista' jingħaraf hawn.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Liema verżjonijiet jafuhom</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ma nbidel xejn: l-ewwel immarka l-kaxxa dwar is-softwer l-ieħor.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Fadal pass wieħed. Jista' jsir fi żmien %minutes min.</translation>
     </message>
 </context>
 <context>
@@ -59174,6 +59190,10 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
     <message>
         <source>List</source>
         <translation>Lista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Il-lingwa tal-kontenut magħżula %language m'għadhiex teżisti. Agħżel oħra.</translation>
     </message>
 </context>
 <context>

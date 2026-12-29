@@ -5980,10 +5980,6 @@
         <translation>Tutlayin zemrent ad ttwarnunt war yiwen seg %max n yidgan. Agbur yettwasuqqul ɣer-sent, yettwaskan-d yis-sent am tutlayt nniḍen, maca ur zmirent ara ad ilint d tutlayt tagejdant n tɣawsa neɣ n usmil. Tutlayin yesɛan adeg ad qqiment akken llant.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform yellan ɣef taffa-a n yisefka mazal ɣur-s tiririt taqburt di tzarkatut-is, yerna yettagi ad isekles akka tura. Sfeḍ tazarkatut-is deg ukaram-is, syin sentem-it da:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>D aya i d-yettilin d ugur i urmad:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Rmed</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Tazarkatut n Platform tettwasfeḍ</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Tutlayin yugaren %max n yidgan remdent.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Yeqqim-d yiwen n usurif: sfeḍ tazarkatut n Platform, syin sentem-it ddaw.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Ulac ayen yettwabeddlen: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform yellan ɣef taffa-a n yisefka yezmer ad yesɛu tiririt taqburt kra n tidqiqin. Ma yella yiwen, sfeḍ tazarkatut-is deg ukaram-is:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Asurif aneggaru yezmer ad yettwaxdem ticki ɛeddant %minutes n tidqiqin. Ales asali n usebter-a imiren.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ulac aseɣẓan nniḍen i yettarun ɣer taffa-a n yisefka, neɣ d lqem i yessnen tutlayin yugaren %max n yidgan neɣ yettagin ad isekles. Tazarkatut-is tettwasfeḍ.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential nniḍen neɣ Platform ur nessin ara tutlayin-a ad yesruḥ tisuqilin-nsent mi ara isekles, yerna mačči yal yiwen yezmer ad d-yettwaɛqel da.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Anwi ileqman i tent-yessnen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ulac ayen yettwabeddlen: rcem uqbel tankult n useɣẓan nniḍen.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Yeqqim-d yiwen n usurif. Yezmer ad yettwaxdem ticki ɛeddant %minutes n tidqiqin.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
     <message>
         <source>List</source>
         <translation>Tabdart</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Tutlayt n ugbur yettwafernen %language ulac-itt ugar. Fren tayeḍ.</translation>
     </message>
 </context>
 <context>

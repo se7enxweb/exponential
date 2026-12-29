@@ -5980,10 +5980,6 @@
         <translation>ʻE lava ke tānaki ʻa e ngaahi lea taʻe maʻu ha taha ʻo e ngaahi potu ʻe %max. ʻOku liliu ʻa e meʻa ʻi loto ki ai pea fakahā ʻi ai ʻo hangē ko e ngaahi lea kehe, ka ʻoku ʻikai lava ke nau hoko ko e lea tefito ʻo ha ʻōpeki pe kalasi. ʻOku ʻikai liliu ʻa e ngaahi lea ʻoku ʻi ai hanau potu.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ʻOku kei ʻi he kēsi ʻo e Platform ʻi he pangikē fakamatala ni ʻa e tali motuʻa pea ʻoku ʻikai te ne tauhi ha meʻa ʻi he taimi ni. Fakamaʻa ʻa ʻene kēsi ʻi hono folota, pea fakapapauʻi ia heni:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ko e ngaahi meʻa ʻeni ʻoku ne taʻofi hono fakamoʻui:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Fakamoʻui</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Kuo fakamaʻa ʻa e kēsi ʻo e Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Kuo fakamoʻui ʻa e ngaahi lea ʻoku laka hake ʻi he ngaahi potu ʻe %max.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Kuo toe ha sitepu ʻe taha: fakamaʻa ʻa e kēsi ʻo e Platform, pea fakapapauʻi ia ʻi lalo.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Naʻe ʻikai liliu ha meʻa: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Mahalo ʻoku kei ʻi ha Exponential Platform ʻi he pangikē fakamatala ni ʻa e tali motuʻa ʻi ha ngaahi miniti siʻi. Kapau ʻoku ʻi ai ha taha, fakamaʻa ʻa ʻene kēsi ʻi hono folota:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ʻE lava ke fai ʻa e sitepu fakaʻosi ʻi he ʻosi ʻa e miniti ʻe %minutes. Toe fakaava ʻa e peesi ni ʻi he taimi ko ia.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ʻOku ʻikai ha polokalama kehe ʻoku tohi ki he pangikē fakamatala ni, pe ko ha vēsiona ia ʻokú ne ʻilo ʻa e ngaahi lea ʻoku laka hake ʻi he ngaahi potu ʻe %max pe ʻoku ʻikai te ne tauhi. Kuo fakamaʻa ʻa ʻene kēsi.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ko ha Exponential kehe pe ha Platform ʻoku ʻikai te ne ʻilo ʻa e ngaahi lea ko ʻeni, ʻe mole ai ʻenau ngaahi liliu lea ʻi heʻene tauhi, pea ʻoku ʻikai lava ke ʻilo kotoa kinautolu heni.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ko e ngaahi vēsiona fē ʻoku nau ʻilo ʻa e ngaahi lea ko ʻeni</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Naʻe ʻikai liliu ha meʻa: fakaʻilonga muʻa ʻa e puha fekauʻaki mo e polokalama kehe.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Kuo toe ha sitepu ʻe taha. ʻE lava ke fai ia ʻi he ʻosi ʻa e miniti ʻe %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Lisi</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ʻOku ʻikai toe ʻi ai ʻa e lea ʻo e meʻa ʻi loto kuo fili, %language. Fili ha lea kehe.</translation>
     </message>
 </context>
 <context>

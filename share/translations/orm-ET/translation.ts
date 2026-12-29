@@ -5980,10 +5980,6 @@
         <translation>Afaanonni bakkeewwan %max keessaa tokko malee ida'amuu danda'u. Qabiyyeen akkuma afaan biraa kamiitti gara afaanota kanaatti hiikama, isaaniinis agarsiifama, garuu isaan afaan ijoo wantaa yookiin gitaa ta'uu hin danda'an. Afaanonni bakka qaban akkuma jiranitti hafu.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform kuusaa deetaa kana irra jiru ammas deebii moofaa kuusaa yeroo isaa keessaa qaba, hamma sanatti olkaa'uu ni dida. Kuusaa yeroo isaa kuusaa faayilii isaa keessatti qulqulleessaa, achiis asitti mirkaneessaa:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Wantoonni kun banuu ni dhorku:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Bani</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Kuusaan yeroo kan Platform qulqulleeffameera</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Afaanonni bakkeewwan %max ol ta'an banamaniiru.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Tarkaanfiin tokko hafeera: kuusaa yeroo kan Platform qulqulleessaa, achiis armaan gaditti mirkaneessaa.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Homtuu hin jijjiiramne: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform kuusaa deetaa kana irra jiru daqiiqaa muraasaaf deebii moofaa qabaachuu danda'a. Yoo jiraate, kuusaa yeroo isaa kuusaa faayilii isaa keessatti qulqulleessaa:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Tarkaanfiin dhumaa daqiiqaa %minutes booda hojjetamuu danda'a. Yeroo sana fuula kana irra deebi'aatii fe'aa.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Sooftiweeriin biraa kuusaa deetaa kana irratti hin barreessu, yookiin fooyya'iinsa afaanota bakkeewwan %max ol ta'an beeku yookiin olkaa'uu didu dha. Kuusaan yeroo isaa qulqulleeffameera.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential biraa yookiin Platform afaanota kana hin beekne yeroo olkaa'u hiikkaawwan isaanii ni dhabsiisa, hundi isaaniis asitti adda baafamuu hin danda'an.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Fooyya'iinsota afaanota kana beekan</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Homtuu hin jijjiiramne: dura saanduqa waa'ee sooftiweerii biraa mallattoo godhaa.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Tarkaanfiin tokko hafeera. Daqiiqaa %minutes booda hojjetamuu danda'a.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>List</source>
         <translation>Tarree</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Afaan qabiyyee filatame %language amma hin jiru. Kan biraa filadhaa.</translation>
     </message>
 </context>
 <context>

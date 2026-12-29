@@ -5980,10 +5980,6 @@
         <translation>Ikatu oñembojoapy ñe'ẽ oguereko'ỹre peteĩ umi %max tendágui. Tetepy oñembohasa ha ojehechauka umívape oimeraẽ ambue ñe'ẽmeháicha, ha katu ndaikatúi ha'e peteĩ mba'e térã klase ñe'ẽ tenondegua. Umi ñe'ẽ orekóva tenda opyta oĩháicha.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform oĩva ko mba'ekuaarendápe oguereko gueteri mbohovái tuja ikachímepe, ha upe aja ndoñongatuséi. Emopotĩ ikachíme iñongatuhápe, upéi emoneĩ ko'ápe:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Kóva ojoko ñembojuruja:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Embojuruja</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform kachíme oñemopotĩma</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Umi ñe'ẽ ohasáva %max tenda oñembojuruja.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Opyta peteĩ mba'e: emopotĩ Platform kachíme, upéi emoneĩ yvýpe.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Mba'eve noñemoambuéi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform oĩva ko mba'ekuaarendápe ikatu oguereko mbohovái tuja mbovymi aravo'i. Oĩramo peteĩ, emopotĩ ikachíme iñongatuhápe:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Mba'e paha ikatu ojejapo %minutes aravo'i rire. Upérõ emyenyhẽ jey ko kuatiarogue.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ndaipóri ambue programa ohaíva ko mba'ekuaarendápe, térã ha'e peteĩchagua oikuaáva umi ñe'ẽ ohasáva %max tenda térã noñongatuséiva. Ikachíme oñemopotĩma.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ambue Exponential térã Platform ndoikuaáiva ko'ã ñe'ẽ omokañýta umi ñembohasa oñongatúvo, ha ndaikatúi ojekuaapaite ko'ápe.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Mba'e peteĩchaguápa oikuaa umíva</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Mba'eve noñemoambuéi: emongurusu raẽ kora'i ambue programa rehegua.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Opyta peteĩ mba'e. Ikatu ojejapo %minutes aravo'i rire.</translation>
     </message>
 </context>
 <context>
@@ -59223,6 +59239,10 @@ Remoambuevaerã nódo klase swap tembiapo rupive.</translation>
     <message>
         <source>List</source>
         <translation>Tysýi</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Tetepy ñe'ẽ jeporavopyre %language ndaipovéima. Eiporavo ambue.</translation>
     </message>
 </context>
 <context>

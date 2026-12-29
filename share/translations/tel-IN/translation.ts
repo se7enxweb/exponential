@@ -5978,10 +5978,6 @@
         <translation>%max స్థానాలలో ఏదీ లేకుండానే భాషలను జోడించవచ్చు. ఇతర భాషల లాగే కంటెంట్ వాటిలోకి అనువదించబడుతుంది మరియు వాటిలో చూపబడుతుంది, కానీ అవి ఒక ఆబ్జెక్ట్ లేదా క్లాస్ యొక్క ప్రధాన భాష కాలేవు. స్థానం ఉన్న భాషలు ఉన్నవి ఉన్నట్లే ఉంటాయి.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ఈ డేటాబేస్‌లోని Platform కాష్‌లో ఇంకా పాత సమాధానం ఉంది, అప్పటివరకు అది సేవ్ చేయడానికి నిరాకరిస్తుంది. దాని డైరెక్టరీలో దాని కాష్‌ను క్లియర్ చేయండి, ఆ తర్వాత దాన్ని ఇక్కడ నిర్ధారించండి:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ఆన్ చేయడానికి ఇవి అడ్డుగా ఉన్నాయి:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>ఆన్ చేయండి</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform కాష్ క్లియర్ చేయబడింది</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max స్థానాలకు మించిన భాషలు ఆన్ చేయబడ్డాయి.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ఇంకా ఒక దశ మిగిలి ఉంది: Platform కాష్‌ను క్లియర్ చేయండి, ఆ తర్వాత దాన్ని దిగువ నిర్ధారించండి.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ఏదీ మార్చబడలేదు: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ఈ డేటాబేస్‌లోని Exponential Platform లో కొన్ని నిమిషాల పాటు పాత సమాధానం ఉండవచ్చు. అలాంటిది ఒకటి ఉంటే, దాని డైరెక్టరీలో దాని కాష్‌ను క్లియర్ చేయండి:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>చివరి దశను %minutes నిమిషాల తర్వాత చేయవచ్చు. అప్పుడు ఈ పేజీని మళ్లీ లోడ్ చేయండి.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ఇతర సాఫ్ట్‌వేర్ ఏదీ ఈ డేటాబేస్‌లో వ్రాయదు, లేదా అది %max స్థానాలకు మించిన భాషలు తెలిసిన లేదా సేవ్ చేయడానికి నిరాకరించే వెర్షన్. దాని కాష్ క్లియర్ చేయబడింది.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ఈ భాషలు తెలియని మరొక Exponential లేదా Platform సేవ్ చేసినప్పుడు వాటి అనువాదాలను కోల్పోతుంది, మరియు అలాంటి ప్రతి ఒక్కదాన్నీ ఇక్కడ గుర్తించలేము.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ఏ వెర్షన్‌లకు ఇవి తెలుసు</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ఏదీ మార్చబడలేదు: ముందుగా ఇతర సాఫ్ట్‌వేర్ గురించిన చెక్‌బాక్స్‌ను టిక్ చేయండి.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ఇంకా ఒక దశ మిగిలి ఉంది. దాన్ని %minutes నిమిషాల తర్వాత చేయవచ్చు.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>జాబితా</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ఎంచుకున్న కంటెంట్ భాష %language ఇకపై లేదు. మరొకదాన్ని ఎంచుకోండి.</translation>
     </message>
 </context>
 <context>

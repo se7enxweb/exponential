@@ -5981,10 +5981,6 @@
         <translation>%max Daq Hutlhbogh Holmey chellaH vay'. latlh Holmey rur: HolmeyvamDaq De' mughlu' 'ej 'anglu', 'ach Doch Hol'a' buv Hol'a' joq mojlaHbe' bIH. Daq ghajbogh Holmey choHbe'lu'.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>De' ngo' ngaStaH De' pa'vam lo'bogh Platform De' polwI', 'ej DaH De' polQo' Platform. ghItlh pa'DajDaq De' polwI'Daj yIchImmoH, ghIq naDev yI'ol:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>chu'meH mIw lubot Dochmeyvam:</translation>
     </message>
@@ -5999,10 +5995,6 @@
     <message>
         <source>Switch on</source>
         <translation>yIchu'</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform De' polwI' chImmoHlu'ta'</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6025,12 +6017,36 @@
         <translation>%max Daq Hutlhbogh Holmey chu'lu'ta'.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>wa' mIw 'ay' ratlh: Platform De' polwI' yIchImmoH, ghIq bIngDaq yI'ol.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>pagh choHlu': %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>qaStaHvIS tup puS, chaq De' ngo' ghajtaH De' pa'vam lo'bogh Exponential Platform. tu'lu'chugh, ghItlh pa'DajDaq De' polwI'Daj yIchImmoH:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>qaSpu'DI' %minutes tup, mIw 'ay' Qav Data'laH. ghIq navvam yIlaDqa'.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>De' pa'vam choHbe' latlh ngoq, pagh %max Daq Hutlhbogh Holmey Sov chovnatlhDaj, pagh polQo'. De' polwI'Daj chImmoHlu'ta'.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Holmeyvam Sovbe'chugh latlh Exponential Platform joq, poltaHvIS mughghachmeychaj chIl, 'ej naDev Hoch ghovlaHbe' vay'.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Holmeyvam Sovbogh chovnatlhmey</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>pagh choHlu': wa'DIch latlh ngoq wIvmeH leQ yIchu'.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>wa' mIw 'ay' ratlh. qaSpu'DI' %minutes tup, Data'laH.</translation>
     </message>
 </context>
 <context>
@@ -59177,6 +59193,10 @@ Sor Daq buv DachoHnIS; tammeH vangghach yIlo&apos;.</translation>
     <message>
         <source>List</source>
         <translation>tetlh</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>taHbe' De' Hol wIvlu'ta'bogh %language. latlh yIwIv.</translation>
     </message>
 </context>
 <context>

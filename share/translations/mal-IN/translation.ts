@@ -5978,10 +5978,6 @@
         <translation>%max സ്ഥാനങ്ങളിലൊന്ന് ഇല്ലാതെ ഭാഷകൾ ചേർക്കാം. മറ്റേതൊരു ഭാഷയിലും എന്നപോലെ ഉള്ളടക്കം അവയിലേക്ക് വിവർത്തനം ചെയ്യുകയും അവയിൽ കാണിക്കുകയും ചെയ്യുന്നു, പക്ഷേ അവയ്ക്ക് ഒരു ഒബ്ജക്റ്റിന്റെയോ ക്ലാസിന്റെയോ പ്രധാന ഭാഷയാകാൻ കഴിയില്ല. സ്ഥാനമുള്ള ഭാഷകൾ അതേപടി തുടരും.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>ഈ ഡാറ്റാബേസിലെ Platform ന്റെ കാഷെയിൽ ഇപ്പോഴും പഴയ ഉത്തരമുണ്ട്, അതുവരെ അത് സംരക്ഷിക്കാൻ വിസമ്മതിക്കുന്നു. അതിന്റെ ഡയറക്ടറിയിൽ അതിന്റെ കാഷെ മായ്ക്കുക, തുടർന്ന് അത് ഇവിടെ സ്ഥിരീകരിക്കുക:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>ഓണാക്കുന്നതിന് ഇവ തടസ്സമാണ്:</translation>
     </message>
@@ -5996,10 +5992,6 @@
     <message>
         <source>Switch on</source>
         <translation>ഓണാക്കുക</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Platform ന്റെ കാഷെ മായ്ച്ചു</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6022,12 +6014,36 @@
         <translation>%max സ്ഥാനങ്ങൾക്കപ്പുറമുള്ള ഭാഷകൾ ഓൺ ചെയ്തു.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>ഇനി ഒരു ഘട്ടം കൂടി ബാക്കിയുണ്ട്: Platform ന്റെ കാഷെ മായ്ക്കുക, തുടർന്ന് അത് താഴെ സ്ഥിരീകരിക്കുക.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>ഒന്നും മാറ്റിയിട്ടില്ല: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ഈ ഡാറ്റാബേസിലെ ഒരു Exponential Platform ൽ കുറച്ച് മിനിറ്റ് നേരത്തേക്ക് പഴയ ഉത്തരം ഉണ്ടാകാം. അങ്ങനെയൊന്നുണ്ടെങ്കിൽ, അതിന്റെ ഡയറക്ടറിയിൽ അതിന്റെ കാഷെ മായ്ക്കുക:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>അവസാന ഘട്ടം %minutes മിനിറ്റ് കഴിഞ്ഞ് ചെയ്യാനാകും. അപ്പോൾ ഈ പേജ് വീണ്ടും ലോഡ് ചെയ്യുക.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>മറ്റൊരു സോഫ്റ്റ്വെയറും ഈ ഡാറ്റാബേസിലേക്ക് എഴുതുന്നില്ല, അല്ലെങ്കിൽ അത് %max സ്ഥാനങ്ങൾക്കപ്പുറമുള്ള ഭാഷകൾ അറിയുന്നതോ സംരക്ഷിക്കാൻ വിസമ്മതിക്കുന്നതോ ആയ ഒരു പതിപ്പാണ്. അതിന്റെ കാഷെ മായ്ച്ചിട്ടുണ്ട്.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ഈ ഭാഷകൾ അറിയാത്ത മറ്റൊരു Exponential അല്ലെങ്കിൽ Platform സംരക്ഷിക്കുമ്പോൾ അവയുടെ വിവർത്തനങ്ങൾ നഷ്ടപ്പെടുത്തും, അത്തരത്തിലുള്ള ഓരോന്നും ഇവിടെ തിരിച്ചറിയാൻ കഴിയില്ല.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ഏതൊക്കെ പതിപ്പുകൾക്ക് ഇവ അറിയാം</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ഒന്നും മാറ്റിയിട്ടില്ല: ആദ്യം മറ്റ് സോഫ്റ്റ്വെയറിനെക്കുറിച്ചുള്ള ചെക്ക്ബോക്സ് തിരഞ്ഞെടുക്കുക.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ഇനി ഒരു ഘട്ടം കൂടി ബാക്കിയുണ്ട്. അത് %minutes മിനിറ്റ് കഴിഞ്ഞ് ചെയ്യാനാകും.</translation>
     </message>
 </context>
 <context>
@@ -59214,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ലിസ്റ്റ്</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>തിരഞ്ഞെടുത്ത ഉള്ളടക്ക ഭാഷ %language ഇപ്പോൾ നിലവിലില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</translation>
     </message>
 </context>
 <context>

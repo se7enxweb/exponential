@@ -5960,10 +5960,6 @@
         <translation>Jazyky lze přidávat bez jednoho z %max míst. Obsah se do nich překládá a zobrazuje se v nich jako v každém jiném jazyce, ale nemohou být hlavním jazykem objektu ani třídy. Jazyky s místem zůstávají beze změny.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform v této databázi má ve své mezipaměti ještě starou odpověď a zatím odmítá ukládat. Vymažte její mezipaměť v jejím adresáři a potom to zde potvrďte:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Zapnutí brání:</translation>
     </message>
@@ -5978,10 +5974,6 @@
     <message>
         <source>Switch on</source>
         <translation>Zapnout</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Mezipaměť Platform je vymazána</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6004,12 +5996,36 @@
         <translation>Jazyky nad rámec %max míst jsou zapnuty.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Zbývá jeden krok: vymažte mezipaměť Platform a potom to níže potvrďte.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Nic nebylo změněno: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform v této databázi může mít ještě několik minut starou odpověď. Pokud ji používáte, vymažte její mezipaměť v jejím adresáři:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Poslední krok lze provést za %minutes min. Potom tuto stránku znovu načtěte.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Žádný jiný software do této databáze nezapisuje, nebo jde o verzi, která zná jazyky nad rámec %max míst nebo odmítá ukládat. Její mezipaměť byla vymazána.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Jiný Exponential nebo Platform, který tyto jazyky nezná, by při ukládání ztratil jejich překlady, a ne každý lze zde rozpoznat.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Které verze je znají</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nic nebylo změněno: nejprve zaškrtněte políčko o jiném softwaru.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Zbývá jeden krok. Lze ho provést za %minutes min.</translation>
     </message>
 </context>
 <context>
@@ -52028,6 +52044,10 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
     <message>
         <source>Process list</source>
         <translation>Seznam procesů</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Vybraný jazyk obsahu %language již neexistuje. Vyberte jiný.</translation>
     </message>
 </context>
 <context>

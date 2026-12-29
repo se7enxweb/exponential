@@ -5980,10 +5980,6 @@
         <translation>Ennimi zisobola okwongerwako nga tezirina kimu ku bifo %max. Ebirimu bivvuunulwa mu nnimi ezo era ne biragibwa mu zo nga mu lulimi olulala lwonna, naye tezisobola kuba lulimi lukulu olw'ekintu oba olwa kiraasi. Ennimi ezirina ekifo zisigala nga bwe ziri.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Platform eri ku databeesi eno ekyalina eky'okuddamu ekikadde mu kaasi yaayo era mu kiseera kino egaana okutereka. Yonja kaasi yaayo mu fooda yaayo, olwo okikakase wano:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Bino biziyiza okukoleeza:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>Koleeza</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Kaasi ya Platform eyonjeddwa</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Ennimi ezisukka ku bifo %max zikoleezeddwa.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Wasigaddeyo ddaala limu: yonja kaasi ya Platform, olwo okikakase wansi.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Tewali kyakyusiddwa: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform eri ku databeesi eno eyinza okuba n'eky'okuddamu ekikadde okumala eddakiika ntono. Bw'eba weeri, yonja kaasi yaayo mu fooda yaayo:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Eddaala erisembayo lisobola okukolebwa mu ddakiika %minutes. Mu kiseera ekyo ggulawo olupapula luno nate.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Tewali pulogulaamu ndala ewandiika mu databeesi eno, oba nkyusa emanyi ennimi ezisukka ku bifo %max oba egaana okutereka. Kaasi yaayo eyonjeddwa.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential endala oba Platform etamanyi nnimi zino yandibuzizza enzivuunula zaazo ng'etereka, era si buli emu nti esobola okutegeerebwa wano.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Enkyusa ezimanyi ennimi ezo</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Tewali kyakyusiddwa: sooka oteeke akabonero mu bbokisi ekwata ku pulogulaamu endala.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Wasigaddeyo ddaala limu. Lisobola okukolebwa mu ddakiika %minutes.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
     <message>
         <source>List</source>
         <translation>Olukalala</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Olulimi lw'ebirimu olulondeddwa %language terukyaliwo. Londa olulala.</translation>
     </message>
 </context>
 <context>

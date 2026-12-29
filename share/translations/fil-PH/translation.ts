@@ -5980,10 +5980,6 @@
         <translation>Maaaring magdagdag ng mga wika nang walang isa sa %max puwang. Isinasalin sa mga ito at ipinapakita sa mga ito ang nilalaman tulad ng sa iba pang wika, ngunit hindi maaaring maging pangunahing wika ng isang object o class ang mga ito. Walang magbabago sa mga wikang may puwang.</translation>
     </message>
     <message>
-        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
-        <translation>Nasa cache pa ng Platform sa database na ito ang lumang sagot at tumatanggi muna itong mag-save. I-clear ang cache nito sa direktoryo nito, pagkatapos ay kumpirmahin ito rito:</translation>
-    </message>
-    <message>
         <source>This stands against switching on:</source>
         <translation>Ito ang mga humahadlang sa pag-on:</translation>
     </message>
@@ -5998,10 +5994,6 @@
     <message>
         <source>Switch on</source>
         <translation>I-on</translation>
-    </message>
-    <message>
-        <source>The cache of the Platform is cleared</source>
-        <translation>Na-clear na ang cache ng Platform</translation>
     </message>
     <message>
         <source>Switch off</source>
@@ -6024,12 +6016,36 @@
         <translation>Naka-on na ang mga wikang lampas sa %max puwang.</translation>
     </message>
     <message>
-        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
-        <translation>Isang hakbang na lang: i-clear ang cache ng Platform, pagkatapos ay kumpirmahin ito sa ibaba.</translation>
-    </message>
-    <message>
         <source>Nothing was changed: %reason</source>
         <translation>Walang binago: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Maaaring nasa isang Exponential Platform sa database na ito pa rin ang lumang sagot sa loob ng ilang minuto. Kung mayroon nito, i-clear ang cache nito sa direktoryo nito:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Magagawa ang huling hakbang pagkalipas ng %minutes minuto. I-load muli ang pahinang ito sa oras na iyon.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Walang ibang software na nagsusulat sa database na ito, o bersyon ito na nakakakilala sa mga wikang lampas sa %max puwang o tumatangging mag-save. Na-clear na ang cache nito.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Mawawala ang mga salin sa mga wikang ito kapag nag-save ang ibang Exponential o isang Platform na hindi nakakakilala sa mga ito, at hindi lahat ng ganoon ay matutukoy rito.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Aling mga bersyon ang nakakakilala sa mga wikang ito</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Walang binago: lagyan muna ng tsek ang kahon tungkol sa ibang software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Isang hakbang na lang. Magagawa ito pagkalipas ng %minutes minuto.</translation>
     </message>
 </context>
 <context>
@@ -59235,6 +59251,10 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     <message>
         <source>List</source>
         <translation>Listahan</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Hindi na umiiral ang napiling wika ng nilalaman na %language. Pumili ng iba.</translation>
     </message>
 </context>
 <context>
