@@ -5044,7 +5044,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-cc58d3b02214df1909da1024e9fcf459  doc/changelogs/6.0/6.0.15.md
+ca80ea5adc00bb686057aaa8977119c5  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -35073,7 +35073,7 @@ bbf1056a2362f3aa6c8cceea081afffb  tests/runtests.php
 f6aad95f969453408005cbbf976919be  tests/settings/test_ezmail_plain.ini
 ebbc3ce510ff4a7c98c5587991dac113  tests/settings/test_ezmail_ssl.ini
 433535bbea030ca66be73ed16d242a2e  tests/suite.php
-9199055c6558832c34883c99c6e5086d  tests/test-map.json
+3f1a1a7259ce1ef2eaa3db2eb5cea7e3  tests/test-map.json
 afd064bd1aec4edd6a967a1e00e11387  tests/tests/bin/CiWorkflowPullRequestTest.php
 aab68864c45774a2a976dbdc7ba53f78  tests/tests/bin/ConsoleExtensionAliasTest.php
 b93b286979fa3eef6b6b03fd1197dd31  tests/tests/bin/CopyrightNoticeTest.php
@@ -37122,6 +37122,7 @@ eeb545192c7f69066c2cdeac837cb446  tests/tests/lib/ezdb/pgwire/live/expSpannerPGL
 fd58ef74a16748ba1db297409bfbba14  tests/tests/lib/ezdb/pgwire/live/expYugabyteDBLiveTest.php
 f40f3832378c387d480f1c50678e6c9b  tests/tests/lib/ezdb/suite.php
 ca35100b2f790091e5a176ef768a01b1  tests/tests/lib/ezdbschema/eZDbSchemaGenerationTest.php
+ee224aafb1dfe0a05eea085f3dbedd29  tests/tests/lib/ezdbschema/expGeneratedSchemaFilesTest.php
 bf56cd696b1c3561ffb9158f765ac630  tests/tests/lib/ezdbschema/expInsertSchemaDataOnlyTest.php
 0e7719cd7da7b3d844e7b6f24fed84a0  tests/tests/lib/ezdbschema/expPgsqlSchemaAddFieldTest.php
 2ee216107b96afff5ffab65921b0c324  tests/tests/lib/ezdbschema/expPgsqlSchemaDateTimeTypesTest.php
@@ -37615,7 +37616,7 @@ af00774e16040304aa81e575d62c700c  tests/tests/lib/ezdb/sqlserver/expSQLServerTes
 40e10c52501c345af7ab23e3e7688dc1  tests/tests/lib/ezdb/sqlserver/live/expSQLServerPeer.php
 a29de9b43984f30cda455246114a7eea  doc/eng-us/features/6.0/sqlserver-database-driver.md
 47d70362f2c94732e5980c9fe1bbfcd3  doc/ger-de/funktionen/6.0/sqlserver-datenbanktreiber.md
-2208ae44d9f607f6abf2292f370aec95  kernel/sql/sqlserver/kernel_schema.sql
+680b0ef3d1655eeb0e49dd093c0a8dc5  kernel/sql/sqlserver/kernel_schema.sql
 5f0105ee3a2c679d34c50a24a17b4046  lib/ezdb/classes/expdbsqlhelpers.php
 c084ea39716e256afe17bbbeb3b64ca2  lib/ezdbschema/classes/expsqlserverschema.php
 92b03831fff407ac0cb4086fbac67ed3  tests/tests/lib/ezdb/expDBSQLHelpersTest.php
@@ -37634,7 +37635,7 @@ e7db846eee724c360f88cc47a4dfac19  tests/tests/kernel/classes/clusterfilehandlers
 4a43867d6eea93165ad1bfbfa342a50b  doc/eng-us/features/6.0/duckdb-database-driver.md
 88ed0f818b84e52a26d9500a00593745  doc/ger-de/funktionen/6.0/firebird-datenbanktreiber.md
 b82ce7e2eb8836a245236a445e574f63  doc/ger-de/funktionen/6.0/duckdb-datenbanktreiber.md
-6a2eedd78e79edcfe6f383cb1c71b734  kernel/sql/firebird/kernel_schema.sql
+b49c3e712f61f3872167bb2f5b4e1cb7  kernel/sql/firebird/kernel_schema.sql
 f8df3e315567737d58b9f83fc8333463  lib/ezdb/classes/expfirebirddb.php
 354f06b4537aa64055468e79453411d6  lib/ezdb/classes/expfirebirddialect.php
 3e43cb66c0e0ca3c0e14008ea42a1182  lib/ezdb/classes/expfirebirdpdotransport.php
@@ -37743,8 +37744,8 @@ c16dce2515217705d1f8265d3e4379f8  doc/eng-us/features/6.0/ase-database-driver.md
 e4689dfaf7dd1d899d704df72b763dee  doc/eng-us/features/6.0/hana-database-driver.md
 73a72102d534b1cfcebb00ab14b00597  doc/ger-de/funktionen/6.0/ase-datenbanktreiber.md
 aa58aefa262473b186cc13479f8dbb8b  doc/ger-de/funktionen/6.0/hana-datenbanktreiber.md
-260ecfd0d770b5295b9287f0ff6f55e6  kernel/sql/ase/kernel_schema.sql
-569d8464abf7159d1678ce3016dfd928  kernel/sql/hana/kernel_schema.sql
+6e119d3eb1c16fb9c9234be7709bfbff  kernel/sql/ase/kernel_schema.sql
+6cd68417df10624a2234b5fe2196e847  kernel/sql/hana/kernel_schema.sql
 689f7e24d0e98c993a9725ec93a525af  lib/ezdb/classes/expasedb.php
 fb37a1864fc304db7942c08a825913e0  lib/ezdb/classes/expasedialect.php
 0f17e7646964a58c30650054ee1bc675  lib/ezdb/classes/expasepdotransport.php

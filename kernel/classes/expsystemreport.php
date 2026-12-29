@@ -641,6 +641,9 @@ class expSystemReport
             $version = isset( $version['string'] ) && is_string( $version['string'] ) ? $version['string']
                      : ( isset( $version['values'] ) ? implode( '.', (array)$version['values'] ) : '' );
         $facts['version'] = is_string( $version ) ? $version : '';
+        // MongoDB: whether begin() and commit() are real there
+        if ( method_exists( $db, 'transactionSupport' ) )
+            $facts['transactions'] = $db->transactionSupport();
         if ( stripos( $facts['class'], 'mongo' ) === false )
         {
             $tables = $db->eZTableList();
@@ -1279,6 +1282,15 @@ class expSystemReport
                       $this->t( 'Exponential stores text as UTF-8.' ), $this->t( 'Convert the database to UTF-8 (bin/php/ezconvertdbcharset.php).' ) );
             else
                 $add( 'database', self::OK, $this->t( 'The database is connected' ) );
+            // A note, not a warning: a standalone MongoDB server works, only without the protection
+            $transactions = $this->fact( 'database', 'transactions' );
+            if ( is_array( $transactions ) && !$transactions['active'] )
+                $add( 'database_transactions', self::INFO, $this->t( 'The database runs without transactions' ),
+                      $this->t( 'Every change is stored at once. When publishing is interrupted, a part of the content can stay behind.' ),
+                      $transactions['reason'] === 'standalone'
+                          ? $this->t( 'Run MongoDB as a replica set; one of a single member is enough.' )
+                          : ( $transactions['reason'] === 'version' ? $this->t( 'Transactions need MongoDB 4.4 or later.' )
+                              : ( $transactions['reason'] === 'setting' ? $this->t( 'They are switched off: [MongoWireSettings] Transactions in site.ini.' ) : '' ) ) );
         }
 
         // Time zone
@@ -1454,6 +1466,9 @@ class expSystemReport
             $rows[] = array( $this->t( 'Size' ), $this->fact( 'database', 'size' ) !== null ? self::size( $this->fact( 'database', 'size' ) ) : $this->t( 'measured on request' ) );
             if ( $this->fact( 'database', 'slave' ) )
                 $rows[] = array( $this->t( 'Read replica' ), $this->t( 'on' ) );
+            $transactions = $this->fact( 'database', 'transactions' );
+            if ( is_array( $transactions ) )
+                $rows[] = array( $this->t( 'Transactions' ), $transactions['active'] ? $this->t( 'on' ) : $this->t( 'off' ) );
             $cards[] = array( 'id' => 'database', 'title' => $this->t( 'Database' ), 'state' => $worst( array( 'database', 'database_charset' ) ), 'rows' => $rows );
         }
 

@@ -45,6 +45,7 @@ profile's. `[MongoWireSettings]`:
 | `TLSCAFile` | the CA bundle, e.g. Amazon's `global-bundle.pem` for DocumentDB |
 | `ReplicaSet` | empty: the profile's (`rs0` for DocumentDB); `none`: no replica set |
 | `RetryWrites` | `enabled`, `disabled`; empty: the profile's (off for FerretDB, DocumentDB and Cosmos DB) |
+| `Transactions` | `enabled`, `disabled`; empty: where the server has them, not with FerretDB, DocumentDB and Cosmos DB |
 | `AuthSource`, `ReadPreference` | written into the connection URI when set |
 | `URIOptions[]` | more options, `name=value` each, e.g. `URIOptions[]=tlsAllowInvalidCertificates=true` for the Cosmos DB emulator |
 
@@ -61,7 +62,8 @@ profile's. `[MongoWireSettings]`:
   indexes too.
 - **`$lookup` with `let` and `pipeline`.** The kernel uses it in 19 places. DocumentDB and Cosmos DB (request units)
   refuse it; the driver logs a warning naming the table. This is why both are expected at the data tables level.
-- **Transactions** are not used by the adapter; no profile depends on them.
+- **Transactions** are used with MongoDB on a replica set or a sharded cluster, not with the other profiles
+  ([Transactions](../../help/database-administrators/mongodb-limits-and-operations.md#transactions)).
 - **`$bitsAnySet` on Cosmos DB.** Cosmos DB (request units) has no bitwise query operators; the driver writes
   `{ field: { $bitsAnySet: mask } }` as an `$expr` with the same arithmetic.
 - **DocumentDB 8.0.** Engine 8.0 adds the bitwise aggregation operators (8.0.1), correlated subqueries and retryable

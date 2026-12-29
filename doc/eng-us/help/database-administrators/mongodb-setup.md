@@ -38,6 +38,9 @@ the settings look like, how to install and which indexes to create. Read
 Without the library the error is `Class "MongoDB\Client" not found`
 ([PHP extensions per engine](php-extensions-per-engine.md#mongodb-extension-and-library)).
 
+Run MongoDB as a replica set, also with a single server: only then a publication is stored as a whole or not at all
+([Transactions](mongodb-limits-and-operations.md#transactions)). A standalone server works without that protection.
+
 ## Create the user
 
 The adapter connects with the URI `mongodb://<user>:<password>@<server>:<port>/<database>`. MongoDB uses the database

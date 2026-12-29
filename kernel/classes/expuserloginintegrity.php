@@ -190,7 +190,7 @@ class expUserLoginIntegrity
                     self::run( $db, 'CREATE UNIQUE INDEX ' . self::INDEX_NAME . ' ON ezuser ( login )' );
                     break;
                 case 'mongo':
-                    $collection = $db->getClient()->selectCollection( $db->DB, 'ezuser' );
+                    $collection = $db->collection( 'ezuser' );
                     foreach ( array_keys( $indexes ) as $old )
                         $collection->dropIndex( $old );
                     $collection->createIndex( array( 'login' => 1 ), array( 'unique' => true, 'name' => self::INDEX_NAME ) );

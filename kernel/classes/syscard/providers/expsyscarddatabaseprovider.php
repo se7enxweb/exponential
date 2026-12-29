@@ -70,6 +70,13 @@ class expSysCardDatabaseProvider extends expSysCardBaseProvider
                 $facts[] = $this->fact( 'charset', 'Charset', $charset );
             $slave = $context->iniEnabled( 'site.ini', 'DatabaseSettings', 'UseSlaveServer', 'disabled' );
             $facts[] = $this->fact( 'replica', 'Read replica', $slave ? 'yes' : 'no' );
+            // only where the version was asked, so the connection is there
+            if ( $severity === expSysCardFact::OK && ( $db = eZDB::instance() ) && method_exists( $db, 'transactionSupport' ) )
+            {
+                $support = $db->transactionSupport();
+                $facts[] = $this->fact( 'transactions', 'Transactions', $support['active'] ? 'yes' : 'no', expSysCardFact::INFO,
+                    $support['reason'] === 'standalone' ? 'A standalone MongoDB server has none: run it as a replica set, one of a single member is enough.' : '' );
+            }
         }
         return $facts;
     }
