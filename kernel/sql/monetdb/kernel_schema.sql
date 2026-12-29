@@ -2495,8 +2495,6 @@ CREATE INDEX exp_urlalias_id ON exp_urlalias ( id );
 
 CREATE INDEX exp_urlalias_lang ON exp_urlalias ( language_id );
 
-CREATE INDEX exp_urlalias_text ON exp_urlalias ( text, id, link );
-
 
 CREATE SEQUENCE exp_encryption_key_id_seq AS INTEGER START WITH 1;
 CREATE TABLE IF NOT EXISTS exp_encryption_key (

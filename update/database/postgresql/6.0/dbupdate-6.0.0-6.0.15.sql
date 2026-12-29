@@ -1585,4 +1585,3 @@ CREATE TABLE IF NOT EXISTS exp_urlalias (
 CREATE INDEX IF NOT EXISTS exp_urlalias_action ON exp_urlalias USING btree (action, is_original);
 CREATE INDEX IF NOT EXISTS exp_urlalias_id ON exp_urlalias USING btree (id);
 CREATE INDEX IF NOT EXISTS exp_urlalias_lang ON exp_urlalias USING btree (language_id);
-CREATE INDEX IF NOT EXISTS exp_urlalias_text ON exp_urlalias USING btree (text, id, link);
