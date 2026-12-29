@@ -698,8 +698,16 @@ class expTestRunDatabase
         if ( $path === '' || strpos( $path, "\0" ) !== false || preg_match( '#^[a-z][a-z0-9+.-]+:(?!\\\\)#i', $path ) )
             return null;
         $real = realpath( $path );
-        if ( $real !== false )
-            return self::slashes( $real );
+        // on Windows the target of a link comes back as it was written: short names and further links in it stay
+        for ( $pass = 0; $real !== false && $pass < 40; ++$pass )
+        {
+            $next = realpath( $real );
+            if ( $next === $real )
+                return self::slashes( $real );
+            $real = $next;
+        }
+        if ( $pass > 0 )
+            return null;
         if ( is_link( $path ) || in_array( basename( $path ), array( '', '.', '..' ), true ) )
             return null;
         $parent = dirname( $path );
