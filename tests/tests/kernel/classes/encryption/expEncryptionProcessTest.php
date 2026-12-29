@@ -8,6 +8,9 @@
  *          the whole output, stderr and the exit code
  *  EP-03 - The time limit ends a program that says nothing
  *  EP-05 - A small input with a large output: nothing is lost, nothing hangs
+ *  EP-11 - A program that reads only the beginning of a long input: exit status 0 is an exception, another one is kept
+ *  EP-12 - Windows: the same for a program that gets its input through a second process
+ *  EP-13 - A program that takes a long input slowly gets all of it
  *  EP-04 - Windows: a process the program leaves in the background does not hold run() up
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
@@ -78,6 +81,36 @@ class expEncryptionProcessTest extends PHPUnit\Framework\TestCase
     {
         $result = expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', 'echo "no"; exit( 5 );' ), str_repeat( 'i', 1000000 ), array(), null, 50 );
         $this->assertSame( array( 5, 'no' ), array( $result['code'], $result['stdout'] ) );
+    }
+
+    /** EP-11: a program that reads the beginning of a long input and reports success has not done its work */
+    public function testAnInputThatIsReadInPart()
+    {
+        $data = str_repeat( 'i', 8000000 );
+        $code = 'echo strlen( (string)fread( STDIN, 1000 ) ); fwrite( STDERR, "said" ); exit( %d );';
+        $result = expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', sprintf( $code, 6 ) ), $data, array(), null, 50 );
+        $this->assertSame( array( 6, '1000', 'said' ), array( $result['code'], $result['stdout'], $result['stderr'] ), 'the message of a program that failed is kept' );
+        $this->expectException( RuntimeException::class );
+        $this->expectExceptionMessage( 'did not take its whole input' );
+        expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', sprintf( $code, 0 ) ), $data, array(), null, 50 );
+    }
+
+    /** EP-12: the same through the second process */
+    public function testAnInputThatIsReadInPartWithoutASocket()
+    {
+        $head = (string)getenv( 'ProgramFiles' ) . '\\Git\\usr\\bin\\head.exe';
+        if ( DIRECTORY_SEPARATOR !== '\\' || !is_file( $head ) )
+            $this->markTestSkipped( 'needs Git for Windows' );
+        $this->expectException( RuntimeException::class );
+        $this->expectExceptionMessage( 'did not take its whole input' );
+        expEncryptionProcess::run( array( $head, '-c', '1000' ), str_repeat( 'i', 8000000 ), array(), null, 50 );
+    }
+
+    /** EP-13: a program that takes a long input slowly gets all of it */
+    public function testAProgramThatReadsSlowly()
+    {
+        $code = 'usleep( 1500000 ); $n = 0; while ( !feof( STDIN ) ) $n += strlen( (string)fread( STDIN, 65536 ) ); echo $n;';
+        $this->assertSame( '8000000', expEncryptionProcess::run( array( PHP_BINARY, '-n', '-r', $code ), str_repeat( 'i', 8000000 ), array(), null, 50 )['stdout'] );
     }
 
     /** EP-09: a program of the POSIX layer of Git for Windows gets a long input through a second process */

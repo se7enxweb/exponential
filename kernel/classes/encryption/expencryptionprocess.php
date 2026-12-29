@@ -21,7 +21,9 @@
  * layer of Git for Windows (isEmulated()), a second PHP process takes the whole input into its memory and hands it on
  * (feeder()).
  *
- * An output that could not be read to its end is an exception, never a short result.
+ * An output that could not be read to its end is an exception, never a short result. So is a program that reports success
+ * without having taken its whole input: what it encrypted then is only the beginning. (What a pipe or a socket has taken
+ * counts as handed over; whether the program read it from there cannot be seen.)
  *
  *   $result = expEncryptionProcess::run( array( 'gpg', '--batch', '--decrypt' ), $payload, array( 3 => $passphrase ) );
  *   // array( 'code' => 0, 'stdout' => ..., 'stderr' => ... )
@@ -41,7 +43,8 @@ class expEncryptionProcess
      * @param array|null $env the environment (null: the process's)
      * @param int $timeout seconds
      * @return array code, stdout, stderr
-     * @throws RuntimeException when the program cannot be started, takes too long or its output ended early
+     * @throws RuntimeException when the program cannot be started, takes too long, its output ended early, or it reports
+     *                          success without having taken its whole input
      */
     public static function run( array $command, $stdin = '', array $inputs = array(), ?array $env = null, $timeout = 60 )
     {
@@ -67,6 +70,7 @@ class expEncryptionProcess
         $deadline = microtime( true ) + $timeout;
         $interrupted = 0;
         $cut = false;
+        $missing = 0;
         while ( true )
         {
             $read = array();
@@ -121,6 +125,8 @@ class expEncryptionProcess
                 $written = @fwrite( $stream, $writes[$fd] );
                 if ( $written === false )
                 {
+                    // the program has closed it, or has ended
+                    $missing += strlen( $writes[$fd] );
                     fclose( $pipes[$fd] );
                     unset( $pipes[$fd], $writes[$fd] );
                     continue;
@@ -140,6 +146,8 @@ class expEncryptionProcess
         $code = proc_close( $process );
         if ( $cut )
             throw self::endedEarly( basename( (string)$command[0] ), $out );
+        if ( $missing && $code === 0 )
+            throw self::notAllTaken( basename( (string)$command[0] ), $missing );
         return array( 'code' => (int)$code, 'stdout' => $out[1], 'stderr' => $out[2] );
     }
 
@@ -188,6 +196,7 @@ class expEncryptionProcess
         }
         $input = $pipes[0];
         unset( $pipes[0] );
+        $missing = 0;
         if ( $spec[0] === array( 'socket' ) )
             stream_set_blocking( $input, false );
         else
@@ -199,12 +208,15 @@ class expEncryptionProcess
                 if ( !$written )
                     break;
             }
+            $missing = $length - $done;
             fclose( $input );
             $input = null;
         }
         try
         {
-            return self::collect( $process, $pipes, $name, $timeout, $input, $stdin );
+            $result = self::collect( $process, $pipes, $name, $timeout, $input, $stdin, $missing );
+            if ( $feeder && !$missing && $result['code'] === 0 )
+                $missing = self::feederRest( $feeder['process'], strlen( $stdin ) );
         }
         finally
         {
@@ -215,6 +227,29 @@ class expEncryptionProcess
                 proc_close( $feeder['process'] );
             }
         }
+        if ( $missing && $result['code'] === 0 )
+            throw self::notAllTaken( $name, $missing );
+        return $result;
+    }
+
+    /**
+     * What a feeder could not hand on to a program that has ended: it says so with its exit status, and one that still
+     * waits has not handed on everything either.
+     *
+     * @param resource $process
+     * @param int $length of the input
+     * @return int 0, or the length, as the feeder does not say how much was taken
+     */
+    private static function feederRest( $process, $length )
+    {
+        for ( $i = 0; $i < 200; $i++ )
+        {
+            $status = proc_get_status( $process );
+            if ( !$status['running'] )
+                return $status['exitcode'] === 0 ? 0 : $length;
+            usleep( 10000 );
+        }
+        return $length;
     }
 
     /**
@@ -240,7 +275,7 @@ class expEncryptionProcess
         }
         $pipes = array();
         $process = $php === '' ? false
-            : @proc_open( array( $php, '-n', '-r', 'fwrite( STDOUT, stream_get_contents( STDIN ) );' ),
+            : @proc_open( array( $php, '-n', '-r', '$i = stream_get_contents( STDIN ); exit( @fwrite( STDOUT, $i ) === strlen( $i ) ? 0 : 1 );' ),
                           array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'file', 'NUL', 'w' ) ), $pipes );
         if ( !is_resource( $process ) )
             throw new RuntimeException( "expEncryptionProcess: an input of more than " . self::PIPE_SIZE . " bytes for $name needs the PHP command line (php.exe) here, and it was not found" );
@@ -257,10 +292,11 @@ class expEncryptionProcess
      * @param int $timeout seconds
      * @param resource|null $input a socket the rest of the input is written to meanwhile
      * @param string $stdin that input
+     * @param int $missing set to the bytes of the input that the program did not take
      * @return array code, stdout, stderr
      * @throws RuntimeException when the time is over or an output cannot be read to its end
      */
-    private static function collect( $process, array $pipes, $name, $timeout, $input = null, $stdin = '' )
+    private static function collect( $process, array $pipes, $name, $timeout, $input = null, $stdin = '', &$missing = 0 )
     {
         $out = array( 1 => '', 2 => '' );
         // without PHP's own buffer: it may take more than was asked for, and the size of the pipe does not show that
@@ -283,15 +319,16 @@ class expEncryptionProcess
             $arrived = false;
             if ( $input !== null )
             {
-                $written = $sent < strlen( $stdin ) ? @fwrite( $input, substr( $stdin, $sent, 65536 ) ) : false;
+                $written = $sent < strlen( $stdin ) && $exitCode === null ? @fwrite( $input, substr( $stdin, $sent, 65536 ) ) : false;
                 if ( $written )
                 {
                     $sent += $written;
                     $arrived = true;
                 }
-                // all written, or the program takes no more
+                // all written, or the program takes no more; a socket that is full now gives 0 and not false
                 if ( $written === false || $exitCode !== null )
                 {
+                    $missing = strlen( $stdin ) - $sent;
                     fclose( $input );
                     $input = null;
                 }
@@ -343,6 +380,16 @@ class expEncryptionProcess
     private static function endedEarly( $name, array $out )
     {
         return new RuntimeException( "expEncryptionProcess: the output of $name ended early (" . strlen( $out[1] ) . ' bytes, ' . strlen( $out[2] ) . ' of messages)' );
+    }
+
+    /**
+     * @param string $name
+     * @param int $missing
+     * @return RuntimeException
+     */
+    private static function notAllTaken( $name, $missing )
+    {
+        return new RuntimeException( "expEncryptionProcess: $name reported success but did not take its whole input ($missing bytes were left or lost)" );
     }
 
     /**

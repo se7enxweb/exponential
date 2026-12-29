@@ -10,3 +10,5 @@
   not read yet. The output now always comes through a pipe, which keeps it.
 - Fixed: When the output of an encryption tool cannot be read to its end, the operation fails with "the output of ...
   ended early". Before, the part that was read counted as the result.
+- Fixed: When an encryption tool reports success without having taken its whole input, the operation fails with "did not
+  take its whole input", on every system. Before, a text encrypted only in part could count as the result.
