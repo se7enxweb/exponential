@@ -2270,8 +2270,9 @@ jobs:
 
       - name: Make empty Access files
         shell: pwsh
+        # A test run opens only database files with a test name or in PHP's directory for temporary files
         run: |
-          foreach ($name in 'exp-test', 'exp-kernel') {
+          foreach ($name in 'exp-test', 'exp-test-kernel') {
             $file = Join-Path $env:RUNNER_TEMP "$name.accdb"
             $catalog = New-Object -ComObject ADOX.Catalog
             $catalog.Create("Provider=Microsoft.ACE.OLEDB.12.0;Data Source=$file") | Out-Null
@@ -2279,12 +2280,15 @@ jobs:
             Get-Item $file | Format-List FullName, Length
           }
           "EXP_TEST_MSACCESS_FILE=$(Join-Path $env:RUNNER_TEMP 'exp-test.accdb')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-          "EXP_TEST_MSACCESS_KERNEL_FILE=$(Join-Path $env:RUNNER_TEMP 'exp-kernel.accdb')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+          "EXP_TEST_MSACCESS_KERNEL_FILE=$(Join-Path $env:RUNNER_TEMP 'exp-test-kernel.accdb')" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: MDBTools' test files
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/mdbtestdata" && cd "$RUNNER_TEMP/mdbtestdata"
+          # these files have no test names: they go into PHP's directory for temporary files
+          dir="$(php -r 'echo str_replace( chr( 92 ), "/", sys_get_temp_dir() );')/mdbtestdata"
+          mkdir -p "$dir" && cd "$dir"
+          echo "EXP_TEST_ACCESS_FIXTURES=$dir/data" >> "$GITHUB_ENV"
           git init -q
           git fetch -q --depth 1 https://github.com/mdbtools/mdbtestdata.git 5ebf2d685ec628df72f4774b78abee96a866b837
           git checkout -q FETCH_HEAD
@@ -2301,8 +2305,6 @@ jobs:
       # and what was tried), and only that crash is run again; any other crash or failure fails the step
       - name: Run the MS Access tests
         shell: pwsh
-        env:
-          EXP_TEST_ACCESS_FIXTURES: ${{ runner.temp }}/mdbtestdata/data
         run: |
           php vendor/bin/phpunit --colors=always --testsuite odbc
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
