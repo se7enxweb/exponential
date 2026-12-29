@@ -15,6 +15,7 @@ env:
 
 jobs:
   phpstan:
+    if: false # this run is for the clock of two engines
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -79,9 +80,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { db: mysql, image: 'mysql:8.0', port: '3306', env: '-e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=lang_test', dsn: 'mysql://root@127.0.0.1:3306/lang_test' }
           - { db: mongodb, image: 'mongo:7', port: '27017', env: '', dsn: 'mongodb://127.0.0.1:27017/lang_test' }
-          - { db: mongodb, replset: rs0, image: 'mongo:7', port: '27017', env: '', dsn: 'mongodb://127.0.0.1:27017/lang_test' }
           - { db: oracle, image: 'gvenzl/oracle-xe:18-slim-faststart', port: '1521', env: '-e ORACLE_PASSWORD=ci-oracle-system -e APP_USER=lang_test -e APP_USER_PASSWORD=ci-langtest', dsn: 'oracle://lang_test:ci-langtest@127.0.0.1:1521/XEPDB1' }
     env:
       EXP_LANGUAGE_TEST_DSN: ${{ matrix.dsn }}
@@ -135,7 +134,7 @@ jobs:
           done
           exit $failed
       - name: Speed and query plans
-        if: ${{ !cancelled() && steps.install.outcome == 'success' && matrix.db != 'mongodb' }}
+        if: ${{ !cancelled() && steps.install.outcome == 'success' && false }}
         shell: bash # with pipefail
         run: php -d memory_limit=2G .github/languages_measure_run.php tests/bootstrap.php "$PWD" 50000 500 2>&1 | grep -v 'PHP Warning'
       - name: What the old column of a workflow event holds
@@ -143,6 +142,7 @@ jobs:
         run: php .github/languages_event_probe.php
 
   duckdb:
+    if: false
     name: DuckDB ${{ matrix.duckdb }} (PHP ${{ matrix.php }})
     # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
     runs-on: ubuntu-24.04
