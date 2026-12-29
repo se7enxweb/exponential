@@ -1001,6 +1001,21 @@ class eZDataType
     {
     }
 
+    /**
+     * A translation of a content object is removed (eZContentObject::removeTranslation()): removes the files that this
+     * version of the attribute stored and nothing else names. Called for every version of the translation, before its
+     * row goes.
+     *
+     * By default nothing happens. deleteStoredObjectAttribute() is not called for a translation: some datatypes remove
+     * there what belongs to the whole object, as a user account.
+     *
+     * @param eZContentObjectAttribute $objectAttribute
+     * @since 6.0.15
+     */
+    function deleteStoredTranslation( $objectAttribute )
+    {
+    }
+
     /*!
      Clean up stored class attribute
      \note Default implementation does nothing.

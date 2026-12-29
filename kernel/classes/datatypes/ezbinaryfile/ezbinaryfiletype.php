@@ -225,6 +225,16 @@ class eZBinaryFileType extends eZDataType
         }
     }
 
+    /**
+     * The files of a removed translation go with it, unless something else names them.
+     *
+     * @see eZDataType::deleteStoredTranslation()
+     */
+    function deleteStoredTranslation( $contentObjectAttribute )
+    {
+        $this->deleteStoredObjectAttribute( $contentObjectAttribute, $contentObjectAttribute->attribute( 'version' ) );
+    }
+
     /*!
      Checks if file uploads are enabled, if not it gives a warning.
     */

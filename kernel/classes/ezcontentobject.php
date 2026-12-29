@@ -8253,12 +8253,6 @@ class eZContentObject extends eZPersistentObject
                 $attributes = $db->arrayQuery( "SELECT * FROM ezcontentobject_attribute
                                         WHERE contentobject_id='$objectID'
                                           AND " . ( $language->isExtra() ? "language_code='$locale'" : "( language_id='$languageID' OR language_id='$altLanguageID' )" ) );
-                foreach ( $attributes as $attribute )
-                {
-                    $attributeObject = new eZContentObjectAttribute( $attribute );
-                    $attributeObject->remove( $attributeObject->attribute( 'id' ), $attributeObject->attribute( 'version' ) );
-                    unset( $attributeObject );
-                }
 
                 // Remove all names in the language
                 $db->query( "DELETE FROM ezcontentobject_name
@@ -8317,6 +8311,17 @@ class eZContentObject extends eZPersistentObject
 
                     if ( $parent !== null and $textMD5 !== null )
                         eZURLAliasML::removeSingleEntry( $parent, $textMD5, $language );
+                }
+
+                // The attributes last: their files go with them, and a file does not come back with a rollback
+                foreach ( $attributes as $attribute )
+                {
+                    $attributeObject = new eZContentObjectAttribute( $attribute );
+                    $dataType = $attributeObject->dataType();
+                    if ( $dataType )
+                        $dataType->deleteStoredTranslation( $attributeObject );
+                    $attributeObject->remove( $attributeObject->attribute( 'id' ), $attributeObject->attribute( 'version' ) );
+                    unset( $attributeObject );
                 }
             }
             catch ( Throwable $e )

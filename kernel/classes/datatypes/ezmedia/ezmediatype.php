@@ -170,6 +170,16 @@ class eZMediaType extends eZDataType
         }
     }
 
+    /**
+     * The files of a removed translation go with it, unless something else names them.
+     *
+     * @see eZDataType::deleteStoredTranslation()
+     */
+    function deleteStoredTranslation( $contentObjectAttribute )
+    {
+        $this->deleteStoredObjectAttribute( $contentObjectAttribute, $contentObjectAttribute->attribute( 'version' ) );
+    }
+
     /*!
      Validates the input and returns true if the input was
      valid for this datatype.
