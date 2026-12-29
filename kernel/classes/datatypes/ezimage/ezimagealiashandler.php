@@ -43,6 +43,10 @@ class eZImageAliasHandler
             $this->ContentObjectAttributeData['language_code'] = $contentObjectAttribute->attribute( 'language_code' );
             $this->ContentObjectAttributeData['can_translate'] = $contentObjectAttribute->attribute( 'can_translate' );
             $this->ContentObjectAttributeData['data_text'] = $contentObjectAttribute->attribute( 'data_text' );
+            // an encrypted value the user may not see reads as '': there is an image, and nothing may replace it
+            $this->ValueIsHidden = $this->ContentObjectAttributeData['data_text'] === '' &&
+                                   $contentObjectAttribute instanceof eZContentObjectAttribute &&
+                                   $contentObjectAttribute->storedEnvelope( 'data_text' ) !== null;
             $this->ContentObjectAttributeData['DataTypeCustom'] = $contentObjectAttribute->DataTypeCustom;
             if ( !is_array( $this->ContentObjectAttributeData['DataTypeCustom'] ) )
             {
@@ -2531,7 +2535,7 @@ class eZImageAliasHandler
                                    $this->ContentObjectAttributeData['version'] . ' (' . strlen( $xmlString ) .
                                    ' bytes) does not parse; it is read as no image and left as it is stored', __METHOD__ );
         }
-        $this->generateXMLData( !$stored );
+        $this->generateXMLData( !$stored && !$this->ValueIsHidden );
     }
 
     /**
@@ -2561,6 +2565,8 @@ class eZImageAliasHandler
     /// \privatesection
     /// What "Choose an existing image" shows in this request, see existingImagePick().
     public $ExistingImagePick = null;
+    /// The attribute holds an encrypted value the current user may not see: nothing is written in its place.
+    private $ValueIsHidden = false;
     /// Contains a some eZContentObjectAttribute's attributes.
     public $ContentObjectAttributeData;
     /// Deprecated. Contains a reference to the object attribute
