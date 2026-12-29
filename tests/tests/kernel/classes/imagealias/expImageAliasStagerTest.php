@@ -559,6 +559,9 @@ class expImageAliasStagerTest extends PHPUnit\Framework\TestCase
         $slow = $request( 'slow' );
         $this->assertSame( 'timeout', $slow['error'] );
         $this->assertLessThan( 2.5, $slow['seconds'], 'the timeout bounds the request' );
+        // PHP's server has no workers on Windows: it answers again when the slow request (3 s) is done
+        if ( DIRECTORY_SEPARATOR === '\\' )
+            usleep( 3000000 );
         $this->assertSame( 'invalid', expImageAliasStager::validate( $local, $request( 'html' ), 1048576 )[0] );
         $this->assertSame( 'invalid', expImageAliasStager::validate( $local, $request( 'lying' ), 1048576 )[0] );
         $this->assertSame( 'invalid', expImageAliasStager::validate( $local, $request( 'corrupt' ), 1048576 )[0] );
