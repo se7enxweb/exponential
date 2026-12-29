@@ -38,7 +38,9 @@ class Contentcheck extends \Exponential\Runnable\Command
                                  "--fix (regenerate, restore, replace, remove, review), --quarantine and --fix-permissions are the only\n" .
                                  "options that change anything, and only with --apply: without it they show the plan and change nothing.\n" .
                                  "--dry-run means the same as no --apply; --apply together with --dry-run is a usage error (exit 2).\n" .
-                                 "Without --items --fix takes every finding of --missing-files.\n" .
+                                 "Without --items --fix takes every finding of --missing-files. --fix=restore then takes an image\n" .
+                                 "only from the one other version with the same picture (file name, type and size in pixels) and\n" .
+                                 "lists the rest as no_exact_source; name such a field version with --items to restore it anyway.\n" .
                                  "The lists are those of the user given by --login (default admin): what that user may read.\n" .
                                  "Exit code: 0 nothing found, 1 something found, 2 error.",
                 'use-session'    => false,
@@ -378,7 +380,9 @@ class Contentcheck extends \Exponential\Runnable\Command
         // the confirmation token of the administration, with a secret of this run
         \expContentCheck::setTestSecret( bin2hex( random_bytes( 32 ) ) );
         $dryRun = !empty( $options['dry-run'] );
-        $plan = \expContentCheckFileFix::plan( $action, $keys );
+        // a file nobody has looked at is only taken when it can be no other
+        $exactOnly = empty( $options['items'] );
+        $plan = \expContentCheckFileFix::plan( $action, $keys, $exactOnly );
         $report = array( 'action' => $action, 'dry_run' => $dryRun, 'items' => array(), 'allowed' => count( $plan['allowed'] ), 'fixed' => array(), 'failed' => array() );
         foreach ( $plan['items'] as $item )
             $report['items'][] = array( 'key' => $item['key'], 'allowed' => $item['allowed'], 'reason' => $item['reason'], 'path' => $item['path'],
@@ -388,13 +392,13 @@ class Contentcheck extends \Exponential\Runnable\Command
         $todo = $keys;
         while ( $plan['allowed'] )
         {
-            $outcome = \expContentCheckFileFix::execute( $action, $todo, \expContentCheck::confirmToken( $plan['fingerprint'] ), $uploads );
+            $outcome = \expContentCheckFileFix::execute( $action, $todo, \expContentCheck::confirmToken( $plan['fingerprint'] ), $uploads, false, $exactOnly );
             $report['fixed'] = array_merge( $report['fixed'], $outcome['fixed'] );
             $report['failed'] = array_merge( $report['failed'], $outcome['failed'] );
             if ( !$outcome['remaining'] || $outcome['reason'] !== '' )
                 break;
             $todo = \expContentCheckFiles::keyList( $outcome['remaining'], \expContentCheckFileFix::maxItems() );
-            $plan = \expContentCheckFileFix::plan( $action, $todo );
+            $plan = \expContentCheckFileFix::plan( $action, $todo, $exactOnly );
         }
         \expContentCheck::setTestSecret( null );
         return $report;

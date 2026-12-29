@@ -138,6 +138,26 @@ Fix restore: 1 field versions planned, 1 allowed, 1 done, 0 not done
   13905-2      allowed    var/site/storage/original/text/a9d2344afd0d6ea0134cef55f8384827.txt  (from version 1: var/site/storage/original/text/aaa078c1d252cb083b3e94fde402d21d.txt)
 ```
 
+### Images that lost their file in the trash
+
+Before 6.0.15 an image whose versions share one file could come back from the trash without it: the file went along
+with one version only, and an older version still has it. List such images, and give them their file again:
+
+```bash
+./console exp:content-check --missing-files --fix=restore --node=2 --allow-root-user            # list, change nothing
+./console exp:content-check --missing-files --fix=restore --node=2 --apply --allow-root-user    # restore
+```
+
+Without `--items` an image is restored only when exactly one file of another version has the same picture (the name it
+was uploaded with, the type and the size in pixels). Every other one is listed as `no_exact_source` and left as it is:
+look at the versions, then name the field version with `--items`, or press **Restore** in the administration, which
+shows the file it would take.
+
+**Do this before you remove old versions** of such items: the old version may have the only file. Removing a version
+now leaves a copy for a version that misses exactly this picture; when the pictures cannot be told apart, or differ in
+name, type or size, the file goes with its version. A version whose image data is stored encrypted never gets such a
+copy.
+
 <!-- exp-partner-block:start -->
 **Become an Exponential Partner.** Partners share their information, provide funding, contribute back and
 develop the products with us, and that is how Exponential grows. A partner website and dashboard are planned for

@@ -40,7 +40,9 @@ Content checks (report only; --fix, --quarantine and --fix-permissions are a dry
 --fix (regenerate, restore, replace, remove, review), --quarantine and --fix-permissions are the only
 options that change anything, and only with --apply: without it they show the plan and change nothing.
 --dry-run means the same as no --apply; --apply together with --dry-run is a usage error (exit 2).
-Without --items --fix takes every finding of --missing-files.
+Without --items --fix takes every finding of --missing-files. --fix=restore then takes an image
+only from the one other version with the same picture (file name, type and size in pixels) and
+lists the rest as no_exact_source; name such a field version with --items to restore it anyway.
 The lists are those of the user given by --login (default admin): what that user may read.
 Exit code: 0 nothing found, 1 something found, 2 error.
 ```

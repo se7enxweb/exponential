@@ -77,10 +77,12 @@ class expContentCheckFileFix
      * @param array $keys from expContentCheckFiles::keyList()
      * @return array array( 'action', 'items' => list of array( key, object_id, object_name, node_id, field_name,
      *               version, version_status, language, problem, path, aliases, allowed, reason, source_version,
-     *               source_path ), 'allowed' => keys, 'too_many' => bool, 'fingerprint' => string )
-     *               reason: '' | not_found | not_allowed | fixed | no_original | no_aliases | no_source | not_missing
+     *               source_path, source_exact ), 'allowed' => keys, 'too_many' => bool, 'fingerprint' => string )
+     *               reason: '' | not_found | not_allowed | fixed | no_original | no_aliases | no_source |
+     *               no_exact_source | not_missing
+     * @param bool $exactOnly restore an image only from the one file with the same picture (see chooseSource())
      */
-    public static function plan( $action, array $keys )
+    public static function plan( $action, array $keys, $exactOnly = false )
     {
         $action = in_array( $action, self::ACTIONS, true ) ? $action : '';
         $max = self::maxItems();
@@ -96,6 +98,8 @@ class expContentCheckFileFix
         foreach ( $keys as $key => $pair )
         {
             $item = self::planItem( $action, $key, $pair, isset( $found[$key] ) ? $found[$key] : array() );
+            if ( $exactOnly && $action === 'restore' && $item['allowed'] && !$item['source_exact'] )
+                $item = self::refused( $item, 'no_exact_source' );
             if ( $item['allowed'] )
                 $allowed[] = $key;
             $items[] = $item;
@@ -117,7 +121,7 @@ class expContentCheckFileFix
         $item = array( 'key' => $key, 'attribute_id' => (int)$pair[0], 'object_id' => 0, 'object_name' => '', 'node_id' => 0, 'field_name' => '',
                        'version' => (int)$pair[1], 'version_status' => '', 'language' => '', 'datatype' => '', 'problem' => '', 'path' => '',
                        'aliases' => array(), 'modified' => 0, 'file_modified' => 0, 'allowed' => false, 'reason' => '',
-                       'source_version' => 0, 'source_path' => '', 'review' => null, 'extension' => '',
+                       'source_version' => 0, 'source_path' => '', 'source_exact' => false, 'review' => null, 'extension' => '',
                        'upload_field' => 'ReplaceFile_' . str_replace( '-', '_', $key ) );
         if ( $action === '' )
             return self::refused( $item, 'not_found' );
@@ -170,6 +174,7 @@ class expContentCheckFileFix
                     return self::refused( $item, 'no_source' );
                 $item['source_version'] = $source['version'];
                 $item['source_path'] = $source['path'];
+                $item['source_exact'] = $source['exact'];
                 break;
 
             case 'replace':
@@ -203,13 +208,14 @@ class expContentCheckFileFix
     }
 
     /**
-     * Another version of the same field whose file is still there: the published one first, then the newest.
+     * Another version of the same field whose file is still there: for an image one with the same picture, else the
+     * published one first, then the newest.
      *
      * @param int $attributeID
      * @param int $version the version that misses its file
      * @param string $datatype
      * @param string $missingPath
-     * @return array|null array( 'version' => int, 'path' => string )
+     * @return array|null array( 'version' => int, 'path' => string, 'exact' => bool )
      */
     public static function restoreSource( $attributeID, $version, $datatype, $missingPath )
     {
@@ -218,23 +224,37 @@ class expContentCheckFileFix
             return null;
         $rows = eZDB::instance()->arrayQuery( 'SELECT a.id, a.version, a.contentobject_id, a.data_type_string, a.data_text, a.data_int, a.language_code,' .
                                               ' v.status AS version_status FROM ezcontentobject_attribute a, ezcontentobject_version v' .
-                                              ' WHERE a.id = ' . (int)$attributeID . ' AND a.version <> ' . (int)$version .
+                                              ' WHERE a.id = ' . (int)$attributeID .
                                               ' AND v.contentobject_id = a.contentobject_id AND v.version = a.version' );
-        $rows = is_array( $rows ) ? $rows : array();
-        return self::chooseSource( $rows, $handler->files( $rows ), (string)$missingPath, array( 'expContentCheckFiles', 'exists' ) );
+        $picture = null;
+        $others = array();
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+        {
+            if ( $datatype === 'ezimage' )
+                $row['picture'] = eZImageAliasHandler::pictureIdentity( (string)$row['data_text'] );
+            if ( (int)$row['version'] !== (int)$version )
+                $others[] = $row;
+            else if ( $datatype === 'ezimage' )
+                $picture = $row['picture'];
+        }
+        return self::chooseSource( $others, $handler->files( $others ), (string)$missingPath, array( 'expContentCheckFiles', 'exists' ), $picture );
     }
 
     /**
      * Chooses the source of a restore (no database access).
      *
-     * @param array $rows the other versions: version, version_status
+     * @param array $rows the other versions: version, version_status, for an image also picture
      * @param array $files key => files of a handler
      * @param string $missingPath
      * @param callable $exists
-     * @return array|null array( 'version' => int, 'path' => string )
+     * @param string|null $picture for an image, what its picture is (eZImageAliasHandler::pictureIdentity())
+     * @return array|null array( 'version' => int, 'path' => string, 'exact' => bool ); exact: not an image, or the only
+     *                    file with this picture
      */
-    public static function chooseSource( array $rows, array $files, $missingPath, $exists )
+    public static function chooseSource( array $rows, array $files, $missingPath, $exists, $picture = null )
     {
+        $first = null;
+        $same = array();
         usort( $rows, function ( $a, $b ) {
             $aPublished = (int)$a['version_status'] === 1 ? 1 : 0;
             $bPublished = (int)$b['version_status'] === 1 ? 1 : 0;
@@ -246,10 +266,21 @@ class expContentCheckFileFix
             if ( empty( $files[$key] ) || $files[$key][0]['role'] !== 'original' )
                 continue;
             $path = $files[$key][0]['path'];
-            if ( $path !== '' && $path !== $missingPath && $exists( $path ) )
-                return array( 'version' => (int)$row['version'], 'path' => $path );
+            if ( $path === '' || $path === $missingPath || !$exists( $path ) )
+                continue;
+            $source = array( 'version' => (int)$row['version'], 'path' => $path, 'exact' => $picture === null );
+            if ( $picture === null )
+                return $source;
+            if ( $first === null )
+                $first = $source;
+            if ( $picture !== '' && isset( $row['picture'] ) && $row['picture'] === $picture && !isset( $same[$path] ) )
+                $same[$path] = $source;
         }
-        return null;
+        if ( !$same )
+            return $first;
+        $source = reset( $same );
+        $source['exact'] = count( $same ) === 1;
+        return $source;
     }
 
     /**
@@ -275,12 +306,13 @@ class expContentCheckFileFix
      * @param mixed $confirmToken
      * @param array $uploads key => array( 'tmp' => path, 'name' => original name, 'uploaded' => bool ) for replace
      * @param bool $dryRun plan and check the token, change nothing (the command's --dry-run)
+     * @param bool $exactOnly as for plan()
      * @return array array( 'done' => bool, 'reason' => '' | changed | nothing, 'fixed' => keys, 'failed' => key =>
      *               why, 'remaining' => keys still to do, 'plan' => the plan )
      */
-    public static function execute( $action, array $keys, $confirmToken, array $uploads = array(), $dryRun = false )
+    public static function execute( $action, array $keys, $confirmToken, array $uploads = array(), $dryRun = false, $exactOnly = false )
     {
-        $plan = self::plan( $action, $keys );
+        $plan = self::plan( $action, $keys, $exactOnly );
         $outcome = array( 'done' => false, 'reason' => '', 'fixed' => array(), 'failed' => array(), 'remaining' => array(), 'plan' => $plan );
         if ( !$plan['allowed'] )
             return array_merge( $outcome, array( 'reason' => 'nothing' ) );
