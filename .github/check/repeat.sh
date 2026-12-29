@@ -7,7 +7,7 @@ while [ $n -lt "${ROUNDS:-50}" ] && [ $SECONDS -lt $end ]; do
   if ! php vendor/bin/phpunit --colors=never --group encryption > "$RUNNER_TEMP/round.txt" 2>&1; then
     bad=$((bad + 1)); echo "[probe] round $n failed"
     grep -aE -A7 '^[0-9]+\) ' "$RUNNER_TEMP/round.txt" | cut -c1-400 | head -40
-    tail -n 12 "$RUNNER_TEMP/trace.txt"
+    grep -n gpg.exe "$RUNNER_TEMP/trace.txt" | head -40
   fi
 done
 echo "[probe] E $n rounds, $bad failed"
