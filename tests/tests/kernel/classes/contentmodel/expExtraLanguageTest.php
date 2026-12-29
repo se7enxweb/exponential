@@ -224,6 +224,12 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
         eZContentLanguage::expireCache();
     }
 
+    /** as the kernel writes it for this database */
+    private function maskFilter( $mask )
+    {
+        return $this->db->databaseName() === 'oracle' ? "bitand( ezcontentobject.language_mask, $mask ) > 0" : "ezcontentobject.language_mask & $mask > 0";
+    }
+
     /** XL-04 */
     public function testNoMaskHasAnExtraLanguage()
     {
@@ -234,7 +240,7 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 14, eZContentLanguage::maskByLocale( $all ) );
         $this->assertSame( 0, eZContentLanguage::maskByLocale( 'gsw-CH' ) );
         $this->assertSame( 1, eZContentLanguage::maskByLocale( 'gsw-CH', true ) );
-        $this->assertStringContainsString( 'ezcontentobject.language_mask & 15 > 0', eZContentLanguage::languagesSQLFilter( 'ezcontentobject' ) );
+        $this->assertStringContainsString( $this->maskFilter( 15 ), eZContentLanguage::languagesSQLFilter( 'ezcontentobject' ) );
         // the ids of the extra languages have the bits of the first languages and many others
         $this->assertSame( array( 'eng-US', 'fre-FR', 'ger-DE' ), array_keys( eZContentLanguage::languagesByMask( PHP_INT_MAX ) ) );
         $this->assertSame( array( 'eng-US', 'ger-DE', 'fre-FR' ), array_keys( eZContentLanguage::prioritizedLanguagesByMask( PHP_INT_MAX ) ) );
@@ -281,7 +287,7 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
             $texts[$withExtra][] = eZContentLanguage::languagesSQLFilter( 'ezurlalias_ml', 'lang_mask' );
         }
         $this->assertSame( $texts[false], $texts[true] );
-        $this->assertSame( "\n ezcontentobject.language_mask & 7 > 0 \n", $texts[true][3] );
+        $this->assertSame( "\n " . $this->maskFilter( 7 ) . " \n", $texts[true][3] );
         $this->assertStringNotContainsString( 'CASE', implode( '', $texts[true] ) );
 
         // with an extra language put in front the codes are ranked; tables with bits only keep the bits
@@ -413,7 +419,7 @@ class expExtraLanguageTest extends PHPUnit\Framework\TestCase
     {
         $this->extraLanguages();
         $this->db->query( 'CREATE TABLE eztags ( id INTEGER PRIMARY KEY, main_language_id INTEGER, language_mask INTEGER )' );
-        $this->db->query( 'CREATE TABLE eztags_keyword ( keyword_id INTEGER, language_id INTEGER, keyword TEXT, locale TEXT, status INTEGER )' );
+        $this->db->query( 'CREATE TABLE eztags_keyword ( keyword_id INTEGER, language_id INTEGER, keyword VARCHAR(255), locale VARCHAR(20), status INTEGER )' );
         $tags = array( 1 => array( 'eng-US' => 1 ), 2 => array( 'eng-US' => 1, 'gsw-CH' => 1 ), 3 => array( 'eng-US' => 1, 'gsw-CH' => 0 ) );
         foreach ( $tags as $id => $keywords )
         {
