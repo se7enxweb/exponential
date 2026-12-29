@@ -71,8 +71,25 @@ jobs:
           fetch 127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f age.zip https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip
           { cygpath -w "$RUNNER_TEMP/tools-gnupg/bin"; cygpath -w "$RUNNER_TEMP/tools-age/age"; } >> "$GITHUB_PATH"
 
-      - name: First listing of a new key
+      - name: The process and OpenPGP tests
+        if: ${{ !cancelled() }}
+        shell: bash
+        env:
+          EXP_TEST_ENCRYPTION_TOOLS: '1'
+        run: |
+          export PATH="/c/Windows/System32/OpenSSH:$PATH"
+          php vendor/bin/phpunit --colors=never --group encryption 2>&1 | tail -n 40
+
+      - name: A process in the background that holds the pipes
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          for what in agent left; do for way in run blocking; do
+            timeout 70 php .github/check/hold.php $what $way || echo "[probe] K $what, $way: not back after 70 s"
+          done; done
+
+      - name: Six hundred rounds
+        if: ${{ !cancelled() }}
         shell: bash
         timeout-minutes: 50
-        run: |
-          php .github/check/late.php
+        run: php .github/check/final.php
