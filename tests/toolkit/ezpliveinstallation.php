@@ -77,6 +77,8 @@ class ezpLiveInstallation
         if ( $siteAccess !== '' )
             $script->setUseSiteAccess( $siteAccess );
         $script->initialize();
+        // PHP's errors are the test runner's: eZDebug's handler would stay over every test that runs after this one
+        eZDebug::setHandleType( eZDebug::HANDLE_NONE );
         eZExecution::setCleanExit();
         self::$kernelStarted = true;
     }
