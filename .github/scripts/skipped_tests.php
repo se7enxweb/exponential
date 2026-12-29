@@ -45,24 +45,47 @@ foreach ( file( $knownFile, FILE_IGNORE_NEW_LINES ) as $number => $line )
 }
 
 $skipped = array_fill_keys( array_keys( $groups ), array() );
+$add = function ( $test, $text ) use ( $groups, &$skipped )
+{
+    foreach ( $groups as $group => $pattern )
+        if ( preg_match( $pattern, $text ) )
+            break;
+    $skipped[$group][] = $test . ': ' . substr( $text, 0, 160 );
+};
 foreach ( $arguments as $log )
 {
-    $lines = is_file( $log ) ? file( $log, FILE_IGNORE_NEW_LINES ) : array();
+    // a line at a time, and only its start: PHPUnit 10 writes every assertion with its values, gigabytes in all
+    $file = is_readable( $log ) ? fopen( $log, 'rb' ) : false;
+    $ended = false;
+    $test = null;
+    $newLine = true;
+    while ( $file && ( $line = fgets( $file, 4096 ) ) !== false )
+    {
+        $start = $newLine;
+        $newLine = substr( $line, -1 ) === "\n";
+        if ( !$start )
+            continue;
+        if ( $test !== null )
+        {
+            // the line after a skipped test is its reason
+            $add( $test, trim( $line ) );
+            $test = null;
+        }
+        elseif ( preg_match( '/^Test Skipped \((.+)\)\r?$/', $line, $match ) )
+            $test = $match[1];
+        elseif ( preg_match( '/^Test Suite Skipped \(([^,]+), (.+)$/', $line, $match ) )
+            // a skipped class has its reason in the same line
+            $add( $match[1], rtrim( $match[2], ")\r" ) );
+        elseif ( strpos( $line, 'Test Runner Finished' ) === 0 )
+            $ended = true;
+    }
+    if ( $file )
+        fclose( $file );
     // without the end of the run the number says nothing
-    if ( count( preg_grep( '/^Test Runner Finished/', $lines ) ) === 0 )
+    if ( !$ended )
     {
         echo '::error::', basename( $log ), " is missing or has no end: the skipped tests cannot be counted\n";
         exit( 1 );
-    }
-    foreach ( $lines as $i => $line )
-    {
-        if ( !preg_match( '/^Test (?:Suite )?Skipped \((.+)\)\r?$/', $line, $match ) )
-            continue;
-        $text = isset( $lines[$i + 1] ) ? trim( $lines[$i + 1] ) : '';
-        foreach ( $groups as $group => $pattern )
-            if ( preg_match( $pattern, $text ) )
-                break;
-        $skipped[$group][] = $match[1] . ': ' . substr( $text, 0, 160 );
     }
 }
 

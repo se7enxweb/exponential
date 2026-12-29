@@ -39,9 +39,9 @@ class SkippedTestsLimitTest extends PHPUnit\Framework\TestCase
         return $this->start( "$this->directory/job.txt", "$this->directory/events.txt" );
     }
 
-    private function start( $known, $log )
+    private function start( $known, $log, array $options = array() )
     {
-        $command = array_map( 'escapeshellarg', array( PHP_BINARY, self::root() . '/.github/scripts/skipped_tests.php', $known, $log ) );
+        $command = array_map( 'escapeshellarg', array_merge( array( PHP_BINARY ), $options, array( self::root() . '/.github/scripts/skipped_tests.php', $known, $log ) ) );
         exec( implode( ' ', $command ) . ' 2>&1', $output, $code );
         return array( $code, implode( "\n", $output ) );
     }
@@ -49,8 +49,9 @@ class SkippedTestsLimitTest extends PHPUnit\Framework\TestCase
     private static function events( $sites, $servers = 0 )
     {
         $events = array( 'Test Finished (aTest::testOne)' );
+        // PHPUnit writes the reason of a skipped class into the same line, that of a skipped test into the next one
         for ( $i = 0; $i < $sites; ++$i )
-            array_push( $events, $i % 2 ? "Test Suite Skipped (Site$i, 7 tests)" : "Test Skipped (SiteTest::test$i)", self::SITE );
+            array_push( $events, $i % 2 ? "Test Suite Skipped (Site$i, " . self::SITE . ')' : "Test Skipped (SiteTest::test$i)\n" . self::SITE );
         for ( $i = 0; $i < $servers; ++$i )
             array_push( $events, "Test Skipped (ServerTest::test$i)", 'EXP_TEST_SQLSERVER_HOST is not set' );
         return $events;
@@ -69,7 +70,7 @@ class SkippedTestsLimitTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 1, $code, $output );
         $this->assertStringContainsString( '::error::3 tests are skipped for the reason "an installed site", 2 are known', $output );
         $this->assertStringContainsString( 'SiteTest::test2', $output );
-        $this->assertStringContainsString( 'Site1, 7 tests', $output );
+        $this->assertStringContainsString( 'Site1: Kernel not available', $output );
     }
 
     public function testAReasonThatIsNotInTheFileFails()
@@ -92,6 +93,44 @@ class SkippedTestsLimitTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 1, $code, $output );
         list( $code, $output ) = $this->start( "$this->directory/job.txt", "$this->directory/none.txt" );
         $this->assertSame( 1, $code, $output );
+    }
+
+    /** The events of a skipped class and of a skipped test as the PHPUnit in use writes them */
+    public function testTheFormatIsTheOneOfPHPUnit()
+    {
+        $classes = array(
+            'expSkipProbeTest' => 'public function testSkips(): void { $this->markTestSkipped( "EXP_TEST_SQLSERVER_HOST is not set" ); }',
+            'expSkipProbeClassTest' => 'public static function setUpBeforeClass(): void { self::markTestSkipped( "needs an installed site, and there (really) is none" ); } public function testNever(): void {}',
+        );
+        $files = array();
+        foreach ( $classes as $class => $body )
+        {
+            $log = "$this->directory/$class.log";
+            file_put_contents( "$this->directory/$class.php", "<?php\nclass $class extends PHPUnit\\Framework\\TestCase { $body }\n" );
+            $command = array( PHP_BINARY, self::root() . '/vendor/bin/phpunit', '--no-configuration', '--do-not-cache-result', '--log-events-text', $log, "$this->directory/$class.php" );
+            exec( implode( ' ', array_map( 'escapeshellarg', $command ) ) . ' 2>&1', $output );
+            $this->assertFileExists( $log, implode( "\n", $output ) );
+            $files[] = file_get_contents( $log );
+        }
+        list( $code, $output ) = $this->check( "1 an installed site\n1 a server or a service\n", $files, '' );
+        $this->assertSame( 0, $code, $output );
+        $this->assertStringNotContainsString( '::', $output );
+    }
+
+    public function testALongLogNeedsNoMemory()
+    {
+        // an assertion of PHPUnit 10 with its value, longer than the memory of the process
+        $log = "$this->directory/events.txt";
+        $file = fopen( $log, 'wb' );
+        fwrite( $file, implode( "\n", self::events( 2 ) ) . "\nAssertion Succeeded (Constraint: is identical to '" );
+        for ( $i = 0; $i < 24; ++$i )
+            fwrite( $file, str_repeat( 'Test Skipped (x)', 65536 ) );
+        fwrite( $file, "')\nTest Runner Finished\n" );
+        fclose( $file );
+        file_put_contents( "$this->directory/job.txt", "2 an installed site\n" );
+        list( $code, $output ) = $this->start( "$this->directory/job.txt", $log, array( '-d', 'memory_limit=8M' ) );
+        $this->assertSame( 0, $code, $output );
+        $this->assertStringNotContainsString( '::', $output );
     }
 
     public function testEveryFileIsReadableAndUsed()
