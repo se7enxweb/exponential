@@ -681,6 +681,18 @@
         <translation>Mã hóa</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Sau khi tắt Mã hóa, không thể bật lại cho kiểu dữ liệu này.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Không thể mã hóa các giá trị của kiểu dữ liệu &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Mã hóa (không thể dùng cho kiểu dữ liệu này)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Chỉ khớp chính xác</translation>
     </message>
@@ -55736,6 +55748,10 @@ tài khoản của bạn.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>mã định danh thuộc tính bị trùng lặp</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Không thể mã hóa các giá trị của kiểu dữ liệu này. Lớp chưa được lưu.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

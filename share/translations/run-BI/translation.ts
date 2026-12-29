@@ -681,6 +681,18 @@
         <translation>Gukingira</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Igihe Gukingira bizimijwe, ntibishobora gusubira gucanwa kuri ubu bwoko bw&apos;amakuru.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Uduciro tw&apos;ubwoko bw&apos;amakuru &lt;%datatype_name&gt; ntidushobora gukingirwa.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Gukingira (ntibishoboka kuri ubu bwoko bw&apos;amakuru)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Ibihuye neza gusa</translation>
     </message>
@@ -55736,6 +55748,10 @@ konti yanyu.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ikiranga cashizwe incuro zibiri</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Uduciro tw&apos;ubu bwoko bw&apos;amakuru ntidushobora gukingirwa. Ubwoko ntibwabitswe.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

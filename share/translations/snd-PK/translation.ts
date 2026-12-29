@@ -681,6 +681,18 @@
         <translation>انڪرپٽ ڪريو</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>هڪ ڀيرو انڪرپٽ بند ٿيڻ کان پوءِ هن ڊيٽا جي قسم لاءِ ٻيهر چالو نٿو ڪري سگهجي.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ڊيٽا جي قسم جون قيمتون انڪرپٽ نٿيون ڪري سگهجن.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>انڪرپٽ ڪريو (هن ڊيٽا جي قسم لاءِ ممڪن ناهي)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>صرف بلڪل ساڳيو ملاپ</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>خاصيت جي سڃاڻپ ڪندڙ جي نقل</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>هن ڊيٽا جي قسم جون قيمتون انڪرپٽ نٿيون ڪري سگهجن. ڪلاس محفوظ نه ڪيو ويو.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

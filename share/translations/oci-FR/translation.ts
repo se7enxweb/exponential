@@ -681,6 +681,18 @@
         <translation>Chifrar</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Un còp Chifrar desactivat, se pòt pas tornar activar per aqueste tipe de donadas.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Las valors del tipe de donadas &lt;%datatype_name&gt; se pòdon pas chifrar.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Chifrar (impossible per aqueste tipe de donadas)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Solament correspondéncia exacta</translation>
     </message>
@@ -55736,6 +55748,10 @@ vòstre compte.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identificant d'atribut duplicat</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Las valors d&apos;aqueste tipe de donadas se pòdon pas chifrar. La classa es pas estada enregistrada.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

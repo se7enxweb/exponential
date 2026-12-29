@@ -679,6 +679,18 @@
         <translation>Titkosítás</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ha a Titkosítás egyszer ki van kapcsolva, ennél az adattípusnál nem kapcsolható be újra.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>A(z) &lt;%datatype_name&gt; adattípus értékei nem titkosíthatók.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Titkosítás (ennél az adattípusnál nem lehetséges)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Csak pontos egyezés</translation>
     </message>
@@ -55675,6 +55687,10 @@ a fiókja aktiválásához.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ismétlődő attribútumazonosító</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Ennek az adattípusnak az értékei nem titkosíthatók. Az osztály nincs mentve.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

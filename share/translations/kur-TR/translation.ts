@@ -679,6 +679,18 @@
         <translation>Şîfre bike</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Dema Şîfre bike hate girtin, ji bo vî cureyê daneyê careke din nayê vekirin.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Nirxên cureyê daneyê &lt;%datatype_name&gt; nayên şîfrekirin.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Şîfre bike (ji bo vî cureyê daneyê ne gengaz e)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Tenê lihevhatina tam</translation>
     </message>
@@ -55715,6 +55727,10 @@ bişopînin.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>naskera taybetmendiyê ya dubare</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Nirxên vî cureyê daneyê nayên şîfrekirin. Çîn nehate tomarkirin.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

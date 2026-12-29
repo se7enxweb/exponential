@@ -681,6 +681,18 @@
         <translation>गुप्त करो</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>इक बारी गुप्त करना बंद होई जा तां इस डेटा-टाइप आस्तै परतियै चालू नेईं कीता जाई सकदा।</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; डेटा-टाइप दे मुल्ल गुप्त नेईं कीते जाई सकदे।</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>गुप्त करो (इस डेटा-टाइप आस्तै मुमकन नेईं)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>सिर्फ ठीक-ठीक मेल</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>गुण दी पछान दोहराई गेदी ऐ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>इस डेटा-टाइप दे मुल्ल गुप्त नेईं कीते जाई सकदे। क्लास सहेजी नेईं गेई।</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

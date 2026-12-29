@@ -681,6 +681,18 @@
         <translation>Enkripsi</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Yèn Enkripsi wis dipatèni, ora bisa diuripaké manèh kanggo jinis data iki.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Nilai jinis data &lt;%datatype_name&gt; ora bisa dienkripsi.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Enkripsi (ora bisa kanggo jinis data iki)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Mung sing persis padha</translation>
     </message>
@@ -55736,6 +55748,10 @@ akun panjenengan.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>pengenal atribut dobel</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Nilai jinis data iki ora bisa dienkripsi. Kelas ora kasimpen.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

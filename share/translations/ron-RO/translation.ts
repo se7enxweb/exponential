@@ -679,6 +679,18 @@
         <translation>Criptare</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>După ce Criptare este dezactivată, nu mai poate fi activată pentru acest tip de date.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Valorile tipului de date &lt;%datatype_name&gt; nu pot fi criptate.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Criptare (imposibil pentru acest tip de date)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Doar potrivire exactă</translation>
     </message>
@@ -55675,6 +55687,10 @@ activa contul.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identificator duplicat al atributului</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Valorile acestui tip de date nu pot fi criptate. Clasa nu a fost salvată.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

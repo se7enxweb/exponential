@@ -679,6 +679,18 @@
         <translation>Dulrita</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Þegar slökkt hefur verið á Dulrita er ekki hægt að kveikja á því aftur fyrir þessa gagnagerð.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Ekki er hægt að dulrita gildi gagnagerðarinnar &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Dulrita (ekki hægt fyrir þessa gagnagerð)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Aðeins nákvæm samsvörun</translation>
     </message>
@@ -55675,6 +55687,10 @@ reikninginn þinn.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>tvítekið auðkenni eigindar</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Ekki er hægt að dulrita gildi þessarar gagnagerðar. Klasinn var ekki vistaður.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -645,6 +645,18 @@
         <translation>Kryptera</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>När Kryptera är avstängt kan det inte slås på igen för den här datatypen.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Värdena för datatypen &lt;%datatype_name&gt; kan inte krypteras.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Kryptera (inte möjligt för den här datatypen)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Endast exakt matchning</translation>
     </message>
@@ -48650,6 +48662,10 @@ ditt konto.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>kopiera attributidentifierare</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Värdena för den här datatypen kan inte krypteras. Klassen sparades inte.</translation>
     </message>
     <message>
         <source>Press &quot;Cancel&quot; to safely exit this operation.</source>

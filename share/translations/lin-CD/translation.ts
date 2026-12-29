@@ -681,6 +681,18 @@
         <translation>Sala chiffrement</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Soki Sala chiffrement eboomami, ekoki kopelisama lisusu te mpo na lolenge oyo ya ba-données.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Bamotuya ya lolenge ya ba-données &lt;%datatype_name&gt; ekoki kosalelama chiffrement te.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Sala chiffrement (ekoki kosalema te mpo na lolenge oyo ya ba-données)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Bokokani ya sikisiki kaka</translation>
     </message>
@@ -55736,6 +55748,10 @@ compte na yo.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>elembo ya koyeba ya ezaleli ezali mbala mibale</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Bamotuya ya lolenge oyo ya ba-données ekoki kosalelama chiffrement te. Kalasi ebombami te.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

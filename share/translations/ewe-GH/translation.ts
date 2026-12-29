@@ -681,6 +681,18 @@
         <translation>Ɖo ɣaɣla</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ne wotsi Ɖo ɣaɣla la, womate ŋu agasii na nyatakaka ƒomevi sia o.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Womate ŋu aɖo nyatakaka ƒomevi &lt;%datatype_name&gt; ƒe asixɔxɔwo ɣaɣla o.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Ɖo ɣaɣla (mate ŋu awɔ na nyatakaka ƒomevi sia o)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Esi sɔ pɛpɛpɛ ko</translation>
     </message>
@@ -55736,6 +55748,10 @@ be nàna wò akɔnta nawɔ dɔ.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>atribiut ƒe dzesidenu sɔ gbɔ ɖeka</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Womate ŋu aɖo nyatakaka ƒomevi sia ƒe asixɔxɔwo ɣaɣla o. Womedzra hatsotso la ɖo o.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

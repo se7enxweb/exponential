@@ -681,6 +681,18 @@
         <translation>इन्क्रिप्ट खालाम</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>खेबसे इन्क्रिप्टखौ बन्द खालामब्ला बे डेटा रोखोमनि थाखाय फिन सोदोमनो हाया.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; डेटा रोखोमनि बेसेनफोरखौ इन्क्रिप्ट खालामनो हाया.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>इन्क्रिप्ट खालाम (बे डेटा रोखोमनि थाखाय हायै)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>थिक सामो मोनसेल</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>गुननि चिन्हा आबुं जानाय</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>बे डेटा रोखोमनि बेसेनफोरखौ इन्क्रिप्ट खालामनो हाया. क्लासखौ रैखा खालामाखै.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

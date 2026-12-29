@@ -681,6 +681,18 @@
         <translation>Krypteret</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Go Krypteret lea jáddaduvvon, de ii sáhte dan šat cahkkehit dán dáhtašládjii.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Dáhtašlája &lt;%datatype_name&gt; árvvuid ii sáhte krypteret.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Krypteret (ii leat vejolaš dán dáhtašládjii)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Dušše eksákta vástideapmi</translation>
     </message>
@@ -55736,6 +55748,10 @@ du konto.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>guhkkin attribuhtta identifiseaddji</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Dán dáhtašlája árvvuid ii sáhte krypteret. Luohkká ii vurkejuvvon.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

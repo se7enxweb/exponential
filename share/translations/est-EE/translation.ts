@@ -679,6 +679,18 @@
         <translation>Krüpteeri</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Kui Krüpteeri on välja lülitatud, ei saa seda selle andmetüübi jaoks uuesti sisse lülitada.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Andmetüübi &lt;%datatype_name&gt; väärtusi ei saa krüpteerida.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Krüpteeri (selle andmetüübi puhul pole võimalik)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Ainult täpne vaste</translation>
     </message>
@@ -55675,6 +55687,10 @@ juhiseid.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>atribuudi identifikaator kordub</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Selle andmetüübi väärtusi ei saa krüpteerida. Klassi ei salvestatud.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

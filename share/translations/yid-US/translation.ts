@@ -681,6 +681,18 @@
         <translation>פֿאַרשליסלען</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>ווען פֿאַרשליסלען איז שוין אויסגעשאַלטן, קען מען עס פֿאַר דעם דאַטן־טיפּ נישט ווידער אײַנשאַלטן.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>די ווערטן פֿון דעם דאַטן־טיפּ &lt;%datatype_name&gt; קען מען נישט פֿאַרשליסלען.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>פֿאַרשליסלען (נישט מעגלעך פֿאַר דעם דאַטן־טיפּ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>בלויז גענויע צופּאַסונג</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>טאָפּלטער אַטריבוט־אידענטיפֿיקאַטאָר</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>די ווערטן פֿון דעם דאַטן־טיפּ קען מען נישט פֿאַרשליסלען. דער קלאַס איז ניט אויפֿגעהיט געוואָרן.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

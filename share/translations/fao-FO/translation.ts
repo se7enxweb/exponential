@@ -681,6 +681,18 @@
         <translation>Krypterað</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Tá Krypterað er sløkt, kann tað ikki tendrast aftur fyri hetta dátuslagið.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Virðini hjá dátuslagnum &lt;%datatype_name&gt; kunnu ikki kryptereðast.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Krypterað (ikki møguligt fyri hetta dátuslagið)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Bert neyv samsvaran</translation>
     </message>
@@ -55736,6 +55748,10 @@ kontu tína.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>tvífaldað eyðmerki á eginleika</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Virðini hjá hesum dátuslagnum kunnu ikki kryptereðast. Flokkurin varð ikki goymdur.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -679,6 +679,18 @@
         <translation>Šifrēt</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Kad Šifrēt ir izslēgts, šim datu tipam to vairs nevar ieslēgt.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Datu tipa &lt;%datatype_name&gt; vērtības nevar šifrēt.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Šifrēt (šim datu tipam nav iespējams)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Tikai precīza atbilstība</translation>
     </message>
@@ -55675,6 +55687,10 @@ tajā sniegtos norādījumus.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>atribūta identifikators atkārtojas</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Šī datu tipa vērtības nevar šifrēt. Klase netika saglabāta.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

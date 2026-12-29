@@ -681,6 +681,18 @@
         <translation>Vanza</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Kana Vanza yadzimwa, haigoni kubatidzwa zvakare kurudzi rwedhata urwu.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Mikosho yerudzi rwedhata &lt;%datatype_name&gt; haigoni kuvanzwa.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Vanza (hazviite kurudzi rwedhata urwu)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Zvinoenderana chaizvo chete</translation>
     </message>
@@ -55736,6 +55748,10 @@ akaundi yenyu.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>chiziviso chehunhu chakapetwa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Mikosho yerudzi rwedhata urwu haigoni kuvanzwa. Kirasi haina kuchengetedzwa.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

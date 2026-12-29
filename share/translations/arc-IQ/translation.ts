@@ -682,6 +682,18 @@
         <translation>סטום</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>מא דסטום אתבטל, לא מצי למתפתחו תוב להנא גנסא דידעתא.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>טימא דגנסא דידעתא &lt;%datatype_name&gt; לא מצין למסתטמו.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>סטום (לא מצי להנא גנסא דידעתא)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>פחמא גמירא בלחוד</translation>
     </message>
@@ -55737,6 +55749,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>משודענא דדיליותא מתתנא</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>טימא דהנא גנסא דידעתא לא מצין למסתטמו. זנא לא אתנטר.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

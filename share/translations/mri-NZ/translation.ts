@@ -681,6 +681,18 @@
         <translation>Whakamuna</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ina whakawetohia te Whakamuna, kāore e taea te whakakā anō mō tēnei momo raraunga.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Kāore e taea te whakamuna ngā uara o te momo raraunga &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Whakamuna (kāore e taea mō tēnei momo raraunga)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>He ōrite tika anake</translation>
     </message>
@@ -55736,6 +55748,10 @@ i tō pūkete.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>pūtohu āhuatanga tārua</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Kāore e taea te whakamuna ngā uara o tēnei momo raraunga. Kāore te karaehe i tiakina.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

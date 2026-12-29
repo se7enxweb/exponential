@@ -681,6 +681,18 @@
         <translation>Pakay qillqay</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Pakay qillqay wañuchisqaña kaptin, kay willay layapaq manañam musuqmanta kichariyta atikunchu.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; willay layap chaninkunaqa mana pakay qillqasqa kayta atinchu.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Pakay qillqay (kay willay layapaq mana atikunchu)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Kikin tupaylla</translation>
     </message>
@@ -55736,6 +55748,10 @@ llamk'achinaykipaq.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>kaqnin riqsichiq kikinchasqa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Kay willay layap chaninkunaqa mana pakay qillqasqa kayta atinchu. T&apos;aqaqa mana waqaychasqachu karqan.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -679,6 +679,18 @@
         <translation>خفیہ کریں</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>ایک بار خفیہ کریں بند ہو جائے تو اس ڈیٹا کی قسم کے لیے اسے دوبارہ چالو نہیں کیا جا سکتا۔</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ڈیٹا کی قسم کی قدریں خفیہ نہیں کی جا سکتیں۔</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>خفیہ کریں (اس ڈیٹا کی قسم کے لیے ممکن نہیں)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>صرف عین مطابقت</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>وصف کے شناخت کنندہ کی نقل</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>اس ڈیٹا کی قسم کی قدریں خفیہ نہیں کی جا سکتیں۔ کلاس محفوظ نہیں کی گئی۔</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

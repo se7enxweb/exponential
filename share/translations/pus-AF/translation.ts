@@ -679,6 +679,18 @@
         <translation>کوډ کول</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>کله چې کوډ کول بند شي، د دې ډېټا ډول لپاره بیا نه شي چالان کېدای.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>د &lt;%datatype_name&gt; د ډېټا ډول ارزښتونه نه شي کوډ کېدای.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>کوډ کول (د دې ډېټا ډول لپاره ممکن نه دي)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>یوازې دقیق سمون</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>د ځانګړنې تکراري پېژندونکی</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>د دې ډېټا ډول ارزښتونه نه شي کوډ کېدای. کلاس خوندي نه شو.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

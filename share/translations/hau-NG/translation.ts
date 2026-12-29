@@ -679,6 +679,18 @@
         <translation>Ɓoye</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Da zarar an kashe Ɓoye, ba za a iya sake kunna shi ga wannan nau&apos;in bayanai ba.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Ba za a iya ɓoye ƙimomin nau&apos;in bayanai na &lt;%datatype_name&gt; ba.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Ɓoye (ba zai yiwu ga wannan nau&apos;in bayanai ba)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Daidai sosai kawai</translation>
     </message>
@@ -55715,6 +55727,10 @@ asusunka.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>maimaita mai ganewa na sifa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Ba za a iya ɓoye ƙimomin wannan nau&apos;in bayanai ba. Ba a ajiye rukunin ba.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

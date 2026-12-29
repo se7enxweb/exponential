@@ -681,6 +681,18 @@
         <translation>Def sutura</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Su ñu feyee Def sutura, mënuñu ko taalaat ci xeetu done bii.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Mënuñu def sutura njëgi xeetu done &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Def sutura (mënul nekk ci xeetu done bii)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Lu dëppoo rekk</translation>
     </message>
@@ -55736,6 +55748,10 @@ sa kont.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>màndargay atribi bi bind nañu ko ñaar yoon</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Mënuñu def sutura njëgi xeetu done bii. Klaas bi denc ñu ko.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -679,6 +679,18 @@
         <translation>Κρυπτογράφηση</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Μόλις απενεργοποιηθεί η Κρυπτογράφηση, δεν μπορεί να ενεργοποιηθεί ξανά για αυτόν τον τύπο δεδομένων.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Οι τιμές του τύπου δεδομένων &lt;%datatype_name&gt; δεν μπορούν να κρυπτογραφηθούν.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Κρυπτογράφηση (δεν είναι δυνατή για αυτόν τον τύπο δεδομένων)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Μόνο ακριβής αντιστοιχία</translation>
     </message>
@@ -55675,6 +55687,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>διπλότυπο αναγνωριστικό χαρακτηριστικού</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Οι τιμές αυτού του τύπου δεδομένων δεν μπορούν να κρυπτογραφηθούν. Η κλάση δεν αποθηκεύτηκε.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -681,6 +681,18 @@
         <translation>I-encrypt</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Kapag naka-off na ang I-encrypt, hindi na ito maaaring i-on muli para sa datatype na ito.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Hindi maaaring i-encrypt ang mga value ng datatype na &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>I-encrypt (hindi posible para sa datatype na ito)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Eksaktong tugma lang</translation>
     </message>
@@ -55736,6 +55748,10 @@ ang iyong account.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>duplicate na identifier ng attribute</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Hindi maaaring i-encrypt ang mga value ng datatype na ito. Hindi na-save ang class.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -681,6 +681,18 @@
         <translation>Icciitiin dhoksi</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Icciitiin dhoksi erga dhaamee booda, gosa deetaa kanaaf deebi&apos;ee ibsamuu hin danda&apos;u.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Gatiiwwan gosa deetaa &lt;%datatype_name&gt; icciitiin dhokfamuu hin danda&apos;an.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Icciitiin dhoksi (gosa deetaa kanaaf hin danda&apos;amu)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Walsimsiisa sirrii qofa</translation>
     </message>
@@ -55736,6 +55748,10 @@ herrega keessan hojii irra oolchaa.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>eenyummeessaan amalaa lamaffaa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Gatiiwwan gosa deetaa kanaa icciitiin dhokfamuu hin danda&apos;an. Gitni hin olkaa&apos;amne.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

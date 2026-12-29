@@ -681,6 +681,18 @@
         <translation>Wgelhen</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Mi yensa Wgelhen, ur izmir ara ad yettwasermed i tikkelt nniḍen i wanaw-a n yisefka.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Azalen n wanaw n yisefka &lt;%datatype_name&gt; ur zmiren ara ad ttwawgelhen.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Wgelhen (ur izmir ara i wanaw-a n yisefka)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Amṣada umneɣ kan</translation>
     </message>
@@ -55736,6 +55748,10 @@ amiḍan-ik.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>asulay n ula yettuɣal-d snat n tikkal</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Azalen n wanaw-a n yisefka ur zmiren ara ad ttwawgelhen. Asmil ur yettwasekles ara.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -679,6 +679,18 @@
         <translation>ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡು</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಟ್ ಅನ್ನು ಒಮ್ಮೆ ಆಫ್ ಮಾಡಿದರೆ, ಈ ಡೇಟಾ ಪ್ರಕಾರಕ್ಕೆ ಅದನ್ನು ಮತ್ತೆ ಆನ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ಡೇಟಾ ಪ್ರಕಾರದ ಮೌಲ್ಯಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡು (ಈ ಡೇಟಾ ಪ್ರಕಾರಕ್ಕೆ ಸಾಧ್ಯವಿಲ್ಲ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>ನಿಖರ ಹೊಂದಾಣಿಕೆ ಮಾತ್ರ</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ಗುಣಲಕ್ಷಣದ ಗುರುತಿಸುವಿಕೆ ನಕಲಾಗಿದೆ</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ಈ ಡೇಟಾ ಪ್ರಕಾರದ ಮೌಲ್ಯಗಳನ್ನು ಎನ್‌ಕ್ರಿಪ್ಟ್ ಮಾಡಲಾಗುವುದಿಲ್ಲ. ವರ್ಗವನ್ನು ಉಳಿಸಲಾಗಿಲ್ಲ.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -681,6 +681,18 @@
         <translation>Sifrañ</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ur wech diweredekaet Sifrañ, n&apos;haller ket e weredekaat en-dro evit ar rizh roadennoù-mañ.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>N&apos;haller ket sifrañ talvoudoù ar rizh roadennoù &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Sifrañ (n&apos;eo ket posupl evit ar rizh roadennoù-mañ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Klotadur rik hepken</translation>
     </message>
@@ -55736,6 +55748,10 @@ gweredekaat ho kont.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>anaouder doareenn eilet</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>N&apos;haller ket sifrañ talvoudoù ar rizh roadennoù-mañ. N&apos;eo ket bet enrollet ar c&apos;hlasad.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -679,6 +679,18 @@
         <translation>Kodeliiguk</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Kodeliiguk qaminneqareerpat paasissutissap suussusaanut uunga ikeqqinneqarsinnaanngilaq.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Paasissutissap suussusaata &lt;%datatype_name&gt; naleqartitai kodeliigaasinnaanngillat.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Kodeliiguk (paasissutissap suussusaanut uunga ajornarpoq)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Assingusut eqqortut kisimik</translation>
     </message>
@@ -55675,6 +55687,10 @@ ilitsersuutit malikkit.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>attributip ilisarnaataa marloriaammik atorneqarpoq</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Paasissutissap suussusaata uuma naleqartitai kodeliigaasinnaanngillat. Klasse toqqorneqanngilaq.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

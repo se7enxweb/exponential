@@ -679,6 +679,18 @@
         <translation>Simba kwa fiche</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Simba kwa fiche ikishazimwa, haiwezi kuwashwa tena kwa aina hii ya data.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Thamani za aina ya data &lt;%datatype_name&gt; haziwezi kusimbwa.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Simba kwa fiche (haiwezekani kwa aina hii ya data)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Ulinganifu kamili pekee</translation>
     </message>
@@ -55715,6 +55727,10 @@ akaunti yako.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>kitambulisho cha sifa kilichorudiwa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Thamani za aina hii ya data haziwezi kusimbwa. Darasa halikuhifadhiwa.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -681,6 +681,18 @@
         <translation>စာဝှက်ရန်</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>စာဝှက်ခြင်းကို ပိတ်ပြီးပါက ဤဒေတာအမျိုးအစားအတွက် ပြန်ဖွင့်၍မရပါ။</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; ဒေတာအမျိုးအစား၏ တန်ဖိုးများကို စာဝှက်၍မရပါ။</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>စာဝှက်ရန် (ဤဒေတာအမျိုးအစားအတွက် မဖြစ်နိုင်ပါ)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>အတိအကျ ကိုက်ညီမှုသာ</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ဂုဏ်ရည် ခွဲခြားသတ်မှတ်စနစ် ထပ်နေသည်</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ဤဒေတာအမျိုးအစား၏ တန်ဖိုးများကို စာဝှက်၍မရပါ။ အတန်းအစားကို မသိမ်းခဲ့ပါ။</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

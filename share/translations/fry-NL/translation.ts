@@ -681,6 +681,18 @@
         <translation>Fersiferje</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>As Fersiferje ienris út stiet, kin it foar dit gegevenstype net wer ynskeakele wurde.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>De wearden fan it gegevenstype &lt;%datatype_name&gt; kinne net fersifere wurde.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Fersiferje (net mooglik foar dit gegevenstype)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Allinnich krekte oerienkomst</translation>
     </message>
@@ -55736,6 +55748,10 @@ te aktivearjen.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>dûbele attribútidentifikaasje</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>De wearden fan dit gegevenstype kinne net fersifere wurde. De klasse is net bewarre.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

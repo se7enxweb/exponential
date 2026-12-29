@@ -681,6 +681,18 @@
         <translation>Kripitiho</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Rehefa maty ny Kripitiho, dia tsy azo velomina indray ho an&apos;ity karazana angona ity.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Tsy azo kripitihina ny sandan&apos;ny karazana angona &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Kripitiho (tsy azo atao amin&apos;ity karazana angona ity)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Mifanaraka tanteraka ihany</translation>
     </message>
@@ -55736,6 +55748,10 @@ mba hampandehanana ny kaontinao.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>famantarana mitovy amin'ny toetra</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Tsy azo kripitihina ny sandan&apos;ity karazana angona ity. Tsy voatahiry ny kilasy.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

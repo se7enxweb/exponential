@@ -679,6 +679,18 @@
         <translation>Fọ̀rọ̀pamọ́</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Nígbà tí a bá ti pa Fọ̀rọ̀pamọ́, a kò lè tún un tàn fún irú dátà yìí.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>A kò lè fọ̀rọ̀pamọ́ àwọn iye irú dátà &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Fọ̀rọ̀pamọ́ (kò ṣeé ṣe fún irú dátà yìí)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Ìbámu pàtó nìkan</translation>
     </message>
@@ -55715,6 +55727,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>atọ́ka ìdánimọ̀ ìhùwà méjì</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>A kò lè fọ̀rọ̀pamọ́ àwọn iye irú dátà yìí. A kò fi kíláàsì náà pamọ́.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

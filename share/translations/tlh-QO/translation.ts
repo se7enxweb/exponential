@@ -682,6 +682,18 @@
         <translation>yIpeghmoH</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>peghmoHghach chu&apos;Ha&apos;lu&apos;chugh, tlhegh Segh vamvaD chu&apos;qa&apos;laHbe&apos;lu&apos;.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; tlhegh Segh ngoDmey peghmoHlaHbe&apos;lu&apos;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>yIpeghmoH (tlhegh Segh vamvaD DuHbe&apos;)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>rap'e' neH</translation>
     </message>
@@ -55678,6 +55690,10 @@ yIlob.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>buv tlhegh ngu&apos;wI&apos; cha&apos;logh lanlu&apos;</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>tlhegh Segh vam ngoDmey peghmoHlaHbe&apos;lu&apos;. buv pollu&apos;be&apos;.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

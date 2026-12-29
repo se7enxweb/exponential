@@ -681,6 +681,18 @@
         <translation>Dammu</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>So Dammu ñifii, waawaa huɓɓeede kadi e sifaa keɓe oo.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Keɗe sifaa keɓe &lt;%datatype_name&gt; mbaawaa dammeede.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Dammu (gasataa e sifaa keɓe oo)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Nanndugol tigi tan</translation>
     </message>
@@ -55736,6 +55748,10 @@ konte maaɗa.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>anndinirde jikku ɗum ɗon</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Keɗe sifaa keɓe oo mbaawaa dammeede. Sifaa oo mooftaaka.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -646,6 +646,18 @@
         <translation>Versleutelen</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Als Versleutelen eenmaal uit staat, kan het voor dit datatype niet opnieuw worden ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>De waarden van het datatype &lt;%datatype_name&gt; kunnen niet worden versleuteld.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Versleutelen (niet mogelijk voor dit datatype)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Alleen exacte overeenkomst</translation>
     </message>
@@ -48572,6 +48584,10 @@ te activeren.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>dubbele attribuutidentificatie</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>De waarden van dit datatype kunnen niet worden versleuteld. De klasse is niet opgeslagen.</translation>
     </message>
     <message>
         <source>Press &quot;Cancel&quot; to safely exit this operation.</source>

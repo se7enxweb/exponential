@@ -681,6 +681,18 @@
         <translation>Fakafufū</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ka tāmateʻi ʻa e Fakafufū, he ʻikai lava ke toe fakamoʻui ki he faʻahinga fakamatala ko ʻeni.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>ʻOku ʻikai lava ke fakafufū ʻa e ngaahi mahuʻinga ʻo e faʻahinga fakamatala &lt;%datatype_name&gt;.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Fakafufū (ʻoku ʻikai lava ki he faʻahinga fakamatala ko ʻeni)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Tatau tonu pē</translation>
     </message>
@@ -55736,6 +55748,10 @@ fakaʻaongaʻi ho ʻakauni.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>fakaʻilonga ʻulungāanga ʻoku tatau</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>ʻOku ʻikai lava ke fakafufū ʻa e ngaahi mahuʻinga ʻo e faʻahinga fakamatala ko ʻeni. Naʻe ʻikai tauhi ʻa e kalasi.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

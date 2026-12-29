@@ -681,6 +681,18 @@
         <translation>Գաղտնագրել</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Երբ «Գաղտնագրել»-ն անջատված է, այս տվյալների տիպի համար այն այլևս հնարավոր չէ միացնել։</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; տվյալների տիպի արժեքները հնարավոր չէ գաղտնագրել։</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Գաղտնագրել (հնարավոր չէ այս տվյալների տիպի համար)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Միայն ճշգրիտ համընկնում</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>ատրիբուտի նույնացուցիչի կրկնություն</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Այս տվյալների տիպի արժեքները հնարավոր չէ գաղտնագրել։ Դասը չպահպանվեց։</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

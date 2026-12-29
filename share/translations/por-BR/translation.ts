@@ -755,6 +755,18 @@
         <translation>Criptografar</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Depois que Criptografar é desativado, não pode ser ativado novamente para este tipo de dados.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Os valores do tipo de dado &lt;%datatype_name&gt; não podem ser criptografados.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Criptografar (não é possível para este tipo de dados)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Somente correspondência exata</translation>
     </message>
@@ -57641,6 +57653,10 @@ sua conta.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>Identificador de atributo duplicado</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Os valores deste tipo de dados não podem ser criptografados. A classe não foi salva.</translation>
     </message>
     <message>
         <source>Press &quot;Cancel&quot; to safely exit this operation.</source>

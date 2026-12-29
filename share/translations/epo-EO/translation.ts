@@ -681,6 +681,18 @@
         <translation>Ĉifri</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Post kiam Ĉifri estas malŝaltita, ĝi ne povas esti reŝaltita por ĉi tiu datumtipo.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>La valoroj de la datumtipo &lt;%datatype_name&gt; ne povas esti ĉifritaj.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Ĉifri (ne eblas por ĉi tiu datumtipo)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Nur preciza kongruo</translation>
     </message>
@@ -55736,6 +55748,10 @@ vian konton.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>duobla identigilo de atributo</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>La valoroj de ĉi tiu datumtipo ne povas esti ĉifritaj. La klaso ne estis konservita.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

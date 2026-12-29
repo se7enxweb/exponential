@@ -641,6 +641,18 @@
         <translation>Šifrovat</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Jakmile je volba Šifrovat vypnutá, nelze ji pro tento datový typ znovu zapnout.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Hodnoty datového typu &lt;%datatype_name&gt; nelze šifrovat.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Šifrovat (pro tento datový typ není možné)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Pouze přesná shoda</translation>
     </message>
@@ -48629,6 +48641,10 @@ a aktivujte svůj účet.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>duplicitní identifikátor atributu</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Hodnoty tohoto datového typu nelze šifrovat. Třída nebyla uložena.</translation>
     </message>
     <message>
         <source>Press &quot;Cancel&quot; to safely exit this operation.</source>

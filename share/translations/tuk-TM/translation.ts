@@ -681,6 +681,18 @@
         <translation>Şifrle</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Şifrle öçürilenden soň, bu maglumat görnüşi üçin ony täzeden açyp bolmaýar.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; maglumat görnüşiniň bahalaryny şifrläp bolmaýar.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Şifrle (bu maglumat görnüşi üçin mümkin däl)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Diňe takyk gabat gelme</translation>
     </message>
@@ -55736,6 +55748,10 @@ salgysyna hat iberiler. Hasabyňyzy işjeňleşdirmek üçin
     <message>
         <source>duplicate attribute identifier</source>
         <translation>atribut identifikatory gaýtalanýar</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Bu maglumat görnüşiniň bahalaryny şifrläp bolmaýar. Klas ýatda saklanmady.</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

@@ -679,6 +679,18 @@
         <translation>Salaa</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Kun Salaa on poistettu käytöstä, sitä ei voi ottaa uudelleen käyttöön tälle tietotyypille.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Tietotyypin &lt;%datatype_name&gt; arvoja ei voi salata.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Salaa (ei mahdollista tälle tietotyypille)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Vain tarkka vastaavuus</translation>
     </message>
@@ -55675,6 +55687,10 @@ ohjeita.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>määritteen tunniste on kahdesti</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Tämän tietotyypin arvoja ei voi salata. Luokkaa ei tallennettu.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

@@ -681,6 +681,18 @@
         <translation>कूटलेखनम्</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>कूटलेखने सकृत् निष्क्रिये कृते अस्य दत्तांशप्रकारस्य कृते पुनः सक्रियं कर्तुं न शक्यते।</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; दत्तांशप्रकारस्य मूल्यानि कूटलेखितुं न शक्यन्ते।</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>कूटलेखनम् (अस्य दत्तांशप्रकारस्य कृते न शक्यम्)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>यथातथमेलनमेव</translation>
     </message>
@@ -55736,6 +55748,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>द्विरावृत्तः गुणधर्माभिज्ञापकः</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>अस्य दत्तांशप्रकारस्य मूल्यानि कूटलेखितुं न शक्यन्ते। वर्गः न संरक्षितः।</translation>
     </message>
     <message>
         <source>The class should have nonempty 'Name' attribute.</source>

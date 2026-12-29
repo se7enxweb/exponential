@@ -679,6 +679,18 @@
         <translation>Šifruoti</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Išjungus Šifruoti, šiam duomenų tipui jo vėl įjungti negalima.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Duomenų tipo &lt;%datatype_name&gt; reikšmių negalima užšifruoti.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Šifruoti (šiam duomenų tipui negalima)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Tik tikslus atitikmuo</translation>
     </message>
@@ -55675,6 +55687,10 @@ savo paskyrą.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>pasikartojantis atributo identifikatorius</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Šio duomenų tipo reikšmių negalima užšifruoti. Klasė neįrašyta.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

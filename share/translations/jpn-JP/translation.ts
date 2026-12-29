@@ -679,6 +679,18 @@
         <translation>暗号化</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>「暗号化」を一度オフにすると、このデータ型では再びオンにできません。</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>&lt;%datatype_name&gt; データ型の値は暗号化できません。</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>暗号化（このデータ型では使用できません）</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>完全一致のみ</translation>
     </message>
@@ -55675,6 +55687,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>属性の識別子が重複しています</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>このデータ型の値は暗号化できません。クラスは保存されませんでした。</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

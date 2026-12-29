@@ -679,6 +679,18 @@
         <translation>Enkripto</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Pasi Enkripto të çaktivizohet, nuk mund të aktivizohet përsëri për këtë tip të dhënash.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Vlerat e tipit të të dhënave &lt;%datatype_name&gt; nuk mund të enkriptohen.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Enkripto (nuk është e mundur për këtë tip të dhënash)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Vetëm përputhje e saktë</translation>
     </message>
@@ -55675,6 +55687,10 @@ llogarinë tuaj.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>identifikues i dyfishtë atributi</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Vlerat e këtij tipi të dhënash nuk mund të enkriptohen. Klasa nuk u ruajt.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

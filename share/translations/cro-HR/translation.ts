@@ -641,6 +641,18 @@
         <translation>Šifriraj</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Kada se Šifriraj isključi, za ovu vrstu podataka ne može se ponovno uključiti.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Vrijednosti vrste podataka &lt;%datatype_name&gt; ne mogu se šifrirati.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Šifriraj (nije moguće za ovu vrstu podataka)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Samo točno podudaranje</translation>
     </message>
@@ -48402,6 +48414,10 @@ svoj račun.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>duplicirani identifikator atributa</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Vrijednosti ove vrste podataka ne mogu se šifrirati. Klasa nije spremljena.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

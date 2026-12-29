@@ -679,6 +679,18 @@
         <translation>Bethela</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Xa u-Bethela ecinyiwe, akanakuphinda alayitwe kolu hlobo lwedatha.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Amaxabiso ohlobo lwedatha &lt;%datatype_name&gt; akanakubethelwa.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Bethela (akunakwenzeka kolu hlobo lwedatha)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Ukufana ngqo kuphela</translation>
     </message>
@@ -55715,6 +55727,10 @@ iakhawunti yenu isebenze.</translation>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>isihlonziphi sophawu esiphindiweyo</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Amaxabiso olu hlobo lwedatha akanakubethelwa. Iklasi ayigcinwanga.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>

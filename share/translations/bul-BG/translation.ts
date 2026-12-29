@@ -679,6 +679,18 @@
         <translation>Шифровай</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>След като „Шифровай“ бъде изключено, не може да се включи отново за този тип данни.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Стойностите на типа данни &lt;%datatype_name&gt; не могат да бъдат шифровани.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Шифровай (не е възможно за този тип данни)</translation>
+    </message>
+    <message>
         <source>Exact match only</source>
         <translation>Само точно съвпадение</translation>
     </message>
@@ -55675,6 +55687,10 @@ your account.</source>
     <message>
         <source>duplicate attribute identifier</source>
         <translation>дублиран идентификатор на атрибут</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Стойностите на този тип данни не могат да бъдат шифровани. Класът не беше записан.</translation>
     </message>
     <message>
         <source>The class should have nonempty &apos;Name&apos; attribute.</source>
