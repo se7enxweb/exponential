@@ -154,6 +154,8 @@ trait expLanguageTestLog
 {
     public $log = array();
     public $fails = '';
+    /** a statement with this text ends with a TypeError, as from a fault in the code */
+    public $breaks = '';
     private $asked = false;
 
     function query( $sql, $server = false )
@@ -195,6 +197,8 @@ trait expLanguageTestLog
 
     protected function refused( $sql )
     {
+        if ( $this->breaks !== '' && strpos( $sql, $this->breaks ) !== false )
+            throw new TypeError( 'broken by the test' );
         if ( $this->fails === '' || strpos( $sql, $this->fails ) === false || !$this->failsWithFalse() )
             return false;
         $this->ErrorMessage = 'refused by the test';
