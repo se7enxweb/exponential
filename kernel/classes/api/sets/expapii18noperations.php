@@ -19,6 +19,13 @@
 
 class expApiI18nOperations implements expApiOperationProvider
 {
+    /**
+     * The version states that count as an edit of a translation: published and archived.
+     *
+     * @deprecated since 6.0.15, not used any more: see expContentLanguageStates::lastEdited()
+     */
+    const EDIT_STATES = array( 1, 3 );
+
     public function set()
     {
         return 'i18n';
