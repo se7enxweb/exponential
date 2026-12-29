@@ -187,6 +187,7 @@ jobs:
       # The summary counts warnings and PHPUnit notices; these flags name each one in the log. PHPUnit 10 (PHP 8.1)
       # has no --display-phpunit-notices, so each flag is passed where the installed PHPUnit knows it.
       - name: Run PHPUnit
+        id: tests
         run: |
           php -r 'exit(function_exists("opcache_get_status") && ini_get("opcache.enable_cli") ? 0 : 1);' || { echo "::error::the opcode cache is not on for the CLI"; exit 1; }
           help=$(vendor/bin/phpunit --help)
@@ -203,7 +204,12 @@ jobs:
             other) flags+=(--exclude-testsuite kernel-classes,lib) ;;
             *)     flags+=(--testsuite "${{ matrix.shard }}") ;;
           esac
-          vendor/bin/phpunit --colors=always "${flags[@]}"
+          vendor/bin/phpunit --colors=always --log-events-text "$RUNNER_TEMP/events.txt" "${flags[@]}"
+
+      # A skipped test is green: more of them than .github/skipped-tests knows fail the job
+      - name: Count the skipped tests
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' }}
+        run: php .github/scripts/skipped_tests.php .github/skipped-tests/phpunit-${{ matrix.shard }}.txt "$RUNNER_TEMP/events.txt"
 
       # expworkflow: its unit tests are kernel-free and load their own classes, so they run with their own bootstrap
       # (they would fail under the root bootstrap while the extension is not active). expqueue comes with the Composer install.
@@ -443,6 +449,7 @@ jobs:
           esac
 
       - name: Run database tests
+        id: tests
         run: |
           # Keep DB suite timezone deterministic for CI stability.
           TEST_TIMEZONE=America/Los_Angeles
@@ -458,8 +465,14 @@ jobs:
             EXP_LANGUAGE_TEST_DSN="${{ matrix.dsn }}/language_test" php -d date.timezone="$TEST_TIMEZONE" vendor/bin/phpunit --colors=always \
               --fail-on-skipped tests/tests/kernel/classes/urlalias/eZURLAliasMLEveryEngineTest.php
           else
-            php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
+            php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test \
+              --log-events-text "$RUNNER_TEMP/events.txt"
           fi
+
+      # A skipped test is green: more of them than .github/skipped-tests knows fail the job
+      - name: Count the skipped tests
+        if: ${{ !cancelled() && steps.tests.outcome != 'skipped' && matrix.db != 'mongodb' }}
+        run: php .github/scripts/skipped_tests.php .github/skipped-tests/phpunit-database.txt "$RUNNER_TEMP/events.txt"
 
       # The skeleton of Exponential Platform Legacy 2.5 makes its tables from share/db_schema.dba without the index
       # lengths of settings/dbschema.ini; the same is done here on the servers such a site has
@@ -995,11 +1008,14 @@ jobs:
           EXP_TEST_SQLSERVER_HOST: '(localdb)\MSSQLLocalDB'
           EXP_TEST_SQLSERVER_USER: '-'
           EXP_TEST_SQLSERVER_LAYER: sqlsrv
+          # LocalDB takes no encrypted connection ("Encryption not supported on SQL Server")
+          EXP_TEST_SQLSERVER_ENCRYPT: 'no'
         run: |
           php vendor/bin/phpunit --colors=always --testsuite sqlserver
           # every skipped test prints its reason: a live test skips only when LocalDB does not answer
           if [ "${{ steps.localdb.outputs.available }}" = true ]; then
-            php vendor/bin/phpunit --colors=always --display-skipped --testsuite sqlserver-live
+            php vendor/bin/phpunit --colors=always --display-skipped --log-events-text "$RUNNER_TEMP/events.txt" --testsuite sqlserver-live
+            php .github/scripts/skipped_tests.php .github/skipped-tests/sqlserver-localdb.txt "$RUNNER_TEMP/events.txt"
           else
             echo "::warning::No LocalDB on this runner: the live tests did not run"
           fi

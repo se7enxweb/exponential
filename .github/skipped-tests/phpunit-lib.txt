@@ -1,0 +1,16 @@
+# PHPUnit, testsuite lib, without a database server
+#
+# The skipped tests this job may have, by reason (.github/scripts/skipped_tests.php). More fail the job. Raise a number
+# only when the new tests cannot run here, and say why in the commit; a lower one is always welcome.
+
+# APCu on the command line, oci8, SQLCipher
+6 an extension or a program
+
+# Error codes of a real MySQL and PostgreSQL, language tables of MySQL
+3 a server or a service
+
+# Tests for Windows, for Oracle, or for root
+5 another system or user
+
+# Two that Xdebug keeps from running (the performance guard has a step of its own), strcoll() on PHP 8.6
+3 other

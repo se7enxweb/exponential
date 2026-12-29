@@ -1,0 +1,7 @@
+# SQL Server LocalDB, testsuite sqlserver-live
+#
+# The skipped tests this job may have, by reason (.github/scripts/skipped_tests.php). More fail the job. Raise a number
+# only when the new tests cannot run here, and say why in the commit; a lower one is always welcome.
+
+# LocalDB has no certificate to refuse
+1 other

@@ -2,7 +2,7 @@
 /**
  * Shared pieces of the SQL Server driver tests: the driver's files, a recording transport that answers from a
  * script instead of a server, the eZDB parameters of a test connection, and the live server's settings
- * (EXP_TEST_SQLSERVER_HOST, _PORT, _USER, _PASSWORD or _PASSWORD_FILE, _DATABASE, _LAYER, _ODBC_DRIVER).
+ * (EXP_TEST_SQLSERVER_HOST, _PORT, _USER, _PASSWORD or _PASSWORD_FILE, _DATABASE, _LAYER, _ODBC_DRIVER, _ENCRYPT).
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -224,6 +224,8 @@ class expSQLServerTestKit
             'password' => $password,
             'database' => getenv( 'EXP_TEST_SQLSERVER_DATABASE' ) ?: 'exp_sqlserver_test',
             'layer' => getenv( 'EXP_TEST_SQLSERVER_LAYER' ) ?: 'auto',
+            // 'no' for LocalDB, which takes no encrypted connection
+            'encrypt' => getenv( 'EXP_TEST_SQLSERVER_ENCRYPT' ) ?: 'yes',
             'odbc_driver' => getenv( 'EXP_TEST_SQLSERVER_ODBC_DRIVER' ) ?: 'ODBC Driver 18 for SQL Server',
         );
     }
@@ -246,7 +248,7 @@ class expSQLServerTestKit
         $layer = expSQLServerTransport::chooseLayer( $live['layer'] );
         if ( $layer === null )
             return "PHP has no SQL Server layer '{$live['layer']}' (sqlsrv, pdo_sqlsrv, PDO_ODBC, pdo_dblib)";
-        $settings += array( 'Layer' => $layer, 'TrustServerCertificate' => 'enabled', 'ODBCDriver' => $live['odbc_driver'],
+        $settings += array( 'Layer' => $layer, 'TrustServerCertificate' => 'enabled', 'ODBCDriver' => $live['odbc_driver'], 'Encrypt' => $live['encrypt'],
                             'LoginTimeout' => 10, 'DeadlockRetryWait' => 10 );
         $base = array( 'server' => $live['host'], 'port' => $live['port'], 'user' => $live['user'], 'password' => $live['password'],
                        'sqlserver' => $settings );
