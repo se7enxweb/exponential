@@ -15,3 +15,5 @@
 - Fixed: For the listed datatypes except `ezuser`, a form saved by a user without `encryption/decrypt` keeps the stored value.
 - Fixed: A value that is still stored encrypted after Encrypt was turned off stays when such a user saves an empty field.
 - Fixed: An encrypted value isn't stored decrypted when a site takes its datatype off `StringBackedDatatypes[]`.
+- Fixed: The relations of an encrypted object relation list stay when a user who may not see the list saves the form or
+  another translation.

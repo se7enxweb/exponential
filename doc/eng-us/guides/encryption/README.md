@@ -64,7 +64,8 @@ The class editor shows for the datatypes in the third and fourth row that Encryp
 
 - Its values stay encrypted, and users with `encryption/decrypt` read and change them as before. New values are
   encrypted too.
-- A form saved by a user without `encryption/decrypt` leaves the stored value as it is, also when something was typed in.
+- A form saved by a user without `encryption/decrypt` leaves the stored value as it is, also when something was typed in. The
+  relations of an object relation list stay with it.
 - `exp:encryption:reencrypt` encrypts no more plain values of it, says how many there are, and ends with exit code 1. A
   new key still reaches the encrypted ones.
 - Once Encrypt is off, the values are decrypted and it can't be turned on again.

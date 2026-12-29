@@ -305,6 +305,33 @@ class expEncryptionContent
     }
 
     /**
+     * Whether an object attribute holds an encrypted value that the current user may not see (it reads as '').
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function isHidden( eZContentObjectAttribute $attribute )
+    {
+        $stored = $attribute->storedEnvelope( 'data_text' );
+        return $stored !== null && !self::maySee( $attribute, $stored );
+    }
+
+    /**
+     * data_text for work of the kernel that has to be done whoever is signed in; never for output.
+     *
+     * @param eZContentObjectAttribute $attribute
+     * @return string
+     * @since 6.0.15
+     */
+    public static function textForKernel( eZContentObjectAttribute $attribute )
+    {
+        return (string)expEncryptionAccess::asSystem( function () use ( $attribute ) {
+            return $attribute->attribute( 'data_text' );
+        } );
+    }
+
+    /**
      * The sort key of an encrypted value (eZDataType::encryptionSortKey()'s default): the blind index in search mode
      * blind, else ''.
      *

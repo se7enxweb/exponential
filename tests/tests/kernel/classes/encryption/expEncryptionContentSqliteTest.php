@@ -35,6 +35,10 @@
  *  EC-16 - A class attribute of such a datatype that had Encrypt on before keeps it: the values stay readable, a form saved
  *          by a user who may not see them changes nothing, new values are encrypted, a new key reaches them, the command
  *          encrypts no plain value; turned off, it decrypts, and cannot be turned on again
+ *          The class edit view does not store a class that asks for Encrypt and says why; the command says how many plain
+ *          values it leaves alone and ends with exit code 1
+ *  EC-18 - An object relation list that a user may not see: a saved form keeps the relations of the version, also those of
+ *          another translation; with the right they follow the list
  *  EC-17 - A value still stored encrypted is not lost or decrypted by the way when Encrypt was turned off or the site took
  *          the datatype off its list
  *  EC-10 - rotateSiteKey(): a new active site key, the old one retired, every value encrypted again with the new key
@@ -100,7 +104,9 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
                          'ezuser', 'ezuser_setting', 'ezuservisit', 'ezbasket', 'ezcontent_language', 'ezcontentobject', 'ezcontentobject_tree', 'ezcontentclass', 'ezcontentclass_name', 'ezuser_role', 'ezrole',
                          'ezpolicy', 'ezpolicy_limitation', 'ezpolicy_limitation_value', 'ezuser_accountkey',
                          // the links of an XML text, the files of an image
-                         'ezurl', 'ezurl_object_link', 'ezimagefile', 'ezcontentobject_name' );
+                         'ezurl', 'ezurl_object_link', 'ezimagefile', 'ezcontentobject_name',
+                         // the relations of an object relation list
+                         'ezcontentobject_link', 'ezcontentobject_version' );
         $this->assertTrue( expKernelTableSchema::install( $tables, $this->db, $schema, $messages ), implode( '; ', $messages ) );
         $this->db->query( "INSERT INTO ezcontent_language ( id, locale, name, disabled ) VALUES ( 2, 'eng-GB', 'English (United Kingdom)', 0 )" );
         // the languages of this database, set as fetchList() sets them but without writing the language cache file:
@@ -735,6 +741,143 @@ class expEncryptionContentSqliteTest extends PHPUnit\Framework\TestCase
         $attribute->setAttribute( 'data_text', $empty );
         $attribute->storeData();
         $this->assertStringStartsWith( '$expenc$', $this->row( $id )['data_text'], 'a new value of who may see it' );
+    }
+
+    /** EC-15: kernel/class/edit, the part that reads the posted attributes */
+    public function testTheClassEditDoesNotStoreAClassThatAsksForEncrypt()
+    {
+        $classAttribute = $this->unsuitedClassAttribute( 'ezmatrix', false );
+        $view = ( new ReflectionClass( 'Exponential\View\Kernel\ContentClass\Edit' ) )->newInstanceWithoutConstructor();
+        $method = new ReflectionMethod( $view, 'fetchAttributeInput' );
+        $http = eZHTTPTool::instance();
+        $has = true;
+        $attributes = array( $classAttribute );
+        foreach ( array( false, true ) as $asks )
+        {
+            $attribute = $dataType = $key = null;
+            $datatypeValidation = array();
+            $validation = array( 'processed' => false, 'attributes' => array() );
+            $canStore = true;
+            try
+            {
+                $http->setPostVariable( 'ContentAttribute_exp_encrypt_exists', array( 505 => 1 ) );
+                if ( $asks )
+                    $http->setPostVariable( 'ContentAttribute_exp_encrypt_checked', array( 505 => 505 ) );
+                $method->invokeArgs( $view, array( &$has, &$attributes, &$attribute, &$dataType, &$http, &$datatypeValidation, &$key, &$validation, &$canStore ) );
+            }
+            finally
+            {
+                unset( $_POST['ContentAttribute_exp_encrypt_exists'], $_POST['ContentAttribute_exp_encrypt_checked'] );
+            }
+            $this->assertSame( !$asks, $canStore );
+            $this->assertSame( $asks, $validation['processed'] );
+            $this->assertCount( $asks ? 1 : 0, $validation['attributes'] );
+        }
+        $this->assertSame( array( 'unsuited', 505 ), array( $validation['attributes'][0]['identifier'], (int)$validation['attributes'][0]['id'] ) );
+        $this->assertStringContainsString( 'cannot be encrypted', $validation['attributes'][0]['reason']['text'] );
+        $this->assertFalse( expEncryptionAttributeSettings::forClassAttribute( 505, 1 )['enabled'] );
+    }
+
+    /** EC-16: exp:encryption:reencrypt */
+    public function testTheCommandSaysWhatItLeavesAlone()
+    {
+        $this->unsuitedClassAttribute( 'ezmatrix', false );
+        $this->attribute( self::unsuitedValues()['ezmatrix'][1], 1006, 1, 505, 'ezmatrix' );
+        $command = new class() extends \Exponential\Command\Kernel\Expencryption {
+            public $lines = array( 'output' => array(), 'error' => array() );
+            public $codes = array();
+            public function __construct() {}
+            public function output( $text = false, $addEOL = true ) { $this->lines['output'][] = $text; }
+            public function error( $text = false, $addEOL = true ) { $this->lines['error'][] = $text; }
+            public function shutdown( $exitCode = false, $exitText = false ) { $this->codes[] = $exitCode; }
+            public function rewrite( $id ) { return $this->reencrypt( array( 'class-attribute' => $id, 'apply' => true ) ); }
+        };
+        $this->assertSame( 0, $command->rewrite( self::CLASS_ATTRIBUTE ) );
+        $this->assertSame( array(), $command->lines['error'] );
+        $this->settingsRow( 0, true );
+        $this->assertSame( 1, $command->rewrite( 505 ) );
+        $this->assertSame( array( 0, 1 ), $command->codes );
+        $this->assertCount( 1, $command->lines['error'] );
+        $this->assertStringStartsWith( '1 plain values are not encrypted: the datatype of class attribute 505 ', $command->lines['error'][0] );
+    }
+
+    /** The relations of a version of the object 1006 through the class attribute 505 */
+    private function relations()
+    {
+        $rows = $this->db->arrayQuery( 'SELECT to_contentobject_id FROM ezcontentobject_link WHERE from_contentobject_id = 1006 AND from_contentobject_version = 1
+                                        AND contentclassattribute_id = 505 ORDER BY to_contentobject_id' );
+        return array_map( 'intval', array_column( $rows, 'to_contentobject_id' ) );
+    }
+
+    private function relationList( $ids )
+    {
+        $items = '';
+        foreach ( $ids as $n => $id )
+            $items .= '<relation-item priority="' . ( $n + 1 ) . '" contentobject-id="' . $id . '" contentobject-version="1" is-modified="0"/>';
+        return '<?xml version="1.0" encoding="utf-8"?>' . "\n<related-objects><relation-list>$items</relation-list></related-objects>\n";
+    }
+
+    /** An object 1006 with an encrypted relation list to the given objects, and their relations */
+    private function relationListAttribute( $ids )
+    {
+        $this->unsuitedClassAttribute( 'ezobjectrelationlist', true );
+        $this->db->query( "INSERT INTO ezcontentclass ( id, version, identifier, serialized_name_list, is_container ) VALUES ( 90, 0, 'note', 'a:1:{s:6:\"eng-GB\";s:4:\"Note\";}', 0 )" );
+        foreach ( array( 1006, 4711, 4712, 4713 ) as $id )
+        {
+            $this->db->query( "INSERT INTO ezcontentobject ( id, current_version, contentclass_id, section_id, owner_id, status, name, language_mask, initial_language_id ) VALUES ( $id, 1, 90, 1, 14, 1, 'x', 2, 2 )" );
+            $this->db->query( "INSERT INTO ezcontentobject_name ( contentobject_id, content_version, content_translation, real_translation, language_id, name ) VALUES ( $id, 1, 'eng-GB', 'eng-GB', 2, 'x' )" );
+            $this->db->query( "INSERT INTO ezcontentobject_version ( id, contentobject_id, version, status, creator_id, initial_language_id, language_mask ) VALUES ( $id, $id, 1, 1, 14, 2, 2 )" );
+        }
+        $attribute = $this->attribute( $this->relationList( $ids ), 1006, 1, 505, 'ezobjectrelationlist' );
+        foreach ( $ids as $id )
+            eZContentObject::fetch( 1006 )->addContentObjectRelation( $id, 1, 505, eZContentObject::RELATION_ATTRIBUTE );
+        $this->assertSame( $ids, $this->relations() );
+        $this->newRequest();
+        return $attribute->attribute( 'id' );
+    }
+
+    /** EC-18 */
+    public function testRelationsOfAListThatCannotBeSeenStay()
+    {
+        $id = $this->relationListAttribute( array( 4711, 4712 ) );
+        $stored = $this->row( $id )['data_text'];
+        $this->allowed = false;
+        foreach ( array( array(), array( 4713 ) ) as $posted )
+        {
+            $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+            $content = $attribute->content();
+            $this->assertSame( array(), $content['relation_list'], 'the form shows no relation' );
+            foreach ( $posted as $objectID )
+                $content['relation_list'][] = $attribute->dataType()->appendObject( $objectID, 1, $attribute );
+            $attribute->setContent( $content );
+            $attribute->store();
+            $this->assertSame( array( 4711, 4712 ), $this->relations(), 'the relations of the version stay' );
+            $this->assertSame( $stored, $this->row( $id )['data_text'] );
+        }
+
+        $this->newRequest();
+        $this->allowed = true;
+        $attribute = eZContentObjectAttribute::fetch( $id, 1 );
+        $content = $attribute->content();
+        $this->assertCount( 2, $content['relation_list'] );
+        array_shift( $content['relation_list'] );
+        $content['relation_list'][] = $attribute->dataType()->appendObject( 4713, 2, $attribute );
+        $attribute->setContent( $content );
+        $attribute->store();
+        $this->assertSame( array( 4712, 4713 ), $this->relations(), 'with the right they follow the list' );
+    }
+
+    /** EC-18: a translation from before Encrypt was turned on, next to an encrypted one */
+    public function testRelationsOfAnotherTranslationThatCannotBeSeenStay()
+    {
+        $id = $this->relationListAttribute( array( 4711 ) );
+        $this->db->query( "INSERT INTO ezcontentobject_attribute ( id, contentobject_id, version, language_code, language_id, contentclassattribute_id, data_type_string, data_text, sort_key_string, sort_key_int, attribute_original_id )
+                           VALUES ( " . ( $id + 1 ) . ", 1006, 1, 'ger-DE', 4, 505, 'ezobjectrelationlist', '" . $this->db->escapeString( $this->relationList( array( 4712 ) ) ) . "', '', 0, 0 )" );
+        $this->allowed = false;
+        $attribute = eZContentObjectAttribute::fetch( $id + 1, 1 );
+        $this->assertCount( 1, $attribute->content()['relation_list'], 'this one can be seen' );
+        $attribute->store();
+        $this->assertSame( array( 4711, 4712 ), $this->relations() );
     }
 
     /** EC-05 */

@@ -478,6 +478,11 @@ class eZObjectRelationListType extends eZDataType
 
     function storeObjectAttribute( $contentObjectAttribute )
     {
+        // A user who may not see an encrypted list changes nothing: the stored list stays (expEncryptionContent), and so do
+        // the relations of the version that belong to it
+        if ( class_exists( 'expEncryptionContent' ) && expEncryptionContent::isHidden( $contentObjectAttribute ) )
+            return true;
+
         $content = $contentObjectAttribute->content();
         if ( isset( $content['new_object'] ) )
         {
@@ -524,8 +529,7 @@ class eZObjectRelationListType extends eZDataType
                         if ( $attributeTranslation->LanguageCode === $languageCode )
                             continue;
 
-                        $relationList = $attributeTranslation->value();
-                        foreach ( self::relationItems( $relationList ) as $relationItem ) {
+                        foreach ( $this->storedRelationItems( $attributeTranslation ) as $relationItem ) {
                             $existingRelations[] = $relationItem['contentobject_id'];
                         }
                     }
@@ -537,8 +541,7 @@ class eZObjectRelationListType extends eZDataType
                     if ( $attributeTranslation->LanguageCode === $languageCode )
                         continue;
 
-                    $relationList = $attributeTranslation->value();
-                    foreach ( self::relationItems( $relationList ) as $relationItem ) {
+                    foreach ( $this->storedRelationItems( $attributeTranslation ) as $relationItem ) {
                         $existingRelations[] = $relationItem['contentobject_id'];
                     }
                 }
@@ -1498,6 +1501,20 @@ class eZObjectRelationListType extends eZDataType
                 return true;
         }
         return false;
+    }
+
+    /**
+     * The relation items of another translation, for the relations it has: also of an encrypted list that the current user
+     * may not see.
+     *
+     * @param eZContentObjectAttribute $contentObjectAttribute
+     * @return array
+     */
+    private function storedRelationItems( $contentObjectAttribute )
+    {
+        if ( class_exists( 'expEncryptionContent' ) && expEncryptionContent::isHidden( $contentObjectAttribute ) )
+            return self::relationItems( $this->createObjectContentStructure( self::parseXML( expEncryptionContent::textForKernel( $contentObjectAttribute ) ) ) );
+        return self::relationItems( $contentObjectAttribute->value() );
     }
 
     /**

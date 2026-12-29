@@ -69,7 +69,7 @@ Der Klasseneditor zeigt bei den Datentypen der dritten und vierten Zeile an, das
 - Seine Werte bleiben verschlüsselt, und wer `encryption/decrypt` hat, liest und ändert sie wie bisher. Auch neue Werte
   werden verschlüsselt.
 - Speichert jemand ohne `encryption/decrypt` das Formular, bleibt der gespeicherte Wert, wie er ist, auch wenn etwas
-  eingegeben wurde.
+  eingegeben wurde. Die Relationen einer Objektrelationsliste bleiben mit ihm erhalten.
 - `exp:encryption:reencrypt` verschlüsselt keine weiteren Klartextwerte davon, nennt ihre Anzahl und endet mit dem
   Exit-Code 1. Ein neuer Schlüssel erreicht die verschlüsselten Werte weiterhin.
 - Ist Verschlüsseln einmal ausgeschaltet, werden die Werte entschlüsselt, und es lässt sich nicht wieder einschalten.
