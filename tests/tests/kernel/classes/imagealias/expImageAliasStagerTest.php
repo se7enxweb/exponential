@@ -568,11 +568,12 @@ class expImageAliasStagerTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'missing', expImageAliasStager::validate( $local, $request( 'missing' ), 1048576 )[0] );
         $big = $request( 'big' );
         $this->assertSame( 'too-large', $big['error'] );
-        // Down: a port nobody listens on answers at once
+        // Down: a port nobody listens on answers at once; Windows tries a refused connection again before it says so
+        $limit = DIRECTORY_SEPARATOR === '\\' ? 8.0 : 1.0;
         $started = microtime( true );
-        $down = expImageAliasStager::request( 'GET', 'http://127.0.0.1:1/' . $local, array(), 1.0, 1048576 );
+        $down = expImageAliasStager::request( 'GET', 'http://127.0.0.1:1/' . $local, array(), $limit, 1048576 );
         $this->assertSame( 'down', $down['error'] );
-        $this->assertLessThan( 1.5, microtime( true ) - $started );
+        $this->assertLessThan( $limit + 0.5, microtime( true ) - $started );
 
         // Through fetch(): stored with the right credential, nothing with the wrong one
         putenv( 'EXP_STG_TEST_WRONG=stageuser:wrong' );
