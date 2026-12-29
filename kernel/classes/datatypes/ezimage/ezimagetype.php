@@ -304,6 +304,16 @@ class eZImageType extends eZDataType implements expApiFormFieldState
     }
 
     /**
+     * The files of a removed translation go with it, unless something else names them.
+     *
+     * @see eZDataType::deleteStoredTranslation()
+     */
+    function deleteStoredTranslation( $contentObjectAttribute )
+    {
+        $this->deleteStoredObjectAttribute( $contentObjectAttribute, $contentObjectAttribute->attribute( 'version' ) );
+    }
+
+    /**
      * Validate the object attribute input in http. If there is validation failure, there failure message will be put into $contentObjectAttribute->ValidationError
      * @param $http: http object
      * @param $base:

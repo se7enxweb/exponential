@@ -1113,7 +1113,8 @@ class eZImageAliasHandler
         );
 
         // We only remove the image file if other eZImageFile of the same attribute use it (other versions)
-        if ( eZImageFile::isReferencedByOtherImageFiles( $aliasFile, $this->ContentObjectAttributeData['id'] ) )
+        if ( eZImageFile::isReferencedByOtherImageFiles( $aliasFile, $this->ContentObjectAttributeData['id'] ) ||
+             $this->isNamedByOtherTranslation( $aliasFile ) )
         {
             return;
         }
@@ -1575,6 +1576,29 @@ class eZImageAliasHandler
         foreach ( $this->aliasList( false ) as $aliasName => $alias )
         {
             if ( $aliasName !== 'original' && self::isTrashDirectory( $alias['dirpath'] ) )
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * Whether the image XML of another attribute of this object (a translation, another field) names $filepath. Their
+     * rows in ezimagefile say the same, but content of earlier releases can miss them.
+     *
+     * @param string $filepath
+     * @return bool
+     */
+    private function isNamedByOtherTranslation( $filepath )
+    {
+        $rows = eZPersistentObject::fetchObjectList(
+            eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
+            array( 'contentobject_id' => (int)$this->ContentObjectAttributeData['contentobject_id'],
+                   'data_type_string' => 'ezimage',
+                   'id' => array( '!=', (int)$this->ContentObjectAttributeData['id'] ) ), null, null, false );
+        $url = 'url="' . htmlspecialchars( $filepath, ENT_XML1 | ENT_COMPAT ) . '"';
+        foreach ( (array)$rows as $row )
+        {
+            if ( strpos( (string)$row['data_text'], $url ) !== false )
                 return true;
         }
         return false;

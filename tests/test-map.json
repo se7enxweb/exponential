@@ -186,6 +186,7 @@
       "tests/tests/lib/ezimage/expSvgSanitizerTest.php"
     ],
     "kernel/classes/datatypes/ezimage/ezimagetype.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZRemoveTranslationFilesTest.php",
       "tests/tests/kernel/datatypes/ezimage/eZImageTrashSharedFilesTest.php",
       "tests/tests/kernel/datatypes/ezimage/eZImageCopyOwnFilesTest.php",
       "tests/tests/kernel/datatypes/ezimage/expImageSvgTest.php",
@@ -193,6 +194,7 @@
       "tests/tests/lib/ezimage/expImageFocalPointTest.php"
     ],
     "kernel/classes/datatypes/ezimage/ezimagealiashandler.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZRemoveTranslationFilesTest.php",
       "tests/tests/kernel/datatypes/ezimage/eZImageTrashSharedFilesTest.php",
       "tests/tests/kernel/datatypes/ezimage/eZImageCopyOwnFilesTest.php",
       "tests/tests/kernel/datatypes/ezimage/expImageSvgTest.php",
@@ -203,6 +205,15 @@
       "tests/tests/kernel/classes/imagealias/expImageAliasQueueTest.php",
       "tests/tests/kernel/classes/imagealias/expImageAliasPagePlaceholderTest.php",
       "tests/tests/kernel/classes/imagealias/expImageAliasDrainerTest.php"
+    ],
+    "kernel/classes/ezcontentobject.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZRemoveTranslationFilesTest.php"
+    ],
+    "kernel/classes/datatypes/ezbinaryfile/ezbinaryfiletype.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZRemoveTranslationFilesTest.php"
+    ],
+    "kernel/classes/datatypes/ezmedia/ezmediatype.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZRemoveTranslationFilesTest.php"
     ],
     "kernel/classes/datatypes/ezimage/ezimagefile.php": [
       "tests/tests/kernel/datatypes/ezimage/eZImageTrashSharedFilesTest.php",
@@ -3848,6 +3859,7 @@
       "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ],
     "kernel/classes/ezdatatype.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZRemoveTranslationFilesTest.php",
       "tests/tests/kernel/classes/encryption/expEncryptionContentSqliteTest.php"
     ],
     "kernel/classes/ezcontentclassattribute.php": [
