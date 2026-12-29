@@ -5044,7 +5044,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-ca80ea5adc00bb686057aaa8977119c5  doc/changelogs/6.0/6.0.15.md
+1ca5a0451e0c8951244cdddfbae12266  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30587,7 +30587,7 @@ c3ff052eca276df0e552ecf9a302e364  kernel/classes/ezcontentbrowsebookmarkfolder.p
 440bbf4f67b6e0f233e44a920f631ee4  kernel/classes/ezcontentbrowserecent.php
 072f124cc4dc728959f2aba52d2a4e6c  kernel/classes/ezcontentcache.php
 6d7739196f6273d0fe78fd5fbcd1887a  kernel/classes/ezcontentcachemanager.php
-b13f45770181d403795a85dd202252a8  kernel/classes/ezcontentclass.php
+cf2d531e5f1ad53ae2dbe05fde7ba25b  kernel/classes/ezcontentclass.php
 e87726d280eea63816a137f982920a07  kernel/classes/ezcontentclassattribute.php
 1104433f7ae6125061fbd743617a75dd  kernel/classes/ezcontentclassclassgroup.php
 3c8136e7ba3042b764de1566cf27dee6  kernel/classes/ezcontentclassedithandler.php
@@ -30680,7 +30680,7 @@ b9e9539994357e5af600405fdb5a31be  kernel/classes/ezsearch.php
 82dd28d12149bc6f63f1b3e8ec0646c6  kernel/classes/eztipafriendrequest.php
 120a03de89dc752c77d4630045b72269  kernel/classes/eztrigger.php
 fb6c48137c77492dedffbaf33e707dac  kernel/classes/ezurlaliasfilter.php
-3f3251bbcf7d10bd87ff0d8a44b0812f  kernel/classes/ezurlaliasml.php
+25327316677c4dd8657020edbf16930e  kernel/classes/ezurlaliasml.php
 3a9f811f8c409d56326c617875cbbcdc  kernel/classes/ezurlaliasquery.php
 984b95dfc703573a2ccf3f880b7f458a  kernel/classes/ezurlwildcard.php
 a863399cf55c95225c40cf725a69d604  kernel/classes/ezuserdiscountrule.php
@@ -30916,7 +30916,7 @@ e4e82736a118c20f571b83c6d76c0b94  kernel/classes/migration/expmigrationcontext.p
 ffd69eefaac6ecbd2b254c6c152797ea  kernel/classes/migration/expmigrationdefinition.php
 6b9f08d72be1c2f9eace3ab375287ca6  kernel/classes/migration/expmigrationdeploynotifier.php
 1edc49caa74d62889b65c0bf09c5aa88  kernel/classes/migration/expmigrationdeployrecord.php
-18cd8bc1ea58a633a7c015ac8a6b290e  kernel/classes/migration/expmigrationdiff.php
+fbc167500d58c7fcc427f321417e5106  kernel/classes/migration/expmigrationdiff.php
 8304cd6c0268e039bc0351fa3758ec6b  kernel/classes/migration/expmigrationeditor.php
 3a03a898c5615ccdbde71aeebf4af19f  kernel/classes/migration/expmigrationfiles.php
 63ff27926605b8383e711014915ce899  kernel/classes/migration/expmigrationgenerator.php
@@ -32588,7 +32588,7 @@ e8b7dc36bcb54bcc32a3e483c4e1ecdc  kernel/setup/steps/ezstep_database_choice.php
 b8dc42a702c3dba1f852d8706fa5ae14  kernel/setup/steps/ezstep_database_init.php
 1eb7cf0835903b23ffeeda25b7e8bf6a  kernel/setup/steps/ezstep_email_settings.php
 d252c1fdbb70b34ee56f05351fb1ad10  kernel/setup/steps/ezstep_final.php
-b5ea9ab1afbd14e05314980ca4b9cf37  kernel/setup/steps/ezstep_installer.php
+5bcb0262a845533a0a314bc8b56ac937  kernel/setup/steps/ezstep_installer.php
 354ef133bd7fb328e3e815febc5e6530  kernel/setup/steps/ezstep_language_options.php
 0b0e15cf920388c3361a4778b61018b5  kernel/setup/steps/ezstep_package_language_options.php
 15a86df69632da17559f29833414bdfc  kernel/setup/steps/ezstep_registration.php
@@ -32830,7 +32830,7 @@ f23bc6203fe8986719ddb0ba848d9cb6  lib/ezdb/classes/ezmysqlcharset.php
 8006c69c6c177b75117d239a3e7aa4a7  lib/ezdb/classes/ezmysqlidb.php
 1294af6ed556779b6624f3decf5476d4  lib/ezdb/classes/eznulldb.php
 633a2840304e459067abb6287ade1f7c  lib/ezdb/classes/ezpostgresqldb.php
-58da43be9982097d9e9ab28527f0a478  lib/ezdb/classes/ezsqlite3db.php
+f9f1dbf21c70e06c69559976526eebc2  lib/ezdb/classes/ezsqlite3db.php
 8de2833250fe99e27233516b9af41c27  lib/ezdbschema/classes/expclickhouseschema.php
 a1148e1a871658c38a4db6cf518b76e8  lib/ezdbschema/classes/expmonetdbschema.php
 34291b0bee3a8c4b8c6e56ccfe98cdd1  lib/ezdbschema/classes/expmongoschema.php
@@ -32839,7 +32839,7 @@ def9593c25997ce85b9c0340b343f14f  lib/ezdbschema/classes/ezdbschemachecker.php
 0c1f993e74e6303a470564c81007e2bd  lib/ezdbschema/classes/ezdbschemainterface.php
 431c44fadd89d4faf8d94951ba9f7dc4  lib/ezdbschema/classes/ezlintschema.php
 e7a94ecfdac0f1710582b880182e4cac  lib/ezdbschema/classes/ezmysqlschema.php
-f73025748bca86481174429f861521b0  lib/ezdbschema/classes/ezpgsqlschema.php
+fd9f70095c63f094163ab454d39635b0  lib/ezdbschema/classes/ezpgsqlschema.php
 a19adc3c2e169f64cd9351e39584b017  lib/ezdbschema/classes/ezsqliteschema.php
 d7126b3acb82bb59c2a37e362deb2e6d  lib/ezdiff/classes/ezdiff.php
 b4ee49ddeef44648695d632cf71f4deb  lib/ezdiff/classes/ezdiffcontainerobject.php
@@ -35053,7 +35053,7 @@ bbf7725461035c86849d38862a196496  support/ezlupdate-qt4.5/shared/translatortools
 170293340b33ba77e4af142122bbe16a  support/ezlupdate-qt4.5/shared/ui.cpp
 9c207840404b174293f1845568e88b5b  support/ezlupdate-qt4.5/shared/xliff.cpp
 19153bd5a6ddfda719b168850835c20c  sw.js
-c4f7cef541445ce48194d36532f7d356  templates/classcreatelist.ctpl
+f461e2bca1241b54738e550af59d651e  templates/classcreatelist.ctpl
 5b4b301a1e393f6412807579526ffd9e  templates/classlistfrompolicy.ctpl
 25e70e1788eace5f8699ebb1e3e3fb1d  tests/benchmark/baseline.json
 6715ff79e71a6fe7eae9b6b0ce9d5984  tests/bin/bootsmoke.php
@@ -35683,7 +35683,7 @@ dc002642b45fc0912014492b4aced525  tests/tests/kernel/classes/eZContentCacheEvent
 47792ce4dd5ab0c92f29870e72456d36  tests/tests/kernel/classes/eZContentClassAttributeSQLiteIDsTest.php
 f335bfe75bd11a596bbee2a34429e099  tests/tests/kernel/classes/eZContentClassAttributeTest.php
 62022e5f4e0a88d377fc6d2127d16b26  tests/tests/kernel/classes/eZContentClassEditMoveAttributeTest.php
-283799af22d74fa81e9d8ae07c089ca3  tests/tests/kernel/classes/eZContentClassFetchAllClassesTest.php
+b7215bd7aa8c6200fa47ee8473e7f547  tests/tests/kernel/classes/eZContentClassFetchAllClassesTest.php
 53d35ec53ea695c37b4968034d184f3c  tests/tests/kernel/classes/eZContentClassTest.php
 9b131eac760343c01c5d5a8b4673d25b  tests/tests/kernel/classes/eZContentFunctionCollectionTest.php
 0a963bede6fc71013ca7e8bfa60c5d41  tests/tests/kernel/classes/eZContentFunctionsTest.php
@@ -35770,7 +35770,7 @@ bc6cc18f1a9775c287d8d449608fc51b  tests/tests/kernel/classes/eZSiteDataTest.php
 a4e59ee47ba483123440b02e2a1af1e2  tests/tests/kernel/classes/eZSiteLogReadersTest.php
 d31935313e57da7e931f4ecea1a9c743  tests/tests/kernel/classes/eZSubtreeNotificationRuleTest.php
 e6822d3932819febb4edd41595059a71  tests/tests/kernel/classes/eZSubtreeRemovalPermissionTest.php
-eca6edc760f31f51022e9bcc90b17763  tests/tests/kernel/classes/eZURLAliasMLTest.php
+7f48dae97254cc1f04eabea7a69af8d5  tests/tests/kernel/classes/eZURLAliasMLTest.php
 07e4d742b9a39fc8ca9703c00b24e325  tests/tests/kernel/classes/eZURLExactPickTest.php
 f7f737175be3fed24a98d9ee43b0fcc9  tests/tests/kernel/classes/eZURLTest.php
 f02aa436f2f5221484cacb5dbd40821d  tests/tests/kernel/classes/eZURLWildcardTest.php
@@ -37041,6 +37041,7 @@ ead60e78c1e2820bc8a3eba00ce5fc70  tests/tests/lib/ezdb/eZSQLite3JoinedUpdateTest
 65b5e2d39b6026eee946e3368aa11b67  tests/tests/lib/ezdb/eZSQLite3LocksAndCommitTest.php
 e7c428ffa18e115fd9afa3ac417d175c  tests/tests/lib/ezdb/eZSQLite3MirrorTest.php
 58ec40b2bde041b651214ecf88f94fd5  tests/tests/lib/ezdb/eZSQLite3ModFunctionTest.php
+3ea722885aafcca5d17ff247e1b41765  tests/tests/lib/ezdb/eZSQLite3OwnLockTest.php
 4fa559a034caccc32eb71ed6c1b64e78  tests/tests/lib/ezdb/eZSQLite3SerialIDTest.php
 93485baf21fa525ff5ac425c1ab7170d  tests/tests/lib/ezdb/eZSQLite3ShippedSchemaTest.php
 2492b7c27b4784ae78428d51f88fabf8  tests/tests/lib/ezdb/eZSQLite3TransactionWaitTest.php
@@ -37125,7 +37126,7 @@ ca35100b2f790091e5a176ef768a01b1  tests/tests/lib/ezdbschema/eZDbSchemaGeneratio
 ee224aafb1dfe0a05eea085f3dbedd29  tests/tests/lib/ezdbschema/expGeneratedSchemaFilesTest.php
 bf56cd696b1c3561ffb9158f765ac630  tests/tests/lib/ezdbschema/expInsertSchemaDataOnlyTest.php
 0e7719cd7da7b3d844e7b6f24fed84a0  tests/tests/lib/ezdbschema/expPgsqlSchemaAddFieldTest.php
-2ee216107b96afff5ffab65921b0c324  tests/tests/lib/ezdbschema/expPgsqlSchemaDateTimeTypesTest.php
+ef24f94747208f0ac89c979c0359726a  tests/tests/lib/ezdbschema/expPgsqlSchemaDateTimeTypesTest.php
 02db3cba3cf5760c5d6ee332a2f00ac1  tests/tests/lib/ezdbschema/expPgsqlSchemaEngineOnlyTypesTest.php
 3e1d4f54db4770d41e67615b57d079f9  tests/tests/lib/ezdbschema/expSQLiteSchemaReaderTest.php
 e5529f72cb0fc966c3b8ace307c75a52  tests/tests/lib/ezdbschema/expSchemaFetchTableDataQuotingTest.php

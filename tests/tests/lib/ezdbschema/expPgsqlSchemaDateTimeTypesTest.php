@@ -67,6 +67,20 @@ class expPgsqlSchemaDateTimeTypesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'name', $s->insertColumnName( 'name' ), 'DT-05 plain name' );
     }
 
+    /** DT-06: a number PostgreSQL shows quoted or in parentheses, with its type; a copy of the database wrote DEFAULT ''0'' */
+    public function testNumberDefaultsAreReadWithoutTheirType()
+    {
+        $s = $this->schema();
+        $auto = false;
+        foreach ( array( "'0'::bigint" => '0', '0::bigint' => '0', "'-1'::integer" => '-1', '(0)::real' => '0', "'0.00'::numeric" => '0.00', '1' => '1',
+                         "'0'::character varying" => '0', "''::character varying" => '', '(0)::double precision' => '0' ) as $default => $value )
+            $this->assertSame( $value, $s->parseDefault( (string)$default, $auto ), "DT-06 $default" );
+        $this->assertNull( $s->parseDefault( null, $auto ) );
+        $this->assertFalse( $auto );
+        $s->parseDefault( "nextval(('ezbasket_id_seq'::text)::regclass)", $auto );
+        $this->assertSame( 1, $auto );
+    }
+
     public function testPostgresqlToStandard()
     {
         $s = $this->schema();

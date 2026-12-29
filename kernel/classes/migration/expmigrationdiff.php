@@ -760,9 +760,10 @@ class expMigrationDiff
      */
     public static function dumpEngine( $path )
     {
-        $head = (string)@file_get_contents( $path, false, null, 0, 4096 );
-        if ( strncmp( $head, "SQLite format 3\0", 16 ) === 0 )
+        // first, and not by reading it here: the path may name the database this process has open
+        if ( eZSQLite3DB::isDatabaseFile( $path ) )
             return 'sqlite';
+        $head = (string)@file_get_contents( $path, false, null, 0, 4096 );
         if ( stripos( $head, 'PostgreSQL database dump' ) !== false )
             return 'postgresql';
         if ( preg_match( '/MySQL dump|MariaDB dump|ENGINE=|`[a-z_]+`/i', $head ) )
