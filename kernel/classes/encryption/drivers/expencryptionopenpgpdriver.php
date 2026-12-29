@@ -125,7 +125,7 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
             throw new RuntimeException( 'expEncryptionOpenPGPDriver: no recipient' );
         $arguments[] = '--encrypt';
         $result = $this->gpg( $arguments, (string)$plain );
-        if ( $result['code'] !== 0 || strpos( $result['stdout'], '-----BEGIN PGP MESSAGE-----' ) === false )
+        if ( $result['code'] !== 0 || !self::isWholeArmor( $result['stdout'], 'MESSAGE' ) )
             throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg could not encrypt the message: ' . self::firstError( $result['stderr'] ) );
         return $result['stdout'];
     }
@@ -141,7 +141,7 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
                 $this->lastError = 'the key has no secret part';
                 return null;
             }
-            $result = $this->gpgWithPassphrase( array( '--decrypt' ), (string)$payload, $passphrase );
+            $result = $this->gpgWithPassphrase( array( '--status-fd', '2', '--decrypt' ), (string)$payload, $passphrase );
         }
         catch ( Throwable $e )
         {
@@ -151,6 +151,11 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         if ( $result['code'] !== 0 )
         {
             $this->lastError = 'gpg --decrypt exited with ' . $result['code'] . ': ' . self::firstError( $result['stderr'] );
+            return null;
+        }
+        if ( !self::isWholePlainText( $result ) )
+        {
+            $this->lastError = 'the output of gpg --decrypt is not complete (' . strlen( $result['stdout'] ) . ' bytes)';
             return null;
         }
         if ( (string)$aad === '' )
@@ -238,7 +243,7 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         }
         $public = $this->gpg( array( '--armor', '--export', $fingerprint ) );
         $secret = $this->gpgWithPassphrase( array( '--armor', '--export-secret-keys', $fingerprint ), '', $passphrase );
-        if ( $public['stdout'] === '' || $secret['stdout'] === '' )
+        if ( !self::isWholeArmor( $public['stdout'], 'PUBLIC KEY BLOCK' ) || !self::isWholeArmor( $secret['stdout'], 'PRIVATE KEY BLOCK' ) )
             throw new RuntimeException( 'expEncryptionOpenPGPDriver: the new key could not be exported' );
         $agentKeys = $this->agentKeyFiles( $fingerprint );
         $this->present[$fingerprint] = true;
@@ -273,7 +278,7 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
         $export = $this->gpg( array( '--armor', '--export', $m[1] ) );
         return new expEncryptionKey( array( 'id' => 'openpgp-' . strtolower( substr( $m[1], -16 ) ), 'driver' => self::NAME,
                                             'kind' => expEncryptionKey::KIND_PUBLIC, 'algorithm' => self::ALGORITHM, 'owner' => (string)$owner,
-                                            'public_key' => $export['stdout'] !== '' ? $export['stdout'] : (string)$armored,
+                                            'public_key' => self::isWholeArmor( $export['stdout'], 'PUBLIC KEY BLOCK' ) ? $export['stdout'] : (string)$armored,
                                             'fingerprint' => $m[1], 'created' => time() ) );
     }
 
@@ -422,7 +427,10 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
     protected function agentKeyFiles( $fingerprint )
     {
         $listed = $this->gpg( array( '--with-colons', '--with-keygrip', '--list-secret-keys', $fingerprint ) );
-        preg_match_all( '/^grp:+([0-9A-F]{40}):/m', $listed['stdout'], $m );
+        // gpg before 2.1, without --with-keygrip, never gets here: it does not know --pinentry-mode (gpgWithPassphrase())
+        // either and has made no key
+        if ( !preg_match_all( '/^grp:+([0-9A-F]{40}):/m', $listed['stdout'], $m ) )
+            throw new RuntimeException( 'expEncryptionOpenPGPDriver: gpg does not list the new key (exit ' . $listed['code'] . '): ' . self::firstError( $listed['stderr'] ) );
         $files = array();
         foreach ( array_unique( $m[1] ) as $grip )
         {
@@ -524,6 +532,35 @@ class expEncryptionOpenPGPDriver implements expEncryptionDriver
     public function lastError()
     {
         return $this->lastError;
+    }
+
+    /**
+     * Whether gpg --decrypt gave the whole text: never less than the length it reports, and an empty text only when it
+     * reports length 0. gpg leaves the length out for a message in parts (a long one); then the text cannot be empty.
+     *
+     * @param array $result of gpg with --status-fd 2
+     * @return bool
+     */
+    protected static function isWholePlainText( array $result )
+    {
+        if ( !preg_match( '/^\[GNUPG:\] PLAINTEXT_LENGTH ([0-9]+)/m', $result['stderr'], $m ) )
+            return $result['stdout'] !== '';
+        // text mode (74, 75): gpg may write other line ends than it counts
+        $binary = preg_match( '/^\[GNUPG:\] PLAINTEXT 62 /m', $result['stderr'] ) === 1;
+        return $binary ? strlen( $result['stdout'] ) >= (int)$m[1] : $result['stdout'] !== '' || (int)$m[1] === 0;
+    }
+
+    /**
+     * Whether a text is an armored block from its first to its last line.
+     *
+     * @param string $text
+     * @param string $what 'MESSAGE', 'PUBLIC KEY BLOCK' ...
+     * @return bool
+     */
+    protected static function isWholeArmor( $text, $what )
+    {
+        $begin = strpos( $text, "-----BEGIN PGP $what-----" );
+        return $begin !== false && strpos( $text, "-----END PGP $what-----", $begin ) !== false;
     }
 
     /**

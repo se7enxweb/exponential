@@ -44,6 +44,7 @@ class expDfsSQLiteClusterGateway extends ezpClusterGateway
         $file = self::databaseFile( $this->name, dirname( __DIR__, 2 ) );
         if ( $file === '' )
             throw new RuntimeException( "CLUSTER_STORAGE_DB names no SQLite database file" );
+        $this->refuseInTestRun( expTestRunDatabase::fileReason( 'sqlite', $file ) );
         $options = array(
             PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
             PDO::ATTR_STRINGIFY_FETCHES => true,

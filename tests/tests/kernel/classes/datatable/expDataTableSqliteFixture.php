@@ -73,7 +73,7 @@ trait expDataTableSqliteFixture
         eZDB::setInstance( $this->fixtureSite );
         expDTFixtureRow::$note = false;
         expDTFixtureRow::$connection = 't691m2';
-        $relative = 'var/datatable/t691-m2-' . getmypid() . '-' . substr( md5( static::class . $this->name() ), 0, 8 ) . '.sqlite';
+        $relative = 'var/datatable/test-t691-m2-' . getmypid() . '-' . substr( md5( static::class . $this->name() ), 0, 8 ) . '.sqlite';
         $this->fixtureFile = eZSys::rootDir() . '/' . $relative;
         expDataConnections::setConnections( array( 't691m2' => array( 'engine' => 'sqlite', 'database' => $relative ) ) );
         expKernelTableSchema::reset();

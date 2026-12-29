@@ -22,8 +22,18 @@
 #[\PHPUnit\Framework\Attributes\Group('ezdb')]
 class expDBDriverCloseAndForkTest extends PHPUnit\Framework\TestCase
 {
+    private $servers;
+
+    /** The server the clients name is handed over: port 1, where none is, and nothing here connects to it */
+    protected function setUp(): void
+    {
+        $this->servers = getenv( expTestRunDatabase::SERVERS );
+        putenv( expTestRunDatabase::SERVERS . '=127.0.0.1:1' );
+    }
+
     protected function tearDown(): void
     {
+        putenv( $this->servers === false ? expTestRunDatabase::SERVERS : expTestRunDatabase::SERVERS . "=$this->servers" );
         if ( class_exists( 'expMongoDB' ) )
         {
             $pid = new ReflectionProperty( 'expMongoDB', 'ClientsPid' );
@@ -51,7 +61,7 @@ class expDBDriverCloseAndForkTest extends PHPUnit\Framework\TestCase
             $this->markTestSkipped( 'ext-mongodb and mongodb/mongodb are needed' );
         $db = ( new ReflectionClass( 'expMongoDB' ) )->newInstanceWithoutConstructor();
         $db->Server = '127.0.0.1';
-        $db->Port = 27017;
+        $db->Port = 1;
         $db->User = '';
         $db->Password = '';
         $db->DB = $database;

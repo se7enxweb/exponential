@@ -596,6 +596,9 @@ class expClusterSetup
                                                                                        'user' => $plan['db']['User'], 'password' => $plan['db']['Password'], 'dbname' => $database ) );
         try
         {
+            $refused = expTestRunDatabase::uriReason( 'mongodb', $uri, $database );
+            if ( $refused !== null )
+                return $refused;
             $manager = new MongoDB\Driver\Manager( $uri, $options );
             if ( $prepare )
                 expDFSFileHandlerMongoDBBackend::createSchema( $manager, $database, $root . '/kernel/sql/mongodb/cluster_dfs_schema.json' );

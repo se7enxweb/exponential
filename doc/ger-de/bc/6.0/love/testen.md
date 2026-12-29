@@ -22,14 +22,52 @@ php vendor/bin/phpunit --group database tests/tests/kernel/content/eZAuditLocati
 Die Installation ist der Siteaccess aus `EXP_TEST_SITEACCESS`, sonst `DefaultAccess`. Tests schreiben nur in eine
 Datenbank, deren Name `test` als Wort enthält (`site_test`, nicht `latest`): Ist die Datenbank des Siteaccess keine
 solche, laufen sie auf einer Wegwerf-Datenbank `exp_test_*` (Kernel-Schema und saubere Daten), die am Ende gelöscht
-wird. Angelegt wird sie mit dem Konto aus `EXP_TEST_DB_USER`/`EXP_TEST_DB_PASSWORD` (Standard: die
-Datenbankeinstellungen des Siteaccess), das CREATE und DROP auf `exp\_test\_%` braucht. Wegwerf-Datenbanken entstehen
+wird. Angelegt wird sie auf dem Server aus `EXP_TEST_DB_HOST` (und `EXP_TEST_DB_PORT`) oder `EXP_TEST_DB_SOCKET` mit dem
+Konto aus `EXP_TEST_DB_USER`/`EXP_TEST_DB_PASSWORD`, das CREATE und DROP auf `exp\_test\_%` braucht. Wegwerf-Datenbanken entstehen
 auf MySQL oder MariaDB: Eine Site auf PostgreSQL oder SQLite setzt `EXP_TEST_DB_IMPLEMENTATION=ezmysqli` mit dem
 `EXP_TEST_DB_*`-Konto eines MySQL- oder MariaDB-Servers. `EXP_TEST_KEEP_DATABASES=1`
 behält sie und listet sie in `var/log/test-databases.log`. Ohne ein solches Konto werden die Tests übersprungen, und die
 Meldung nennt den Siteaccess, die Datenbank und den Grund. Die Testklassen auf `ezpDatabaseTestCase` bekommen immer eine
 eigene Wegwerf-Datenbank. `tests/runtests.php --db-per-test --dsn=…` leert nur eine Datenbank mit `test`, `tests` oder
 `testdb` als Wort des Namens (`testdb`, nicht `expdemolatest`).
+
+### Nur Datenbanken, die der Testlauf übergibt
+
+Ein Testlauf öffnet keine Datenbank, die er nicht übergeben hat, und auch kein Befehl, den ein Test startet: Ein Skript
+aus `bin/php` liest die Einstellungen der Installation und würde sonst auf der Live-Datenbank arbeiten.
+`tests/bootstrap.php` setzt `EXP_TEST_RUN`; der Kernel lehnt dann eine Verbindung ab, wenn nicht beides gilt
+(`expTestRunDatabase`):
+
+- **Der Lauf nennt den Server**, mit Host und Port oder mit dem Socket: `--dsn` von `tests/runtests.php`,
+  `EXP_TEST_DB_HOST` und `EXP_TEST_DB_PORT` oder `EXP_TEST_DB_SOCKET`, oder die Variable der Datenbank
+  (`EXP_TEST_MONGO_URI`, `EXP_TEST_SQLSERVER_HOST` ...). Ein Benutzer, ein Port oder `EXP_TEST_SITEACCESS` allein nennt
+  keinen. Die Adresse wird so verglichen, wie sie geschrieben ist: `localhost` (bei MySQL der Socket) ist nicht
+  `127.0.0.1`.
+- **Die Datenbank hat einen Testnamen**: `test`, `tests`, `testdb`, `exptest` oder `dfstest` als Wort darin. Bei Oracle
+  hat ihn der Benutzer. Die Live-Jobs verwenden einige andere Namen (`expTestDatabaseGuard::NAMES`). Sie gelten nicht auf
+  einem Server, den die Einstellungen der Installation nennen, und nicht auf dem lokalen MySQL-Standardserver, wo eine
+  Site installiert ist. Eine neue Testdatenbank bekommt einen Testnamen und keinen Eintrag dort.
+
+```sh
+EXP_TEST_DB_HOST=127.0.0.1 EXP_TEST_DB_USER=tester EXP_TEST_DB_PASSWORD=... \
+  php vendor/bin/phpunit --group database tests/tests/kernel/content/eZAuditLocationTest.php
+```
+
+Auch eine Verbindung, die zu einem zweiten Server führen kann, wird abgelehnt: `hostaddr` oder `service` von
+PostgreSQL, ein Failover-Partner von SQL Server, ein Datenquellenname (`DSN=`) von ODBC und die Variablen `PGHOSTADDR`,
+`PGSERVICE`, `TDSHOST` und `TDSPORT`, die die Client-Bibliotheken selbst lesen.
+
+Eine Datenbankdatei (SQLite, DuckDB) darf in `var/tmp` der Installation oder im Verzeichnis des Systems für temporäre
+Dateien liegen, sonst außerhalb der Installation mit einem Testnamen. Auch in `var/datatable`, wo externe
+Datenverbindungen ihre Dateien lesen, braucht sie einen Testnamen. Der Rest der Installation wird abgelehnt, ebenso
+eine Datei, die ihre Einstellungen nennen, auch in `var/tmp`. Die Einstellungen werden aus den Dateien in
+`settings/override`, `settings/siteaccess` und den Extensions gelesen; ein Name, den ein Programm berechnet, wird nicht
+gesehen. Legen Sie deshalb keine Datenbank einer Site in `var/tmp` ab.
+
+Ein Test, der einen Prozess mit einer eigenen Liste von Variablen startet, gibt sie durch
+`expTestChildEnvironment::with()`, das die des Testlaufs ergänzt (`expTestRunDatabaseChildTest` prüft es). Ein Prozess
+ohne sie sieht aus wie die Site selbst und öffnet deren Datenbank. Auch ein Programm, das kein PHP ist (`mysql`,
+`mongosh`), wird nicht geprüft.
 
 Um nur die Tests der Dateien auszuführen, die eine Änderung berührt hat (statt der ganzen Suite), siehe
 [nur die Tests einer Änderung ausführen](../../../funktionen/6.0/qualitaetspruefungen.md#nur-die-tests-einer-änderung-ausführen):

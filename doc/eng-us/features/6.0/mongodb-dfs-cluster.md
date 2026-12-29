@@ -158,7 +158,7 @@ EXP_TEST_DFS_MONGODB_URI=mongodb://127.0.0.1:27711 php vendor/bin/phpunit \
   tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSMongoDBBackendIntegrationTest.php
 ```
 
-The integration test makes a database of its own (`dfsparity_<pid>_<random>`) and drops it after the last test. The
+The integration test makes a database of its own (`exp_test_dfs_<pid>_<random>`) and drops it after the last test. The
 parity checks are the ones the other backends pass, among them **four processes generating one cache file at the same
 moment** (one generates, three wait, nobody fails). The check of a lock held by another connection is skipped by
 design: MongoDB has no lock a client holds between two operations outside a transaction, so there is nothing for a

@@ -99,7 +99,7 @@ class expPersistentObjectOnConnectionTest extends PHPUnit\Framework\TestCase
         $this->site->query( "INSERT INTO t691_site ( name ) VALUES ( 'on the site' )" );
         eZDB::setInstance( $this->site );
 
-        $relative = 'var/datatable/t691-po-' . getmypid() . '.sqlite';
+        $relative = 'var/datatable/test-t691-po-' . getmypid() . '.sqlite';
         $this->file = eZSys::rootDir() . '/' . $relative;
         expPOConnectionTestNote::$connection = 't691test';
         expDataConnections::setConnections( array( 't691test' => array( 'engine' => 'sqlite', 'database' => $relative ) ) );
@@ -220,7 +220,7 @@ class expPersistentObjectOnConnectionTest extends PHPUnit\Framework\TestCase
     /** PC-05 */
     public function testTheConnectionInUseIsResetAfterAFailure()
     {
-        expDataConnections::setConnections( array( 't691test' => array( 'engine' => 'sqlite', 'database' => 'var/datatable/t691-po-' . getmypid() . '.sqlite' ),
+        expDataConnections::setConnections( array( 't691test' => array( 'engine' => 'sqlite', 'database' => 'var/datatable/test-t691-po-' . getmypid() . '.sqlite' ),
                                                     'broken' => array( 'engine' => 'nosuch' ) ) );
         expPOConnectionTestNote::$connection = 'broken';
         try

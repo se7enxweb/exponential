@@ -50,7 +50,7 @@ $type = isset( $types[$suffix] ) ? $types[$suffix] : 'application/octet-stream';
 $html = "<!DOCTYPE html>\n<html><head><title>Error</title></head><body><h1>Something went wrong</h1></body></html>\n";
 
 $real = $root !== '' && preg_match( '#^var/([^/]+/)?storage/#', $file ) && strpos( $file, '..' ) === false ? realpath( $root . '/' . $file ) : false;
-$readable = $real !== false && is_file( $real ) && strpos( $real, realpath( $root ) . '/' ) === 0;
+$readable = $real !== false && is_file( $real ) && strpos( $real, realpath( $root ) . DIRECTORY_SEPARATOR ) === 0;
 
 function stagingSourceFile( $real, $readable, $type )
 {

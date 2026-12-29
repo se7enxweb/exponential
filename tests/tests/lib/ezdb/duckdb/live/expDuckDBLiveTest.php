@@ -310,7 +310,7 @@ class expDuckDBLiveTest extends PHPUnit\Framework\TestCase
         $dir = eZSys::rootDir() . '/var/datatable';
         if ( !is_dir( $dir ) )
             mkdir( $dir, 0775, true );
-        $file = 'var/datatable/exp-duckdb-live-' . bin2hex( random_bytes( 4 ) ) . '.duckdb';
+        $file = 'var/datatable/test-exp-duckdb-live-' . bin2hex( random_bytes( 4 ) ) . '.duckdb';
         $engines = expDataConnections::engines();
         $this->assertTrue( $engines['duckdb']['available'], $engines['duckdb']['why'] );
         $descriptor = array( 'identifier' => 'duckdb_live', 'engine' => 'duckdb', 'database' => $file );

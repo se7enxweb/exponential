@@ -6,7 +6,7 @@
  * and the use of the name index.
  *
  * Needs a server: EXP_TEST_DFS_MONGODB_URI=mongodb://[<user>:<password>@]<host>[:<port>][/?authSource=admin], an
- * account that may create and drop databases. The class makes the database dfsparity_<pid>_<random> with
+ * account that may create and drop databases. The class makes the database exp_test_dfs_<pid>_<random> with
  * kernel/sql/mongodb/cluster_dfs_schema.json and drops it after the last test. Skipped without the URI or without
  * the PHP extension mongodb.
  *   docker run -d --rm --name dfs-mongo -p 127.0.0.1:27711:27017 mongo:8.0
@@ -58,7 +58,7 @@ class expDFSMongoDBBackendIntegrationTest extends ezpTestCase
         if ( !preg_match( '#^mongodb(\+srv)?://#', $uri ) )
             return 'EXP_TEST_DFS_MONGODB_URI is not a mongodb:// connection string';
         self::$uri = $uri;
-        self::$database = 'dfsparity_' . getmypid() . '_' . bin2hex( random_bytes( 3 ) );
+        self::$database = 'exp_test_dfs_' . getmypid() . '_' . bin2hex( random_bytes( 3 ) );
         try
         {
             self::$raw = new MongoDB\Driver\Manager( $uri, array( 'serverSelectionTimeoutMS' => 5000 ) );
@@ -74,7 +74,7 @@ class expDFSMongoDBBackendIntegrationTest extends ezpTestCase
 
     protected static function engineTearDown()
     {
-        if ( self::$raw && self::$database !== null && strpos( self::$database, 'dfsparity_' ) === 0 )
+        if ( self::$raw && self::$database !== null && strpos( self::$database, 'exp_test_dfs_' ) === 0 )
         {
             try
             {

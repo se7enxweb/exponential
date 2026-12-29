@@ -16,6 +16,7 @@ class ezpDfsMySQLiClusterGateway extends ezpClusterGateway
 
     public function connect()
     {
+        $this->refuseInTestRun( expTestRunDatabase::serverReason( 'mysql', $this->host, $this->port, '', $this->name ) );
         if ( !$this->db = mysqli_connect( $this->host, $this->user, $this->password, $this->name, $this->port ) )
             throw new RuntimeException( "Failed connecting to the MySQL database " .
                 "(error #". mysqli_errno( $this->db ).": " . mysqli_error( $this->db ) );

@@ -62,6 +62,8 @@ class expAccessImportLiveTest extends PHPUnit\Framework\TestCase
         }
         catch ( RuntimeException $e )
         {
+            // a file the test run may not open is a mistake of the run, not a missing reader
+            $this->assertStringNotContainsString( expTestRunDatabase::VARIABLE . ' is set', $e->getMessage() );
             $this->markTestSkipped( $e->getMessage() );
         }
     }

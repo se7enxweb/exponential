@@ -42,7 +42,7 @@ class expModuleTableWizardTest extends PHPUnit\Framework\TestCase
 
     protected function setUp(): void
     {
-        expDataConnections::setConnections( array( 'archive' => array( 'engine' => 'sqlite', 'database' => 'var/datatable/t691-wizard-' . getmypid() . '.sqlite' ) ) );
+        expDataConnections::setConnections( array( 'archive' => array( 'engine' => 'sqlite', 'database' => 'var/datatable/test-t691-wizard-' . getmypid() . '.sqlite' ) ) );
     }
 
     protected function tearDown(): void
@@ -53,7 +53,7 @@ class expModuleTableWizardTest extends PHPUnit\Framework\TestCase
         foreach ( $this->remove as $dir )
             if ( is_dir( $dir ) )
                 eZDir::recursiveDelete( $dir );
-        $file = expDataTableTestLoader::root() . '/var/datatable/t691-wizard-' . getmypid() . '.sqlite';
+        $file = expDataTableTestLoader::root() . '/var/datatable/test-t691-wizard-' . getmypid() . '.sqlite';
         if ( is_file( $file ) )
             unlink( $file );
     }

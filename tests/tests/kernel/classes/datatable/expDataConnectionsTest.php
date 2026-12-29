@@ -56,7 +56,7 @@ class expDataConnectionsTest extends PHPUnit\Framework\TestCase
     /** @return string a SQLite file of the test, relative to the installation */
     private function sqliteFile()
     {
-        $relative = 'var/datatable/t691-dc-' . getmypid() . '-' . count( $this->files ) . '.sqlite';
+        $relative = 'var/datatable/test-t691-dc-' . getmypid() . '-' . count( $this->files ) . '.sqlite';
         $this->files[] = eZSys::rootDir() . '/' . $relative;
         return $relative;
     }

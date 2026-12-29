@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/exptestchildenvironment.php';
+
 /**
  * File containing the ezpLoopbackServer class.
  *
@@ -24,13 +26,15 @@ class ezpLoopbackServer
 {
     /**
      * @param string[] $command the server's command line
-     * @param array|null $env environment of the server, null for the test process's
+     * @param array|null $env environment of the server (the variables of the test run are added), null for the test process's
      * @param string|null $cwd working directory of the server
      * @param string|null $log file the server's output is appended to, null to discard it
      * @return resource|false the process of the guarding shell
      */
     public static function start( array $command, $env = null, $cwd = null, $log = null )
     {
+        if ( is_array( $env ) )
+            $env = expTestChildEnvironment::with( $env );
         $null = DIRECTORY_SEPARATOR === '\\' ? 'NUL' : '/dev/null';
         $out = $log === null ? array( 'file', $null, 'w' ) : array( 'file', $log, 'a' );
         $descriptors = array( 0 => array( 'file', $null, 'r' ), 1 => $out, 2 => $out );

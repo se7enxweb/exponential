@@ -94,6 +94,13 @@ class expPDODB extends eZDBInterface
         if ( $this->UsePersistentConnection )
             $options[PDO::ATTR_PERSISTENT] = true;
 
+        $refused = expTestRunDatabase::dsnReason( $this->DSN, $this->User );
+        if ( $refused !== null )
+        {
+            $this->IsConnected = false;
+            throw new eZDBNoConnectionException( 'PDO', $refused, 0 );
+        }
+
         $attempts = max( 1, (int)$this->connectRetryCount() + 1 );
         for ( $attempt = 1; $attempt <= $attempts && $this->PDO === null; ++$attempt )
         {

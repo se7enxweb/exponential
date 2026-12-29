@@ -216,6 +216,9 @@ class expMongoDB extends eZDBInterface
         $uri = $this->clientUri();
         if ( !isset( self::$Clients[$uri] ) )
         {
+            $refused = expTestRunDatabase::uriReason( 'mongodb', $uri, $this->DB );
+            if ( $refused !== null )
+                throw new eZDBNoConnectionException( 'mongodb', $refused, 0 );
             self::requireClientLibrary();
             self::$Clients[$uri] = new MongoDB\Client($uri);
         }

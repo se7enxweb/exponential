@@ -2060,6 +2060,14 @@ WHERE user_id = '" . $userID . "' AND
             return new eZClusterFileFailure( 1, 'Cache file ' . $filePath . ' is not the current one, forcing generation.' );
         }
 
+        // The time of a file cannot tell whether it was written before or after a clearing in the same second
+        $handler = eZExpiryHandler::instance();
+        $cleared = $handler->hasTimestamp( 'user-info-cache-sequence' ) ? (int)$handler->timestamp( 'user-info-cache-sequence' ) : 0;
+        if ( is_array( $userCache ) && (int)( $userCache['sequence'] ?? 0 ) < $cleared )
+        {
+            return new eZClusterFileFailure( 1, 'Cache file ' . $filePath . ' is older than the last clearing, forcing generation.' );
+        }
+
         // check that the returned array is not corrupted
         if ( is_array( $userCache )
           && isset( $userCache['info'] )
@@ -2189,7 +2197,8 @@ WHERE user_id = '" . $userID . "' AND
             // read, and is used for this request only, never stored, so the next request builds it again.
             // The same holds when the rights changed or their cache was cleared meanwhile: the data may predate it.
             // The mark comes first: retrieveUserCacheFromFile() reads it from the start of the file.
-            $cacheData = array( 'content'  => array( 'mark' => bin2hex( random_bytes( 8 ) ) ) + $cacheData,
+            $cacheData = array( 'content'  => array( 'mark' => bin2hex( random_bytes( 8 ) ),
+                                                      'sequence' => (int)$before['user-info-cache-sequence'] ) + $cacheData,
                                 'scope'    => 'user-info-cache',
                                 'datatype' => 'php',
                                 'store'    => eZRole::$accessReadFailures === $failuresBefore
