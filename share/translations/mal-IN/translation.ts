@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count ഭാഷകൾ</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ഇവയ്ക്കപ്പുറമുള്ള ഭാഷകൾ ഈ സ്ഥാനങ്ങളിലൊന്ന് ഇല്ലാതെ ചേർക്കാം; ഒരു സ്ഥാനവും ഒഴിവില്ലാത്തപ്പോൾ അത് തനിയെ സംഭവിക്കും.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>സ്ഥാനം</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max സ്ഥാനങ്ങളിലൊന്ന് ഇല്ലാതെ ഇത് ചേർക്കുക</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ഉള്ളടക്കം, ക്ലാസുകൾ, ഒബ്ജക്റ്റ് അവസ്ഥകൾ, ടാഗുകൾ എന്നിവ മറ്റേതൊരു ഭാഷയിലേക്കും എന്നപോലെ ഇതിലേക്ക് വിവർത്തനം ചെയ്യാം, പക്ഷേ ഇത് ഒരിക്കലും അവയുടെ പ്രധാന ഭാഷയാകില്ല. ഇത് പിന്നീട് മാറ്റാൻ കഴിയില്ല.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) നീക്കം ചെയ്തില്ല: %objects ഒബ്ജക്റ്റുകൾക്കും %classes ക്ലാസുകൾക്കും ഇതിൽ ഇപ്പോഴും വിവർത്തനം ഉണ്ട്.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max എണ്ണത്തിൽ ശേഷിക്കുന്ന സ്ഥാനങ്ങൾ; %extra ഭാഷകൾക്ക് സ്ഥാനമില്ല</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ഒരിക്കലും പ്രധാന ഭാഷയായി അല്ല</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>സ്ഥാനമില്ലാതെ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>നീക്കം ചെയ്യാൻ കഴിയില്ല: ഡ്രാഫ്റ്റുകൾ, പഴയ പതിപ്പുകൾ, ഒബ്ജക്റ്റ് അവസ്ഥകൾ, വിലാസങ്ങൾ അല്ലെങ്കിൽ ടാഗുകൾ ഇപ്പോഴും ഇത് ഉപയോഗിക്കുന്നു.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max എണ്ണത്തിൽ കൂടുതൽ ഭാഷകൾ</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ഓൺ ചെയ്തു</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ഓൺ ചെയ്തുകൊണ്ടിരിക്കുന്നു</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ഓഫ് ചെയ്തു</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>അജ്ഞാതം</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max സ്ഥാനങ്ങളിലൊന്ന് ഇല്ലാതെ ഭാഷകൾ ചേർക്കാം. മറ്റേതൊരു ഭാഷയിലും എന്നപോലെ ഉള്ളടക്കം അവയിലേക്ക് വിവർത്തനം ചെയ്യുകയും അവയിൽ കാണിക്കുകയും ചെയ്യുന്നു, പക്ഷേ അവയ്ക്ക് ഒരു ഒബ്ജക്റ്റിന്റെയോ ക്ലാസിന്റെയോ പ്രധാന ഭാഷയാകാൻ കഴിയില്ല. സ്ഥാനമുള്ള ഭാഷകൾ അതേപടി തുടരും.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ഓണാക്കുന്നതിന് ഇവ തടസ്സമാണ്:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max സ്ഥാനങ്ങൾ സ്വയം വായിക്കുന്ന എക്സ്റ്റൻഷനുകളും ക്രമീകരണങ്ങളും തുടർന്നും പ്രവർത്തിക്കും, പക്ഷേ മറ്റ് ഭാഷകൾ കാണില്ല. ഈ കമാൻഡ് അവയുടെ ലിസ്റ്റ് നൽകുന്നു:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ഈ %count ഭാഷകൾ നീക്കം ചെയ്തുകഴിഞ്ഞാൽ ഇത് ഓഫാക്കാം.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ഓണാക്കുക</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ഓഫാക്കുക</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ഒരു ഭാഷയും ചേർത്തില്ല: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) നീക്കം ചെയ്തില്ല: ഡ്രാഫ്റ്റുകൾ, പഴയ പതിപ്പുകൾ, ഒബ്ജക്റ്റ് അവസ്ഥകൾ, വിലാസങ്ങൾ അല്ലെങ്കിൽ ടാഗുകൾ ഇപ്പോഴും ഇത് ഉപയോഗിക്കുന്നു.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max സ്ഥാനങ്ങൾക്കപ്പുറമുള്ള ഭാഷകൾ ഓഫ് ചെയ്തു.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max സ്ഥാനങ്ങൾക്കപ്പുറമുള്ള ഭാഷകൾ ഓൺ ചെയ്തു.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ഒന്നും മാറ്റിയിട്ടില്ല: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ഈ ഡാറ്റാബേസിലെ ഒരു Exponential Platform ൽ കുറച്ച് മിനിറ്റ് നേരത്തേക്ക് പഴയ ഉത്തരം ഉണ്ടാകാം. അങ്ങനെയൊന്നുണ്ടെങ്കിൽ, അതിന്റെ ഡയറക്ടറിയിൽ അതിന്റെ കാഷെ മായ്ക്കുക:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>അവസാന ഘട്ടം %minutes മിനിറ്റ് കഴിഞ്ഞ് ചെയ്യാനാകും. അപ്പോൾ ഈ പേജ് വീണ്ടും ലോഡ് ചെയ്യുക.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>മറ്റൊരു സോഫ്റ്റ്വെയറും ഈ ഡാറ്റാബേസിലേക്ക് എഴുതുന്നില്ല, അല്ലെങ്കിൽ അത് %max സ്ഥാനങ്ങൾക്കപ്പുറമുള്ള ഭാഷകൾ അറിയുന്നതോ സംരക്ഷിക്കാൻ വിസമ്മതിക്കുന്നതോ ആയ ഒരു പതിപ്പാണ്. അതിന്റെ കാഷെ മായ്ച്ചിട്ടുണ്ട്.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ഈ ഭാഷകൾ അറിയാത്ത മറ്റൊരു Exponential അല്ലെങ്കിൽ Platform സംരക്ഷിക്കുമ്പോൾ അവയുടെ വിവർത്തനങ്ങൾ നഷ്ടപ്പെടുത്തും, അത്തരത്തിലുള്ള ഓരോന്നും ഇവിടെ തിരിച്ചറിയാൻ കഴിയില്ല.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ഏതൊക്കെ പതിപ്പുകൾക്ക് ഇവ അറിയാം</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ഒന്നും മാറ്റിയിട്ടില്ല: ആദ്യം മറ്റ് സോഫ്റ്റ്വെയറിനെക്കുറിച്ചുള്ള ചെക്ക്ബോക്സ് തിരഞ്ഞെടുക്കുക.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ഇനി ഒരു ഘട്ടം കൂടി ബാക്കിയുണ്ട്. അത് %minutes മിനിറ്റ് കഴിഞ്ഞ് ചെയ്യാനാകും.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>share/locale-ൽ നിന്ന്, ഇതിൽ തീയതികൾ, അക്കങ്ങൾ, പണം എന്നിവ എങ്ങനെ എഴുതുന്നു</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>സ്ഥാനമില്ലാതെ, ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name നീക്കം ചെയ്യാൻ കഴിയില്ല: പ്രസിദ്ധീകരിച്ച ഉള്ളടക്കമോ ക്ലാസോ ഇതിലില്ല, പക്ഷേ ഡ്രാഫ്റ്റുകൾ, പഴയ പതിപ്പുകൾ, ഒബ്ജക്റ്റ് അവസ്ഥകൾ, വിലാസങ്ങൾ അല്ലെങ്കിൽ ടാഗുകൾ ഇപ്പോഴും ഇത് ഉപയോഗിക്കുന്നു. ആദ്യം ആ വിവർത്തനങ്ങൾ നീക്കം ചെയ്യുക.</translation>
     </message>
 </context>
 <context>
@@ -58853,6 +58985,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name ലെ പേര്: ഇൻപുട്ട് ആവശ്യമാണ്</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ഈ ഭാഷയ്ക്ക് പ്രധാന ഭാഷയാകാൻ കഴിയില്ല, അതിനായി മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59094,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ലിസ്റ്റ്</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>തിരഞ്ഞെടുത്ത ഉള്ളടക്ക ഭാഷ %language ഇപ്പോൾ നിലവിലില്ല. മറ്റൊന്ന് തിരഞ്ഞെടുക്കുക.</translation>
     </message>
 </context>
 <context>

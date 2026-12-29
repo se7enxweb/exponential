@@ -487,11 +487,16 @@ $ViewList['translations'] = array(
     'single_post_actions' => array( 'RemoveButton' => 'Remove',
                                     'StoreButton' => 'StoreNew',
                                     'NewButton' => 'New',
-                                    'ConfirmButton' => 'Confirm' ),
+                                    'ConfirmButton' => 'Confirm',
+                                    'ExtraEnableButton' => 'ExtraEnable',
+                                    'ExtraClearedButton' => 'ExtraCleared',
+                                    'ExtraDisableButton' => 'ExtraDisable' ),
     'post_action_parameters' => array( 'StoreNew' => array( 'LocaleID' => 'LocaleID',
                                                             'TranslationName' => 'TranslationName',
-                                                            'TranslationLocale' => 'TranslationLocale' ),
+                                                            'TranslationLocale' => 'TranslationLocale',
+                                                            'WithoutPlace' => 'WithoutPlace' ),
                                        'Remove' => array( 'SelectedTranslationList' => 'DeleteIDArray' ),
+                                       'ExtraCleared' => array( 'Confirmed' => 'ExtraConfirmed' ),
                                        'Confirm' => array( 'ConfirmList' => 'ConfirmTranlationID' ) ),
     'params' => array( 'TranslationID' ) );
 

@@ -433,8 +433,9 @@ class eZPackageComparisonImport
             $unlisted = array();
             foreach ( $siteState['languages'] as $language )
             {
-                $bit = (int)eZContentLanguage::idByLocale( $language );
-                if ( ( $siteState['mask'] & $bit ) !== $bit || ( $siteState['version_mask'] & $bit ) !== $bit )
+                $bit = self::languageBits( array( $language ) );
+                if ( ( $siteState['mask'] & $bit ) !== $bit || ( $siteState['version_mask'] & $bit ) !== $bit ||
+                     array_diff( self::extraLanguageIDs( array( $language ) ), $siteState['extra_ids'] ) )
                     $unlisted[] = $language;
             }
             $entry['kept'][] = ezpI18n::tr( 'design/admin/package', 'The object\'s language list lacks %languages, although it has values in it; the import corrects the list, so those values are kept.', null,
@@ -791,18 +792,35 @@ class eZPackageComparisonImport
             'names' => $names,
             'mask' => (int)$rows[0]['language_mask'],
             'version_mask' => $versionRows ? (int)$versionRows[0]['language_mask'] : 0,
+            'extra_ids' => expContentTranslation::ids( $objectID, $versionNumber ),
             'initial_language_id' => (int)$rows[0]['initial_language_id'],
             'always_available' => ( (int)$rows[0]['language_mask'] & 1 ) === 1,
         );
     }
 
-    /** The mask bits of these languages (0 for a language the site does not know). */
+    /** The mask bits of these languages (0 for a language the site does not know, and for one without a bit). */
     protected static function languageBits( array $languages )
     {
         $bits = 0;
-        foreach ( $languages as $language )
-            $bits |= (int)eZContentLanguage::idByLocale( $language );
+        foreach ( $languages as $code )
+        {
+            $language = eZContentLanguage::fetchByLocale( $code );
+            $bits |= $language ? $language->mask() : 0;
+        }
         return $bits & ~1;
+    }
+
+    /** The ids of the ones of these languages that have no bit. */
+    protected static function extraLanguageIDs( array $languages )
+    {
+        $ids = array();
+        foreach ( $languages as $code )
+        {
+            $language = eZContentLanguage::fetchByLocale( $code );
+            if ( $language && $language->isExtra() )
+                $ids[] = (int)$language->attribute( 'id' );
+        }
+        return $ids;
     }
 
     /**
@@ -817,9 +835,10 @@ class eZPackageComparisonImport
      */
     static function repairLanguageMask( array $state )
     {
-        $bits = self::languageBits( $state['languages'] );
-        if ( ( $state['mask'] & $bits ) === $bits && ( $state['version_mask'] & $bits ) === $bits )
+        if ( !self::languageMaskMismatch( $state ) )
             return false;
+        $bits = self::languageBits( $state['languages'] );
+        expContentTranslation::store( $state['object_id'], $state['version'], array_unique( array_merge( $state['extra_ids'], self::extraLanguageIDs( $state['languages'] ) ) ) );
         $db = eZDB::instance();
         $db->query( 'UPDATE ezcontentobject SET language_mask = ' . ( $state['mask'] | $bits ) . ' WHERE id = ' . (int)$state['object_id'] );
         $db->query( 'UPDATE ezcontentobject_version SET language_mask = ' . ( $state['version_mask'] | $bits ) .
@@ -832,7 +851,8 @@ class eZPackageComparisonImport
     static function languageMaskMismatch( array $state )
     {
         $bits = self::languageBits( $state['languages'] );
-        return ( $state['mask'] & $bits ) !== $bits || ( $state['version_mask'] & $bits ) !== $bits;
+        return ( $state['mask'] & $bits ) !== $bits || ( $state['version_mask'] & $bits ) !== $bits ||
+               array_diff( self::extraLanguageIDs( $state['languages'] ), $state['extra_ids'] );
     }
 
     /**
@@ -873,6 +893,7 @@ class eZPackageComparisonImport
         // The masks: exactly the languages with values, and the site's always-available bit
         $after = self::languageState( $object->attribute( 'remote_id' ) );
         $bits = self::languageBits( $after['languages'] );
+        expContentTranslation::store( $before['object_id'], $newVersionNumber, self::extraLanguageIDs( $after['languages'] ) );
         $db = eZDB::instance();
         $db->query( 'UPDATE ezcontentobject SET language_mask = ' . ( $bits | ( $after['mask'] & 1 ) ) . ', initial_language_id = ' . (int)$before['initial_language_id'] .
                     ' WHERE id = ' . (int)$before['object_id'] );

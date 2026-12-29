@@ -5626,6 +5626,22 @@
         <source>%count languages</source>
         <translation>%count sprog</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Sprog ud over dem kan tilføjes uden en af disse pladser; når ingen er ledig, sker det af sig selv.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Plads</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Tilføj det uden en af de %max pladser</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Indhold, klasser, objekttilstande og tags kan oversættes til det som til ethvert andet sprog, men det er aldrig deres hovedsprog. Dette kan ikke ændres senere.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5961,6 +5977,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) blev ikke fjernet: %objects objekter og %classes klasser har stadig en oversættelse på det.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Ledige pladser af %max; %extra sprog har ingen</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>aldrig som hovedsprog</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>uden plads</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kan ikke fjernes: udkast, gamle versioner, objekttilstande, adresser eller tags bruger det stadig.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Flere end %max sprog</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Slået til</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Slås til</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Slået fra</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ukendt</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Sprog kan tilføjes uden en af de %max pladser. Indhold oversættes til dem og vises på dem som på ethvert andet sprog, men de kan ikke være hovedsprog for et objekt eller en klasse. Sprog med en plads forbliver, som de er.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Dette forhindrer, at det slås til:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Udvidelser og indstillinger, der selv læser de %max pladser, fungerer fortsat og ser ikke de andre sprog. Denne kommando viser dem på en liste:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Det kan slås fra, når disse %count sprog er fjernet.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Slå til</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Slå fra</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Der blev ikke tilføjet noget sprog: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) blev ikke fjernet: udkast, gamle versioner, objekttilstande, adresser eller tags bruger det stadig.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Sprog ud over de %max pladser er slået fra.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Sprog ud over de %max pladser er slået til.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Intet blev ændret: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>En Exponential Platform på denne database kan have det gamle svar i nogle minutter. Hvis der er en, så ryd dens cache i dens mappe:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Det sidste trin kan udføres om %minutes minutter. Genindlæs denne side til den tid.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ingen anden software skriver til denne database, eller det er en version, der kender sprog ud over de %max pladser eller afviser at gemme. Dens cache er blevet ryddet.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>En anden Exponential eller en Platform, der ikke kender disse sprog, ville miste deres oversættelser, når den gemmer, og ikke alle kan genkendes her.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Hvilke versioner der kender dem</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Intet blev ændret: marker først feltet om den anden software.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Der er ét trin tilbage. Det kan udføres om %minutes minutter.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6287,6 +6411,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Hvordan datoer, tal og penge skrives på det, fra share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, uden plads</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kan ikke fjernes: intet publiceret indhold og ingen klasse findes på det, men udkast, gamle versioner, objekttilstande, adresser eller tags bruger det stadig. Fjern de oversættelser først.</translation>
     </message>
 </context>
 <context>
@@ -59250,6 +59382,10 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Navn på %language_name: input påkrævet</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: dette sprog kan ikke være hovedsproget, vælg et andet som hovedsprog</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59491,6 +59627,10 @@ Du skal ændre knudens klasse med ombytningsfunktionen.</translation>
     <message>
         <source>List</source>
         <translation>Liste</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Det valgte indholdssprog %language findes ikke længere. Vælg et andet.</translation>
     </message>
 </context>
 <context>

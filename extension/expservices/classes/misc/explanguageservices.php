@@ -109,8 +109,13 @@ class expLanguageServices extends expServiceBase
         if ( !$locales || count( $locales ) > 30 )
             throw new expServiceException( 'Give 1 to 30 locales', 400 );
         foreach ( $locales as $l )
-            if ( !eZContentLanguage::fetchByLocale( $l ) instanceof eZContentLanguage )
+        {
+            $language = eZContentLanguage::fetchByLocale( $l );
+            if ( !$language instanceof eZContentLanguage )
                 throw new expServiceException( "'$l' is not a content language", 404 );
+            if ( $language->isExtra() )
+                throw new expServiceException( "'$l' has no bit, so it is in no mask", 422 );
+        }
         return self::ok( array( 'mask' => (int)eZContentLanguage::maskByLocale( $locales, self::arg( $args, 1, 'bool', false ) ) ) );
     }
 

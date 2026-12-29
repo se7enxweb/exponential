@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Jazyky: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Jazyky nad tento počet možno pridať bez takého miesta; keď žiadne nie je voľné, deje sa to automaticky.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Miesto</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Pridať bez jedného z %max miest</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Obsah, triedy, stavy objektov a štítky možno do tohto jazyka prekladať ako do každého iného, ale nikdy nie je ich hlavným jazykom. Neskôr to nemožno zmeniť.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Jazyk %name (%locale) sa neodstránil: objekty (%objects) a triedy (%classes) v ňom stále majú preklad.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Voľné miesta z %max; jazyky bez miesta: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nikdy ako hlavný jazyk</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>bez miesta</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nemožno odstrániť: stále ho používajú koncepty, staré verzie, stavy objektov, adresy alebo štítky.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Viac ako %max jazykov</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Zapnuté</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Zapína sa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Vypnuté</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Neznáme</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Jazyky možno pridávať bez jedného z %max miest. Obsah sa do nich prekladá a zobrazuje sa v nich ako v každom inom jazyku, ale nemôžu byť hlavným jazykom objektu ani triedy. Jazyky s miestom zostávajú bez zmeny.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Zapnutiu bráni:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Rozšírenia a nastavenia, ktoré samy čítajú %max miest, fungujú ďalej a ostatné jazyky nevidia. Ich zoznam vypíše tento príkaz:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Vypnúť to bude možné po odstránení týchto jazykov (%count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Zapnúť</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Vypnúť</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Nepridal sa žiadny jazyk: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Jazyk %name (%locale) nebol odstránený: stále ho používajú koncepty, staré verzie, stavy objektov, adresy alebo štítky.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Jazyky nad rámec %max miest sú vypnuté.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Jazyky nad rámec %max miest sú zapnuté.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nič sa nezmenilo: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform v tejto databáze môže mať ešte niekoľko minút starú odpoveď. Ak ju používate, vymažte jej vyrovnávaciu pamäť v jej adresári:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Posledný krok možno vykonať o %minutes min. Potom túto stránku znova načítajte.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Žiadny iný softvér do tejto databázy nezapisuje, alebo ide o verziu, ktorá pozná jazyky nad rámec %max miest alebo odmieta ukladať. Jej vyrovnávacia pamäť bola vymazaná.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Iný Exponential alebo Platform, ktorý tieto jazyky nepozná, by pri ukladaní stratil ich preklady, a nie každý tu možno rozpoznať.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ktoré verzie ich poznajú</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nič sa nezmenilo: najprv začiarknite políčko o inom softvéri.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Zostáva jeden krok. Možno ho vykonať o %minutes min.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Ako sa v ňom zapisujú dátumy, čísla a peňažné sumy, zo share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, bez miesta</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Jazyk %name nemožno odstrániť: nie je v ňom žiadny publikovaný obsah ani žiadna trieda, ale stále ho používajú koncepty, staré verzie, stavy objektov, adresy alebo štítky. Najprv odstráňte tieto preklady.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Názov v jazyku %language_name: zadanie je povinné</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: tento jazyk nemôže byť hlavným jazykom, vyberte na to iný</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Triedu uzla budete musieť zmeniť pomocou funkcie výmeny.</translation>
     <message>
         <source>List</source>
         <translation>Zoznam</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Vybraný jazyk obsahu %language už neexistuje. Vyberte iný.</translation>
     </message>
 </context>
 <context>

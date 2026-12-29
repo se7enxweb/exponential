@@ -2129,6 +2129,61 @@ CREATE TABLE exp_urlmap_batch_item (
 ALTER TABLE exp_urlmap_batch_item ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_urlmap_batch_item;
 CREATE INDEX exp_urlmap_batch_item_batch ON exp_urlmap_batch_item (batch_id, seq);
 
+CREATE TABLE exp_language (
+  disabled INTEGER DEFAULT 0 NOT NULL,
+  id BIGINT DEFAULT 0 NOT NULL,
+  locale VARCHAR(80) DEFAULT '' NOT NULL,
+  name LVARCHAR(1020) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_language ADD CONSTRAINT PRIMARY KEY (id) CONSTRAINT pk_exp_language;
+CREATE UNIQUE INDEX exp_language_locale ON exp_language (locale);
+
+CREATE TABLE exp_content_translation (
+  contentobject_id INTEGER DEFAULT 0 NOT NULL,
+  is_edited INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  version INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_content_translation ADD CONSTRAINT PRIMARY KEY (contentobject_id, version, language_id) CONSTRAINT pk_exp_content_translation;
+CREATE INDEX exp_content_translation_lang ON exp_content_translation (language_id, contentobject_id);
+
+CREATE TABLE exp_class_translation (
+  contentclass_id INTEGER DEFAULT 0 NOT NULL,
+  contentclass_version INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name LVARCHAR(1020) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_class_translation ADD CONSTRAINT PRIMARY KEY (contentclass_id, contentclass_version, language_id) CONSTRAINT pk_exp_class_translation;
+CREATE INDEX exp_class_translation_lang ON exp_class_translation (language_id);
+
+CREATE TABLE exp_state_translation (
+  description LVARCHAR(31778),
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  name VARCHAR(180) DEFAULT '' NOT NULL,
+  owner_id INTEGER DEFAULT 0 NOT NULL,
+  owner_type INTEGER DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_state_translation ADD CONSTRAINT PRIMARY KEY (owner_type, owner_id, language_id) CONSTRAINT pk_exp_state_translation;
+CREATE INDEX exp_state_translation_lang ON exp_state_translation (language_id);
+
+CREATE TABLE exp_urlalias (
+  action LVARCHAR(1020) DEFAULT '' NOT NULL,
+  action_type VARCHAR(128) DEFAULT '' NOT NULL,
+  alias_redirects INTEGER DEFAULT 1 NOT NULL,
+  id INTEGER DEFAULT 0 NOT NULL,
+  is_alias INTEGER DEFAULT 0 NOT NULL,
+  is_original INTEGER DEFAULT 0 NOT NULL,
+  language_id BIGINT DEFAULT 0 NOT NULL,
+  link INTEGER DEFAULT 0 NOT NULL,
+  parent INTEGER DEFAULT 0 NOT NULL,
+  text LVARCHAR(3216) NOT NULL,
+  text_md5 VARCHAR(128) DEFAULT '' NOT NULL
+);
+ALTER TABLE exp_urlalias ADD CONSTRAINT PRIMARY KEY (parent, text_md5, language_id) CONSTRAINT pk_exp_urlalias;
+CREATE INDEX exp_urlalias_action ON exp_urlalias (action, is_original);
+CREATE INDEX exp_urlalias_id ON exp_urlalias (id);
+CREATE INDEX exp_urlalias_lang ON exp_urlalias (language_id);
+
 CREATE TABLE exp_encryption_key (
   algorithm VARCHAR(192) DEFAULT '' NOT NULL,
   created INTEGER DEFAULT 0 NOT NULL,

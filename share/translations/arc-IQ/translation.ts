@@ -5589,6 +5589,22 @@
         <source>%count languages</source>
         <translation>%count לשנא</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>מציא דמתתוספין לשנא יתיר מנהין דלא חדא מן הלין דוכיתא; כד לית דוכתא מחררתא, הדא הויא מן גנה.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>דוכתא</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>מוספא דילה דלא חדא מן %max דוכיתא</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>מליותא, זניא, אסכמא דצבותא ואתותא מציא דמתתרגמין לה איך כל לשנא אחרנא, אלא לא הוא ממתום לשנא רשיא דילהון. הדא לא מציא דמשתחלפא בתרכן.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5924,6 +5940,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) לא אשתקל: %objects צבותא ו %classes זניא עדכיל אית להון תורגמא בה.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>דוכיתא דבקי מן %max; %extra לשנא לית להון דוכתא</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>לא ממתום איך לשנא רשיא</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>דלא דוכתא</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>לא מצא דמשתקל: סורטא, מפקתא עתיקתא, אסכמא דצבותא, מונעא או אתותא עדכיל מפלחין לה.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>יתיר מן %max לשנא</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>אתפעל</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>השא מתפעל</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>אתבטל</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>לא ידיעא</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>מציא דמתתוספין לשנא דלא חדא מן %max דוכיתא. מליותא מתתרגמא להון ומתחויא בהון איך בכל לשנא אחרנא, אלא לא מצין דהוין לשנא רשיא דצבותא או דזנא. לשנא דאית להון דוכתא פישין איך דאיתיהון.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>הלין קימין לוקבל מפעלנותא:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>תוספתא וטויבא דקרין הנון גנהון ל %max דוכיתא פישין פלחין ולא חזין ללשנא אחרנא. הנא פוקדנא רשם להון ברשימתא:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>מציא דמתבטל בתר דמשתקלין הלין %count לשנא.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>מפעלא</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>מבטלא</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>לא אתוסף לשנא: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) לא אשתקל: סורטא, מפקתא עתיקתא, אסכמא דצבותא, מונעא או אתותא עדכיל מפלחין לה.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>לשנא יתיר מן %max דוכיתא אתבטלו.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>לשנא יתיר מן %max דוכיתא אתפעלו.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>לא אשתחלף מדם: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>מציא ד Exponential Platform דעל הנא בית ידעתא אית לה פוניא עתיקא למדי כמא קטינתא. אן אית חד, סורקו לסימתא דילה בתיקא דילה:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>דרגא אחריא מצא דמתעבד בתר %minutes קטינתא. הידין פתוחו תוב להדא פאתא.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>לית סופטויר אחרנא דכתב בהנא בית ידעתא, או איתוהי מפקתא דידעא לשנא יתיר מן %max דוכיתא או כליא לנטרא. סימתא דילה אשתרקת.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>חד Exponential אחרנא או חד Platform דלא ידע להלין לשנא מובד לתורגמא דילהון כד נטר, ולא מציא דכל חד מנהון משתודע הרכא.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>אילין מפקתא ידעין להון</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>לא אשתחלף מדם: סמו קדם סמנא בתיבותא דעל סופטויר אחרנא.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>חד דרגא בקי. מצא דמתעבד בתר %minutes קטינתא.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6250,6 +6374,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>איכנא תאריכא, מנינא וכספא מתכתבין בה, מן share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, דלא דוכתא</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name לא מצא דמשתקל: לית בה מליותא פריסתא ולא זנא, אלא סורטא, מפקתא עתיקתא, אסכמא דצבותא, מונעא או אתותא עדכיל מפלחין לה. שקולו קדם להנון תורגמא.</translation>
     </message>
 </context>
 <context>
@@ -58883,6 +59015,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>שמא ב %language_name: מעליתא מתבעיא</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: הנא לשנא לא מצא דהוא לשנא רשיא, גבון אחרנא חלפוהי</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59124,6 +59260,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>רשימתא</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>לשנא דמליותא גביא %language ליתוהי יתיר. גבון אחרנא.</translation>
     </message>
 </context>
 <context>

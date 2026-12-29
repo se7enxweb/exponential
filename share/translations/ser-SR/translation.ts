@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count jezika</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Jezici iznad tog broja mogu se dodati bez takvog mesta; kada nijedno nije slobodno, to se dešava automatski.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Mesto</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Dodaj bez jednog od %max mesta</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Sadržaj, klase, stanja objekata i oznake mogu se prevoditi na ovaj jezik kao i na svaki drugi, ali on nikada nije njihov glavni jezik. To se kasnije ne može promeniti.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) nije uklonjen: %objects objekata i %classes klasa i dalje imaju prevod na njemu.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Slobodna mesta od %max; jezici bez mesta: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nikada kao glavni jezik</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>bez mesta</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ne može se ukloniti: još ga koriste skice, stare verzije, stanja objekata, adrese ili oznake.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Više od %max jezika</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Uključeno</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Uključuje se</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Isključeno</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nepoznato</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Jezici mogu da se dodaju bez jednog od %max mesta. Sadržaj se na njih prevodi i na njima prikazuje kao i na svakom drugom jeziku, ali oni ne mogu biti glavni jezik objekta ili klase. Jezici sa mestom ostaju kakvi jesu.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Uključivanje sprečava sledeće:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Proširenja i podešavanja koja sama čitaju %max mesta i dalje rade i ne vide druge jezike. Ova komanda ispisuje njihovu listu:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Isključivanje će biti moguće kada se uklone ovi jezici (%count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Uključi</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Isključi</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Nijedan jezik nije dodat: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Jezik %name (%locale) nije uklonjen: još ga koriste skice, stare verzije, stanja objekata, adrese ili oznake.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Jezici izvan %max mesta su isključeni.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Jezici izvan %max mesta su uključeni.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ništa nije promenjeno: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform u ovoj bazi podataka može još nekoliko minuta imati stari odgovor. Ako postoji, očistite njegov keš u njegovom direktorijumu:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Poslednji korak može da se izvrši za %minutes min. Tada ponovo učitajte ovu stranicu.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Nijedan drugi softver ne upisuje u ovu bazu podataka ili je to verzija koja poznaje jezike izvan %max mesta ili odbija da sačuva izmene. Njegov keš je očišćen.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Drugi Exponential ili Platform koji ne poznaje ove jezike izgubio bi pri čuvanju njihove prevode, a ovde se ne može prepoznati svaki.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Koje verzije ih poznaju</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ništa nije promenjeno: prvo štiklirajte polje za potvrdu o drugom softveru.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Ostao je još jedan korak. Može da se izvrši za %minutes min.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kako se u njemu pišu datumi, brojevi i novac, iz share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, bez mesta</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Jezik %name se ne može ukloniti: na njemu nema objavljenog sadržaja ni klasa, ali ga još koriste skice, stare verzije, stanja objekata, adrese ili oznake. Prvo uklonite te prevode.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Moraćete da promenite klasu čvora korišćenjem funkcije zamene.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Naziv na jeziku %language_name: unos je obavezan</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ovaj jezik ne može biti glavni jezik, izaberite drugi za to</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Moraćete da promenite klasu čvora korišćenjem funkcije zamene.</translation>
     <message>
         <source>List</source>
         <translation>Lista</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Izabrani jezik sadržaja %language više ne postoji. Izaberite drugi.</translation>
     </message>
 </context>
 <context>

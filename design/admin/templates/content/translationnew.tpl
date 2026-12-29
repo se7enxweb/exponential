@@ -21,7 +21,8 @@
 <div class="box-bc"><div class="box-ml"><div class="box-content">
 
 <p class="a4-intro">{'Adds a language content can be translated into. It does not translate anything and changes no siteaccess: afterwards, translate content into it in the editor and add it to the SiteLanguageList of the siteaccesses that should show it.'|i18n( 'design/admin/content/translationnew' )}
-{if is_set( $language_slots )} {'%used of at most %max content languages are in use. Only the languages added here count, not the locales in the list below; removing a language no content uses frees a place.'|i18n( 'design/admin/content/translationnew',, hash( '%used', $language_slots.used, '%max', $language_slots.max ) )}{/if}</p>
+{if is_set( $language_slots )} {'%used of at most %max content languages are in use. Only the languages added here count, not the locales in the list below; removing a language no content uses frees a place.'|i18n( 'design/admin/content/translationnew',, hash( '%used', $language_slots.used, '%max', $language_slots.max ) )}{/if}
+{if and( is_set( $more_languages ), $more_languages )} {'Languages beyond them can be added without one of these places; when none is free, that happens by itself.'|i18n( 'design/admin/content/translationnew' )}{/if}</p>
 
 {if and( is_set( $error ), $error|ne('') )}
 <div class="a4-notice is-bad" role="alert" id="language-new-error">{$error|wash}</div>
@@ -71,6 +72,16 @@
         </div>
     </div>
 </fieldset>
+
+{if and( is_set( $more_languages ), $more_languages )}
+<fieldset class="a4-card" id="language-place">
+    <legend>{'Place'|i18n( 'design/admin/content/translationnew' )}</legend>
+    <div class="a4-field">
+        <label class="a4-check" for="language-without-place"><input type="checkbox" id="language-without-place" name="WithoutPlace" value="1"{if $without_place} checked="checked"{/if} aria-describedby="language-without-place-hint" /><span>{'Add it without one of the %max places'|i18n( 'design/admin/content/translationnew',, hash( '%max', $language_slots.max ) )}</span></label>
+        <span class="a4-meta" id="language-without-place-hint">{'Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.'|i18n( 'design/admin/content/translationnew' )}</span>
+    </div>
+</fieldset>
+{/if}
 
 <div class="a4-card">
     <h2 class="a4-h2">{'After adding it'|i18n( 'design/admin/content/translationnew' )}</h2>

@@ -160,8 +160,11 @@ class eZURLAliasQuery
      * @private
      * Builds a MongoDB $match array from current filter properties.
      * Returns false if conditions would match no rows.
+     *
+     * @param int[] $extraLanguageIDs for exp_urlalias: the ids of the languages
+     * @return array|false
      */
-    protected function buildMongoMatch()
+    protected function buildMongoMatch( array $extraLanguageIDs = array() )
     {
         $match = [ 'is_original' => 1 ];
 
@@ -178,12 +181,14 @@ class eZURLAliasQuery
 
         $match = array_merge( $match, self::filterMongoMatch( $this->search, $this->redirects ) );
 
-        if ( $this->languages === true )
+        if ( $extraLanguageIDs )
+            $match['language_id'] = [ '$in' => $extraLanguageIDs ];
+        else if ( $this->languages === true )
         {
             $languages = eZContentLanguage::fetchList();
             $langMask  = 0;
             foreach ( $languages as $lang )
-                $langMask |= (int) $lang->attribute( 'id' );
+                $langMask |= $lang->mask();
             if ( $langMask )
                 $match['lang_mask'] = [ '$bitsAnySet' => $langMask ];
         }
@@ -203,7 +208,7 @@ class eZURLAliasQuery
             $db = eZDB::instance();
             if ( $actionTypes === null )
             {
-                $rows = $db->aggregate( 'ezurlalias_ml', [ [ '$group' => [ '_id' => '$action_type' ] ] ] );
+                $rows = $db->aggregate( $extraLanguageIDs ? expExtraLanguageURLAlias::TABLE : 'ezurlalias_ml', [ [ '$group' => [ '_id' => '$action_type' ] ] ] );
                 $actionTypes = array_column( $rows, '_id' );
             }
             $actionTypes = array_values( array_diff( $actionTypes, $this->actionTypesEx ) );
@@ -222,9 +227,69 @@ class eZURLAliasQuery
 
     function count()
     {
-        if ( $this->count !== null )
-            return $this->count;
+        if ( $this->count === null )
+        {
+            $count = $this->countInMasks();
+            if ( $extra = $this->extraLanguageIDs() )
+                $this->count = (int)$count + $this->countInExtraLanguages( $extra );
+            else
+                return $count;
+        }
+        return $this->count;
+    }
 
+    /**
+     * @return int[] the ids of the languages without a bit whose entries are asked for too
+     */
+    private function extraLanguageIDs()
+    {
+        return $this->languages === true ? expExtraLanguageURLAlias::languageIDs() : eZContentLanguage::extraIDs();
+    }
+
+    private function countInExtraLanguages( array $languageIDs )
+    {
+        $isMongo = eZDB::instance()->databaseName() === 'mongo';
+        $query = $isMongo ? $this->buildMongoMatch( $languageIDs ) : $this->generateSQL( $languageIDs );
+        if ( !$query )
+            return 0;
+        $rows = expExtraLanguage::rows( expExtraLanguageURLAlias::TABLE, $isMongo ? '' : "SELECT count(*) AS count $query",
+                                        $isMongo ? array( array( '$match' => $query ), array( '$count' => 'count' ) ) : array() );
+        return $rows ? (int)$rows[0]['count'] : 0;
+    }
+
+    /**
+     * The entries in languages without a bit follow the others in the list, each part in the order asked for.
+     *
+     * @param int[] $languageIDs
+     * @param int $offset
+     * @param int|false $limit
+     * @return array
+     */
+    private function rowsInExtraLanguages( array $languageIDs, $offset, $limit )
+    {
+        $db = eZDB::instance();
+        $order = preg_replace( '/\blang_mask\b/', 'language_id', (string)$this->order );
+        if ( $db->databaseName() !== 'mongo' )
+        {
+            $query = $this->generateSQL( $languageIDs );
+            $rows = $query ? $db->arrayQuery( "SELECT * $query ORDER BY $order", array( 'offset' => $offset, 'limit' => $limit ) ) : array();
+        }
+        else
+        {
+            $match = $this->buildMongoMatch( $languageIDs );
+            $parts = preg_split( '/\s+/', trim( $order ) );
+            $pipeline = [ [ '$match' => $match ], [ '$sort' => [ $parts[0] ?: 'id' => strtoupper( $parts[1] ?? '' ) === 'DESC' ? -1 : 1 ] ], [ '$skip' => (int)$offset ] ];
+            if ( (int)$limit > 0 )
+                $pipeline[] = [ '$limit' => (int)$limit ];
+            $rows = $match ? $db->aggregate( expExtraLanguageURLAlias::TABLE, $pipeline ) : array();
+        }
+        foreach ( is_array( $rows ) ? $rows : array() as $i => $row )
+            $rows[$i]['lang_mask'] = 0;
+        return is_array( $rows ) ? $rows : array();
+    }
+
+    private function countInMasks()
+    {
         $db = eZDB::instance();
         if ( $db->databaseName() === 'mongo' )
         {
@@ -267,6 +332,25 @@ class eZURLAliasQuery
         if ( $this->items !== null )
             return $this->items;
 
+        $extra = $this->extraLanguageIDs();
+        if ( !$extra )
+            return $this->fetchInMasks();
+        $items = $this->fetchInMasks();
+        $all = (int)$this->limit <= 0;
+        $first = (int)$this->offset;
+        // the rows of ezurlalias_ml before this page: they may be more than its items, or fewer
+        $inMasks = $this->count;
+        $this->count = null;
+        $before = (int)$this->countInMasks();
+        $this->count = $inMasks;
+        $left = $all ? false : (int)$this->limit - max( 0, min( (int)$this->limit, $before - $first ) );
+        if ( $all || $left > 0 )
+            $items = array_merge( $items, eZURLAliasQuery::makeList( $this->rowsInExtraLanguages( $extra, max( 0, $first - $before ), $left ) ) );
+        return $this->items = $items;
+    }
+
+    private function fetchInMasks()
+    {
         $db = eZDB::instance();
         if ( $db->databaseName() === 'mongo' )
         {
@@ -315,11 +399,13 @@ class eZURLAliasQuery
         return $this->items;
     }
 
-    /*!
-     \private
-     Generates the common part of the SQL using the properties as filters and returns it.
+    /**
+     * Generates the common part of the SQL using the properties as filters and returns it.
+     *
+     * @param int[] $extraLanguageIDs for exp_urlalias: the ids of the languages
+     * @return string|false|null false when no row can match
      */
-    protected function generateSQL()
+    protected function generateSQL( array $extraLanguageIDs = array() )
     {
         if ( !in_array( $this->type, array( 'name', 'alias', 'all' ) ) )
         {
@@ -328,7 +414,15 @@ class eZURLAliasQuery
         }
 
         $db = eZDB::instance();
-        if ( $this->languages === true )
+        $table = $extraLanguageIDs ? expExtraLanguageURLAlias::TABLE : 'ezurlalias_ml';
+        if ( $extraLanguageIDs )
+        {
+            $lists = array();
+            foreach ( array_chunk( $extraLanguageIDs, expExtraLanguageFilter::LIST_SIZE ) as $chunk )
+                $lists[] = 'language_id IN ( ' . implode( ', ', array_map( 'intval', $chunk ) ) . ' )';
+            $conds[] = '( ' . implode( ' OR ', $lists ) . ' )';
+        }
+        else if ( $this->languages === true )
         {
             $langMask = trim( eZContentLanguage::languagesSQLFilter( 'ezurlalias_ml', 'lang_mask' ) );
             $conds[] = "($langMask)";
@@ -393,7 +487,7 @@ class eZURLAliasQuery
                 }
                 else
                 {
-                    $rows = $db->arrayQuery( "SELECT DISTINCT action_type FROM ezurlalias_ml" );
+                    $rows = $db->arrayQuery( "SELECT DISTINCT action_type FROM $table" );
                     $actionTypes = array();
                     foreach ( $rows as $row )
                     {
@@ -439,7 +533,7 @@ class eZURLAliasQuery
         {
         }
 
-        return "FROM ezurlalias_ml WHERE " . join( " AND ", $conds );
+        return "FROM $table WHERE " . join( " AND ", $conds );
     }
 
     /**
@@ -512,6 +606,11 @@ class eZURLAliasQuery
         $maxNumberOfLanguages = eZContentLanguage::maxCount();
         foreach ( $rows as $row )
         {
+            if ( isset( $row['language_id'] ) )
+            {
+                $list[] = array( 'always_available' => 0 ) + $row;
+                continue;
+            }
             $row['always_available'] = $row['lang_mask'] % 2;
             $mask = $row['lang_mask'] & ~1;
             for ( $i = 1; $i <= $maxNumberOfLanguages; ++$i )

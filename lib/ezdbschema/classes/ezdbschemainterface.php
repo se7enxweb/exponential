@@ -1017,6 +1017,24 @@ class eZDBSchemaInterface
     {
     }
 
+    /**
+     * The indexes a column of type text has to fit, for the engines that index no long text and make such a column shorter.
+     * exp_urlalias has none on its text: programs that read share/db_schema.dba themselves, such as the installer of
+     * Exponential Platform Legacy 2.5, do not know the length MySQL and MariaDB need for it (dbschema.ini). Its column
+     * keeps the type of an indexed one, which can be compared and searched on every engine.
+     *
+     * @param string $table
+     * @param array $tableDef
+     * @return array name => index
+     */
+    protected function textIndexes( $table, array $tableDef )
+    {
+        $indexes = isset( $tableDef['indexes'] ) ? $tableDef['indexes'] : array();
+        if ( $table === 'exp_urlalias' )
+            $indexes['exp_urlalias_text'] = array( 'type' => 'non-unique', 'fields' => array( 'text', 'id', 'link' ) );
+        return $indexes;
+    }
+
     /*!
      \private
      \static

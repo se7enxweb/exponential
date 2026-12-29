@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ބަސް</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>މީގެ އިތުރުގެ ބަސްތައް މި ތަންތަކުން ތަނަކާ ނުލައި އިތުރުކުރެވޭނެ؛ އެއްވެސް ތަނެއް ހުހަށް ނެތް ނަމަ އެކަން އަމިއްލައަށް ކުރެވޭނެ.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ތަން</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max ތަނުގެ ތެރެއިން ތަނަކާ ނުލައި އިތުރުކުރޭ</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ކޮންޓެންޓާއި ކްލާސްތަކާއި އޮބްޖެކްޓް ހާލަތުތަކާއި ޓެގްތައް އެހެން ބަސްބަހަށް ފަދައިން މި ބަހަށް ތަރުޖަމާކުރެވޭނެ، ނަމަވެސް މިއީ އެއްވެސް އިރެއްގައި އެ ތަކެތީގެ މައި ބަހަކަށް ނުވާނެ. މިކަން ފަހުން ބަދަލެއް ނުކުރެވޭނެ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ނެގިފައެއް ނެތް: %objects އޮބްޖެކްޓަށް އަދި %classes ކްލާހަށް އަދިވެސް އެ ބަހުގައި ތަރުޖަމާއެއް ހުރި.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max ގެ ތެރެއިން ބާކީ ހުރި ތަންތައް؛ %extra ބަހަކަށް ތަނެއް ނެތް</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>އެއްވެސް އިރެއްގައި މައި ބަހެއްގެ ގޮތުގައި ނޫން</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ތަނަކާ ނުލައި</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ނުނެގޭނެ: ޑްރާފްޓްތަކުން، ކުރީގެ ވާޖަންތަކުން، އޮބްޖެކްޓް ހާލަތުތަކުން، އެޑްރެސްތަކުން ނުވަތަ ޓެގްތަކުން އަދިވެސް އެ ބަސް ބޭނުންކުރޭ.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max އަށްވުރެ ގިނަ ބަސްތައް</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ޖައްސާފައި</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ޖެއްސެމުންދަނީ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ނިއްވާފައި</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ނޭނގޭ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max ތަނުގެ ތެރެއިން ތަނަކާ ނުލައި ބަސްތައް އިތުރުކުރެވޭނެ. އެހެން ބަސްބަހަށް ފަދައިން ކޮންޓެންޓް އެ ބަސްތަކަށް ތަރުޖަމާކުރެވި އެ ބަސްތަކުން ދައްކާނެ، ނަމަވެސް އެއީ އޮބްޖެކްޓެއްގެ ނުވަތަ ކްލާހެއްގެ މައި ބަހަކަށް ނުވެވޭނެ. ތަނެއް އޮންނަ ބަސްތައް ހުރި ގޮތަށް ހުންނާނެ.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ޖެއްސުމަށް މި ކަންތައްތައް ހުރަސްއަޅާ:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>އަމިއްލައަށް %max ތަން ކިޔާ އެކްސްޓެންޝަންތަކާއި ސެޓިންގްސް ކުރިއަށްވެސް މަސައްކަތްކުރާނެ، އަދި އެހެން ބަސްތައް ނުފެންނާނެ. މި ކޮމާންޑުން އެ ތަކެތި ލިސްޓްކޮށްދޭ:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>މި %count ބަސް ނެގުމުން މިކަން ނިއްވޭނެ.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ޖައްސާ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ނިއްވާ</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ބަހެއް އިތުރުކުރެވިފައެއް ނެތް: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ނެގިފައެއް ނެތް: ޑްރާފްޓްތަކުން، ކުރީގެ ވާޖަންތަކުން، އޮބްޖެކްޓް ހާލަތުތަކުން، އެޑްރެސްތަކުން ނުވަތަ ޓެގްތަކުން އަދިވެސް އެ ބަސް ބޭނުންކުރޭ.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max ތަނުގެ އިތުރުގެ ބަސްތައް ވަނީ ނިއްވާފައި.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max ތަނުގެ އިތުރުގެ ބަސްތައް ވަނީ ޖައްސާފައި.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>އެއްވެސް އެއްޗެއް ބަދަލުކުރެވިފައެއް ނުވޭ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>މި ޑޭޓާބޭހުގައިވާ Exponential Platform އެއްގައި މަދު މިނެޓްކޮޅަކަށް ކުރީގެ ޖަވާބު ހުރެދާނެ. އެފަދަ އެއްޗެއް އޮތް ނަމަ، އޭގެ ފޯލްޑަރުގައި އޭގެ ކޭޝް ސާފުކުރައްވާ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>އެންމެ ފަހު ފިޔަވަޅު %minutes މިނެޓް ފަހުން އެޅޭނެ. އޭރުން މި ޞަފްޙާ އަލުން ލޯޑްކުރައްވާ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>އެހެން އެއްވެސް ސޮފްޓްވެއަރަކުން މި ޑޭޓާބޭހަށް ނުލިޔޭ، ނުވަތަ އެއީ %max ތަނުގެ އިތުރުގެ ބަސްތައް އެނގޭ ނުވަތަ ރައްކާކުރުން ދެކޮޅުހަދާ ވާޖަނެއް. އޭގެ ކޭޝް ވަނީ ސާފުކުރެވިފައި.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>މި ބަސްތައް ނޭނގޭ އެހެން Exponential އަކުން ނުވަތަ Platform އަކުން ރައްކާކުރާއިރު އެ ބަސްތަކުގެ ތަރުޖަމާތައް ގެއްލޭނެ، އަދި އެފަދަ ކޮންމެ އެއްޗެއް މިތަނަކުން ނުދެނެގަނެވޭނެ.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>މި ބަސްތައް އެނގެނީ ކޮން ވާޖަންތަކަކަށް</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>އެއްވެސް އެއްޗެއް ބަދަލުކުރެވިފައެއް ނުވޭ: ފުރަތަމަ އެހެން ސޮފްޓްވެއަރާ ބެހޭ ބޮކުހުގައި ފާހަގަ ޖަހާ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>އެއް ފިޔަވަޅު ބާކީއެބައޮތް. އެ ފިޔަވަޅު %minutes މިނެޓް ފަހުން އެޅޭނެ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>ތާރީޚާއި އަދަދާއި ފައިސާ އެ ބަހުގައި ލިޔެވޭ ގޮތް، share/locale އިން</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ތަނަކާ ނުލައި، ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ނުނެގޭނެ: މި ބަހުގައި ޝާއިޢުކުރެވިފައިވާ ކޮންޓެންޓަކާއި ކްލާހެއް ނެތް، ނަމަވެސް ޑްރާފްޓްތަކުން، ކުރީގެ ވާޖަންތަކުން، އޮބްޖެކްޓް ހާލަތުތަކުން، އެޑްރެސްތަކުން ނުވަތަ ޓެގްތަކުން އަދިވެސް އެ ބަސް ބޭނުންކުރޭ. ފުރަތަމަ އެ ތަރުޖަމާތައް ނަގާލައްވާ.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name ގައި ނަން: ޖެހުން ލާޒިމު</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: މި ބަހަކީ މައި ބަހަކަށް ނުވެވޭނެ ބަހެއް، އެކަމަށް އެހެން ބަހެއް ހިޔާރުކުރައްވާ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ލިސްޓް</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ހިޔާރުކުރެވިފައިވާ ކޮންޓެންޓް ބަސް %language މިހާރު ނެތް. އެހެން ބަހެއް ހިޔާރުކުރައްވާ.</translation>
     </message>
 </context>
 <context>

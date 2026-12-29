@@ -73,9 +73,12 @@ class expSubitemsBuiltinColumn extends expSubitemsColumn
             case 'published':
                 return $object instanceof eZContentObject ? (int)$object->attribute( 'published' ) : null;
             case 'translations':
-                return $object instanceof eZContentObject
-                    ? array_values( eZContentLanguage::decodeLanguageMask( $object->attribute( 'language_mask' ), true )['language_list'] )
-                    : array();
+                if ( !$object instanceof eZContentObject )
+                    return array();
+                $locales = array_values( eZContentLanguage::decodeLanguageMask( $object->attribute( 'language_mask' ), true )['language_list'] );
+                foreach ( $object->languageSet()->extraIDs() as $languageID )
+                    $locales[] = (string)eZContentLanguage::fetch( $languageID )->attribute( 'locale' );
+                return $locales;
             case 'section':
                 if ( !$object instanceof eZContentObject )
                     return null;

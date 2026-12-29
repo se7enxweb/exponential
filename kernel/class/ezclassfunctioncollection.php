@@ -31,13 +31,13 @@ class eZClassFunctionCollection
             $classNameFilter = eZContentClassName::sqlFilter( 'cc' );
             $version = eZContentClass::VERSION_STATUS_DEFINED;
 
-            $sql = "SELECT DISTINCT cc.*, $classNameFilter[nameField] " .
+            $sql = "SELECT DISTINCT cc.*, $classNameFilter[selectField] " .
                    "FROM ezcontentclass cc, ezcontentclass_classgroup ccg, $classNameFilter[from] " .
                    "WHERE cc.version = $version" .
                    "      AND cc.id = ccg.contentclass_id" .
                    "      AND $groupFilter" .
                    "      AND $classNameFilter[where] " .
-                   "ORDER BY $classNameFilter[nameField] ASC";
+                   "ORDER BY $classNameFilter[orderBy] ASC";
 
             $rows = $db->arrayQuery( $sql );
             $classes = eZPersistentObject::handleRows( $rows, 'eZContentClass', true );

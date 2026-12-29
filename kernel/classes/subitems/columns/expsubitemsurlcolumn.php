@@ -183,11 +183,13 @@ class expSubitemsURLColumn extends expSubitemsFieldColumn
         $rows = $db->arrayQuery( 'SELECT * FROM ezurlalias_ml WHERE action IN ( ' . implode( ', ', $actions ) . ' )' );
         if ( !is_array( $rows ) )
             return;
+        foreach ( $ids as $i => $id )
+            $actions[$i] = 'eznode:' . $id;
         $byNode = array_fill_keys( $ids, array() );
-        foreach ( $rows as $row )
+        foreach ( array_merge( $rows, expExtraLanguageURLAlias::find( array( 'action' => $actions ) ) ) as $row )
             $byNode[(int)substr( $row['action'], strlen( 'eznode:' ) )][] = $row;
         foreach ( $byNode as $id => $nodeRows )
-            self::remember( 'aliases', $id, $nodeRows ? eZPersistentObject::handleRows( $nodeRows, 'eZURLAliasML', true ) : array() );
+            self::remember( 'aliases', $id, eZURLAliasML::objects( $nodeRows ) );
     }
 
     /** The locations of every object of the page, one query (the nodes fetchByContentObjectID() gives per object). */

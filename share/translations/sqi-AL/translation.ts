@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Gjuhë: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Gjuhë të tjera përtej tyre mund të shtohen pa një nga këto vende; kur nuk ka asnjë të lirë, kjo ndodh vetvetiu.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Vendi</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Shtoje pa një nga %max vendet</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Përmbajtja, klasat, gjendjet e objekteve dhe etiketat mund të përkthehen në të si në çdo gjuhë tjetër, por ajo nuk është kurrë gjuha e tyre kryesore. Kjo nuk mund të ndryshohet më vonë.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) nuk u hoq: objekte (%objects) dhe klasa (%classes) kanë ende përkthim në të.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Vende të lira nga %max; gjuhë pa vend: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>kurrë si gjuhë kryesore</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>pa vend</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nuk mund të hiqet: skica, versione të vjetra, gjendje objektesh, adresa ose etiketa e përdorin ende.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Më shumë se %max gjuhë</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Aktivizuar</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Duke u aktivizuar</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Çaktivizuar</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>I panjohur</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Gjuhët mund të shtohen pa një nga %max vendet. Përmbajtja përkthehet në to dhe shfaqet në to si në çdo gjuhë tjetër, por ato nuk mund të jenë gjuha kryesore e një objekti ose e një klase. Gjuhët me vend mbeten siç janë.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Këto pengojnë aktivizimin:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Zgjerimet dhe cilësimet që i lexojnë vetë %max vendet vazhdojnë të funksionojnë dhe nuk i shohin gjuhët e tjera. Kjo komandë i liston:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Mund të çaktivizohet pasi të hiqen këto %count gjuhë.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Aktivizo</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Çaktivizo</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Nuk u shtua asnjë gjuhë: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) nuk u hoq: skica, versione të vjetra, gjendje objektesh, adresa ose etiketa e përdorin ende.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Gjuhët përtej %max vendeve janë çaktivizuar.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Gjuhët përtej %max vendeve janë aktivizuar.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nuk u ndryshua asgjë: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Një Exponential Platform në këtë bazë të dhënash mund ta ketë përgjigjen e vjetër për disa minuta. Nëse ka një të tillë, pastroni memorien e tij të përkohshme në direktorinë e tij:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Hapi i fundit mund të kryhet pas %minutes minutash. Atëherë ngarkojeni sërish këtë faqe.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Asnjë softuer tjetër nuk shkruan në këtë bazë të dhënash, ose është një version që i njeh gjuhët përtej %max vendeve ose refuzon të ruajë. Memoria e tij e përkohshme është pastruar.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Një Exponential tjetër ose një Platform që nuk i njeh këto gjuhë do t'i humbiste përkthimet e tyre kur ruan, dhe jo çdo i tillë mund të dallohet këtu.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Cilat versione i njohin</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Nuk u ndryshua asgjë: shënoni fillimisht kutinë për softuerin tjetër.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Ka mbetur një hap. Mund të kryhet pas %minutes minutash.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Si shkruhen në të datat, numrat dhe shumat e parave, nga share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, pa vend</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name nuk mund të hiqet: në të nuk ka asnjë përmbajtje të publikuar dhe asnjë klasë, por skica, versione të vjetra, gjendje objektesh, adresa ose etiketa e përdorin ende. Hiqni fillimisht ato përkthime.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
         <source>Name in %language_name: input required</source>
         <translation>Emri në gjuhën %language_name: kërkohet vlerë</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: kjo gjuhë nuk mund të jetë gjuha kryesore, zgjidhni një tjetër për të</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>List</source>
         <translation>Listë</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Gjuha e zgjedhur e përmbajtjes %language nuk ekziston më. Zgjidhni një tjetër.</translation>
     </message>
 </context>
 <context>

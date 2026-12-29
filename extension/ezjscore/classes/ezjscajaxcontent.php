@@ -283,6 +283,12 @@ class ezjscAjaxContent
         $ret['class_name']              	= $contentObject->attribute( 'class_name' );
         $ret['path_identification_string'] 	= $node ? $node->attribute( 'path_identification_string' ) : '';
         $ret['translations']            	= eZContentLanguage::decodeLanguageMask($contentObject->attribute( 'language_mask' ), true);
+        // languages without a bit in the mask (Exponential 6.0.15 with more than 62 languages)
+        if ( method_exists( $contentObject, 'languageSet' ) )
+        {
+            foreach ( $contentObject->languageSet()->extraIDs() as $languageID )
+                $ret['translations']['language_list'][$languageID] = eZContentLanguage::fetch( $languageID )->attribute( 'locale' );
+        }
         // the main language, for the language badges' state (the language list is cached: no query per row)
         $ret['initial_language']        	= (string) $contentObject->attribute( 'initial_language_code' );
         $ret['can_edit']                	= $contentObject->attribute( 'can_edit' );

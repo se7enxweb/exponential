@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count राव</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>बेफोरनिख्रुइ बांसिन रावफोरखौ एरैबा थान गैयालासे जोरावनो हायो; जेब्ला मोनसेबो थान खालि थाया, अब्ला बेयो गावनो गाव जायो.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>थान</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>बेखौ %max थाननि मोनसेबो गैयालासे जोराव</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>बिषयबस्तु, क्लास, बस्तुनि अबस्था आरो टेगफोरखौ गुबुन रावबादिनो बे रावआव अनुबाद खालामनो हायो, नाथाय बेयो माब्लाबाबो बेफोरनि मुख्य राव नङा. बेखौ उनाव सोलायनो हाया.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) आगाय जायाखै: %objects बस्तु आरो %classes क्लासनि दिनैबो बेयाव अनुबाद दङ.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max थाननिफ्राय आद्रा थानाय थान; %extra रावहा थान गैया</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>मुख्य राव महरै माब्लाबाबो नङा</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>थान गैयालासे</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>आगायनो हाया: खस्रा, गोजाम भार्सन, बस्तुनि अबस्था, ठिकाना एबा टेगफोरा दासिमबो बेखौ बाहायगासिनो दं.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max निख्रुइ बांसिन राव</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>चालु खालामनाय</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>चालु खालामगासिनो दं</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>बन्द खालामनाय</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>सिन्हाखै</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max थाननि मोनसेबो गैयालासे रावफोरखौ जोरावनो हायो. गुबुन रावबादिनो बिषयबस्तुखौ बे रावफोराव अनुबाद खालामनाय आरो दिन्थिनाय जायो, नाथाय बेफोरा मोनसेबो बस्तु एबा क्लासनि मुख्य राव जानो हाया. थान थानाय रावफोरा दं बायदिनो थायो.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>चालु खालामनायाव बे हेंथाफोर दं:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>जाय एक्सटेनसन आरो सेटिंफोरा %max थानखौ गावनो फरायो, बेफोरा खामानि मावबाय थायो आरो गुबुन रावफोरखौ नुआ. बे कमान्डआ बेफोरनि तालिका दिन्थियो:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>बे %count रावखौ आगायनायनि उनाव बेखौ बन्द खालामनो हायो.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>चालु खालाम</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>बन्द खालाम</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>मुङैबो राव जोराव जायाखै: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) खौ आगायनाय जायाखै: खस्रा, गोजाम भार्सन, बस्तुनि अबस्था, ठिकाना एबा टेगफोरा दासिमबो बेखौ बाहायगासिनो दं.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max थाननिख्रुइ बांसिन रावनि खाबुआ बन्द दं.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max थाननिख्रुइ बांसिन रावनि खाबुआ चालु दं.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>मुङैबो सोलायनाय जायाखै: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>बे डेटाबेसआव थानाय Exponential Platform आव खायसे मिनिटसिम गोजाम फिननाय थानो हागौ. जुदि एरैबा दं, अब्ला बेनि फोल्डारआव बेनि क्यासखौ सिन्द्राय खालाम:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>जोबथा आगानखौ %minutes मिनिटनि उनाव खालामनो हागोन. अब्ला बे फोथाखौ फिन ल’ड खालाम.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>गुबुन मोनसेबो सफ्टवेरआ बे डेटाबेसआव लिरा, एबा बेयो एरैबा भार्सन जाय %max थाननिख्रुइ बांसिन रावफोरखौ मिथियो एबा रैखा खालामनो नागारो. बेनि क्यासखौ सिन्द्राय खालामनाय जाबाय.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>बे रावफोरखौ मिथियि गुबुन Exponential एबा Platform आ रैखा खालामनाय समाव बेफोरनि अनुबादफोरखौ खोमागोन, आरो एरैबा गासैखौबो बेयाव सिनायनो हाया.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>बबे भार्सनफोरा बे रावफोरखौ मिथियो</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>मुङैबो सोलायनाय जायाखै: सिगां गुबुन सफ्टवेरनि सोमोन्दै थानाय बक्सआव चिन्हा खालाम.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>मोनसे आगान आद्रा दं. बेखौ %minutes मिनिटनि उनाव खालामनो हागोन.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>बेआव तारिख, गिनानाय आरो मुद्रा माबोरै लिरनाय जायो, share/locale निफ्राय</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, थान गैयालासे</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name खौ आगायनो हाया: बे रावआव मोनसेबो फोरमायनाय बिषयबस्तु आरो क्लास गैया, नाथाय खस्रा, गोजाम भार्सन, बस्तुनि अबस्था, ठिकाना एबा टेगफोरा दासिमबो बेखौ बाहायगासिनो दं. सिगां बे अनुबादफोरखौ आगाय.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name आव मुं: इनपुट गोनांनो</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: बे रावआ मुख्य राव जानो हाया, बेनि थाखाय गुबुन राव सायख्रा</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>तालिका</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>सायख्रानाय बिषयबस्तु राव %language आ दा गैया. गुबुन मोनसे सायख्रा.</translation>
     </message>
 </context>
 <context>

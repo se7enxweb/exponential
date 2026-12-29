@@ -1958,3 +1958,54 @@ CREATE TABLE exp_encryption_audit (
 );
 CREATE INDEX exp_encryption_audit_created ON exp_encryption_audit ( created );
 CREATE INDEX exp_encryption_audit_op ON exp_encryption_audit ( operation, created );
+-- Languages beyond the 62 of ezcontent_language (exp_language), and what exists in them. Empty until they are switched on.
+CREATE TABLE exp_language (
+  disabled integer NOT NULL DEFAULT 0,
+  id bigint NOT NULL DEFAULT 0,
+  locale varchar(20) NOT NULL DEFAULT '',
+  name varchar(255) NOT NULL DEFAULT '',
+  PRIMARY KEY ( id )
+);
+CREATE UNIQUE INDEX exp_language_locale ON exp_language ( locale );
+CREATE TABLE exp_content_translation (
+  contentobject_id integer NOT NULL DEFAULT 0,
+  is_edited integer NOT NULL DEFAULT 0,
+  language_id bigint NOT NULL DEFAULT 0,
+  version integer NOT NULL DEFAULT 0,
+  PRIMARY KEY ( contentobject_id, version, language_id )
+);
+CREATE INDEX exp_content_translation_lang ON exp_content_translation ( language_id, contentobject_id );
+CREATE TABLE exp_class_translation (
+  contentclass_id integer NOT NULL DEFAULT 0,
+  contentclass_version integer NOT NULL DEFAULT 0,
+  language_id bigint NOT NULL DEFAULT 0,
+  name varchar(255) NOT NULL DEFAULT '',
+  PRIMARY KEY ( contentclass_id, contentclass_version, language_id )
+);
+CREATE INDEX exp_class_translation_lang ON exp_class_translation ( language_id );
+CREATE TABLE exp_state_translation (
+  description text,
+  language_id bigint NOT NULL DEFAULT 0,
+  name varchar(45) NOT NULL DEFAULT '',
+  owner_id integer NOT NULL DEFAULT 0,
+  owner_type integer NOT NULL DEFAULT 0,
+  PRIMARY KEY ( owner_type, owner_id, language_id )
+);
+CREATE INDEX exp_state_translation_lang ON exp_state_translation ( language_id );
+CREATE TABLE exp_urlalias (
+  action varchar(255) NOT NULL DEFAULT '',
+  action_type varchar(32) NOT NULL DEFAULT '',
+  alias_redirects integer NOT NULL DEFAULT 1,
+  id integer NOT NULL DEFAULT 0,
+  is_alias integer NOT NULL DEFAULT 0,
+  is_original integer NOT NULL DEFAULT 0,
+  language_id bigint NOT NULL DEFAULT 0,
+  link integer NOT NULL DEFAULT 0,
+  parent integer NOT NULL DEFAULT 0,
+  text text NOT NULL,
+  text_md5 varchar(32) NOT NULL DEFAULT '',
+  PRIMARY KEY ( parent, text_md5, language_id )
+);
+CREATE INDEX exp_urlalias_action ON exp_urlalias ( action, is_original );
+CREATE INDEX exp_urlalias_id ON exp_urlalias ( id );
+CREATE INDEX exp_urlalias_lang ON exp_urlalias ( language_id );

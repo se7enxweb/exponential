@@ -1,0 +1,18 @@
+{
+    "command:explanguageextra": {
+        "en": "Switch content languages beyond the 62nd on or off, and show what stands against it; without an argument it only shows the state",
+        "de": "Inhaltssprachen über die 62. hinaus ein- oder ausschalten und zeigen, was dagegen spricht; ohne Argument zeigt der Befehl nur den Zustand"
+    },
+    "command:explanguageextra --files": {
+        "en": "Name each file that reads the 62 places itself, not only how many there are",
+        "de": "Jede Datei nennen, die die 62 Plätze selbst liest, nicht nur ihre Zahl"
+    },
+    "command:explanguageextra --confirm-other-software": {
+        "en": "With enable, second run: no other software writes to this database, or it is a version that knows languages beyond the 62nd or refuses to save, and its cache was cleared after the first run",
+        "de": "Mit enable, zweiter Lauf: Keine andere Software schreibt in diese Datenbank, oder es ist eine Version, die Sprachen über die 62. hinaus kennt oder das Speichern verweigert, und ihr Cache wurde nach dem ersten Lauf geleert"
+    },
+    "command:explanguageextra --platform-cache-cleared": {
+        "en": "With enable, second run, enough where the database names a Platform: its cache was cleared after the first run",
+        "de": "Mit enable, zweiter Lauf, genügt, wenn die Datenbank eine Platform nennt: Ihr Cache wurde nach dem ersten Lauf geleert"
+    }
+}

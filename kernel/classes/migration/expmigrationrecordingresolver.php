@@ -380,7 +380,7 @@ class expMigrationRecordingResolver implements expMigrationRecordingSource
             $list = array();
             foreach ( (array)$item->allTranslations() as $t )
             {
-                $language = eZContentLanguage::fetch( (int)$t->attribute( 'language_id' ) & ~1 );
+                $language = eZContentLanguage::fetch( (int)$t->realLanguageID() );
                 if ( $language && (string)$t->attribute( 'name' ) !== '' )
                     $list[(string)$language->attribute( 'locale' )] = (string)$t->attribute( 'name' );
             }

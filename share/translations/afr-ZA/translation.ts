@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count tale</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Verdere tale kan sonder een van hierdie plekke bygevoeg word; wanneer geen plek vry is nie, gebeur dit vanself.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Plek</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Voeg dit by sonder een van die %max plekke</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Inhoud, klasse, objektoestande en sleutelwoorde kan soos in enige ander taal hierin vertaal word, maar dit is nooit hul hooftaal nie. Dit kan nie later verander word nie.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) is nie verwyder nie: %objects objekte en %classes klasse het steeds &apos;n vertaling daarin.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Plekke oor van %max; %extra tale het geen plek nie</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nooit as hooftaal nie</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>sonder 'n plek</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kan nie verwyder word nie: konsepte, ou weergawes, objektoestande, adresse of sleutelwoorde gebruik dit nog.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Meer as %max tale</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Aangeskakel</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Word aangeskakel</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Afgeskakel</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Onbekend</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Tale kan sonder een van die %max plekke bygevoeg word. Inhoud word daarin vertaal en vertoon soos in enige ander taal, maar hulle kan nie die hooftaal van 'n objek of 'n klas wees nie. Tale met 'n plek bly soos hulle is.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Dit verhinder die aanskakeling:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Uitbreidings en instellings wat self die %max plekke lees, bly werk en sien nie die ander tale nie. Hierdie opdrag lys hulle:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Dit kan afgeskakel word sodra hierdie %count tale verwyder is.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Skakel aan</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Skakel af</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Geen taal is bygevoeg nie: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) is nie verwyder nie: konsepte, ou weergawes, objektoestande, adresse of sleutelwoorde gebruik dit nog.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Tale bo die %max plekke is afgeskakel.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Tale bo die %max plekke is aangeskakel.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Niks is verander nie: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>'n Exponential Platform op hierdie databasis kan nog 'n paar minute lank die ou antwoord hê. As daar een is, maak sy kas in sy gids skoon:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Die laaste stap kan oor %minutes minute gedoen word. Laai dan hierdie bladsy weer.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Geen ander sagteware skryf na hierdie databasis nie, of dit is 'n weergawe wat tale bo die %max plekke ken of weier om te stoor. Sy kas is skoongemaak.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>'n Ander Exponential of 'n Platform wat nie hierdie tale ken nie, sou hul vertalings verloor wanneer dit stoor, en nie elkeen kan hier herken word nie.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Watter weergawes hulle ken</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Niks is verander nie: merk eers die merkblokkie oor die ander sagteware.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Een stap oor. Dit kan oor %minutes minute gedoen word.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Hoe datums, getalle en geld daarin geskryf word, vanaf share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, sonder 'n plek</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kan nie verwyder word nie: geen gepubliseerde inhoud en geen klas is daarin nie, maar konsepte, ou weergawes, objektoestande, adresse of sleutelwoorde gebruik dit nog. Verwyder eers daardie vertalings.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Naam in %language_name: invoer vereis</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: hierdie taal kan nie die hooftaal wees nie, kies 'n ander een daarvoor</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ Die klas van die nodus moet met die ruil-funksie verander word.</translation>
     <message>
         <source>List</source>
         <translation>Lys</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Die gekose inhoudtaal %language bestaan nie meer nie. Kies 'n ander een.</translation>
     </message>
 </context>
 <context>

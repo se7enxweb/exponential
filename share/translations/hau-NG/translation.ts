@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Harsuna %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ana iya ƙara harsunan da suka wuce su ba tare da ɗaya daga cikin waɗannan wurare ba; idan babu wurin da ya rage, hakan yana faruwa da kansa.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Wuri</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ƙara shi ba tare da ɗaya daga cikin wurare %max ba</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Ana iya fassara abun ciki, rukunoni, halayen abu da alamomi zuwa cikinsa kamar kowane harshe, amma ba ya taɓa zama babban harshensu. Ba za a iya canza wannan daga baya ba.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Ba a cire %name (%locale) ba: Abubuwa %objects da Rukunai %classes har yanzu suna da Fassara a cikinsa.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Wuraren da suka rage cikin %max; harsuna %extra ba su da wuri</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ba ya taɓa zama babban harshe</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ba tare da wuri ba</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ba za a iya cire shi ba: daftari, tsofaffin sigogi, halayen abu, adiresoshi ko alamomi har yanzu suna amfani da shi.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Harsuna fiye da %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>An kunna</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Ana kan kunnawa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>An kashe</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ba a sani ba</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Ana iya ƙara harsuna ba tare da ɗaya daga cikin wurare %max ba. Ana fassara abun ciki zuwa cikinsu kuma ana nuna shi a cikinsu kamar a kowane harshe, amma ba za su iya zama babban harshen abu ko rukuni ba. Harsunan da ke da wuri suna nan yadda suke.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Abubuwan da ke hana kunnawa su ne:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ƙari da saituna waɗanda ke karanta wurare %max da kansu suna ci gaba da aiki, amma ba sa ganin sauran harsunan. Wannan umarni yana jera su:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Ana iya kashe shi da zarar an cire waɗannan harsuna %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Kunna</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Kashe</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ba a ƙara harshe ba: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ba a cire %name (%locale) ba: daftari, tsofaffin sigogi, halayen abu, adiresoshi ko alamomi har yanzu suna amfani da shi.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>An kashe harsunan da suka wuce wurare %max.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>An kunna harsunan da suka wuce wurare %max.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ba a canza komai ba: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform da ke kan wannan ma'adanar bayanai zai iya riƙe tsohuwar amsa na wasu mintuna. Idan akwai shi, a share ma'ajiyarsa ta ɗan lokaci a cikin kundin adireshinsa:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Za a iya yin mataki na ƙarshe bayan mintuna %minutes. A sake loda wannan shafi a lokacin.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Babu wata manhaja da ke rubutu a wannan ma'adanar bayanai, ko kuma siga ce da ta san harsunan da suka wuce wurare %max ko take ƙin ajiyewa. An share ma'ajiyarta ta ɗan lokaci.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Wani Exponential ko Platform da bai san waɗannan harsuna ba zai rasa fassarorinsu idan ya ajiye, kuma ba kowannensu ake iya ganewa a nan ba.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Sigogin da suka san su</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ba a canza komai ba: da farko a saka alama a akwatin zaɓi game da sauran manhajoji.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Saura mataki ɗaya. Za a iya yin sa bayan mintuna %minutes.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Yadda ake rubuta kwanan wata, lambobi da kuɗi a cikinsa, daga share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ba tare da wuri ba</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Ba za a iya cire %name ba: babu abun cikin da aka wallafa ko rukuni a cikinsa, amma daftari, tsofaffin sigogi, halayen abu, adiresoshi ko alamomi har yanzu suna amfani da shi. Da farko a cire waɗannan fassarori.</translation>
     </message>
 </context>
 <context>
@@ -58853,6 +58985,10 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Suna a %language_name: ana buƙatar shigarwa</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: wannan harshe ba zai iya zama babban harshe ba, a zaɓi wani harshe dominsa</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59094,6 +59230,10 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <message>
         <source>List</source>
         <translation>Jeri</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Harshen abun ciki da aka zaɓa %language ba ya nan kuma. A zaɓi wani.</translation>
     </message>
 </context>
 <context>

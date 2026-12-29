@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ta til</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Ulardan ortiq tillarni bu joylardan birisiz qoʻshish mumkin; boʻsh joy qolmaganda bu oʻz-oʻzidan sodir boʻladi.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Joy</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Tilni %max ta joydan birini egallamasdan qoʻshish</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Kontent, sinflar, obyekt holatlari va teglarni bu tilga boshqa har qanday til kabi tarjima qilish mumkin, lekin u hech qachon ularning asosiy tili boʻlmaydi. Buni keyin oʻzgartirib boʻlmaydi.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) olib tashlanmadi: %objects ta obyekt va %classes ta sinfning hali ham bu tilda tarjimasi bor.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max ta joydan qolgani; %extra ta tilning joyi yoʻq</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>hech qachon asosiy til boʻlmaydi</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>joyi yoʻq</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Olib tashlab boʻlmaydi: qoralamalar, eski versiyalar, obyekt holatlari, manzillar yoki teglar uni hali ham ishlatmoqda.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max tadan ortiq til</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Yoqildi</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Yoqilmoqda</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Oʻchirildi</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Nomaʼlum</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Tillarni %max ta joydan birisiz qoʻshish mumkin. Kontent boshqa har qanday tildagi kabi ularga tarjima qilinadi va ularda koʻrsatiladi, lekin ular obyekt yoki sinfning asosiy tili boʻla olmaydi. Joyi bor tillar oʻz holicha qoladi.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Yoqishga quyidagilar toʻsqinlik qilmoqda:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max ta joyni oʻzi oʻqiydigan kengaytmalar va sozlamalar ishlashda davom etadi, lekin boshqa tillarni koʻrmaydi. Bu buyruq ularning roʻyxatini chiqaradi:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Bu %count ta til olib tashlangandan keyin uni oʻchirish mumkin.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Yoqish</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Oʻchirish</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Hech bir til qoʻshilmadi: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) olib tashlanmadi: qoralamalar, eski versiyalar, obyekt holatlari, manzillar yoki teglar uni hali ham ishlatmoqda.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max ta joydan ortiq tillar oʻchirilgan.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max ta joydan ortiq tillar yoqilgan.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Hech narsa oʻzgartirilmadi: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Bu maʼlumotlar bazasidagi Exponential Platform bir necha daqiqa eski javobni saqlab turishi mumkin. Agar u mavjud boʻlsa, uning katalogida keshini tozalang:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Oxirgi qadamni %minutes daqiqadan keyin bajarish mumkin. Oʻshanda bu sahifani qayta yuklang.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Bu maʼlumotlar bazasiga boshqa hech qanday dastur yozmaydi yoki yozadigan dastur %max ta joydan ortiq tillarni biladigan yoxud saqlashni rad etadigan versiyadir. Uning keshi tozalangan.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Bu tillarni bilmaydigan boshqa Exponential yoki Platform saqlash paytida ularning tarjimalarini yoʻqotadi va bundaylarning hammasini ham bu yerda aniqlab boʻlmaydi.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Bu tillarni qaysi versiyalar biladi</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Hech narsa oʻzgartirilmadi: avval boshqa dasturlar haqidagi katakchani belgilang.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Bitta qadam qoldi. Uni %minutes daqiqadan keyin bajarish mumkin.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Sanalar, sonlar va pul miqdorlari bu tilda qanday yozilishi, share/locale dan</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, joyi yoʻq</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name tilini olib tashlab boʻlmaydi: unda nashr qilingan kontent ham, sinf ham yoʻq, lekin qoralamalar, eski versiyalar, obyekt holatlari, manzillar yoki teglar uni hali ham ishlatmoqda. Avval oʻsha tarjimalarni olib tashlang.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
         <source>Name in %language_name: input required</source>
         <translation>%language_name tilidagi nom: kiritish talab qilinadi</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: bu til asosiy til boʻla olmaydi, asosiy til uchun boshqasini tanlang</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>List</source>
         <translation>Roʻyxat</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Tanlangan kontent tili %language endi mavjud emas. Boshqasini tanlang.</translation>
     </message>
 </context>
 <context>

@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>භාෂා %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ඒවාට ඔබ්බෙන් වූ භාෂා මෙම ඉඩවලින් එකක් නොමැතිව එක් කළ හැක; කිසිදු ඉඩක් නිදහස් නැති විට එය ඉබේම සිදු වේ.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ඉඩ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ඉඩ %max න් එකක් නොමැතිව එය එක් කරන්න</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>අන්තර්ගතය, පන්ති, වස්තු තත්ත්ව සහ ටැග වෙනත් ඕනෑම භාෂාවකට මෙන් මෙයට පරිවර්තනය කළ හැක, නමුත් මෙය කිසි විටෙකත් ඒවායේ ප්‍රධාන භාෂාව නොවේ. මෙය පසුව වෙනස් කළ නොහැක.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ඉවත් කර නැත: වස්තු %objects ක් සහ පන්ති %classes ක තවමත් එහි පරිවර්තනයක් ඇත.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max න් ඉතිරි ඉඩ; භාෂා %extra කට ඉඩක් නැත</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>කිසි විටෙකත් ප්‍රධාන භාෂාව ලෙස නොවේ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ඉඩක් නොමැතිව</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ඉවත් කළ නොහැක: කෙටුම්පත්, පැරණි අනුවාද, වස්තු තත්ත්ව, ලිපින හෝ ටැග තවමත් එය භාවිත කරයි.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>භාෂා %max කට වඩා</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ක්‍රියාත්මක කර ඇත</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ක්‍රියාත්මක කරමින් පවතී</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>අක්‍රිය කර ඇත</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>නොදන්නා</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ඉඩ %max න් එකක් නොමැතිව භාෂා එක් කළ හැක. වෙනත් ඕනෑම භාෂාවක මෙන් අන්තර්ගතය ඒවාට පරිවර්තනය කර ඒවායින් පෙන්වනු ලැබේ, නමුත් ඒවාට වස්තුවක හෝ පන්තියක ප්‍රධාන භාෂාව විය නොහැක. ඉඩක් ඇති භාෂා තිබෙන පරිදිම පවතී.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ක්‍රියාත්මක කිරීමට මේවා බාධා වේ:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>ඉඩ %max තමන් විසින්ම කියවන දිගු සහ සැකසුම් දිගටම ක්‍රියා කරන අතර අනෙක් භාෂා නොදකී. මෙම විධානය ඒවා ලැයිස්තුගත කරයි:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>මෙම භාෂා %count ඉවත් කළ පසු එය අක්‍රිය කළ හැක.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ක්‍රියාත්මක කරන්න</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>අක්‍රිය කරන්න</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>කිසිදු භාෂාවක් එක් කර නැත: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ඉවත් කර නැත: කෙටුම්පත්, පැරණි අනුවාද, වස්තු තත්ත්ව, ලිපින හෝ ටැග තවමත් එය භාවිත කරයි.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>ඉඩ %max ට ඔබ්බෙන් වූ භාෂා අක්‍රිය කර ඇත.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>ඉඩ %max ට ඔබ්බෙන් වූ භාෂා ක්‍රියාත්මක කර ඇත.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>කිසිවක් වෙනස් නොකරන ලදී: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>මෙම දත්ත සමුදායේ ඇති Exponential Platform එකක විනාඩි කිහිපයක් පැරණි පිළිතුර තිබිය හැක. එවැන්නක් තිබේ නම්, එහි නාමාවලියේදී එහි හැඹිලිය හිස් කරන්න:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>අවසාන පියවර විනාඩි %minutes කට පසු කළ හැක. එවිට මෙම පිටුව නැවත පූරණය කරන්න.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>වෙනත් කිසිදු මෘදුකාංගයක් මෙම දත්ත සමුදායට නොලියයි, නැතහොත් එය ඉඩ %max ට ඔබ්බෙන් වූ භාෂා දන්නා හෝ සුරැකීම ප්‍රතික්ෂේප කරන අනුවාදයකි. එහි හැඹිලිය හිස් කර ඇත.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>මෙම භාෂා නොදන්නා වෙනත් Exponential එකකට හෝ Platform එකකට සුරැකීමේදී ඒවායේ පරිවර්තන අහිමි වනු ඇත, එවැනි සෑම එකක්ම මෙහිදී හඳුනාගත නොහැක.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ඒවා දන්නා අනුවාද මොනවාද</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>කිසිවක් වෙනස් නොකරන ලදී: පළමුව වෙනත් මෘදුකාංග පිළිබඳ කොටුව ටික් කරන්න.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>එක් පියවරක් ඉතිරිව ඇත. එය විනාඩි %minutes කට පසු කළ හැක.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>share/locale අනුව, දිනයන්, සංඛ්‍යා සහ මුදල් එහි ලියන ආකාරය</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ඉඩක් නොමැතිව, ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ඉවත් කළ නොහැක: ප්‍රකාශිත අන්තර්ගතයක් හෝ පන්තියක් එහි නැත, නමුත් කෙටුම්පත්, පැරණි අනුවාද, වස්තු තත්ත්ව, ලිපින හෝ ටැග තවමත් එය භාවිත කරයි. පළමුව එම පරිවර්තන ඉවත් කරන්න.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name හි නම: ආදානය අවශ්‍යය</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: මෙම භාෂාවට ප්‍රධාන භාෂාව විය නොහැක, ඒ සඳහා වෙනත් භාෂාවක් තෝරන්න</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ලැයිස්තුව</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>තෝරාගත් අන්තර්ගත භාෂාව %language තවදුරටත් නොපවතී. වෙනත් එකක් තෝරන්න.</translation>
     </message>
 </context>
 <context>

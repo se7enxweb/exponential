@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count giela</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Eambbo gielaid sáhttá lasihit ovttage dáid sajiid haga; go ii oktage sadji leat friddja, de dat dáhpáhuvvá iešalddis.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Sadji</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Lasihit dan ovttage dáid %max saji haga</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Sisdoalu, luohkáid, objeakttaid diliid ja gilkoriid sáhttá jorgalit dán gillii nugo earáge gielaide, muhto dat ii goassege leat daid váldogiella. Dán ii sáhte rievdadit maŋŋil.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ii váldojuvvon eret: %objects objeavttas ja %classes luohkás lea vel jorgalus dan gielas.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Friddja sajit, oktiibuot %max; %extra gielas ii leat sadji</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ii goassege váldogiellan</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>saji haga</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ii sáhte váldit eret: luonosat, boares veršuvnnat, objeakttaid dillit, čujuhusat dahje gilkorat geavahit dan ain.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Eambbo go %max giela</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Doaibmahuvvon</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Doaibmahuvvo</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Heaittihuvvon</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Amas</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Gielaid sáhttá lasihit ovttage dáid %max saji haga. Sisdoallu jorgaluvvo daidda ja čájehuvvo daiguin nugo earáge gielaiguin, muhto dat eai sáhte leat objeavtta dahje luohká váldogiella. Gielat main lea sadji, bissot nugo leat.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Dát hehtte doaibmaheami:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Lasáhusat ja heivehusat mat ieža lohket dáid %max saji, doibmet ain eaige oainne eará gielaid. Dát gohččun čájeha daid listtus:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Dan sáhttá heaittihit go dát %count giela leat váldojuvvon eret.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Doaibmahit</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Heaittihit</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ii ovttage giella lasihuvvon: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ii váldojuvvon eret: luonosat, boares veršuvnnat, objeakttaid dillit, čujuhusat dahje gilkorat geavahit dan ain.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Gielat badjel dáid %max saji leat heaittihuvvon.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Gielat badjel dáid %max saji leat doaibmahuvvon.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ii mihkkige rievdaduvvon: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Dán diehtovuođu Exponential Platform sáhttá atnit boares vástádusa moadde minuhta. Jus dakkár gávdno, guorrut dan gaskavuorká dan máhpas:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Maŋimuš lávkki sáhttá dahkat go %minutes minuhta leat vássán. Viečča dán siiddu de ođđasit.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ii oktage eará prográmma čále dán diehtovuđđui, dahje dat lea veršuvdna mii dovdá gielaid badjel dáid %max saji dahje biehttala vurkemis. Dan gaskavuorká lea guorrojuvvon.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Eará Exponential dahje Platform mii ii dovdda dáid gielaid, massášii daid jorgalusaid go vurke, iige juohke ovtta sáhte dovdat dáppe.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Guđe veršuvnnat dovdet daid</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ii mihkkige rievdaduvvon: merke vuos ruđa mii guoská eará prográmmaide.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Ovtta lávkki lea báhcán. Dan sáhttá dahkat go %minutes minuhta leat vássán.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Got beaivemearit, nummirat ja ruhta čállojuvvojit dán gielas, hárpmis share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, saji haga</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ii sáhte váldot eret: ii almmuhuvvon sisdoallu iige luohkká leat dan gillii, muhto luonosat, boares veršuvnnat, objeakttaid dillit, čujuhusat dahje gilkorat geavahit dan ain. Váldde vuos eret daid jorgalusaid.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
         <source>Name in %language_name: input required</source>
         <translation>Namma gillii %language_name: sisdoallu lea bákkolaš</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: dát giella ii sáhte leat váldogiella, vállje eará giela dasa</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Don fertet rievdadit čuolmma luohká molsunfunkšuvnna bokte.</translation>
     <message>
         <source>List</source>
         <translation>Listu</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Válljejuvvon sisdoallogiella %language ii gávdno šat. Vállje eará.</translation>
     </message>
 </context>
 <context>

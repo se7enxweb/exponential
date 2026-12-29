@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count n tutlayin</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Tutlayin nniḍen yugaren tigi zemrent ad ttwarnunt war yiwen seg yidgan-a; mi ara ur d-yeqqim wadeg ilellin, ayagi iḍerru-d s wudem awurman.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Adeg</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Rnu-tt war yiwen seg %max n yidgan</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Agbur, ismilen, addaden n tɣawsa d tebzimin zemren ad ttwasuqqlen ɣer-s am tutlayt nniḍen, maca werǧin ad tili d tutlayt-nsen tagejdant. Ayagi ur yezmir ara ad yettwabeddel ticki.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ur tettwakkes ara: %objects n tiɣawsiwin d %classes n yismilen mazal ɣur-sen tasuqilt deg-s.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Idgan i d-yeqqimen seg %max; %extra n tutlayin ur sɛint ara adeg</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>werǧin d tutlayt tagejdant</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>war adeg</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ur tezmir ara ad tettwakkes: arewwayen, ileqman iqburen, addaden n tɣawsa, tansiwin neɣ tibzimin mazal-iten seqdacen-tt.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Ugar n %max n tutlayin</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Yermed</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>La yettermad</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Yensa</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Arussin</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Tutlayin zemrent ad ttwarnunt war yiwen seg %max n yidgan. Agbur yettwasuqqul ɣer-sent, yettwaskan-d yis-sent am tutlayt nniḍen, maca ur zmirent ara ad ilint d tutlayt tagejdant n tɣawsa neɣ n usmil. Tutlayin yesɛan adeg ad qqiment akken llant.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>D aya i d-yettilin d ugur i urmad:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Isiɣzaf d yiɣewwaren i yeqqaren s timmad-nsen %max n yidgan ad kemmlen ad ddun, maca ur ttwalin ara tutlayin nniḍen. Taladna-a tettak-d tabdart-nsen:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Yezmer ad yens ticki ttwakksent %count n tutlayin-a.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Rmed</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Sens</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ulac tutlayt i yettwarnan: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ur tettwakkes ara: arewwayen, ileqman iqburen, addaden n tɣawsa, tansiwin neɣ tibzimin mazal-iten seqdacen-tt.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Tutlayin yugaren %max n yidgan nsant.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Tutlayin yugaren %max n yidgan remdent.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ulac ayen yettwabeddlen: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Exponential Platform yellan ɣef taffa-a n yisefka yezmer ad yesɛu tiririt taqburt kra n tidqiqin. Ma yella yiwen, sfeḍ tazarkatut-is deg ukaram-is:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Asurif aneggaru yezmer ad yettwaxdem ticki ɛeddant %minutes n tidqiqin. Ales asali n usebter-a imiren.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Ulac aseɣẓan nniḍen i yettarun ɣer taffa-a n yisefka, neɣ d lqem i yessnen tutlayin yugaren %max n yidgan neɣ yettagin ad isekles. Tazarkatut-is tettwasfeḍ.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Exponential nniḍen neɣ Platform ur nessin ara tutlayin-a ad yesruḥ tisuqilin-nsent mi ara isekles, yerna mačči yal yiwen yezmer ad d-yettwaɛqel da.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Anwi ileqman i tent-yessnen</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Ulac ayen yettwabeddlen: rcem uqbel tankult n useɣẓan nniḍen.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Yeqqim-d yiwen n usurif. Yezmer ad yettwaxdem ticki ɛeddant %minutes n tidqiqin.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Amek ara ttwarun deg-s izemzan, imḍanen d tadrimt, seg share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, war adeg</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ur tezmir ara ad tettwakkes: ulac deg-s agbur yettwasiẓregen neɣ asmil, maca arewwayen, ileqman iqburen, addaden n tɣawsa, tansiwin neɣ tibzimin mazal-iten seqdacen-tt. Kkes uqbel tisuqilin-nni.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
         <source>Name in %language_name: input required</source>
         <translation>Isem deg %language_name: yettwasra usekcem</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: tutlayt-a ur tezmir ara ad tili d tutlayt tagejdant, fren-as tayeḍ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ Yessefk ad tbeddleḍ asmil n tkerrist s useqdec n tawuri n ubeddel.</translatio
     <message>
         <source>List</source>
         <translation>Tabdart</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Tutlayt n ugbur yettwafernen %language ulac-itt ugar. Fren tayeḍ.</translation>
     </message>
 </context>
 <context>

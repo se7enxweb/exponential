@@ -848,7 +848,8 @@ class expContentCheckReferences
             if ( count( $rows ) < 5000 )
                 break;
         }
-        foreach ( (array)$db->arrayQuery( "SELECT action, text FROM ezurlalias_ml WHERE is_alias = 1 AND action LIKE 'eznode:%'" ) as $row )
+        $aliases = (array)$db->arrayQuery( "SELECT action, text FROM ezurlalias_ml WHERE is_alias = 1 AND action LIKE 'eznode:%'" );
+        foreach ( array_merge( $aliases, expExtraLanguageURLAlias::find( array( 'is_alias' => 1, 'action_type' => 'eznode' ) ) ) as $row )
             $this->add( 'node', (int)substr( (string)$row['action'], 7 ), 0, 'custom URL alias "' . $row['text'] . '"' );
         if ( self::tableExists( 'ezurlwildcard' ) )
         {

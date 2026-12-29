@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Iilwimi ezingama-%count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Iilwimi ezingaphaya kwezo zinokongezwa ngaphandle kwenye yezi ndawo; xa kungekho ndawo ikhululekileyo, oko kuzenzekela.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Indawo</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Longeze ngaphandle kwenye yeendawo ezingama-%max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Umxholo, iiklasi, iimeko zento neethegi zinokuguqulelwa kulo njengakulo naluphi na olunye, kodwa alusoze lube lulwimi lwazo oluphambili. Oku akunakutshintshwa kamva.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ayisusiwe: iinto ezingu-%objects neeklasi ezingu-%classes zisenoguqulelo kuyo.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Iindawo ezishiyekileyo kwezingama-%max; iilwimi ezingenandawo: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>alusoze lube lulwimi oluphambili</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>alunandawo</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Alunakususwa: uyilo, iinguqulo ezindala, iimeko zento, iidilesi okanye iithegi zisalusebenzisa.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Iilwimi ezingaphezu kwezingama-%max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Ivuliwe</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Iyavulwa</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Icinyiwe</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Akwaziwa</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Iilwimi zinokongezwa ngaphandle kwenye yeendawo ezingama-%max. Umxholo uguqulelwa uze uboniswe ngazo njengangalo naluphi na olunye ulwimi, kodwa azinakuba lulwimi oluphambili lwento okanye lweklasi. Iilwimi ezinendawo zihlala zinjalo.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Oku kuthintela ukuvula:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Izandiso nezicwangciso ezizifundela ngokwazo iindawo ezingama-%max ziyaqhubeka zisebenza kwaye aziziboni ezinye iilwimi. Lo myalelo uyazidwelisa:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Ingacinywa zakuba zisusiwe ezi lwimi zingama-%count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Vula</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Cima</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Akukho lulwimi longeziweyo: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) alususwanga: uyilo, iinguqulo ezindala, iimeko zento, iidilesi okanye iithegi zisalusebenzisa.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Iilwimi ezingaphaya kweendawo ezingama-%max zicinyiwe.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Iilwimi ezingaphaya kweendawo ezingama-%max zivuliwe.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Akukho kutshintshiweyo: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>I-Exponential Platform ekolu gcino-datha inokuba nempendulo endala kangangemizuzu embalwa. Ukuba ikho, cocani ikheshi yayo kuvimba wayo wamafayile:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>Inyathelo lokugqibela lingenziwa emva kwemizuzu engama-%minutes. Layishani eli phepha kwakhona ngelo xesha.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>Akukho software yimbi ibhala kolu gcino-datha, okanye yinguqulo eyazi iilwimi ezingaphaya kweendawo ezingama-%max okanye eyala ukugcina. Ikheshi yayo icociwe.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Enye i-Exponential okanye i-Platform engazaziyo ezi lwimi ingalahlekelwa ziinguqulelo zazo xa igcina, kwaye ayizizo zonke ezinokuqatshelwa apha.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Zeziphi iinguqulo ezizaziyo</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Akukho kutshintshiweyo: khethani kuqala ibhokisi yokukhetha emalunga nenye isoftware.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Kusele inyathelo elinye. Lingenziwa emva kwemizuzu engama-%minutes.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Indlela ezibhalwa ngayo iitsheyithi, amanani nemali kuyo, ukusuka kwi-share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>I-ID, alunandawo</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name alunakususwa: akukho mxholo ushicilelweyo naklasi ikulo, kodwa uyilo, iinguqulo ezindala, iimeko zento, iidilesi okanye iithegi zisalusebenzisa. Susani ezo nguqulelo kuqala.</translation>
     </message>
 </context>
 <context>
@@ -58853,6 +58985,10 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
         <source>Name in %language_name: input required</source>
         <translation>Igama ngo-%language_name: kufuneka ufake into</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: olu lwimi alunakuba lulwimi oluphambili, khethani olunye</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59094,6 +59230,10 @@ Kuya kufuneka niyitshintshe iklasi yendawo yomthi ngokusebenzisa umsebenzi wokut
     <message>
         <source>List</source>
         <translation>Uluhlu</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>Ulwimi lomxholo olukhethiweyo %language alusekho. Khethani olunye.</translation>
     </message>
 </context>
 <context>

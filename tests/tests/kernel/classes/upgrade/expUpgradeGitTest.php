@@ -72,6 +72,30 @@ class expUpgradeGitTest extends PHPUnit\Framework\TestCase
             }
     }
 
+    /** a rollback of the code asks this where languages beyond the 62nd are switched on */
+    public function testCodeOfACaptionFromBeforeTheExtraLanguages()
+    {
+        $site = "$this->dir/site";
+        $commit = function () use ( $site ) {
+            $git = 'git -C ' . escapeshellarg( $site ) . ' -c user.name=test -c user.email=test@example.com ';
+            exec( "$git add -A 2>&1 && $git commit -q --allow-empty -m test 2>&1", $out, $exit );
+            $this->assertSame( 0, $exit, implode( ' ', $out ) );
+            return trim( (string)shell_exec( "$git rev-parse HEAD" ) );
+        };
+        $before = $commit();
+        mkdir( "$site/kernel/classes", 0700, true );
+        file_put_contents( "$site/kernel/classes/expextralanguageswitch.php", '<?php' );
+        $since = $commit();
+        $asked = function ( $path, $head ) use ( $site ) {
+            file_put_contents( "$this->dir/checkout/code.json", json_encode( array( 'repos' => array( 'x' => array( 'path' => $path, 'head' => $head ) ) ) ) );
+            return expUpgradeRollback::codeWithoutExtraLanguages( "$this->dir/checkout", $site );
+        };
+        $this->assertTrue( $asked( $site, $before ) );
+        $this->assertFalse( $asked( $site, $since ) );
+        $this->assertFalse( $asked( "$this->dir/docroot", $before ), 'the checkout of something else' );
+        $this->assertFalse( expUpgradeRollback::codeWithoutExtraLanguages( "$this->dir/docroot", $site ), 'a caption without code' );
+    }
+
     public function testGitWorksInThePathGivenFromADocumentRootThatLinksGit()
     {
         chdir( "$this->dir/docroot" );

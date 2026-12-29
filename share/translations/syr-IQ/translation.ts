@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count ܠܫ̈ܢܐ</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ܡܨܝܐ ܕܡܬܬܘܣܦܝܢ ܠܫ̈ܢܐ ܝܬܝܪ ܡܢܗܝܢ ܕܠܐ ܚܕܐ ܡܢ ܗܠܝܢ ܕܘܟ̈ܝܬܐ؛ ܟܕ ܠܝܬ ܕܘܟܬܐ ܡܚܪܪܬܐ، ܗܕܐ ܗܘܝܐ ܡܢ ܓܢܗ.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ܕܘܟܬܐ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>ܡܘܣܦܐ ܕܝܠܗ ܕܠܐ ܚܕܐ ܡܢ %max ܕܘܟ̈ܝܬܐ</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ܡܠܝܘܬܐ، ܙ̈ܢܝܐ، ܐܣܟ̈ܡܐ ܕܨܒ̈ܘܬܐ ܘܐܬܘ̈ܬܐ ܡܨܝܐ ܕܡܬܬܪܓܡܝܢ ܠܗ ܐܝܟ ܟܠ ܠܫܢܐ ܐܚܪܢܐ، ܐܠܐ ܠܐ ܗܘܐ ܡܡܬܘܡ ܠܫܢܐ ܪܫܝܐ ܕܝܠܗܘܢ. ܗܕܐ ܠܐ ܡܨܝܐ ܕܡܫܬܚܠܦܐ ܒܬܪܟܢ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ܠܐ ܐܫܬܩܠ: %objects ܨܒ̈ܘܬܐ ܘ %classes ܙ̈ܢܝܐ ܥܕܟܝܠ ܐܝܬ ܠܗܘܢ ܬܘܪܓܡܐ ܒܗ.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>ܕܘܟ̈ܝܬܐ ܕܒܩܝ ܡܢ %max؛ %extra ܠܫ̈ܢܐ ܠܝܬ ܠܗܘܢ ܕܘܟܬܐ</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ܠܐ ܡܡܬܘܡ ܐܝܟ ܠܫܢܐ ܪܫܝܐ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ܕܠܐ ܕܘܟܬܐ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ܠܐ ܡܨܐ ܕܡܫܬܩܠ: ܣܘܪ̈ܛܐ، ܡܦ̈ܩܬܐ ܥܬܝܩ̈ܬܐ، ܐܣܟ̈ܡܐ ܕܨܒ̈ܘܬܐ، ܡܘܢ̈ܥܐ ܐܘ ܐܬܘ̈ܬܐ ܥܕܟܝܠ ܡܦܠܚܝܢ ܠܗ.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>ܝܬܝܪ ܡܢ %max ܠܫ̈ܢܐ</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>ܐܬܦܥܠ</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ܗܫܐ ܡܬܦܥܠ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ܐܬܒܛܠ</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ܠܐ ܝܕܝܥܐ</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ܡܨܝܐ ܕܡܬܬܘܣܦܝܢ ܠܫ̈ܢܐ ܕܠܐ ܚܕܐ ܡܢ %max ܕܘܟ̈ܝܬܐ. ܡܠܝܘܬܐ ܡܬܬܪܓܡܐ ܠܗܘܢ ܘܡܬܚܘܝܐ ܒܗܘܢ ܐܝܟ ܒܟܠ ܠܫܢܐ ܐܚܪܢܐ، ܐܠܐ ܠܐ ܡܨܝܢ ܕܗܘܝܢ ܠܫܢܐ ܪܫܝܐ ܕܨܒܘܬܐ ܐܘ ܕܙܢܐ. ܠܫ̈ܢܐ ܕܐܝܬ ܠܗܘܢ ܕܘܟܬܐ ܦܝܫܝܢ ܐܝܟ ܕܐܝܬܝܗܘܢ.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ܗܠܝܢ ܩܝܡܝܢ ܠܘܩܒܠ ܡܦܥܠܢܘܬܐ:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>ܬܘ̈ܣܦܬܐ ܘܛܘܝ̈ܒܐ ܕܩܪܝܢ ܗܢܘܢ ܓܢܗܘܢ ܠ %max ܕܘܟ̈ܝܬܐ ܦܝܫܝܢ ܦܠܚܝܢ ܘܠܐ ܚܙܝܢ ܠܠܫ̈ܢܐ ܐܚܪ̈ܢܐ. ܗܢܐ ܦܘܩܕܢܐ ܪܫܡ ܠܗܘܢ ܒܪܫܝܡܬܐ:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ܡܨܝܐ ܕܡܬܒܛܠ ܒܬܪ ܕܡܫܬܩܠܝܢ ܗܠܝܢ %count ܠܫ̈ܢܐ.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>ܡܦܥܠܐ</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ܡܒܛܠܐ</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>ܠܐ ܐܬܘܣܦ ܠܫܢܐ: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ܠܐ ܐܫܬܩܠ: ܣܘܪ̈ܛܐ، ܡܦ̈ܩܬܐ ܥܬܝܩ̈ܬܐ، ܐܣܟ̈ܡܐ ܕܨܒ̈ܘܬܐ، ܡܘܢ̈ܥܐ ܐܘ ܐܬܘ̈ܬܐ ܥܕܟܝܠ ܡܦܠܚܝܢ ܠܗ.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>ܠܫ̈ܢܐ ܝܬܝܪ ܡܢ %max ܕܘܟ̈ܝܬܐ ܐܬܒܛܠܘ.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>ܠܫ̈ܢܐ ܝܬܝܪ ܡܢ %max ܕܘܟ̈ܝܬܐ ܐܬܦܥܠܘ.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>ܠܐ ܐܫܬܚܠܦ ܡܕܡ: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>ܡܨܝܐ ܕ Exponential Platform ܕܥܠ ܗܢܐ ܒܝܬ ܝܕ̈ܥܬܐ ܐܝܬ ܠܗ ܦܘܢܝܐ ܥܬܝܩܐ ܠܡܕܝ ܟܡܐ ܩܛܝ̈ܢܬܐ. ܐܢ ܐܝܬ ܚܕ، ܣܘܪܩܘ ܠܣܝܡܬܐ ܕܝܠܗ ܒܬܝܩܐ ܕܝܠܗ:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ܕܪܓܐ ܐܚܪܝܐ ܡܨܐ ܕܡܬܥܒܕ ܒܬܪ %minutes ܩܛܝ̈ܢܬܐ. ܗܝܕܝܢ ܦܬܘܚܘ ܬܘܒ ܠܗܕܐ ܦܐܬܐ.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ܠܝܬ ܣܘܦܛܘܝܪ ܐܚܪܢܐ ܕܟܬܒ ܒܗܢܐ ܒܝܬ ܝܕ̈ܥܬܐ، ܐܘ ܐܝܬܘܗܝ ܡܦܩܬܐ ܕܝܕܥܐ ܠܫ̈ܢܐ ܝܬܝܪ ܡܢ %max ܕܘܟ̈ܝܬܐ ܐܘ ܟܠܝܐ ܠܢܛܪܐ. ܣܝܡܬܐ ܕܝܠܗ ܐܫܬܪܩܬ.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>ܚܕ Exponential ܐܚܪܢܐ ܐܘ ܚܕ Platform ܕܠܐ ܝܕܥ ܠܗܠܝܢ ܠܫ̈ܢܐ ܡܘܒܕ ܠܬܘܪ̈ܓܡܐ ܕܝܠܗܘܢ ܟܕ ܢܛܪ، ܘܠܐ ܡܨܝܐ ܕܟܠ ܚܕ ܡܢܗܘܢ ܡܫܬܘܕܥ ܗܪܟܐ.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>ܐܝܠܝܢ ܡܦ̈ܩܬܐ ܝܕܥܝܢ ܠܗܘܢ</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>ܠܐ ܐܫܬܚܠܦ ܡܕܡ: ܣܡܘ ܩܕܡ ܣܡܢܐ ܒܬܝܒܘܬܐ ܕܥܠ ܣܘܦܛܘܝܪ ܐܚܪܢܐ.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>ܚܕ ܕܪܓܐ ܒܩܝ. ܡܨܐ ܕܡܬܥܒܕ ܒܬܪ %minutes ܩܛܝ̈ܢܬܐ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>ܐܝܟܢܐ ܬܐܪ̈ܝܟܐ، ܡܢܝܢ̈ܐ ܘܟܣܦܐ ܡܬܟܬܒܝܢ ܒܗ، ܡܢ share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID، ܕܠܐ ܕܘܟܬܐ</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ܠܐ ܡܨܐ ܕܡܫܬܩܠ: ܠܝܬ ܒܗ ܡܠܝܘܬܐ ܦܪܝܣܬܐ ܘܠܐ ܙܢܐ، ܐܠܐ ܣܘܪ̈ܛܐ، ܡܦ̈ܩܬܐ ܥܬܝܩ̈ܬܐ، ܐܣܟ̈ܡܐ ܕܨܒ̈ܘܬܐ، ܡܘܢ̈ܥܐ ܐܘ ܐܬܘ̈ܬܐ ܥܕܟܝܠ ܡܦܠܚܝܢ ܠܗ. ܫܩܘܠܘ ܩܕܡ ܠܗܢܘܢ ܬܘܪ̈ܓܡܐ.</translation>
     </message>
 </context>
 <context>
@@ -58882,6 +59014,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>ܫܡܐ ܒ %language_name: ܡܥܠܝܬܐ ܡܬܒܥܝܐ</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ܗܢܐ ܠܫܢܐ ܠܐ ܡܨܐ ܕܗܘܐ ܠܫܢܐ ܪܫܝܐ، ܓܒܘܢ ܐܚܪܢܐ ܚܠܦܘܗܝ</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59123,6 +59259,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>ܪܫܝܡܬܐ</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ܠܫܢܐ ܕܡܠܝܘܬܐ ܓܒܝܐ %language ܠܝܬܘܗܝ ܝܬܝܪ. ܓܒܘܢ ܐܚܪܢܐ.</translation>
     </message>
 </context>
 <context>

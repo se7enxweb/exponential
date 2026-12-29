@@ -218,7 +218,7 @@ class expHANASchema extends eZDBSchemaInterface
     function indexedTextFields( $table, array $tableDef )
     {
         $fields = $tableDef['fields'];
-        foreach ( isset( $tableDef['indexes'] ) ? $tableDef['indexes'] : array() as $index => $def )
+        foreach ( $this->textIndexes( $table, $tableDef ) as $index => $def )
         {
             foreach ( $def['fields'] as $fieldDef )
             {

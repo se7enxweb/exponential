@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>Ngaahi lea ʻe %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ʻE lava ke tānaki ʻa e ngaahi lea ʻoku laka hake ai taʻe maʻu ha taha ʻo e ngaahi potu ko ʻeni; ka ʻikai ha potu ʻatā, ʻe hoko ia ʻiate ia pē.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Potu</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Tānaki ia taʻe maʻu ha taha ʻo e ngaahi potu ʻe %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ʻE lava ke liliu ki he lea ni ʻa e meʻa ʻi loto, ngaahi kalasi, ngaahi tūkunga ʻo e ʻōpeki mo e ngaahi tāki ʻo hangē ko e ngaahi lea kehe, ka ʻe ʻikai ʻaupito ko honau lea tefito ia. ʻE ʻikai lava ke liliu ʻeni ʻamui.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Naʻe ʻikai toʻo ʻa e %name (%locale): ʻoku kei ʻi ai ʻa e ngaahi ʻōpeki ʻe %objects mo e ngaahi kalasi ʻe %classes ʻoku ʻi ai ʻenau liliu lea ʻi ai.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Ngaahi potu ʻoku toe mei he %max; ngaahi lea ʻoku ʻikai hanau potu: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>ʻikai ʻaupito ko e lea tefito</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ʻikai hano potu</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ʻOku ʻikai lava ke toʻo: ʻoku kei fakaʻaongaʻi ia ʻe he ngaahi tohi fakataimi, vēsiona motuʻa, tūkunga ʻo e ʻōpeki, tuʻasila pe tāki.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Lahi hake ʻi he lea ʻe %max</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Kuo fakamoʻui</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>ʻOku lolotonga fakamoʻui</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Kuo tāmateʻi</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>ʻIkai ʻilo</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ʻE lava ke tānaki ʻa e ngaahi lea taʻe maʻu ha taha ʻo e ngaahi potu ʻe %max. ʻOku liliu ʻa e meʻa ʻi loto ki ai pea fakahā ʻi ai ʻo hangē ko e ngaahi lea kehe, ka ʻoku ʻikai lava ke nau hoko ko e lea tefito ʻo ha ʻōpeki pe kalasi. ʻOku ʻikai liliu ʻa e ngaahi lea ʻoku ʻi ai hanau potu.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ko e ngaahi meʻa ʻeni ʻoku ne taʻofi hono fakamoʻui:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Ko e ngaahi fakalahi mo e ngaahi fokotuʻutuʻu ʻoku nau lau tonu ʻa e ngaahi potu ʻe %max ʻoku nau kei ngāue pē pea ʻoku ʻikai te nau sio ki he ngaahi lea kehe. ʻOku lisi kinautolu ʻe he fekau ko ʻeni:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ʻE lava ke tāmateʻi ia ʻo ka ʻosi toʻo ʻa e ngaahi lea ko ʻeni ʻe %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Fakamoʻui</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Tāmateʻi</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Naʻe ʻikai tānaki ha lea: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Naʻe ʻikai toʻo ʻa e %name (%locale): ʻoku kei fakaʻaongaʻi ia ʻe he ngaahi tohi fakataimi, vēsiona motuʻa, tūkunga ʻo e ʻōpeki, tuʻasila pe tāki.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Kuo tāmateʻi ʻa e ngaahi lea ʻoku laka hake ʻi he ngaahi potu ʻe %max.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Kuo fakamoʻui ʻa e ngaahi lea ʻoku laka hake ʻi he ngaahi potu ʻe %max.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Naʻe ʻikai liliu ha meʻa: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>Mahalo ʻoku kei ʻi ha Exponential Platform ʻi he pangikē fakamatala ni ʻa e tali motuʻa ʻi ha ngaahi miniti siʻi. Kapau ʻoku ʻi ai ha taha, fakamaʻa ʻa ʻene kēsi ʻi hono folota:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>ʻE lava ke fai ʻa e sitepu fakaʻosi ʻi he ʻosi ʻa e miniti ʻe %minutes. Toe fakaava ʻa e peesi ni ʻi he taimi ko ia.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>ʻOku ʻikai ha polokalama kehe ʻoku tohi ki he pangikē fakamatala ni, pe ko ha vēsiona ia ʻokú ne ʻilo ʻa e ngaahi lea ʻoku laka hake ʻi he ngaahi potu ʻe %max pe ʻoku ʻikai te ne tauhi. Kuo fakamaʻa ʻa ʻene kēsi.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>Ko ha Exponential kehe pe ha Platform ʻoku ʻikai te ne ʻilo ʻa e ngaahi lea ko ʻeni, ʻe mole ai ʻenau ngaahi liliu lea ʻi heʻene tauhi, pea ʻoku ʻikai lava ke ʻilo kotoa kinautolu heni.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>Ko e ngaahi vēsiona fē ʻoku nau ʻilo ʻa e ngaahi lea ko ʻeni</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>Naʻe ʻikai liliu ha meʻa: fakaʻilonga muʻa ʻa e puha fekauʻaki mo e polokalama kehe.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>Kuo toe ha sitepu ʻe taha. ʻE lava ke fai ia ʻi he ʻosi ʻa e miniti ʻe %minutes.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Founga hono tohi ʻo e ngaahi ʻaho, fika mo e paʻanga ʻi ai, mei he share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ʻikai hano potu</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>ʻOku ʻikai lava ke toʻo ʻa e %name: ʻoku ʻikai ha meʻa ʻi loto kuo pulusi pe ha kalasi ʻi he lea ni, ka ʻoku kei fakaʻaongaʻi ia ʻe he ngaahi tohi fakataimi, vēsiona motuʻa, tūkunga ʻo e ʻōpeki, tuʻasila pe tāki. Toʻo muʻa ʻa e ngaahi liliu lea ko ia.</translation>
     </message>
 </context>
 <context>
@@ -58874,6 +59006,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>Hingoa ʻi he %language_name: ʻoku fiemaʻu ha fakahū</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ʻoku ʻikai lava ke hoko ʻa e lea ni ko e lea tefito, fili ha lea kehe ki ai</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59115,6 +59251,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>Lisi</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>ʻOku ʻikai toe ʻi ai ʻa e lea ʻo e meʻa ʻi loto kuo fili, %language. Fili ha lea kehe.</translation>
     </message>
 </context>
 <context>

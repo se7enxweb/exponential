@@ -1903,12 +1903,11 @@ blocks a removal and how to move content out of a language first). Its bit becom
 added gets the lowest one that no row in the database uses. Drafts, old versions, URL aliases, states, tags and
 workflow events may still use the bit of a removed language: `./console exp:language:purge-leftovers` shows and, with `--apply`, removes them.
 
-**Why it is not raised.** More than 62 languages would need another storage for the language set: a join table
-(object, version, language), or extra mask columns (`language_mask_2` ...) in every table that has one, with
-every query that tests a mask rewritten to match. Both change the database schema and the SQL that custom code,
-extensions and reports run against `language_mask` and `language_id` today, a break of backward compatibility for
-every installation, to serve a case no known site has reached. So it is not done; a site that needs more than 62
-languages would be a project of its own.
+**More than 62.** The 62 places stay as they are, because the SQL of custom code, extensions and reports reads
+`language_mask` and `language_id`. Languages beyond them have no bit and are kept in tables of their own
+(`exp_language`, `exp_content_translation` ...). This is off until `./console exp:language:extra enable` switches it on;
+content can be translated into such a language, and its main language is always one of the 62. How, and what must not be
+connected to the database then: [section 13 of Content languages](guides/content-languages.md#13-more-than-62-languages).
 
 ## 12. Test languages: Lorem Ipsum
 

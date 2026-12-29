@@ -228,6 +228,7 @@ class eZContentClass extends eZPersistentObject
             $descriptionList->initFromString( '', $languageLocale );
 
         $languageMask = $nameList->languageMask();
+        eZContentLanguage::requireMainLanguage( $nameList->alwaysAvailableLanguageLocale() );
         $initialLanguageID = $nameList->alwaysAvailableLanguageID();
 
         $contentClassDefinition = eZContentClass::definition();
@@ -605,11 +606,11 @@ class eZContentClass extends eZPersistentObject
         if ( $fetchAll )
         {
             // If $asObject is true we fetch all fields in class
-            $fields = $asObject ? "cc.*, $classNameFilter[nameField]" : "cc.id, $classNameFilter[nameField]";
+            $fields = $asObject ? "cc.*, $classNameFilter[selectField]" : "cc.id, $classNameFilter[selectField]";
             $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                      "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                      "WHERE cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . " $filterSQL " .
-                                     "ORDER BY $classNameFilter[nameField] ASC" );
+                                     "ORDER BY $classNameFilter[orderBy] ASC" );
             $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         }
         else
@@ -622,12 +623,12 @@ class eZContentClass extends eZPersistentObject
 
             $classIDCondition = $db->generateSQLINStatement( $classIDArray, 'cc.id' );
             // If $asObject is true we fetch all fields in class
-            $fields = $asObject ? "cc.*, $classNameFilter[nameField]" : "cc.id, $classNameFilter[nameField]";
+            $fields = $asObject ? "cc.*, $classNameFilter[selectField]" : "cc.id, $classNameFilter[selectField]";
             $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                      "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                      "WHERE $classIDCondition AND" .
                                      "      cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . " $filterSQL " .
-                                     "ORDER BY $classNameFilter[nameField] ASC" );
+                                     "ORDER BY $classNameFilter[orderBy] ASC" );
             $classList = eZPersistentObject::handleRows( $rows, 'eZContentClass', $asObject );
         }
 
@@ -794,11 +795,11 @@ class eZContentClass extends eZPersistentObject
         // PostgreSQL (and MySQL with ONLY_FULL_GROUP_BY) refuse SELECT DISTINCT with an ORDER BY expression that is not
         // in the select list ("for SELECT DISTINCT, ORDER BY expressions must appear in select list"), and the query
         // failed there, so no class was found at all.
-        $fields = $asObject ? "cc.*, $classNameFilter[nameField] AS hd_sort_name" : "cc.id, $classNameFilter[nameField]";
+        $fields = $asObject ? "cc.*, $classNameFilter[nameField] AS hd_sort_name" : "cc.id, $classNameFilter[selectField]";
         $rows = $db->arrayQuery( "SELECT DISTINCT $fields " .
                                  "FROM ezcontentclass cc$filterTableSQL, $classNameFilter[from] " .
                                  "WHERE cc.version = " . eZContentClass::VERSION_STATUS_DEFINED . "$filterSQL AND $classNameFilter[where]" .
-                                 "ORDER BY " . ( $asObject ? 'hd_sort_name' : $classNameFilter['nameField'] ) . " ASC" );
+                                 "ORDER BY " . ( $asObject ? 'hd_sort_name' : $classNameFilter['orderBy'] ) . " ASC" );
         if ( !is_array( $rows ) )
         {
             eZDebug::writeError( 'The content classes could not be fetched: ' . $db->errorMessage(), __METHOD__ );
@@ -1519,10 +1520,11 @@ You will need to change the class of the node by using the swap functionality.' 
                 $nameFiler = eZContentClassName::sqlFilter( 'ezcontentclass' );
                 $custom_tables = array( $nameFiler['from'] );
                 $custom_conds = "AND " . $nameFiler['where'];
-                $custom_fields = array( $nameFiler['nameField'] );
+                $custom_fields = array( $nameFiler['selectField'] );
 
-                $sorts[$nameFiler['orderBy']] = $sorts['name'];
+                $nameSort = $sorts['name'];
                 unset( $sorts['name'] );
+                $sorts[$nameFiler['orderBy']] = $nameSort;
             }
         }
 
@@ -1777,7 +1779,12 @@ You will need to change the class of the node by using the swap functionality.' 
     {
         if ( is_array( $this->CanInstantiateLanguages ) )
         {
-            return array_intersect( eZContentLanguage::prioritizedLanguageCodes(), $this->CanInstantiateLanguages );
+            $codes = array_intersect( eZContentLanguage::prioritizedLanguageCodes(), $this->CanInstantiateLanguages );
+            // Content is created in a language with a bit, and translated into the others
+            return eZContentLanguage::extraIDs() ? array_filter( $codes, function ( $code ) {
+                $language = eZContentLanguage::fetchByLocale( $code );
+                return $language && !$language->isExtra();
+            } ) : $codes;
         }
         return array();
     }
@@ -1831,9 +1838,8 @@ You will need to change the class of the node by using the swap functionality.' 
             $languageLocale = $this->topPriorityLanguageLocale();
         $this->NameList->setNameByLanguageLocale( $name, $languageLocale );
 
-        $languageID = eZContentLanguage::idByLocale( $languageLocale );
         $languageMask = $this->attribute( 'language_mask' );
-        $this->setAttribute( 'language_mask', $languageMask | $languageID );
+        $this->setAttribute( 'language_mask', $languageMask | eZContentLanguage::maskByLocale( $languageLocale ) );
     }
 
     function nameList()
@@ -1864,6 +1870,12 @@ You will need to change the class of the node by using the swap functionality.' 
 
     function setAlwaysAvailableLanguageID( $languageID, $updateChilds = true )
     {
+        // Always available is the main language, which has a bit
+        if ( expExtraLanguage::isExtraID( $languageID ) )
+        {
+            eZDebug::writeError( "Language $languageID cannot be the always available one", __METHOD__ );
+            return;
+        }
         $db = eZDB::instance();
         $db->begin();
         try
@@ -2026,13 +2038,15 @@ You will need to change the class of the node by using the swap functionality.' 
 
             // change language_mask of the object
             $languageMask = (int) $this->attribute( 'language_mask' );
-            $languageMask = (int) $languageMask & ~ (int) $languageID;
+            $languageMask = (int) $languageMask & ~ $language->mask();
             $this->setAttribute( 'language_mask', $languageMask );
 
             // Remove all names in the language
             $db->query( "DELETE FROM ezcontentclass_name
                      WHERE contentclass_id='$classID'
                        AND language_id='$languageID'" );
+            if ( $language->isExtra() )
+                expClassTranslation::removeLanguage( $classID, $languageID );
 
             $languageLocale = $language->attribute( 'locale' );
             $this->NameList->removeName( $languageLocale );

@@ -2129,6 +2129,61 @@ CREATE TABLE exp_urlmap_batch_item (
 ALTER TABLE exp_urlmap_batch_item ADD CONSTRAINT [PK_exp_urlmap_batch_item] PRIMARY KEY (id);
 CREATE INDEX [exp_urlmap_batch_item_batch] ON exp_urlmap_batch_item (batch_id, seq);
 
+CREATE TABLE exp_language (
+  disabled INT CONSTRAINT [DF_exp_language_disabled] DEFAULT 0 NOT NULL,
+  id BIGINT CONSTRAINT [DF_exp_language_id] DEFAULT 0 NOT NULL,
+  locale NVARCHAR(20) CONSTRAINT [DF_exp_language_locale] DEFAULT N'' NOT NULL,
+  name NVARCHAR(255) CONSTRAINT [DF_exp_language_name] DEFAULT N'' NOT NULL
+);
+ALTER TABLE exp_language ADD CONSTRAINT [PK_exp_language] PRIMARY KEY (id);
+CREATE UNIQUE INDEX [exp_language_locale] ON exp_language (locale);
+
+CREATE TABLE exp_content_translation (
+  contentobject_id INT CONSTRAINT [DF_exp_content_translation_contentobject_id] DEFAULT 0 NOT NULL,
+  is_edited INT CONSTRAINT [DF_exp_content_translation_is_edited] DEFAULT 0 NOT NULL,
+  language_id BIGINT CONSTRAINT [DF_exp_content_translation_language_id] DEFAULT 0 NOT NULL,
+  version INT CONSTRAINT [DF_exp_content_translation_version] DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_content_translation ADD CONSTRAINT [PK_exp_content_translation] PRIMARY KEY (contentobject_id, version, language_id);
+CREATE INDEX [exp_content_translation_lang] ON exp_content_translation (language_id, contentobject_id);
+
+CREATE TABLE exp_class_translation (
+  contentclass_id INT CONSTRAINT [DF_exp_class_translation_contentclass_id] DEFAULT 0 NOT NULL,
+  contentclass_version INT CONSTRAINT [DF_exp_class_translation_contentclass_version] DEFAULT 0 NOT NULL,
+  language_id BIGINT CONSTRAINT [DF_exp_class_translation_language_id] DEFAULT 0 NOT NULL,
+  name NVARCHAR(255) CONSTRAINT [DF_exp_class_translation_name] DEFAULT N'' NOT NULL
+);
+ALTER TABLE exp_class_translation ADD CONSTRAINT [PK_exp_class_translation] PRIMARY KEY (contentclass_id, contentclass_version, language_id);
+CREATE INDEX [exp_class_translation_lang] ON exp_class_translation (language_id);
+
+CREATE TABLE exp_state_translation (
+  description NVARCHAR(MAX) NULL,
+  language_id BIGINT CONSTRAINT [DF_exp_state_translation_language_id] DEFAULT 0 NOT NULL,
+  name NVARCHAR(45) CONSTRAINT [DF_exp_state_translation_name] DEFAULT N'' NOT NULL,
+  owner_id INT CONSTRAINT [DF_exp_state_translation_owner_id] DEFAULT 0 NOT NULL,
+  owner_type INT CONSTRAINT [DF_exp_state_translation_owner_type] DEFAULT 0 NOT NULL
+);
+ALTER TABLE exp_state_translation ADD CONSTRAINT [PK_exp_state_translation] PRIMARY KEY (owner_type, owner_id, language_id);
+CREATE INDEX [exp_state_translation_lang] ON exp_state_translation (language_id);
+
+CREATE TABLE exp_urlalias (
+  action NVARCHAR(255) CONSTRAINT [DF_exp_urlalias_action] DEFAULT N'' NOT NULL,
+  action_type NVARCHAR(32) CONSTRAINT [DF_exp_urlalias_action_type] DEFAULT N'' NOT NULL,
+  alias_redirects INT CONSTRAINT [DF_exp_urlalias_alias_redirects] DEFAULT 1 NOT NULL,
+  id INT CONSTRAINT [DF_exp_urlalias_id] DEFAULT 0 NOT NULL,
+  is_alias INT CONSTRAINT [DF_exp_urlalias_is_alias] DEFAULT 0 NOT NULL,
+  is_original INT CONSTRAINT [DF_exp_urlalias_is_original] DEFAULT 0 NOT NULL,
+  language_id BIGINT CONSTRAINT [DF_exp_urlalias_language_id] DEFAULT 0 NOT NULL,
+  link INT CONSTRAINT [DF_exp_urlalias_link] DEFAULT 0 NOT NULL,
+  parent INT CONSTRAINT [DF_exp_urlalias_parent] DEFAULT 0 NOT NULL,
+  text NVARCHAR(840) NOT NULL,
+  text_md5 NVARCHAR(32) CONSTRAINT [DF_exp_urlalias_text_md5] DEFAULT N'' NOT NULL
+);
+ALTER TABLE exp_urlalias ADD CONSTRAINT [PK_exp_urlalias] PRIMARY KEY (parent, text_md5, language_id);
+CREATE INDEX [exp_urlalias_action] ON exp_urlalias (action, is_original);
+CREATE INDEX [exp_urlalias_id] ON exp_urlalias (id);
+CREATE INDEX [exp_urlalias_lang] ON exp_urlalias (language_id);
+
 CREATE TABLE exp_encryption_key (
   algorithm NVARCHAR(48) CONSTRAINT [DF_exp_encryption_key_algorithm] DEFAULT N'' NOT NULL,
   created INT CONSTRAINT [DF_exp_encryption_key_created] DEFAULT 0 NOT NULL,

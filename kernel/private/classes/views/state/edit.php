@@ -79,7 +79,7 @@ class Edit extends \Exponential\Runnable\ModuleView
                     \expAuditHook::emit( 'content.state.change', function () use ( $state, $group, $auditNew ) {
                         $names = array();
                         foreach ( (array)$state->allTranslations() as $t )
-                            { $l = \eZContentLanguage::fetch( (int)$t->attribute( 'language_id' ) & ~1 ); $names[$l ? (string)$l->attribute( 'locale' ) : (string)$t->attribute( 'language_id' )] = (string)$t->attribute( 'name' ); }
+                            { $l = \eZContentLanguage::fetch( (int)$t->realLanguageID() ); $names[$l ? (string)$l->attribute( 'locale' ) : (string)$t->attribute( 'language_id' )] = (string)$t->attribute( 'name' ); }
                         return array( 'object' => array( 'type' => 'state', 'id' => (int)$state->attribute( 'id' ),
                                                          'identifier' => (string)$state->attribute( 'identifier' ) ),
                                       'target' => array( 'type' => 'state_group', 'id' => (int)$group->attribute( 'id' ),

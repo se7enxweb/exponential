@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count 種語言</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>超出部分的語言可以不佔用這些名額而新增；沒有空餘名額時會自動如此處理。</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>名額</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>新增時不佔用 %max 個名額</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>內容、類別、物件狀態和標籤可以像翻譯成其他語言一樣翻譯成此語言，但它永遠不會是它們的主要語言。此設定之後無法變更。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>未移除 %name (%locale)：仍有 %objects 個物件和 %classes 個類別含有此語言的翻譯。</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>剩餘名額（共 %max 個）；%extra 種語言沒有名額</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>永不作為主要語言</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>無名額</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>無法移除：草稿、舊版本、物件狀態、網址或標籤仍在使用它。</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>超過 %max 種語言</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>已開啟</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>正在開啟</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>已關閉</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>未知</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>新增語言時可以不佔用 %max 個名額。內容可以像其他語言一樣翻譯成這些語言並以這些語言顯示，但它們不能作為物件或類別的主要語言。有名額的語言維持不變。</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>以下情況妨礙開啟：</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>自行讀取 %max 個名額的擴充功能和設定會繼續運作，但看不到其他語言。此命令可列出它們：</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>移除這 %count 種語言後即可關閉。</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>開啟</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>關閉</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>未新增任何語言：%reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>未移除 %name (%locale)：草稿、舊版本、物件狀態、網址或標籤仍在使用它。</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>超出 %max 個名額的語言功能已關閉。</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>超出 %max 個名額的語言功能已開啟。</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>未變更任何內容：%reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>此資料庫上的 Exponential Platform 可能在幾分鐘內仍保留舊的結果。如果有，請在其目錄中清除其快取：</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>最後一個步驟可在 %minutes 分鐘後執行。請屆時重新載入此頁面。</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>沒有其他軟體寫入此資料庫，或者該軟體的版本能識別超出 %max 個名額的語言或會拒絕儲存。其快取已清除。</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>如果另一個 Exponential 或 Platform 無法識別這些語言，它在儲存時會遺失這些語言的翻譯，而此處無法識別出每一個這樣的軟體。</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>哪些版本能識別這些語言</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>未變更任何內容：請先勾選有關其他軟體的核取方塊。</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>還差一個步驟。可在 %minutes 分鐘後執行。</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>日期、數字和金額在其中的書寫方式，來自 share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>無名額，ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>無法移除 %name：沒有已發佈的內容或類別使用它，但草稿、舊版本、物件狀態、網址或標籤仍在使用它。請先移除這些翻譯。</translation>
     </message>
 </context>
 <context>
@@ -58853,6 +58985,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name 的名稱：必須輸入</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name：此語言不能作為主要語言，請為其選擇另一種語言</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59094,6 +59230,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>清單</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>所選的內容語言 %language 已不存在。請選擇另一種語言。</translation>
     </message>
 </context>
 <context>

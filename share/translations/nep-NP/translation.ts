@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count भाषा</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>यीभन्दा बढी भाषाहरू यस्तो ठाउँ बिना नै थप्न सकिन्छ; कुनै ठाउँ खाली नहुँदा यो आफैँ हुन्छ।</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ठाउँ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>यसलाई %max ठाउँमध्ये कुनै पनि नलिई थप्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>सामग्री, वर्ग, वस्तु अवस्था र ट्यागहरू अन्य भाषामा जस्तै यसमा पनि अनुवाद गर्न सकिन्छ, तर यो कहिल्यै तिनको मुख्य भाषा हुँदैन। यो पछि परिवर्तन गर्न सकिँदैन।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) हटाइएन: %objects वस्तु र %classes वर्गको अझै यसमा अनुवाद छ।</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max मध्ये बाँकी ठाउँ; %extra भाषाको ठाउँ छैन</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>मुख्य भाषाका रूपमा कहिल्यै होइन</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ठाउँ बिना</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>हटाउन सकिँदैन: मस्यौदा, पुराना संस्करण, वस्तु अवस्था, ठेगाना वा ट्यागहरूले अझै यसलाई प्रयोग गर्छन्।</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max भन्दा बढी भाषा</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>सक्रिय गरियो</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>सक्रिय गरिँदै छ</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>निष्क्रिय गरियो</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>अज्ञात</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max ठाउँमध्ये कुनै पनि नलिई भाषाहरू थप्न सकिन्छ। सामग्री अन्य भाषामा जस्तै तिनमा अनुवाद गरिन्छ र देखाइन्छ, तर ती कुनै वस्तु वा वर्गको मुख्य भाषा हुन सक्दैनन्। ठाउँ भएका भाषाहरू जस्ताको तस्तै रहन्छन्।</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>सक्रिय गर्न यी कुराहरू बाधक छन्:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>%max ठाउँ आफैँ पढ्ने एक्सटेन्सन र सेटिङहरू काम गरिरहन्छन् र अन्य भाषाहरू देख्दैनन्। यो आदेशले तिनको सूची देखाउँछ:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>यी %count भाषा हटाएपछि यसलाई निष्क्रिय गर्न सकिन्छ।</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>सक्रिय गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>निष्क्रिय गर्नुहोस्</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>कुनै भाषा थपिएन: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) हटाइएन: मस्यौदा, पुराना संस्करण, वस्तु अवस्था, ठेगाना वा ट्यागहरूले अझै यसलाई प्रयोग गर्छन्।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max ठाउँभन्दा बढी भाषाको सुविधा निष्क्रिय छ।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max ठाउँभन्दा बढी भाषाको सुविधा सक्रिय छ।</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>केही पनि बदलिएन: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>यो डाटाबेसमा रहेको Exponential Platform सँग केही मिनेटसम्म पुरानो जवाफ हुन सक्छ। यदि त्यस्तो कुनै छ भने, त्यसको डाइरेक्टरीमा त्यसको क्यास खाली गर्नुहोस्:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>अन्तिम चरण %minutes मिनेटपछि गर्न सकिन्छ। त्यति बेला यो पृष्ठ फेरि लोड गर्नुहोस्।</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>अन्य कुनै सफ्टवेयरले यो डाटाबेसमा लेख्दैन, वा त्यो %max ठाउँभन्दा बढी भाषाहरू चिन्ने वा सुरक्षित गर्न अस्वीकार गर्ने संस्करण हो। त्यसको क्यास खाली गरिएको छ।</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>यी भाषाहरू नचिन्ने अर्को Exponential वा Platform ले सुरक्षित गर्दा तिनका अनुवादहरू गुमाउँछ, र त्यस्ता सबैलाई यहाँ पहिचान गर्न सकिँदैन।</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>कुन संस्करणहरूले यी भाषाहरू चिन्छन्</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>केही पनि बदलिएन: पहिले अन्य सफ्टवेयरसम्बन्धी बक्समा चिह्न लगाउनुहोस्।</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>एउटा चरण बाँकी छ। यो %minutes मिनेटपछि गर्न सकिन्छ।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6373,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>यसमा मिति, सङ्ख्या र पैसा कसरी लेखिन्छ, share/locale बाट</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ठाउँ बिना</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name हटाउन सकिँदैन: यसमा कुनै प्रकाशित सामग्री र कुनै वर्ग छैन, तर मस्यौदा, पुराना संस्करण, वस्तु अवस्था, ठेगाना वा ट्यागहरूले अझै यसलाई प्रयोग गर्छन्। पहिले ती अनुवादहरू हटाउनुहोस्।</translation>
     </message>
 </context>
 <context>
@@ -58882,6 +59014,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>%language_name मा नाम: इनपुट आवश्यक छ</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: यो भाषा मुख्य भाषा हुन सक्दैन, यसका लागि अर्को भाषा चयन गर्नुहोस्</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59123,6 +59259,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>सूची</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>चयन गरिएको सामग्री भाषा %language अब छैन। अर्को चयन गर्नुहोस्।</translation>
     </message>
 </context>
 <context>

@@ -2043,7 +2043,22 @@ WHERE user_id = '" . $userID . "' AND
      */
     static function retrieveUserCacheFromFile( $filePath, $mtime, $userId )
     {
+        // OPcache may still hold the compiled copy of an earlier file under this name: until opcache.revalidate_freq has
+        // passed, and for good with opcache.validate_timestamps=0. The mark at the start of the file tells them apart.
+        $mark = self::userCacheFileMark( $filePath );
         $userCache = include( $filePath );
+        if ( is_array( $userCache ) && ( $userCache['mark'] ?? null ) !== $mark && function_exists( 'opcache_invalidate' ) )
+        {
+            // refused outside the folder in opcache.restrict_api: the file is read past OPcache then
+            $userCache = @opcache_invalidate( $filePath, true )
+                       ? include( $filePath )
+                       : eval( '?>' . file_get_contents( $filePath ) );
+        }
+        if ( is_array( $userCache ) && ( $mark === null || ( $userCache['mark'] ?? null ) !== $mark ) )
+        {
+            // written by an earlier version, or replaced while it was read
+            return new eZClusterFileFailure( 1, 'Cache file ' . $filePath . ' is not the current one, forcing generation.' );
+        }
 
         // check that the returned array is not corrupted
         if ( is_array( $userCache )
@@ -2061,6 +2076,18 @@ WHERE user_id = '" . $userID . "' AND
 
         eZDebug::writeError( 'Cache file ' . $filePath . ' is corrupted, forcing generation.', __METHOD__ );
         return new eZClusterFileFailure( 1, 'Cache file ' . $filePath . ' is corrupted, forcing generation.' );
+    }
+
+    /**
+     * The mark generateUserCacheForFile() has put at the start of a user cache file, read from the file itself.
+     *
+     * @param string $filePath
+     * @return string|null null without a mark
+     */
+    private static function userCacheFileMark( $filePath )
+    {
+        $start = @file_get_contents( $filePath, false, null, 0, 100 );
+        return is_string( $start ) && preg_match( "/'mark' => '([0-9a-f]+)'/", $start, $matches ) ? $matches[1] : null;
     }
 
     /**
@@ -2161,7 +2188,8 @@ WHERE user_id = '" . $userID . "' AND
             // A read of the roles, policies, limitations or values failed: the access array denies what it could not
             // read, and is used for this request only, never stored, so the next request builds it again.
             // The same holds when the rights changed or their cache was cleared meanwhile: the data may predate it.
-            $cacheData = array( 'content'  => $cacheData,
+            // The mark comes first: retrieveUserCacheFromFile() reads it from the start of the file.
+            $cacheData = array( 'content'  => array( 'mark' => bin2hex( random_bytes( 8 ) ) ) + $cacheData,
                                 'scope'    => 'user-info-cache',
                                 'datatype' => 'php',
                                 'store'    => eZRole::$accessReadFailures === $failuresBefore

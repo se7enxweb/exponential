@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>%count لغة</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>يمكن إضافة لغات زائدة عليها من دون مكان من هذه الأماكن؛ وعندما لا يبقى مكان متاح يحدث ذلك تلقائيًا.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>المكان</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>إضافتها من دون مكان من الأماكن الـ %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>يمكن ترجمة المحتوى والفئات وحالات الكائنات والوسوم إليها كأي لغة أخرى، لكنها لا تكون أبدًا اللغة الرئيسية لها. لا يمكن تغيير ذلك لاحقًا.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,114 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>لم تُزل %name (%locale): لا يزال لدى %objects كائن و%classes فئة ترجمة بها.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>الأماكن المتبقية من أصل %max؛ عدد اللغات من دون مكان: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>لا تكون لغة رئيسية أبدًا</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>من دون مكان</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>لا يمكن إزالتها: ما زالت تستخدمها مسودات أو إصدارات قديمة أو حالات كائنات أو عناوين URL أو وسوم.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>أكثر من %max لغة</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>مفعّل</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>قيد التفعيل</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>معطّل</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>غير معروف</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>يمكن إضافة لغات من دون مكان من الأماكن الـ %max. يُترجم المحتوى إليها ويُعرض بها كأي لغة أخرى، لكنها لا يمكن أن تكون اللغة الرئيسية لكائن أو فئة. تبقى اللغات التي لها مكان كما هي.</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ما يحول دون التفعيل:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>الامتدادات والإعدادات التي تقرأ الأماكن الـ %max بنفسها تواصل عملها ولا ترى اللغات الأخرى. يعرض هذا الأمر قائمة بها:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>يمكن تعطيله بعد إزالة هذه اللغات (العدد: %count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>تفعيل</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>تعطيل</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>لم تُضف أي لغة: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>لم تُزل %name (%locale): ما زالت تستخدمها مسودات أو إصدارات قديمة أو حالات كائنات أو عناوين URL أو وسوم.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>اللغات الزائدة على الأماكن الـ %max معطّلة.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>اللغات الزائدة على الأماكن الـ %max مفعّلة.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>لم يتغير شيء: %reason</translation>
+    </message>
+    <message>
+        <source>An Exponential Platform on this database can have the old answer for some minutes. If there is one, clear its cache in its directory:</source>
+        <translation>قد تحتفظ Exponential Platform عاملة على قاعدة البيانات هذه بالإجابة القديمة لبضع دقائق. إن وُجدت، فامسح ذاكرة التخزين المؤقت الخاصة بها في مجلدها:</translation>
+    </message>
+    <message>
+        <source>The last step can be done in %minutes minutes. Load this page again then.</source>
+        <translation>يمكن تنفيذ الخطوة الأخيرة بعد %minutes دقيقة. أعد تحميل هذه الصفحة حينها.</translation>
+    </message>
+    <message>
+        <source>No other software writes to this database, or it is a version that knows languages beyond the %max places or refuses to save. Its cache has been cleared.</source>
+        <translation>لا يكتب أي برنامج آخر في قاعدة البيانات هذه، أو أنه إصدار يعرف اللغات الزائدة على الأماكن الـ %max أو يرفض الحفظ. وقد مُسحت ذاكرة التخزين المؤقت الخاصة به.</translation>
+    </message>
+    <message>
+        <source>Another Exponential or a Platform that does not know these languages would lose their translations when it saves, and not every one can be recognized here.</source>
+        <translation>إذا كان هناك Exponential آخر أو Platform لا يعرف هذه اللغات، فسيفقد ترجماتها عند الحفظ، ولا يمكن التعرف هنا على كل واحد منها.</translation>
+    </message>
+    <message>
+        <source>Which versions know them</source>
+        <translation>الإصدارات التي تعرفها</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: tick the box about the other software first.</source>
+        <translation>لم يتغير شيء: حدد أولًا المربع الخاص بالبرامج الأخرى.</translation>
+    </message>
+    <message>
+        <source>One step is left. It can be done in %minutes minutes.</source>
+        <translation>تبقّت خطوة واحدة. يمكن تنفيذها بعد %minutes دقيقة.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6371,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>كيفية كتابة التواريخ والأرقام والمبالغ المالية بها، من share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>المعرّف، من دون مكان</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>لا يمكن إزالة %name: لا يوجد بها محتوى منشور ولا فئة، لكن ما زالت تستخدمها مسودات أو إصدارات قديمة أو حالات كائنات أو عناوين URL أو وسوم. أزل تلك الترجمات أولًا.</translation>
     </message>
 </context>
 <context>
@@ -58813,6 +58945,10 @@ You will need to change the class of the node by using the swap functionality.</
         <source>Name in %language_name: input required</source>
         <translation>الاسم بـ %language_name: الإدخال مطلوب</translation>
     </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: لا يمكن أن تكون هذه اللغة اللغة الرئيسية، اختر لغة أخرى لذلك</translation>
+    </message>
 </context>
 <context>
     <name>kernel/trigger</name>
@@ -59054,6 +59190,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>List</source>
         <translation>قائمة</translation>
+    </message>
+    <message>
+        <source>The chosen content language %language does not exist any more. Choose another one.</source>
+        <translation>لم تعد لغة المحتوى المختارة %language موجودة. اختر لغة أخرى.</translation>
     </message>
 </context>
 <context>

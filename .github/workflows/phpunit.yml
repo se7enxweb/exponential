@@ -461,6 +461,19 @@ jobs:
             php -d date.timezone="$TEST_TIMEZONE" tests/runtests.php --dsn "${{ matrix.dsn }}" --db-per-test
           fi
 
+      # The skeleton of Exponential Platform Legacy 2.5 makes its tables from share/db_schema.dba without the index
+      # lengths of settings/dbschema.ini; the same is done here on the servers such a site has
+      - name: Make the tables as a reader without index lengths
+        if: matrix.db == 'mysql'
+        run: |
+          docker run -d --name reader-mysql -p 3384:3306 -e MYSQL_ALLOW_EMPTY_PASSWORD=yes -e MYSQL_DATABASE=reader_test mysql:8.4
+          docker run -d --name reader-mariadb -p 3311:3306 -e MARIADB_ALLOW_EMPTY_ROOT_PASSWORD=yes -e MARIADB_DATABASE=reader_test mariadb:11.4
+          for port in 3384 3311; do
+            for i in $(seq 1 60); do mysql -h 127.0.0.1 -P $port -uroot reader_test -e 'SELECT VERSION()' 2>/dev/null && break; sleep 2; done
+            EXP_LANGUAGE_TEST_DSN="mysql://root@127.0.0.1:$port/reader_test" php vendor/bin/phpunit --colors=always --fail-on-skipped \
+              tests/tests/lib/ezdbschema/expSchemaReaderWithoutLengthsTest.php
+          done
+
       # The replica set and the import need a server of their own next to the standalone service
       - name: Run the MongoDB tests of transactions and of the import from MySQL
         if: matrix.db == 'mongodb'
@@ -1679,6 +1692,11 @@ jobs:
           code=$(curl -s -o admin.html -w '%{http_code}' http://127.0.0.1:8080/admin/user/login)
           echo "admin login: $code"
           test "$code" = 200
+
+      # An installation that follows the main branch has new files a moment before the upgrade step has made new tables
+      - name: The same site without the tables of the languages beyond the 62nd
+        if: matrix.install
+        run: php .github/scripts/new_files_old_database.php http://127.0.0.1:8080 admin Ci-DuckDB-2026
 
       - name: Logs
         if: failure() && matrix.install
