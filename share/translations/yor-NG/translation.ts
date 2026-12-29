@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Àwọn èdè %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>A lè fi àwọn èdè tó kọjá wọn kún un láìsí ọ̀kan nínú àwọn àyè wọ̀nyí; nígbà tí kò bá sí àyè tó ṣófo, èyí máa ń ṣẹlẹ̀ fúnra rẹ̀.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Àyè</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Fi kún un láìlo ọ̀kan nínú àyè %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>A lè túmọ̀ àkóónú, kíláàsì, ipò ohun àti àmì ọ̀rọ̀ sí i bí èdè mìíràn, ṣùgbọ́n kì í jẹ́ èdè pàtàkì wọn láé. A kò lè yí èyí padà lẹ́yìn náà.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>A kò yọ %name (%locale) kúrò: ohun %objects àti kíláàsì %classes ṣì ní ìtúmọ̀ nínú rẹ̀.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Àyè tó kù nínú %max; èdè %extra kò ní àyè</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>kì í jẹ́ èdè pàtàkì láé</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>láìní àyè</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>A kò lè yọ ọ́ kúrò: àwọn àkọsílẹ̀ àkọ́kọ́, ẹ̀dà àtijọ́, ipò ohun, àdírẹ́sì tàbí àmì ọ̀rọ̀ ṣì ń lò ó.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Èdè tó ju %max lọ</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>A ti tan án</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>A ń tan án lọ́wọ́</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>A ti pa á</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Àìmọ̀</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>A lè fi àwọn èdè kún un láìlo ọ̀kan nínú àyè %max. A ń túmọ̀ àkóónú sí wọn, a sì ń fi hàn nínú wọn bí ti èdè mìíràn, ṣùgbọ́n wọn kò lè jẹ́ èdè pàtàkì ohun tàbí kíláàsì. Àwọn èdè tó ní àyè wà bí wọ́n ṣe wà.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform tó wà lórí ibùdó dátà yìí ṣì ní ìdáhùn àtijọ́ nínú kásẹ̀ rẹ̀, ó sì ń kọ̀ láti fi nǹkan pamọ́ ní báyìí. Ẹ pa kásẹ̀ rẹ̀ rẹ́ nínú àtòjọ fáìlì rẹ̀, lẹ́yìn náà kí ẹ jẹ́rìí sí i níbí:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Àwọn nǹkan yìí ni kò jẹ́ kí a lè tan án:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Àwọn àfikún àti ètò tó ń ka àyè %max fúnra wọn ń ṣiṣẹ́ lọ, wọn kò sì rí àwọn èdè yòókù. Àṣẹ yìí ń ṣe àkójọ wọn:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>A lè pa á lẹ́yìn tí a bá ti yọ èdè %count wọ̀nyí kúrò.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Tan án</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>A ti pa kásẹ̀ Platform rẹ́</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Pa á</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>A kò fi èdè kankan kún un: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>A kò yọ %name (%locale) kúrò: àwọn àkọsílẹ̀ àkọ́kọ́, ẹ̀dà àtijọ́, ipò ohun, àdírẹ́sì tàbí àmì ọ̀rọ̀ ṣì ń lò ó.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>A ti pa àwọn èdè tó kọjá àyè %max.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>A ti tan àwọn èdè tó kọjá àyè %max.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Ìgbésẹ̀ kan ló kù: ẹ pa kásẹ̀ Platform rẹ́, lẹ́yìn náà kí ẹ jẹ́rìí sí i nísàlẹ̀.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>A kò yí nǹkan kan padà: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Bí a ṣe ń kọ déètì, nọ́ńbà àti owó ní èdè náà, láti share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, láìní àyè</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>A kò lè yọ %name kúrò: kò sí àkóónú tí a tẹ̀jáde tàbí kíláàsì kankan nínú rẹ̀, ṣùgbọ́n àwọn àkọsílẹ̀ àkọ́kọ́, ẹ̀dà àtijọ́, ipò ohun, àdírẹ́sì tàbí àmì ọ̀rọ̀ ṣì ń lò ó. Ẹ kọ́kọ́ yọ àwọn ìtúmọ̀ náà kúrò.</translation>
     </message>
 </context>
 <context>
@@ -58852,6 +58968,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Orúkọ ní %language_name: a nílò ìtẹ̀síwájú</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: èdè yìí kò lè jẹ́ èdè pàtàkì, ẹ yan èdè mìíràn fún un</translation>
     </message>
 </context>
 <context>

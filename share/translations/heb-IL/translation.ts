@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count שפות</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ניתן להוסיף שפות מעבר להן ללא אחד מהמקומות האלה; כשאין מקום פנוי, הדבר קורה מעצמו.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>מקום</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>הוספה ללא אחד מ־%max המקומות</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ניתן לתרגם אליה תוכן, מחלקות, מצבי אובייקט ותגיות כמו לכל שפה אחרת, אך היא לעולם אינה השפה הראשית שלהם. לא ניתן לשנות זאת מאוחר יותר.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) לא הוסרה: ל־%objects אובייקטים ול־%classes מחלקות עדיין יש בה תרגום.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>מקומות שנותרו מתוך %max; ל־%extra שפות אין מקום</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>לעולם לא כשפה ראשית</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ללא מקום</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>לא ניתן להסיר: טיוטות, גרסאות ישנות, מצבי אובייקט, כתובות או תגיות עדיין משתמשים בה.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>יותר מ־%max שפות</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>מופעלת</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>בתהליך הפעלה</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>כבויה</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>לא ידוע</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>ניתן להוסיף שפות ללא אחד מ־%max המקומות. תוכן מתורגם אליהן ומוצג בהן כמו בכל שפה אחרת, אך הן אינן יכולות להיות השפה הראשית של אובייקט או של מחלקה. שפות שיש להן מקום נשארות כפי שהן.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>ה־Platform שעל מסד נתונים זה עדיין מחזיק את התשובה הישנה במטמון שלו ובינתיים מסרב לשמור. יש לנקות את המטמון שלו בתיקייה שלו, ואז לאשר זאת כאן:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>אלה מונעים את ההפעלה:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>הרחבות והגדרות שקוראות בעצמן את %max המקומות ממשיכות לפעול ואינן רואות את השפות האחרות. פקודה זו מציגה אותן ברשימה:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>ניתן לכבות זאת לאחר ש־%count השפות האלה יוסרו.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>הפעלה</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>המטמון של ה־Platform נוקה</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>כיבוי</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>לא נוספה שפה: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) לא הוסרה: טיוטות, גרסאות ישנות, מצבי אובייקט, כתובות או תגיות עדיין משתמשים בה.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>שפות מעבר ל־%max המקומות כבויות.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>שפות מעבר ל־%max המקומות מופעלות.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>נותר שלב אחד: יש לנקות את המטמון של ה־Platform, ואז לאשר זאת למטה.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>דבר לא שונה: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>כיצד נכתבים בה תאריכים, מספרים וסכומי כסף, מתוך share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>מזהה, ללא מקום</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>לא ניתן להסיר את %name: אין בה תוכן שפורסם ואין בה מחלקה, אך טיוטות, גרסאות ישנות, מצבי אובייקט, כתובות או תגיות עדיין משתמשים בה. יש להסיר תחילה את התרגומים האלה.</translation>
     </message>
 </context>
 <context>
@@ -58814,6 +58930,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>השם ב־%language_name: נדרש קלט</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: שפה זו אינה יכולה להיות השפה הראשית, יש לבחור שפה אחרת לשם כך</translation>
     </message>
 </context>
 <context>

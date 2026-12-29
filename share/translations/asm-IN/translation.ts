@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count টা ভাষা</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>ইয়াৰ বাহিৰৰ ভাষাবোৰ এই ঠাইবোৰৰ এটাও নোলোৱাকৈ যোগ কৰিব পাৰি; কোনো ঠাই খালী নাথাকিলে সেয়া নিজে নিজে হয়।</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>ঠাই</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>%max টা ঠাইৰ এটাও নোলোৱাকৈ ইয়াক যোগ কৰক</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>সমল, শ্ৰেণী, বস্তুৰ অৱস্থা আৰু টেগ আন যিকোনো ভাষাৰ দৰেই ইয়ালৈ অনুবাদ কৰিব পাৰি, কিন্তু ই কেতিয়াও সেইবোৰৰ মুখ্য ভাষা নহয়। ইয়াক পাছত সলনি কৰিব নোৱাৰি।</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) আঁতৰোৱা হোৱা নাই: %objects টা বস্তু আৰু %classes টা শ্ৰেণীৰ এতিয়াও ইয়াত অনুবাদ আছে।</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>%max টা ঠাইৰ ভিতৰত বাকী থকা ঠাই; %extra টা ভাষাৰ ঠাই নাই</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>কেতিয়াও মুখ্য ভাষা হিচাপে নহয়</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ঠাই নোহোৱাকৈ</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>আঁতৰাব নোৱাৰি: খচৰা, পুৰণি সংস্কৰণ, বস্তুৰ অৱস্থা, ঠিকনা বা টেগে এতিয়াও ইয়াক ব্যৱহাৰ কৰে।</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>%max টাতকৈ অধিক ভাষা</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>অন কৰা আছে</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>অন কৰি থকা হৈছে</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>অফ কৰা আছে</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>অজ্ঞাত</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>%max টা ঠাইৰ এটাও নোলোৱাকৈ ভাষা যোগ কৰিব পাৰি। আন যিকোনো ভাষাৰ দৰেই সমল সেইবোৰলৈ অনুবাদ কৰা হয় আৰু সেইবোৰত দেখুওৱা হয়, কিন্তু সেইবোৰ কোনো বস্তু বা শ্ৰেণীৰ মুখ্য ভাষা হ'ব নোৱাৰে। ঠাই থকা ভাষাবোৰ যেনেকৈ আছে তেনেকৈয়ে থাকে।</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>এই ডাটাবেছৰ Platform ৰ কেচত এতিয়াও পুৰণি উত্তৰটো আছে আৰু তেতিয়ালৈকে ই সঞ্চয় কৰিবলৈ অস্বীকাৰ কৰে। ইয়াৰ ডাইৰেক্টৰীত ইয়াৰ কেচ পৰিষ্কাৰ কৰক, তাৰ পিছত ইয়াত সেয়া নিশ্চিত কৰক:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>অন কৰাত এইবোৰে বাধা দিছে:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>যিবোৰ এক্সটেনচন আৰু ছেটিংছে নিজে %max টা ঠাই পঢ়ে, সেইবোৰে কাম কৰি থাকে আৰু আন ভাষাবোৰ দেখা নাপায়। এই কমাণ্ডে সেইবোৰৰ তালিকা দিয়ে:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>এই %count টা ভাষা আঁতৰোৱাৰ পিছত ইয়াক অফ কৰিব পাৰি।</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>অন কৰক</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform ৰ কেচ পৰিষ্কাৰ কৰা হ'ল</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>অফ কৰক</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>কোনো ভাষা যোগ কৰা হোৱা নাই: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) আঁতৰোৱা হোৱা নাই: খচৰা, পুৰণি সংস্কৰণ, বস্তুৰ অৱস্থা, ঠিকনা বা টেগে এতিয়াও ইয়াক ব্যৱহাৰ কৰে।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>%max টা ঠাইৰ বাহিৰৰ ভাষাবোৰ অফ কৰা হ'ল।</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>%max টা ঠাইৰ বাহিৰৰ ভাষাবোৰ অন কৰা হ'ল।</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>এটা পদক্ষেপ বাকী আছে: Platform ৰ কেচ পৰিষ্কাৰ কৰক, তাৰ পিছত তলত সেয়া নিশ্চিত কৰক।</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>একো সলনি কৰা হোৱা নাই: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>ইয়াত তাৰিখ, সংখ্যা আৰু ধন কেনেকৈ লিখা হয়, share/locale ৰ পৰা</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ঠাই নোহোৱাকৈ, ID</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name আঁতৰাব নোৱাৰি: ইয়াত কোনো প্ৰকাশিত সমল বা শ্ৰেণী নাই, কিন্তু খচৰা, পুৰণি সংস্কৰণ, বস্তুৰ অৱস্থা, ঠিকনা বা টেগে এতিয়াও ইয়াক ব্যৱহাৰ কৰে। প্ৰথমে সেই অনুবাদবোৰ আঁতৰাওক।</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>%language_name ত নাম: ইনপুট আৱশ্যকীয়</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: এই ভাষাটো মুখ্য ভাষা হ'ব নোৱাৰে, ইয়াৰ বাবে আন এটা বাছনি কৰক</translation>
     </message>
 </context>
 <context>

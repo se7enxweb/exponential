@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count basa</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Basa nu ngaleuwihan jumlah éta tiasa ditambahkeun tanpa salah sahiji tempat ieu; upami teu aya tempat nu kosong, éta lumangsung ku sorangan.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Tempat</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Tambahkeun tanpa salah sahiji tina %max tempat</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Eusi, kelas, kaayaan objék sareng tag tiasa ditarjamahkeun kana basa ieu sapertos basa séjén, tapi basa ieu moal pernah jadi basa utamana. Ieu teu tiasa dirobih engké.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) teu dihapus: %objects objék sareng %classes kelas masih gaduh tarjamahan di jerona.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Sésa tempat tina %max; %extra basa teu gaduh tempat</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>moal pernah jadi basa utama</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>tanpa tempat</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Teu tiasa dikaluarkeun: draf, vérsi lami, kaayaan objék, alamat atanapi tag masih kénéh maké basa ieu.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Leuwih ti %max basa</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Dihurungkeun</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Nuju dihurungkeun</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Dipareuman</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Teu dipikanyaho</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Basa tiasa ditambahkeun tanpa salah sahiji tina %max tempat. Eusi ditarjamahkeun kana basa éta sareng ditémbongkeun dina basa éta sapertos dina basa séjén, tapi basa éta teu tiasa jadi basa utama hiji objék atanapi kelas. Basa nu gaduh tempat tetep sapertos ayeuna.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform dina basis data ieu masih kénéh nyimpen jawaban lami dina cache sareng samentawis ieu nolak nyimpen. Beresihan cache Platform éta dina mapna, lajeng konfirmasi di dieu:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Ieu nu ngahalangan pikeun ngahurungkeun:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Éksténsi sareng setélan nu maca sorangan %max tempat éta tetep jalan sareng teu ningali basa séjénna. Paréntah ieu ngadaptarkeunana:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Fitur ieu tiasa dipareuman upami %count basa ieu parantos dikaluarkeun.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Hurungkeun</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Cache Platform parantos diberesihan</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Pareuman</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Euweuh basa nu ditambahkeun: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) teu dikaluarkeun: draf, vérsi lami, kaayaan objék, alamat atanapi tag masih kénéh maké basa ieu.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Basa nu ngaleuwihan %max tempat parantos dipareuman.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Basa nu ngaleuwihan %max tempat parantos dihurungkeun.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Kantun hiji léngkah deui: beresihan cache Platform, lajeng konfirmasi di handap.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Euweuh nu dirobih: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kumaha tanggal, angka sareng artos ditulis dina basa ieu, tina share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, tanpa tempat</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name teu tiasa dikaluarkeun: euweuh eusi nu parantos diterbitkeun sareng euweuh kelas dina basa ieu, tapi draf, vérsi lami, kaayaan objék, alamat atanapi tag masih kénéh maké basa ieu. Kaluarkeun heula tarjamahan éta.</translation>
     </message>
 </context>
 <context>
@@ -58881,6 +58997,10 @@ Anjeun kedah ngarobih kelas simpul éta nganggo fungsi tukeur.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Ngaran dina %language_name: input diperyogikeun</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: basa ieu teu tiasa jadi basa utama, pilih basa séjén</translation>
     </message>
 </context>
 <context>

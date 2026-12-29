@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count llingües</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Puen amestase más llingües que nun ocupen nengún d'estos sitios; cuando nun queda nengún llibre, eso pasa automáticamente.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Sitiu</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Amestala ensin ocupar ún de los %max sitios</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>El conteníu, les clases, los estaos d'oxetos y les etiquetes puen traducise a esta llingua como a cualquier otra, pero enxamás ye la so llingua principal. Esto nun se pue camudar más alantre.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Nun se quitó %name (%locale): %objects oxetos y %classes clases entá tienen una traducción nella.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Sitios llibres de %max; %extra llingües nun tienen nengún</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>enxamás como llingua principal</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ensin sitiu</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nun se pue quitar: entá la usen borradores, versiones antigües, estaos d'oxetos, direiciones URL o etiquetes.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Más de %max llingües</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Activáu</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Activación en cursu</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Desactiváu</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconocíu</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Puen amestase llingües ensin ocupar ún de los %max sitios. El conteníu tradúzse a elles y amuésase nelles como en cualquier otra llingua, pero nun puen ser la llingua principal d'un oxetu nin d'una clas. Les llingües con sitiu queden como tán.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>La Platform qu'usa esta base de datos entá tien la respuesta antigua na so caché y mentanto niégase a guardar. Llimpia la so caché nel so direutoriu y dempués confírmalo equí:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Esto torga l'activación:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Les estensiones y los axustes que lleen por sigo mesmos los %max sitios siguen funcionando y nun ven les otres llingües. Esti comandu amuésalos nuna llista:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Va poder desactivase cuando se quiten estes %count llingües.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Activar</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>La caché de la Platform ta llimpia</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Desactivar</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Nun se amestó nenguna llingua: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Nun se quitó %name (%locale): entá la usen borradores, versiones antigües, estaos d'oxetos, direiciones URL o etiquetes.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Les llingües más allá de los %max sitios tán desactivaes.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Les llingües más allá de los %max sitios tán activaes.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Falta un pasu: llimpia la caché de la Platform y dempués confírmalo embaxo.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Nun se camudó nada: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Cómo s'escriben nella les dates, los númberos y les cantidaes de dineru, según share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ensin sitiu</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Nun se pue quitar %name: nun la usa nengún conteníu espublizáu nin nenguna clas, pero entá la usen borradores, versiones antigües, estaos d'oxetos, direiciones URL o etiquetes. Quita primero eses traducciones.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Tendrás de camudar la clas del nodu cola función d'intercambiu.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Nome en %language_name: ríquese una entrada</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: esta llingua nun pue ser la llingua principal, escueyi otra pa ello</translation>
     </message>
 </context>
 <context>

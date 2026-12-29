@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count talen</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Talen dêrboppe kinne sûnder ien fan dizze plakken tafoege wurde; as der gjin plak frij is, bart dat fan sels.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Plak</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Tafoegje sûnder ien fan de %max plakken</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Ynhâld, klassen, objektsteaten en labels kinne yn dizze taal oerset wurde lykas yn elke oare taal, mar it is nea har haadtaal. Dit kin letter net wizige wurde.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) is net fuorthelle: %objects objekten en %classes klassen hawwe dêryn noch in oersetting.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Frije plakken fan %max; %extra talen hawwe gjin plak</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>nea as haadtaal</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>sûnder plak</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Kin net fuorthelle wurde: konsepten, âlde ferzjes, objektsteaten, adressen of labels brûke dizze taal noch.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Mear as %max talen</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Ynskeakele</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Wurdt ynskeakele</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Útskeakele</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Ûnbekend</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Talen kinne sûnder ien fan de %max plakken tafoege wurde. Ynhâld wurdt deryn oerset en toand lykas yn elke oare taal, mar se kinne net de haadtaal fan in objekt of in klasse wêze. Talen mei in plak bliuwe sa't se binne.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>It Platform op dizze databank hat it âlde antwurd noch yn syn buffer en wegeret yntusken te bewarjen. Leegje de buffer yn de map fan it Platform en befêstigje it dan hjir:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Dit stiet it ynskeakeljen yn 'e wei:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Útwreidingen en ynstellingen dy't de %max plakken sels lêze, bliuwe wurkjen en sjogge de oare talen net. Dit kommando toant se yn in list:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>It kin útskeakele wurde as dizze %count talen fuorthelle binne.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Ynskeakelje</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>De buffer fan it Platform is leegd</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Útskeakelje</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Der is gjin taal tafoege: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) is net fuorthelle: konsepten, âlde ferzjes, objektsteaten, adressen of labels brûke dizze taal noch.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Talen boppe de %max plakken binne útskeakele.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Talen boppe de %max plakken binne ynskeakele.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Der is noch ien stap: leegje de buffer fan it Platform en befêstigje it dan hjirûnder.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Der is neat wizige: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Hoe't datums, getallen en jildbedraggen dêryn skreaun wurde, út share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, sûnder plak</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name kin net fuorthelle wurde: der is gjin publisearre ynhâld en gjin klasse yn dizze taal, mar konsepten, âlde ferzjes, objektsteaten, adressen of labels brûke dizze taal noch. Helje earst dy oersettingen fuort.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Jo moatte de klasse fan it knooppunt wizigje mei de wikselfunksje.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Namme yn %language_name: ynfier ferplicht</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: dizze taal kin net de haadtaal wêze, kies der in oare taal foar</translation>
     </message>
 </context>
 <context>

@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count yezh</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Gallout a reer ouzhpennañ yezhoù all hep unan eus al lec'hioù-mañ; pa ne vez hini dieub ebet e c'hoarvez an dra-se drezañ e-unan.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Lec'h</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ouzhpennañ anezhi hep implijout unan eus ar %max lec'h</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Gallout a reer treiñ endalc'had, klasadoù, stadoù an objedoù ha tikedennoù enni evel e forzh peseurt yezh all, met morse n'eo o yezh pennañ. Ne c'haller ket kemmañ an dra-se diwezhatoc'h.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>N'eo ket bet lamet kuit %name (%locale): %objects objed ha %classes klasad o deus c'hoazh un droidigezh enni.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Lec'hioù a chom diwar %max; yezhoù hep lec'h: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>morse evel yezh pennañ</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>hep lec'h</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ne c'haller ket he lemel kuit: implijet eo c'hoazh gant brouilhedoù, handelvoù kozh, stadoù objedoù, chomlec'hioù pe tikedennoù.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Muioc'h eget %max yezh</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Gweredekaet</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>O vezañ gweredekaet</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Diweredekaet</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Dianav</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Gallout a reer ouzhpennañ yezhoù hep implijout unan eus ar %max lec'h. Troet e vez an endalc'had enno ha diskouezet e vez enno evel en holl yezhoù all, met ne c'hallont ket bezañ yezh pennañ un objed pe ur c'hlasad. Ar yezhoù o deus ul lec'h a chom evel m'emaint.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Emañ ar respont kozh c'hoazh e krubuilh Platform war ar stlennvon-mañ, ha nac'h a ra enrollañ e-keit-se. Skarzhit e grubuilh en e renkell, ha kadarnait an dra-se amañ goude:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Setu ar pezh a vir a weredekaat:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>An astennoù hag an arventennoù a lenn ar %max lec'h o-unan a gendalc'h da vont en-dro ha ne welont ket ar yezhoù all. Rollet e vezont gant an urzhiad-mañ:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Gallout a reer e ziweredekaat ur wech lamet kuit ar yezhoù-mañ. Niver: %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Gweredekaat</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Skarzhet eo krubuilh Platform</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Diweredekaat</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>N'eo bet ouzhpennet yezh ebet: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>N'eo ket bet lamet kuit %name (%locale): implijet eo c'hoazh gant brouilhedoù, handelvoù kozh, stadoù objedoù, chomlec'hioù pe tikedennoù.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Diweredekaet eo ar yezhoù en tu all d'ar %max lec'h.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Gweredekaet eo ar yezhoù en tu all d'ar %max lec'h.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Chom a ra ur bazenn: skarzhit krubuilh Platform, ha kadarnait an dra-se a-is goude.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Netra n'eo bet kemmet: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Penaos e vez skrivet an deiziadoù, an niveroù hag ar sammoù moneiz enni, diouzh share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, hep lec'h</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Ne c'haller ket lemel kuit %name: n'eus enni na endalc'had embannet na klasad, met implijet eo c'hoazh gant brouilhedoù, handelvoù kozh, stadoù objedoù, chomlec'hioù pe tikedennoù. Lemit kuit an troidigezhioù-se da gentañ.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Anv e %language_name: ret eo enankañ un dra bennak</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ne c'hall ket ar yezh-mañ bezañ ar yezh pennañ, diuzit unan all en he lec'h</translation>
     </message>
 </context>
 <context>

@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count زمان</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>دەتوانرێت زمانی زیاتر لەوانە بەبێ یەکێک لەم شوێنانە زیاد بکرێت؛ کاتێک هیچ شوێنێک چۆل نەبێت، ئەمە خۆی ڕوودەدات.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>شوێن</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>زیادکردنی بەبێ یەکێک لە %max شوێنەکە</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>ناوەڕۆک، پۆل، دۆخەکانی ئۆبجێکت و تاگ دەتوانرێت وەک هەر زمانێکی تر وەربگێڕدرێن بۆ ئەم زمانە، بەڵام هەرگیز زمانی سەرەکییان نییە. ئەمە دواتر ناتوانرێت بگۆڕدرێت.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) لانەبرا: %objects ئۆبجێکت و %classes پۆل هێشتا وەرگێڕانیان بەو زمانە هەیە.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>شوێنی ماوە لە %max؛ %extra زمان شوێنیان نییە</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>هەرگیز وەک زمانی سەرەکی نا</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>بەبێ شوێن</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>ناتوانرێت لابرێت: ڕەشنووس، وەشانی کۆن، دۆخی ئۆبجێکت، ناونیشان یان تاگ هێشتا بەکاری دەهێنن.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>زیاتر لە %max زمان</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>چالاک کراوە</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>چالاک دەکرێت</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>ناچالاک کراوە</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>نەناسراو</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>دەتوانرێت زمان بەبێ یەکێک لە %max شوێنەکە زیاد بکرێت. ناوەڕۆک وەک هەر زمانێکی تر بۆیان وەردەگێڕدرێت و پێیان پیشان دەدرێت، بەڵام ناتوانن ببنە زمانی سەرەکیی ئۆبجێکتێک یان پۆلێک. ئەو زمانانەی شوێنیان هەیە وەک خۆیان دەمێننەوە.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>بەرنامەی Platform لەسەر ئەم بنکەدراوەیە هێشتا وەڵامە کۆنەکەی لە کاشەکەیدا هەیە و تا ئەو کاتە پاشەکەوتکردن ڕەت دەکاتەوە. کاشەکەی لە بوخچەکەیدا پاک بکەنەوە، پاشان لێرە پشتڕاستی بکەنەوە:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>ئەمانە ڕێگرن لە چالاککردن:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>ئەو پێوەکراو و ڕێکخستنانەی خۆیان %max شوێنەکە دەخوێننەوە، لە کارکردن بەردەوام دەبن و زمانەکانی تر نابینن. ئەم فەرمانە لیستیان دەکات:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>کاتێک ئەم %count زمانە لابران، دەتوانرێت ناچالاک بکرێت.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>چالاککردن</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>کاشی Platform پاک کراوەتەوە</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>ناچالاککردن</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>هیچ زمانێک زیاد نەکرا: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) لانەبرا: ڕەشنووس، وەشانی کۆن، دۆخی ئۆبجێکت، ناونیشان یان تاگ هێشتا بەکاری دەهێنن.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>زمانەکانی زیاتر لە %max شوێنەکە ناچالاک کراون.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>زمانەکانی زیاتر لە %max شوێنەکە چالاک کراون.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>یەک هەنگاو ماوە: کاشی Platform پاک بکەنەوە، پاشان لە خوارەوە پشتڕاستی بکەنەوە.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>هیچ شتێک نەگۆڕدرا: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>چۆن بەروار، ژمارە و پارە بەم زمانە دەنووسرێن، لە share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ناسێنەر، بەبێ شوێن</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name ناتوانرێت لابرێت: هیچ ناوەڕۆکێکی بڵاوکراوە و هیچ پۆلێکی پێ نییە، بەڵام ڕەشنووس، وەشانی کۆن، دۆخی ئۆبجێکت، ناونیشان یان تاگ هێشتا بەکاری دەهێنن. سەرەتا ئەو وەرگێڕانانە لابەرن.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>ناو بە %language_name: تێخستن پێویستە</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ئەم زمانە ناتوانێت زمانی سەرەکی بێت، زمانێکی تری بۆ هەڵبژێرن</translation>
     </message>
 </context>
 <context>

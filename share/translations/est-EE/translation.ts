@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Keeli: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Rohkem keeli saab lisada ilma sellise kohata; kui ükski koht pole vaba, toimub see iseenesest.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Koht</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Lisa see ilma ühegi kohata %max hulgast</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Sisu, klasse, objektide olekuid ja silte saab sellesse tõlkida nagu igasse teise keelde, kuid see ei ole kunagi nende põhikeel. Seda ei saa hiljem muuta.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) jäi eemaldamata: selles keeles on endiselt tõlge objektidel (%objects) ja klassidel (%classes).</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Vabu kohti (kokku %max); ilma kohata keeli: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>mitte kunagi põhikeelena</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>ilma kohata</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ei saa eemaldada: mustandid, vanad versioonid, objektide olekud, aadressid või sildid kasutavad seda veel.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Rohkem kui %max keelt</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Sisse lülitatud</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Lülitatakse sisse</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Välja lülitatud</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Tundmatu</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Keeli saab lisada ilma ühegi kohata %max hulgast. Sisu tõlgitakse neisse ja kuvatakse neis nagu igas teises keeles, kuid need ei saa olla objekti ega klassi põhikeel. Kohaga keeled jäävad nii, nagu need on.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Seda andmebaasi kasutaval tarkvaral Platform on vana vastus veel vahemälus ja see keeldub seni salvestamast. Tühjendage selle vahemälu selle kataloogis ja kinnitage see seejärel siin:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Sisselülitamist takistab järgmine:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Laiendused ja sätted, mis loevad ise neid %max kohta, töötavad edasi ega näe teisi keeli. See käsk loetleb need:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Selle saab välja lülitada, kui need %count keelt on eemaldatud.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Lülita sisse</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Tarkvara Platform vahemälu on tühjendatud</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Lülita välja</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ühtegi keelt ei lisatud: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Keelt %name (%locale) ei eemaldatud: mustandid, vanad versioonid, objektide olekud, aadressid või sildid kasutavad seda veel.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Keeled üle %max koha on välja lülitatud.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Keeled üle %max koha on sisse lülitatud.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Jäänud on üks samm: tühjendage tarkvara Platform vahemälu ja kinnitage see seejärel allpool.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Midagi ei muudetud: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Kuidas selles keeles kirjutatakse kuupäevi, arve ja rahasummasid, kataloogist share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, ilma kohata</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Keelt %name ei saa eemaldada: selles pole avaldatud sisu ega ühtegi klassi, kuid mustandid, vanad versioonid, objektide olekud, aadressid või sildid kasutavad seda veel. Eemaldage kõigepealt need tõlked.</translation>
     </message>
 </context>
 <context>
@@ -58812,6 +58928,10 @@ Peate sõlme klassi vahetamisfunktsiooniga muutma.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Nimi keeles %language_name: sisestus on kohustuslik</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: see keel ei saa olla põhikeel, valige selleks mõni teine</translation>
     </message>
 </context>
 <context>

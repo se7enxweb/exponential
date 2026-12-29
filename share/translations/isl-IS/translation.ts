@@ -5586,6 +5586,22 @@
         <source>%count languages</source>
         <translation>Tungumál: %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Hægt er að bæta við fleiri tungumálum án þess að þau fái eitt þessara plássa; þegar ekkert pláss er laust gerist það sjálfkrafa.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Pláss</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Bæta því við án þess að nota eitt af plássunum %max</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Hægt er að þýða efni, klasa, ástönd hluta og merki á það eins og á önnur tungumál, en það er aldrei aðaltungumál þeirra. Ekki er hægt að breyta þessu síðar.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5921,6 +5937,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) var ekki fjarlægt: hlutir (%objects) og klasar (%classes) hafa enn þýðingu á því.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Laus pláss af %max; tungumál án pláss: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>aldrei sem aðaltungumál</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>án pláss</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ekki er hægt að fjarlægja það: drög, gamlar útgáfur, ástönd hluta, vistföng eða merki nota það enn.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Fleiri en %max tungumál</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Kveikt</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Verið er að kveikja</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Slökkt</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Óþekkt</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Hægt er að bæta við tungumálum án þess að nota eitt af plássunum %max. Efni er þýtt á þau og birt á þeim eins og á öðrum tungumálum, en þau geta ekki verið aðaltungumál hlutar eða klasa. Tungumál með pláss haldast óbreytt.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform á þessum gagnagrunni er enn með gamla svarið í skyndiminni sínu og neitar að vista á meðan. Hreinsaðu skyndiminnið í möppu þess og staðfestu það svo hér:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Þetta kemur í veg fyrir að hægt sé að kveikja:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Viðbætur og stillingar sem lesa sjálfar plássin %max virka áfram og sjá ekki hin tungumálin. Þessi skipun telur þær upp:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Hægt er að slökkva á þessu þegar þessi tungumál hafa verið fjarlægð (fjöldi: %count).</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Kveikja</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Skyndiminni Platform hefur verið hreinsað</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Slökkva</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Engu tungumáli var bætt við: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) var ekki fjarlægt: drög, gamlar útgáfur, ástönd hluta, vistföng eða merki nota það enn.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Slökkt er á tungumálum umfram plássin %max.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Kveikt er á tungumálum umfram plássin %max.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Eitt skref er eftir: hreinsaðu skyndiminni Platform og staðfestu það svo hér fyrir neðan.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Engu var breytt: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6247,6 +6355,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Hvernig dagsetningar, tölur og fjárhæðir eru ritaðar á því, úr share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>Auðkenni, án pláss</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Ekki er hægt að fjarlægja %name: ekkert birt efni og enginn klasi er á því, en drög, gamlar útgáfur, ástönd hluta, vistföng eða merki nota það enn. Fjarlægðu þær þýðingar fyrst.</translation>
     </message>
 </context>
 <context>
@@ -58812,6 +58928,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Heiti á tungumálinu %language_name: innsláttar er krafist</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: þetta tungumál getur ekki verið aðaltungumálið, veldu annað í staðinn</translation>
     </message>
 </context>
 <context>

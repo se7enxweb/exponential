@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>%count iaith</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Gellir ychwanegu rhagor o ieithoedd heb un o'r lleoedd hyn; pan nad oes un yn rhydd, mae hynny'n digwydd ohono'i hun.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Lle</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>Ei hychwanegu heb ddefnyddio un o'r %max lle</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Gellir cyfieithu cynnwys, dosbarthiadau, cyflyrau gwrthrychau a thagiau iddi fel i unrhyw iaith arall, ond nid yw byth yn brif iaith iddynt. Ni ellir newid hyn yn nes ymlaen.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>Ni thynnwyd %name (%locale): mae gan %objects gwrthrych a %classes dosbarth gyfieithiad ynddi o hyd.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Lleoedd ar ôl o %max; ieithoedd heb le: %extra</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>byth yn brif iaith</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>heb le</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ni ellir ei thynnu: mae drafftiau, hen fersiynau, cyflyrau gwrthrychau, cyfeiriadau neu dagiau yn dal i'w defnyddio.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Mwy na %max iaith</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>Wedi'i droi ymlaen</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>Wrthi'n cael ei droi ymlaen</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>Wedi'i ddiffodd</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Anhysbys</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Gellir ychwanegu ieithoedd heb ddefnyddio un o'r %max lle. Caiff cynnwys ei gyfieithu iddynt a'i ddangos ynddynt fel mewn unrhyw iaith arall, ond ni allant fod yn brif iaith gwrthrych na dosbarth. Mae'r ieithoedd sydd â lle yn aros fel y maent.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Mae'r hen ateb yn dal yn storfa Platform ar y gronfa ddata hon, ac mae'n gwrthod cadw yn y cyfamser. Cliriwch ei storfa yn ei gyfeiriadur, yna cadarnhewch hynny yma:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Mae hyn yn rhwystro troi ymlaen:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Mae estyniadau a gosodiadau sy'n darllen y %max lle eu hunain yn dal i weithio ac nid ydynt yn gweld yr ieithoedd eraill. Mae'r gorchymyn hwn yn eu rhestru:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>Gellir ei ddiffodd ar ôl tynnu'r ieithoedd hyn. Nifer: %count.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Troi ymlaen</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Mae storfa Platform wedi'i chlirio</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Diffodd</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Ni ychwanegwyd iaith: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>Ni thynnwyd %name (%locale): mae drafftiau, hen fersiynau, cyflyrau gwrthrychau, cyfeiriadau neu dagiau yn dal i'w defnyddio.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Mae ieithoedd y tu hwnt i'r %max lle wedi'u diffodd.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Mae ieithoedd y tu hwnt i'r %max lle wedi'u troi ymlaen.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Mae un cam ar ôl: cliriwch storfa Platform, yna cadarnhewch hynny isod.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Ni newidiwyd dim: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Sut mae dyddiadau, rhifau ac arian yn cael eu hysgrifennu ynddi, o share/locale</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, heb le</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>Ni ellir tynnu %name: nid oes cynnwys wedi'i gyhoeddi na dosbarth ynddi, ond mae drafftiau, hen fersiynau, cyflyrau gwrthrychau, cyfeiriadau neu dagiau yn dal i'w defnyddio. Tynnwch y cyfieithiadau hynny yn gyntaf.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ Bydd angen i chi newid dosbarth y nod gan ddefnyddio'r swyddogaeth cyfnewid.</tr
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Enw yn %language_name: mae angen mewnbwn</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: ni all yr iaith hon fod yn brif iaith, dewiswch un arall yn ei lle</translation>
     </message>
 </context>
 <context>

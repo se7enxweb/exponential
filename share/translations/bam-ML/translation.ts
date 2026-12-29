@@ -5588,6 +5588,22 @@
         <source>%count languages</source>
         <translation>kan %count</translation>
     </message>
+    <message>
+        <source>Languages beyond them can be added without one of these places; when none is free, that happens by itself.</source>
+        <translation>Kan wɛrɛw bɛ se ka fara olu kan k'a sɔrɔ nin yɔrɔ ninnu si ma di u ma; ni yɔrɔ lankolon si tɛ yen tun, o bɛ kɛ a yɛrɛ ma.</translation>
+    </message>
+    <message>
+        <source>Place</source>
+        <translation>Yɔrɔ</translation>
+    </message>
+    <message>
+        <source>Add it without one of the %max places</source>
+        <translation>A fara a kan k'a sɔrɔ yɔrɔ %max si ma di a ma</translation>
+    </message>
+    <message>
+        <source>Content, classes, object states and tags can be translated into it like any other, but it is never their main language. This cannot be changed later.</source>
+        <translation>Kɔnɔkow, kilasiw, objɛ cogoyaw ani tagiw bɛ se ka bayɛlɛma nin kan na i n'a fɔ kan wɛrɛw, nka a tɛ kɛ u ka kan kunba ye abada. O tɛ se ka yɛlɛma kɔfɛ.</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translations</name>
@@ -5923,6 +5939,98 @@
         <source>%name (%locale) was not removed: %objects objects and %classes classes still have a translation in it.</source>
         <translation>%name (%locale) ma bɔsi: objɛ %objects ni kilasi %classes bayɛlɛmali b'u bolo a kɔnɔ fɔlɔ.</translation>
     </message>
+    <message>
+        <source>Places left of %max; %extra languages have none</source>
+        <translation>Yɔrɔ minnu tora yɔrɔ %max la; yɔrɔ tɛ kan %extra bolo</translation>
+    </message>
+    <message>
+        <source>never as main language</source>
+        <translation>a tɛ kɛ kan kunba ye abada</translation>
+    </message>
+    <message>
+        <source>without a place</source>
+        <translation>yɔrɔ t'a bolo</translation>
+    </message>
+    <message>
+        <source>Cannot be removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>A tɛ se ka bɔsi: bruyɔnw, wɛrisiyɔn kɔrɔw, objɛ cogoyaw, adiresiw walima tagiw bɛ baara kɛ n'a ye hali bi.</translation>
+    </message>
+    <message>
+        <source>More than %max languages</source>
+        <translation>Kan minnu ka ca ni %max ye</translation>
+    </message>
+    <message>
+        <source>Switched on</source>
+        <translation>A bilala baara la</translation>
+    </message>
+    <message>
+        <source>Being switched on</source>
+        <translation>A bɛ ka bila baara la</translation>
+    </message>
+    <message>
+        <source>Switched off</source>
+        <translation>A bɔra baara la</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>A tɛ dɔn</translation>
+    </message>
+    <message>
+        <source>Languages can be added without one of the %max places. Content is translated into them and shown in them as in any other language, but they cannot be the main language of an object or a class. Languages with a place stay as they are.</source>
+        <translation>Kanw bɛ se ka fara a kan k'a sɔrɔ yɔrɔ %max si ma di u ma. Kɔnɔkow bɛ bayɛlɛma u la, ka jira u la i n'a fɔ kan wɛrɛw bɛɛ, nka u tɛ se ka kɛ objɛ walima kilasi ka kan kunba ye. Yɔrɔ bɛ kan minnu bolo, olu bɛ to u cogo la.</translation>
+    </message>
+    <message>
+        <source>The Platform on this database still has the old answer in its cache and refuses to save meanwhile. Clear its cache in its directory, then confirm it here:</source>
+        <translation>Platform min bɛ nin kunnafoniso kan, jaabi kɔrɔ bɛ a ka kasi la hali bi, wa a bɛ ban ka mara kɛ o waati la. A ka kasi saniya a ka dosiye kɔnɔ, o kɔ a jira yan ko o kɛra:</translation>
+    </message>
+    <message>
+        <source>This stands against switching on:</source>
+        <translation>Nin ko ninnu b'a bali ka bila baara la:</translation>
+    </message>
+    <message>
+        <source>Extensions and settings that read the %max places themselves keep working and do not see the other languages. This command lists them:</source>
+        <translation>Farafɛn ni labɛn minnu bɛ yɔrɔ %max kalan u yɛrɛ ye, olu bɛ to ka baara kɛ, nka u tɛ kan tɔw ye. Nin komandi b'u lisi jira:</translation>
+    </message>
+    <message>
+        <source>It can be switched off once these %count languages are removed.</source>
+        <translation>A bɛ se ka bɔ baara la ni nin kan %count ninnu bɔsira.</translation>
+    </message>
+    <message>
+        <source>Switch on</source>
+        <translation>Bila baara la</translation>
+    </message>
+    <message>
+        <source>The cache of the Platform is cleared</source>
+        <translation>Platform ka kasi saniyara</translation>
+    </message>
+    <message>
+        <source>Switch off</source>
+        <translation>Bɔ baara la</translation>
+    </message>
+    <message>
+        <source>No language was added: %reason</source>
+        <translation>Kan si ma fara a kan: %reason</translation>
+    </message>
+    <message>
+        <source>%name (%locale) was not removed: drafts, old versions, object states, addresses or tags still use it.</source>
+        <translation>%name (%locale) ma bɔsi: bruyɔnw, wɛrisiyɔn kɔrɔw, objɛ cogoyaw, adiresiw walima tagiw bɛ baara kɛ n'a ye hali bi.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched off.</source>
+        <translation>Kan minnu tɛmɛna yɔrɔ %max kan, olu bɔra baara la.</translation>
+    </message>
+    <message>
+        <source>Languages beyond the %max places are switched on.</source>
+        <translation>Kan minnu tɛmɛna yɔrɔ %max kan, olu bilala baara la.</translation>
+    </message>
+    <message>
+        <source>One step is left: clear the cache of the Platform, then confirm it below.</source>
+        <translation>Sira kelen tora: Platform ka kasi saniya, o kɔ a jira duguma ko o kɛra.</translation>
+    </message>
+    <message>
+        <source>Nothing was changed: %reason</source>
+        <translation>Foyi ma yɛlɛma: %reason</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/content/translationview</name>
@@ -6249,6 +6357,14 @@
     <message>
         <source>How dates, numbers and money are written in it, from share/locale</source>
         <translation>Don, jateminɛ ni wari sɛbɛncogo a kɔnɔ, ka bɔ share/locale la</translation>
+    </message>
+    <message>
+        <source>ID, without a place</source>
+        <translation>ID, yɔrɔ t'a bolo</translation>
+    </message>
+    <message>
+        <source>%name cannot be removed: no published content and no class is in it, but drafts, old versions, object states, addresses or tags still use it. Remove those translations first.</source>
+        <translation>%name tɛ se ka bɔsi: kɔnɔkow bilalen kɛnɛ kan si t'a la, kilasi si fana t'a la, nka bruyɔnw, wɛrisiyɔn kɔrɔw, objɛ cogoyaw, adiresiw walima tagiw bɛ baara kɛ n'a ye hali bi. O bayɛlɛmaliw bɔsi fɔlɔ.</translation>
     </message>
 </context>
 <context>
@@ -58873,6 +58989,10 @@ I ka kan ka nɔdi kilasi yɛlɛma ni falen baarakɛcogo ye.</translation>
     <message>
         <source>Name in %language_name: input required</source>
         <translation>Tɔgɔ %language_name kan na: a ka kan ka sɛbɛn</translation>
+    </message>
+    <message>
+        <source>%language_name: this language cannot be the main language, choose another one for it</source>
+        <translation>%language_name: nin kan tɛ se ka kɛ kan kunba ye, kan wɛrɛ sugandi a nɔ na</translation>
     </message>
 </context>
 <context>
