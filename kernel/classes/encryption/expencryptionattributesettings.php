@@ -104,18 +104,54 @@ class expEncryptionAttributeSettings
     }
 
     /**
-     * Writes the settings of a class attribute in a class version.
+     * Whether Encrypt may be turned on for a class attribute: not for a datatype that was not made for it
+     * (expEncryptionContent::UNSUITED_DATATYPES). A class attribute that has it on already in the defined version keeps it.
+     *
+     * @param int $classAttributeID
+     * @param string $dataTypeString
+     * @return bool
+     * @since 6.0.15
+     */
+    public static function mayEnable( $classAttributeID, $dataTypeString )
+    {
+        return !expEncryptionContent::refusesNewEncryption( $dataTypeString ) || self::isEnabled( $classAttributeID );
+    }
+
+    /**
+     * The datatype of a class attribute in a class version (else in the defined one).
+     *
+     * @param int $classAttributeID
+     * @param int $version
+     * @return string '' without one
+     */
+    protected static function dataTypeString( $classAttributeID, $version )
+    {
+        $rows = eZDB::instance()->arrayQuery( 'SELECT version, data_type_string FROM ezcontentclass_attribute WHERE id = ' . (int)$classAttributeID );
+        $types = array();
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+            $types[(int)$row['version']] = (string)$row['data_type_string'];
+        return $types[(int)$version] ?? (string)reset( $types );
+    }
+
+    /**
+     * Writes the settings of a class attribute in a class version. Turning Encrypt on where it cannot be (mayEnable())
+     * writes nothing.
      *
      * @param int $classAttributeID
      * @param int $version
      * @param array $values
-     * @return bool
+     * @return bool false: not written
      */
     public static function store( $classAttributeID, $version, array $values )
     {
         if ( !self::installed() )
             return false;
         $settings = self::normalize( $values );
+        if ( $settings['enabled'] && !self::isEnabled( $classAttributeID ) && !self::mayEnable( $classAttributeID, self::dataTypeString( $classAttributeID, $version ) ) )
+        {
+            eZDebug::writeWarning( 'Class attribute ' . (int)$classAttributeID . ': the values of its datatype cannot be encrypted, Encrypt stays off', __METHOD__ );
+            return false;
+        }
         $row = expEncryptionSetting::fetchFor( expEncryptionSetting::SCOPE_CLASS_ATTRIBUTE, (int)$classAttributeID, (int)$version );
         if ( !$row instanceof expEncryptionSetting )
         {
@@ -153,9 +189,11 @@ class expEncryptionAttributeSettings
             return null;
         $before = self::forClassAttribute( $classAttributeID, (int)$version );
         $after = self::normalize( $draft->values() );
-        self::store( $classAttributeID, (int)$version, $after );
+        $stored = self::store( $classAttributeID, (int)$version, $after );
         $draft->remove();
         self::$defined = null;
+        if ( !$stored )
+            return null;
         return $before == $after ? null : array( 'before' => $before, 'after' => $after );
     }
 

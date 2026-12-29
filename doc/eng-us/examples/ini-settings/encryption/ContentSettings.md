@@ -19,7 +19,7 @@ Never edit `settings/encryption.ini` itself: an update replaces it. Put the sett
 
 ## StringBackedDatatypes
 
-> Datatypes that keep a plain string in data\_text: the "Encrypt" checkbox works for them without datatype code  
+> Datatypes that keep a plain string in data\_text: the "Encrypt" checkbox works for them without datatype code (not possible for ezauthor, ezmatrix, ezoption, ezmultioption, ezmultioption2, ezrangeoption, ezobjectrelationlist, ezprice, ezmultiprice and ezuser, also when they are listed here)  
 
 Default: a list of 5: `ezstring`, `eztext`, `ezemail`, `ezisbn`, `ezxmltext`.
 

@@ -683,6 +683,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>What the search index gets of an encrypted value.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -55583,6 +55595,10 @@ your account.</source>
     </message>
     <message>
         <source>duplicate attribute identifier</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

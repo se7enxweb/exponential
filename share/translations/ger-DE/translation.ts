@@ -764,6 +764,18 @@
         <translation>Verschlüsseln</translation>
     </message>
     <message>
+        <source>Once Encrypt is off, it cannot be turned on again for this datatype.</source>
+        <translation>Ist Verschlüsseln einmal ausgeschaltet, lässt es sich für diesen Datentyp nicht wieder einschalten.</translation>
+    </message>
+    <message>
+        <source>The values of the &lt;%datatype_name&gt; datatype cannot be encrypted.</source>
+        <translation>Die Werte des Datentyps &lt;%datatype_name&gt; lassen sich nicht verschlüsseln.</translation>
+    </message>
+    <message>
+        <source>Encrypt (not possible for this datatype)</source>
+        <translation>Verschlüsseln (für diesen Datentyp nicht möglich)</translation>
+    </message>
+    <message>
         <source>What the search index gets of an encrypted value.</source>
         <translation>Was der Suchindex von einem verschlüsselten Wert erhält.</translation>
     </message>
@@ -63589,6 +63601,10 @@ Bitte folgen Sie den Hinweisen in der Email, um Ihr Konto zu aktivieren.</transl
     <message>
         <source>duplicate attribute identifier</source>
         <translation>Doppelter Attribut Bezeichner</translation>
+    </message>
+    <message>
+        <source>The values of this datatype cannot be encrypted. The class was not stored.</source>
+        <translation>Die Werte dieses Datentyps lassen sich nicht verschlüsseln. Die Klasse wurde nicht gespeichert.</translation>
     </message>
     <message>
         <source>Remove translation</source>

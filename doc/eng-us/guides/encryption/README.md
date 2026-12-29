@@ -48,6 +48,27 @@ signatures) and X.509 certificates (EC P-256 or RSA-3072 with AES-256-GCM, signa
 The first encryption without a key makes the **site key** (sodium) and puts its secret part in the secret store;
 `exp:encryption:status` then shows a notice to back up the store's key.
 
+### Which datatypes can be encrypted
+
+| Datatypes | Encrypt |
+|---|---|
+| Text line (`ezstring`), text block (`eztext`), e-mail (`ezemail`), ISBN (`ezisbn`), XML block (`ezxmltext`) | Yes, without any setting |
+| Image (`ezimage`) | When a site lists it in `encryption.ini [ContentSettings] StringBackedDatatypes[]`. This encrypts what the attribute stores (names, alternative text, sizes), not the image files |
+| Authors (`ezauthor`), matrix (`ezmatrix`), options (`ezoption`, `ezmultioption`, `ezmultioption2`, `ezrangeoption`), object relations (`ezobjectrelationlist`), prices (`ezprice`, `ezmultiprice`) | No, also when a site lists them. An empty field of these datatypes is stored as a value too, so it can't be told from a new one; the relations and the amounts are also kept in other places, which Encrypt doesn't reach |
+| User account (`ezuser`) | No, also when a site lists it. The account is in a table of its own, which Encrypt doesn't reach; the attribute holds it only while a version is a draft, and publishing has to read it |
+| Everything else (numbers, dates, files, ...) | Not offered |
+
+The class editor shows for the datatypes in the third and fourth row that Encrypt isn't possible.
+
+**An attribute of such a datatype that already has Encrypt on** keeps it:
+
+- Its values stay encrypted, and users with `encryption/decrypt` read and change them as before. New values are
+  encrypted too.
+- A form saved by a user without `encryption/decrypt` leaves the stored value as it is, also when something was typed in.
+- `exp:encryption:reencrypt` encrypts no more plain values of it, says how many there are, and ends with exit code 1. A
+  new key still reaches the encrypted ones.
+- Once Encrypt is off, the values are decrypted and it can't be turned on again.
+
 ## Finding an encrypted value
 
 An attribute in the search mode **Exact match only** keeps a keyed hash of its value in its sort key. A template finds
@@ -100,6 +121,9 @@ Storing the class after checking or unchecking **Encrypt** brings the stored val
 (expqueue) active, a background job (`encryption.reencrypt`, with progress in Setup > Job queue) encrypts or
 decrypts every version, draft and translation; without it, the class store does it at once for up to
 `[PerformanceSettings] SyncLimit` values (1000) and records in the audit what to run for more.
+
+A value that is still stored encrypted after Encrypt was turned off stays when a user who may not see it saves the form;
+the command decrypts it.
 
 ```bash
 ./console exp:encryption:keys:rotate     # a new site key; the old one retired (it still decrypts); every value re-encrypted
@@ -288,6 +312,9 @@ function decryptStoredString( $contentObjectAttribute, $field, $stored );// the 
 function encryptionSortKey( $contentObjectAttribute, $plain );           // '' or the blind index
 function isEmptyStoredString( $contentObjectAttribute, $field, $plain ); // $plain === '' by default
 ```
+
+The datatypes in `expEncryptionContent::UNSUITED_DATATYPES` are never newly encrypted, whatever the list says
+(`eZDataType::refusesNewEncryption()`).
 
 `isEmptyStoredString()` says what an empty field of the datatype is stored as (`ezxmltext`: a text without content;
 `ezimage`: an image without a file). A user who may not see the encrypted value gets an empty field, and saving that
