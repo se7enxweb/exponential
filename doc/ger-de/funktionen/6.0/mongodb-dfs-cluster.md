@@ -164,7 +164,7 @@ EXP_TEST_DFS_MONGODB_URI=mongodb://127.0.0.1:27711 php vendor/bin/phpunit \
   tests/tests/kernel/classes/clusterfilehandlers/dfsbackends/expDFSMongoDBBackendIntegrationTest.php
 ```
 
-Der Integrationstest legt eine eigene Datenbank an (`dfsparity_<pid>_<zufall>`) und löscht sie nach dem letzten Test.
+Der Integrationstest legt eine eigene Datenbank an (`exp_test_dfs_<pid>_<zufall>`) und löscht sie nach dem letzten Test.
 Die Paritätsprüfungen sind dieselben, die die anderen Backends bestehen, darunter **vier Prozesse, die im selben
 Moment eine Cache-Datei erzeugen wollen** (einer erzeugt, drei warten, keiner scheitert). Die Prüfung einer Sperre, die
 eine andere Verbindung hält, wird mit Absicht übersprungen: MongoDB hat außerhalb einer Transaktion keine Sperre, die
