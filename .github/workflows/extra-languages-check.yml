@@ -73,7 +73,7 @@ jobs:
         run: |
           failed=0
           for test in contentmodel/expWorkflowEventLanguagesTest contentmodel/expExtraLanguageTest contentmodel/expExtraLanguageContentTest urlalias/expExtraLanguageURLAliasTest urlalias/eZURLAliasMLEveryEngineTest; do
-            php vendor/bin/phpunit --testdox "tests/tests/kernel/classes/$test.php" || failed=1
+            php vendor/bin/phpunit --testdox --display-warnings --display-skipped "tests/tests/kernel/classes/$test.php" || failed=1
           done
           exit $failed
       - name: Speed and query plans
