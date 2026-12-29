@@ -322,15 +322,16 @@ class eZURLAliasML extends eZPersistentObject
         $db = eZDB::instance();
         $action = $actionName . ':' . $actionValue;
         $actionStr = $db->escapeString( $action );
+        // First the extra languages: on a server without transactions a failure must not leave their
+        // addresses without the one of the main language.
+        expExtraLanguageURLAlias::removeAction( $action );
         if ( $db->databaseName() === 'mongo' )
         {
             $db->deleteWhere( 'ezurlalias_ml', [ 'action' => $action ] );
-            expExtraLanguageURLAlias::removeAction( $action );
             return;
         }
         $query = "DELETE FROM ezurlalias_ml WHERE action = '{$actionStr}'";
         $db->query( $query );
-        expExtraLanguageURLAlias::removeAction( $action );
     }
 
     /*!
