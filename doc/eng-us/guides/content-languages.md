@@ -554,6 +554,8 @@ with up to 62 languages, and nothing changes there.
 - It keeps being a language without a place, also when a place becomes free later.
 - Everything else is the same: `SiteLanguageList`, the editor, versions, URL aliases, states, tags, permissions
   limited to languages, workflow events, packages, and removing translations and languages.
+- A package that has an object only in languages without a place cannot create this object, because it would have no
+  main language: the import says so and names the languages. An object that is there already gets the translations.
 
 **Switching on**
 

@@ -29,7 +29,8 @@ Nothing changes on a site until `./console exp:language:extra enable` switches t
 - Added: The languages page shows these languages, counts what uses them, says when only drafts, old versions, states,
   addresses or tags keep one, and can add one without one of the 62 places where they are switched on.
 - Added: Packages carry content and classes in these languages. A language the other site lacks is added there, without a
-  place when none is free; the import from the comparison of a package keeps and repairs these translations too.
+  place when none is free; the import from the comparison of a package keeps and repairs these translations too. An
+  object that a package has only in languages without a place is not created, and the import says why.
 - Updated: The translation status and coverage of the services and the API count these languages, and the column
   "translations" of the sub items list shows them.
 - Updated: The import of an address map, its undo and its suggestions know the URL aliases in these languages: it never

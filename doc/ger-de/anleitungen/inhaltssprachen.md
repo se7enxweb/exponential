@@ -604,6 +604,8 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
 - Sie bleibt eine Sprache ohne Platz, auch wenn später ein Platz frei wird.
 - Alles andere ist gleich: `SiteLanguageList`, der Editor, Versionen, URL-Aliase, Zustände, Tags, auf Sprachen
   begrenzte Rechte, Workflow-Ereignisse, Pakete und das Entfernen von Übersetzungen und Sprachen.
+- Ein Paket, das ein Objekt nur in Sprachen ohne Platz enthält, kann dieses Objekt nicht anlegen, denn es hätte keine
+  Hauptsprache: Der Import sagt das und nennt die Sprachen. Ein vorhandenes Objekt bekommt die Übersetzungen.
 
 **Einschalten**
 
