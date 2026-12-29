@@ -96,6 +96,7 @@ class eZImageType extends eZDataType implements expApiFormFieldState
     */
     function trashStoredObjectAttribute( $contentObjectAttribute, $version = null )
     {
+        self::readStoredImage( $contentObjectAttribute );
         $imageHandler = $contentObjectAttribute->attribute( "content" );
         $originalAlias = $imageHandler->imageAlias( "original" );
 
@@ -106,14 +107,20 @@ class eZImageType extends eZDataType implements expApiFormFieldState
             return;
         }
 
-        $basenameHashed = md5( $originalAlias["basename"] );
-        $trashedFolder = "{$originalAlias["dirpath"]}/trashed";
-        $imageHandler->updateAliasPath( $trashedFolder, $basenameHashed );
+        // The file went to the trash with another version that names it: only aliases of this version can be left
+        $isTrashed = eZImageAliasHandler::isTrashDirectory( $originalAlias["dirpath"] );
+        $basenameHashed = $isTrashed ? $originalAlias["basename"] : md5( $originalAlias["basename"] );
+        $trashedFolder = $isTrashed ? $originalAlias["dirpath"] : "{$originalAlias["dirpath"]}/trashed";
+        $imageHandler->moveStoredFiles( $trashedFolder, $basenameHashed );
         if ( $imageHandler->isStorageRequired() )
         {
             $imageHandler->store( $contentObjectAttribute );
             $contentObjectAttribute->store();
         }
+
+        // The original was moved before, or it could not be moved and keeps its address
+        if ( $isTrashed || $imageHandler->directoryPath() !== $trashedFolder )
+            return;
 
         // Now clean all other aliases, not cleanly registered within the attribute content
         // First get all remaining aliases full path to then safely move them to the trashed folder
@@ -168,15 +175,45 @@ class eZImageType extends eZDataType implements expApiFormFieldState
         }
     }
 
+    /**
+     * Reads the image XML of $contentObjectAttribute again. When an object goes to the trash or comes back, its
+     * attributes are fetched first and handled one after the other, and the first version that names a file writes
+     * the new address into the others (eZImageAliasHandler::moveStoredFiles()).
+     */
+    private static function readStoredImage( $contentObjectAttribute )
+    {
+        $stored = eZContentObjectAttribute::fetch( $contentObjectAttribute->attribute( 'id' ), $contentObjectAttribute->attribute( 'version' ) );
+        if ( !$stored instanceof eZContentObjectAttribute ||
+             $stored->attribute( 'data_text' ) === $contentObjectAttribute->attribute( 'data_text' ) )
+            return;
+        $contentObjectAttribute->setAttribute( 'data_text', $stored->attribute( 'data_text' ) );
+        $contentObjectAttribute->DataTypeCustom = null;
+        $contentObjectAttribute->setContent( null );
+    }
+
     public function restoreTrashedObjectAttribute( $contentObjectAttribute )
     {
+        self::readStoredImage( $contentObjectAttribute );
         $imageHandler = $contentObjectAttribute->attribute( "content" );
+        $imageHandler->findTrashedFiles();
         $originalAlias = $imageHandler->imageAlias( "original" );
         if ( !is_array( $originalAlias ) )
             return;
-        $originalPath = str_replace( "/trashed", "", $originalAlias["dirpath"]);
+        if ( !eZImageAliasHandler::isTrashDirectory( $originalAlias["dirpath"] ) )
+        {
+            // It came back with another version that names it, or it never got to the trash: only aliases of this
+            // version can be left there
+            if ( $imageHandler->hasTrashedAliases() )
+            {
+                $imageHandler->moveStoredFiles( $originalAlias["dirpath"], $originalAlias["basename"] );
+                $imageHandler->store( $contentObjectAttribute );
+                $contentObjectAttribute->store();
+            }
+            return;
+        }
+        $originalPath = substr( $originalAlias["dirpath"], 0, -strlen( '/trashed' ) );
         $originalName = $imageHandler->imageName( $contentObjectAttribute, $contentObjectAttribute->objectVersion() );
-        $imageHandler->updateAliasPath( $originalPath, $originalName );
+        $imageHandler->moveStoredFiles( $originalPath, $originalName );
 
         if ( $imageHandler->isStorageRequired() )
         {
@@ -813,6 +850,12 @@ class eZImageType extends eZDataType implements expApiFormFieldState
 
     function onPublish( $contentObjectAttribute, $contentObject, $publishedNodes )
     {
+        // The attribute was fetched before another translation of the version moved the file they share
+        $handler = $contentObjectAttribute->attribute( 'content' );
+        $original = $handler instanceof eZImageAliasHandler ? $handler->imageAlias( 'original' ) : false;
+        if ( is_array( $original ) && (string)$original['url'] !== '' && !eZClusterFileHandler::instance( $original['url'] )->exists() )
+            self::readStoredImage( $contentObjectAttribute );
+
         $hasContent = $contentObjectAttribute->hasContent();
         if ( $hasContent )
         {

@@ -186,11 +186,15 @@
       "tests/tests/lib/ezimage/expSvgSanitizerTest.php"
     ],
     "kernel/classes/datatypes/ezimage/ezimagetype.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZImageTrashSharedFilesTest.php",
+      "tests/tests/kernel/datatypes/ezimage/eZImageCopyOwnFilesTest.php",
       "tests/tests/kernel/datatypes/ezimage/expImageSvgTest.php",
       "tests/tests/kernel/classes/expImageUploadValidatorTest.php",
       "tests/tests/lib/ezimage/expImageFocalPointTest.php"
     ],
     "kernel/classes/datatypes/ezimage/ezimagealiashandler.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZImageTrashSharedFilesTest.php",
+      "tests/tests/kernel/datatypes/ezimage/eZImageCopyOwnFilesTest.php",
       "tests/tests/kernel/datatypes/ezimage/expImageSvgTest.php",
       "tests/tests/kernel/datatypes/ezimage/eZImageAliasHandlerGuardsTest.php",
       "tests/tests/lib/ezimage/expImageFocalPointTest.php",
@@ -199,6 +203,10 @@
       "tests/tests/kernel/classes/imagealias/expImageAliasQueueTest.php",
       "tests/tests/kernel/classes/imagealias/expImageAliasPagePlaceholderTest.php",
       "tests/tests/kernel/classes/imagealias/expImageAliasDrainerTest.php"
+    ],
+    "kernel/classes/datatypes/ezimage/ezimagefile.php": [
+      "tests/tests/kernel/datatypes/ezimage/eZImageTrashSharedFilesTest.php",
+      "tests/tests/kernel/datatypes/ezimage/eZImageCopyOwnFilesTest.php"
     ],
     "lib/ezimage/classes/ezimagemanager.php": [
       "tests/tests/kernel/datatypes/ezimage/expImageSvgTest.php",

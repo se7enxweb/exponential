@@ -1098,6 +1098,8 @@ class eZImageAliasHandler
             return;
         }
 
+        $this->copyFileForOtherVersions( $aliasFile );
+
         eZImageFile::removeObject(
             eZImageFile::definition(),
             array(
@@ -1160,6 +1162,7 @@ class eZImageAliasHandler
         }
         $aliasList = $this->aliasList();
         $this->resetImageSerialNumber();
+        $moved = array();
 
         foreach ( $aliasList as $aliasName => $alias )
         {
@@ -1203,6 +1206,12 @@ class eZImageAliasHandler
 
                     $fileHandler = eZClusterFileHandler::instance();
                     $fileHandler->fileMove( $oldURL, $alias['url'] );
+                    if ( !eZClusterFileHandler::instance( $alias['url'] )->exists() )
+                    {
+                        eZDebug::writeError( "Image file {$oldURL} could not be moved to {$alias['url']}, it keeps its address", __METHOD__ );
+                        continue;
+                    }
+                    $moved[$oldURL] = $alias;
                     // The variants are not moved: made again under the new name when asked for
                     self::removeAliasVariants( $oldURL );
 
@@ -1242,8 +1251,461 @@ class eZImageAliasHandler
             }
         }
 
+        // Each version Exponential Platform has written names itself as the owner of a file it shares with others
+        if ( $moved )
+            $this->moveAddressesOfOtherVersions( $moved );
         $this->recreateDOMTree();
         $this->setStorageRequired();
+    }
+
+    /**
+     * Moves the files of this image, the original and its aliases, into the directory $dirpath under the name $name,
+     * for an object that goes to the trash or comes back.
+     *
+     * A new version names the file of the version before it. Whoever the XML names as the owner, the file is moved
+     * once, and every version and translation of the object that names the old address gets the new one, in the same
+     * transaction. An entry that is in $dirpath already stays as it is.
+     *
+     * No file is overwritten: where another file has the new name, a free one is taken. A file that an image of
+     * another object names too is linked or copied, and stays where it is for that object. An original that cannot be
+     * moved keeps its file and its address in every version.
+     *
+     * @param string $dirpath
+     * @param string $name file name without suffix
+     * @return bool true when an address has changed and the image has to be stored
+     */
+    public function moveStoredFiles( $dirpath, $name )
+    {
+        $aliasList = $this->aliasList( false );
+        if ( !isset( $aliasList['original'] ) )
+            return false;
+
+        $attributeID = (int)$this->ContentObjectAttributeData['id'];
+        $newList = $aliasList;
+        $changed = false;
+        // old address => the entry before and after
+        $before = array();
+        $moved = array();
+        $taken = array();
+        foreach ( $aliasList as $aliasName => $alias )
+        {
+            $oldURL = (string)$alias['url'];
+            if ( $oldURL === '' || $alias['dirpath'] === $dirpath )
+                continue;
+            // An alias that names a file seen above, as the original itself
+            if ( isset( $moved[$oldURL] ) )
+            {
+                $newList[$aliasName] = self::withAddressOf( $alias, $moved[$oldURL] );
+                continue;
+            }
+            // A stored path outside the storage directories is not moved into it (see updateAliasPath())
+            if ( !self::isStorageFilePath( $oldURL ) )
+            {
+                eZDebug::writeError( "Image file {$oldURL} is not inside a storage directory, it is not moved", __METHOD__ );
+                if ( $aliasName === 'original' )
+                    return false;
+                continue;
+            }
+            if ( !eZClusterFileHandler::instance( $oldURL )->exists() )
+            {
+                if ( $aliasName === 'original' )
+                {
+                    eZDebug::writeError( "Image file {$oldURL} does not exist, it is not moved", __METHOD__ );
+                    return false;
+                }
+                // A generated alias without a file is made again on request
+                eZImageFile::removeFilepath( $attributeID, $oldURL );
+                unset( $newList[$aliasName] );
+                $changed = true;
+                continue;
+            }
+
+            $before[$oldURL] = $alias;
+            $basename = $aliasName === 'original' ? $name : $name . '_' . $aliasName;
+            eZMimeType::changeFileData( $alias, $dirpath, $basename );
+            for ( $i = 2; isset( $taken[$alias['url']] ) || eZClusterFileHandler::instance( $alias['url'] )->exists(); ++$i )
+                eZMimeType::changeFileData( $alias, $dirpath, $basename . '-' . $i );
+            $alias['full_path'] = $alias['url'];
+            $taken[$alias['url']] = true;
+            $moved[$oldURL] = $alias;
+            $newList[$aliasName] = $alias;
+        }
+
+        // The addresses first, then the files: a statement that fails in a transaction ends the script
+        // (eZDBInterface::reportError()), and the files are still where the database says
+        $db = eZDB::instance();
+        $db->begin();
+        try
+        {
+            $linked = array();
+            foreach ( $moved as $oldURL => $alias )
+                $linked[$oldURL] = eZImageFile::isNamedByOtherObject( $oldURL, $attributeID );
+            $this->moveAddresses( $moved );
+
+            $done = array();
+            try
+            {
+                $failed = $this->moveFiles( $moved, $linked, $done );
+                if ( $failed )
+                {
+                    $back = array();
+                    foreach ( $failed as $oldURL )
+                    {
+                        $back[$moved[$oldURL]['url']] = $before[$oldURL];
+                        foreach ( $aliasList as $aliasName => $alias )
+                        {
+                            if ( (string)$alias['url'] === $oldURL )
+                                $newList[$aliasName] = $alias;
+                        }
+                    }
+                    $this->moveAddresses( $back );
+                }
+            }
+            catch ( Throwable $e )
+            {
+                foreach ( $done as $oldURL )
+                {
+                    if ( $linked[$oldURL] )
+                        eZClusterFileHandler::instance( $moved[$oldURL]['url'] )->delete();
+                    else
+                        eZClusterFileHandler::instance()->fileMove( $moved[$oldURL]['url'], $oldURL );
+                }
+                throw $e;
+            }
+        }
+        catch ( Throwable $e )
+        {
+            // nothing of a transaction that failed half way is committed by a later commit()
+            if ( $db->transactionCounter() > 0 )
+                $db->rollback();
+            throw $e;
+        }
+        $db->commit();
+
+        foreach ( $done as $oldURL )
+        {
+            $changed = true;
+            if ( $linked[$oldURL] )
+                continue;
+            // The variants are not moved: made again under the new name when asked for
+            self::removeAliasVariants( $oldURL );
+            eZDir::cleanupEmptyDirectories( dirname( $oldURL ) );
+        }
+        if ( $changed )
+        {
+            $this->resetImageSerialNumber();
+            $this->setAliasList( $newList );
+            $this->recreateDOMTree();
+            $this->setStorageRequired();
+        }
+        return $changed;
+    }
+
+    /** @return array the alias entry $alias with the file of the entry $other */
+    private static function withAddressOf( array $alias, array $other )
+    {
+        foreach ( array( 'url', 'dirpath', 'filename', 'basename', 'full_path' ) as $key )
+            $alias[$key] = $other[$key];
+        return $alias;
+    }
+
+    /**
+     * Moves (or, for a file of another object too, links) each file to its new address.
+     *
+     * @param array $moved old address => the alias entry with the new one; the original comes first
+     * @param bool[] $linked old address => whether the file stays for another object
+     * @param string[] $done filled with the old addresses of the files that have moved
+     * @return string[] the old addresses of the files that could not be moved; all of them when the original could not
+     */
+    private function moveFiles( array $moved, array $linked, array &$done )
+    {
+        $fileHandler = eZClusterFileHandler::instance();
+        $originalURL = $this->aliasList( false )['original']['url'];
+        $failed = array();
+        foreach ( $moved as $oldURL => $alias )
+        {
+            if ( !file_exists( $alias['dirpath'] ) )
+                eZDir::mkdir( $alias['dirpath'], false, true );
+            if ( $linked[$oldURL] )
+                $fileHandler->fileLinkCopy( $oldURL, $alias['url'], false );
+            else
+                $fileHandler->fileMove( $oldURL, $alias['url'] );
+            if ( eZClusterFileHandler::instance( $alias['url'] )->exists() )
+            {
+                $done[] = $oldURL;
+                continue;
+            }
+            eZDebug::writeError( "Image file {$oldURL} could not be moved to {$alias['url']}, it keeps its address", __METHOD__ );
+            if ( $oldURL === $originalURL )
+                return array_keys( $moved );
+            $failed[] = $oldURL;
+        }
+        return $failed;
+    }
+
+    /**
+     * Writes new addresses into the rows of ezimagefile and into the other versions and translations.
+     *
+     * @param array $moved old address => the alias entry with the new one
+     */
+    private function moveAddresses( array $moved )
+    {
+        if ( !$moved )
+            return;
+        foreach ( $moved as $oldURL => $alias )
+            eZImageFile::moveFilepath( $this->ContentObjectAttributeData['id'], $oldURL, $alias['url'] );
+        $this->moveAddressesOfOtherVersions( $moved );
+    }
+
+    /**
+     * Writes the new addresses of moved files into the image XML of the other versions and translations of the object.
+     *
+     * @param array $moved old address => the alias entry (url, dirpath, filename, basename) with the new one
+     */
+    private function moveAddressesOfOtherVersions( array $moved )
+    {
+        $directories = array();
+        foreach ( array_keys( $moved ) as $oldURL )
+        {
+            $dirpath = dirname( $oldURL );
+            if ( self::isTrashDirectory( $dirpath ) )
+                $dirpath = dirname( $dirpath );
+            $directories[htmlspecialchars( $dirpath, ENT_XML1 | ENT_COMPAT ) . '/'] = true;
+        }
+        $ownID = (int)$this->ContentObjectAttributeData['id'];
+        $rows = eZPersistentObject::fetchObjectList(
+            eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
+            array( 'contentobject_id' => (int)$this->ContentObjectAttributeData['contentobject_id'],
+                   'data_type_string' => 'ezimage' ), null, null, false );
+        foreach ( (array)$rows as $row )
+        {
+            if ( $row['id'] == $this->ContentObjectAttributeData['id'] &&
+                 $row['version'] == $this->ContentObjectAttributeData['version'] )
+                continue;
+            // Only versions that name a file of these directories are read as objects; an encrypted value always
+            $text = (string)$row['data_text'];
+            $isCandidate = strncmp( $text, '$expenc$', 8 ) === 0;
+            foreach ( array_keys( $directories ) as $directory )
+                $isCandidate = $isCandidate || strpos( $text, (string)$directory ) !== false;
+            if ( !$isCandidate )
+                continue;
+            $attribute = eZContentObjectAttribute::fetch( $row['id'], $row['version'] );
+            if ( !$attribute instanceof eZContentObjectAttribute )
+                continue;
+            // an encrypted value is read for the kernel, whatever the user may see: storeData() encrypts it again
+            $text = expEncryptionAccess::asSystem( function () use ( $attribute ) {
+                return $attribute->attribute( 'data_text' );
+            } );
+            $doc = self::parseStoredXML( $text );
+            if ( !$doc )
+                continue;
+            $trashed = self::trashedAddresses( $doc );
+            $changed = false;
+            foreach ( self::imageElements( $doc ) as $element )
+            {
+                $url = $element->getAttribute( 'url' );
+                // A version trashed before the addresses of all versions followed names the address before the trash
+                if ( !isset( $moved[$url] ) && isset( $trashed[$url], $moved[$trashed[$url]] ) &&
+                     !eZClusterFileHandler::instance( $url )->exists() )
+                    $url = $trashed[$url];
+                if ( !isset( $moved[$url] ) )
+                    continue;
+                self::setElementAddress( $element, $moved[$url] );
+                $changed = true;
+                // moveFilepath() moves the rows that name the old address. A translation without one gets it here:
+                // only a row keeps the file when another translation is removed
+                if ( (int)$row['id'] !== $ownID )
+                    eZImageFile::appendFilepath( $row['id'], $moved[$url]['url'], true );
+            }
+            if ( $changed )
+            {
+                $attribute->setAttribute( 'data_text', $doc->saveXML() );
+                $attribute->storeData();
+            }
+        }
+    }
+
+    /**
+     * For a version trashed before the addresses of all versions followed (moveStoredFiles()): its XML names the
+     * address before the trash, and another version of the object has taken the file along. Takes the address in the
+     * trash for every entry whose file is there and not at the stored address.
+     *
+     * @return bool true when an address has changed
+     */
+    public function findTrashedFiles()
+    {
+        $doc = self::parseStoredXML( $this->ContentObjectAttributeData['data_text'] );
+        if ( !$doc )
+            return false;
+        $attributeID = (int)$this->ContentObjectAttributeData['id'];
+        $trashed = self::trashedAddresses( $doc );
+        $changed = false;
+        foreach ( self::imageElements( $doc ) as $element )
+        {
+            $url = $element->getAttribute( 'url' );
+            if ( !isset( $trashed[$url] ) || !self::isStorageFilePath( $url ) ||
+                 eZClusterFileHandler::instance( $url )->exists() ||
+                 !eZClusterFileHandler::instance( $trashed[$url] )->exists() )
+                continue;
+            // The address is computed: a file that only another object names is not taken
+            if ( eZImageFile::isNamedByOtherObject( $trashed[$url], $attributeID ) &&
+                 !eZImageFile::isNamedByObject( $trashed[$url], $attributeID ) )
+                continue;
+            self::setElementAddress( $element, array( 'url' => $trashed[$url], 'dirpath' => dirname( $trashed[$url] ), 'filename' => basename( $trashed[$url] ),
+                                                      'basename' => pathinfo( $trashed[$url], PATHINFO_FILENAME ) ) );
+            eZImageFile::moveFilepath( $attributeID, $url, $trashed[$url] );
+            $changed = true;
+        }
+        if ( $changed )
+        {
+            // aliasList( false ) and the DOM tree are read from the stored text
+            $this->ContentObjectAttributeData['data_text'] = $doc->saveXML();
+            unset( $this->ContentObjectAttributeData['DataTypeCustom']['alias_list'], $this->ContentObjectAttributeData['DataTypeCustom']['dom_tree'] );
+        }
+        return $changed;
+    }
+
+    /** @return bool whether an alias of this image is in the trash */
+    public function hasTrashedAliases()
+    {
+        foreach ( $this->aliasList( false ) as $aliasName => $alias )
+        {
+            if ( $aliasName !== 'original' && self::isTrashDirectory( $alias['dirpath'] ) )
+                return true;
+        }
+        return false;
+    }
+
+    /**
+     * Before the original $filepath is removed with this version: another version may name an address without a file,
+     * because a trash and restore of an earlier release moved the shared file for one version only. When $filepath is
+     * the one existing file with the picture that version names (pictureIdentity()), it gets a copy of its own.
+     *
+     * @param string $filepath
+     */
+    private function copyFileForOtherVersions( $filepath )
+    {
+        $own = isset( $this->ContentObjectAttributeData['data_text'] ) ? $this->ContentObjectAttributeData['data_text'] : '';
+        $doc = self::parseStoredXML( $own );
+        $identity = self::pictureIdentity( $own );
+        if ( !$doc || $identity === '' || $doc->documentElement->getAttribute( 'url' ) !== $filepath ||
+             !eZClusterFileHandler::instance( $filepath )->exists() )
+            return;
+        $attributeID = (int)$this->ContentObjectAttributeData['id'];
+        $rows = eZPersistentObject::fetchObjectList(
+            eZContentObjectAttribute::definition(), array( 'id', 'version', 'data_text' ),
+            array( 'id' => $attributeID, 'version' => array( '!=', (int)$this->ContentObjectAttributeData['version'] ) ), null, null, false );
+        $missing = array();
+        foreach ( (array)$rows as $row )
+        {
+            $other = self::pictureIdentity( $row['data_text'] ) === $identity ? self::parseStoredXML( $row['data_text'] ) : false;
+            $url = $other ? $other->documentElement->getAttribute( 'url' ) : '';
+            if ( $url === '' || $url === $filepath || !self::isStorageFilePath( $url ) )
+                continue;
+            // a second file with this picture: which of them the version had is not known, and one stays
+            if ( eZClusterFileHandler::instance( $url )->exists() )
+                return;
+            $missing[$url] = true;
+        }
+        foreach ( array_keys( $missing ) as $url )
+        {
+            if ( eZClusterFileHandler::instance() instanceof eZFSFileHandler )
+                eZDir::mkdir( dirname( $url ), false, true );
+            eZClusterFileHandler::instance()->fileCopy( $filepath, $url );
+            eZImageFile::appendFilepath( $attributeID, $url, true );
+        }
+    }
+
+    /**
+     * What tells whether two versions of an image field have the same picture: the name it was uploaded with, its type
+     * and its size in pixels.
+     *
+     * @param string $xml the stored image XML
+     * @return string '' when one of them is not known
+     */
+    public static function pictureIdentity( $xml )
+    {
+        $doc = self::parseStoredXML( $xml );
+        if ( !$doc )
+            return '';
+        $values = array();
+        foreach ( array( 'original_filename', 'mime_type', 'width', 'height' ) as $name )
+        {
+            $value = $doc->documentElement->getAttribute( $name );
+            if ( $value === '' )
+                return '';
+            $values[] = $value;
+        }
+        return implode( '|', $values );
+    }
+
+    /**
+     * Whether the directory $dirpath is the one trashed images are kept in.
+     *
+     * @param string $dirpath
+     * @return bool
+     */
+    public static function isTrashDirectory( $dirpath )
+    {
+        return substr( (string)$dirpath, -8 ) === '/trashed';
+    }
+
+    /**
+     * The address each file named by the image XML has in the trash: a directory "trashed" next to it, the name
+     * replaced by its checksum. Entries in the trash are left out.
+     *
+     * @return string[] address => address in the trash
+     */
+    private static function trashedAddresses( DOMDocument $doc )
+    {
+        $addresses = array();
+        $basename = $doc->documentElement->getAttribute( 'basename' );
+        foreach ( self::imageElements( $doc ) as $element )
+        {
+            $url = $element->getAttribute( 'url' );
+            $dirpath = $element->getAttribute( 'dirpath' );
+            if ( $url === '' || self::isTrashDirectory( $dirpath ) )
+                continue;
+            $name = md5( $basename );
+            if ( $element->nodeName === 'alias' )
+            {
+                // By its own file name: the image can have got a new one with another version
+                $ending = '_' . $element->getAttribute( 'name' );
+                $file = pathinfo( $url, PATHINFO_FILENAME );
+                $length = strlen( $file ) - strlen( $ending );
+                $name = md5( $length > 0 && substr( $file, $length ) === $ending ? substr( $file, 0, $length ) : $basename ) . $ending;
+            }
+            $addresses[$url] = $dirpath . '/trashed/' . $name . '.' . $element->getAttribute( 'suffix' );
+        }
+        return $addresses;
+    }
+
+    /** @return DOMDocument|false */
+    private static function parseStoredXML( $xml )
+    {
+        if ( !is_string( $xml ) || $xml === '' )
+            return false;
+        $doc = new DOMDocument( '1.0', 'utf-8' );
+        $useErrors = libxml_use_internal_errors( true );
+        $success = $doc->loadXML( $xml );
+        libxml_clear_errors();
+        libxml_use_internal_errors( $useErrors );
+        return $success && $doc->documentElement->nodeName === 'ezimage' ? $doc : false;
+    }
+
+    /** @return DOMElement[] the elements that name a file: the image itself and its aliases */
+    private static function imageElements( DOMDocument $doc )
+    {
+        return array_merge( array( $doc->documentElement ), iterator_to_array( $doc->getElementsByTagName( 'alias' ), false ) );
+    }
+
+    private static function setElementAddress( DOMElement $element, array $alias )
+    {
+        foreach ( array( 'url', 'dirpath', 'filename' ) as $name )
+            $element->setAttribute( $name, $alias[$name] );
+        // an alias entry has no name of its own in the XML
+        if ( $element->nodeName !== 'alias' )
+            $element->setAttribute( 'basename', $alias['basename'] );
     }
 
     /**
