@@ -37,16 +37,22 @@ class expWorkflowEventLanguages
      */
     public static function split( array $languageIDs )
     {
-        eZContentLanguage::requireCompleteList();
         $mask = 0;
         $codes = array();
         foreach ( $languageIDs as $languageID )
         {
-            $language = eZContentLanguage::fetch( (int)$languageID );
-            if ( $language && ( $language->isExtra() || (int)$languageID > self::HIGHEST_MASK_ID ) )
+            $languageID = (int)$languageID;
+            $language = false;
+            // the others are in the mask by their id, whatever the database says
+            if ( $languageID > self::HIGHEST_MASK_ID || expExtraLanguage::isExtraID( $languageID ) )
+            {
+                eZContentLanguage::requireCompleteList();
+                $language = eZContentLanguage::fetch( $languageID );
+            }
+            if ( $language )
                 $codes[] = $language->attribute( 'locale' );
             else
-                $mask |= (int)$languageID;
+                $mask |= $languageID;
         }
         return array( $mask, $codes );
     }
