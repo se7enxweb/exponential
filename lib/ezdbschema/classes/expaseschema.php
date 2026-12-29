@@ -187,7 +187,7 @@ class expASESchema extends eZDBSchemaInterface
     function indexedTextFields( $table, array $tableDef )
     {
         $fields = $tableDef['fields'];
-        foreach ( isset( $tableDef['indexes'] ) ? $tableDef['indexes'] : array() as $def )
+        foreach ( $this->textIndexes( $table, $tableDef ) as $def )
         {
             foreach ( $def['fields'] as $fieldDef )
             {
