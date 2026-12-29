@@ -2077,6 +2077,38 @@ class eZSQLite3DB extends eZDBInterface
     }
 
     /**
+     * Whether a file is a SQLite database, without opening one that may be in use.
+     *
+     * Never read a live database file with fopen(), file_get_contents(), copy() or md5_file(). SQLite's locks on it are
+     * POSIX locks: they belong to the process, and closing any handle of the file drops them all, also those of an open
+     * connection (https://www.sqlite.org/howtocorrupt.html, 2.2). The next process that closes the database then takes
+     * itself for the last user and deletes the write-ahead log this process still works with: its reads fail with
+     * "database disk image is malformed", and what it writes is lost.
+     *
+     * A connection in WAL mode, the mode of this driver and of the cluster's SQLite backend, has <file>-wal and
+     * <file>-shm next to the file while it is open; a writer in the other modes has <file>-journal. A file with one of
+     * them is a database, and is not touched. That holds for every connection, whichever copy of the SQLite library
+     * opened it (PDO and the SQLite3 class can have one each, which do not know each other's locks).
+     *
+     * @param string $path
+     * @return bool false for an encrypted database (SQLCipher) that is not in use, and for an empty file
+     * @since 6.0.15
+     */
+    public static function isDatabaseFile( $path )
+    {
+        // SQLite puts these files next to the file itself, not next to a link to it
+        $file = self::resolvedPath( $path );
+        if ( !is_file( $file ) )
+            return false;
+        foreach ( array( '-wal', '-shm', '-journal' ) as $suffix )
+        {
+            if ( file_exists( $file . $suffix ) )
+                return true;
+        }
+        return @file_get_contents( $file, false, null, 0, 16 ) === "SQLite format 3\0";
+    }
+
+    /**
      * The database files in a directory, sorted by name.
      *
      * Databases only: WAL mode keeps <name>-wal and <name>-shm next to each
@@ -2098,8 +2130,7 @@ class eZSQLite3DB extends eZDBInterface
                 if ( !is_file( $directory . '/' . $file ) )
                     continue;
                 // only SQLite databases (or empty files, which SQLite opens as new ones): no SQL dumps or other files
-                $size = @filesize( $directory . '/' . $file );
-                if ( $size !== 0 && @file_get_contents( $directory . '/' . $file, false, null, 0, 16 ) !== "SQLite format 3\0" )
+                if ( @filesize( $directory . '/' . $file ) !== 0 && !self::isDatabaseFile( $directory . '/' . $file ) )
                     continue;
                 $returnFiles[] = $file;
             }
