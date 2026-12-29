@@ -7,3 +7,5 @@
   use it in their keys, such as the view cache, the tree menu and cache-blocks, then have entries for this user alone.
   All other users keep their keys. The assignments themselves are in `eZUser::limitList()`, as before.
 - The view cache tweaks `ignore_userroles` and `ignore_userlimitedlist` do not leave this part out.
+- Fixed: For a user with several roles, of which at least one is assigned with a limitation, the same list also says
+  which role has which limitation. The cache entries of these users are built once more after the update.

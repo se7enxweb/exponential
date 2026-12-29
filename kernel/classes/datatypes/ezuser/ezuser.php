@@ -3466,9 +3466,36 @@ WHERE user_id = '" . $userID . "' AND
     }
 
     /**
+     * With several roles and a limited assignment, one value that says which role has which limit: the lists of the
+     * roles and of the limits alone are the same for two users who have the limit on different roles.
+     *
+     * @return string[]
+     */
+    private function assignmentValues()
+    {
+        $groups = array_map( 'intval', $this->groups() );
+        $groups[] = (int)$this->attribute( 'contentobject_id' );
+        $rows = eZDB::instance()->arrayQuery( 'SELECT role_id, limit_identifier, limit_value FROM ezuser_role WHERE contentobject_id IN ( ' . implode( ', ', array_unique( $groups ) ) . ' )' );
+        $assignments = $roles = array();
+        $limited = false;
+        foreach ( is_array( $rows ) ? $rows : array() as $row )
+        {
+            $roles[(int)$row['role_id']] = true;
+            $limited = $limited || (string)$row['limit_identifier'] !== '';
+            $assignments[] = (int)$row['role_id'] . ':' . $row['limit_identifier'] . ':' . $row['limit_value'];
+        }
+        if ( !$limited || count( $roles ) < 2 )
+            return array();
+        $assignments = array_unique( $assignments );
+        sort( $assignments );
+        return array( 'assignments:' . md5( implode( '|', $assignments ) ) );
+    }
+
+    /**
      * The values limitValueList() adds when the user's policies for reading content depend on who the user is: the user
      * with a limitation Owner or Group, and with Group also the locations of the user's groups, which such a policy
-     * compares. Empty for everybody else, also when another policy allows reading without a limitation.
+     * compares. Also what assignmentValues() gives. Empty for everybody else, also when another policy allows reading
+     * without a limitation.
      *
      * @param array $accessArray generateAccessArray()
      * @return string[]
@@ -3494,7 +3521,7 @@ WHERE user_id = '" . $userID . "' AND
             sort( $groups );
             $values[] = 'groups:' . implode( '-', $groups );
         }
-        return $values;
+        return array_merge( $values, $this->assignmentValues() );
     }
 
     function contentObject()
