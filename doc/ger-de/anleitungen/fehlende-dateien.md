@@ -148,6 +148,27 @@ Fix restore: 1 field versions planned, 1 allowed, 1 done, 0 not done
   13905-2      allowed    var/site/storage/original/text/a9d2344afd0d6ea0134cef55f8384827.txt  (from version 1: var/site/storage/original/text/aaa078c1d252cb083b3e94fde402d21d.txt)
 ```
 
+### Bilder, die ihre Datei im Papierkorb verloren haben
+
+Vor 6.0.15 konnte ein Bild, dessen Versionen sich eine Datei teilen, ohne sie aus dem Papierkorb zurückkommen: Die Datei
+ging nur mit einer Version mit, und eine ältere Version hat sie noch. So listen Sie solche Bilder auf und geben ihnen
+ihre Datei zurück:
+
+```bash
+./console exp:content-check --missing-files --fix=restore --node=2 --allow-root-user            # auflisten, nichts ändern
+./console exp:content-check --missing-files --fix=restore --node=2 --apply --allow-root-user    # wiederherstellen
+```
+
+Ohne `--items` wird ein Bild nur wiederhergestellt, wenn genau eine Datei einer anderen Version dasselbe Bild hat (der
+Name beim Hochladen, der Typ und die Größe in Pixeln). Jedes andere steht als `no_exact_source` in der Liste und bleibt,
+wie es ist: Sehen Sie sich die Versionen an und nennen Sie die Feldversion dann mit `--items`, oder stellen Sie sie in
+der Administration wieder her, die vorher zeigt, welche Datei sie nimmt.
+
+**Tun Sie das, bevor Sie alte Versionen solcher Inhalte entfernen:** Die alte Version hat vielleicht die einzige Datei.
+Beim Entfernen einer Version bleibt jetzt eine Kopie für eine Version, der genau dieses Bild fehlt; lassen sich die
+Bilder nicht unterscheiden oder weichen Name, Typ oder Größe ab, geht die Datei mit ihrer Version. Eine Version, deren
+Bilddaten verschlüsselt gespeichert sind, bekommt nie eine solche Kopie.
+
 <!-- exp-partner-block:start -->
 **Werden Sie Exponential-Partner.** Partner teilen ihre Informationen, stellen Mittel bereit, geben Beiträge zurück
 und entwickeln die Produkte mit uns, und so wächst Exponential. Eine Partner-Website und ein Dashboard sind für Mitte
