@@ -53,6 +53,7 @@ Pakets wurde früher über die Kopie von Composer geschrieben.
 | sevenx_authentication_2fa | Anmeldung in zwei Schritten | php-floor | Kernel | |
 | exp_request_shield | Request Shield vor der Site und **Setup** > **Request Shield** (siehe unten) | composer.json | MS, CJW; sein Filter läuft auf jeder Installation, deren `config.php` den Hook lädt | |
 | exp_proxy_purge | leert Varnish, nginx und CDNs bei Inhaltsänderungen ([Varnish-Anleitung](../../anleitungen/varnish/README.md)); ausgeschaltet durch ihr eigenes `Enabled=disabled`, ohne Treiber, bis zur Konfiguration | composer.json | Kernel | |
+| exp_matrix | Exponential Matrix: ein Datentyp und eine Dateiverwaltung für Dateien in S3-kompatiblem Speicher ([Dokumentation](https://github.com/se7enxweb/exp_matrix)); sie braucht einen eigenen Bucket und eigene Schlüssel | composer.json | nicht standardmäßig: eine Site aktiviert sie | |
 | ezoracle | der Oracle-Datenbanktreiber | composer.json | Kernel, nur auf Oracle; MS, CJW, SITE | |
 | sqliimport | Inhaltsimporte | php-floor | Kernel: Admin (Zugriff) | ja |
 | expui | die jQuery-4-Oberflächen-API der Designs | composer.json | MS, CJW, SITE; Kernel: Admin (Zugriff), wo sie nicht global ist | |
