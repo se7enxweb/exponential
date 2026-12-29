@@ -108,6 +108,18 @@ class expClusterConnectionsBeforeForkTest extends ezpTestCase
         eZClusterFileHandler::resetHandler();
     }
 
+    /** The backend and its handler keep what they read in statics: neither another test's database nor this one stays */
+    private function forgetTheSQLiteDatabase()
+    {
+        foreach ( array( array( 'expDFSFileHandlerSQLiteBackend', 'dbparams' ), array( 'eZDFSFileHandler', 'dbbackend' ) ) as $static )
+        {
+            $property = new ReflectionProperty( $static[0], $static[1] );
+            if ( PHP_VERSION_ID < 80100 )
+                $property->setAccessible( true );
+            $property->setValue( null, null );
+        }
+    }
+
     /** What a page does: a stored file and a cache file */
     private function render()
     {
@@ -238,6 +250,7 @@ class expClusterConnectionsBeforeForkTest extends ezpTestCase
         foreach ( array( 'DBBackend' => 'expDFSFileHandlerSQLiteBackend', 'DBName' => "$dir/cluster.db", 'MountPointPath' => $dir ) as $name => $value )
             ezpINIHelper::setINISetting( 'file.ini', 'eZDFSClusteringSettings', $name, $value );
         $this->handlers( 'eZDFSFileHandler', 'eZFSFileHandler' );
+        $this->forgetTheSQLiteDatabase();
         try
         {
             new eZDFSFileHandler( 'var/site/storage/images/a.png' );
@@ -247,6 +260,7 @@ class expClusterConnectionsBeforeForkTest extends ezpTestCase
         }
         finally
         {
+            $this->forgetTheSQLiteDatabase();
             array_map( 'unlink', glob( "$dir/*" ) );
             rmdir( $dir );
         }
