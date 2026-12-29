@@ -174,4 +174,25 @@ class eZUserCacheRoleChangeTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'mark', array_key_first( $result['content'] ), 'the mark is at the start of the file' );
         $this->assertMatchesRegularExpression( '/^[0-9a-f]{16}$/', $result['content']['mark'] );
     }
+
+    public function testAFileWrittenInTheSecondOfAClearingIsNotUsed()
+    {
+        eZINI::instance()->setVariable( 'RoleSettings', 'EnableCaching', 'true' );
+        $file = eZUser::getCacheDir( 14 ) . '/user-data-14.cache.php';
+        $this->assertNotEmpty( ( new eZUser( array( 'contentobject_id' => 14 ) ) )->getUserCache()['roles'] );
+        $this->assertFileExists( $file );
+        $this->db->query( 'DELETE FROM ezuser_role' );
+        $written = file_get_contents( $file );
+        ( new eZUser( array( 'contentobject_id' => 14 ) ) )->getUserCache();
+        $this->assertSame( $written, file_get_contents( $file ), 'without a clearing the file stays in use' );
+
+        eZUser::cleanupCache();
+        touch( $file, eZExpiryHandler::instance()->timestamp( 'user-info-cache' ) );
+        clearstatcache();
+        $this->assertSame( array(), ( new eZUser( array( 'contentobject_id' => 14 ) ) )->getUserCache()['roles'] );
+
+        $written = file_get_contents( $file );
+        ( new eZUser( array( 'contentobject_id' => 14 ) ) )->getUserCache();
+        $this->assertSame( $written, file_get_contents( $file ), 'the new file stays in use' );
+    }
 }
