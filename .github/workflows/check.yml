@@ -1,0 +1,65 @@
+name: Check LocalDB
+on:
+  push:
+    branches: ['check/localdb']
+permissions:
+  contents: read
+env:
+  # Installs and upgrades in CI are our own test runs: their reports to install.exponential.earth
+  # are counted as internal, never in the public figures.
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
+  COMPOSER_ROOT_VERSION: dev-main
+  CI_COMPOSER_FILE: composer.ci-phpunit.json
+jobs:
+  sqlserver-windows-localdb:
+    name: SQL Server LocalDB smoke (Windows, sqlsrv, PHP 8.4)
+    # Every leg on a push, the nightly run, a dispatch and a tag; one leg on a pull request
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, sockets, sqlsrv, pdo_sqlsrv, zip
+          coverage: none
+          tools: composer:v2
+
+      - name: Start LocalDB
+        id: localdb
+        shell: pwsh
+        run: |
+          if (-not (Get-Command sqllocaldb -ErrorAction SilentlyContinue)) { Write-Output "::warning::No LocalDB on this runner"; exit 0 }
+          sqllocaldb start MSSQLLocalDB
+          sqllocaldb info MSSQLLocalDB
+          # the next step runs in Git Bash, which does not find SqlLocalDB.exe by the lower-case name: it asks this
+          "available=true" | Out-File -FilePath $env:GITHUB_OUTPUT -Append -Encoding utf8
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          # Velocity's Linux-only extensions (pcntl, posix) do not exist on Windows; this job never starts it
+          COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req=php --ignore-platform-req='ext-*'
+          php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Run the SQL Server tests on LocalDB
+        shell: bash
+        env:
+          EXP_TEST_SQLSERVER_HOST: '(localdb)\MSSQLLocalDB'
+          EXP_TEST_SQLSERVER_USER: '-'
+          EXP_TEST_SQLSERVER_LAYER: sqlsrv
+          # LocalDB takes no encrypted connection ("Encryption not supported on SQL Server")
+          EXP_TEST_SQLSERVER_ENCRYPT: 'no'
+        run: |
+          php vendor/bin/phpunit --colors=always --testsuite sqlserver
+          # every skipped test prints its reason: a live test skips only when LocalDB does not answer
+          if [ "${{ steps.localdb.outputs.available }}" = true ]; then
+            php vendor/bin/phpunit --colors=always --display-skipped --log-events-text "$RUNNER_TEMP/events.txt" --testsuite sqlserver-live
+            php .github/scripts/skipped_tests.php .github/skipped-tests/sqlserver-localdb.txt "$RUNNER_TEMP/events.txt"
+          else
+            echo "::warning::No LocalDB on this runner: the live tests did not run"
+          fi
