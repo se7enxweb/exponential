@@ -18,6 +18,9 @@
  *   UnwrapCommand[]=/usr/local/bin/exp-kms-unwrap
  *   UnwrapCommand[]={key}
  *
+ * The unwrap command may ignore its input, for example one that asks the service by {key} only. The wrap command has to
+ * read all of it: that is the key to protect.
+ *
  * The scripts call the service (Vault transit, a cloud KMS CLI, a PKCS#11 tool) with the credentials of the server.
  *
  * @since 6.0.15
@@ -75,7 +78,8 @@ class expEncryptionKmsCommandProvider implements expEncryptionKmsProvider
         if ( !$command )
             throw new RuntimeException( "expEncryptionKmsCommandProvider: no $which command" );
         $command = array_map( function ( $part ) use ( $keyID ) { return str_replace( '{key}', (string)$keyID, (string)$part ); }, $command );
-        return expEncryptionProcess::run( $command, $stdin, array(), null, 60 );
+        return expEncryptionProcess::run( $command, $stdin, array(), null, 60,
+                                          $which === 'unwrap' ? expEncryptionProcess::INPUT_MAY_BE_LEFT : false );
     }
 
     /** @return array wrap, unwrap */
