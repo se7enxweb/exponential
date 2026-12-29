@@ -29,9 +29,12 @@
  *  XC-23  the languages page: counts, lists and what keeps a language
  *  XC-24  a package carries content and classes in these languages to another site
  *  XC-25  the import from the comparison of a package keeps and repairs them
- *  XC-26  states whose main language has one of the last places keep it, however often they are stored
- *  XC-27  a draft in an extra language outlives the main language it was made with
- *  XC-28  a package only in extra languages makes no new object, and says why; an object that is there gets them
+ *  XC-33  states whose main language has one of the last places keep it, however often they are stored
+ *  XC-34  a draft in an extra language outlives the main language it was made with
+ *  XC-35  a package only in extra languages makes no new object, and says why; an object that is there gets them
+ *  XC-36  the new files on a database without the new tables: everything works as before, and none of them is asked
+ *  XC-37  language number 63 there: refused with the reason, and nothing is written
+ *  XC-38  the upgrade step makes the tables, completes a half finished run, and does nothing the second time
  *
  * Run: php vendor/bin/phpunit tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
  *
@@ -421,7 +424,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( $swiss->removeThis() );
     }
 
-    /** XC-27 */
+    /** XC-34 */
     public function testADraftWhoseMainLanguageIsRemoved()
     {
         $id = $this->create();
@@ -883,7 +886,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         return $cases;
     }
 
-    /** XC-26 */
+    /** XC-33 */
     #[\PHPUnit\Framework\Attributes\DataProvider('lastPlaces')]
     public function testAStateWithAMainLanguageOnOneOfTheLastPlaces( $id, $on )
     {
@@ -1257,6 +1260,182 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array(), array_values( preg_grep( '/exp_(language|content_translation|class_translation|state_translation|urlalias)|exp-extra/', $this->db->log ) ) );
     }
 
+    const NEW_TABLES = array( 'exp_language', 'exp_content_translation', 'exp_class_translation', 'exp_state_translation', 'exp_urlalias' );
+
+    /** The database of an installation that has the new files and not yet the new tables */
+    private function withoutTheNewTables()
+    {
+        $this->database();
+        $this->assertSame( self::NEW_TABLES, ( new expUpgradeStepExtraLanguageTables() )->tables() );
+        foreach ( self::NEW_TABLES as $table )
+            $this->db->query( "DROP TABLE $table" );
+        expKernelTableSchema::reset();
+        foreach ( self::NEW_TABLES as $table )
+            $this->assertFalse( expKernelTableSchema::exists( $table, $this->db, true ), $table );
+        eZContentLanguage::expireCache();
+        $this->site( array( 'ger-DE', 'eng-US' ) );
+        $this->db->log = array();
+    }
+
+    /** @return string[] the statements that name one of the new tables */
+    private function statementsOnTheNewTables()
+    {
+        return array_values( preg_grep( '/\b(' . implode( '|', self::NEW_TABLES ) . ')\b/i', $this->db->log ) );
+    }
+
+    /** XC-36; every failed statement is an exception here */
+    public function testNewFilesOnADatabaseWithoutTheNewTables()
+    {
+        ezpINIHelper::setINISetting( 'site.ini', 'URLTranslator', 'WordSeparator', 'dash' );
+        ezpINIHelper::setINISetting( 'site.ini', 'URLTranslator', 'TransformationGroup', 'urlalias' );
+        $this->withoutTheNewTables();
+        $both = array( 'ger-DE', 'eng-US' );
+
+        // publishing, and the pages by their addresses
+        $news = $this->create( 'News' );
+        $team = $this->create( 'Team' );
+        $this->node( 60, $news, 1, '/1/60/' );
+        $this->node( 61, $team, 60, '/1/60/61/' );
+        $this->translate( $news, 'ger-DE', 'Neuigkeiten' );
+        foreach ( array( 60, 61 ) as $nodeID )
+        {
+            $this->newRequest();
+            $this->assertNotFalse( eZContentObjectTreeNode::fetch( $nodeID )->updateSubTreePath() );
+        }
+        $this->assertSame( 'neuigkeiten/team', $this->address( 61, $both ) );
+        $this->assertSame( 'news/team', $this->address( 61, array( 'eng-US' ) ) );
+        $this->site( $both );
+        $node = eZContentObjectTreeNode::fetch( 60 );
+        $this->assertSame( 'Neuigkeiten', $node->attribute( 'name' ) );
+        $this->assertSame( 'Neuigkeiten', $node->dataMap()['title']->attribute( 'data_text' ) );
+        $children = eZContentObjectTreeNode::subTreeByNodeID( array( 'Depth' => 1, 'SortBy' => array( 'name', true ), 'Limitation' => array() ), 60 );
+        $this->assertSame( array( 'Team' ), array_map( function ( $child ) { return $child->attribute( 'name' ); }, $children ) );
+        $this->assertSame( 1, (int)eZContentObjectTreeNode::subTreeCountByNodeID( array( 'Depth' => 1, 'Limitation' => array() ), 60 ) );
+
+        // a class is made and edited
+        $class = $this->newClass( 'apple', array( 'eng-US' => 'Apple', 'ger-DE' => 'Apfel' ) );
+        $class = eZContentClass::fetch( $class->attribute( 'id' ) );
+        $class->setName( 'Birne', 'ger-DE' );
+        $class->store();
+        $this->assertSame( array( 'Apple', 'Birne' ), array( $class->name( 'eng-US' ), $class->name( 'ger-DE' ) ) );
+        $this->assertContains( 'Birne', array_map( function ( $item ) { return $item->attribute( 'name' ); }, eZContentClass::fetchAllClasses() ) );
+        $class->remove( true );
+
+        // a state
+        $group = $this->named( new eZContentObjectStateGroup( array( 'identifier' => 'review' ) ), array( 'eng-US' => 'Review', 'ger-DE' => 'Prüfung' ) );
+        $this->assertSame( 'Prüfung', $group->currentTranslation()->attribute( 'name' ) );
+        eZContentObjectStateGroup::removeByID( $group->attribute( 'id' ) );
+
+        // the languages page
+        $page = 'Exponential\\View\\Kernel\\Content\\Translations';
+        eZContentLanguage::fetchList( true );
+        $this->assertSame( array(), expExtraLanguage::usage() );
+        $this->assertSame( array( 1, 0 ), array( $page::languageCounts( 4 )['objects'], $page::languageCounts( 4 )['objects_main'] ) );
+        $this->assertSame( array( $news ), array_column( $page::objectsInLanguage( 4, 5 ), 'id' ) );
+        $page::classesInLanguage( 4 );
+        $switch = $page::extraSwitch();
+        $this->assertSame( array( '', 0 ), array( $switch['state'], $switch['count'] ) );
+        $this->assertSame( array( 'missing in the database: ' . implode( ', ', self::NEW_TABLES ) . '; run ./console exp:upgrade --apply' ), $switch['obstacles'] );
+
+        // copies and removals
+        $copy = $this->object( $news )->copy( true );
+        $copyID = (int)$copy->attribute( 'id' );
+        $this->publish( $copyID, (int)$copy->attribute( 'current_version' ) );
+        $this->assertEquals( array( 'eng-US' => 'News', 'ger-DE' => 'Neuigkeiten' ), $this->titles( $copyID ) );
+        $object = $this->object( $news );
+        $this->assertTrue( $this->withAccess( function () use ( $object ) { return $object->removeTranslation( 4 ); } ) );
+        $this->assertSame( array( 'eng-US' => 'News' ), $this->titles( $news ) );
+        $draft = $this->draft( $team, 'ger-DE', 'Mannschaft' );
+        $this->object( $team )->version( $draft )->removeThis();
+        foreach ( array( $team, $news, $copyID ) as $id )
+            $this->object( $id )->purge();
+        $this->assertSame( array(), $this->db->arrayQuery( 'SELECT id FROM ezcontentobject' ) );
+
+        // languages come and go within the 62
+        $french = eZContentLanguage::addLanguage( 'fre-FR', 'French' );
+        $this->assertSame( 8, (int)$french->attribute( 'id' ), eZContentLanguage::addLanguageError() );
+        $this->assertTrue( eZContentLanguage::removeLanguage( 8 ) );
+
+        $this->assertSame( array(), $this->statementsOnTheNewTables() );
+        $this->assertSame( 0, $this->db->transactionCounter() );
+    }
+
+    /** XC-37 */
+    public function testLanguage63WithoutTheNewTables()
+    {
+        $this->withoutTheNewTables();
+        for ( $place = 3; $place <= 62; $place++ )
+            $this->insert( 'ezcontent_language', array( 'id' => 1 << $place, 'locale' => "l$place", 'name' => "l$place", 'disabled' => 0 ) );
+        eZContentLanguage::expireCache();
+        $this->assertCount( 62, eZContentLanguage::fetchList( true ) );
+        $stored = function () {
+            return array( $this->db->arrayQuery( 'SELECT id, locale FROM ezcontent_language ORDER BY id' ), $this->db->arrayQuery( 'SELECT name, value FROM ezsite_data ORDER BY name' ) );
+        };
+        $before = $stored();
+
+        $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH' ) );
+        $this->assertSame( 'Too many languages, cannot add more!', eZContentLanguage::addLanguageError() );
+        $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH', null, true ) );
+        $this->assertSame( 'More than 62 languages are not switched on.', eZContentLanguage::addLanguageError() );
+        try
+        {
+            expExtraLanguageSwitch::enable();
+            $this->fail( 'switched on without the tables' );
+        }
+        catch ( RuntimeException $e )
+        {
+            $this->assertSame( 'missing in the database: ' . implode( ', ', self::NEW_TABLES ) . '; run ./console exp:upgrade --apply', $e->getMessage() );
+        }
+        $this->assertSame( $before, $stored() );
+        $this->assertSame( array(), $this->statementsOnTheNewTables() );
+        $this->assertSame( 0, $this->db->transactionCounter() );
+
+        if ( $this->db->databaseName() === 'mongo' )
+            return; // a collection that is missing is an empty one there, and is made with the first row
+        // switched on all the same: a database that was restored without these tables
+        $this->insert( 'ezsite_data', array( 'name' => expExtraLanguageState::NAME, 'value' => expExtraLanguageState::ENABLED ) );
+        eZContentLanguage::expireCache();
+        $before = $stored();
+        $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH' ) );
+        $this->assertStringContainsString( 'could not be read', eZContentLanguage::addLanguageError() );
+        $this->assertSame( $before, $stored() );
+        $this->assertSame( 0, $this->db->transactionCounter() );
+    }
+
+    /** XC-38 */
+    public function testTheUpgradeStepMakesTheNewTables()
+    {
+        $this->withoutTheNewTables();
+        $step = new expUpgradeStepExtraLanguageTables();
+        $this->assertSame( array( '6.0.15-extra-language-tables', 'database' ), array( $step->id(), $step->stage() ) );
+        $context = function ( $apply ) { return new expUpgradeContext( $this->db, $apply ); };
+        $found = $step->detect( $context( false ) );
+        $this->assertSame( expUpgradeStep::MISSING, $found['effect'] );
+        $this->assertCount( 5, $step->apply( $context( true ) ) );
+        $this->assertSame( expUpgradeStep::PRESENT, $step->detect( $context( false ) )['effect'] );
+
+        // from here on it works, and number 63 gets in
+        for ( $place = 3; $place <= 62; $place++ )
+            $this->insert( 'ezcontent_language', array( 'id' => 1 << $place, 'locale' => "l$place", 'name' => "l$place", 'disabled' => 0 ) );
+        $this->assertSame( expExtraLanguageState::ENABLED, expExtraLanguageSwitch::enable() );
+        $swiss = eZContentLanguage::addLanguage( 'gsw-CH' );
+        $this->assertInstanceOf( 'expExtraLanguage', $swiss, eZContentLanguage::addLanguageError() );
+        $this->site( array( 'gsw-CH', 'eng-US' ) );
+        $id = $this->create();
+        $this->translate( $id, 'gsw-CH', 'Hoi' );
+        $rows = $this->rows( $id );
+        $this->assertSame( array( '2:gsw-CH*' ), $rows );
+
+        // again, and after a run that stopped half way
+        $this->assertSame( array(), $step->apply( $context( true ) ), 'a second run does nothing' );
+        $this->assertSame( $rows, $this->rows( $id ) );
+        $this->db->query( 'DROP TABLE exp_urlalias' );
+        expKernelTableSchema::reset();
+        $this->assertCount( 1, $step->apply( $context( true ) ) );
+        $this->assertSame( expUpgradeStep::PRESENT, $step->detect( $context( false ) )['effect'] );
+        $this->assertSame( $rows, $this->rows( $id ) );
+    }
+
     /** XC-11 */
     public function testANotTranslatableValueIsTheSameEverywhere()
     {
@@ -1380,7 +1559,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->db->query( 'DELETE FROM ezcontentobject_name WHERE language_id > 7' );
     }
 
-    /** XC-28 */
+    /** XC-35 */
     public function testAPackageOnlyInExtraLanguages()
     {
         $id = $this->create( 'Hello' );

@@ -1680,6 +1680,11 @@ jobs:
           echo "admin login: $code"
           test "$code" = 200
 
+      # An installation that follows the main branch has new files a moment before the upgrade step has made new tables
+      - name: The same site without the tables of the languages beyond the 62nd
+        if: matrix.install
+        run: php .github/scripts/new_files_old_database.php http://127.0.0.1:8080 admin Ci-DuckDB-2026
+
       - name: Logs
         if: failure() && matrix.install
         run: tail -n 200 var/log/error.log var/log/setup.log var/log/php-server.log 2>/dev/null || true
