@@ -670,13 +670,26 @@ class eZImageType extends eZDataType implements expApiFormFieldState
         $real = realpath( $filePath );
         if ( $real === false || !is_file( $real ) )
             return false;
-        foreach ( array( eZSys::rootDir(), eZSys::varDirectory(), sys_get_temp_dir() ) as $dir )
+        foreach ( self::importDirectories( eZSys::rootDir(), eZSys::varDirectory() ) as $dir )
         {
             $dir = $dir ? realpath( $dir ) : false;
             if ( $dir && $real !== $dir && eZDir::isInside( $real, $dir ) )
                 return true;
         }
         return false;
+    }
+
+    /**
+     * The directories an image may be imported from. The var directory of the
+     * installation is named on its own: it can be a link to a place outside the
+     * installation, and the packages lie in var/storage, not in the var
+     * directory of the siteaccess.
+     *
+     * @return string[]
+     */
+    static function importDirectories( $rootDir, $varDir )
+    {
+        return array( $rootDir, $rootDir . '/var', $varDir, sys_get_temp_dir() );
     }
 
     /**
