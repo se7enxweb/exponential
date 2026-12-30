@@ -15,14 +15,18 @@ env:
 
 jobs:
   survey:
-    name: Survey (${{ matrix.os }}, PHP ${{ matrix.php }})
+    name: Survey (${{ matrix.os }}, PHP ${{ matrix.php }}, ${{ matrix.way }}, ${{ matrix.tests }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        os: [ windows-2022, windows-2025 ]
-        php: [ '8.1', '8.5' ]
+        include:
+          - { os: windows-2022, php: '8.5', way: debugger, tests: '.' }
+          - { os: windows-2025, php: '8.5', way: debugger, tests: '.' }
+          - { os: windows-2025, php: '8.1', way: debugger, tests: '.' }
+          - { os: windows-2025, php: '8.5', way: plain, tests: 'expEncryptionProcessTest' }
+          - { os: windows-2025, php: '8.5', way: plain, tests: '^(?!expEncryptionProcessTest)' }
     steps:
       - name: Git settings
         run: |
@@ -79,6 +83,9 @@ jobs:
         env:
           CI: '1'
           EXP_TEST_ENCRYPTION_TOOLS: '1'
+          _NO_DEBUG_HEAP: '1'
+          WAY: ${{ matrix.way }}
+          TESTS: ${{ matrix.tests }}
         run: |
           $ErrorActionPreference = 'Continue'
           $PSNativeCommandUseErrorActionPreference = $false
@@ -101,20 +108,26 @@ jobs:
           7z x -y "-o$symbols" "$symbols\pack.zip" | Out-Null
           $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
           Write-Host "PHP $version $kind, symbols: $((Get-ChildItem $symbols -Recurse -Filter *.pdb).Count), cdb: $(Test-Path $cdb)"
+          $exe = (Get-Command php).Source
+          Set-Content "$env:RUNNER_TEMP\crash.txt" @('.echo BROKEN', '.lastevent', '.exr -1', 'k 60', '~*k 40', 'lm', 'q')
           $start = Get-Date; $crashes = 0
           for ($i = 1; $i -le 25 -and $crashes -lt 3 -and ((Get-Date) - $start).TotalMinutes -lt 25; $i++) {
             $log = "$env:RUNNER_TEMP\run-$i.txt"
-            php vendor/bin/phpunit --group encryption --log-events-text "$env:RUNNER_TEMP\events-$i.txt" > $log 2>&1
-            $code = $LASTEXITCODE
-            Write-Host ("run {0}: {1} (0x{1:X8}) {2}" -f $i, $code, (Select-String -Path $log -Pattern 'Tests:' | Select-Object -Last 1).Line)
-            if ($code -ne 0) { $crashes++; Start-Sleep 5 }
+            if ($env:WAY -eq 'debugger') {
+              & $cdb -G -lines -y "$symbols;srv*$symbols\ms*https://msdl.microsoft.com/download/symbols" -c "g; `$`$<$env:RUNNER_TEMP\crash.txt" `
+                $exe vendor/bin/phpunit --group encryption --filter $env:TESTS > $log 2>&1
+              $lines = Get-Content $log
+              $at = ($lines | Select-String -SimpleMatch 'BROKEN' | Select-Object -Last 1).LineNumber
+              $bad = $null -ne $at
+              Write-Host "run ${i}: broken: $bad, $(($lines | Select-String 'Tests:' | Select-Object -Last 1).Line)"
+              if ($i -eq 1) { $lines | Select-Object -Last 12 | ForEach-Object { Write-Host "  | $_" } }
+              if ($bad) { $crashes++; $lines | Select-Object -Skip ($at - 1) -First 260 | ForEach-Object { Write-Host $_ } }
+            } else {
+              php vendor/bin/phpunit --group encryption --filter $env:TESTS > $log 2>&1
+              $code = $LASTEXITCODE
+              Write-Host ("run {0}: {1} (0x{1:X8}) {2}" -f $i, $code, (Select-String -Path $log -Pattern 'Tests:' | Select-Object -Last 1).Line)
+              if ($code -ne 0) { $crashes++ }
+            }
           }
           Write-Host "crashes: $crashes in $($i - 1) runs"
-          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error' } -MaxEvents 6 -ErrorAction SilentlyContinue |
-            Where-Object { $_.Message -match 'php' } | ForEach-Object { Write-Host $_.Message }
-          foreach ($dump in Get-ChildItem $dumps -Filter *.dmp) {
-            Write-Host "=== $($dump.Name) $($dump.Length)"
-            & $cdb -z $dump.FullName -y "$symbols;srv*$symbols\ms*https://msdl.microsoft.com/download/symbols" -c '.lines; .ecxr; k 50; ~*k 30; q' 2>&1 |
-              Select-Object -Last 160 | ForEach-Object { Write-Host $_ }
-          }
           exit 0
