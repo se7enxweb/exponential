@@ -125,16 +125,18 @@ require ' . var_export( $root . '/kernel/classes/requestclassifier/exprequestthr
 require ' . var_export( $root . '/kernel/classes/requestclassifier/exprequestclassifier.php', true ) . ';
 $counter = new expRequestThresholdCounter( $argv[1], 60 );
 for ( $i = 0; $i < (int)$argv[3]; $i++ )
-    $counter->hit( $argv[2] );
+    $counter->hit( $argv[2], (int)$argv[4] );
 ' );
         $key = sha1( 'shared-client' );
         // the bare processes have no eZDir: the counter's directory is there before they start
         if ( !is_dir( $this->dir . '/cache/counter' ) )
             mkdir( $this->dir . '/cache/counter', 0777, true );
+        // one time for all of them: a full minute that passes meanwhile starts no new window
+        $now = time();
         $processes = array();
         for ( $p = 0; $p < 3; $p++ )
         {
-            $cmd = array( ...expTestBarePhpCommand(), $script, $this->dir . '/cache/counter', $key, '40' );
+            $cmd = array( ...expTestBarePhpCommand(), $script, $this->dir . '/cache/counter', $key, '40', (string)$now );
             $processes[] = proc_open( $cmd, array( 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) ), $pipes );
             $this->assertIsResource( end( $processes ) );
         }
@@ -143,11 +145,7 @@ for ( $i = 0; $i < (int)$argv[3]; $i++ )
         unlink( $script );
 
         $counter = new expRequestThresholdCounter( $this->dir . '/cache/counter', 60 );
-        $count = $counter->count( $key );
-        // a process that ran over a minute boundary counts into the next window: then the total is split
-        if ( $count < 120 && (int)date( 's' ) < 5 )
-            $this->markTestSkipped( 'the processes ran over a minute boundary' );
-        $this->assertSame( 120, $count );
+        $this->assertSame( 120, $counter->count( $key, $now ) );
     }
 
     /** RC-22 */
