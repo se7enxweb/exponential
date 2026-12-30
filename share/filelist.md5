@@ -19,7 +19,7 @@ c6933944d7163d3844ee0a344f3547e8  .github/scripts/customtag_select.py
 b3037b334801164d18805e43aec58664  .github/skipped-tests/phpunit-lib.txt
 7cdd27d9b6ed753b5b00c26a730aa566  .github/skipped-tests/phpunit-other.txt
 e8ca10669c394a15fd8f1a8850450979  .github/skipped-tests/sqlserver-localdb.txt
-5b5f52c24e202785862e67d8a5b79a9d  .github/skipped-tests/windows.txt
+f78459170f879f5193d7dee0f3c377e6  .github/skipped-tests/windows.txt
 97744f968bee29d5f51e33e0ee6d081f  .github/workflows/ci-health.yml
 535040d1b5274ef45de36d58436ed63a  .github/workflows/codeql.yml
 78c08ce3dc362bed480e3e4fdd8dc8f5  .github/workflows/customtags.yml
@@ -5053,7 +5053,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-689e11a62d8d8c706beee310b392b6c3  doc/changelogs/6.0/6.0.15.md
+2fabb62af1df5b99882d0c12dd62ed0f  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30544,7 +30544,7 @@ d5dd86cc6899a8b2611d7c94eda7cf41  kernel/classes/expordersiteaccessbackfill.php
 554b0768cbb3fe1db2387dbc51561ed6  kernel/classes/exppackagearchive.php
 ff21db9e62979a47ec36d34ca3d7a32e  kernel/classes/exppackagearchivemodes.php
 1cf35796a17adfd645d2b3cd318966a9  kernel/classes/exppackageconflictreport.php
-a433be4fd8a4dc6937ba1865cbdc0642  kernel/classes/exppackagejson.php
+649714bc52b220637acdc294ff0e107c  kernel/classes/exppackagejson.php
 cd07de98016ac71e85f6e339e07b208c  kernel/classes/exppageanchors.php
 92561c0e212c7a1d0f97283fd9ce9441  kernel/classes/exppasswordpolicy.php
 a1530a408c64c82d5b296757a75850bb  kernel/classes/expphar.php
@@ -32191,7 +32191,7 @@ d97b432523b7cbc7cb9c96eb9b83a287  kernel/private/classes/views/notification/runf
 8681897e7f6af6d65bd6fbf06235397b  kernel/private/classes/views/notification/settings.php
 2031ed6090e55e1c37f3b6e1dbddd894  kernel/private/classes/views/notification/status.php
 d830a40ee47b6397084ebb0d3642506c  kernel/private/classes/views/package/compare.php
-77e42050128db7b75d5ed2142001f51a  kernel/private/classes/views/package/create.php
+fad0c9f6d86aa67c4b84daf1c578bc42  kernel/private/classes/views/package/create.php
 295ce23a2b7403afcacee41084c50b18  kernel/private/classes/views/package/export.php
 406de9030b49083a8644f635d102257e  kernel/private/classes/views/package/install.php
 474fdd5bc1197e98311348fe00b70b11  kernel/private/classes/views/package/list.php
@@ -32947,8 +32947,8 @@ ffd06b62ab6772d63492aa8695288051  lib/ezlocale/classes/eztime.php
 eedf85f0e3f50bdc65e9b56e79e8361f  lib/ezmath/classes/mathhandlers/ezbcmath.php
 47f179fe57528acb7499768c26eeacd1  lib/ezmath/classes/mathhandlers/ezphpmath.php
 c9acb56d934ee9e6aba4b61b3026c529  lib/ezpdf/classes/class.ezpdf.php
-99c810f20c65873e938f1f3a6be0f358  lib/ezpdf/classes/class.ezpdftable.php
-afdc4cc280bda020c5f7afbe3cdf2b56  lib/ezpdf/classes/class.pdf.php
+8506ba24f2f60a4397bf409455743d02  lib/ezpdf/classes/class.ezpdftable.php
+6be1b42eaa5ccd94444e6265ad44abc1  lib/ezpdf/classes/class.pdf.php
 3e2b4e364e31bb98d9b2e08934f44ccd  lib/ezpdf/classes/ezpdf.php
 d473ab1786e8f9349524dc6a2e26e23f  lib/ezpdf/classes/eztemplateautoload.php
 5a65edf63e84be6a94efdb729264c12e  lib/ezpdf/classes/eztruetypefont.php
@@ -33489,7 +33489,7 @@ d41d8cd98f00b204e9800998ecf8427e  openspec/specs/.gitkeep
 cff22610bddd02e8cf7795f65a6e682f  openspec/specs/admin/search-suggestions/spec.md
 60bff9563e6bbb8301cdeb0ba64d8e99  openspec/specs/graphql/package-event-kinds/spec.md
 b30a45607707aac28b209398030287b4  phpcs.xml.dist
-dff309ceebe6a88777cb6957af0cd2b4  phpstan-baseline.neon
+074c97bf4070b82f4dd150ed04b1d8e9  phpstan-baseline.neon
 8ad18cf66b1a56ad660be1d5d76f494b  phpstan.neon.dist
 8d8968058baa4b33e29b1291db90c0cb  phpunit.xml
 c981f3e6ff32017cd87f4b02adc3dfa9  robots.txt
@@ -35735,7 +35735,7 @@ b7215bd7aa8c6200fa47ee8473e7f547  tests/tests/kernel/classes/eZContentClassFetch
 2ca095938bb5a5c8311fde5bd7c58b90  tests/tests/kernel/classes/eZContentHistoryAccessLiveTest.php
 d75dc8667c3faa90d0a6eecd9990be28  tests/tests/kernel/classes/eZContentHistoryAccessTest.php
 d9f85937482c960c3e8c2b8064575cd4  tests/tests/kernel/classes/eZContentLanguageCronjobModeTest.php
-bc4a66985fda27bc4e1ca3f2ab249f17  tests/tests/kernel/classes/eZContentLanguageEmptyListCacheTest.php
+d049274797340a8173927caf1b5e8997  tests/tests/kernel/classes/eZContentLanguageEmptyListCacheTest.php
 1cc7049ca7b2f48bd207cd1b5998cc59  tests/tests/kernel/classes/eZContentObjectAttributeListConditionsTest.php
 c060d57fc898203a3905d374038ff624  tests/tests/kernel/classes/eZContentObjectDefaultLanguageTest.php
 b2b06b3ed7c9e85b05865d7d17a2836c  tests/tests/kernel/classes/eZContentObjectDraftAccessLiveTest.php
@@ -36284,7 +36284,7 @@ b3fab8e4b01e29435c5f8d3c568b317e  tests/tests/kernel/classes/packages/eZPackageC
 79e345818927d8e86b013514dd4a5854  tests/tests/kernel/classes/packages/eZPackageDefinitionRoundTripTest.php
 c6a26035934fb42b1e2a78222d9424ae  tests/tests/kernel/classes/packages/eZPackageDefinitionTest.php
 320190c905429f4499a453254373d3ea  tests/tests/kernel/classes/packages/eZPackageDownloadTest.php
-07ecc8be9e6fb27c35311b8ff0317d5e  tests/tests/kernel/classes/packages/eZPackageFileBrowserJsonTest.php
+43d71af325512d0e8627cbc16396e952  tests/tests/kernel/classes/packages/eZPackageFileBrowserJsonTest.php
 b363b544ed1ad412652829f9da3d10c8  tests/tests/kernel/classes/packages/eZPackageFileBrowserTest.php
 0f38f7bf131303d617cbc0c09c0a4678  tests/tests/kernel/classes/packages/eZPackageRequestGuardTest.php
 7cfba1cca8fe9e9b4043398c67b6b5d2  tests/tests/kernel/classes/packages/eZPackageSitePackageExportTest.php
@@ -37253,7 +37253,7 @@ b82698b66615be34044a5f20e99905d7  tests/tests/lib/ezlocale/expLocaleTextDirectio
 0984a9b4116a908a76a9af19dc7d878d  tests/tests/lib/ezlocale/ezlocale_regression.php
 a1917741e681ecf6a5f0d72521c0d866  tests/tests/lib/ezlocale/suite.php
 ebeb82d4bd9073311d84b99f31a7d9a7  tests/tests/lib/ezmath/eZMathHandlersTest.php
-1343737e68c9b0eb99b5b87debde8079  tests/tests/lib/ezpdf/eZPDFTableKeywordAndContentsTest.php
+df5a8160ece2ace28bcd321b67da63dc  tests/tests/lib/ezpdf/eZPDFTableKeywordAndContentsTest.php
 e1d337a773b13b2bcfe1f7e1833bc60d  tests/tests/lib/ezsession/EzpSessionHandlerAdapterTest.php
 acf325e88c6fe2f034a54901c164e805  tests/tests/lib/ezsession/EzpSessionHandlerDBPhp8BugfixesTest.php
 aa21338d48b89aa67e3f7d5b7ccde9b8  tests/tests/lib/ezsession/EzpSessionHandlerDBPhp8BugfixesTestStubs.php
