@@ -1582,7 +1582,16 @@ class eZPDFTable extends Cezpdf
     {
         // draw a dotted line over to the right and put on a page number
         // size:page number; the page number is empty in a document that has none
-        list( $size, $lbl ) = explode( ':', $info['p'], 2 );
+        if ( preg_match( '/^([\d.]+):(.*)$/s', $info['p'], $match ) )
+        {
+            list( , $size, $lbl ) = $match;
+        }
+        else
+        {
+            // the form of older templates and subclasses: a size of two digits, the page number right after it
+            $size = substr( $info['p'], 0, 2 );
+            $lbl = substr( $info['p'], 2 );
+        }
         $thick=1;
         $xpos = $this->ez['pageWidth'] - $this->rightMargin() - $this->leftMargin();
 

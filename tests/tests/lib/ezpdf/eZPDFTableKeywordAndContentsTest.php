@@ -70,6 +70,29 @@ class eZPDFTableKeywordAndContentsTest extends PHPUnit\Framework\TestCase
             $this->assertMatchesRegularExpression( '/ ' . $size . '\.0 Tf\s+\(1\) Tj/', $pdf->ezOutput( 1 ) );
     }
 
+    public static function dots()
+    {
+        return array(
+            'size:page' => array( '18:12', '18.0', '12' ),
+            'one digit' => array( '8:12', '8.0', '12' ),
+            'the form of older templates' => array( '1812', '18.0', '12' ),
+        );
+    }
+
+    /**
+     * A template or a subclass may write the directive itself, also as it was before the size had a mark
+     *
+     * @dataProvider dots
+     */
+    #[PHPUnit\Framework\Attributes\DataProvider('dots')]
+    public function testBothFormsOfTheDotsDirective( $directive, $size, $number )
+    {
+        $pdf = self::pdf();
+        $pdf->ezText( "Entry<C:dots:$directive>\n" );
+        $this->assertSame( array( 'Entry', $number ), self::texts( $pdf ) );
+        $this->assertMatchesRegularExpression( '/ ' . preg_quote( $size, '/' ) . ' Tf\s+\(' . $number . '\) Tj/', $pdf->ezOutput( 1 ) );
+    }
+
     private static function pdf()
     {
         $pdf = new eZPDFTable();

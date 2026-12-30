@@ -6249,12 +6249,6 @@ parameters:
 			path: lib/ezpdf/classes/class.ezpdftable.php
 
 		-
-			message: '#^Variable \$return might not be defined\.$#'
-			identifier: variable.undefined
-			count: 1
-			path: lib/ezpdf/classes/class.ezpdftable.php
-
-		-
 			message: '#^Variable \$textObjectId might not be defined\.$#'
 			identifier: variable.undefined
 			count: 3
