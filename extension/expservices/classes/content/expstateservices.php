@@ -292,6 +292,8 @@ class expStateServices extends expContentServiceBase
         $g->removeStatesByID( array( $id ) );
         eZContentObjectState::cleanDefaultsCache();
         ezpEvent::getInstance()->notify( 'content/state/cache', array( $id ) );
+        // the states that stay have new positions
+        ezpEvent::getInstance()->notify( 'content/state/group/cache', array( $g->attribute( 'id' ) ) );
         return self::ok( array( 'removed' => $id ) );
     }
 
@@ -311,6 +313,7 @@ class expStateServices extends expContentServiceBase
             throw new expServiceException( 'state_ids must list every state of the group exactly once', 422 );
         $g->reorderStates( $ids );
         eZContentObjectState::cleanDefaultsCache();
+        ezpEvent::getInstance()->notify( 'content/state/group/cache', array( $g->attribute( 'id' ) ) );
         $out = array();
         foreach ( (array)$g->states( true ) as $s )
             $out[] = self::exportState( $s );
