@@ -25,7 +25,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `cluster_maintenan
 php runcronjobs.php cluster_maintenance
 ./console exp:runcronjobs cluster_maintenance
 # run only this script
-php runcronjobs.php clusterpurge
+php runcronjobs.php --script=clusterpurge.php
 ```
 
 Add it to a part in an override:

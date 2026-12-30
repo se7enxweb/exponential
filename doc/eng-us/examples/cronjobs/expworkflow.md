@@ -25,7 +25,7 @@ It is in no shipped part: add it to one in an override (below) or run it on its 
 
 ```bash
 # run only this script
-php runcronjobs.php expworkflow
+php runcronjobs.php --script=expworkflow.php
 ```
 
 Add it to a part in an override:

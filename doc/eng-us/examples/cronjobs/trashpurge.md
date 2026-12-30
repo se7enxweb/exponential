@@ -22,7 +22,7 @@ It is in no shipped part: add it to one in an override (below) or run it on its 
 
 ```bash
 # run only this script
-php runcronjobs.php trashpurge
+php runcronjobs.php --script=trashpurge.php
 ```
 
 Add it to a part in an override:

@@ -31,7 +31,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `staticpubl
 php runcronjobs.php staticpublish
 ./console exp:runcronjobs staticpublish
 # nur dieses Skript ausführen
-php runcronjobs.php staticpublish
+php runcronjobs.php --script=staticpublish.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

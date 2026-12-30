@@ -25,7 +25,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `unlock`.
 php runcronjobs.php unlock
 ./console exp:runcronjobs unlock
 # run only this script
-php runcronjobs.php unlock
+php runcronjobs.php --script=unlock.php
 ```
 
 Add it to a part in an override:

@@ -22,7 +22,7 @@ Er gehört zu keinem ausgelieferten Teil: Fügen Sie ihn in einem Override einem
 
 ```bash
 # nur dieses Skript ausführen
-php runcronjobs.php trashpurge
+php runcronjobs.php --script=trashpurge.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

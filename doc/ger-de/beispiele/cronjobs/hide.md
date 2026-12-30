@@ -25,7 +25,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Standardteil (`[
 php runcronjobs.php
 ./console exp:runcronjobs
 # nur dieses Skript ausführen
-php runcronjobs.php hide
+php runcronjobs.php --script=hide.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

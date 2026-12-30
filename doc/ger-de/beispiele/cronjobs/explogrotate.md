@@ -30,7 +30,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `logs`.
 php runcronjobs.php logs
 ./console exp:runcronjobs logs
 # nur dieses Skript ausführen
-php runcronjobs.php explogrotate
+php runcronjobs.php --script=explogrotate.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

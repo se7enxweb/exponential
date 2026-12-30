@@ -29,7 +29,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `contentcheck`.
 php runcronjobs.php contentcheck
 ./console exp:runcronjobs contentcheck
 # run only this script
-php runcronjobs.php contentcheck
+php runcronjobs.php --script=contentcheck.php
 ```
 
 Add it to a part in an override:

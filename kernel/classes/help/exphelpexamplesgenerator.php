@@ -1892,7 +1892,7 @@ class expHelpExamplesGenerator
                 $md[] = './console exp:runcronjobs' . ( $p === '(default)' ? '' : ' ' . $p );
             }
             $md[] = $this->t( '# run only this script' );
-            $md[] = 'php runcronjobs.php ' . $m[3];
+            $md[] = 'php runcronjobs.php --script=' . $m[3] . '.php';
             $md[] = '```';
             $md[] = '';
             $md[] = $this->t( 'Add it to a part in an override:' );
