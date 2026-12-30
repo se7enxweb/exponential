@@ -568,7 +568,7 @@ class expImageAliasStagerTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'missing', expImageAliasStager::validate( $local, $request( 'missing' ), 1048576 )[0] );
         $big = $request( 'big' );
         $this->assertSame( 'too-large', $big['error'] );
-        // Down: a port nobody listens on answers at once; Windows tries a refused connection again before it says so
+        // Down: a port nobody listens on answers at once; PHP 8.1 on Windows takes 2 s to say so
         $limit = DIRECTORY_SEPARATOR === '\\' ? 8.0 : 1.0;
         $started = microtime( true );
         $down = expImageAliasStager::request( 'GET', 'http://127.0.0.1:1/' . $local, array(), $limit, 1048576 );

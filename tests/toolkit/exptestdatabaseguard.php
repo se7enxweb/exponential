@@ -14,6 +14,9 @@
  *   EXP_TEST_DB_HOST, _PORT, _SOCKET, _USER    the server of the throwaway databases (ezpThrowawayDatabase)
  *   EXP_TEST_SITEACCESS                        the siteaccess of the live tests (ezpLiveInstallation)
  *
+ * The database file of an installation made for tests (SQLite) is handed over with EXP_TEST_DB_FILE, the one of its
+ * cluster (eZDFS) with EXP_TEST_DFS_FILE. The file needs a test name.
+ *
  * apply() also marks the process and every process it starts as part of a test run (EXP_TEST_RUN) and lists the servers
  * the run hands over (EXP_TEST_RUN_SERVERS). The kernel refuses every other server and the database files of the
  * installation: expTestRunDatabase. Handed over are the server of --dsn and the ones the variables of the live tests
@@ -33,6 +36,9 @@ class expTestDatabaseGuard
 
     /** The environment variables that name a server for the default connection */
     const VARIABLES = array( 'EXP_TEST_DB_HOST', 'EXP_TEST_DB_PORT', 'EXP_TEST_DB_SOCKET', 'EXP_TEST_DB_USER', 'EXP_TEST_SITEACCESS' );
+
+    /** The environment variables that name a database file */
+    const FILE_VARIABLES = array( 'EXP_TEST_DB_FILE', 'EXP_TEST_DFS_FILE' );
 
     /** Ports of the servers the live tests name with a host only: <name> in EXP_TEST_<name>_HOST => port */
     const PORTS = array(
@@ -110,16 +116,42 @@ class expTestDatabaseGuard
     }
 
     /**
+     * The database files the run hands over (FILE_VARIABLES), as absolute paths: a child may run in another directory.
+     *
+     * @param array $environment name => value
+     * @return string[] as in EXP_TEST_RUN_FILES
+     */
+    public static function files( array $environment )
+    {
+        $files = array();
+        foreach ( self::FILE_VARIABLES as $name )
+        {
+            $file = isset( $environment[$name] ) ? trim( (string)$environment[$name] ) : '';
+            if ( $file === '' )
+                continue;
+            if ( !preg_match( '#^(/|\\\\|[A-Za-z]:[\\\\/])#', $file ) )
+                $file = getcwd() . '/' . $file;
+            $files[] = rawurlencode( $file );
+        }
+        return array_values( array_unique( $files ) );
+    }
+
+    /**
      * Marks this process and the ones it starts as part of a test run. A child of a run keeps what it was handed.
      */
     public static function mark()
     {
         $servers = array_merge( preg_split( '/\s+/', (string)getenv( expTestRunDatabase::SERVERS ), -1, PREG_SPLIT_NO_EMPTY ),
                                 self::servers( isset( $_SERVER['argv'] ) ? (array)$_SERVER['argv'] : array(), getenv() ) );
+        $files = preg_split( '/\s+/', (string)getenv( expTestRunDatabase::FILES ), -1, PREG_SPLIT_NO_EMPTY );
+        // a child keeps the files of its run: its directory may be another one
+        if ( count( $files ) === 0 )
+            $files = self::files( getenv() );
         if ( (string)getenv( expTestRunDatabase::VARIABLE ) === '' )
             putenv( expTestRunDatabase::VARIABLE . '=' . dirname( __DIR__, 2 ) );
         putenv( expTestRunDatabase::SERVERS . '=' . implode( ' ', array_unique( $servers ) ) );
         putenv( expTestRunDatabase::NAMES . '=' . implode( ' ', self::NAMES ) );
+        putenv( expTestRunDatabase::FILES . '=' . implode( ' ', $files ) );
     }
 
     /**

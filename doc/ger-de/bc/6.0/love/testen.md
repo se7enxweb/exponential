@@ -64,6 +64,20 @@ eine Datei, die ihre Einstellungen nennen, auch in `var/tmp`. Die Einstellungen 
 `settings/override`, `settings/siteaccess` und den Extensions gelesen; ein Name, den ein Programm berechnet, wird nicht
 gesehen. Legen Sie deshalb keine Datenbank einer Site in `var/tmp` ab.
 
+Eine Installation, die nur für Tests da ist, darf ihre Datenbankdatei überall haben: Der Lauf übergibt genau diese Datei
+mit `EXP_TEST_DB_FILE` und die ihres Clusters (eZDFS auf SQLite) mit `EXP_TEST_DFS_FILE`. Die Datei selbst braucht einen
+Testnamen, ein Verzeichnis darüber zählt nicht, und Links wird zuerst gefolgt. Eine Datei ohne Testnamen bleibt
+abgelehnt, auch wenn sie übergeben wird. Geben Sie ihr einen Namen ohne Endung (`exp_test`), dann laufen auch die Tests,
+die in die Site schreiben:
+
+```sh
+EXP_TEST_DB_FILE=var/storage/sqlite3/exp_test php vendor/bin/phpunit --testsuite kernel-datatypes
+```
+
+Die Jobs auf GitHub haben keine installierte Site, dort werden diese Tests übersprungen. `.github/skipped-tests/` hält je
+Job und Suite die bekannte Zahl übersprungener Tests mit den Gründen fest; ein Job schlägt fehl, wenn es mehr sind.
+Erhöhen Sie eine Zahl nur, wenn die neuen Tests in diesem Job nicht laufen können, und nennen Sie den Grund.
+
 Ein Test, der einen Prozess mit einer eigenen Liste von Variablen startet, gibt sie durch
 `expTestChildEnvironment::with()`, das die des Testlaufs ergänzt (`expTestRunDatabaseChildTest` prüft es). Ein Prozess
 ohne sie sieht aus wie die Site selbst und öffnet deren Datenbank. Auch ein Programm, das kein PHP ist (`mysql`,

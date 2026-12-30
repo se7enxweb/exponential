@@ -16,8 +16,8 @@ class expTestChildEnvironment
     /** The variables Windows needs in every process */
     const WINDOWS = array( 'SystemRoot', 'SystemDrive', 'windir', 'TEMP', 'TMP', 'COMSPEC', 'PATHEXT' );
 
-    /** The variables of a test run: expTestRunDatabase::VARIABLE, SERVERS and NAMES */
-    const TEST_RUN = array( 'EXP_TEST_RUN', 'EXP_TEST_RUN_SERVERS', 'EXP_TEST_RUN_NAMES' );
+    /** The variables of a test run: expTestRunDatabase::VARIABLE, SERVERS, NAMES and FILES */
+    const TEST_RUN = array( 'EXP_TEST_RUN', 'EXP_TEST_RUN_SERVERS', 'EXP_TEST_RUN_NAMES', 'EXP_TEST_RUN_FILES' );
 
     /**
      * @param array $variables name => value
