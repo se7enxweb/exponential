@@ -399,6 +399,37 @@ class Info extends \Exponential\Runnable\ModuleView
     }
 
     /**
+     * The autoload functions as names, because the template prints them: a closure (Exponential Velocity registers
+     * one) becomes "{closure} <file>:<line>", an object that can be called (the Platform registers one) its class.
+     *
+     * @param array $functions what spl_autoload_functions() returns
+     * @param string $root the installation's directory, left out of the paths
+     * @return string[]
+     */
+    public static function autoloadFunctionNames( array $functions, $root )
+    {
+        $names = array();
+        foreach ( $functions as $function )
+        {
+            if ( $function instanceof \Closure )
+            {
+                $reflection = new \ReflectionFunction( $function );
+                $function = '{closure}' . ( $reflection->getFileName()
+                    ? ' ' . \expSystemReportMask::paths( $reflection->getFileName(), $root ) . ':' . $reflection->getStartLine()
+                    : '' );
+            }
+            else if ( is_object( $function ) )
+                $function = get_class( $function );
+            else if ( is_array( $function ) )
+                $function = ( is_object( $function[0] ) ? get_class( $function[0] ) : $function[0] ) . '::' . $function[1];
+            // PHP adds the path of the file to the name of a class without a name, after a null byte
+            $names[] = preg_replace( '/\0.*?(?=::|$)/s', '', $function );
+        }
+
+        return $names;
+    }
+
+    /**
      * Part of run(), moved here unchanged (#207 stage 6); run()'s variables are passed by reference.
      *
      * The template variables of the earlier page, kept for templates that read them: engine, web server, database,
@@ -417,23 +448,7 @@ class Info extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'database_charset', $db->charset() );
         $tpl->setVariable( 'database_object', $db );
         $tpl->setVariable( 'php_loaded_extensions', get_loaded_extensions() );
-        // As names: a closure (Exponential Velocity registers one) cannot be printed by the template, it becomes
-        // "{closure} <file>:<line>".
-        $autoloadFunctions = array();
-        foreach ( spl_autoload_functions() as $function )
-        {
-            if ( $function instanceof \Closure )
-            {
-                $reflection = new \ReflectionFunction( $function );
-                $function = '{closure}' . ( $reflection->getFileName()
-                    ? ' ' . \expSystemReportMask::paths( $reflection->getFileName(), $root ) . ':' . $reflection->getStartLine()
-                    : '' );
-            }
-            else if ( is_array( $function ) )
-                $function = ( is_object( $function[0] ) ? get_class( $function[0] ) : $function[0] ) . '::' . $function[1];
-            $autoloadFunctions[] = $function;
-        }
-        $tpl->setVariable( 'autoload_functions', $autoloadFunctions );
+        $tpl->setVariable( 'autoload_functions', self::autoloadFunctionNames( spl_autoload_functions(), $root ) );
 
         // The class overrides of the active extensions (var/autoload/ezp_override.php and its state file), as counts
         $overrideDoctor = new \expAutoloadOverridesDoctor( getcwd() );
