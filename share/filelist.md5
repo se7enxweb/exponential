@@ -13,6 +13,7 @@ bc0e813ae82b679a29bca8f2e79cfd2b  .github/PULL_REQUEST_TEMPLATE.md
 c6933944d7163d3844ee0a344f3547e8  .github/scripts/customtag_select.py
 5e1df5c335dbf16933ed625028c35b97  .github/scripts/customtag_translations.py
 3421c9aab23278c1f4da7edad7fe344e  .github/scripts/new_files_old_database.php
+a8b253dd11acd84e316a13e7fe77b8d7  .github/scripts/run-with-windows-exit-code.ps1
 22334ddefd961e4aaea4da222b7f30ea  .github/scripts/skipped_tests.php
 1129505779be1d2ec4c54c45f4be090d  .github/skipped-tests/phpunit-database.txt
 41dc672fea3a1c6e4138faaf42f95c16  .github/skipped-tests/phpunit-kernel-classes.txt
@@ -31,7 +32,7 @@ e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 54144eb789d36727519945a23001b3e0  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
-85d441652d146cf10b2ac9c2e585e23f  .github/workflows/windows.yml
+6d47f673b4cf1d322ef175fa0cc03481  .github/workflows/windows.yml
 47bd499ea5269e12493b7652c76294f9  .gitignore
 4db35d283c2a2c24de558df020117876  .htaccess_root
 137f68392b346564004e9072c5ac3d7e  .htaccess_root_static
