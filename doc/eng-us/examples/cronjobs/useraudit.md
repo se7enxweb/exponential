@@ -24,7 +24,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `infrequent`, the 
 php runcronjobs.php infrequent
 ./console exp:runcronjobs infrequent
 # run only this script
-php runcronjobs.php useraudit
+php runcronjobs.php --script=useraudit.php
 ```
 
 Add it to a part in an override:

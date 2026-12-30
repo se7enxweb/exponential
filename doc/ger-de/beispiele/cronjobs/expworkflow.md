@@ -26,7 +26,7 @@ Er gehört zu keinem ausgelieferten Teil: Fügen Sie ihn in einem Override einem
 
 ```bash
 # nur dieses Skript ausführen
-php runcronjobs.php expworkflow
+php runcronjobs.php --script=expworkflow.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

@@ -26,7 +26,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `migrationp
 php runcronjobs.php migrationpush
 ./console exp:runcronjobs migrationpush
 # nur dieses Skript ausführen
-php runcronjobs.php migrationpush
+php runcronjobs.php --script=migrationpush.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

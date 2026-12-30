@@ -25,7 +25,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the default part (`[Cronjob
 php runcronjobs.php
 ./console exp:runcronjobs
 # run only this script
-php runcronjobs.php rssimport
+php runcronjobs.php --script=rssimport.php
 ```
 
 Add it to a part in an override:

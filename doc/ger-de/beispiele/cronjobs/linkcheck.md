@@ -26,7 +26,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `infrequent
 php runcronjobs.php infrequent
 ./console exp:runcronjobs infrequent
 # nur dieses Skript ausführen
-php runcronjobs.php linkcheck
+php runcronjobs.php --script=linkcheck.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

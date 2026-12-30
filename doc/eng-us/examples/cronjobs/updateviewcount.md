@@ -25,7 +25,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `view_count_nodes`
 php runcronjobs.php view_count_nodes
 ./console exp:runcronjobs view_count_nodes
 # run only this script
-php runcronjobs.php updateviewcount
+php runcronjobs.php --script=updateviewcount.php
 ```
 
 Add it to a part in an override:

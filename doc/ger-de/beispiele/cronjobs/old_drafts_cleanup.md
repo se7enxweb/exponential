@@ -22,7 +22,7 @@ Er gehört zu keinem ausgelieferten Teil: Fügen Sie ihn in einem Override einem
 
 ```bash
 # nur dieses Skript ausführen
-php runcronjobs.php old_drafts_cleanup
+php runcronjobs.php --script=old_drafts_cleanup.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

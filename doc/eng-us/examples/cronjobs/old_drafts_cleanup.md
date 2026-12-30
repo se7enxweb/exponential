@@ -22,7 +22,7 @@ It is in no shipped part: add it to one in an override (below) or run it on its 
 
 ```bash
 # run only this script
-php runcronjobs.php old_drafts_cleanup
+php runcronjobs.php --script=old_drafts_cleanup.php
 ```
 
 Add it to a part in an override:

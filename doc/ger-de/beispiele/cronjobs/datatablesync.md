@@ -27,7 +27,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `frequent`,
 php runcronjobs.php frequent
 ./console exp:runcronjobs frequent
 # nur dieses Skript ausführen
-php runcronjobs.php datatablesync
+php runcronjobs.php --script=datatablesync.php
 ```
 
 In einem Override zu einem Teil hinzufügen:
