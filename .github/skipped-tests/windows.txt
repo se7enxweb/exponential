@@ -14,7 +14,7 @@
 70 a server or a service
 
 # Unix file modes, fork, signals, crontab, setsid and POSIX shells
-201 another system or user
+203 another system or user
 
 # A file system without case, no diff(1), no DejaVu Sans, no openssl program
 20 other

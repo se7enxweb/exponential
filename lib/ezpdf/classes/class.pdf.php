@@ -3087,7 +3087,8 @@ class Cpdf
         $noClose = 0;
         $directive = 0;
         $j = $i;
-        if ( $text[$j] == '<' )
+        // a text that ends with a directive leaves an empty one
+        if ( isset( $text[$j] ) && $text[$j] == '<' )
         {
             $j++;
             switch ( $text[$j] )

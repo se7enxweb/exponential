@@ -24,7 +24,8 @@ class eZContentLanguageEmptyListCacheTestDatabase extends eZNullDB
     function arrayQuery( $sql, $params = array(), $server = false )
     {
         $this->reads++;
-        return $this->rows;
+        // the rows are languages; ezsite_data has no row here
+        return $this->rows && strpos( $sql, 'ezsite_data' ) !== false ? array() : $this->rows;
     }
 }
 

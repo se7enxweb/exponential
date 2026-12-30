@@ -26,6 +26,8 @@ class eZPDFTable extends Cezpdf
     const TOTAL_PAGENUM = '#total';
     const HEADER_LEVEL = '#level';
     const HEADER_LEVEL_INDEX = '#indexLevel';
+    /** The same as HEADER_LEVEL_INDEX: the name content/pdf/header.tpl uses */
+    const HEADER_LEVEL_INDEX_ALIAS = '#levelIndex';
 
     /**
      * Constructor
@@ -1443,7 +1445,8 @@ class eZPDFTable extends Cezpdf
             $label = $info['p'] .':'. $page;
             $this->KeywordArray[$keyWord][(string)$page] = array( 'label' => $label );
 
-            $this->addDestination( 'keyword:'.$label,
+            // the link of the index arrives decoded in alink()
+            $this->addDestination( 'keyword:' . rawurldecode( $label ),
                                    'FitH',
                                    $this->yOffset() );
         }
@@ -1558,7 +1561,7 @@ class eZPDFTable extends Cezpdf
                                     $sizeArray[$v['level']-1],
                                     array( 'left' => $indentArray[$v['level']-1],
                                            'right' => 100 ) );
-                    Cezpdf::ezText( '<C:dots:'. $sizeArray[$v['level']-1].$v['localPageNumber'] .'>',
+                    Cezpdf::ezText( '<C:dots:'. $sizeArray[$v['level']-1] .':'. $v['localPageNumber'] .'>',
                                     $sizeArray[$v['level']-1] );
                     Cezpdf::ezText( "\n", $sizeArray[$v['level']-1] );
                 }
@@ -1581,10 +1584,18 @@ class eZPDFTable extends Cezpdf
     function dots($info)
     {
         // draw a dotted line over to the right and put on a page number
-        $tmp = $info['p'];
-        $size = substr($tmp, 0, 2);
+        // size:page number; the page number is empty in a document that has none
+        if ( preg_match( '/^([\d.]+):(.*)$/s', $info['p'], $match ) )
+        {
+            list( , $size, $lbl ) = $match;
+        }
+        else
+        {
+            // the form of older templates and subclasses: a size of two digits, the page number right after it
+            $size = substr( $info['p'], 0, 2 );
+            $lbl = substr( $info['p'], 2 );
+        }
         $thick=1;
-        $lbl = substr($tmp,2);
         $xpos = $this->ez['pageWidth'] - $this->rightMargin() - $this->leftMargin();
 
         $this->saveState();
@@ -1592,7 +1603,7 @@ class eZPDFTable extends Cezpdf
         $this->line($xpos,$info['y'],$info['x']+5,$info['y']);
         $this->restoreState();
         $this->addText($xpos+5,$info['y'],$size,$lbl);
-        $this->setXOffset( $xpos+5+$this->getTextWidth($lbl, $size) );
+        $this->setXOffset( $xpos+5+$this->getTextWidth( $size, $lbl ) );
     }
 
     /**
@@ -2165,12 +2176,9 @@ class eZPDFTable extends Cezpdf
                                               $frameText );
                 }
 
-                if ( strstr( $frameText, self::HEADER_LEVEL_INDEX.$levelCount ) !== false )
-                {
-                    $frameText = str_replace( self::HEADER_LEVEL_INDEX.$levelCount,
-                                              $this->headerIndex( $pageNum, $levelCount ),
-                                              $frameText );
-                }
+                $frameText = str_replace( array( self::HEADER_LEVEL_INDEX . $levelCount, self::HEADER_LEVEL_INDEX_ALIAS . $levelCount ),
+                                          (string)$this->headerIndex( $pageNum, $levelCount ),
+                                          $frameText );
             }
 
             $this->reopenObject($pageID);
@@ -2268,12 +2276,9 @@ class eZPDFTable extends Cezpdf
                                               $frameText );
                 }
 
-                if ( strstr( $frameText, self::HEADER_LEVEL_INDEX.$levelCount ) !== false )
-                {
-                    $frameText = str_replace( self::HEADER_LEVEL_INDEX.$levelCount,
-                                              $this->headerIndex( $pageNum, $levelCount ),
-                                              $frameText );
-                }
+                $frameText = str_replace( array( self::HEADER_LEVEL_INDEX . $levelCount, self::HEADER_LEVEL_INDEX_ALIAS . $levelCount ),
+                                          (string)$this->headerIndex( $pageNum, $levelCount ),
+                                          $frameText );
             }
 
             $yOffset = $frameCoords['y0'] - $frameCoords['topMargin'];
@@ -2595,9 +2600,13 @@ class eZPDFTable extends Cezpdf
     */
     function outputDocSpecification()
     {
-        foreach( array_keys( $this->DocSpecification ) as $key )
+        // written once: the next ezText() starts with an empty specification
+        $specification = $this->DocSpecification;
+        $this->DocSpecification = array();
+        $return = $this->y;
+        foreach( array_keys( $specification ) as $key )
         {
-            $outputElement =& $this->DocSpecification[$key];
+            $outputElement =& $specification[$key];
 
             $documentSpec =& $outputElement['docSpec'];
 

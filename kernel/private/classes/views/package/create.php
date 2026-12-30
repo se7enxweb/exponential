@@ -184,6 +184,8 @@ class Create extends \Exponential\Runnable\ModuleView
                         $converted = \expPackageJson::convertInPlace( $package->path(), \eZPackage::FORMAT_JSON );
                         if ( !$converted['ok'] )
                             \eZDebug::writeError( 'The package ' . $package->attribute( 'name' ) . ' stays in the XML format: ' . implode( '; ', $converted['errors'] ), __METHOD__ );
+                        else if ( isset( $converted['left'] ) )
+                            \eZDebug::writeWarning( 'The package ' . $package->attribute( 'name' ) . ' is in the JSON format, but its old folder could not be removed: ' . $converted['left'], __METHOD__ );
                     }
                     $package->setAttribute( 'is_active', true );
                     $http->removeSessionVariable( 'eZPackageCreatorData' . $creatorID );

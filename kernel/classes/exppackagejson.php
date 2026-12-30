@@ -877,7 +877,8 @@ class expPackageJson
      *
      * @param string $dir the package's directory (eZPackage::path())
      * @param string $to 'json' or 'xml'
-     * @return array report of convertDirectory()
+     * @return array report of convertDirectory(); 'left' is the path of the old package when the conversion succeeded
+     *               and only the old package could not be removed
      */
     static function convertInPlace( $dir, $to )
     {
@@ -914,7 +915,8 @@ class expPackageJson
                 $report['errors'][] = 'could not put the converted package in place';
                 return $report;
             }
-            eZDir::recursiveDelete( $old );
+            if ( !self::removeOwnDirectory( $old ) )
+                $report['left'] = $old;
             return $report;
         }
         finally
@@ -922,8 +924,8 @@ class expPackageJson
             // whatever went wrong: the package has its own name again, and no half copy stays next to it
             if ( $old !== false && !file_exists( $dir ) && is_dir( $old ) )
                 @rename( $old, $dir );
-            if ( $new !== false && is_dir( $new ) )
-                eZDir::recursiveDelete( $new );
+            if ( $new !== false && is_dir( $new ) && !self::removeOwnDirectory( $new ) )
+                eZDebug::writeWarning( "The unfinished copy $new could not be removed", __METHOD__ );
             eZDir::recursiveDelete( $work );
         }
     }
@@ -938,6 +940,39 @@ class expPackageJson
     protected static function moveDirectory( $from, $to )
     {
         return @rename( $from, $to );
+    }
+
+    /**
+     * Removes a directory convertInPlace() gave its name to. The storage directory may lie outside the installation,
+     * where eZDir::recursiveDelete() deletes only with AllowedDeletionDirs: the name is our own, so it is not asked for.
+     * Links go first, because what they point to belongs to somebody else.
+     *
+     * @param string $dir
+     * @return bool false when it is still there, also when a directory in it cannot be read
+     */
+    private static function removeOwnDirectory( $dir )
+    {
+        $links = array();
+        if ( is_link( $dir ) )
+            $links[] = $dir;
+        else
+        {
+            try
+            {
+                foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::SELF_FIRST ) as $item )
+                    if ( $item->isLink() )
+                        $links[] = $item->getPathname();
+            }
+            catch ( UnexpectedValueException $e )
+            {
+                return false;
+            }
+        }
+        foreach ( $links as $link )
+            // Windows removes a link to a directory with rmdir()
+            if ( !@unlink( $link ) && !@rmdir( $link ) )
+                return false;
+        return !file_exists( $dir ) || eZDir::recursiveDelete( $dir, false );
     }
 
     /**
