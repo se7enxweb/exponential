@@ -26,6 +26,8 @@ class eZPDFTable extends Cezpdf
     const TOTAL_PAGENUM = '#total';
     const HEADER_LEVEL = '#level';
     const HEADER_LEVEL_INDEX = '#indexLevel';
+    /** The same as HEADER_LEVEL_INDEX: the name content/pdf/header.tpl uses */
+    const HEADER_LEVEL_INDEX_ALIAS = '#levelIndex';
 
     /**
      * Constructor
@@ -1443,7 +1445,8 @@ class eZPDFTable extends Cezpdf
             $label = $info['p'] .':'. $page;
             $this->KeywordArray[$keyWord][(string)$page] = array( 'label' => $label );
 
-            $this->addDestination( 'keyword:'.$label,
+            // the link of the index arrives decoded in alink()
+            $this->addDestination( 'keyword:' . rawurldecode( $label ),
                                    'FitH',
                                    $this->yOffset() );
         }
@@ -2173,12 +2176,9 @@ class eZPDFTable extends Cezpdf
                                               $frameText );
                 }
 
-                if ( strstr( $frameText, self::HEADER_LEVEL_INDEX.$levelCount ) !== false )
-                {
-                    $frameText = str_replace( self::HEADER_LEVEL_INDEX.$levelCount,
-                                              $this->headerIndex( $pageNum, $levelCount ),
-                                              $frameText );
-                }
+                $frameText = str_replace( array( self::HEADER_LEVEL_INDEX . $levelCount, self::HEADER_LEVEL_INDEX_ALIAS . $levelCount ),
+                                          (string)$this->headerIndex( $pageNum, $levelCount ),
+                                          $frameText );
             }
 
             $this->reopenObject($pageID);
@@ -2276,12 +2276,9 @@ class eZPDFTable extends Cezpdf
                                               $frameText );
                 }
 
-                if ( strstr( $frameText, self::HEADER_LEVEL_INDEX.$levelCount ) !== false )
-                {
-                    $frameText = str_replace( self::HEADER_LEVEL_INDEX.$levelCount,
-                                              $this->headerIndex( $pageNum, $levelCount ),
-                                              $frameText );
-                }
+                $frameText = str_replace( array( self::HEADER_LEVEL_INDEX . $levelCount, self::HEADER_LEVEL_INDEX_ALIAS . $levelCount ),
+                                          (string)$this->headerIndex( $pageNum, $levelCount ),
+                                          $frameText );
             }
 
             $yOffset = $frameCoords['y0'] - $frameCoords['topMargin'];

@@ -93,6 +93,46 @@ class eZPDFTableKeywordAndContentsTest extends PHPUnit\Framework\TestCase
         $this->assertMatchesRegularExpression( '/ ' . preg_quote( $size, '/' ) . ' Tf\s+\(' . $number . '\) Tj/', $pdf->ezOutput( 1 ) );
     }
 
+    /** The link of the keyword index leads to the page of the keyword, also when its name is encoded in the directive */
+    public function testTheIndexLinksToAKeywordWithASpace()
+    {
+        $messages = array();
+        set_error_handler( function ( $type, $message ) use ( &$messages ) { $messages[] = $message; return true; } );
+        try
+        {
+            $pdf = self::pdf();
+            foreach ( array( 'plain', 'two' . eZPDFTable::SPACE . 'words', "gr\xFC\xDFe 100%25" ) as $keyword )
+                $pdf->ezText( '<C:callKeyword:' . rawurlencode( $keyword ) . ">text\n" );
+            $pdf->ezText( "<C:callIndex>\n" );
+            $output = $pdf->ezOutput( 1 );
+        }
+        finally
+        {
+            restore_error_handler();
+        }
+        $this->assertSame( array(), $messages );
+        $this->assertSame( 3, preg_match_all( '~/S /GoTo\s+/D \[\d+ 0 R /FitH~', $output ) );
+    }
+
+    public static function headingNumbers()
+    {
+        return array( array( '#indexLevel1:#indexLevel2' ), array( '#levelIndex1:#levelIndex2' ) );
+    }
+
+    /**
+     * The number of the current heading in a header or footer: #indexLevel as in content/pdf/footer.tpl, #levelIndex as in header.tpl
+     *
+     * @dataProvider headingNumbers
+     */
+    #[PHPUnit\Framework\Attributes\DataProvider('headingNumbers')]
+    public function testTheNumberOfTheHeadingInAFrame( $text )
+    {
+        $pdf = self::pdf();
+        $pdf->ezText( "<C:callInsertTOC:One,1>One\n<C:callInsertTOC:Two,1>Two\n<C:callInsertTOC:Part,2>Part\n"
+                    . '<ezGroup:callFrame:location:footer:page:all:newline:0:pageOffset:0:size:10>' . urlencode( $text ) . '</ezGroup:callFrame>' );
+        $this->assertContains( '2:1', self::texts( $pdf ) );
+    }
+
     private static function pdf()
     {
         $pdf = new eZPDFTable();
