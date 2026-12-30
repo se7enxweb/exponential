@@ -49,16 +49,16 @@ class HttpcacheCleanup extends \Exponential\Runnable\CronjobPart
             'load' => $setting( 'MaxLoad', 0 ),
             'continue' => true,
         ) );
-        $cli->output( sprintf(
+        $lines = array( sprintf(
             "HTTP cache cleanup: removed %d entries, %d bodies, %d user records, %d temporary files; kept %d entries (%.2fs)",
             $counts['entries'], $counts['bodies'], $counts['records'], $counts['tmp'], $counts['kept'],
             microtime( true ) - $start
-        ) );
-        $cli->output( sprintf(
+        ), sprintf(
             "HTTP cache cleanup: looked at %d files, waited %d s for the load; %s",
             $counts['looked'], $counts['waited'],
             $counts['complete'] ? 'complete' : 'a limit was reached, the next run continues there'
         ) );
+        $cli->output( implode( "\n", $lines ) );
     }
 }
 
