@@ -5053,7 +5053,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-2fabb62af1df5b99882d0c12dd62ed0f  doc/changelogs/6.0/6.0.15.md
+c1b4bd4e37abc380cabf84dca641346b  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -5857,7 +5857,7 @@ e8d9f6e06e1709a34a8e2b131e7a8b8a  doc/eng-us/examples/commands/exphelpcontent.md
 da36319ce9b473e688815ba1ef0871ae  doc/eng-us/examples/commands/exphelpexamples.md
 ab7f328f43bec968b39a2ca1d0b79589  doc/eng-us/examples/commands/expimagealias.md
 5ba7c216696796cb5cfcd5eef847df48  doc/eng-us/examples/commands/expimagealiasdrain.md
-6c03e02b5181f931e0263ef012b2f6db  doc/eng-us/examples/commands/explanguageextra.md
+81df67c353380d4adde9a5aeeb8a611d  doc/eng-us/examples/commands/explanguageextra.md
 9beabeef76049ba33036e26dccfa6c9b  doc/eng-us/examples/commands/explanguagepurgeleftovers.md
 cd7e304cbf5a64c0421f25eb82c5759a  doc/eng-us/examples/commands/explogs.md
 18519fb8fa2160ffa78d7dd551c51c69  doc/eng-us/examples/commands/exploremipsumfill.md
@@ -9428,7 +9428,7 @@ d6e990cd38a2f63ea5ccb97e2d1cf564  doc/eng-us/guides/cloudflare/security.md
 fc6e2dffd1873aeecd103931a403f380  doc/eng-us/guides/cloudflare/storage-and-media.md
 3152cc284088510408225ad1cd3e2c20  doc/eng-us/guides/collected-information.md
 a94049905edd33b0e2e840ef24521023  doc/eng-us/guides/content-history.md
-90965441f1796409b68865f1444f51e3  doc/eng-us/guides/content-languages.md
+8a7f4c03d3befe9b5baa6045239f3d3e  doc/eng-us/guides/content-languages.md
 9d935a48c2378e8c3ac44f2fa582f788  doc/eng-us/guides/content-model-and-editing.md
 b771e77a312cac5ddfd45aeda70aeb6a  doc/eng-us/guides/contributing-to-expcomponents.md
 88a479f21678467c1dcda9c05032d0b3  doc/eng-us/guides/cronjobs.md
@@ -16830,7 +16830,7 @@ fa9c3a0063330326492d2e26107df05b  doc/eng-us/standards/security.md
 965ab8e3c5a29dc3c29e89f7f5a9c31c  doc/eng-us/standards/source-control-and-releases.md
 d36f429bf540bec4d0f02b1a03c8e737  doc/eng-us/standards/testing-and-ci.md
 da415c78bc129f763956051975d39df0  doc/eng-us/standards/web-platform.md
-5f7e579a1a0e075415dc4a17f3d7f9bb  doc/eng-us/translation-waves.md
+f2231050b529d87a5ea339ebae051560  doc/eng-us/translation-waves.md
 b5d6163edf1cbc5156a229c0c81b18a6  doc/ger-de/.dirnames.json
 c7ae3e71cdde7c033d2304017ac19e05  doc/ger-de/.examples/descriptions/01-command-accesscheck.json
 f77e4834fb4986fb36525405afcd34c1  doc/ger-de/.examples/descriptions/02-command-explogs-file.json
@@ -16903,7 +16903,7 @@ d26062d37bb4daac56d6bda8d7a3b115  doc/ger-de/.examples/descriptions/58-docs-catc
 5a1e55e795b3d00fcc34a52a2b514e3c  doc/ger-de/.examples/descriptions/59-writer-reported-fixes-2026-12-20.json
 565ac43117ec1856c4c835f56bcbc994  doc/ger-de/.examples/descriptions/60-week-catchup-2026-12-21.json
 6cca7c493bd5e57d4d39130bafbed1cc  doc/ger-de/.examples/descriptions/62-language-leftovers-2026-12-28.json
-bd283413e8c7b55bb8cd4e8ae9ee7d1d  doc/ger-de/.examples/descriptions/63-language-extra-2026-12-28.json
+1e027b5d38ef92853792eb915bb94677  doc/ger-de/.examples/descriptions/63-language-extra-2026-12-28.json
 91228801a735cee76a501524af253f71  doc/ger-de/.examples/descriptions/datatypes.json
 d3954e5ea37de996d35592e5aed03999  doc/ger-de/.examples/descriptions/workflow-events.json
 84ecf8b47bf44a9a3d53d86b719e8e1b  doc/ger-de/.examples/strings.json
@@ -17019,7 +17019,7 @@ a112654cf252d9f6aeadced5e29898ce  doc/ger-de/anleitungen/haproxy/topologien.md
 79aac653572eeb930b4393d072ec1e84  doc/ger-de/anleitungen/ihre-geraete-und-sitzungen.md
 885d3b7c7bc4fd22e0233531eea6d8eb  doc/ger-de/anleitungen/inhalte-aus-php-schreiben.md
 4d38533637ba2e7df8f317c5a2a6bedf  doc/ger-de/anleitungen/inhaltsmodell-und-bearbeitung.md
-8e64c534ce5605acd046177ed1255d55  doc/ger-de/anleitungen/inhaltssprachen.md
+174f3ad69acafea3486c58b2147b0a91  doc/ger-de/anleitungen/inhaltssprachen.md
 4655d8bbfbafc40c91f5844c20a95036  doc/ger-de/anleitungen/inhaltsverlauf.md
 f20f292d44b8cea7e9a3e921f376e99c  doc/ger-de/anleitungen/klassengruppen.md
 cdb807c8a883bb76e36aac6edc139c2e  doc/ger-de/anleitungen/klassische-menueeinstellungen.md
@@ -17374,7 +17374,7 @@ cfae99e30e49125b83c0ec01171d96a8  doc/ger-de/beispiele/befehle/exphelpcontent.md
 58988a3fdec2f3125b5d8701b0d29f1c  doc/ger-de/beispiele/befehle/exphelpexamples.md
 539d3d0efcb2cf54588a4b8a3f7158c9  doc/ger-de/beispiele/befehle/expimagealias.md
 36d97ce38aca589eecb76b79475f9718  doc/ger-de/beispiele/befehle/expimagealiasdrain.md
-329096bba8b2ca0d6aff1b71756b64b2  doc/ger-de/beispiele/befehle/explanguageextra.md
+8b60a8ac6c93b3ea1604a19df571e4f7  doc/ger-de/beispiele/befehle/explanguageextra.md
 3145f9383fcb967a92cdebedba135ca9  doc/ger-de/beispiele/befehle/explanguagepurgeleftovers.md
 19b04a6a050b7069674ce875bf8fb10c  doc/ger-de/beispiele/befehle/explogs.md
 2c996e08cf01a6dfd2d140fb2755efe9  doc/ger-de/beispiele/befehle/exploremipsumfill.md
@@ -28495,7 +28495,7 @@ c14434c498b33fd33143ddec39a92283  doc/ger-de/standards/sicherheit.md
 2e72d88a464eb72944b7cc94d0cc2b17  doc/ger-de/standards/tests-und-ci.md
 f1b4a7cf645fcdcd0e1f0c602ecdd3b5  doc/ger-de/standards/versionsverwaltung-und-releases.md
 e7ccb3978c61a327f7b4476323ef77ac  doc/ger-de/standards/webplattform.md
-62306b13e079b09ea05e4eb9878b7bbc  doc/ger-de/uebersetzungswellen.md
+42708d0a5ea98291d17426f8c8dfed62  doc/ger-de/uebersetzungswellen.md
 76f008d3210ea04134eb2cdd97114e19  doc/ger-de/wettbewerb/README.md
 8d3cd5e943f1c380226f1da2ccc1808f  doc/ger-de/wettbewerb/andere-sprachen.md
 2305f3b9ca92652ba7583ceae2a4ec7d  doc/ger-de/wettbewerb/php-cms-und-frameworks.md
@@ -30511,7 +30511,7 @@ c04f469f0b649830344878219a4d50c3  kernel/classes/experrorheaderlist.php
 26501838aa1e2dd80752f70c8bc141d9  kernel/classes/expextralanguage.php
 0081d5b020e68af97c187b67493c4e37  kernel/classes/expextralanguagefilter.php
 233c63ab919810c78f290a6e41e6b5ec  kernel/classes/expextralanguagestate.php
-47b5e734d70f256b14bf82b82ed3a10c  kernel/classes/expextralanguageswitch.php
+f48f7f38eaef5c474930bc37ec5f87e4  kernel/classes/expextralanguageswitch.php
 1c76844689180c6e49b6ba078294db41  kernel/classes/expextralanguageurlalias.php
 a2d4f543d71835e31be979efad0ba6b8  kernel/classes/expimageuploadvalidator.php
 64d640a63b25eac5a16a8446f2c2a332  kernel/classes/expinstallationdetailsoutputfilter.php
@@ -31724,7 +31724,7 @@ ccfd9d3cd0b77e226b9e70cb0c34d67c  kernel/private/classes/commands/exphelp.php
 bfd204559aec1334fd01730cd2635868  kernel/private/classes/commands/exphelpexamples.php
 d1d5eca7331a0bf0da7f5001db9dd580  kernel/private/classes/commands/expimagealias.php
 c0d9741c62891173e6e5856d4b78e290  kernel/private/classes/commands/expimagealiasdrain.php
-af5ce249a85bfca647e5b72b4be82ed6  kernel/private/classes/commands/explanguageextra.php
+9687f923fe1b4afaae9df2047ccf6811  kernel/private/classes/commands/explanguageextra.php
 e5a6c48e9893b63de4b5606552b018e2  kernel/private/classes/commands/explanguagepurgeleftovers.php
 ba15ff5fa0dabac75a0baa8335ddd84e  kernel/private/classes/commands/explogs.php
 2d4a24ad0941888c44e8f18352af54c3  kernel/private/classes/commands/exploremipsumfill.php
@@ -32231,7 +32231,7 @@ b3bdcdc24bb02063bdaa0029435ade1c  kernel/private/classes/views/setup/cachetoolba
 00e81dd6654ca58068a8749a822ad504  kernel/private/classes/views/setup/extensions.php
 508f3b67693fe326ad283ce37440dfc2  kernel/private/classes/views/setup/ezsetup.php
 ae11e7010436d30804244b58f892c156  kernel/private/classes/views/setup/handlerextension.php
-05210e21cc4f0ea80dc4b70bbbe2acb6  kernel/private/classes/views/setup/info.php
+2c211fe60a72669da062f939c2b0a3b7  kernel/private/classes/views/setup/info.php
 a176bb2192ed91b15c9620ab19dc59b8  kernel/private/classes/views/setup/kerneloverride.php
 a6f073316218a9374b38119f3c9db570  kernel/private/classes/views/setup/languages.php
 f7105672fc2f37d05e44bb8d48832dbf  kernel/private/classes/views/setup/logs.php
@@ -35647,7 +35647,7 @@ a779a6b92dc65ba6edec4a53ba204dbb  tests/tests/kernel/classes/contentmodel/expCon
 ec3e1d85305f71e738fb8bbdbaf2623a  tests/tests/kernel/classes/contentmodel/expContentLanguagePlacesTest.php
 eb2c636e280d79b5d62f0e8d7921dddd  tests/tests/kernel/classes/contentmodel/expContentModelLiveTestCase.php
 eff3902a9073ebc644adcd2c645bb641  tests/tests/kernel/classes/contentmodel/expContentStatementCountTest.php
-59eb18d57572757c19cf5bef77eb561f  tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
+7379755b5ceed9173189892d598c0431  tests/tests/kernel/classes/contentmodel/expExtraLanguageContentTest.php
 5e68de039a57bf7790edef480e7ccc76  tests/tests/kernel/classes/contentmodel/expExtraLanguageTest.php
 372a2eb65f2010567dbbf38e50747490  tests/tests/kernel/classes/contentmodel/expWorkflowEventLanguagesTest.php
 6ba680976350a64ba0a28e6d735dbc03  tests/tests/kernel/classes/contentmodel/fixtures/language_test_database.php
@@ -36415,6 +36415,7 @@ c9294c6716c91f230e67d754a097e6d2  tests/tests/kernel/classes/setup/MaintenanceRu
 76fc04e999530d7662097e7461250bf4  tests/tests/kernel/classes/setup/RegistrationAndDryRunTest.php
 0b5560bf9e64e63016f6c8b75ff2d447  tests/tests/kernel/classes/setup/SessionPageTest.php
 cf8be805ae4c110abc4bbd547249a7e8  tests/tests/kernel/classes/setup/SetupContentFallbackLanguagesTest.php
+f8ee3a9b9141471f7654a1b8f1af8bd6  tests/tests/kernel/classes/setup/SetupInfoAutoloadFunctionsTest.php
 0979e13775bbcb1e77420214572c0a44  tests/tests/kernel/classes/setup/SetupInfoMaskTest.php
 6285dfb1a4e333bdb879c9e0f8dc3b17  tests/tests/kernel/classes/setup/SetupPackageDownloadTest.php
 866007765df415bc0fa1c5ba884b19d5  tests/tests/kernel/classes/setup/SetupPhpVersionTest.php
