@@ -885,28 +885,31 @@ class expPackageJson
         if ( self::directoryFormat( $dir ) === $to )
             return array( 'ok' => true, 'from' => $to, 'to' => $to, 'documents' => 0, 'files' => 0, 'errors' => array() );
         $work = self::workDirectory( 'in-place' );
+        $old = $new = false;
         try
         {
             $report = self::convertDirectory( $dir, $work . '/out', $to );
             if ( !$report['ok'] )
                 return $report;
-            $old = $dir . '.converting-' . bin2hex( random_bytes( 4 ) );
-            if ( !@rename( $dir, $old ) )
+            $id = bin2hex( random_bytes( 4 ) );
+            $old = $dir . '.converting-' . $id;
+            $new = $dir . '.converted-' . $id;
+            // the work directory may be on another file system: the converted copy is complete next to the package
+            // before the package is touched, so two renames in one directory are all that is left
+            if ( !static::moveDirectory( $work . '/out', $new ) && !self::copyDirectory( $work . '/out', $new ) )
+            {
+                $report['ok'] = false;
+                $report['errors'][] = 'could not write the converted package next to ' . $dir;
+                return $report;
+            }
+            if ( !static::moveDirectory( $dir, $old ) )
             {
                 $report['ok'] = false;
                 $report['errors'][] = 'could not move ' . $dir . ' aside';
                 return $report;
             }
-            if ( !@rename( $work . '/out', $dir ) )
+            if ( !static::moveDirectory( $new, $dir ) )
             {
-                eZDir::copy( $work . '/out', dirname( $dir ), false, true );
-                @rename( dirname( $dir ) . '/out', $dir );
-            }
-            if ( !is_file( $dir . '/' . ( $to === 'json' ? self::DEFINITION_JSON : self::DEFINITION_XML ) ) )
-            {
-                // the converted copy did not arrive: the package stays as it was
-                eZDir::recursiveDelete( $dir );
-                @rename( $old, $dir );
                 $report['ok'] = false;
                 $report['errors'][] = 'could not put the converted package in place';
                 return $report;
@@ -916,8 +919,49 @@ class expPackageJson
         }
         finally
         {
+            // whatever went wrong: the package has its own name again, and no half copy stays next to it
+            if ( $old !== false && !file_exists( $dir ) && is_dir( $old ) )
+                @rename( $old, $dir );
+            if ( $new !== false && is_dir( $new ) )
+                eZDir::recursiveDelete( $new );
             eZDir::recursiveDelete( $work );
         }
+    }
+
+    /**
+     * Renames a directory; false when that is not possible, as between two file systems.
+     *
+     * @param string $from
+     * @param string $to
+     * @return bool
+     */
+    protected static function moveDirectory( $from, $to )
+    {
+        return @rename( $from, $to );
+    }
+
+    /**
+     * Copies the content of the directory $from into the new directory $to.
+     *
+     * @param string $from
+     * @param string $to
+     * @return bool whether every file arrived with its whole content
+     */
+    private static function copyDirectory( $from, $to )
+    {
+        if ( !eZDir::mkdir( $to, false, true ) )
+            return false;
+        // hidden files too: the rename takes them as well
+        $items = eZDir::copy( $from, $to, false, true, true );
+        if ( !is_array( $items ) )
+            return false;
+        foreach ( $items as $item )
+        {
+            if ( is_dir( "$from/$item" ) ? !is_dir( "$to/$item" )
+                 : ( !is_file( "$to/$item" ) || hash_file( 'sha256', "$from/$item" ) !== hash_file( 'sha256', "$to/$item" ) ) )
+                return false;
+        }
+        return true;
     }
 
     // ---------------------------------------------------------------------------------------------------------

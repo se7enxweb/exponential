@@ -1156,8 +1156,10 @@ class eZPackage
         // 6.0.15 an exported package lost them.
         foreach ( self::extraTopLevelEntries( $path, $directoryList ) as $entry )
         {
+            // a variable of its own: eZDir::copy() changes it to the directory it made
+            $destDir = $tempPath;
             if ( is_dir( $path . '/' . $entry ) )
-                eZDir::copy( $path . '/' . $entry, $tempPath );
+                eZDir::copy( $path . '/' . $entry, $destDir );
             else
                 copy( $path . '/' . $entry, $tempPath . '/' . $entry );
         }
