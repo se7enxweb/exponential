@@ -1,0 +1,120 @@
+name: Exit of PHP on Windows, survey
+# Not for a merge: repeats the encryption step and prints the stack of a PHP that crashes at its end.
+on:
+  push:
+    branches: [ 'ci-check/windows-exit' ]
+permissions:
+  contents: read
+env:
+  # Installs and upgrades in CI are our own test runs: their reports to install.exponential.earth
+  # are counted as internal, never in the public figures.
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
+  COMPOSER_ROOT_VERSION: dev-main
+  CI_COMPOSER_FILE: composer.ci-windows.json
+  COMPOSER_NO_INTERACTION: '1'
+
+jobs:
+  survey:
+    name: Survey (${{ matrix.os }}, PHP ${{ matrix.php }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ windows-2022, windows-2025 ]
+        php: [ '8.1', '8.5' ]
+    steps:
+      - name: Git settings
+        run: |
+          git config --global core.autocrlf false
+          git config --global core.longpaths true
+
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      # The opcode cache as in phpunit.yml, with the JIT off: setup-php turns the JIT on along with
+      # opcache.enable_cli, and on PHP 8.1 for Windows the JIT built wrong strings in LIKE pattern and template code.
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, libxml, mbstring, pcre, json, iconv, reflection, session, spl, simplexml, gd, intl, xsl, fileinfo, exif, curl, openssl, sockets, pdo_sqlite, sqlite3, zip, opcache, sodium
+          ini-values: memory_limit=1G, opcache.enable_cli=1, opcache.validate_timestamps=1, opcache.revalidate_freq=0, opcache.memory_consumption=256, opcache.interned_strings_buffer=32, opcache.max_accelerated_files=40000, opcache.jit=disable, opcache.jit_buffer_size=0
+          coverage: none
+          tools: composer:v2
+
+      - name: Install dependencies
+        shell: bash
+        run: |
+          cp composer.json "${CI_COMPOSER_FILE}"
+          # Velocity's Linux-only extensions (pcntl, posix) and the MongoDB driver do not exist here; PHPUnit is the
+          # newest the PHP of the leg takes (10.5 on 8.1)
+          for attempt in 1 2 3; do
+            COMPOSER="${CI_COMPOSER_FILE}" composer update --with-all-dependencies --prefer-dist --no-progress --no-interaction --ignore-platform-req='ext-*' && break
+            [ "$attempt" = 3 ] && exit 1
+            echo "::warning::composer update failed (attempt $attempt of 3)"
+            sleep $((attempt * 15))
+          done
+          test -f vendor/bin/phpunit
+
+      - name: Generate autoloads
+        shell: bash
+        run: php bin/php/ezpgenerateautoloads.php -s -e
+
+      - name: Encryption tools (GnuPG, age)
+        if: ${{ !cancelled() }}
+        shell: bash
+        timeout-minutes: 5
+        run: |
+          fetch() {
+            curl -sSfL --retry 3 --retry-all-errors --max-time 60 -o "$RUNNER_TEMP/$2" "$3"
+            (cd "$RUNNER_TEMP" && echo "$1  $2" | sha256sum -c - && 7z x -y -otools-"${2%%.*}" "$2" > /dev/null)
+          }
+          fetch 2924fd01ae92803a8bea9a0ee5ea3b04b92bf099666e8f40de326515872cdc04 gnupg.exe https://gnupg.org/ftp/gcrypt/binary/gnupg-w32-2.5.25_20261209.exe
+          fetch 127128b0b996b289f83515cf623665c720260cbfbb3546fbf5954e5f50b7b45f age.zip https://github.com/FiloSottile/age/releases/download/v1.4.0/age-v1.4.0-windows-amd64.zip
+          { cygpath -w "$RUNNER_TEMP/tools-gnupg/bin"; cygpath -w "$RUNNER_TEMP/tools-age/age"; } >> "$GITHUB_PATH"
+
+      - name: Repeat the encryption tests
+        shell: pwsh
+        env:
+          CI: '1'
+          EXP_TEST_ENCRYPTION_TOOLS: '1'
+        run: |
+          $ErrorActionPreference = 'Continue'
+          $PSNativeCommandUseErrorActionPreference = $false
+          $env:PATH = "C:\Windows\System32\OpenSSH;$env:PATH"
+          $dumps = "$env:RUNNER_TEMP\dumps"; $symbols = "$env:RUNNER_TEMP\symbols"
+          New-Item -ItemType Directory -Force $dumps, $symbols | Out-Null
+          $key = 'HKLM:\SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\php.exe'
+          New-Item -Path $key -Force | Out-Null
+          New-ItemProperty $key DumpFolder -Value $dumps -PropertyType ExpandString -Force | Out-Null
+          New-ItemProperty $key DumpType -Value 1 -PropertyType DWord -Force | Out-Null
+          $version = php -n -r 'echo PHP_VERSION;'
+          $kind = php -n -r 'echo PHP_ZTS ? "ts" : "nts";'
+          $vs = if ($version -like '8.1.*') { 'vs16' } else { 'vs17' }
+          $thread = if ($kind -eq 'nts') { '-nts' } else { '' }
+          $zip = "php-debug-pack-$version$thread-Win32-$vs-x64.zip"
+          foreach ($folder in 'releases', 'releases/archives') {
+            curl.exe -sSfL --retry 3 -o "$symbols\pack.zip" "https://windows.php.net/downloads/$folder/$zip"
+            if ($LASTEXITCODE -eq 0) { break }
+          }
+          7z x -y "-o$symbols" "$symbols\pack.zip" | Out-Null
+          $cdb = 'C:\Program Files (x86)\Windows Kits\10\Debuggers\x64\cdb.exe'
+          Write-Host "PHP $version $kind, symbols: $((Get-ChildItem $symbols -Recurse -Filter *.pdb).Count), cdb: $(Test-Path $cdb)"
+          $start = Get-Date; $crashes = 0
+          for ($i = 1; $i -le 25 -and $crashes -lt 3 -and ((Get-Date) - $start).TotalMinutes -lt 25; $i++) {
+            $log = "$env:RUNNER_TEMP\run-$i.txt"
+            php vendor/bin/phpunit --group encryption --log-events-text "$env:RUNNER_TEMP\events-$i.txt" > $log 2>&1
+            $code = $LASTEXITCODE
+            Write-Host ("run {0}: {1} (0x{1:X8}) {2}" -f $i, $code, (Select-String -Path $log -Pattern 'Tests:' | Select-Object -Last 1).Line)
+            if ($code -ne 0) { $crashes++; Start-Sleep 5 }
+          }
+          Write-Host "crashes: $crashes in $($i - 1) runs"
+          Get-WinEvent -FilterHashtable @{ LogName = 'Application'; ProviderName = 'Application Error' } -MaxEvents 6 -ErrorAction SilentlyContinue |
+            Where-Object { $_.Message -match 'php' } | ForEach-Object { Write-Host $_.Message }
+          foreach ($dump in Get-ChildItem $dumps -Filter *.dmp) {
+            Write-Host "=== $($dump.Name) $($dump.Length)"
+            & $cdb -z $dump.FullName -y "$symbols;srv*$symbols\ms*https://msdl.microsoft.com/download/symbols" -c '.lines; .ecxr; k 50; ~*k 30; q' 2>&1 |
+              Select-Object -Last 160 | ForEach-Object { Write-Host $_ }
+          }
+          exit 0
