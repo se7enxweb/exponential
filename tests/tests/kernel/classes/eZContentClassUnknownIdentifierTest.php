@@ -21,6 +21,9 @@ class eZContentClassUnknownIdentifierTest extends PHPUnit\Framework\TestCase
     /** @var int|null when the lists expired before the test */
     private $savedExpiry = null;
 
+    /** @var int how many requests the tests of this class have had */
+    private static $requests = 0;
+
     /** @var string */
     private $file = '';
 
@@ -55,10 +58,10 @@ class eZContentClassUnknownIdentifierTest extends PHPUnit\Framework\TestCase
         $this->db->query( 'CREATE TABLE ezcontentclass ( id INTEGER, version INTEGER, identifier TEXT )' );
         $this->db->query( 'CREATE TABLE ezcontentclass_attribute ( id INTEGER, version INTEGER, contentclass_id INTEGER, identifier TEXT )' );
         $this->addClass( 1, 'folder', 4, 'name' );
-        $this->request( 1 );
+        $this->request();
         $this->assertSame( 1, (int)eZContentClass::classIDByIdentifier( 'folder' ) );
         $this->assertSame( 4, (int)eZContentClassAttribute::classAttributeIDByIdentifier( 'folder/name' ) );
-        $this->request( 2 );
+        $this->request();
     }
 
     protected function tearDown(): void
@@ -106,10 +109,13 @@ class eZContentClassUnknownIdentifierTest extends PHPUnit\Framework\TestCase
         }
     }
 
-    /** The next request: the lists come from their cache files again */
-    private function request( $number )
+    /**
+     * The next request: the lists come from their cache files again. Its time was not used before in this process,
+     * as the classes remember the request in which they read a list once more, over the end of a test too.
+     */
+    private function request()
     {
-        $_SERVER['REQUEST_TIME_FLOAT'] = 1000.5 + $number;
+        $_SERVER['REQUEST_TIME_FLOAT'] = 1000.5 + ( ++self::$requests );
         $this->forget();
         $this->db->reads = 0;
     }
@@ -122,7 +128,7 @@ class eZContentClassUnknownIdentifierTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'headline', eZContentClassAttribute::classAttributeIdentifierByID( 5 ) );
         $this->assertSame( 2, $this->db->reads, 'each list is read once' );
 
-        $this->request( 3 );
+        $this->request();
         $this->assertSame( 'proof_item', eZContentClass::classIdentifierByID( 2 ) );
         $this->assertSame( 5, (int)eZContentClassAttribute::classAttributeIDByIdentifier( 'proof_item/headline' ) );
         $this->assertSame( 0, $this->db->reads, 'the cache files hold the new class' );
@@ -145,7 +151,7 @@ class eZContentClassUnknownIdentifierTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 1, $this->db->reads );
         $this->assertSame( 1, (int)eZContentClass::classIDByIdentifier( 'folder' ) );
 
-        $this->request( 3 );
+        $this->request();
         $this->assertFalse( eZContentClass::classIDByIdentifier( 'wrong' ) );
         $this->assertSame( 1, $this->db->reads, 'the next request may look once more' );
     }
@@ -190,7 +196,7 @@ class eZContentClassUnknownIdentifierTest extends PHPUnit\Framework\TestCase
         foreach ( $files as $path => $content )
             $this->assertSame( $content, file_get_contents( $path ), 'the cache file stays as it was' );
 
-        $this->request( 3 );
+        $this->request();
         $this->assertSame( 'folder', eZContentClass::classIdentifierByID( 1 ) );
         $this->assertSame( 4, (int)eZContentClassAttribute::classAttributeIDByIdentifier( 'folder/name' ) );
         $this->assertSame( 0, $this->db->reads );
