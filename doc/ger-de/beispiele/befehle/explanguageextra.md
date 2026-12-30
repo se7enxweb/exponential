@@ -40,7 +40,6 @@ disable is refused while there is a language without a place.
 ./console exp:language:extra --files
 ./console exp:language:extra enable
 ./console exp:language:extra enable --confirm-other-software
-./console exp:language:extra enable --platform-cache-cleared
 ./console exp:language:extra disable
 ```
 
@@ -50,7 +49,7 @@ disable is refused while there is a language without a place.
 |---|---|---|
 | `--files` |  | Jede Datei nennen, die die 62 Plätze selbst liest, nicht nur ihre Zahl |
 | `--confirm-other-software` |  | Mit enable, zweiter Lauf: Keine andere Software schreibt in diese Datenbank, oder es ist eine Version, die Sprachen über die 62. hinaus kennt oder das Speichern verweigert, und ihr Cache wurde nach dem ersten Lauf geleert |
-| `--platform-cache-cleared` |  | Mit enable, zweiter Lauf, genügt, wenn die Datenbank eine Platform nennt: Ihr Cache wurde nach dem ersten Lauf geleert |
+| `--platform-cache-cleared` |  | Wird für ältere Skripte angenommen, genügt allein nicht: Der zweite Lauf braucht immer --confirm-other-software |
 
 Aus den Optionsdefinitionen im Code gelesen (`startup()`, `getOptions()`, `options()` oder `ezcConsoleOption`). Jedes Skript nimmt außerdem die Standardoptionen des Skript-Frameworks (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

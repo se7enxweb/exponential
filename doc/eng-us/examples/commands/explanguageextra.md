@@ -38,7 +38,6 @@ disable is refused while there is a language without a place.
 ./console exp:language:extra --files
 ./console exp:language:extra enable
 ./console exp:language:extra enable --confirm-other-software
-./console exp:language:extra enable --platform-cache-cleared
 ./console exp:language:extra disable
 ```
 
@@ -48,7 +47,7 @@ disable is refused while there is a language without a place.
 |---|---|---|
 | `--files` |  | Name each file that reads the 62 places itself, not only how many there are |
 | `--confirm-other-software` |  | With enable, second run: no other software writes to this database, or it is a version that knows languages beyond the 62nd or refuses to save, and its cache was cleared after the first run |
-| `--platform-cache-cleared` |  | With enable, second run, enough where the database names a Platform: its cache was cleared after the first run |
+| `--platform-cache-cleared` |  | Accepted for older scripts, not enough on its own: the second run always needs --confirm-other-software |
 
 Read from the option definitions in the code (`startup()`, `getOptions()`, `options()` or `ezcConsoleOption`). Every script also takes the standard options of the script framework (`--help`, `--siteaccess`, `--debug`, `--quiet`, `--allow-root-user` ...).
 

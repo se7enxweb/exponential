@@ -12,7 +12,7 @@
         "de": "Mit enable, zweiter Lauf: Keine andere Software schreibt in diese Datenbank, oder es ist eine Version, die Sprachen über die 62. hinaus kennt oder das Speichern verweigert, und ihr Cache wurde nach dem ersten Lauf geleert"
     },
     "command:explanguageextra --platform-cache-cleared": {
-        "en": "With enable, second run, enough where the database names a Platform: its cache was cleared after the first run",
-        "de": "Mit enable, zweiter Lauf, genügt, wenn die Datenbank eine Platform nennt: Ihr Cache wurde nach dem ersten Lauf geleert"
+        "en": "Accepted for older scripts, not enough on its own: the second run always needs --confirm-other-software",
+        "de": "Wird für ältere Skripte angenommen, genügt allein nicht: Der zweite Lauf braucht immer --confirm-other-software"
     }
 }
