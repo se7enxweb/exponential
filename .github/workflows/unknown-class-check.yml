@@ -1,0 +1,31 @@
+name: Class lists with and without the change
+on:
+  push:
+    branches: [ unknown-class-identifiers-check ]
+permissions:
+  contents: read
+env:
+  COMPOSER_ROOT_VERSION: dev-main
+  EXP_TELEMETRY_CHANNEL_INTERNAL: "1"
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 3 }
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: dom, libxml, mbstring, json, iconv, session, spl, simplexml, gd, mongodb, mysqli, pdo_mysql, pdo_sqlite, sqlite3, zip
+          coverage: none
+          tools: composer:v2
+      - run: composer update --prefer-dist --no-progress --no-interaction --ignore-platform-req=ext-mongodb && php bin/php/ezpgenerateautoloads.php -s -e
+      - name: With the change
+        run: vendor/bin/phpunit --testdox tests/tests/kernel/classes/eZContentClassUnknownIdentifierTest.php
+      - name: Without the change the tests must fail
+        run: |
+          git show HEAD~2:kernel/classes/ezcontentclass.php > kernel/classes/ezcontentclass.php
+          git show HEAD~2:kernel/classes/ezcontentclassattribute.php > kernel/classes/ezcontentclassattribute.php
+          git diff --stat
+          if vendor/bin/phpunit --testdox tests/tests/kernel/classes/eZContentClassUnknownIdentifierTest.php; then echo "::error::green without the change"; exit 1; fi
