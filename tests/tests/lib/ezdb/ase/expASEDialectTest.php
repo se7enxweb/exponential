@@ -106,6 +106,7 @@ class expASEDialectTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( 'CharSet=utf8', expASEDialect::odbcDSN( array( 'host' => 'h' ), 'Adaptive Server Enterprise' ) );
         $this->assertStringContainsString( 'set quoted_identifier on', expASEDialect::sessionSetup() );
         $this->assertStringContainsString( 'set lock wait 2', expASEDialect::sessionSetup( 1500 ) );
+        $this->assertSame( expASEDialect::sessionSetup( 1500 ), expASEDialect::sessionSetup( 1500, 'exp' ) );
         $this->expectException( expDBUnsupportedException::class );
         expASEDialect::groupConcat( 'name' );
     }

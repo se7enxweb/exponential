@@ -709,9 +709,11 @@ class expASEDialect extends expSQLServerDialect
      * a text column in a result, standard NULL comparisons, and no error for a string cut to its column's length
      * (MySQL's behaviour).
      *
+     * @param int $lockTimeoutMs milliseconds to wait for a lock, -1 to wait without a limit
+     * @param string $database not used: dblibDSN() and odbcDSN() name the database, and nothing changes it before this
      * @return string
      */
-    public static function sessionSetup( $lockTimeoutMs = -1 )
+    public static function sessionSetup( $lockTimeoutMs = -1, $database = '' )
     {
         $sql = 'set quoted_identifier on set chained off set textsize 2147483647 set ansinull on set string_rtruncation off';
         if ( (int)$lockTimeoutMs >= 0 )
