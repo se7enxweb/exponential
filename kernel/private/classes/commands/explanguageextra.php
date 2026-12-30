@@ -34,7 +34,6 @@ class Explanguageextra extends \Exponential\Runnable\Command
                              "./console exp:language:extra --files\n" .
                              "./console exp:language:extra enable\n" .
                              "./console exp:language:extra enable --confirm-other-software\n" .
-                             "./console exp:language:extra enable --platform-cache-cleared\n" .
                              "./console exp:language:extra disable",
             'use-session' => false,
             'use-modules' => true,
@@ -43,7 +42,7 @@ class Explanguageextra extends \Exponential\Runnable\Command
         $options = $this->startup( '[files][confirm-other-software][platform-cache-cleared]', '[action]', array(
             'files' => 'Name each file that reads the 62 places itself, not only how many there are',
             'confirm-other-software' => 'With enable, second run: no other software writes to this database, or it is a version that knows languages beyond the 62nd or refuses to save, and its cache was cleared after the first run',
-            'platform-cache-cleared' => 'With enable, second run, enough where the database names a Platform: its cache was cleared after the first run',
+            'platform-cache-cleared' => 'Accepted for older scripts, not enough on its own: the second run always needs --confirm-other-software',
         ) );
         $action = isset( $options['arguments'][0] ) ? (string)$options['arguments'][0] : 'status';
         if ( count( $options['arguments'] ) > 1 || !in_array( $action, array( 'status', 'enable', 'disable' ), true ) )
@@ -60,7 +59,7 @@ class Explanguageextra extends \Exponential\Runnable\Command
             $files = $action === 'status' ? \expExtraLanguageSwitch::filesReadingMasks( \expExtraLanguageSwitch::directories() ) : array();
             $lines = self::lines( \expExtraLanguageState::read(), $action === 'status' ? \expExtraLanguageSwitch::obstacles() : array(),
                                   count( \expExtraLanguage::fetchAll() ), $files, !empty( $options['files'] ), \expExtraLanguageSwitch::secondsLeft(),
-                                  \expExtraLanguageSwitch::platformRelease() !== '' );
+                                  \expExtraLanguageSwitch::platformRelease() !== '', \expExtraLanguageSwitch::registeredPlatform() );
         }
         catch ( \RuntimeException $e )
         {
@@ -82,9 +81,10 @@ class Explanguageextra extends \Exponential\Runnable\Command
      * @param bool $named whether each file is named
      * @param int $left seconds until the second run
      * @param bool $platform whether a Platform is noted in the database
+     * @param string $registered line and version of the Platform that says it knows these languages, '' without one
      * @return string[]
      */
-    public static function lines( $state, array $obstacles, $count, array $files, $named, $left = 0, $platform = false )
+    public static function lines( $state, array $obstacles, $count, array $files, $named, $left = 0, $platform = false, $registered = '' )
     {
         $lines = array();
         if ( $state === \expExtraLanguageState::ENABLED )
@@ -96,6 +96,8 @@ class Explanguageextra extends \Exponential\Runnable\Command
             $lines[] = ( $left > 0 ? sprintf( 'Then, in %d:%02d minutes, run: ', intdiv( $left, 60 ), $left % 60 ) : 'Then run: ' )
                      . './console exp:language:extra enable --confirm-other-software';
             $lines[] = 'With this option you confirm: no other software writes to this database, or it is a version that knows languages beyond the 62nd or refuses to save; and its cache has been cleared.';
+            if ( $registered !== '' )
+                $lines[] = "The Platform $registered says that it knows these languages. Another Platform on this database would not be noticed: check that there is none.";
             $lines[] = 'Which versions these are: doc/eng-us/guides/content-languages.md, section 13';
         }
         else
