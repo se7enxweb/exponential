@@ -25,7 +25,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `cleanuprss`.
 php runcronjobs.php cleanuprss
 ./console exp:runcronjobs cleanuprss
 # run only this script
-php runcronjobs.php cleanuprss
+php runcronjobs.php --script=cleanuprss.php
 ```
 
 Add it to a part in an override:

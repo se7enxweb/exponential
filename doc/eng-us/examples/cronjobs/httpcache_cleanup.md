@@ -25,7 +25,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `cache_cleanup`.
 php runcronjobs.php cache_cleanup
 ./console exp:runcronjobs cache_cleanup
 # run only this script
-php runcronjobs.php httpcache_cleanup
+php runcronjobs.php --script=httpcache_cleanup.php
 ```
 
 Add it to a part in an override:

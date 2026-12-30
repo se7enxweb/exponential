@@ -28,7 +28,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `frequent`,
 php runcronjobs.php frequent
 ./console exp:runcronjobs frequent
 # nur dieses Skript ausführen
-php runcronjobs.php audit
+php runcronjobs.php --script=audit.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

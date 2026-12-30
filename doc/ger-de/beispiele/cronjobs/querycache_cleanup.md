@@ -29,7 +29,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `cache_clea
 php runcronjobs.php cache_cleanup
 ./console exp:runcronjobs cache_cleanup
 # nur dieses Skript ausführen
-php runcronjobs.php querycache_cleanup
+php runcronjobs.php --script=querycache_cleanup.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

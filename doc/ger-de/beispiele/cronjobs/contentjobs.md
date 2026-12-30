@@ -35,7 +35,7 @@ In der ausgelieferten `settings/cronjob.ini` gehört er zu: dem Teil `frequent`,
 php runcronjobs.php frequent
 ./console exp:runcronjobs frequent
 # nur dieses Skript ausführen
-php runcronjobs.php contentjobs
+php runcronjobs.php --script=contentjobs.php
 ```
 
 In einem Override zu einem Teil hinzufügen:

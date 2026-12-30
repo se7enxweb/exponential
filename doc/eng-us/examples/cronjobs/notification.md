@@ -25,7 +25,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `frequent`, the pa
 php runcronjobs.php frequent
 ./console exp:runcronjobs frequent
 # run only this script
-php runcronjobs.php notification
+php runcronjobs.php --script=notification.php
 ```
 
 Add it to a part in an override:

@@ -28,7 +28,7 @@ In the shipped `settings/cronjob.ini` it belongs to: the part `frequent`.
 php runcronjobs.php frequent
 ./console exp:runcronjobs frequent
 # run only this script
-php runcronjobs.php imagealiasbacklog
+php runcronjobs.php --script=imagealiasbacklog.php
 ```
 
 Add it to a part in an override:

@@ -8,7 +8,7 @@ can act on. It is part of running Exponential serverless (Redmine #16915).
 ## A single run
 
 ```bash
-php runcronjobs.php indexcontent --time-budget=840
+php runcronjobs.php --script=indexcontent.php --time-budget=840
 ```
 
 - **Shared lock:** the part takes a lock in the database table `exp_cron_lock` (made on first use), one row per
