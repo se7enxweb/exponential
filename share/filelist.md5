@@ -31,7 +31,7 @@ e8b84d423e6abf61319f85fe9d99485e  .github/workflows/mysqlwire-engines.yml
 54144eb789d36727519945a23001b3e0  .github/workflows/phpunit.yml
 06fa6260c3052afe616e024d2885d821  .github/workflows/quality.yml
 b1661dde33431f1db0841cd01357015b  .github/workflows/serverless-deploy.yml
-6a4730ff549cec2599d62991b7a6fc6f  .github/workflows/windows.yml
+85d441652d146cf10b2ac9c2e585e23f  .github/workflows/windows.yml
 47bd499ea5269e12493b7652c76294f9  .gitignore
 4db35d283c2a2c24de558df020117876  .htaccess_root
 137f68392b346564004e9072c5ac3d7e  .htaccess_root_static
@@ -5053,7 +5053,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-731c3c9dd61a14515b902b8b51034c07  doc/changelogs/6.0/6.0.15.md
+689e11a62d8d8c706beee310b392b6c3  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30544,7 +30544,7 @@ d5dd86cc6899a8b2611d7c94eda7cf41  kernel/classes/expordersiteaccessbackfill.php
 554b0768cbb3fe1db2387dbc51561ed6  kernel/classes/exppackagearchive.php
 ff21db9e62979a47ec36d34ca3d7a32e  kernel/classes/exppackagearchivemodes.php
 1cf35796a17adfd645d2b3cd318966a9  kernel/classes/exppackageconflictreport.php
-61000b557b3db1a8ca574ba73cc8da77  kernel/classes/exppackagejson.php
+a433be4fd8a4dc6937ba1865cbdc0642  kernel/classes/exppackagejson.php
 cd07de98016ac71e85f6e339e07b208c  kernel/classes/exppageanchors.php
 92561c0e212c7a1d0f97283fd9ce9441  kernel/classes/exppasswordpolicy.php
 a1530a408c64c82d5b296757a75850bb  kernel/classes/expphar.php
@@ -30655,7 +30655,7 @@ e30a7ef167021bdff442cf3638f53a0a  kernel/classes/eznamepatternresolver.php
 003c52d73b1fe83286b216ff1931cb81  kernel/classes/ezorderitem.php
 2f83f9c2e4865f0edd8161a17aed4a61  kernel/classes/ezorderstatus.php
 6ec9ad9434edc65c20a7d0cd80e7fb65  kernel/classes/ezorderstatushistory.php
-484413ac067e313eb3bcb4ccfbd7a776  kernel/classes/ezpackage.php
+fa37263000a7ab3cb55c746db15abbbc  kernel/classes/ezpackage.php
 f01cec7447afbfe461d2e6db23fb969d  kernel/classes/ezpackagecatalog.php
 5b8b3f03c45077ba8fc27798487def44  kernel/classes/ezpackagecomparison.php
 589d9d76e511b916a2f512caf33b6bbf  kernel/classes/ezpackagecomparisondiff.php
@@ -32947,7 +32947,7 @@ ffd06b62ab6772d63492aa8695288051  lib/ezlocale/classes/eztime.php
 eedf85f0e3f50bdc65e9b56e79e8361f  lib/ezmath/classes/mathhandlers/ezbcmath.php
 47f179fe57528acb7499768c26eeacd1  lib/ezmath/classes/mathhandlers/ezphpmath.php
 c9acb56d934ee9e6aba4b61b3026c529  lib/ezpdf/classes/class.ezpdf.php
-6b71735352efa3ad512c6de0d5a06c36  lib/ezpdf/classes/class.ezpdftable.php
+99c810f20c65873e938f1f3a6be0f358  lib/ezpdf/classes/class.ezpdftable.php
 afdc4cc280bda020c5f7afbe3cdf2b56  lib/ezpdf/classes/class.pdf.php
 3e2b4e364e31bb98d9b2e08934f44ccd  lib/ezpdf/classes/ezpdf.php
 d473ab1786e8f9349524dc6a2e26e23f  lib/ezpdf/classes/eztemplateautoload.php
@@ -36284,10 +36284,10 @@ b3fab8e4b01e29435c5f8d3c568b317e  tests/tests/kernel/classes/packages/eZPackageC
 79e345818927d8e86b013514dd4a5854  tests/tests/kernel/classes/packages/eZPackageDefinitionRoundTripTest.php
 c6a26035934fb42b1e2a78222d9424ae  tests/tests/kernel/classes/packages/eZPackageDefinitionTest.php
 320190c905429f4499a453254373d3ea  tests/tests/kernel/classes/packages/eZPackageDownloadTest.php
-70979149be6736b0dcab10a05e224f73  tests/tests/kernel/classes/packages/eZPackageFileBrowserJsonTest.php
+07ecc8be9e6fb27c35311b8ff0317d5e  tests/tests/kernel/classes/packages/eZPackageFileBrowserJsonTest.php
 b363b544ed1ad412652829f9da3d10c8  tests/tests/kernel/classes/packages/eZPackageFileBrowserTest.php
 0f38f7bf131303d617cbc0c09c0a4678  tests/tests/kernel/classes/packages/eZPackageRequestGuardTest.php
-6230e466c5ad33d8a28fa6b9ef812f6c  tests/tests/kernel/classes/packages/eZPackageSitePackageExportTest.php
+7cfba1cca8fe9e9b4043398c67b6b5d2  tests/tests/kernel/classes/packages/eZPackageSitePackageExportTest.php
 4205adf06e574a0286a601f7695ee3ad  tests/tests/kernel/classes/packages/eZPackageTestFixtures.php
 66cb63b6b00d19ef9091eba9d8b8653b  tests/tests/kernel/classes/packages/eZPackageUploadInspectorTest.php
 bc1f43f4f6414b2e5c78d662fb54a27b  tests/tests/kernel/classes/packages/eZPackageXMLNoNetworkTest.php
@@ -37253,6 +37253,7 @@ b82698b66615be34044a5f20e99905d7  tests/tests/lib/ezlocale/expLocaleTextDirectio
 0984a9b4116a908a76a9af19dc7d878d  tests/tests/lib/ezlocale/ezlocale_regression.php
 a1917741e681ecf6a5f0d72521c0d866  tests/tests/lib/ezlocale/suite.php
 ebeb82d4bd9073311d84b99f31a7d9a7  tests/tests/lib/ezmath/eZMathHandlersTest.php
+1343737e68c9b0eb99b5b87debde8079  tests/tests/lib/ezpdf/eZPDFTableKeywordAndContentsTest.php
 e1d337a773b13b2bcfe1f7e1833bc60d  tests/tests/lib/ezsession/EzpSessionHandlerAdapterTest.php
 acf325e88c6fe2f034a54901c164e805  tests/tests/lib/ezsession/EzpSessionHandlerDBPhp8BugfixesTest.php
 aa21338d48b89aa67e3f7d5b7ccde9b8  tests/tests/lib/ezsession/EzpSessionHandlerDBPhp8BugfixesTestStubs.php
