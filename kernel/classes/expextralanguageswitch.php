@@ -18,8 +18,11 @@
  */
 class expExtraLanguageSwitch
 {
-    /** The row in ezsite_data in which a Platform that knows these languages notes the release it is */
+    /** The row in ezsite_data in which a Platform that knows these languages notes its line and version */
     const PLATFORM_NAME = 'exp-extra-languages-platform';
+
+    /** Line and version, such as "6.x 6.0.1". The release alone says nothing: the lines from 4.6 to 6.x all note "4.6" */
+    const PLATFORM_PATTERN = '/^\S+ v?\d+\.\d\S*$/D';
 
     /** The row in ezsite_data with the time of the first step, by the clock of the database */
     const PENDING_SINCE = 'exp-extra-languages-pending-since';
@@ -55,8 +58,8 @@ class expExtraLanguageSwitch
             $registered = expExtraLanguageState::value( self::PLATFORM_NAME );
             if ( $registered === '' )
                 $out[] = "a Platform ($release) uses this database and has not said that it knows these languages; it would drop translations or refuse to save. Update it first";
-            else if ( $registered !== $release )
-                $out[] = "the Platform on this database is $release, but $registered said that it knows these languages; clear the cache of the Platform, and update it if this stays";
+            else if ( self::registeredPlatform() === '' )
+                $out[] = "a Platform on this database says that it knows these languages, but not which line and version it is (\"$registered\"); several lines have the same release. Update it first";
         }
         if ( in_array( 'eztags', eZExtension::activeExtensions(), true ) && !class_exists( 'expTagsLanguages' ) )
             $out[] = 'the extension eztags does not know these languages; update it first';
@@ -79,15 +82,28 @@ class expExtraLanguageSwitch
     }
 
     /**
+     * The Platform that says it knows these languages. Another one on the same database is not noticed: it notes the same
+     * release, or nothing at all.
+     *
+     * @throws RuntimeException when the database cannot be read
+     * @return string its line and version, '' when none says it, or not in this form
+     */
+    public static function registeredPlatform()
+    {
+        $registered = expExtraLanguageState::value( self::PLATFORM_NAME );
+        return preg_match( self::PLATFORM_PATTERN, $registered ) ? $registered : '';
+    }
+
+    /**
      * Switches on, in two steps at least WAIT seconds apart. A Platform on the same database keeps the old answer that long
      * and would save without these languages. After the first step the state is "pending": a Platform that has read it
      * refuses to save, and no language can be added yet.
      *
      * The wait is for every installation: a Platform that joined a database made by Exponential has no row of its own in
-     * it, so that nothing says for certain that there is none. For the same reason the second step always needs a person
-     * who says it; without that the state stays "pending".
+     * it, so that nothing says for certain that there is none. A second Platform next to a noted one is not noticed either.
+     * So the second step always needs a person who says it; without that the state stays "pending".
      *
-     * @param bool $platformCacheCleared enough where a Platform is noted in the database, without effect elsewhere
+     * @param bool $platformCacheCleared without effect, kept for callers that pass it
      * @param bool $confirmed no other software writes to the database, or it knows these languages or refuses to save; and its
      *                        cache has been cleared
      * @throws RuntimeException when something stands against it, the wait is not over, or the database cannot be read or written
@@ -115,8 +131,8 @@ class expExtraLanguageSwitch
         $left = self::secondsLeft();
         if ( $left > 0 )
             throw new RuntimeException( sprintf( 'it can be finished in %d:%02d minutes; until then a Platform on this database can still have the old answer and save without these languages', intdiv( $left, 60 ), $left % 60 ) );
-        // not every Platform leaves a sign in the database, so the person says it
-        if ( !$confirmed && !( $platformCacheCleared && self::platformRelease() !== '' ) )
+        // not every Platform leaves a sign in the database, and two of them leave the same one: the person says it
+        if ( !$confirmed )
             return expExtraLanguageState::PENDING;
         expExtraLanguageState::setValue( expExtraLanguageState::NAME, expExtraLanguageState::ENABLED );
         expExtraLanguageState::setValue( self::PENDING_SINCE, '' );

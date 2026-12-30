@@ -568,9 +568,10 @@ with up to 62 languages, and nothing changes there.
    cache; the command shows how.
 4. Wait 6 minutes and run `./console exp:language:extra enable --confirm-other-software`. With this option you confirm two
    things: no other software writes to this database, or it is a version that knows languages beyond the 62nd or refuses to
-   save (see below); and its cache has been cleared. Without it the state stays `pending`. Where a Platform is noted in the
-   database, `--platform-cache-cleared` is enough as well. The command refuses to finish earlier and says how long is left. It reads the clock of the
-   database, not that of the web server. The wait is there because a Platform keeps the old answer for up to 5 minutes in
+   save (see below); and its cache has been cleared. Without it the state stays `pending`. This is so as
+   well where a Platform has noted in the database that it knows these languages. The command names its line and version,
+   but it does not notice another Platform on the same database: the lines from 4.6 to 6.x all note the same release. The
+   command refuses to finish earlier and says how long is left. It reads the clock of the database, not that of the web server. The wait is there because a Platform keeps the old answer for up to 5 minutes in
    its cache and for 1 minute in a running process, and could save without these languages until then. It is the same
    without a Platform: one that joined a database made by Exponential leaves no sign there by which it can be told.
 5. Add the languages on **Setup > Languages**. While places are free, the form offers **Add it without one of the 62

@@ -619,9 +619,10 @@ Site mit bis zu 62 Sprachen ist nichts zu tun, und dort ändert sich nichts.
 4. Warten Sie 6 Minuten, und führen Sie `./console exp:language:extra enable --confirm-other-software` aus. Mit dieser
    Option bestätigen Sie zweierlei: Keine andere Software schreibt in diese Datenbank, oder es ist eine Version, die
    Sprachen über die 62. hinaus kennt oder das Speichern verweigert (siehe unten); und ihr Cache ist geleert. Ohne die
-   Option bleibt der Zustand `pending`. Ist in der Datenbank eine Platform vermerkt, genügt auch
-   `--platform-cache-cleared`. Früher schließt der Befehl nicht ab und
-   nennt die restliche Zeit. Er liest die Uhr der Datenbank, nicht die des Webservers. Gewartet wird, weil eine Platform
+   Option bleibt der Zustand `pending`. Das gilt auch, wenn eine Platform in der
+   Datenbank vermerkt hat, dass sie diese Sprachen kennt. Der Befehl nennt deren Linie und Version, bemerkt aber keine
+   weitere Platform auf derselben Datenbank: Die Linien 4.6 bis 6.x vermerken alle dieselbe Release-Nummer. Früher schließt
+   der Befehl nicht ab und nennt die restliche Zeit. Er liest die Uhr der Datenbank, nicht die des Webservers. Gewartet wird, weil eine Platform
    die alte Antwort bis zu 5 Minuten in ihrem Cache und 1 Minute in einem laufenden Prozess behält und bis dahin ohne
    diese Sprachen speichern könnte. Ohne Platform gilt dasselbe: Eine Platform, die zu einer Datenbank von Exponential
    dazugekommen ist, hinterlässt dort nichts, woran man sie erkennt.

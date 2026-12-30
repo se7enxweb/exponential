@@ -1118,18 +1118,25 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '', expExtraLanguageState::read() );
         $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true ) );
 
-        // a Platform on the database: one that does not know them, one that was exchanged, one that does
+        // a Platform on the database: one that does not know them, one that says only the release all lines have, one that
+        // names its line and version
         $this->insert( 'ezsite_data', array( 'name' => 'ibexa-release', 'value' => '4.6' ) );
         $refused( array( 'enable', true ), 'has not said' );
-        expExtraLanguageState::setValue( 'exp-extra-languages-platform', '4.7' );
-        $refused( array( 'enable', true ), '4.7 said' );
+        foreach ( array( '4.6', '6.x', '6.x ', ' 6.0.1', "6.x 6.0.1\n" ) as $entry )
+        {
+            expExtraLanguageState::setValue( 'exp-extra-languages-platform', $entry );
+            $refused( array( 'enable', true, true ), 'not which line and version' );
+            $this->assertSame( '', expExtraLanguageSwitch::registeredPlatform() );
+        }
         $this->assertSame( '', expExtraLanguageState::read() );
-        expExtraLanguageState::setValue( 'exp-extra-languages-platform', '4.6' );
+        expExtraLanguageState::setValue( 'exp-extra-languages-platform', '6.x 6.0.1' );
+        $this->assertSame( '6.x 6.0.1', expExtraLanguageSwitch::registeredPlatform() );
         $this->assertSame( 'pending', expExtraLanguageSwitch::enable( true ), 'its cache was cleared too early' );
         $this->assertFalse( eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true ) );
         $this->firstStepWas( 360 );
         $this->assertSame( 'pending', expExtraLanguageSwitch::enable(), 'nobody said that its cache was cleared' );
-        $this->assertSame( 'enabled', expExtraLanguageSwitch::enable( true ) );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable( true ), 'another Platform would not be noticed, so the cache alone is not enough' );
+        $this->assertSame( 'enabled', expExtraLanguageSwitch::enable( false, true ) );
         $swiss = eZContentLanguage::addLanguage( 'gsw-CH', 'gsw-CH', true );
         $this->assertInstanceOf( 'expExtraLanguage', $swiss );
 
@@ -1189,7 +1196,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         // no Platform is noted here: nobody can tell that there is none, so a person has to say it
         $this->firstStepWas( 360 );
         $this->assertSame( 'pending', expExtraLanguageSwitch::enable() );
-        $this->assertSame( 'pending', expExtraLanguageSwitch::enable( true ), 'the option for a noted Platform says nothing here' );
+        $this->assertSame( 'pending', expExtraLanguageSwitch::enable( true ), 'the option for the cache is not enough on its own' );
         $this->assertSame( 'pending', expExtraLanguageState::read() );
         $this->assertSame( 'enabled', expExtraLanguageSwitch::enable( false, true ) );
         $this->assertSame( '', $since() );
@@ -1233,7 +1240,7 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $this->assertFalse( $result['ok'] );
         $this->assertStringContainsString( 'has not said', $result['message'] );
         $this->assertCount( 1, $page::extraSwitch()['obstacles'] );
-        expExtraLanguageState::setValue( 'exp-extra-languages-platform', '4.6' );
+        expExtraLanguageState::setValue( 'exp-extra-languages-platform', '6.x 6.0.1' );
         $this->assertTrue( $page::switchExtra( 'ExtraEnable' )['ok'] );
         $this->assertSame( array( 'state' => 'pending', 'obstacles' => array(), 'count' => 0, 'minutes' => 6, 'platform' => true ), $page::extraSwitch() );
         $result = $page::switchExtra( 'ExtraCleared', true );
@@ -1268,6 +1275,9 @@ class expExtraLanguageContentTest extends PHPUnit\Framework\TestCase
         $pending = implode( ' ', $command::lines( 'pending', array(), 0, array(), false ) );
         $this->assertStringContainsString( 'If a Platform uses this database', $pending );
         $this->assertStringContainsString( 'Then run: ./console exp:language:extra enable --confirm-other-software With this option', $pending );
+        $this->assertStringNotContainsString( 'would not be noticed', $pending );
+        $pending = implode( ' ', $command::lines( 'pending', array(), 0, array(), false, 0, true, '6.x 6.0.1' ) );
+        $this->assertStringContainsString( 'The Platform 6.x 6.0.1 says that it knows these languages. Another Platform on this database would not be noticed', $pending );
         $this->assertSame( array( 'Languages beyond the 62nd: on, 3 of them without a place', '1 files of extensions and settings read the 62 places themselves and do not see the other languages:', '  a.php: 2' ),
                            $command::lines( 'enabled', array(), 3, array( 'a.php' => 2 ), true ) );
         $files = expExtraLanguageSwitch::filesReadingMasks( array( 'extension/ezjscore', 'no/such/directory' ) );
