@@ -153,7 +153,9 @@ jobs:
           type age openssl ssh-keygen node
           # the gpg of Git for Windows comes first in this shell: the driver has to pass it over
           "$RUNNER_TEMP/tools-gnupg/bin/gpg" --version | head -n 1
-          php vendor/bin/phpunit --colors=always --display-skipped --log-events-text "$RUNNER_TEMP/events-encryption.txt" --group encryption
+          # this step has ended with 127 after every test had passed, which bash shows for most fault codes of Windows
+          pwsh -NoProfile -File .github/scripts/run-with-windows-exit-code.ps1 \
+            php vendor/bin/phpunit --colors=always --display-skipped --log-events-text "$RUNNER_TEMP/events-encryption.txt" --group encryption
 
       # A skipped test is green: more of them than .github/skipped-tests knows fail the job
       - name: Count the skipped tests
