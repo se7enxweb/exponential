@@ -18,6 +18,7 @@
 class eZPackageFileBrowserJsonTest extends PHPUnit\Framework\TestCase
 {
     private $dir;
+    private $outside;
 
     protected function setUp(): void
     {
@@ -52,6 +53,8 @@ class eZPackageFileBrowserJsonTest extends PHPUnit\Framework\TestCase
         expPackageJsonFailingRename::$throws = expPackageJsonFailingRename::$calls = 0;
         if ( $this->dir && is_dir( $this->dir ) )
             eZDir::recursiveDelete( $this->dir );
+        if ( $this->outside && is_dir( $this->outside ) )
+            eZDir::recursiveDelete( $this->outside, false );
     }
 
     public function testJsonDocumentsHaveTheKindOfTheElementTheyMirror()
@@ -132,6 +135,41 @@ class eZPackageFileBrowserJsonTest extends PHPUnit\Framework\TestCase
         $this->assertTrue( $report['ok'], implode( '; ', $report['errors'] ) );
         $this->assertSame( self::content( $expected ), self::content( $dir ) );
         $this->assertSame( array( 'k379_json' ), self::names( dirname( $dir ) ), 'nothing else is left in the packages directory' );
+    }
+
+    /** The storage directory may lie outside the installation, where eZDir::recursiveDelete() deletes nothing by default */
+    public function testNothingIsLeftOfAPackageOutsideTheInstallation()
+    {
+        $dir = $this->packageOutside();
+        $report = expPackageJson::convertInPlace( $dir, 'json' );
+        $this->assertTrue( $report['ok'], implode( '; ', $report['errors'] ) );
+        $this->assertSame( 'json', expPackageJson::directoryFormat( $dir ) );
+        $this->assertSame( array( 'k379_json' ), self::names( dirname( $dir ) ) );
+    }
+
+    /** The old package is deleted without following a link: what it points to belongs to somebody else */
+    public function testALinkInAPackageIsNotFollowed()
+    {
+        $dir = $this->packageOutside();
+        mkdir( "$this->outside/shared" );
+        file_put_contents( "$this->outside/shared/file.txt", "shared\n" );
+        if ( !@symlink( "$this->outside/shared", "$dir/simplefiles/shared" ) )
+            $this->markTestSkipped( 'symbolic links cannot be made here' );
+        expPackageJson::convertInPlace( $dir, 'json' );
+        $this->assertSame( "shared\n", (string)@file_get_contents( "$this->outside/shared/file.txt" ) );
+        $this->assertSame( array( 'k379_json' ), self::names( dirname( $dir ) ) );
+    }
+
+    /** @return string the package as XML, in a directory outside the installation */
+    private function packageOutside()
+    {
+        $this->outside = sys_get_temp_dir() . '/exp-package-' . getmypid() . '-' . mt_rand();
+        $root = realpath( '.' ) . DIRECTORY_SEPARATOR;
+        $this->assertStringStartsNotWith( $root, realpath( sys_get_temp_dir() ) . DIRECTORY_SEPARATOR );
+        $dir = "$this->outside/packages/k379_json";
+        mkdir( $dir, 0775, true );
+        eZDir::copy( "$this->dir/xml/k379_json", $dir, false, true );
+        return "$this->outside/packages/k379_json";
     }
 
     public static function failingRenames()

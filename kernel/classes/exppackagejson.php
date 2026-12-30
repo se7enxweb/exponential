@@ -914,7 +914,7 @@ class expPackageJson
                 $report['errors'][] = 'could not put the converted package in place';
                 return $report;
             }
-            eZDir::recursiveDelete( $old );
+            self::removeOwnDirectory( $old );
             return $report;
         }
         finally
@@ -923,7 +923,7 @@ class expPackageJson
             if ( $old !== false && !file_exists( $dir ) && is_dir( $old ) )
                 @rename( $old, $dir );
             if ( $new !== false && is_dir( $new ) )
-                eZDir::recursiveDelete( $new );
+                self::removeOwnDirectory( $new );
             eZDir::recursiveDelete( $work );
         }
     }
@@ -938,6 +938,30 @@ class expPackageJson
     protected static function moveDirectory( $from, $to )
     {
         return @rename( $from, $to );
+    }
+
+    /**
+     * Removes a directory convertInPlace() gave its name to. The storage directory may lie outside the installation,
+     * where eZDir::recursiveDelete() deletes only with AllowedDeletionDirs: the name is our own, so it is not asked for.
+     * Links go first, because what they point to belongs to somebody else.
+     *
+     * @param string $dir
+     * @return bool
+     */
+    private static function removeOwnDirectory( $dir )
+    {
+        $links = array();
+        if ( is_link( $dir ) )
+            $links[] = $dir;
+        else
+            foreach ( new RecursiveIteratorIterator( new RecursiveDirectoryIterator( $dir, FilesystemIterator::SKIP_DOTS ), RecursiveIteratorIterator::SELF_FIRST ) as $item )
+                if ( $item->isLink() )
+                    $links[] = $item->getPathname();
+        foreach ( $links as $link )
+            // Windows removes a link to a directory with rmdir()
+            if ( !@unlink( $link ) && !@rmdir( $link ) )
+                return false;
+        return !file_exists( $dir ) || eZDir::recursiveDelete( $dir, false );
     }
 
     /**
