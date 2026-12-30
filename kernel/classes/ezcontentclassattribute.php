@@ -1014,6 +1014,8 @@ class eZContentClassAttribute extends eZPersistentObject
     public static function classAttributeIDByIdentifier( $identifier )
     {
         $identifierHash = self::classAttributeIdentifiersHash();
+        if ( is_string( $identifier ) && $identifier !== '' && !isset( $identifierHash[$identifier] ) && self::rereadIdentifiersHash() )
+            $identifierHash = self::classAttributeIdentifiersHash();
 
         if ( isset( $identifierHash[$identifier] ) )
             return $identifierHash[$identifier];
@@ -1031,6 +1033,8 @@ class eZContentClassAttribute extends eZPersistentObject
     public static function classAttributeIdentifierByID( $id )
     {
         $identifierHash = array_flip( self::classAttributeIdentifiersHash() );
+        if ( is_numeric( $id ) && $id > 0 && !isset( $identifierHash[$id] ) && self::rereadIdentifiersHash() )
+            $identifierHash = array_flip( self::classAttributeIdentifiersHash() );
 
         if ( isset( $identifierHash[$id] ) )
         {
@@ -1075,7 +1079,7 @@ class eZContentClassAttribute extends eZPersistentObject
                 $expiryTime = $handler->timestamp( 'class-identifier-cache' );
             }
 
-            if ( $phpCache->canRestore( $expiryTime ) )
+            if ( self::$identifierHashKnown === null && $phpCache->canRestore( $expiryTime ) )
             {
                 $var = $phpCache->restore( array( 'identifierHash' => 'identifier_hash' ) );
                 self::$identifierHash = $var['identifierHash'];
@@ -1117,6 +1121,10 @@ class eZContentClassAttribute extends eZPersistentObject
                 $identifierArray = $db->arrayQuery( $query );
                 }
 
+                // reading it once more has failed: rereadIdentifiersHash() keeps the list as it was
+                if ( self::$identifierHashKnown !== null && !is_array( $identifierArray ) )
+                    return array();
+
                 self::$identifierHash = array();
                 foreach ( $identifierArray as $identifierRow )
                 {
@@ -1124,12 +1132,53 @@ class eZContentClassAttribute extends eZPersistentObject
                     self::$identifierHash[$combinedIdentifier] = (int) $identifierRow['attribute_id'];
                 }
 
-                // Store identifier list to cache file
-                $phpCache->addVariable( 'identifier_hash', self::$identifierHash );
-                $phpCache->store();
+                // Store identifier list to cache file, unless reading it once more has brought nothing or nothing new
+                if ( self::$identifierHashKnown === null || ( self::$identifierHash && self::$identifierHashKnown != self::$identifierHash ) )
+                {
+                    $phpCache->addVariable( 'identifier_hash', self::$identifierHash );
+                    $phpCache->store();
+                }
             }
         }
         return self::$identifierHash;
+    }
+
+    /**
+     * Reads the list once more from the database, for a class attribute that is not in it: another installation on the same
+     * database may have added it, and its changes do not expire the cache file of this one.
+     *
+     * At most once per request, so that a wrong identifier does not cost a query each time. If the read fails or brings
+     * nothing, the list known before stays, here and in the cache file.
+     *
+     * @return bool true if the list was read again
+     */
+    private static function rereadIdentifiersHash()
+    {
+        // workers that live longer than a request set the time for each one
+        $request = (string)( $_SERVER['REQUEST_TIME_FLOAT'] ?? '' );
+        if ( self::$identifierHashRereadIn === $request )
+            return false;
+        self::$identifierHashRereadIn = $request;
+
+        $known = self::$identifierHash;
+        self::$identifierHash = null;
+        self::$identifierHashKnown = $known;
+        try
+        {
+            self::classAttributeIdentifiersHash();
+        }
+        catch ( Throwable $e )
+        {
+            self::$identifierHash = null;
+            eZDebug::writeError( $e->getMessage(), __METHOD__ );
+        }
+        self::$identifierHashKnown = null;
+        if ( !self::$identifierHash && $known )
+        {
+            self::$identifierHash = $known;
+            return false;
+        }
+        return true;
     }
 
     /**
@@ -1400,6 +1449,20 @@ class eZContentClassAttribute extends eZPersistentObject
      * @var string|null
      */
     private static $identifierHashDatabase = null;
+
+    /**
+     * The request in which the list was read once more for an unknown entry
+     *
+     * @var string|null
+     */
+    private static $identifierHashRereadIn = null;
+
+    /**
+     * While the list is read once more: the list as it was, null otherwise
+     *
+     * @var array|null
+     */
+    private static $identifierHashKnown = null;
 }
 
 ?>

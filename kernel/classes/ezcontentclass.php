@@ -2088,6 +2088,15 @@ You will need to change the class of the node by using the swap functionality.' 
     public static function classIDByIdentifier( $identifier )
     {
         $identifierHash = self::classIdentifiersHash();
+        foreach ( (array)$identifier as $identifierItem )
+        {
+            if ( is_string( $identifierItem ) && $identifierItem !== '' && !is_numeric( $identifierItem ) && !isset( $identifierHash[$identifierItem] ) )
+            {
+                if ( self::rereadIdentifiersHash() )
+                    $identifierHash = self::classIdentifiersHash();
+                break;
+            }
+        }
 
         if ( is_array( $identifier ) )
         {
@@ -2117,6 +2126,8 @@ You will need to change the class of the node by using the swap functionality.' 
     public static function classIdentifierByID( $id )
     {
         $identifierHash = array_flip( self::classIdentifiersHash() );
+        if ( is_numeric( $id ) && $id > 0 && !isset( $identifierHash[$id] ) && self::rereadIdentifiersHash() )
+            $identifierHash = array_flip( self::classIdentifiersHash() );
 
         if ( isset( $identifierHash[$id] ) )
             return $identifierHash[$id];
@@ -2158,7 +2169,7 @@ You will need to change the class of the node by using the swap functionality.' 
                 $expiryTime = $handler->timestamp( 'class-identifier-cache' );
             }
 
-            if ( $phpCache->canRestore( $expiryTime ) )
+            if ( self::$identifierHashKnown === null && $phpCache->canRestore( $expiryTime ) )
             {
                 $var = $phpCache->restore( array( 'identifierHash' => 'identifier_hash' ) );
                 self::$identifierHash = $var['identifierHash'];
@@ -2179,18 +2190,63 @@ You will need to change the class of the node by using the swap functionality.' 
                     $identifierArray = $db->arrayQuery( $query );
                 }
 
+                // reading it once more has failed: rereadIdentifiersHash() keeps the list as it was
+                if ( self::$identifierHashKnown !== null && !is_array( $identifierArray ) )
+                    return array();
+
                 self::$identifierHash = array();
                 foreach ( $identifierArray as $identifierRow )
                 {
                     self::$identifierHash[$identifierRow['identifier']] = $identifierRow['id'];
                 }
 
-                // Store identifier list to cache file
-                $phpCache->addVariable( 'identifier_hash', self::$identifierHash );
-                $phpCache->store();
+                // Store identifier list to cache file, unless reading it once more has brought nothing or nothing new
+                if ( self::$identifierHashKnown === null || ( self::$identifierHash && self::$identifierHashKnown != self::$identifierHash ) )
+                {
+                    $phpCache->addVariable( 'identifier_hash', self::$identifierHash );
+                    $phpCache->store();
+                }
             }
         }
         return self::$identifierHash;
+    }
+
+    /**
+     * Reads the list once more from the database, for a class that is not in it: another installation on the same
+     * database may have added it, and its changes do not expire the cache file of this one.
+     *
+     * At most once per request, so that a wrong identifier does not cost a query each time. If the read fails or brings
+     * nothing, the list known before stays, here and in the cache file.
+     *
+     * @return bool true if the list was read again
+     */
+    private static function rereadIdentifiersHash()
+    {
+        // workers that live longer than a request set the time for each one
+        $request = (string)( $_SERVER['REQUEST_TIME_FLOAT'] ?? '' );
+        if ( self::$identifierHashRereadIn === $request )
+            return false;
+        self::$identifierHashRereadIn = $request;
+
+        $known = self::$identifierHash;
+        self::$identifierHash = null;
+        self::$identifierHashKnown = $known;
+        try
+        {
+            self::classIdentifiersHash();
+        }
+        catch ( Throwable $e )
+        {
+            self::$identifierHash = null;
+            eZDebug::writeError( $e->getMessage(), __METHOD__ );
+        }
+        self::$identifierHashKnown = null;
+        if ( !self::$identifierHash && $known )
+        {
+            self::$identifierHash = $known;
+            return false;
+        }
+        return true;
     }
 
     /*!
@@ -2352,6 +2408,20 @@ You will need to change the class of the node by using the swap functionality.' 
      * @var string|null
      */
     private static $identifierHashDatabase = null;
+
+    /**
+     * The request in which the list was read once more for an unknown entry
+     *
+     * @var string|null
+     */
+    private static $identifierHashRereadIn = null;
+
+    /**
+     * While the list is read once more: the list as it was, null otherwise
+     *
+     * @var array|null
+     */
+    private static $identifierHashKnown = null;
 }
 
 ?>
