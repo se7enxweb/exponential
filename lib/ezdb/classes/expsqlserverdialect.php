@@ -1277,17 +1277,25 @@ class expSQLServerDialect
      *  - the ANSI options an indexed view or computed column index needs;
      *  - DATEFORMAT ymd: '2026-11-24' reads the same in every login language;
      *  - LOCK_TIMEOUT: milliseconds to wait for a lock (-1: wait, the server's default) - error 1222 past it;
-     *  - READ COMMITTED (with READ_COMMITTED_SNAPSHOT on, readers never wait for writers).
+     *  - READ COMMITTED (with READ_COMMITTED_SNAPSHOT on, readers never wait for writers);
+     *  - nothing of an earlier connection: with ODBC's pooling (odbcinst.ini, or the PHP extension pdo_odbc being
+     *    loaded; on Linux ConnectionPooling=disabled does not reach it) a connect can give back a session with an
+     *    open transaction, in which the next change is accepted and then lost, another database, language or ROWCOUNT.
      *
      * @param int $lockTimeoutMs
+     * @param string $database the database of the connection, '' to leave it
      * @return string
      */
-    public static function sessionSetup( $lockTimeoutMs = -1 )
+    public static function sessionSetup( $lockTimeoutMs = -1, $database = '' )
     {
         $lockTimeoutMs = (int)$lockTimeoutMs < 0 ? -1 : (int)$lockTimeoutMs;
         return 'SET NOCOUNT ON; SET XACT_ABORT ON; SET ANSI_NULLS ON; SET ANSI_PADDING ON; SET ANSI_WARNINGS ON; '
              . 'SET ARITHABORT ON; SET CONCAT_NULL_YIELDS_NULL ON; SET QUOTED_IDENTIFIER ON; SET NUMERIC_ROUNDABORT OFF; '
-             . 'SET IMPLICIT_TRANSACTIONS OFF; SET DATEFORMAT ymd; SET DATEFIRST 7; SET TEXTSIZE 2147483647; '
+             . 'SET IMPLICIT_TRANSACTIONS OFF; IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION; '
+             . ( (string)$database !== '' ? 'USE ' . self::quoteIdentifier( $database ) . '; ' : '' )
+             . "DECLARE @exp_language NVARCHAR(128) = CONVERT(NVARCHAR(128), LOGINPROPERTY(ORIGINAL_LOGIN(), 'DefaultLanguage')); "
+             . 'IF @exp_language IS NOT NULL SET LANGUAGE @exp_language; '
+             . 'SET ROWCOUNT 0; SET DEADLOCK_PRIORITY NORMAL; SET DATEFORMAT ymd; SET DATEFIRST 7; SET TEXTSIZE 2147483647; '
              . "SET LOCK_TIMEOUT $lockTimeoutMs; SET TRANSACTION ISOLATION LEVEL READ COMMITTED";
     }
 
@@ -1339,7 +1347,8 @@ class expSQLServerDialect
      * (ReadOnly for a readable secondary through read-only routing), LoginTimeout, ConnectRetryCount (ODBC's idle
      * connection resiliency, which reconnects behind the driver's back and so is off by default: expSQLServerDB opens a
      * lost connection again itself, knowing about #temp tables and transactions), APP (the program name the server
-     * shows), and the database.
+     * shows, with the process id: ODBC's pool finds a connection by these keywords, so a forked process never gets one
+     * its parent has opened), and the database.
      *
      * @param array $config keys: database, encrypt, trust_server_certificate, multi_subnet_failover, application_intent, login_timeout, app_name
      * @return array keyword => value as strings, in ODBC spelling
@@ -1363,7 +1372,10 @@ class expSQLServerDialect
         if ( isset( $config['connect_retry_count'] ) && $config['connect_retry_count'] !== null && $config['connect_retry_count'] !== '' )
             $keywords['ConnectRetryCount'] = (string)max( 0, min( 255, (int)$config['connect_retry_count'] ) );
         if ( isset( $config['app_name'] ) && (string)$config['app_name'] !== '' )
-            $keywords['APP'] = (string)$config['app_name'];
+        {
+            $process = ' ' . getmypid();
+            $keywords['APP'] = substr( (string)$config['app_name'], 0, 128 - strlen( $process ) ) . $process;
+        }
         return $keywords;
     }
 
@@ -1394,7 +1406,8 @@ class expSQLServerDialect
      * a closed connection stays open for the next connect with the same options. A process that forks after closing
      * one (Velocity's parent after its warm-up, a cluster script with workers) would hand that one socket to every
      * child, and the first child to finish breaks it for all the others (TCP Provider: Error code 0x20 / 0x2746).
-     * PDO_ODBC pools only when unixODBC's odbcinst.ini says Pooling=Yes, outside of this.
+     * On Linux this setting does not reach the driver manager: unixODBC pools when odbcinst.ini says Pooling=Yes or
+     * the PHP extension pdo_odbc is loaded. connectionKeywords() and sessionSetup() make that safe.
      *
      * @param array $config
      * @return bool

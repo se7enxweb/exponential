@@ -335,7 +335,7 @@ class expDFSFileHandlerSQLServerBackend implements eZClusterEventNotifier, expDF
         {
             $transport = expSQLServerTransport::create( $layer );
             if ( $transport->open( $config )
-                 && $transport->run( expSQLServerDialect::sessionSetup( 1000 * $this->lockTimeout ) . '; SET NOCOUNT OFF' ) !== false )
+                 && $transport->run( expSQLServerDialect::sessionSetup( 1000 * $this->lockTimeout, (string)self::$dbparams['dbname'] ) . '; SET NOCOUNT OFF' ) !== false )
             {
                 $this->db = $transport;
                 break;

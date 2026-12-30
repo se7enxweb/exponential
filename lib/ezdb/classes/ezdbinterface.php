@@ -556,7 +556,7 @@ class eZDBInterface
         $builtinEncoding = $parameters['builtin_encoding'];
         $connectRetries = $parameters['connect_retries'];
 
-        if ( $parameters['use_persistent_connection'] == 'enabled' )
+        if ( $parameters['use_persistent_connection'] == 'enabled' && !self::isBeforeFork() )
         {
             $this->UsePersistentConnection = true;
         }
@@ -2567,6 +2567,17 @@ class eZDBInterface
      * @var bool
      */
     public $UsePersistentConnection = false;
+
+    /**
+     * Whether this process forks its workers after this connection was used: Velocity's warm-up. A persistent
+     * connection stays open in the process when it is closed, and every worker would get that same one.
+     *
+     * @return bool
+     */
+    public static function isBeforeFork()
+    {
+        return !empty( $GLOBALS['expVelocityWarmup'] );
+    }
 
     /**
      * True if slave servers are enabled
