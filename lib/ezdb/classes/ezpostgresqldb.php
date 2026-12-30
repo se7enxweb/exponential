@@ -121,7 +121,8 @@ class eZPostgreSQLDB extends eZDBInterface
         }
 
         $connectString = self::connectString( $this->Server, $this->Port, $this->DB, $this->User, $this->Password );
-        $persistent = eZINI::instance()->variable( 'DatabaseSettings', 'UsePersistentConnection' ) == 'enabled' && function_exists( 'pg_pconnect' );
+        $persistent = eZINI::instance()->variable( 'DatabaseSettings', 'UsePersistentConnection' ) == 'enabled' && function_exists( 'pg_pconnect' )
+                      && !self::isBeforeFork();
         if ( $persistent )
             eZDebugSetting::writeDebug( 'kernel-db-postgresql', 'enabled', "using persistent connection" );
         else

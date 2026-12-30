@@ -102,7 +102,15 @@ class expSQLServerConnectionSettingsTest extends PHPUnit\Framework\TestCase
         $keywords = expSQLServerDialect::connectionKeywords( array( 'database' => 'site', 'encrypt' => 'yes', 'trust_server_certificate' => 'enabled',
             'multi_subnet_failover' => true, 'application_intent' => 'ReadOnly', 'login_timeout' => 5, 'app_name' => 'Exponential' ) );
         $this->assertSame( array( 'Database' => 'site', 'Encrypt' => 'yes', 'TrustServerCertificate' => 'yes', 'MultiSubnetFailover' => 'yes',
-                                  'ApplicationIntent' => 'ReadOnly', 'LoginTimeout' => '5', 'APP' => 'Exponential' ), $keywords );
+                                  'ApplicationIntent' => 'ReadOnly', 'LoginTimeout' => '5', 'APP' => 'Exponential ' . getmypid() ), $keywords );
+    }
+
+    /** ODBC's pool finds a connection by the keywords: no two processes may have the same */
+    public function testProgramNameKeepsTheProcess()
+    {
+        $app = expSQLServerDialect::connectionKeywords( array( 'app_name' => str_repeat( 'x', 200 ) ) )['APP'];
+        $this->assertSame( 128, strlen( $app ) );
+        $this->assertStringEndsWith( 'x ' . getmypid(), $app );
     }
 
     public function testConnectRetryCount()
@@ -190,13 +198,20 @@ class expSQLServerConnectionSettingsTest extends PHPUnit\Framework\TestCase
         return array( array( 'SET NOCOUNT ON' ), array( 'SET XACT_ABORT ON' ), array( 'SET ANSI_NULLS ON' ), array( 'SET QUOTED_IDENTIFIER ON' ),
                       array( 'SET CONCAT_NULL_YIELDS_NULL ON' ), array( 'SET ANSI_WARNINGS ON' ), array( 'SET ARITHABORT ON' ),
                       array( 'SET DATEFORMAT ymd' ), array( 'SET IMPLICIT_TRANSACTIONS OFF' ), array( 'SET TRANSACTION ISOLATION LEVEL READ COMMITTED' ),
-                      array( 'SET TEXTSIZE 2147483647' ) );
+                      array( 'SET TEXTSIZE 2147483647' ), array( 'SET IMPLICIT_TRANSACTIONS OFF; IF @@TRANCOUNT > 0 ROLLBACK TRANSACTION' ),
+                      array( 'SET ROWCOUNT 0' ), array( 'SET DEADLOCK_PRIORITY NORMAL' ), array( 'SET LANGUAGE @exp_language' ) );
     }
 
     #[\PHPUnit\Framework\Attributes\DataProvider('sessionParts')]
     public function testSessionSetupHas( $part )
     {
         $this->assertStringContainsString( $part, expSQLServerDialect::sessionSetup() );
+    }
+
+    public function testSessionReturnsToItsDatabase()
+    {
+        $this->assertStringContainsString( 'USE [a]]b];', expSQLServerDialect::sessionSetup( -1, 'a]b' ) );
+        $this->assertStringNotContainsString( 'USE ', expSQLServerDialect::sessionSetup() );
     }
 
     public function testSessionLockTimeout()

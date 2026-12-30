@@ -63,8 +63,9 @@ Then `exp:install --apply --db=sqlserver --db-host=... --db-name=site --db-user=
 
 - `--db-encrypt` / `[SQLServerSettings] Encrypt`: `yes` (the default), `no` or `strict` (TDS 8.0, SQL Server 2022 and
   later); `TrustServerCertificate` accepts a self-signed certificate on a trusted network.
-- `ConnectionPooling=disabled` (the default): a pooled `sqlsrv` connection would be inherited by forked workers. Keep
-  `odbcinst.ini`'s pooling off on Linux as well.
+- `ConnectionPooling=disabled` (the default). On Linux ODBC decides itself, by `odbcinst.ini` and the PHP extension
+  `pdo_odbc`; the driver starts every connection clean either way. The program name the server shows is
+  `ApplicationName` with the process id, such as `Exponential 4711`.
 - Each session sets `NOCOUNT`, `XACT_ABORT`, the ANSI options, `DATEFORMAT ymd`, `LOCK_TIMEOUT` and `READ COMMITTED`.
   Deadlocks (1205) and lock timeouts (1222) are told apart; a single statement outside a transaction is retried.
 

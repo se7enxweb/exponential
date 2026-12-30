@@ -238,7 +238,9 @@ class expSQLServerDB extends eZDBInterface
      */
     protected function prepareSession( expSQLServerTransport $transport )
     {
-        if ( $transport->run( expSQLServerDialect::sessionSetup( (int)$this->Settings['LockTimeout'] ) ) === false )
+        $config = $this->connectionConfig( $transport !== $this->Transport );
+        $database = (string)$config['database'];
+        if ( $transport->run( expSQLServerDialect::sessionSetup( (int)$this->Settings['LockTimeout'], $database ) ) === false )
             return false;
         if ( $this->ServerInfo === null && $transport === $this->Transport )
         {

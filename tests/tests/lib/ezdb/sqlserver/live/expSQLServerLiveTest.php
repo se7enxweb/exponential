@@ -31,6 +31,8 @@
  *          removeRelation()
  *  LV-16 - Temporary tables: #tables of the session, invisible to others, dropped at the request reset
  *  LV-17 - Helpers: upsert (MERGE) insert then update, STRING_AGG past 8,000, CONCAT, charLength
+ *  LV-18 - A new connection has nothing of a closed one (ODBC's pooling, where the machine has it on): open
+ *          transaction, language, database, ROWCOUNT, isolation level
  *
  * @copyright Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.
  * @license GNU General Public License v2.0 (or any later version)
@@ -986,5 +988,26 @@ class expSQLServerLiveTest extends PHPUnit\Framework\TestCase
         $t = $this->table( 'id INT PRIMARY KEY, [key] NVARCHAR(10)' );
         $this->assertTrue( $this->db->query( "INSERT INTO `$t` (`id`, `key`) VALUES (1, 'k')" ), (string)$this->db->errorMessage() );
         $this->assertSame( 'k', $this->value( "SELECT `key` FROM `$t`" ) );
+    }
+
+    public function testNewConnectionHasNothingOfAClosedOne()
+    {
+        $t = $this->table( 'id INT PRIMARY KEY' );
+        $state = "SELECT CONCAT(@@TRANCOUNT, ' ', @@LANGUAGE, ' ', DB_NAME(), ' ', @@LOCK_TIMEOUT, ' ', (SELECT transaction_isolation_level"
+               . ' FROM sys.dm_exec_sessions WHERE session_id = @@SPID))';
+        $before = $this->value( $state );
+        $first = $this->other( array( 'ApplicationName' => 'left behind' ) );
+        foreach ( array( 'SET LANGUAGE German', 'SET LOCK_TIMEOUT 1234', 'SET TRANSACTION ISOLATION LEVEL SERIALIZABLE',
+                         "BEGIN TRANSACTION; INSERT INTO [$t] (id) VALUES (1)", 'USE master', 'SET ROWCOUNT 1' ) as $sql )
+            $this->assertTrue( $first->query( $sql ), (string)$first->errorMessage() );
+        $first->close();
+
+        $second = $this->other( array( 'ApplicationName' => 'left behind' ) );
+        $this->assertSame( $before, $this->value( $state, $second ) );
+        $this->assertTrue( $second->query( "INSERT INTO [$t] (id) VALUES (2), (3)" ), (string)$second->errorMessage() );
+        $this->assertCount( 2, $second->arrayQuery( "SELECT id FROM [$t]" ) );
+        $second->close();
+        $this->assertSame( '2', (string)$this->value( "SELECT COUNT(*) FROM [$t] WHERE id IN (2, 3)" ) );
+        $this->assertSame( '2', (string)$this->value( "SELECT COUNT(*) FROM [$t]" ) );
     }
 }

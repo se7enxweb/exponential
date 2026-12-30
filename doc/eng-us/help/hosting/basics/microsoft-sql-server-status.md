@@ -46,8 +46,8 @@ driver: a customer on an older release upgrades first.
 - **The PHP extension** in the PHP of the site and of the command line: `sqlsrv` or `pdo_sqlsrv` from Microsoft
   (PECL on Linux, DLLs on Windows), or `pdo_odbc` with Microsoft's ODBC Driver 18. ODBC Driver 18 encrypts by
   default: a server with a self-signed certificate needs `--db-trust-server-certificate`.
-- **Connection pooling off** (the default, `[SQLServerSettings] ConnectionPooling=disabled`), and on Linux
-  `odbcinst.ini`'s pooling off as well: a pooled connection would be shared by forked workers.
+- **Connection pooling off** (the default, `[SQLServerSettings] ConnectionPooling=disabled`). On Linux it is ODBC that
+  pools, by `odbcinst.ini` or when `pdo_odbc` is loaded; the driver is made for that as well.
 - **Your own backups**: the upgrade's built-in safety copy has no dump for SQL Server. Use `BACKUP DATABASE` or the
   service's backups and run upgrades with `--no-backup`.
 

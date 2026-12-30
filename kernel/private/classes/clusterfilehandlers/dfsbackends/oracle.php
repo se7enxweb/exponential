@@ -330,9 +330,11 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
         $error = '';
         $this->db = null;
         eZDebug::accumulatorStart( 'oracle_cluster_connect', 'Oracle Cluster', 'Cluster database connection' );
+        // a persistent connection stays open when it is closed: not in the process Velocity forks its workers from
+        $this->persistent = self::$dbparams['persistent_connection'] && !eZDBInterface::isBeforeFork();
         for ( $tries = 0; $tries < $maxTries; ++$tries )
         {
-            $connect = self::$dbparams['persistent_connection'] ? 'oci_pconnect' : 'oci_new_connect';
+            $connect = $this->persistent ? 'oci_pconnect' : 'oci_new_connect';
             $db = @$connect( (string)self::$dbparams['user'], (string)self::$dbparams['pass'], (string)self::$dbparams['dbname'], 'AL32UTF8' );
             if ( $db )
             {
@@ -365,7 +367,7 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
         {
             if ( $this->transactionCount > 0 )
                 @oci_rollback( $this->db );
-            if ( !self::$dbparams['persistent_connection'] )
+            if ( !$this->persistent )
                 @oci_close( $this->db );
         }
         $this->db = null;
@@ -2181,6 +2183,12 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
      * @var int
      */
     protected $transactionCount = 0;
+
+    /**
+     * Whether the connection is a persistent one
+     * @var bool
+     */
+    protected $persistent = false;
 
     /**
      * Whether a statement of the running transaction failed (it is rolled back, not committed)

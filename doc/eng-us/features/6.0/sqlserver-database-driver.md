@@ -134,9 +134,12 @@ the password masked.
 
 **Connection pooling is off.** `sqlsrv` and `pdo_sqlsrv` keep the socket of a closed connection open for the life of the
 process; a process that forks after closing one (Velocity's parent after its warm-up, a script with workers) hands that
-socket to every child. `ConnectionPooling=disabled` (the default) tells both layers not to pool; on Linux the ODBC
-driver manager decides by `odbcinst.ini` (`[ODBC] Pooling`), so leave that off as well. PDO_ODBC frees the driver with
-its last connection and forks cleanly.
+socket to every child. `ConnectionPooling=disabled` (the default) tells both layers not to pool, which works on Windows.
+On Linux the ODBC driver manager decides: it pools with `Pooling=Yes` in `odbcinst.ini`, and also when the PHP extension
+`pdo_odbc` is loaded. The driver works with that as well: every new connection takes back a transaction that was left
+open and sets its session again, and the program name has the process id at its end, so a forked process never gets a
+connection its parent has closed. `#temp` tables and application locks of a closed connection stay until the server ends
+it; to switch pooling off, set `pdo_odbc.connection_pooling=off` in `php.ini` and `Pooling=No` in `odbcinst.ini`.
 
 ## Read replicas and failover
 
