@@ -24,6 +24,7 @@
  *   e/<kk>/<key>.meta     entry metadata (JSON)
  *   e/<kk>/<key>.<h>.body entry body (h = start of its sha1), placeholders removed
  *   u/<uu>/<userID>.rec   user context record (JSON)
+ *   gc.position           where a cleanup run with limits stopped (gc())
  *
  * See doc/eng-us/bc/6.0/httpcache.md.
  */
@@ -2014,61 +2015,198 @@ class ezpHttpCacheContract
      * temporary files left by an interrupted write. Nothing younger than
      * $grace seconds is touched as an orphan, so a write in progress survives.
      *
-     * @return array counts: entries, bodies, records, tmp, kept
+     * The file date decides first: storeEntry() writes the metadata and the body of a page anew each time, so
+     * metadata older than any lifetime (maxAge + swr) is dead without opening it. Only younger metadata is read. The
+     * files of one entry are looked at together, and a run only ends between two entries.
+     *
+     * $limits makes one run small, for a cache of millions of files:
+     *   files     look at about this many files at most; 0 = no limit
+     *   seconds   run this long at most; 0 = no limit
+     *   load      while the load average of the last minute is above it, wait (GC_LOAD_WAIT seconds at most, then the
+     *             run ends); 0 = never look
+     *   continue  true: begin where the last run with this option stopped, and remember where this one stops
+     *             (GC_POSITION_FILE)
+     *
+     * @param int $grace
+     * @param array $limits
+     * @return array counts: entries, bodies, records, tmp, kept, looked (files), waited (seconds), complete (false: a
+     *         limit ended the run)
      */
-    public function gc( $grace = 120 )
+    public function gc( $grace = 120, array $limits = array() )
     {
-        $now = microtime( true );
-        $counts = array( 'entries' => 0, 'bodies' => 0, 'records' => 0, 'tmp' => 0, 'kept' => 0 );
-        $this->state = null;
-        $old = function ( $file ) use ( $now, $grace ) {
-            $m = @filemtime( $file );
-            return $m !== false && $now - $m > $grace;
-        };
-        foreach ( glob( $this->config['dir'] . '/e/*', GLOB_ONLYDIR ) ?: array() as $shard )
+        $limits += array( 'files' => 0, 'seconds' => 0, 'load' => 0, 'continue' => false );
+        $counts = array( 'entries' => 0, 'bodies' => 0, 'records' => 0, 'tmp' => 0, 'kept' => 0, 'looked' => 0,
+            'waited' => 0, 'complete' => true );
+        $start = microtime( true );
+        $dir = $this->config['dir'];
+        $lifetime = max( 0, (int)$this->config['maxAge'] ) + max( 0, (int)$this->config['swr'] ) + $grace;
+        $positionFile = $dir . '/' . self::GC_POSITION_FILE;
+        $position = $limits['continue'] ? trim( (string)@file_get_contents( $positionFile ) ) : '';
+        if ( !preg_match( '~^([eu]/[0-9a-z]+)/([0-9a-zA-Z_-]*)$~', $position, $from ) )
+            $from = array( '', '', '' );
+        foreach ( glob( $dir . '/*.tmp' ) ?: array() as $tmp )
         {
-            $live = array();
-            foreach ( glob( $shard . '/*.meta' ) ?: array() as $metaFile )
+            if ( $this->gcOld( $tmp, $grace ) && @unlink( $tmp ) )
+                $counts['tmp']++;
+        }
+        $folders = array();
+        foreach ( array( 'e', 'u' ) as $kind )
+        {
+            foreach ( glob( $dir . '/' . $kind . '/*', GLOB_ONLYDIR ) ?: array() as $folder )
+                $folders[] = $kind . '/' . basename( $folder );
+        }
+        sort( $folders, SORT_STRING );
+        foreach ( $folders as $folder )
+        {
+            if ( strcmp( $folder, $from[1] ) < 0 )
+                continue;
+            // a purge made while a long run goes on counts from the next folder on
+            $this->state = null;
+            $files = array();
+            foreach ( @scandir( $dir . '/' . $folder, SCANDIR_SORT_NONE ) ?: array() as $name )
+            {
+                if ( $name[0] !== '.' )
+                    $files[explode( '.', $name, 2 )[0]][] = $name;
+            }
+            ksort( $files, SORT_STRING );
+            $sinceLoad = self::GC_LOAD_FILES;
+            foreach ( $files as $key => $names )
+            {
+                $key = (string)$key;
+                if ( $folder === $from[1] && strcmp( $key, $from[2] ) < 0 )
+                    continue;
+                $stop = ( $limits['files'] > 0 && $counts['looked'] >= $limits['files'] )
+                    || ( $limits['seconds'] > 0 && microtime( true ) - $start >= $limits['seconds'] );
+                if ( !$stop && $limits['load'] > 0 && $sinceLoad >= self::GC_LOAD_FILES )
+                {
+                    $sinceLoad = 0;
+                    $stop = !$this->gcWaitForLoad( (float)$limits['load'], $counts['waited'] );
+                }
+                if ( $stop )
+                {
+                    $counts['complete'] = false;
+                    if ( $limits['continue'] )
+                        $this->atomicWrite( $positionFile, $folder . '/' . $key );
+                    return $counts;
+                }
+                $counts['looked'] += count( $names );
+                $sinceLoad += count( $names );
+                if ( $folder[0] === 'e' )
+                    $this->gcEntry( $dir . '/' . $folder . '/', $key, $names, $lifetime, $grace, $counts );
+                else
+                    $this->gcRecord( $dir . '/' . $folder . '/', $names, $grace, $counts );
+            }
+        }
+        if ( $limits['continue'] )
+            @unlink( $positionFile );
+        return $counts;
+    }
+
+    /** Where a run of gc() with limits stopped: "<folder>/<key>" of the next entry; none after a complete run. */
+    const GC_POSITION_FILE = 'gc.position';
+
+    /** Files gc() looks at between two looks at the load. */
+    const GC_LOAD_FILES = 200;
+
+    /** Seconds gc() waits in one go for the load to fall before it ends the run. */
+    const GC_LOAD_WAIT = 60;
+
+    /** The files of one entry: the metadata, its bodies, debug bars and what an interrupted write left. */
+    private function gcEntry( $path, $key, array $names, $lifetime, $grace, array &$counts )
+    {
+        $live = null;
+        if ( in_array( $key . '.meta', $names, true ) )
+        {
+            $metaFile = $path . $key . '.meta';
+            clearstatcache();
+            $written = @filemtime( $metaFile );
+            if ( $written === false )
+                return;
+            $current = false;
+            if ( microtime( true ) - $written <= $lifetime )
             {
                 $meta = json_decode( (string)@file_get_contents( $metaFile ), true );
                 $current = is_array( $meta ) && ( $meta['v'] ?? 0 ) === self::FORMAT
-                    && $now - $meta['created'] <= $meta['maxAge']
+                    && microtime( true ) - $meta['created'] <= $meta['maxAge']
                     && $this->isCurrent( $meta['created'], (array)$meta['tags'] );
-                if ( $current )
-                {
-                    $live[basename( $metaFile, '.meta' ) . '.' . substr( $meta['etag'], 0, 16 ) . '.body'] = true;
-                    $counts['kept']++;
-                }
-                else if ( @unlink( $metaFile ) )
-                {
-                    $counts['entries']++;
-                }
             }
-            foreach ( glob( $shard . '/*.body' ) ?: array() as $bodyFile )
+            if ( $current )
             {
-                if ( !isset( $live[basename( $bodyFile )] ) && $old( $bodyFile ) && @unlink( $bodyFile ) )
-                    $counts['bodies']++;
+                $live = $key . '.' . substr( $meta['etag'], 0, 16 );
+                $counts['kept']++;
             }
-            // the debug bars kept beside the bodies (storeDebugReport()) go with them
-            foreach ( glob( $shard . '/*.dbg' ) ?: array() as $dbgFile )
+            else if ( @unlink( $metaFile ) )
             {
-                if ( !isset( $live[substr( basename( $dbgFile ), 0, -4 ) . '.body'] ) && $old( $dbgFile ) && @unlink( $dbgFile ) )
-                    $counts['bodies']++;
-            }
-            foreach ( glob( $shard . '/*.tmp' ) ?: array() as $tmp )
-            {
-                if ( $old( $tmp ) && @unlink( $tmp ) )
-                    $counts['tmp']++;
+                $counts['entries']++;
             }
         }
-        $generation = $this->generation();
-        foreach ( glob( $this->config['dir'] . '/u/*/*.rec' ) ?: array() as $recFile )
+        foreach ( $names as $name )
         {
-            $rec = json_decode( (string)@file_get_contents( $recFile ), true );
-            if ( ( !is_array( $rec ) || (int)( $rec['gen'] ?? 0 ) !== $generation ) && @unlink( $recFile ) )
-                $counts['records']++;
+            $ext = strrchr( $name, '.' );
+            // the debug bars kept beside the bodies (storeDebugReport()) go with them
+            if ( $ext === '.body' || $ext === '.dbg' )
+                $count = 'bodies';
+            else if ( $ext === '.tmp' || $ext === '.refresh' )
+                $count = 'tmp';
+            else
+                continue;
+            if ( $live !== null && $count === 'bodies' && substr( $name, 0, -strlen( $ext ) ) === $live )
+                continue;
+            if ( $this->gcOld( $path . $name, $grace ) && @unlink( $path . $name ) )
+                $counts[$count]++;
         }
-        return $counts;
+    }
+
+    /** The user context record of one user, and what an interrupted write left of it. */
+    private function gcRecord( $path, array $names, $grace, array &$counts )
+    {
+        foreach ( $names as $name )
+        {
+            $ext = strrchr( $name, '.' );
+            if ( $ext === '.rec' )
+            {
+                $rec = json_decode( (string)@file_get_contents( $path . $name ), true );
+                if ( ( !is_array( $rec ) || (int)( $rec['gen'] ?? 0 ) !== $this->generation() ) && @unlink( $path . $name ) )
+                    $counts['records']++;
+            }
+            else if ( $ext === '.tmp' && $this->gcOld( $path . $name, $grace ) && @unlink( $path . $name ) )
+            {
+                $counts['tmp']++;
+            }
+        }
+    }
+
+    /** Whether $file was written more than $grace seconds ago; asked right before it is removed, never from PHP's stat cache. */
+    private function gcOld( $file, $grace )
+    {
+        clearstatcache();
+        $written = @filemtime( $file );
+        return $written !== false && microtime( true ) - $written > $grace;
+    }
+
+    /** Waits until the load is at $limit or below; false when it stays above for GC_LOAD_WAIT seconds. */
+    private function gcWaitForLoad( $limit, &$waited )
+    {
+        for ( $left = self::GC_LOAD_WAIT; $this->gcLoad() > $limit; $left -= 5 )
+        {
+            if ( $left <= 0 )
+                return false;
+            $this->gcSleep( 5 );
+            $waited += 5;
+        }
+        return true;
+    }
+
+    /** The load average of the last minute; 0 where the system has none (Windows). */
+    protected function gcLoad()
+    {
+        $load = function_exists( 'sys_getloadavg' ) ? @sys_getloadavg() : false;
+        return is_array( $load ) ? (float)$load[0] : 0.0;
+    }
+
+    protected function gcSleep( $seconds )
+    {
+        sleep( $seconds );
     }
 
     /**

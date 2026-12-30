@@ -273,7 +273,13 @@ SharedStateCacheTime=5
   the last purge, the settings, and buttons to purge everything, remove dead
   entries and reset the counters.
 - The `cache_cleanup` cronjob part removes expired, purged and orphaned files
-  (`cronjobs/httpcache_cleanup.php`).
+  (`cronjobs/httpcache_cleanup.php`). An expired page stays on disk until the same address is asked for again, so run
+  the part daily on every web server that keeps this cache, once per var directory:
+  `php runcronjobs.php -s <siteaccess> cache_cleanup`. Without it the directory grows with every address ever visited.
+  From 6.0.15 (2026-12-30) the cleanup looks at the file date first, so old entries are removed without being opened,
+  and `[HttpCacheCleanupSettings]` in `httpcache.ini` limits a run: `MaxFilesPerRun`, `MaxRunTime` (1800 seconds) and
+  `MaxLoad`. A run that reaches a limit stops between two entries and the next one continues there. Pages that are
+  still valid, and pages written while it runs, stay.
 
 ## What is never cached
 

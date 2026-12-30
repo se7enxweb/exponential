@@ -252,7 +252,13 @@ SharedStateCacheTime=5
   Anfragen verfehlt haben, Einträge, Plattenbelegung, Benutzerkontexte, die letzte Leerung, die Einstellungen und
   Schaltflächen, um alles zu leeren, tote Einträge zu entfernen und die Zähler zurückzusetzen.
 - Der Cronjob-Teil `cache_cleanup` entfernt abgelaufene, geleerte und verwaiste Dateien
-  (`cronjobs/httpcache_cleanup.php`).
+  (`cronjobs/httpcache_cleanup.php`). Eine abgelaufene Seite bleibt auf der Platte, bis dieselbe Adresse wieder
+  angefragt wird. Lassen Sie den Teil deshalb täglich auf jedem Webserver mit diesem Cache laufen, einmal je
+  var-Verzeichnis: `php runcronjobs.php -s <Siteaccess> cache_cleanup`. Ohne ihn wächst das Verzeichnis mit jeder je
+  besuchten Adresse. Ab 6.0.15 (2026-12-30) prüft das Aufräumen zuerst das Dateidatum und entfernt alte Einträge, ohne
+  sie zu öffnen. `[HttpCacheCleanupSettings]` in `httpcache.ini` begrenzt einen Lauf: `MaxFilesPerRun`, `MaxRunTime`
+  (1800 Sekunden) und `MaxLoad`. Ein Lauf, der eine Grenze erreicht, endet zwischen zwei Einträgen, und der nächste
+  macht dort weiter. Noch gültige Seiten und Seiten, die währenddessen geschrieben werden, bleiben.
 
 ## Was nie gecacht wird
 

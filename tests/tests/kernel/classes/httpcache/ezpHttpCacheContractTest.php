@@ -33,6 +33,10 @@
  *  HC-29 — Without a cache time (or without APCu) the shared state is read on every lookup
  *  HC-30 — The page stored for anonymous visitors goes out with the caching headers of the next answer from the cache
  *  HC-31 — A server with other session storage (a files path or a redis target) never writes over the contract
+ *  HC-32 — The cleanup judges by the file date first: old metadata is removed unread, with its body, and a renewed page stays
+ *  HC-33 — A cleanup with a limit stops between two entries and the next one continues there until everything was looked at
+ *  HC-34 — A page written while a cleanup runs survives it
+ *  HC-35 — The cleanup waits while the load is above the limit, and ends when it stays there
  *
  * No database, no kernel: the contract is pure PHP by design.
  *
@@ -90,7 +94,7 @@ class ezpHttpCacheContractTest extends PHPUnit\Framework\TestCase
                       'cookies' => $cookies, 'acceptEncoding' => '', 'ifNoneMatch' => null );
     }
 
-    private function storeAnonymous( ezpHttpCacheContract $c, $uri, $body, array $tags = array( 'ez-all' ), $maxAge = null )
+    public function storeAnonymous( ezpHttpCacheContract $c, $uri, $body, array $tags = array( 'ez-all' ), $maxAge = null )
     {
         $key = $c->entryKey( 'https', 'example.org', 'site', $uri, $c->anonymousContext( 'site' ) );
         return array( $key, $c->storeEntry( $key, 200, array( 'Content-Type' => 'text/html' ), $body, $tags, array(), $maxAge ) );
@@ -974,5 +978,139 @@ class ezpHttpCacheContractTest extends PHPUnit\Framework\TestCase
         $this->assertSame( 'public, max-age=300, stale-while-revalidate=60',
                            ezpHttpCacheContract::publicCacheControl( array(), $now, array( 60, 0 ) ), 'a window of 0 is left out' );
         $this->assertSame( 'public, max-age=300', ezpHttpCacheContract::publicCacheControl( array(), $now, array( -5, -1 ) ) );
+    }
+
+    /** Every file of an entry, as names. */
+    private function filesOf( $key )
+    {
+        return array_map( 'basename', glob( $this->dir . '/e/' . substr( $key, 0, 2 ) . '/' . $key . '.*' ) ?: array() );
+    }
+
+    /** Dates every file of an entry $seconds back; the metadata itself still says the page was made now. */
+    private function age( $key, $seconds )
+    {
+        foreach ( $this->filesOf( $key ) as $name )
+            touch( $this->dir . '/e/' . substr( $key, 0, 2 ) . '/' . $name, time() - $seconds );
+    }
+
+    /** HC-32 */
+    public function testCleanupJudgesByTheFileDateFirst()
+    {
+        $c = $this->contract();
+        list( $keep ) = $this->storeAnonymous( $c, '/keep', 'keep' );
+        list( $old ) = $this->storeAnonymous( $c, '/old', 'old' );
+        list( $renewed ) = $this->storeAnonymous( $c, '/renewed', 'renewed' );
+        $this->age( $old, 90000 );
+        $this->age( $renewed, 90000 );
+        $this->storeAnonymous( $c, '/renewed', 'renewed' );
+        file_put_contents( $this->dir . '/contract.php.1.2.tmp', '' );
+        touch( $this->dir . '/contract.php.1.2.tmp', time() - 90000 );
+        $counts = $c->gc();
+        // the metadata of /old says "made now": only its file date can have decided
+        $this->assertSame( array(), $this->filesOf( $old ), 'the metadata and the body go together' );
+        $this->assertSame( array( 1, 1, 1, 2 ), array( $counts['entries'], $counts['bodies'], $counts['tmp'], $counts['kept'] ) );
+        $this->assertTrue( $counts['complete'] );
+        $this->assertCount( 2, $this->filesOf( $keep ) );
+        $this->assertCount( 2, $this->filesOf( $renewed ), 'a page of the same content stored again has new files' );
+        $this->assertSame( 'renewed', $c->loadEntry( $renewed )[1] );
+        $this->assertFileDoesNotExist( $this->dir . '/contract.php.1.2.tmp' );
+        $this->assertFileDoesNotExist( $this->dir . '/' . ezpHttpCacheContract::GC_POSITION_FILE );
+    }
+
+    /** HC-33 */
+    public function testCleanupInPortionsContinuesWhereItStopped()
+    {
+        $c = $this->contract();
+        $old = $keep = array();
+        for ( $i = 0; $i < 30; $i++ )
+        {
+            list( $key ) = $this->storeAnonymous( $c, '/page' . $i, 'page ' . $i );
+            if ( $i % 3 )
+            {
+                $this->age( $key, 90000 );
+                $old[] = $key;
+            }
+            else
+                $keep[] = $key;
+        }
+        $limits = array( 'files' => 7, 'continue' => true );
+        $removed = $runs = $looked = 0;
+        do
+        {
+            $counts = $c->gc( 120, $limits );
+            $removed += $counts['entries'];
+            $looked += $counts['looked'];
+            $runs++;
+            $this->assertLessThanOrEqual( 8, $counts['looked'], 'a run ends at the first entry after the limit' );
+            foreach ( $old as $key )
+                $this->assertContains( count( $this->filesOf( $key ) ), array( 0, 2 ), 'never half an entry' );
+            $this->assertSame( !$counts['complete'], is_file( $this->dir . '/' . ezpHttpCacheContract::GC_POSITION_FILE ) );
+        }
+        while ( !$counts['complete'] && $runs < 50 );
+        $this->assertTrue( $counts['complete'] );
+        $this->assertSame( 8, $runs );
+        $this->assertSame( 60, $looked, 'every file once' );
+        $this->assertSame( 20, $removed );
+        foreach ( $keep as $key )
+            $this->assertNotNull( $c->loadEntry( $key ) );
+        // a run without "continue" always looks at everything, and a damaged position is not followed
+        file_put_contents( $this->dir . '/' . ezpHttpCacheContract::GC_POSITION_FILE, '../../x' );
+        $this->assertSame( 20, $c->gc( 120, array( 'continue' => true ) )['looked'] );
+        $this->assertSame( 20, $c->gc()['looked'] );
+        // the time limit
+        $this->assertFalse( $c->gc( 120, array( 'seconds' => 0.0000001 ) )['complete'] );
+    }
+
+    /** HC-34 */
+    public function testPageWrittenDuringTheCleanupSurvives()
+    {
+        $c = new ezpHttpCacheContractTestLoad( $this->contract()->config );
+        list( $renewed ) = $this->storeAnonymous( $c, '/renewed', 'before' );
+        $this->age( $renewed, 90000 );
+        // gcLoad() is asked after a folder was listed and before its entries are looked at
+        $test = $this;
+        $c->onLoad = function () use ( $test, $c ) {
+            $test->storeAnonymous( $c, '/renewed', 'after' );
+            return 0;
+        };
+        $counts = $c->gc( 120, array( 'load' => 10 ) );
+        $this->assertSame( 0, $counts['entries'] );
+        $this->assertSame( 1, $counts['kept'] );
+        $this->assertSame( 'after', $c->loadEntry( $renewed )[1] );
+        $this->assertCount( 2, $this->filesOf( $renewed ) );
+    }
+
+    /** HC-35 */
+    public function testCleanupWaitsForTheLoad()
+    {
+        $c = new ezpHttpCacheContractTestLoad( $this->contract()->config );
+        list( $old ) = $this->storeAnonymous( $c, '/old', 'old' );
+        $this->age( $old, 90000 );
+        $c->onLoad = function () { return 11; };
+        $counts = $c->gc( 120, array( 'load' => 10, 'continue' => true ) );
+        $this->assertFalse( $counts['complete'] );
+        $this->assertSame( ezpHttpCacheContract::GC_LOAD_WAIT, $counts['waited'] );
+        $this->assertCount( 2, $this->filesOf( $old ), 'nothing is removed while the load is high' );
+        $loads = array( 12, 11, 10 );
+        $c->onLoad = function () use ( &$loads ) { return count( $loads ) > 1 ? array_shift( $loads ) : $loads[0]; };
+        $counts = $c->gc( 120, array( 'load' => 10, 'continue' => true ) );
+        $this->assertTrue( $counts['complete'] );
+        $this->assertSame( 10, $counts['waited'] );
+        $this->assertSame( array(), $this->filesOf( $old ) );
+    }
+}
+
+/** A contract whose load average the test says, and that never sleeps. */
+class ezpHttpCacheContractTestLoad extends ezpHttpCacheContract
+{
+    public $onLoad;
+
+    protected function gcLoad()
+    {
+        return (float)call_user_func( $this->onLoad );
+    }
+
+    protected function gcSleep( $seconds )
+    {
     }
 }
