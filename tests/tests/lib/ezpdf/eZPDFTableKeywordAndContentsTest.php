@@ -33,4 +33,54 @@ class eZPDFTableKeywordAndContentsTest extends PHPUnit\Framework\TestCase
         $this->assertSame( array( 'First chapter' ), array_unique( array_column( $pdf->TOC, 'label' ) ) );
         $this->assertSame( array( 'two words' ), array_keys( $pdf->KeywordArray ) );
     }
+
+    /** Each call adds its own text: what an earlier call wrote is not written again */
+    public function testASecondTextDoesNotRepeatTheFirst()
+    {
+        $pdf = self::pdf();
+        $pdf->ezText( "<C:callInsertTOC:One,1>First text\n" );
+        $pdf->ezText( "Second text\n" );
+        $pdf->ezText( '' );
+        $this->assertSame( array( 'One' ), array_column( $pdf->TOC, 'label' ) );
+        $this->assertSame( array( 'First text', 'Second text' ), self::texts( $pdf ) );
+    }
+
+    public static function contents()
+    {
+        return array(
+            'without page numbers' => array( '', 18, array() ),
+            'with page numbers' => array( '<C:callStartPageCounter:start:1:identifier:main>', 18, array( '1' ) ),
+            'a size of one digit' => array( '<C:callStartPageCounter:start:1:identifier:main>', 8, array( '1' ) ),
+        );
+    }
+
+    /**
+     * The table of contents with dots up to the page number, as the template content/pdf/toc.tpl asks for it
+     *
+     * @dataProvider contents
+     */
+    #[PHPUnit\Framework\Attributes\DataProvider('contents')]
+    public function testContentsWithDots( $counter, $size, $number )
+    {
+        $pdf = self::pdf();
+        $pdf->ezText( "$counter<C:callInsertTOC:One,1>Heading\n" );
+        $pdf->insertTOC( array( $size ), array( 0 ), true, 'Contents' );
+        $this->assertSame( array_merge( array( 'Heading', 'Contents', 'One' ), $number ), self::texts( $pdf ) );
+        if ( $number )
+            $this->assertMatchesRegularExpression( '/ ' . $size . '\.0 Tf\s+\(1\) Tj/', $pdf->ezOutput( 1 ) );
+    }
+
+    private static function pdf()
+    {
+        $pdf = new eZPDFTable();
+        $pdf->selectFont( dirname( __DIR__, 4 ) . '/lib/ezpdf/classes/fonts/Helvetica' );
+        return $pdf;
+    }
+
+    /** @return string[] the texts of the document in the order they were written */
+    private static function texts( $pdf )
+    {
+        preg_match_all( '/\(([^()]*)\) Tj/', $pdf->ezOutput( 1 ), $match );
+        return array_values( array_filter( array_map( 'trim', $match[1] ), 'strlen' ) );
+    }
 }

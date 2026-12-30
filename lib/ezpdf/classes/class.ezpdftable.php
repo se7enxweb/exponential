@@ -1558,7 +1558,7 @@ class eZPDFTable extends Cezpdf
                                     $sizeArray[$v['level']-1],
                                     array( 'left' => $indentArray[$v['level']-1],
                                            'right' => 100 ) );
-                    Cezpdf::ezText( '<C:dots:'. $sizeArray[$v['level']-1].$v['localPageNumber'] .'>',
+                    Cezpdf::ezText( '<C:dots:'. $sizeArray[$v['level']-1] .':'. $v['localPageNumber'] .'>',
                                     $sizeArray[$v['level']-1] );
                     Cezpdf::ezText( "\n", $sizeArray[$v['level']-1] );
                 }
@@ -1581,10 +1581,9 @@ class eZPDFTable extends Cezpdf
     function dots($info)
     {
         // draw a dotted line over to the right and put on a page number
-        $tmp = $info['p'];
-        $size = substr($tmp, 0, 2);
+        // size:page number; the page number is empty in a document that has none
+        list( $size, $lbl ) = explode( ':', $info['p'], 2 );
         $thick=1;
-        $lbl = substr($tmp,2);
         $xpos = $this->ez['pageWidth'] - $this->rightMargin() - $this->leftMargin();
 
         $this->saveState();
@@ -1592,7 +1591,7 @@ class eZPDFTable extends Cezpdf
         $this->line($xpos,$info['y'],$info['x']+5,$info['y']);
         $this->restoreState();
         $this->addText($xpos+5,$info['y'],$size,$lbl);
-        $this->setXOffset( $xpos+5+$this->getTextWidth($lbl, $size) );
+        $this->setXOffset( $xpos+5+$this->getTextWidth( $size, $lbl ) );
     }
 
     /**
@@ -2595,9 +2594,13 @@ class eZPDFTable extends Cezpdf
     */
     function outputDocSpecification()
     {
-        foreach( array_keys( $this->DocSpecification ) as $key )
+        // written once: the next ezText() starts with an empty specification
+        $specification = $this->DocSpecification;
+        $this->DocSpecification = array();
+        $return = $this->y;
+        foreach( array_keys( $specification ) as $key )
         {
-            $outputElement =& $this->DocSpecification[$key];
+            $outputElement =& $specification[$key];
 
             $documentSpec =& $outputElement['docSpec'];
 
