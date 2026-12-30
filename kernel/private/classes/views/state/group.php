@@ -79,7 +79,16 @@ class Group extends \Exponential\Runnable\ModuleView
                                 'before' => array( 'identifier' => (string)$removeState->attribute( 'identifier' ) ) ) );
                     }
                 }
+                $removedStateIDs = array();
+                foreach ( $group->states() as $state )
+                    if ( in_array( $state->attribute( 'id' ), (array)$removeIDList ) )
+                        $removedStateIDs[] = $state->attribute( 'id' );
                 $group->removeStatesByID( $removeIDList );
+                foreach ( $removedStateIDs as $removedStateID )
+                    \ezpEvent::getInstance()->notify( 'content/state/cache', array( $removedStateID ) );
+                // the states that stay have new positions
+                if ( $removedStateIDs )
+                    \ezpEvent::getInstance()->notify( 'content/state/group/cache', array( $group->attribute( 'id' ) ) );
                 $feedback[] = array( 'ok' => true, 'message' => \ezpI18n::tr( 'design/admin/state/group', 'The selected states were removed.' ) );
             }
             else if ( $currentAction == 'Edit' )
@@ -97,7 +106,10 @@ class Group extends \Exponential\Runnable\ModuleView
                 $stateIDList = array_keys( $orderArray );
 
                 if ( $group->reorderStates( $stateIDList ) )
+                {
+                    \ezpEvent::getInstance()->notify( 'content/state/group/cache', array( $group->attribute( 'id' ) ) );
                     $feedback[] = array( 'ok' => true, 'message' => \ezpI18n::tr( 'design/admin/state/group', 'The order was saved. The first state is the default for new objects.' ) );
+                }
                 else
                     $feedback[] = array( 'ok' => false, 'message' => \ezpI18n::tr( 'design/admin/state/group', 'The order could not be saved: the list of states has changed. Look at it again and save once more.' ) );
             }

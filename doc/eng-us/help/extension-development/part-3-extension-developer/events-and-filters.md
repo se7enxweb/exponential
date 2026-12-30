@@ -85,6 +85,7 @@ Found in the kernel's code with `grep -rn "getInstance()->notify\|getInstance()-
 | `content/view/cachekeys` | filter | the keys of the view cache (add a key, for example per user group) |
 | `content/cache`, `content/cache/version`, `content/cache/all` | notify | caches of nodes and objects were cleared: `( $nodeList, $contentObjectList )` |
 | `content/class/cache`, `content/section/cache`, `content/state/cache`, `content/translations/cache`, `user/cache/all` | notify | other caches cleared |
+| `content/state/group/cache` | notify | `( $groupID )`: a state group was added, changed or removed, or the order of its states changed (also by removing a state) |
 | `content/state/assign` | notify | `( $objectID, $selectedStateIDList )` |
 | `content/publish` | notify | an object version was published: `( $objectID, $versionNumber )` |
 | `content/move` | notify | a node was moved: `( $nodeID, $objectID, $oldParentNodeID, $newParentNodeID )` |
