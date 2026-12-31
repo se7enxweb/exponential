@@ -51,6 +51,15 @@ jobs:
           done
           (cd "$RUNNER_TEMP/new" && find . -type f) | while read f; do cp "$RUNNER_TEMP/new/$f" "$f"; done
           exit $bad
+      - name: Before the correction of finish() (this test must fail)
+        if: always()
+        run: |
+          k=lib/ezdb/classes/expduckdbindexkeeper.php; cp $k "$RUNNER_TEMP/keeper.php"; cp probe/keeper/expduckdbindexkeeper.php $k
+          bad=0
+          for v in 2.0.1 1.5.6; do
+            EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-$v/libduckdb.so" php vendor/bin/phpunit --testdox --testsuite duckdb-live --filter testIndexesWhoseTableOrColumnIsGone && bad=1
+          done
+          cp "$RUNNER_TEMP/keeper.php" $k; exit $bad
       - name: PostgreSQL
         if: always()
         run: php tests/runtests.php --dsn postgresql://postgres@127.0.0.1/testdb --db-per-test --group database --testdox --display-skipped --fail-on-skipped tests/tests/lib/ezdb/eZPostgreSQLDBChangeColumnLiveTest.php
@@ -59,4 +68,4 @@ jobs:
         run: EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-2.0.1/libduckdb.so" php vendor/bin/phpunit --testdox --display-skipped --testsuite duckdb,duckdb-live
       - name: DuckDB 1.5.6
         if: always()
-        run: EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" php vendor/bin/phpunit --testdox --display-skipped --testsuite duckdb,duckdb-live
+        run: EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" php vendor/bin/phpunit --testdox --display-skipped --fail-on-skipped --testsuite duckdb,duckdb-live

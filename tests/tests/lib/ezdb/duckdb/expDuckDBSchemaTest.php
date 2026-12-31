@@ -157,7 +157,8 @@ class expDuckDBSchemaTest extends PHPUnit\Framework\TestCase
         $this->assertNull( expDuckDBIndexKeeper::refusedTable( 'ALTER TABLE t RENAME COLUMN a TO b', $refused ) );
         $this->assertNull( expDuckDBIndexKeeper::refusedTable( 'DROP TABLE t', $refused ) );
         $this->assertNull( expDuckDBIndexKeeper::refusedTable( 'ALTER TABLE t ALTER n TYPE bigint', 'Conversion Error: Could not convert string' ) );
-        $this->assertSame( array( 'a', 'user' ), expDuckDBIndexKeeper::columns( 'CREATE UNIQUE INDEX i ON t(A, "user")' ) );
-        $this->assertSame( array( 'a' ), expDuckDBIndexKeeper::columns( 'CREATE INDEX i ON "t" (a, lower(b))' ) );
+        $this->assertSame( array( 'a', 'user' ), expDuckDBIndexKeeper::names( 'CREATE UNIQUE INDEX i ON t(A, "user")' ) );
+        $this->assertSame( array( 'a', 'b' ), expDuckDBIndexKeeper::names( 'CREATE INDEX i ON "t" (a, lower(b))' ) );
+        $this->assertSame( array( 'my b', 'c' ), expDuckDBIndexKeeper::names( "CREATE INDEX i ON \"t (x)\" ((replace(\"My b\", 'd ''e', 'f') || C))" ) );
     }
 }
