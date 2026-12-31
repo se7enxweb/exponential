@@ -20,7 +20,7 @@ a8b253dd11acd84e316a13e7fe77b8d7  .github/scripts/run-with-windows-exit-code.ps1
 b3037b334801164d18805e43aec58664  .github/skipped-tests/phpunit-lib.txt
 28775fb3880cf28097e0ee98dc610ca2  .github/skipped-tests/phpunit-other.txt
 e8ca10669c394a15fd8f1a8850450979  .github/skipped-tests/sqlserver-localdb.txt
-f78459170f879f5193d7dee0f3c377e6  .github/skipped-tests/windows.txt
+b6eb000732a31cb6b8685d8ea02e0752  .github/skipped-tests/windows.txt
 97744f968bee29d5f51e33e0ee6d081f  .github/workflows/ci-health.yml
 535040d1b5274ef45de36d58436ed63a  .github/workflows/codeql.yml
 78c08ce3dc362bed480e3e4fdd8dc8f5  .github/workflows/customtags.yml
@@ -5054,7 +5054,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-814645ad57959d489e05a8f788c7ccbe  doc/changelogs/6.0/6.0.15.md
+1045bcbc3691426be14dc6cba22d8696  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30389,7 +30389,7 @@ d638db854cf58d6b14b5ddfaa10eda60  kernel/classes/datatypes/ezfloat/ezfloattype.p
 82cbd972bfba03e2d68c5863e2deef22  kernel/classes/datatypes/ezimage/expimagecopy.php
 7c7fe9be7457ef7c8fff9a9d7a582c58  kernel/classes/datatypes/ezimage/ezimagealiashandler.php
 e15182be1b8f18785685a32e605a2711  kernel/classes/datatypes/ezimage/ezimagefile.php
-c26bc808992c7c96eaac0b774ed4e8d1  kernel/classes/datatypes/ezimage/ezimagetype.php
+ddabf36fd5690aeca99a4a14caf320a1  kernel/classes/datatypes/ezimage/ezimagetype.php
 97d9c3a24bb91eb97f3c221c4da87028  kernel/classes/datatypes/ezinisetting/ezinisettingtype.php
 fc55cb27d76c2119ce48d5dfec8f3f0a  kernel/classes/datatypes/ezinteger/ezintegertype.php
 48a9036955bb967d1ba1dd8f7c43897f  kernel/classes/datatypes/ezisbn/ezisbn10to13converter.php
@@ -35690,6 +35690,7 @@ d9b417591fa84ccf842bea2c06c1ecbe  tests/tests/kernel/classes/datatypes/eZDataTyp
 27b982648031e3ab4705e08c9571f96e  tests/tests/kernel/classes/datatypes/eZISBNAndAuthorDatatypesTest.php
 cb5b9e148aef8056637d77d06e0e4a77  tests/tests/kernel/classes/datatypes/eZIdentifierAndRangeOptionDatatypesTest.php
 38e3bcdb35affc02d458c8be19970677  tests/tests/kernel/classes/datatypes/eZImageTypeAltTextTest.php
+4260b734d6625f43adb84edc9b710089  tests/tests/kernel/classes/datatypes/eZImageTypeImportDirectoriesTest.php
 4829503b8387362fa9fb75cd8be9fb7e  tests/tests/kernel/classes/datatypes/eZIniSettingDatatypeTest.php
 c7a979463957b31af5341565b3cea11e  tests/tests/kernel/classes/datatypes/eZMatrixAndOptionDatatypesTest.php
 c7b25607f2bd3704c20b23ca6ef35a0a  tests/tests/kernel/classes/datatypes/eZMultiOption2EditInputTest.php
