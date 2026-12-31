@@ -18,11 +18,12 @@ This page answers the language questions public bodies ask about Exponential. Th
 
 1. [Can we publish in several languages?](#can-we-publish-in-several-languages)
 2. [Which languages are possible?](#which-languages-are-possible)
-3. [Are right-to-left languages supported?](#are-right-to-left-languages-supported)
-4. [Can staff use the administration in their language?](#can-staff-use-the-administration-in-their-language)
-5. [What happens when a translation is missing?](#what-happens-when-a-translation-is-missing)
-6. [Can translations be approved before publishing?](#can-translations-be-approved-before-publishing)
-7. [Is there machine translation?](#is-there-machine-translation)
+3. [How many content languages can one installation have?](#how-many-content-languages-can-one-installation-have)
+4. [Are right-to-left languages supported?](#are-right-to-left-languages-supported)
+5. [Can staff use the administration in their language?](#can-staff-use-the-administration-in-their-language)
+6. [What happens when a translation is missing?](#what-happens-when-a-translation-is-missing)
+7. [Can translations be approved before publishing?](#can-translations-be-approved-before-publishing)
+8. [Is there machine translation?](#is-there-machine-translation)
 
 ## Can we publish in several languages?
 
