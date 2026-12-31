@@ -63,6 +63,37 @@ class expRadSurveyHelpersTest extends PHPUnit\Framework\TestCase
         expRADSurvey::reset();
     }
 
+    public function testWhetherTheCodeOfATemplateOperatorIsFound()
+    {
+        $script = $this->scratch . '/k1eoperators.php';
+        file_put_contents( $script, "<?php\n// class k1eOnlyInAComment\nfinal class k1eFoundOperators\n{\n}\n" );
+        $entry = array( 'name' => 'k1e', 'kind' => 'operator', 'class' => '', 'script' => '', 'builder' => '', 'from' => '' );
+
+        expRADSurvey::reset();
+        $this->assertTrue( expRADSurvey::callableFound( array( 'class' => 'expRADSurvey' ) + $entry ), 'in the autoload map' );
+        $this->assertTrue( expRADSurvey::callableFound( array( 'class' => __CLASS__ ) + $entry ), 'in memory' );
+        $this->assertTrue( expRADSurvey::callableFound( array( 'class' => 'k1eFoundOperators', 'script' => $script ) + $entry ), 'in the script' );
+        $this->assertFalse( class_exists( 'k1eFoundOperators', false ), 'looked up without loading it' );
+        $this->assertFalse( expRADSurvey::callableFound( array( 'class' => 'k1eFoundOperator', 'script' => $script ) + $entry ), 'misspelled' );
+        $this->assertFalse( expRADSurvey::callableFound( array( 'class' => 'k1eOnlyInAComment', 'script' => $script ) + $entry ) );
+        $this->assertFalse( expRADSurvey::callableFound( array( 'class' => 'k1eFoundOperators', 'script' => $script . '.gone' ) + $entry ) );
+        $this->assertFalse( expRADSurvey::callableFound( $entry ), 'no class at all' );
+        $this->assertTrue( expRADSurvey::callableFound( array( 'class' => 'strlen', 'builder' => 'strlen' ) + $entry ), 'built by a function' );
+        $this->assertFalse( expRADSurvey::callableFound( array( 'class' => 'k1e_no_such_function', 'builder' => 'k1e_no_such_function' ) + $entry ) );
+        expRADSurvey::reset();
+    }
+
+    public function testEveryOperatorOfTheKernelHasItsCode()
+    {
+        expRADSurvey::reset();
+        $missing = array();
+        foreach ( expRADSurvey::templateCallables() as $entry )
+            if ( strpos( $entry['from'], 'extension/' ) !== 0 && !expRADSurvey::callableFound( $entry ) )
+                $missing[] = $entry['name'] . ' ' . $entry['class'];
+        expRADSurvey::reset();
+        $this->assertSame( array(), $missing );
+    }
+
     public function testOrderOfSettingsAndRepositories()
     {
         $settings = array(

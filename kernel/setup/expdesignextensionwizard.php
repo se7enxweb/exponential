@@ -665,7 +665,7 @@ class expDesignExtensionWizard extends expExtensionWizard
         foreach ( $paths as $path )
             $readme .= "- `" . $path . "`\n";
 
-        $readme .= "\n## Licence\n\n" . self::licenceLine( $settings ) . "\n\n"
+        $readme .= "\n## License\n\n" . self::licenceLine( $settings ) . "\n\n"
                  . "## Overriding a template\n\n"
                  . "Templates in `design/" . $name . "/templates` replace the kernel's by name.\n"
                  . "To replace one for particular content instead, add a block to\n"

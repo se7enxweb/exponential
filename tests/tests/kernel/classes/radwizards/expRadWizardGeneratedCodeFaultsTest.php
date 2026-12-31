@@ -3,7 +3,8 @@
  * Faults a docs writer found in what the Setup > RAD wizards generate, each pinned:
  * - template extension wizard: operator calls in the README and examples are positional ({$v|op( 3, 'text' )}), the
  *   parser refuses name=value inside an operator's brackets; operatorTemplateHints() has no duplicate key; the
- *   README's autoload command is one ezpgenerateautoloads.php accepts (--extension takes no value)
+ *   README's autoload command is one ezpgenerateautoloads.php accepts (--extension takes no value); the example for
+ *   trying an operator from a script runs as written
  * - datatype wizard: templates under design/standard/templates, where DesignExtensions[] finds them; the edit
  *   template posts the field the storage chosen implies, and the class names the same; no DataTypeGroup[]
  * - module wizard: templates under design/standard/templates; only number parameters are cast to int
@@ -70,6 +71,71 @@ class expRadWizardGeneratedCodeFaultsTest extends PHPUnit\Framework\TestCase
             $this->assertDoesNotMatchRegularExpression( '/\|k1e_shout\([^)]*\w=/', $files[$path], $path );
             $this->assertStringContainsString( "|k1e_shout( 3, 'text', true() )", $files[$path], $path );
         }
+    }
+
+    /**
+     * Follows doc/examples.php to the letter: the template line goes into doc/try.tpl, the lines after it are run.
+     */
+    public function testTheExampleForTryingAnOperatorRuns()
+    {
+        $settings = expTemplateExtensionWizard::settings( array(
+            'name' => 'k1e_try_ext', 'licence' => 'MIT', 'operators' => 'k1e_try', 'parameters' => 'limit integer',
+            'input' => 1, 'output' => 1, 'submitted' => 1, 'parts' => self::allParts( 'expTemplateExtensionWizard' ) ) );
+        $files = expTemplateExtensionWizard::files( $settings );
+
+        $this->assertSame( 1, preg_match( '~as doc/try\.tpl in\n// this extension:\n//\n//     ([^\n]+)\n//\n.*?\n\n(\$tpl = .*?)\n\n\n// ~s', $files['doc/examples.php'], $match ) );
+        $this->assertStringContainsString( '|k1e_try', $match[1] );
+
+        $scratch = expRadWizardTestHelper::scratch( 'try' );
+        $before = expRadWizardTestHelper::injectSiteIni( array( 'ExtensionSettings' => array( 'AdditionalExtensionDirectories' => array( $scratch ) ) ) );
+        try
+        {
+            foreach ( $files + array( 'doc/try.tpl' => $match[1] ) as $path => $contents )
+            {
+                if ( !is_dir( dirname( "$scratch/k1e_try_ext/$path" ) ) )
+                    mkdir( dirname( "$scratch/k1e_try_ext/$path" ), 0777, true );
+                file_put_contents( "$scratch/k1e_try_ext/$path", $contents );
+            }
+
+            eZTemplate::resetInstance();
+            $eZTemplateOperatorArray = array();
+            include "$scratch/k1e_try_ext/autoloads/eztemplateautoload.php";
+            $this->assertCount( 1, $eZTemplateOperatorArray );
+            foreach ( glob( "$scratch/k1e_try_ext/autoloads/*operators.php" ) as $file )
+                require_once $file;
+            eZTemplate::factory()->registerAutoloadOperators( $eZTemplateOperatorArray[0] );
+
+            ob_start();
+            try
+            {
+                eval( $match[2] );
+            }
+            finally
+            {
+                $output = ob_get_clean();
+            }
+        }
+        finally
+        {
+            eZTemplate::resetInstance();
+            expRadWizardTestHelper::restoreInjected( $before );
+            expRadWizardTestHelper::removeTree( $scratch );
+        }
+
+        // an operator without code of its own leaves the value alone; both logs are empty
+        $this->assertSame( "something\nArray\n(\n)\nArray\n(\n)\n", $output );
+    }
+
+    public function testTheParameterCommentSaysHowATemplateCallsIt()
+    {
+        list( , $files ) = $this->templateFiles();
+        $code = '';
+        foreach ( $files as $path => $contents )
+            if ( strpos( $contents, 'function namedParameterPerOperator' ) !== false )
+                $code = $contents;
+        $this->assertNotSame( '', $code );
+        $this->assertStringContainsString( '{$value|k1e_shout( 3 )}', $code );
+        $this->assertDoesNotMatchRegularExpression( '/\|k1e_shout\([^)]*\w=/', $code );
     }
 
     public function testOperatorHintsHaveEachKeyOnce()

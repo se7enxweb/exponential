@@ -3015,7 +3015,7 @@ class expHandlerWizard extends expExtensionWizard
         $readme .= "is found:\n\n```sh\nphp bin/php/ezcache.php --clear-all\n";
         $readme .= "php bin/php/ezpgenerateautoloads.php --extension\n```\n\n";
 
-        $readme .= "## Licence\n\n" . self::licenceLine( $settings ) . "\n\n";
+        $readme .= "## License\n\n" . self::licenceLine( $settings ) . "\n\n";
 
         if ( count( $paths ) )
         {

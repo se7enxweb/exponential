@@ -302,6 +302,18 @@ abstract class expExtensionWizard
     }
 
     /**
+     * A name as the end of a sentence: one that ends with a period, such as
+     * "Example Ltd.", gets no second one.
+     *
+     * @param string $text
+     * @return string
+     */
+    protected static function sentence( $text )
+    {
+        return substr( $text, -1 ) === '.' ? $text : $text . '.';
+    }
+
+    /**
      * The licence in a line or two, for the head of a generated file.
      *
      * A file that carries no notice says nothing about how it may be used, and
@@ -318,15 +330,15 @@ abstract class expExtensionWizard
         switch ( $settings['licence'] )
         {
             case 'MIT':
-                return " * Copyright (c) " . $year . " " . $holder . ". Released under the MIT licence;\n"
+                return " * Copyright (c) " . $year . " " . self::sentence( $holder ) . " Released under the MIT license;\n"
                      . " * see LICENSE for the terms.\n";
 
             case 'LicenseRef-Proprietary':
-                return " * Copyright (c) " . $year . " " . $holder . ". All rights reserved.\n"
+                return " * Copyright (c) " . $year . " " . self::sentence( $holder ) . " All rights reserved.\n"
                      . " * Not to be copied, distributed or used without written permission.\n";
 
             case 'GPL-2.0-or-later':
-                return " * Copyright (c) " . $year . " " . $holder . ".\n"
+                return " * Copyright (c) " . $year . " " . self::sentence( $holder ) . "\n"
                      . " *\n"
                      . " * This program is free software; you can redistribute it and/or modify it under\n"
                      . " * the terms of the GNU General Public License as published by the Free Software\n"
@@ -336,7 +348,7 @@ abstract class expExtensionWizard
 
         $gnu = self::gnuLicence( $settings['licence'] );
         if ( $gnu )
-            return " * Copyright (c) " . $year . " " . $holder . ".\n"
+            return " * Copyright (c) " . $year . " " . self::sentence( $holder ) . "\n"
                  . " *\n"
                  . " * This program is free software; you can redistribute it and/or modify it under\n"
                  . " * the terms of the " . $gnu['name'] . " as published by the Free\n"
@@ -348,7 +360,7 @@ abstract class expExtensionWizard
         $entry = self::licenceEntry( $settings );
         $name  = $entry ? $entry['name'] : $settings['licence'];
 
-        return " * Copyright (c) " . $year . " " . $holder . ".\n"
+        return " * Copyright (c) " . $year . " " . self::sentence( $holder ) . "\n"
              . " *\n"
              . " * Licensed under the " . $name . "\n"
              . " * (SPDX-License-Identifier: " . $settings['licence'] . ")." . ( $entry && $entry['url'] ? "\n * " . $entry['url'] : '' ) . "\n"

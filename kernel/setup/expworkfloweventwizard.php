@@ -1141,7 +1141,7 @@ class expWorkflowEventWizard extends expExtensionWizard
         $readme .= "The event then appears in **Setup > Workflows** when an event is added to a\n";
         $readme .= "workflow, and the workflow is attached to an operation under **Triggers**.\n\n";
 
-        $readme .= "## Licence\n\n" . self::licenceLine( $settings ) . "\n\n";
+        $readme .= "## License\n\n" . self::licenceLine( $settings ) . "\n\n";
 
         if ( count( $paths ) )
         {

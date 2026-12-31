@@ -2226,7 +2226,7 @@ class expModuleExtensionWizard extends expExtensionWizard
         $readme .= "described it at the time. It is not read from the table at run time, so a\n";
         $readme .= "column added to the table later has to be added to the definition too.\n\n";
 
-        $readme .= "## Licence\n\n" . self::licenceLine( $settings ) . "\n\n";
+        $readme .= "## License\n\n" . self::licenceLine( $settings ) . "\n\n";
 
         if ( count( $paths ) )
         {
