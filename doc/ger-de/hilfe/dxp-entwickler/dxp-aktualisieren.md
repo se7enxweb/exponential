@@ -30,13 +30,17 @@ Befehle; diese Seite ergänzt die Reihenfolge der Arbeit und die Prüfungen, mit
 ## Composer-Pakete aktualisieren
 
 ```bash
-composer update                                              # everything within constraints
-composer update se7enxweb/exponential-platform-dxp-core     # a single package
+composer update                                                                  # everything within constraints
+composer update se7enxweb/exponential-platform-dxp --with-all-dependencies      # the Platform packages and what they need
 
 php bin/console doctrine:migration:migrate --allow-no-migration
 php bin/console cache:clear
 php bin/console exponential:reindex                          # if the content model schema may have changed
 ```
+
+Der zweite Befehl nennt das Metapaket, weil die Platform-Pakete zusammengehören: Der Core, das Schema-Paket und die
+Bundles werden als ein Satz getestet. Nennen Sie nur den Core, wird nur der Core aktualisiert, und der Rest bleibt auf den
+älteren Versionen.
 
 Bauen Sie dann die Admin-Assets neu, wenn sich `se7enxweb/admin-ui` geändert hat
 ([Die Admin-Oberfläche](die-admin-oberflaeche.md#was-einen-neubau-braucht)), führen Sie die Tests aus und committen Sie
