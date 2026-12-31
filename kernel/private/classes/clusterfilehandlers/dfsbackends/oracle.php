@@ -1681,14 +1681,14 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
     }
 
     /**
-     * Opens the lost connection again, once per handler: with the server away, every statement of the request would
-     * otherwise wait for its own connect timeout. _connect() starts the transaction count again; the caller sets it.
+     * Opens the lost connection again. After an attempt that failed there is none for RECONNECT_PAUSE seconds: with the
+     * server away, every statement of the request would otherwise wait for its own connect timeout. _connect() starts the transaction count again; the caller sets it.
      *
      * @return bool whether there is a new connection
      */
     protected function reconnect()
     {
-        if ( $this->reconnectFailed )
+        if ( abs( time() - $this->reconnectFailed ) < self::RECONNECT_PAUSE )
             return false;
         eZDebug::writeWarning( 'The cluster database connection was lost (' . $this->lastErrorText() . '), opening it again', __METHOD__ );
         try
@@ -1702,7 +1702,7 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
         {
             eZDebug::writeError( 'The cluster database connection could not be opened again: ' . $e->getMessage(), __METHOD__ );
             $this->db = null;
-            $this->reconnectFailed = true;
+            $this->reconnectFailed = time();
             return false;
         }
     }
@@ -2283,11 +2283,16 @@ class expDFSFileHandlerOracleBackend implements eZClusterEventNotifier, expDFSFi
     protected $lastError = null;
 
     /**
-     * Whether opening a lost connection again failed once already (reconnect()).
-     *
-     * @var bool
+     * Seconds without another attempt to open a lost connection after one that failed (reconnect()).
      */
-    protected $reconnectFailed = false;
+    const RECONNECT_PAUSE = 30;
+
+    /**
+     * When opening a lost connection again failed last (reconnect()), 0 when it did not.
+     *
+     * @var int
+     */
+    protected $reconnectFailed = 0;
 
     /**
      * Whether the connection is being opened again after it was lost: never a persistent one then (reconnect()).

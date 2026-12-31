@@ -53,6 +53,16 @@ class expDFSBackendLostConnectionTest extends ezpTestCase
         $this->assertFalse( $probe->ask( 'SELECT 1' ) );
         $this->assertFalse( $probe->ask( 'SELECT 2' ) );
         $this->assertSame( 1, $probe->connects );
+
+        // it is back: tried again after the pause, not before
+        $probe->reconnects = true;
+        $probe->secondsPass( 25 );
+        $this->assertFalse( $probe->ask( 'SELECT 3' ) );
+        $this->assertSame( 1, $probe->connects );
+        $probe->secondsPass( 5 );
+        $this->assertNotFalse( $probe->ask( 'SELECT 4' ) );
+        $this->assertSame( 2, $probe->connects );
+        $this->assertSame( array( 'SELECT 4' ), $probe->ran() );
     }
 
     /** @dataProvider engines */
@@ -136,6 +146,15 @@ class expDFSBackendLostConnectionTest extends ezpTestCase
             $this->assertFalse( $probe->ask( 'SELECT 1' ) );
             $this->assertFalse( $probe->ask( 'SELECT 1' ) );
             $this->assertSame( $before + 1, $probe->connects );
+
+            // it is back: tried again after the pause, not before
+            $probe->away = false;
+            $probe->secondsPass( 25 );
+            $this->assertFalse( $probe->ask( 'SELECT 1' ) );
+            $this->assertSame( $before + 1, $probe->connects );
+            $probe->secondsPass( 5 );
+            $this->assertNotFalse( $probe->ask( 'SELECT 1' ) );
+            $this->assertSame( $before + 2, $probe->connects );
         }
         finally
         {
@@ -154,6 +173,12 @@ trait expDFSLostConnectionProbe
     public function ask( $sql )
     {
         return $this->_query( $sql, 'probe', false );
+    }
+
+    /** As if the last failed attempt to connect were $seconds longer ago */
+    public function secondsPass( $seconds )
+    {
+        $this->reconnectFailed -= $seconds;
     }
 
     public function transactions()
@@ -237,7 +262,7 @@ class expDFSSQLServerLostConnectionProbe extends expDFSFileHandlerSQLServerBacke
 {
     use expDFSLostConnectionProbe;
 
-    private $reconnects;
+    public $reconnects;
 
     public function __construct( $lost, $reconnects = true )
     {
@@ -327,7 +352,7 @@ class expDFSOracleLostConnectionProbe extends expDFSFileHandlerOracleBackend
     use expDFSLostConnectionProbe;
 
     private $lost;
-    private $reconnects;
+    public $reconnects;
     private $ran = array();
 
     public function __construct( $lost, $reconnects = true )
