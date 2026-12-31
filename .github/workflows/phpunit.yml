@@ -1715,8 +1715,6 @@ jobs:
           php vendor/bin/phpunit --colors=always --testsuite duckdb
           php vendor/bin/phpunit --colors=always --display-skipped --testsuite duckdb-live
 
-      # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
-      # login through PHP's built-in server
       # DuckDB 1.5 needs the driver to repair a file after a killed process, 2.0 does not: only this step proves it
       - name: Run the live tests on DuckDB 1.5.6
         if: matrix.duckdb != '1.5.6'
@@ -1728,6 +1726,8 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" php vendor/bin/phpunit --colors=always --display-skipped --fail-on-skipped --testsuite duckdb-live
 
+      # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
+      # login through PHP's built-in server
       - name: Install a site on DuckDB
         if: matrix.install
         run: |

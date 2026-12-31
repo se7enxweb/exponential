@@ -241,9 +241,8 @@ another database can keep its analytics in DuckDB this way.
 ## Tests
 
 `tests/tests/lib/ezdb/duckdb/` (DB-less, testsuite `duckdb`) and `.../duckdb/live/` (testsuite `duckdb-live`; skipped
-without FFI or without `EXP_TEST_DUCKDB_LIBRARY`, the path of `libduckdb.so`). The GitHub job `duckdb` runs the live tests on both
-versions, also for a pull request, and a push runs both on
-DuckDB 2.0.1 (PHP 8.5) and 1.5.6 (PHP 8.3), and on 2.0.1 installs a whole site with `exp:install --db=duckdb` and
+without FFI or without `EXP_TEST_DUCKDB_LIBRARY`, the path of `libduckdb.so`). The GitHub job `duckdb` runs both on
+DuckDB 2.0.1 (PHP 8.5) and 1.5.6 (PHP 8.3; for a pull request only the live tests), and on 2.0.1 installs a whole site with `exp:install --db=duckdb` and
 fetches its front page and the admin login.
 
 | File | What |
