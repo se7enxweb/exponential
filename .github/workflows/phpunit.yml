@@ -1720,8 +1720,14 @@ jobs:
 
       - name: Run the DuckDB tests
         run: |
-          php vendor/bin/phpunit --colors=always --testsuite duckdb
-          php vendor/bin/phpunit --colors=always --display-skipped --testsuite duckdb-live
+          # A suite that does not start, or runs fewer tests than it has, is an error
+          suite() {
+            php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/junit.xml" "${@:3}" --testsuite "$1"
+            tests=$(php -r 'echo (int)simplexml_load_file( $argv[1] )->testsuite["tests"];' "$RUNNER_TEMP/junit.xml")
+            [ "$tests" -ge "$2" ] || { echo "::error::$1 ran $tests tests, at least $2 are expected"; exit 1; }
+          }
+          suite duckdb 31
+          suite duckdb-live 17
 
       # DuckDB 1.5 needs the driver to repair a file after a killed process, 2.0 does not: only this step proves it
       - name: Run the live tests on DuckDB 1.5.6
@@ -1734,7 +1740,25 @@ jobs:
           cd "$GITHUB_WORKSPACE"
           # Both names: the data connection reads the second one, and two versions in one process crash PHP 8.5
           export EXP_TEST_DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so" DUCKDB_LIBRARY="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so"
-          php vendor/bin/phpunit --colors=always --display-skipped --fail-on-skipped --testsuite duckdb-live
+          # A suite that does not start, or runs fewer tests than it has, is an error
+          suite() {
+            php vendor/bin/phpunit --colors=always --display-skipped --log-junit "$RUNNER_TEMP/junit.xml" "${@:3}" --testsuite "$1"
+            tests=$(php -r 'echo (int)simplexml_load_file( $argv[1] )->testsuite["tests"];' "$RUNNER_TEMP/junit.xml")
+            [ "$tests" -ge "$2" ] || { echo "::error::$1 ran $tests tests, at least $2 are expected"; exit 1; }
+          }
+          suite duckdb-live 17 --fail-on-skipped
+
+      # PHP 8.5 crashes with two different libraries in one process: the driver has to prevent it
+      - name: Two DuckDB libraries in one process
+        if: matrix.duckdb != '1.5.6'
+        run: |
+          new="$RUNNER_TEMP/duckdb/libduckdb.so" old="$RUNNER_TEMP/duckdb-1.5.6/libduckdb.so"
+          mkdir -p "$RUNNER_TEMP/duckdb-copy" && cp "$new" "$RUNNER_TEMP/duckdb-copy/"
+          ln -s "$new" "$RUNNER_TEMP/libduckdb-link.so"
+          php .github/scripts/duckdb_two_libraries.php "$new" "$old" refused
+          php .github/scripts/duckdb_two_libraries.php "$old" "$new" refused
+          php .github/scripts/duckdb_two_libraries.php "$new" "$RUNNER_TEMP/duckdb-copy/libduckdb.so" used
+          php .github/scripts/duckdb_two_libraries.php "$new" "$RUNNER_TEMP/libduckdb-link.so" used
 
       # The whole site: the kernel schema and data, the package, the siteaccesses, then the front page and the admin
       # login through PHP's built-in server

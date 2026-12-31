@@ -140,7 +140,8 @@ CDEF;
      * @param string $library the shared library: an absolute path, or a name the system's loader finds
      *                        (libduckdb.so, libduckdb.dylib, duckdb.dll)
      * @throws RuntimeException without the FFI extension, with FFI switched off for this process
-     *                          (ffi.enable=preload outside the command line), or a library that does not load
+     *                          (ffi.enable=preload outside the command line), a library that does not load, or another
+     *                          one than this process has loaded, where PHP would crash (fileToLoad())
      */
     public function __construct( $library )
     {
@@ -152,9 +153,10 @@ CDEF;
         $this->Library = $library;
         if ( !isset( self::$Libraries[$library] ) )
         {
+            $file = self::fileToLoad( $library );
             try
             {
-                self::$Libraries[$library] = FFI::cdef( self::CDEF, $library );
+                self::$Libraries[$library] = FFI::cdef( self::CDEF, $file );
             }
             catch ( Throwable $e )
             {
@@ -163,6 +165,106 @@ CDEF;
             }
         }
         $this->FFI = self::$Libraries[$library];
+    }
+
+    /**
+     * The file to load for $library. On Linux, PHP 8.5 and later let a second DuckDB library use the variables of the
+     * first one in the process (they open libraries without RTLD_DEEPBIND, except in Apache's module): PHP crashes while
+     * it loads another version, and at its end after a copy of the same.
+     *
+     * @param string $library
+     * @return string $library, or the loaded file it is a copy of
+     * @throws RuntimeException for another library than the loaded one
+     */
+    protected static function fileToLoad( $library )
+    {
+        // the system's loader finds a name without a directory, and nobody else knows which file that is
+        if ( PHP_OS_FAMILY !== 'Linux' || PHP_VERSION_ID < 80500 || PHP_SAPI === 'apache2handler' || strpos( $library, '/' ) === false )
+            return $library;
+        // open_basedir and hardened systems forbid some of these files: no warning for a site that has one library
+        set_error_handler( static function () { return true; } );
+        try
+        {
+            // a PHP-FPM process can have the library of an earlier request
+            $maps = file_get_contents( '/proc/self/maps' );
+            $loaded = $maps === false ? self::loadedPaths() : self::loadedFiles( $maps );
+            if ( !$loaded || in_array( realpath( $library ), $loaded, true ) || self::isLoaded( $library ) )
+                return $library;
+            return self::copyOf( $library, $loaded );
+        }
+        finally
+        {
+            restore_error_handler();
+        }
+    }
+
+    /**
+     * Whether $library leads to a library this process has loaded, for example under a path whose file was replaced since.
+     * True without the C library of GNU, where nothing is known about a second library.
+     *
+     * @param string $library
+     * @return bool
+     */
+    protected static function isLoaded( $library )
+    {
+        try
+        {
+            $loader = FFI::cdef( 'const char *gnu_get_libc_version(void); void *dlopen(const char *file, int mode); int dlclose(void *handle);' );
+            // RTLD_LAZY | RTLD_NOLOAD
+            $handle = $loader->dlopen( $library, 1 | 4 );
+        }
+        catch ( Throwable $e )
+        {
+            return true;
+        }
+        if ( $handle === null )
+            return false;
+        $loader->dlclose( $handle );
+        return true;
+    }
+
+    /**
+     * @return string[] the files of the libraries this request has loaded, for a system that does not tell loadedFiles()
+     */
+    protected static function loadedPaths()
+    {
+        $files = array();
+        foreach ( array_keys( self::$Libraries ) as $name )
+        {
+            if ( strpos( $name, '/' ) !== false )
+                $files[] = realpath( $name ) ?: $name;
+        }
+        return array_values( array_unique( $files ) );
+    }
+
+    /**
+     * @param string $maps the content of /proc/self/maps
+     * @return string[] the DuckDB libraries in it; the name of a file that was replaced ends with " (deleted)"
+     */
+    protected static function loadedFiles( $maps )
+    {
+        preg_match_all( '~ (/\S.*/libduckdb[^/\n]*\.so[0-9.]*(?: \(deleted\))?)$~m', $maps, $files );
+        return array_values( array_unique( $files[1] ) );
+    }
+
+    /**
+     * @param string $library a file that is not loaded
+     * @param string[] $loaded loadedFiles()
+     * @return string the loaded file with the same content, or $library when it cannot be read
+     * @throws RuntimeException when none has the same content
+     */
+    protected static function copyOf( $library, array $loaded )
+    {
+        if ( !is_file( $library ) || !is_readable( $library ) )
+            return $library;
+        foreach ( $loaded as $file )
+        {
+            // the libraries have 60 MB and more: read only when the sizes are the same
+            if ( is_file( $file ) && filesize( $file ) === filesize( $library ) && hash_file( 'xxh3', $file ) === hash_file( 'xxh3', $library ) )
+                return $file;
+        }
+        throw new RuntimeException( "The DuckDB library $library was not loaded: this PHP process uses " . implode( ', ', $loaded ) . ' already, and PHP ' . PHP_VERSION
+                                    . ' crashes with two different ones. Name one library in [DuckDBSettings] Library and in DUCKDB_LIBRARY; after an update of the library, restart PHP' );
     }
 
     /**
