@@ -237,7 +237,7 @@ class expExtensionWizardBaseTest extends PHPUnit\Framework\TestCase
     public static function noticeProvider()
     {
         return array(
-            'MIT' => array( 'MIT', 'Released under the MIT licence', 'MIT License', 'MIT. See [LICENSE]' ),
+            'MIT' => array( 'MIT', 'Released under the MIT license', 'MIT License', 'MIT. See [LICENSE]' ),
             'proprietary' => array( 'LicenseRef-Proprietary', 'All rights reserved.', 'All rights reserved.', 'Proprietary - all rights reserved.' ),
             'GPL 2 or later' => array( 'GPL-2.0-or-later', 'either version 2 of the License, or (at your option) any later', 'You should have received a copy', 'version 2 or, at your option, any later version' ),
             'GPL 3 only' => array( 'GPL-3.0-only', 'version 3 of the License only.', 'version 3 of the License only.', 'version 3 only' ),
@@ -258,6 +258,21 @@ class expExtensionWizardBaseTest extends PHPUnit\Framework\TestCase
         $this->assertStringContainsString( $inFile, expExtensionWizardBaseTestWizard::call( 'licence', $settings ) );
         $this->assertStringContainsString( $inLine, expExtensionWizardBaseTestWizard::call( 'licenceLine', $settings ) );
         $this->assertStringNotContainsString( '*/', $notice );
+    }
+
+    public static function licenceNameProvider()
+    {
+        return array_map( function ( $row ) { return array( $row[0] ); }, self::noticeProvider() );
+    }
+
+    #[\PHPUnit\Framework\Attributes\DataProvider('licenceNameProvider')]
+    public function testAHolderThatEndsWithAPeriodGetsNoSecondOne( $licence )
+    {
+        $notice = expExtensionWizardBaseTestWizard::call( 'licenceNotice', $this->settings( array( 'author' => 'Example Ltd.', 'licence' => $licence ) ) );
+        $this->assertMatchesRegularExpression( '/Example Ltd\.(?!\.)/', $notice );
+        $this->assertStringNotContainsString( 'Ltd..', $notice );
+        $notice = expExtensionWizardBaseTestWizard::call( 'licenceNotice', $this->settings( array( 'author' => 'Ada Example', 'licence' => $licence ) ) );
+        $this->assertStringContainsString( 'Ada Example.', $notice );
     }
 
     public function testHolderIsTheTitleWithoutAnAuthor()

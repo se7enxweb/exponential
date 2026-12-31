@@ -626,13 +626,12 @@ class expTemplateExtensionWizard extends expExtensionWizard
         $php .= "    }\n\n";
 
         $php .= "    /**\n";
-        $php .= "     * Whether the parameters are named rather than positional.\n";
+        $php .= "     * Whether each operator has a parameter list of its own.\n";
         $php .= "     *\n";
-        $php .= "     * True means a template writes " . ( count( $settings['parameters'] )
-                ? '{$value|' . $settings['operators'][0] . '( ' . $settings['parameters'][0]['name'] . '=1 )}'
-                : '{$value|' . ( $settings['operators'] ? $settings['operators'][0] : 'op' ) . '()}' ) . " and\n";
-        $php .= "     * this class is handed a hash. False means it is handed a list, in order,\n";
-        $php .= "     * and has to know what each position meant.\n";
+        $php .= "     * True means namedParameterList() answers one list per operator, under the\n";
+        $php .= "     * operator's name. False means one list that all of them share. In a\n";
+        $php .= "     * template the parameters are given by position" . ( count( $settings['parameters'] ) && count( $settings['operators'] )
+                ? ",\n     * {\$value|" . $settings['operators'][0] . '( ' . self::sampleFor( $settings['parameters'][0]['type'] ) . " )},\n     * and" : ', and' ) . " modify() gets them by name.\n";
         $php .= "     *\n";
         $php .= "     * @return bool\n";
         $php .= "     */\n";
@@ -1189,14 +1188,23 @@ class expTemplateExtensionWizard extends expExtensionWizard
 
         if ( count( $settings['operators'] ) )
         {
+            // usage() lists the operators first
+            $operatorUse = self::usage( $settings )[0]['example'];
+
             $php .= "// \xe2\x94\x80\xe2\x94\x80\xe2\x94\x80 Trying an operator without a page " . str_repeat( "\xe2\x94\x80", 29 ) . "\n//\n";
             $php .= "// The engine can be driven from a script, which is much faster than\n";
-            $php .= "// editing a template and reloading to find out what an operator did.\n\n";
+            $php .= "// editing a template and reloading to find out what an operator did.\n";
+            $php .= "// It reads templates from files, so save this line as doc/try.tpl in\n";
+            $php .= "// this extension:\n//\n";
+            $php .= "//     " . $operatorUse . "\n//\n";
+            $php .= "// and the lines below, after an opening php tag, as doc/try.php. Then:\n//\n";
+            $php .= "//     php bin/php/ezexec.php extension/" . $settings['name'] . "/doc/try.php\n\n";
             $php .= "\$tpl = eZTemplate::factory();\n";
             $php .= "\$tpl->setVariable( 'value', 'something' );\n\n";
-            $php .= "echo \$tpl->fetch( 'string:{\$value|" . $settings['operators'][0] . "}' ), PHP_EOL;\n\n";
+            $php .= "echo \$tpl->fetch( eZExtension::extensionPath( '" . $settings['name'] . "' ) . '/doc/try.tpl' ), PHP_EOL;\n\n";
             $php .= "// Anything the engine complained about:\n";
-            $php .= "print_r( \$tpl->errorList() );\n\n\n";
+            $php .= "print_r( \$tpl->errorLog() );\n";
+            $php .= "print_r( \$tpl->warningLog() );\n\n\n";
 
             $php .= "// \xe2\x94\x80\xe2\x94\x80\xe2\x94\x80 Where the value comes from and goes " . str_repeat( "\xe2\x94\x80", 27 ) . "\n//\n";
             $php .= "// modify() is handed \$operatorValue by reference. It arrives holding\n";

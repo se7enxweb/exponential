@@ -44,7 +44,7 @@ class expRADHealth
 
         foreach ( array( 'settingsNamingNothing', 'extensionsNotThere', 'designsWithoutDesigns',
                          'translationsWithoutTranslations', 'modulesNotThere', 'viewsWithoutScripts',
-                         'datatypesNotThere', 'repositoriesNotThere', 'iconThemesNotThere',
+                         'callablesWithoutCode', 'datatypesNotThere', 'repositoriesNotThere', 'iconThemesNotThere',
                          'overridesWithoutTemplates', 'kernelOverridesOfNothing',
                          'contractsNobodyImplements' ) as $check )
             foreach ( self::$check() as $finding )
@@ -146,6 +146,7 @@ class expRADHealth
             'Translation extension with no translations' => ezpI18n::tr( 'kernel/setup/rad', 'Translation extension with no translations' ),
             'Module listed and not found'                => ezpI18n::tr( 'kernel/setup/rad', 'Module listed and not found' ),
             'View with no script'                        => ezpI18n::tr( 'kernel/setup/rad', 'View with no script' ),
+            'Template operator with no class'            => ezpI18n::tr( 'kernel/setup/rad', 'Template operator with no class' ),
             'Datatype offered and not found'             => ezpI18n::tr( 'kernel/setup/rad', 'Datatype offered and not found' ),
             'Directory searched and not there'           => ezpI18n::tr( 'kernel/setup/rad', 'Directory searched and not there' ),
             'Icon theme not found'                       => ezpI18n::tr( 'kernel/setup/rad', 'Icon theme not found' ),
@@ -376,6 +377,39 @@ class expRADHealth
                            ezpI18n::tr( 'kernel/setup/rad', 'A view left in the list after its script is gone is worse than one that was never declared: it is reachable, it is in the policy list a role can grant, and it does nothing.' ),
                            ezpI18n::tr( 'kernel/setup/rad', 'Clear the caches: php bin/php/ezcache.php --clear-all' ) ) );
             }
+
+        return $findings;
+    }
+
+    /**
+     * A template operator or function whose class is not there.
+     *
+     * Only for the kernel and for extensions that are switched on: the
+     * others are read by the survey, and the engine never asks for them.
+     *
+     * @return array
+     */
+    public static function callablesWithoutCode()
+    {
+        $findings = array();
+        $active   = eZExtension::activeExtensions();
+
+        foreach ( expRADSurvey::survey()['callables'] as $entry )
+        {
+            if ( preg_match( '#^extension/([^/]+)/#', $entry['from'], $match ) && !in_array( $match[1], $active, true ) )
+                continue;
+
+            if ( expRADSurvey::callableFound( $entry ) )
+                continue;
+
+            $findings[] = self::finding( self::BROKEN, 'Template operator with no class',
+                $entry['name'],
+                $entry['from'],
+                ezpI18n::tr( 'kernel/setup/rad', 'The template engine knows the name and finds no code for it (%class). A value passes through it unchanged, and only the debug output says so.', null, array( '%class' => $entry['class'] ) ),
+                array( ezpI18n::tr( 'kernel/setup/rad', 'Compare the class name in %path with the name in the file that declares the class.', null, array( '%path' => $entry['from'] ) ),
+                       ezpI18n::tr( 'kernel/setup/rad', 'If it is installed, the autoload map may be stale: php bin/php/ezpgenerateautoloads.php' ),
+                       ezpI18n::tr( 'kernel/setup/rad', 'Clear the caches: php bin/php/ezcache.php --clear-all' ) ) );
+        }
 
         return $findings;
     }

@@ -2137,6 +2137,8 @@ class expRADSurvey
                                         ? $entry['class']
                                         : ( isset( $entry['function'] ) && is_string( $entry['function'] )
                                             ? $entry['function'] : '' ),
+                            // The engine prefers the function that builds the object when both are given
+                            'builder' => isset( $entry['function'] ) && is_string( $entry['function'] ) ? $entry['function'] : '',
                             'script' => isset( $entry['script'] ) && is_string( $entry['script'] ) ? $entry['script'] : '',
                             'from'   => $path );
                     }
@@ -2149,6 +2151,37 @@ class expRADSurvey
         } );
 
         return $callables;
+    }
+
+    /**
+     * Whether the code behind a template operator or function can be found.
+     *
+     * The engine registers the name first and looks for the class only when a
+     * template uses it. A misspelled class name therefore costs no error: the
+     * value goes through unchanged. The class is looked for the way the engine
+     * does it (the autoload maps, then the script the entry names) but without
+     * loading it, for the reason fileOf() gives.
+     *
+     * @param array $entry one of templateCallables()
+     * @return bool
+     */
+    public static function callableFound( array $entry )
+    {
+        if ( $entry['builder'] !== '' )
+            return function_exists( $entry['builder'] );
+
+        if ( $entry['class'] === '' )
+            return false;
+
+        $file = self::fileOf( $entry['class'] );
+        if ( $file === '(declared at runtime)' || ( $file !== '' && is_file( $file ) ) )
+            return true;
+
+        if ( $entry['script'] === '' || !is_file( $entry['script'] ) )
+            return false;
+
+        return preg_match( '/^\s*(?:(?:abstract|final|readonly)\s+)*class\s+' . preg_quote( $entry['class'], '/' ) . '\b/mi',
+                           (string) file_get_contents( $entry['script'] ) ) === 1;
     }
 
     /**

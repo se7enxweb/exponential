@@ -145,14 +145,19 @@ class Radsurvey extends \Exponential\Runnable\ModuleView
                 {
                     $live = $entry['kind'] === 'function'
                             || ( is_array( $template->Operators ) && isset( $template->Operators[$entry['name']] ) );
+                    // The engine knows the name before it looks for the class, so
+                    // a name it answers to can still have no code behind it.
+                    $found = \expRADSurvey::callableFound( $entry );
 
                     $rows[] = array(
                         'one'   => $entry['name'],
                         'two'   => $entry['kind'],
-                        'three' => $live ? \ezpI18n::tr( 'kernel/setup/rad', 'live' ) : \ezpI18n::tr( 'kernel/setup/rad', 'declared, not active' ),
+                        'three' => !$found
+                                   ? \ezpI18n::tr( 'kernel/setup/rad', 'class not found' )
+                                   : ( $live ? \ezpI18n::tr( 'kernel/setup/rad', 'live' ) : \ezpI18n::tr( 'kernel/setup/rad', 'declared, not active' ) ),
                         'four'  => $entry['class'],
                         'note'  => $entry['script'] !== '' ? $entry['script'] : $entry['from'],
-                        'state' => $live ? 'ok' : 'empty' );
+                        'state' => !$found ? 'bad' : ( $live ? 'ok' : 'empty' ) );
                 }
                 break;
 
