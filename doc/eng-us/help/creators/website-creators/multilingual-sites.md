@@ -34,8 +34,9 @@ reference is [Content languages](../../../guides/content-languages.md); this pag
   `ShowUntranslatedObjects=enabled`.
 - **Every object has a main language.**
 - Exponential knows a large set of locales, including right-to-left ones ([Languages in Exponential](../../../languages.md)).
-  More than 30 content languages need a 64-bit PHP, because the languages of an object are stored as bits of one
-  integer ([2.2 PHP](../../../install/02-requirements.md#22-php)).
+  Exponential 6.0.15 (main branch) has no fixed maximum number of content languages; 62 of them can be the main language of
+  content. 6.0.14 and older: at most 62 ([The 62 language limit](../../government/languages/the-62-language-limit.md)).
+  More than 30 need a 64-bit PHP ([2.2 PHP](../../../install/02-requirements.md#22-php)).
 
 ## Step by step: adding a second language
 

@@ -79,8 +79,8 @@ Source: [Volunteers and sign-up forms](../../businesses/nonprofits/volunteers-an
 
 ## Languages
 
-> The site will be published in [languages]. The platform supports up to 62 content languages per installation, and
-> right-to-left scripts.
+> The site will be published in [languages]. The software supports 62 content languages in which
+> content can be created, further languages for translations (Exponential 6.0.15, main branch), and right-to-left scripts.
 
 Source: [The 62-language limit](../../government/languages/the-62-language-limit.md),
 [Right-to-left sites](../../creators/website-creators/right-to-left-sites.md).

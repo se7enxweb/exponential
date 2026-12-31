@@ -35,8 +35,14 @@ ihre eigene Adresse und eigene Designeinstellungen haben ([Inhaltssprachen](../.
 
 Jede Sprache mit einer Locale. Das Projekt zählt 368 Locale-Dateien, 43 davon mit Schreibrichtung von rechts nach links
 ([Wer ist die Exponential Foundation?](../../wer-ist-die-exponential-foundation.md#sprachen-und-barrierefreiheit)). Mehr
-als 30 Sprachen auf einer Website brauchen ein 64-Bit-PHP, weil die Sprachen eines Objekts als Bits einer einzigen
-Ganzzahl gespeichert werden ([2. Anforderungen](../../../installation/02-voraussetzungen.md#versionen)).
+als 30 Sprachen auf einer Website brauchen ein 64-Bit-PHP ([2. Anforderungen](../../../installation/02-voraussetzungen.md#versionen)).
+
+## Wie viele Inhaltssprachen kann eine Installation haben?
+
+Exponential 6.0.15 (Hauptzweig main) hat keine feste Höchstzahl: 62 davon können Hauptsprache von Inhalten sein, jede weitere
+ist eine Sprache für Übersetzungen und wird einmal eingeschaltet. 6.0.14 und älter: höchstens 62 (30 unter 32-Bit-PHP).
+Exponential Platform, alle Linien: heute höchstens 62. Siehe
+[Die Grenze von 62 Sprachen](../sprachen/die-grenze-von-62-sprachen.md).
 
 ## Werden Sprachen mit Schreibrichtung von rechts nach links unterstützt?
 

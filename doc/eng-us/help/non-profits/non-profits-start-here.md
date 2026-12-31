@@ -59,7 +59,7 @@ with a small team.
 | Annual reports, board minutes | Files as downloads, folders by year, versions | [Transparency](transparency/README.md) |
 | Supporter newsletter | `cjw_newsletter` with double opt-in | [Supporter newsletter](communications/supporter-newsletter-with-cjw-newsletter.md) |
 | Events | `event`, `event_calendar` and `multicalendar` classes of `ezwebin`; no ticketing, no iCal export | [Events and calendars](communications/events-and-calendars-for-non-profits.md) |
-| Several languages | Up to 62 content languages per installation | [Multilingual sites](communications/multilingual-non-profit-sites.md) |
+| Several languages | No fixed maximum in 6.0.15 (main branch, 62 of them as main language); at most 62 in 6.0.14 and older | [Multilingual sites](communications/multilingual-non-profit-sites.md) |
 | Accessibility | Template guidance, required alternative texts, an accessible admin design | [Accessibility](accessibility/README.md) |
 | Low running costs | SQLite, Velocity, no license fee | [Low-budget hosting](operations/low-budget-hosting.md) |
 | Non-profit pricing in the partner program | **None published.** The partner plans have one price list | [Working with a partner](operations/working-with-a-partner.md) |

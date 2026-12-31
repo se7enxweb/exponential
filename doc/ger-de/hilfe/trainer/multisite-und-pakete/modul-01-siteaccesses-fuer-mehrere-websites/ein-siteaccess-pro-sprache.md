@@ -77,8 +77,11 @@ angelegt werden.
 **Warum zeigt die deutsche Website englische Artikel?** Weil `eng-US` der zweite Eintrag ihrer `SiteLanguageList[]`
 ist: Er ist der Fallback. Entfernen Sie ihn, um nicht übersetzte Inhalte zu verbergen.
 
-**Wie viele Inhaltssprachen kann eine Installation haben?** Mehr als 30 brauchen ein 64-Bit-PHP, weil die Sprachen
-eines Objekts als Bits einer einzigen Ganzzahl gespeichert werden.
+**Wie viele Inhaltssprachen kann eine Installation haben?** Exponential 6.0.15 (Hauptzweig main)
+hat keine feste Höchstzahl: 62 davon können Hauptsprache von Inhalten sein, jede weitere ist eine Sprache für Übersetzungen
+und wird einmal eingeschaltet
+([Abschnitt 13 von Inhaltssprachen](../../../../anleitungen/inhaltssprachen.md#13-mehr-als-62-sprachen)).
+6.0.14 und älter: höchstens 62. Unter 32-Bit-PHP sind es 30.
 
 **Gibt es eine Weiterleitung von `/` zur Sprache des Besuchers?** Ja, mit `DefaultHostUriMatchMapItems[]`: Lektion 2.4.
 

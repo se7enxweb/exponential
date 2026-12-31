@@ -105,7 +105,8 @@ Yes. `ezwebin` ships the `event`, `event_calendar` and `multicalendar` classes. 
 and no iCal export ([Events and calendars](communications/events-and-calendars-for-non-profits.md)).
 
 **How many languages can one site have?**
-Up to 62 content languages per installation on 64-bit PHP
+Exponential 6.0.15 (main branch) has no fixed maximum number of content languages: 62 of them can be the main language of
+content, every further one is a language for translations. 6.0.14 and older: at most 62 (30 on 32-bit PHP)
 ([The 62-language limit](../government/languages/the-62-language-limit.md)).
 
 ## Hosting and running the site

@@ -36,8 +36,10 @@ ausprobieren.
 - Das Entfernen der **Übersetzung** eines Objekts löscht dagegen Inhalte, und zwar endgültig: alle seine Felder in
   dieser Sprache, in jeder Version. Übersetzen Sie zuerst, machen Sie die neue Sprache zur Hauptsprache und entfernen
   Sie dann die alte Übersetzung.
-- Eine Installation hat 62 Plätze für Inhaltssprachen (unter 64-Bit-PHP). Jede ist ein Bit; ein Objekt hält alle
-  seine Übersetzungen in einer Zahl fest. Mehr Sprachen sind möglich, wenn sie eingeschaltet sind: Abschnitt 13.
+- **Wie viele?** Exponential 6.0.15 (Hauptzweig main) hat keine feste Höchstzahl an Inhaltssprachen. 62 davon können
+  Hauptsprache von Inhalten sein; jede weitere ist eine Sprache für Übersetzungen und wird einmal eingeschaltet
+  (Abschnitt 13). 6.0.14 und älter: höchstens 62 (30 unter 32-Bit-PHP). Exponential Platform, alle Linien: heute höchstens
+  62.
 
 ## Inhalt
 
@@ -104,10 +106,11 @@ Beschreibung.
 Redakteur später gewählt hat. Sie wird gezeigt, wo es keine bessere Übersetzung gibt, und sie kann nicht aus dem
 Objekt entfernt werden, solange sie die Hauptsprache ist.
 
-**Höchstens 62 Sprachen** passen hinein: Die Ganzzahlen von PHP haben 64 Bit, eines davon ist das Vorzeichen und
-eines das Kennzeichen für „immer verfügbar“ (`eZContentLanguage::maxCount()`, 30 unter 32-Bit-PHP). Die Seite sagt
-Ihnen, wie viele noch hinzugefügt werden können. Weitere Sprachen haben kein Bit und sind aus, bis sie eingeschaltet
-werden: [Abschnitt 13](#13-mehr-als-62-sprachen).
+**62 Sprachen haben ein Bit**: Die Ganzzahlen von PHP haben 64 Bit, eines davon ist das Vorzeichen und eines das
+Kennzeichen für „immer verfügbar“ (`eZContentLanguage::maxCount()`, 30 unter 32-Bit-PHP). Diese 62 können Hauptsprache
+von Inhalten sein. Auf dem Hauptzweig steht jede weitere Sprache in eigenen Tabellen, ohne feste Höchstzahl, sobald das
+eingeschaltet ist: [Abschnitt 13](#13-mehr-als-62-sprachen). In 6.0.14 und älter sind 62 die Höchstzahl. Die Seite sagt
+Ihnen, wie viele noch hinzugefügt werden können.
 
 Weil Sprachen Bits sind, beantwortet der Kernel die Frage „Welche Objekte sind auf Deutsch?“ mit einem Bit-Test je
 Zeile (`language_mask & 4 > 0`), auf jeder Datenbank-Engine, die er unterstützt.
@@ -591,6 +594,21 @@ PHP-Klassen geladen: Führen Sie `./console exp:velocity cache clear --apply` au
 `./console exp:velocity deploy`.
 
 ## 13. Mehr als 62 Sprachen
+
+**Exponential 6.0.15 (Hauptzweig main): keine feste Höchstzahl an Inhaltssprachen.** 62 davon können Hauptsprache von
+Inhalten sein; jede weitere ist eine Sprache für Übersetzungen. Die weiteren werden einmal eingeschaltet:
+`./console exp:language:extra`.
+
+**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP). **Exponential Platform, Nexus, Legacy
+und DXP, alle Linien:** heute höchstens 62 Inhaltssprachen.
+
+| Produkt und Version | Inhaltssprachen insgesamt | Davon als Hauptsprache möglich | Einschalten |
+|---|---|---|---|
+| Exponential 6.0.15 (Hauptzweig main) | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal `./console exp:language:extra` |
+| Exponential 6.0.14 und älter | Höchstens 62 (30 unter 32-Bit-PHP) | Alle | Nichts zu tun |
+| Exponential Platform, Nexus, Legacy und DXP, alle Linien | Heute höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
+
+Die Sprachen der Oberfläche, also die Übersetzungen der Administration, sind etwas anderes und werden getrennt gezählt.
 
 Eine Installation hat 62 Plätze für Inhaltssprachen. Sie kann mehr Sprachen haben, wenn das eingeschaltet ist: Eine
 weitere Sprache nimmt dann einen freien Platz, wenn es einen gibt, und ist sonst eine Sprache *ohne Platz*. Bei einer

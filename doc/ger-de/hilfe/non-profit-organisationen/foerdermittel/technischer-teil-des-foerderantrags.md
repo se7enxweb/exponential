@@ -83,8 +83,9 @@ Quelle: [Ehrenamtliche und Anmeldeformulare](../../unternehmen/gemeinnuetzige/eh
 
 ## Sprachen
 
-> Die Site wird in [Sprachen] veröffentlicht. Die Plattform unterstützt bis zu 62 Inhaltssprachen pro Installation
-> sowie Schriften, die von rechts nach links laufen.
+> Die Site wird in [Sprachen] veröffentlicht. Die Software unterstützt 62 Inhaltssprachen, in denen Inhalte
+> angelegt werden können, weitere Sprachen für Übersetzungen (Exponential 6.0.15, Hauptzweig main) sowie Schriften, die
+> von rechts nach links laufen.
 
 Quelle: [Die Grenze von 62 Sprachen](../../verwaltung/sprachen/die-grenze-von-62-sprachen.md),
 [Sites mit Rechts-nach-links-Schrift](../../ersteller/website-ersteller/websites-von-rechts-nach-links.md).

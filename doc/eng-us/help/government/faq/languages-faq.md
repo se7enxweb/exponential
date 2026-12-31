@@ -34,8 +34,13 @@ address and design settings ([Content languages](../../../guides/content-languag
 
 Any language with a locale. The project counts 368 locale files, 43 of them right to left
 ([Who is the Exponential Foundation?](../../who-is-the-exponential-foundation.md#languages-and-accessibility)). More than
-30 languages on one site need a 64-bit PHP, because the languages of an object are kept as bits of one integer
-([2. Requirements](../../../install/02-requirements.md#versions)).
+30 languages on one site need a 64-bit PHP ([2. Requirements](../../../install/02-requirements.md#versions)).
+
+## How many content languages can one installation have?
+
+Exponential 6.0.15 (main branch) has no fixed maximum: 62 of them can be the main language of content, every further one is a
+language for translations and is switched on once. 6.0.14 and older: at most 62 (30 on 32-bit PHP). Exponential Platform, all
+lines: at most 62 today. See [The 62 language limit](../languages/the-62-language-limit.md).
 
 ## Are right-to-left languages supported?
 

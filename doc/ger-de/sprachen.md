@@ -1950,10 +1950,24 @@ gelesen und als PHP gecacht wird. (Die Anzahl der Inhaltssprachen ist eine ander
 
 ## 11. Die Grenze von 62 Inhaltssprachen
 
-Eine Installation enthält höchstens **62 Inhaltssprachen auf 64-Bit-PHP** (30 auf 32-Bit-PHP;
+**Exponential 6.0.15 (Hauptzweig main): keine feste Höchstzahl an Inhaltssprachen.** 62 davon können Hauptsprache von
+Inhalten sein; jede weitere ist eine Sprache für Übersetzungen. Die weiteren werden einmal eingeschaltet:
+`./console exp:language:extra`.
+
+**Exponential 6.0.14 und älter:** höchstens 62 Inhaltssprachen (30 unter 32-Bit-PHP). **Exponential Platform, Nexus, Legacy
+und DXP, alle Linien:** heute höchstens 62 Inhaltssprachen.
+
+| Produkt und Version | Inhaltssprachen insgesamt | Davon als Hauptsprache möglich | Einschalten |
+|---|---|---|---|
+| Exponential 6.0.15 (Hauptzweig main) | **Keine feste Höchstzahl** | 62 | Die ersten 62: nichts zu tun. Jede weitere: einmal `./console exp:language:extra` |
+| Exponential 6.0.14 und älter | Höchstens 62 (30 unter 32-Bit-PHP) | Alle | Nichts zu tun |
+| Exponential Platform, Nexus, Legacy und DXP, alle Linien | Heute höchstens 62 | Alle | Nichts zu tun. Keine weiteren in einer gemeinsamen Datenbank einschalten |
+
+**Die 62 Plätze.** 62 Sprachen haben auf 64-Bit-PHP ein Bit (30 auf 32-Bit-PHP;
 `eZContentLanguage::maxCount()` ist `8 * PHP_INT_SIZE - 2`). Setup > Sprachen zeigt, wie viele in Gebrauch sind und
 wie viele noch hinzugefügt werden können; das Formular zum Hinzufügen sagt es in seiner Einleitung und weist eine
-Sprache über der Grenze mit einer Meldung zurück, die erklärt, wie man einen Platz freimacht.
+Sprache über der Grenze mit einer Meldung zurück, die erklärt, wie man einen Platz freimacht, außer wenn weitere
+Sprachen eingeschaltet sind.
 
 **Warum.** Jede Inhaltssprache ist ein Bit. Ihre ID ist eine Zweierpotenz (2, 4, 8, 16 ...), und ein Objekt, eine
 Version, eine Klasse und ein Objektzustand speichern alle ihre Sprachen in einer Ganzzahl, `language_mask`; ein
