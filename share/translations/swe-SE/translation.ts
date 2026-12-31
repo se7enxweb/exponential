@@ -26983,6 +26983,30 @@ Obs: Paketen avinstalleras inte.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba och sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>utbyggnadspunkter i den här installationen</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>förklarade en och en</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Totalen är summan av dessa grupper:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Också lästa, inte tillagda till totalen:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registerposter</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registerposter som väntar på ett tillägg som inte är aktivt</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
@@ -61733,6 +61757,10 @@ Du måste ändra nodens klass med hjälp av bytesfunktionen.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klassen finns inte</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>behöver klassen %class, som inget aktivt tillägg tillhandahåller</translation>
     </message>
 </context>
 <context>

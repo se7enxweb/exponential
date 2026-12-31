@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ແລະ sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ຈຸດຂະຫຍາຍໃນການຕິດຕັ້ງນີ້</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ອະທິບາຍເທື່ອລະຈຸດ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ຈຳນວນທັງໝົດແມ່ນຜົນບວກຂອງກຸ່ມເຫຼົ່ານີ້:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>ອ່ານແລ້ວເຊັ່ນກັນ, ບໍ່ໄດ້ບວກໃສ່ຈຳນວນທັງໝົດ:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ລາຍການທະບຽນ</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ລາຍການທະບຽນທີ່ລໍຖ້າສ່ວນຂະຫຍາຍທີ່ບໍ່ໄດ້ເປີດໃຊ້</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ບໍ່ມີຄລາສນີ້</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ຕ້ອງການຄລາສ %class ເຊິ່ງບໍ່ມີສ່ວນຂະຫຍາຍທີ່ເປີດໃຊ້ໃດໃຫ້ມາ</translation>
     </message>
 </context>
 <context>

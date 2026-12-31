@@ -28599,6 +28599,30 @@ Paalala: Hindi ia-uninstall ang mga package.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba at sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>extension point sa installation na ito</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ipinaliwanag nang isa-isa</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ang kabuuan ay suma ng mga pangkat na ito:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Binasa rin, hindi idinagdag sa kabuuan:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>mga entry ng registry</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>mga entry ng registry na naghihintay ng extension na hindi aktibo</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Kailangan mong palitan ang class ng node gamit ang swap functionality.</translat
     <message>
         <source>the class does not exist</source>
         <translation>hindi umiiral ang class</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>kailangan ang class na %class, na hindi dala ng anumang aktibong extension</translation>
     </message>
 </context>
 <context>

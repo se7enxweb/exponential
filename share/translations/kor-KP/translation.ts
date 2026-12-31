@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba 및 sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>이 설치의 확장 지점</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>하나씩 설명됨</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>총수는 다음 그룹들의 합계입니다:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>함께 읽었지만 총수에는 더하지 않았습니다:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>레지스트리 항목</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>능동이 아닌 확장을 기다리는 레지스트리 항목</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>클라스가 없음</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>클라스 %class이(가) 필요하지만 이를 제공하는 능동 확장이 없습니다</translation>
     </message>
 </context>
 <context>

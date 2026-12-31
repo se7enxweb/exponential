@@ -6,11 +6,66 @@ handful of ways that repeat: a class in a directory the kernel scans, a class na
 place found by convention, or a template in a design. Which of those applies, and which INI line registers it, used
 to be discoverable only by reading the kernel.
 
+<!-- generated: exp:rad:survey numbers (start) -->
+
+## Extension points in numbers
+
+**7,405 extension points** in a fresh default installation of Exponential 6.0.15, measured 30 December 2026 (siteaccess `admin`, database SQLite).
+The total is the sum of the groups below. Each entry belongs to one group and is added once; a group that only repeats entries of another one is not added.
+
+| Group | Number |
+| --- | --- |
+| settings that name a class | 1,454 |
+| places the kernel looks | 331 |
+| interfaces and abstract classes | 151 |
+| module views | 677 |
+| policy limitations | 182 |
+| template operators and functions | 517 |
+| events | 68 |
+| template overrides | 127 |
+| kernel classes replaced | 0 |
+| commands, cronjob parts and views as classes | 784 |
+| registry entries that name no class | 3,114 |
+| **Total** | **7,405** |
+
+Of these ways to extend the system, **81 are explained one by one** in [Extension points](rad-extension-points.md) and on **Setup > RAD**; **74 have a tool** that writes the code.
+
+Every installation has its own numbers: each extension brings settings, views and templates. The page of each installation counts them live. Read yours with `./console exp:rad:survey` or on **Setup > RAD** (`/setup/rad`) in the administration.
+
+The same numbers for programs and AI assistants: [`share/extension-points.json`](https://raw.githubusercontent.com/se7enxweb/exponential/main/share/extension-points.json).
+
+Also counted, **not added to the total**:
+
+| Figure | Number |
+| --- | --- |
+| ini files read | 632 |
+| settings whose value is an alias, inside the settings that name a class | 132 |
+| settings whose value looks like a class and is not one, inside the settings that name a class | 2 |
+| interfaces and abstract classes something implements, inside the interfaces and abstract classes | 114 |
+| modules | 96 |
+| policy functions | 331 |
+| template operators, inside the template operators and functions | 467 |
+| template functions, inside the template operators and functions | 50 |
+| commands, inside the commands, cronjob parts and views as classes | 231 |
+| cronjob parts, inside the commands, cronjob parts and views as classes | 54 |
+| views, inside the commands, cronjob parts and views as classes | 499 |
+| actions of exp:ini, inside the settings that name a class | 13 |
+| scope providers of exp:ini, inside the settings that name a class | 2 |
+| content job types, inside the settings that name a class | 18 |
+| entries of all registries: in the total as settings or as registry entries, or only listed | 3,592 |
+| registries declared in rad.ini | 37 |
+| sources that declare registries (the kernel and extensions) | 5 |
+| entries of the registries declared in rad.ini, inside the entries of all registries | 2,225 |
+| registry entries waiting for an extension that is not active | 8 |
+| registry entries that cannot work | 0 |
+
+<!-- generated: exp:rad:survey numbers (end) -->
+
 ## In short
 
 | | |
 |---|---|
-| What changed | `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) lists every extension point, and **Setup > RAD** is drawn from it: 81 extension points, 74 with a tool. |
+| What changed | `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) lists every extension point, and **Setup > RAD** is drawn from it. `exp:rad:survey` counts everything that can be extended and keeps the numbers above true. |
 | Who is affected | Nobody is forced to change. Extension developers get one place to look. |
 | How to check | Open **Setup > RAD** (`/setup/rad`) in the admin. |
 | How to fix | Nothing to fix. Prefer a registered mechanism over a kernel class override (see **override** below). |

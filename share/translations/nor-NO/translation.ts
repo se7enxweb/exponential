@@ -29411,6 +29411,30 @@ Merk: Pakkene blir ikke avinstallert.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba og sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>utvidelsespunkter i denne installasjonen</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>forklart enkeltvis</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Totalen er summen av disse gruppene:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Også lest, ikke lagt til totalen:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registeroppføringer</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registeroppføringer som venter på en utvidelse som ikke er aktiv</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -61688,6 +61712,10 @@ Du må endre klassen til noden ved hjelp av byttefunksjonen.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klassen finnes ikke</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>trenger klassen %class, som ingen aktiv utvidelse leverer</translation>
     </message>
 </context>
 <context>

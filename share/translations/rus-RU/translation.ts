@@ -28538,6 +28538,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba и sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>точек расширения в этой установке</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>объяснено по отдельности</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Общее число — это сумма следующих групп:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Также прочитано, но не добавлено к общему числу:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>записи реестра</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>записи реестра, ожидающие неактивного расширения</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>класса не существует</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>нужен класс %class, который не предоставляет ни одно активное расширение</translation>
     </message>
 </context>
 <context>

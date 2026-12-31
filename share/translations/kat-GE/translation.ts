@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba და sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>გაფართოების წერტილი ამ ინსტალაციაში</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>სათითაოდ ახსნილი</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>საერთო რაოდენობა ამ ჯგუფების ჯამია:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>ესეც წაკითხულია, საერთო რაოდენობას არ ემატება:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>რეესტრის ჩანაწერები</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>რეესტრის ჩანაწერები, რომლებიც არააქტიურ გაფართოებას ელოდება</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>კლასი არ არსებობს</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>სჭირდება კლასი %class, რომელსაც არცერთი აქტიური გაფართოება არ იძლევა</translation>
     </message>
 </context>
 <context>

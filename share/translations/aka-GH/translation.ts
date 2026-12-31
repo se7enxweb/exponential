@@ -28599,6 +28599,30 @@ Makyerɛ: Wɔrenyi boa no afi mu a wɔde ahyɛ mu.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ne sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ntrɛmu mmeae a ɛwɔ nhyehyɛe yi mu</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>wɔakyerɛkyerɛ mu mmaako mmaako</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ne nyinaa yɛ akuo yi a wɔaka abom:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Wɔakenkan eyi nso, nanso wɔmfa nkaa ne nyinaa ho:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>registry nkyerɛwee</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>registry nkyerɛwee a ɛretwɛn ntrɛmu a ɛnyɛ adwuma</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Esɛ sɛ wosesa nkɔmmɔbea no kuo de swap dwumadie no di dwuma.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>kuo no nni hɔ</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ɛhia class %class a ntrɛmu biara a ɛyɛ adwuma mfa mma</translation>
     </message>
 </context>
 <context>

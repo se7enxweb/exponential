@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba మరియు sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ఈ ఇన్‌స్టాలేషన్‌లోని ఎక్స్‌టెన్షన్ పాయింట్లు</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ఒక్కొక్కటిగా వివరించబడ్డాయి</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>మొత్తం అనేది ఈ సమూహాల కూడిక:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>ఇవి కూడా చదవబడ్డాయి, మొత్తానికి కలపలేదు:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>రిజిస్ట్రీ ఎంట్రీలు</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>క్రియాశీలంగా లేని ఎక్స్‌టెన్షన్ కోసం వేచి ఉన్న రిజిస్ట్రీ ఎంట్రీలు</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ఆ క్లాస్ ఉనికిలో లేదు</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class తరగతి అవసరం, దాన్ని ఏ క్రియాశీల ఎక్స్‌టెన్షన్ అందించడం లేదు</translation>
     </message>
 </context>
 <context>

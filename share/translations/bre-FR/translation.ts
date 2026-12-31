@@ -28599,6 +28599,30 @@ Notenn: ne vo ket distaliet ar pakadoù.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ha sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>poent astenn er staliadur-mañ</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>displeget unan hag unan</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>An hollad eo sammad ar strolladoù-mañ:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Lennet ivez, n'int ket ouzhpennet d'an hollad:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>enankadoù marilh</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>enankadoù marilh o c'hortoz un astenn ha n'eo ket oberiant</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Ret e vo deoc'h kemmañ klasad ar skoulm gant an arc'hwel eskemm.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>n'eus ket eus ar c'hlasad</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ezhomm en deus eus ar c'hlas %class, na zegas astenn oberiant ebet</translation>
     </message>
 </context>
 <context>

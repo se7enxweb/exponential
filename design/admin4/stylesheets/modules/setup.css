@@ -911,27 +911,10 @@ details.a4-setup-more[open] > summary { margin-bottom: var(--a4-space-1); }
 .a4-setup-rad-find-count { flex: 0 0 auto; }
 .a4-setup-rad-find-none { padding: var(--a4-space-2) 0 var(--a4-space-4); }
 
-/* The survey: a link with its count, and the survey's sections */
-.a4-setup-rad-survey-note { padding: 0 0 var(--a4-space-4); }
-.a4-setup-rad-survey-link {
-  display: flex;
-  align-items: center;
-  gap: var(--a4-space-3);
-  padding: var(--a4-space-3) var(--a4-space-4);
-  border: 1px solid var(--a4-line);
-  border-inline-start: 4px solid var(--a4-accent);
-  border-radius: var(--a4-radius-s);
-  background-color: var(--a4-soft);
-  color: inherit;
-  text-decoration: none;
-}
-.a4-page a.a4-setup-rad-survey-link { color: var(--a4-ink); }
-.a4-setup-rad-survey-link:hover { border-color: var(--a4-line-strong); border-inline-start-color: var(--a4-accent); }
-.a4-setup-rad-survey-link > span { min-width: 0; }
-.a4-setup-rad-survey-link b { display: block; }
-.a4-setup-rad-survey-link .a4-meta { display: block; white-space: normal; }
+/* The total with its label, the groups it is the sum of, and what is not added to it (rad_total.tpl) */
+.a4-setup-rad-survey-note { padding: var(--a4-space-3) 0 var(--a4-space-4); }
 .a4-setup-rad-survey-count { flex: 0 0 auto; color: var(--a4-accent-text); font-size: var(--a4-text-xl); font-weight: var(--a4-weight-bold); line-height: var(--a4-leading-none); }
-.a4-setup-rad-survey-groups { margin: var(--a4-space-2) 0 0; }
+.a4-setup-rad-survey-groups { margin: var(--a4-space-2) 0 var(--a4-space-4); }
 .a4-setup-rad-survey-groups li { margin: 0; padding: 0; }
 .a4-setup-rad-survey-groups li.is-inside a { border-style: dashed; }
 

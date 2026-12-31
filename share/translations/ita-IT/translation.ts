@@ -27070,6 +27070,30 @@ Nota: I pacchetti non verranno disinstallati.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba e sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>punti di estensione in questa installazione</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>spiegati uno per uno</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Il totale è la somma di questi gruppi:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Letti anch'essi, non aggiunti al totale:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>voci di registro</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>voci di registro in attesa di un'estensione che non è attiva</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
@@ -61837,6 +61861,10 @@ Devi cambiare la classe del nodo usando la funzione di scambio.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>la classe non esiste</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>richiede la classe %class, che nessuna estensione attiva fornisce</translation>
     </message>
 </context>
 <context>

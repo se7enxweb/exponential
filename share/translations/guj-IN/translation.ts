@@ -28597,6 +28597,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba અને sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>આ ઇન્સ્ટોલેશનમાં એક્સ્ટેંશન પૉઇન્ટ્સ</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>એક પછી એક સમજાવેલ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>કુલ સંખ્યા આ જૂથોનો સરવાળો છે:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>આ પણ વાંચ્યું, કુલમાં ઉમેર્યું નથી:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>રજિસ્ટ્રી એન્ટ્રીઓ</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>સક્રિય ન હોય તેવા એક્સ્ટેંશનની રાહ જોતી રજિસ્ટ્રી એન્ટ્રીઓ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ક્લાસ અસ્તિત્વમાં નથી</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>વર્ગ %class જરૂરી છે, જે કોઈ સક્રિય એક્સ્ટેંશન આપતું નથી</translation>
     </message>
 </context>
 <context>

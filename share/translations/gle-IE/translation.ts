@@ -28538,6 +28538,30 @@ Nóta: Ní dhíshuiteálfar na pacáistí.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba agus sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>pointí eisínteachta sa tsuiteáil seo</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>mínithe ceann ar cheann</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Is é suim na ngrúpaí seo an t-iomlán:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Léite freisin, gan a bheith curtha leis an iomlán:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>iontrálacha clárlainne</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>iontrálacha clárlainne atá ag fanacht le heisínteacht nach bhfuil gníomhach</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Beidh ort aicme an nóid a athrú le feidhm na babhtála.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>níl an aicme ann</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>teastaíonn an aicme %class, nach soláthraíonn aon eisínteacht ghníomhach</translation>
     </message>
 </context>
 <context>

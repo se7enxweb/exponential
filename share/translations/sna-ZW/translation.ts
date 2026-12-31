@@ -28599,6 +28599,30 @@ Chenjerai: Mapakeji acho haazobviswi pakuiswa.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ne sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>mapoinzi ekuwedzera mukuisirwa uku</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>akatsanangurwa rimwe nerimwe</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Huwandu hwese ndihwo kusanganiswa kwemapoka aya:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Zvakaverengwawo, hazvina kuwedzerwa pahuwandu hwese:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>zvinyorwa zvemarejista</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>zvinyorwa zvemarejista zvakamirira ekisitenisheni isiri kushanda</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Munofanira kuchinja kirasi yenodhi muchishandisa kushandurana.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>kirasi haipo</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>inoda kirasi %class, isingaunzwe nechero ekisitenisheni iri kushanda</translation>
     </message>
 </context>
 <context>

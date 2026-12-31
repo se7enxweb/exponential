@@ -28599,6 +28599,30 @@ Icyitonderwa: Amapaki ntazakurwa muri sisitemu.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba na sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ingingo z'imigereka muri iyi nstallation</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>zasobanuwe imwe imwe</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Igiteranyo ni umubare w'aya matsinda yose hamwe:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Na byo byasomwe, ntibyongewe ku giteranyo:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ingingo za rejisitiri</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ingingo za rejisitiri zitegereje umugereka udakora</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Muzakenera guhindura ubwoko bw'ingingo mukoresheje imikorere yo guhinduranya.</t
     <message>
         <source>the class does not exist</source>
         <translation>kilasi ntibaho</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>bikeneye icyiciro %class, kidatangwa n'umugereka n'umwe ukora</translation>
     </message>
 </context>
 <context>

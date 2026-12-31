@@ -28599,6 +28599,30 @@ Nyabiala: Womaɖe agbawo ɖa le ɖoɖoɖi me o.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba kple sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>didiƒe siwo le ɖoɖo sia me</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>woɖe wo me ɖekaɖeka</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Wo katã ƒe xexlẽmee nye ha siawo ƒoƒu:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Woxlẽ esiawo hã, gake womede wo xexlẽmea me o:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ŋkɔŋlɔdzraɖoƒe ƒe nuŋɔŋlɔwo</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ŋkɔŋlɔdzraɖoƒe ƒe nuŋɔŋlɔ siwo le kekeɖenu si mele dɔ wɔm o la lalam</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Ele be nàtrɔ kadodoƒe la ƒe hatsotso to trɔtrɔ dɔwɔnu zãzã me.</transl
     <message>
         <source>the class does not exist</source>
         <translation>hatsotso la mele anyi o</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ehiã class %class, si kekeɖenu aɖeke si le dɔ wɔm mena o</translation>
     </message>
 </context>
 <context>

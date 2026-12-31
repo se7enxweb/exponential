@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ဤတပ်ဆင်မှုရှိ တိုးချဲ့မှုအချက်များ</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>တစ်ခုချင်း ရှင်းပြထားသည်</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>စုစုပေါင်းသည် ဤအုပ်စုများ၏ ပေါင်းလဒ်ဖြစ်သည်:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>ဤအရာများကိုလည်း ဖတ်ထားသည်၊ စုစုပေါင်းတွင် မပေါင်းထည့်ပါ:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>မှတ်ပုံတင်စာရင်းထည့်သွင်းမှုများ</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>အသက်မဝင်သေးသော တိုးချဲ့မှုကို စောင့်နေသည့် မှတ်ပုံတင်စာရင်းထည့်သွင်းမှုများ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>class မရှိပါ</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class အတန်းအစား လိုအပ်သည်၊ မည်သည့် အသက်ဝင်နေသော တိုးချဲ့မှုကမျှ မပေးပါ</translation>
     </message>
 </context>
 <context>

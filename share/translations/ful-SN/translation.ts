@@ -28599,6 +28599,30 @@ Maandu: Paketji ɗin ittaaka aafugo maɓɓe.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba e sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>nokkuuje ɓeydaari nder aafgol ngol</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>cifaaɗe gootel gootel</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Limoore nde fof ko renndingo ɗee goomuuji:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Janngaama kadi, ɓeydaaka e limoore nde fof:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>gite doggi winndaaɗi</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>gite doggi winndaaɗi padooji ɓeydaari nde gollataa</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ A haani waylude sifaa nokkuure ndee bee golle lomtugol.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>sifaa ndaa walaa</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ina haajaa klaas %class, mo ɓeydaari gollotoondi hay wooturi addataa</translation>
     </message>
 </context>
 <context>

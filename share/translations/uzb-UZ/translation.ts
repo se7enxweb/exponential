@@ -28599,6 +28599,30 @@ Eslatma: paketlar oʻchirib tashlanmaydi.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba va sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>bu o‘rnatmadagi kengaytma nuqtalari</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>birma-bir tushuntirilgan</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Umumiy son shu guruhlarning yig‘indisidir:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Bular ham o‘qildi, umumiy songa qo‘shilmagan:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>reyestr yozuvlari</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>faol bo‘lmagan kengaytmani kutayotgan reyestr yozuvlari</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Tugunning sinfini almashtirish funksiyasi yordamida oʻzgartirishingiz kerak bo�
     <message>
         <source>the class does not exist</source>
         <translation>sinf mavjud emas</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>hech bir faol kengaytma taqdim etmaydigan %class sinfi kerak</translation>
     </message>
 </context>
 <context>

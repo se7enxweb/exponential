@@ -7,11 +7,66 @@ Kernel durchsucht, eine Klasse, die eine INI-Einstellung nennt, eine Datei an ei
 gefunden wird, oder ein Template in einem Design. Welche davon zutrifft und welche INI-Zeile sie registriert, ließ sich
 bisher nur durch Lesen des Kernels herausfinden.
 
+<!-- generated: exp:rad:survey numbers (start) -->
+
+## Erweiterungspunkte in Zahlen
+
+**7.405 Erweiterungspunkte** in einer frischen Standardinstallation von Exponential 6.0.15, gemessen am 30. Dezember 2026 (Siteaccess `admin`, Datenbank SQLite).
+Die Gesamtzahl ist die Summe der Gruppen unten. Jeder Eintrag gehört zu einer Gruppe und wird einmal addiert; eine Gruppe, die nur Einträge einer anderen wiederholt, wird nicht addiert.
+
+| Gruppe | Anzahl |
+| --- | --- |
+| Einstellungen, die eine Klasse nennen | 1.454 |
+| Stellen, an denen der Kernel sucht | 331 |
+| Schnittstellen und abstrakte Klassen | 151 |
+| Modul-Views | 677 |
+| Richtlinien-Einschränkungen | 182 |
+| Template-Operatoren und -Funktionen | 517 |
+| Ereignisse | 68 |
+| Template-Overrides | 127 |
+| ersetzte Kernel-Klassen | 0 |
+| Befehle, Cronjob-Teile und Views als Klassen | 784 |
+| Registry-Einträge, die keine Klasse nennen | 3.114 |
+| **Gesamtzahl** | **7.405** |
+
+Von diesen Wegen, das System zu erweitern, sind **81 einzeln erklärt**, auf der Seite [Erweiterungspunkte](rad-erweiterungspunkte.md) und unter **Setup > RAD**; **74 haben ein Werkzeug**, das den Code schreibt.
+
+Jede Installation hat ihre eigenen Zahlen: Jede Erweiterung bringt Einstellungen, Views und Templates mit. Die Seite jeder Installation zählt sie live. Lesen Sie Ihre mit `./console exp:rad:survey` oder unter **Setup > RAD** (`/setup/rad`) in der Administration.
+
+Dieselben Zahlen für Programme und KI-Assistenten: [`share/extension-points.json`](https://raw.githubusercontent.com/se7enxweb/exponential/main/share/extension-points.json).
+
+Ebenfalls gezählt, **nicht zur Gesamtzahl addiert**:
+
+| Zahl | Anzahl |
+| --- | --- |
+| gelesene INI-Dateien | 632 |
+| Einstellungen, deren Wert ein Alias ist, enthalten in den Einstellungen, die eine Klasse nennen | 132 |
+| Einstellungen, deren Wert wie eine Klasse aussieht und keine ist, enthalten in den Einstellungen, die eine Klasse nennen | 2 |
+| Schnittstellen und abstrakte Klassen, die etwas implementiert, enthalten in den Schnittstellen und abstrakten Klassen | 114 |
+| Module | 96 |
+| Richtlinienfunktionen | 331 |
+| Template-Operatoren, enthalten in den Template-Operatoren und -Funktionen | 467 |
+| Template-Funktionen, enthalten in den Template-Operatoren und -Funktionen | 50 |
+| Befehle, enthalten in den Befehlen, Cronjob-Teilen und Views als Klassen | 231 |
+| Cronjob-Teile, enthalten in den Befehlen, Cronjob-Teilen und Views als Klassen | 54 |
+| Views, enthalten in den Befehlen, Cronjob-Teilen und Views als Klassen | 499 |
+| Aktionen von exp:ini, enthalten in den Einstellungen, die eine Klasse nennen | 13 |
+| Scope-Provider von exp:ini, enthalten in den Einstellungen, die eine Klasse nennen | 2 |
+| Typen von Inhalts-Jobs, enthalten in den Einstellungen, die eine Klasse nennen | 18 |
+| Einträge aller Registries: in der Gesamtzahl als Einstellungen oder als Registry-Einträge, oder nur aufgeführt | 3.592 |
+| in rad.ini deklarierte Registries | 37 |
+| Quellen, die Registries deklarieren (der Kernel und Erweiterungen) | 5 |
+| Einträge der in rad.ini deklarierten Registries, enthalten in den Einträgen aller Registries | 2.225 |
+| Registry-Einträge, die auf eine nicht aktive Erweiterung warten | 8 |
+| Registry-Einträge, die nicht funktionieren können | 0 |
+
+<!-- generated: exp:rad:survey numbers (end) -->
+
 ## Kurz gesagt
 
 | | |
 |---|---|
-| Was sich geändert hat | `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) führt jeden Erweiterungspunkt auf, und **Setup > RAD** wird daraus erzeugt: 81 Erweiterungspunkte, 74 davon mit einem Werkzeug. |
+| Was sich geändert hat | `kernel/setup/expradcatalogue.php` (`expRADCatalogue::points()`) führt jeden Erweiterungspunkt auf, und **Setup > RAD** wird daraus erzeugt. `exp:rad:survey` zählt alles, was sich erweitern lässt, und hält die Zahlen oben aktuell. |
 | Wer betroffen ist | Niemand muss etwas ändern. Erweiterungsentwickler erhalten eine Stelle zum Nachschlagen. |
 | Wie Sie es prüfen | Öffnen Sie **Setup > RAD** (`/setup/rad`) in der Administration. |
 | Wie Sie es beheben | Nichts zu beheben. Ziehen Sie einen registrierten Mechanismus einem Override einer Kernel-Klasse vor (siehe **override** unten). |

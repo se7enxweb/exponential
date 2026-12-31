@@ -42,7 +42,7 @@ decide what to build on it.
 
 Everything specific to your application lives in an **extension**: a directory under `extension/` with modules
 (addresses and views), classes, templates, settings, datatypes, workflow events, cronjob scripts and console commands.
-Setup > RAD lists 68 extension points and writes working skeletons for most of them
+Setup > RAD explains the extension points one by one and writes working skeletons for most of them
 ([RAD tools](rad-tools.md)).
 
 ## Kinds of applications

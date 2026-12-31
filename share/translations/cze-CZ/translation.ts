@@ -26964,6 +26964,30 @@ Exponential verze</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba a sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>bodů rozšíření v této instalaci</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>vysvětleno jeden po druhém</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Celkový počet je součtem těchto skupin:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Také načteno, do celkového počtu nezapočteno:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>položky registrů</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>položky registrů čekající na rozšíření, které není aktivní</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
@@ -61712,6 +61736,10 @@ Třídu uzlu musíte změnit pomocí funkce záměny.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>třída neexistuje</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>potřebuje třídu %class, kterou nepřináší žádné aktivní rozšíření</translation>
     </message>
 </context>
 <context>

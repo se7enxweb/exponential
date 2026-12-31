@@ -102,8 +102,8 @@ More than one directory of extensions is possible, for example for a vendor's ow
 version in both. The guide [Extensions](guides/extensions.md), section 6.1, writes a complete one with a module, a view
 and a template, and shows the expected result of each step.
 
-**With the RAD tools.** **Setup > RAD** (`/setup/rad`) knows 81 extension points, 74 of them with a tool that writes a
-complete extension. The wizards and their addresses:
+**With the RAD tools.** **Setup > RAD** (`/setup/rad`) explains the extension points one by one, most of them with a
+tool that writes a complete extension. The wizards and their addresses:
 
 | You want | Open |
 |---|---|

@@ -28538,6 +28538,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/、modules/&lt;module&gt;/、share/db_schema.dba、sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>このインストールの拡張ポイント</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>個別に説明済み</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>合計は次のグループの総和です：</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>読み取り済みですが、合計には加えていません：</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>レジストリエントリ</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>有効でない拡張を待っているレジストリエントリ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>クラスが存在しません</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>クラス %class が必要ですが、有効な拡張のどれも提供していません</translation>
     </message>
 </context>
 <context>

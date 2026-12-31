@@ -28599,6 +28599,30 @@ Jjukira: Pakeeji tezijja kusimbulwa.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ne sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ebifo eby'okwongerako mu nteekateeka eno</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>ebinnyonnyoddwa kimu ku kimu</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Omuwendo gwonna gwe mugatte gw'ebibinja bino:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ne bino bisomeddwa, tebyongeddwa ku muwendo gwonna:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ebiyingizo by'amawandiika</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ebiyingizo by'amawandiika ebirindirira ekyongerako ekitakola</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Olina okukyusa kiraasi ya nodi ng'okozesa fankisoni y'okuwanyisiganya.</translat
     <message>
         <source>the class does not exist</source>
         <translation>kiraasi teriiwo</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>kyetaaga ekika %class, ekitaleetebwa kyongerako kyonna ekikola</translation>
     </message>
 </context>
 <context>

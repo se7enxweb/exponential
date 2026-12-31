@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba և sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>ընդլայնման կետ այս տեղադրման մեջ</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>բացատրված մեկ առ մեկ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ընդհանուր թիվը այս խմբերի գումարն է:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Նաև կարդացվել են, ընդհանուր թվին չեն ավելացվել:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ռեեստրի գրառումներ</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ռեեստրի գրառումներ, որոնք սպասում են ոչ ակտիվ ընդլայնման</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>դասը գոյություն չունի</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>պահանջում է %class դասը, որը ոչ մի ակտիվ ընդլայնում չի տրամադրում</translation>
     </message>
 </context>
 <context>

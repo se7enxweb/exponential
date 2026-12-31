@@ -1709,6 +1709,17 @@ jobs:
           echo "admin login: $code"
           test "$code" = 200
 
+      # share/extension-points.json and the pages made from it say how many extension points a default installation
+      # has. A small difference is normal and only printed; a large one is a warning here and an error in the nightly
+      # run. A wrong sum, a changed catalogue or a registry entry of the kernel that cannot work is always an error.
+      - name: The extension points in numbers
+        if: matrix.install
+        run: |
+          set -o pipefail
+          access=$(php -r '$j = json_decode( file_get_contents( "share/extension-points.json" ), true ); echo $j["installation"]["siteaccess"];')
+          php bin/php/expradsurvey.php --check ${{ github.event_name == 'schedule' && '--strict' || '' }} -s "$access" --allow-root-user \
+            | sed 's/^WARN /::warning::/'
+
       # An installation that follows the main branch has new files a moment before the upgrade step has made new tables
       - name: The same site without the tables of the languages beyond the 62nd
         if: matrix.install

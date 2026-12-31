@@ -28599,6 +28599,30 @@ Catatan: Paket tidak akan dicopot.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba, dan sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>titik ekstensi di instalasi ini</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>dijelaskan satu per satu</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Totalnya adalah jumlah dari kelompok-kelompok ini:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Juga dibaca, tidak ditambahkan ke total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entri registri</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entri registri yang menunggu ekstensi yang tidak aktif</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Anda perlu mengubah kelas simpul tersebut menggunakan fungsi tukar.</translation
     <message>
         <source>the class does not exist</source>
         <translation>kelas tidak ada</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>membutuhkan kelas %class, yang tidak disediakan ekstensi aktif mana pun</translation>
     </message>
 </context>
 <context>

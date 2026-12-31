@@ -28538,6 +28538,30 @@ Athugaðu: uppsetning pakkanna verður ekki fjarlægð.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba og sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>viðbótarpunktar í þessari uppsetningu</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>útskýrðir einn af öðrum</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Heildarfjöldinn er summa þessara hópa:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Einnig lesið, ekki bætt við heildarfjöldann:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>færslur í skrásetningum</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>færslur í skrásetningum sem bíða eftir viðbót sem er ekki virk</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>klasinn er ekki til</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>þarf klasann %class, sem engin virk viðbót leggur til</translation>
     </message>
 </context>
 <context>

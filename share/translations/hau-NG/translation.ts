@@ -28597,6 +28597,30 @@ Lura: Ba za a cire shigarwar fakitin ba.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba da sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>wuraren ƙari a wannan shigarwa</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>an bayyana su ɗaya bayan ɗaya</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Jimla ita ce tarin waɗannan rukunoni:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>An karanta su ma, ba a ƙara su cikin jimla ba:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>shigarwar rajista</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>shigarwar rajista da ke jiran ƙarin da ba ya aiki</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60435,6 +60459,10 @@ Za a buƙaci a canza rukunin kumburin ta amfani da aikin musanya.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>Rukunin ba ya wanzu</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>yana buƙatar aji %class, wanda babu wani ƙari mai aiki da yake kawowa</translation>
     </message>
 </context>
 <context>

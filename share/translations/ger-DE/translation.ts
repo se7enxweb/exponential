@@ -31946,6 +31946,30 @@ Hinweis: Die Pakete werden nicht deinstalliert.</translation>
         <source>implements expCustomTagConsentHandler</source>
         <translation>implementiert expCustomTagConsentHandler</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>Erweiterungspunkte in dieser Installation</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>einzeln erklärt</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Die Gesamtzahl ist die Summe dieser Gruppen:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Ebenfalls gelesen, nicht zur Gesamtzahl addiert:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>Registry-Einträge</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>Registry-Einträge, die auf eine nicht aktive Erweiterung warten</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -70471,6 +70495,10 @@ Sie müssen die Klasse des Knotens mit der Tauschfunktion ändern.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>die Klasse existiert nicht</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>braucht die Klasse %class, die keine aktive Erweiterung mitbringt</translation>
     </message>
 </context>
 <context>

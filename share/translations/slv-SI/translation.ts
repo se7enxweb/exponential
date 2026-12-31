@@ -28538,6 +28538,30 @@ Opomba: namestitev paketov ne bo odstranjena.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba in sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>razširitvenih točk v tej namestitvi</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>razloženih posamično</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Skupno število je vsota teh skupin:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Tudi prebrano, ni prišteto skupnemu številu:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>vnosi v registru</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>vnosi v registru, ki čakajo na razširitev, ki ni aktivna</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Razred vozlišča boste morali spremeniti s funkcijo zamenjave.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>razred ne obstaja</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>potrebuje razred %class, ki ga ne prinaša nobena aktivna razširitev</translation>
     </message>
 </context>
 <context>

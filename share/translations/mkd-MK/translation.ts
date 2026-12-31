@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba и sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>точки за проширување во оваа инсталација</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>објаснети една по една</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Вкупниот број е збир на овие групи:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Исто така прочитано, не е додадено на вкупниот број:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>записи во регистри</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>записи во регистри што чекаат проширување што не е активно</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>класата не постои</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>потребна е класата %class, која ниту едно активно проширување не ја носи</translation>
     </message>
 </context>
 <context>

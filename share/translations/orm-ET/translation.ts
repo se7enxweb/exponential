@@ -28599,6 +28599,30 @@ Yaadannoo: Paakeejiiwwan diriirsi isaanii hin haqamu.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba fi sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>qabxiiwwan dabalataa fe'iinsa kana keessa jiran</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>tokko tokkoon ibsaman</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Waliigalli ida'ama gareewwan kanaati:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Kunis dubbifamaniiru, waliigalatti hin dabalamne:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>galmeewwan galmee</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>galmeewwan galmee dabalata hojii irra hin jirre eegan</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Gita noodii hojii jijjiiruu fayyadamuun jijjiiruu qabdu.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>gitni sun hin jiru</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>kutaa %class barbaada, kan dabalanni hojii irra jiru kamiyyuu hin fidne</translation>
     </message>
 </context>
 <context>

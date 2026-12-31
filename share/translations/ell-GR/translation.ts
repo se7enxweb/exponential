@@ -28538,6 +28538,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba και sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>σημεία επέκτασης σε αυτή την εγκατάσταση</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>εξηγούνται ένα προς ένα</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Το σύνολο είναι το άθροισμα αυτών των ομάδων:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Διαβάστηκαν επίσης, δεν προστίθενται στο σύνολο:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>καταχωρίσεις μητρώου</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>καταχωρίσεις μητρώου που περιμένουν μια επέκταση που δεν είναι ενεργή</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>η κλάση δεν υπάρχει</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>χρειάζεται την κλάση %class, την οποία δεν παρέχει καμία ενεργή επέκταση</translation>
     </message>
 </context>
 <context>

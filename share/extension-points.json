@@ -1,0 +1,181 @@
+{
+    "total": 7405,
+    "groups": [
+        {
+            "key": "settings",
+            "label": "settings that name a class",
+            "count": 1454
+        },
+        {
+            "key": "repositories",
+            "label": "places the kernel looks",
+            "count": 331
+        },
+        {
+            "key": "contracts",
+            "label": "interfaces and abstract classes",
+            "count": 151
+        },
+        {
+            "key": "views",
+            "label": "module views",
+            "count": 677
+        },
+        {
+            "key": "limitations",
+            "label": "policy limitations",
+            "count": 182
+        },
+        {
+            "key": "callables",
+            "label": "template operators and functions",
+            "count": 517
+        },
+        {
+            "key": "events",
+            "label": "events",
+            "count": 68
+        },
+        {
+            "key": "overrides",
+            "label": "template overrides",
+            "count": 127
+        },
+        {
+            "key": "replaced",
+            "label": "kernel classes replaced",
+            "count": 0
+        },
+        {
+            "key": "runnables",
+            "label": "commands, cronjob parts and views as classes",
+            "count": 784
+        },
+        {
+            "key": "registries_added",
+            "label": "registry entries that name no class",
+            "count": 3114
+        }
+    ],
+    "curated": {
+        "total": 81,
+        "with_tool": 74,
+        "without_tool": 7
+    },
+    "not_added_to_total": {
+        "ini": 632,
+        "aliases": 132,
+        "broken": 2,
+        "implemented": 114,
+        "modules": 96,
+        "policies": 331,
+        "operators": 467,
+        "functions": 50,
+        "runnable_commands": 231,
+        "runnable_cronjobs": 54,
+        "runnable_views": 499,
+        "ini_actions": 13,
+        "ini_scope_providers": 2,
+        "content_job_types": 18,
+        "registries": 3592,
+        "registries_declared": 37,
+        "registries_declared_by": 5,
+        "registries_declared_entries": 2225,
+        "registries_waiting": 8,
+        "registries_broken": 0
+    },
+    "version": "6.0.15",
+    "counted": "2026-12-30",
+    "installation": {
+        "kind": "fresh default installation",
+        "siteaccess": "admin",
+        "database": "SQLite",
+        "extensions": [
+            "bccie",
+            "bcgooglesitemaps",
+            "bcwebsitestatistics",
+            "birthday",
+            "cjw_newsletter",
+            "cjw_themes_jumper",
+            "cjw_tmv",
+            "enhancedezbinaryfile",
+            "enhancedselection2",
+            "exp_adminui",
+            "exp_app_store",
+            "exp_code",
+            "exp_enhanced_link",
+            "exp_matrix",
+            "exp_oe_tiptap",
+            "exp_proxy_purge",
+            "exp_request_shield",
+            "expai",
+            "expchangeclass",
+            "exphelpsite",
+            "expimageeditor",
+            "explayouts",
+            "explayouts_api",
+            "explayouts_content_browser",
+            "explayouts_content_browser_core",
+            "explayouts_content_browser_ui",
+            "explayouts_core",
+            "explayouts_relation_list_query",
+            "explayouts_site_api",
+            "explayouts_standard",
+            "explayouts_tags_query",
+            "explayouts_ui",
+            "explayouts_ui_api",
+            "exponential_editor_assets",
+            "expquery_translator",
+            "expqueue",
+            "expservices",
+            "expsite_api",
+            "expsite_app",
+            "expsite_core",
+            "expsite_data_media",
+            "expsite_installer",
+            "expui",
+            "expworkflow",
+            "expwt",
+            "ezautosave",
+            "ezdemo",
+            "ezfind",
+            "ezflow",
+            "ezformtoken",
+            "ezgmaplocation",
+            "ezie",
+            "ezjscore",
+            "ezmbpaex",
+            "ezmultiupload",
+            "ezodf",
+            "ezoe",
+            "ezoracle",
+            "ezownerchange",
+            "ezpaypal",
+            "ezprestapi",
+            "ezstarrating",
+            "eztags",
+            "ezupdate",
+            "ezurlmultisite",
+            "ezwebin",
+            "git_manager",
+            "hcaptcha",
+            "ngclasslist",
+            "owsimpleoperator",
+            "powercontent",
+            "recaptcha",
+            "sevenx_authentication_2fa",
+            "sevenx_dse",
+            "sevenx_themes_media",
+            "sevenx_themes_react",
+            "sevenx_themes_simple",
+            "sqliimport",
+            "swark",
+            "syndication",
+            "tron",
+            "xrowextract",
+            "xrowmetadata"
+        ],
+        "active_extensions": 71
+    },
+    "check": "./console exp:rad:survey"
+}

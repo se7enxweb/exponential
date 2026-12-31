@@ -28599,6 +28599,30 @@ Nòta: los paquets seràn pas desinstallats.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>punts d'extension dins aquesta installacion</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>explicats un per un</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Lo total es la soma d'aquestes grops:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Tanben legits, pas aponduts al total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entradas de registre</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entradas de registre qu'espèran una extension qu'es pas activa</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Vos caldrà cambiar la classa del nos amb la foncion d'escambi.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>la classa existís pas</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>a besonh de la classa %class, que cap d'extension activa pòrta pas</translation>
     </message>
 </context>
 <context>

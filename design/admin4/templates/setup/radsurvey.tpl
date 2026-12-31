@@ -17,16 +17,10 @@
 <p>{'The RAD tools page lists the points somebody thought to write down. This one lists what is actually here: read off disk on every request, so an extension installed this morning is in it this afternoon. Nothing below is a list kept by hand, and nothing below can go stale.'|i18n( 'design/admin/setup/rad/survey' )}</p>
 </div>
 
+{include uri='design:setup/rad_total.tpl' rad_numbers=$rad_numbers}
+
+{if or( $survey_health.broken|gt( 0 ), $survey_counts.runnable_broken|gt( 0 ), $survey_counts.ini_command_broken|gt( 0 ), $survey_counts.registries_broken|gt( 0 ), $survey_counts.broken|gt( 0 ) )}
 <div class="a4-setup-survey-summary">
-    <span><b>{$survey_counts.total}</b><span class="a4-setup-survey-label">{'extension points found'|i18n( 'design/admin/setup/rad/survey' )}</span></span>
-    <span><b>{$survey_counts.ini}</b><span class="a4-setup-survey-label">{'ini files read'|i18n( 'design/admin/setup/rad/survey' )}</span></span>
-    <span><b>{$survey_counts.settings}</b><span class="a4-setup-survey-label">{'settings naming a class'|i18n( 'design/admin/setup/rad/survey' )}</span></span>
-    <span><b>{$survey_counts.views}</b><span class="a4-setup-survey-label">{'module views'|i18n( 'design/admin/setup/rad/survey' )}</span></span>
-    <a class="a4-setup-survey-figure" href={'/setup/radsurvey/(show)/runnables'|ezurl}><b>{$survey_counts.runnables}</b><span class="a4-setup-survey-label">{'commands, cronjob parts and views to re-implement'|i18n( 'design/admin/setup/rad/survey' )}</span></a>
-    <a class="a4-setup-survey-figure" href={'/setup/radsurvey/(show)/inicommand'|ezurl}><b>{$survey_counts.ini_actions}</b><span class="a4-setup-survey-label">{'exp:ini actions, and %providers scope providers'|i18n( 'design/admin/setup/rad/survey',, hash( '%providers', $survey_counts.ini_scope_providers ) )}</span></a>
-    <a class="a4-setup-survey-figure" href={'/setup/radsurvey/(show)/registries'|ezurl}><b>{$survey_counts.registries}</b><span class="a4-setup-survey-label">{'registry entries: %columns subitems columns, %jobs content job types'|i18n( 'design/admin/setup/rad/survey',, hash( '%columns', $survey_counts.registry_subitemscolumns, '%jobs', $survey_counts.content_job_types ) )}</span></a>
-    <span><b>{$survey_counts.contracts}</b><span class="a4-setup-survey-label">{'contracts to implement'|i18n( 'design/admin/setup/rad/survey' )}</span></span>
-    <span><b>{$survey_counts.aliases}</b><span class="a4-setup-survey-label">{'take an alias instead'|i18n( 'design/admin/setup/rad/survey' )}</span></span>
 {if $survey_health.broken|gt( 0 )}
     <a class="a4-setup-survey-figure is-bad" href={$survey_problems_url|ezurl}><b>{$survey_health.broken}</b><span class="a4-setup-survey-label">{'configured and cannot work'|i18n( 'design/admin/setup/rad/survey' )}</span></a>
 {/if}
@@ -43,6 +37,7 @@
     <a class="a4-setup-survey-figure is-bad" href={$survey_unknown_url|ezurl}><b>{$survey_counts.broken}</b><span class="a4-setup-survey-label">{'look like a class and are not one'|i18n( 'design/admin/setup/rad/survey' )}</span></a>
 {/if}
 </div>
+{/if}
 
 <div class="a4-setup-survey-tabs">
 {foreach $survey_tabs as $sv_tab}

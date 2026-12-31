@@ -29315,6 +29315,30 @@ Nota: los paquetes no serán desinstalados.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba y sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>puntos de extensión en esta instalación</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>explicados uno a uno</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>El total es la suma de estos grupos:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>También leídos, no sumados al total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entradas del registro</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entradas del registro que esperan una extensión que no está activa</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -61556,6 +61580,10 @@ Tendrás que cambiar la clase del nudo mediante la función de intercambio.</tra
     <message>
         <source>the class does not exist</source>
         <translation>la clase no existe</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>necesita la clase %class, que ninguna extensión activa aporta</translation>
     </message>
 </context>
 <context>

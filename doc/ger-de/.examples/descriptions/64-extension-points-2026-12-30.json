@@ -1,0 +1,34 @@
+{
+    "command:expradsurvey": {
+        "en": "Print how many extension points this installation has and what they are, as text, JSON or Markdown, and check or refresh the documented numbers",
+        "de": "Ausgeben, wie viele Erweiterungspunkte diese Installation hat und welche es sind, als Text, JSON oder Markdown, und die dokumentierten Zahlen prüfen oder erneuern"
+    },
+    "command:expradsurvey --format": {
+        "en": "text (default), json or markdown",
+        "de": "text (Vorgabe), json oder markdown"
+    },
+    "command:expradsurvey --language": {
+        "en": "The language of --format=markdown: eng-us (default) or ger-de",
+        "de": "Die Sprache von --format=markdown: eng-us (Vorgabe) oder ger-de"
+    },
+    "command:expradsurvey --list": {
+        "en": "Every extension point too, not only the numbers",
+        "de": "Auch jeden Erweiterungspunkt, nicht nur die Zahlen"
+    },
+    "command:expradsurvey --check": {
+        "en": "Compare the numbers with share/extension-points.json (for a default installation)",
+        "de": "Die Zahlen mit share/extension-points.json vergleichen (für eine Standardinstallation)"
+    },
+    "command:expradsurvey --strict": {
+        "en": "With --check: exit 1 as well when the numbers moved further than the tolerance",
+        "de": "Mit --check: Auch dann mit 1 enden, wenn sich die Zahlen weiter als die Toleranz bewegt haben"
+    },
+    "command:expradsurvey --write-docs": {
+        "en": "Write share/extension-points.json and the generated parts of the documentation (on a fresh default installation)",
+        "de": "share/extension-points.json und die erzeugten Teile der Dokumentation schreiben (auf einer frischen Standardinstallation)"
+    },
+    "command:expradsurvey --curated-only": {
+        "en": "With --write-docs: only the numbers of the list explained in kernel/setup/expradcatalogue.php (in any checkout)",
+        "de": "Mit --write-docs: nur die Zahlen der in kernel/setup/expradcatalogue.php erklärten Liste (in jedem Checkout)"
+    }
+}

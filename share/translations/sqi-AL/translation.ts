@@ -28538,6 +28538,30 @@ Shënim: paketat nuk do të çinstalohen.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba dhe sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>pika zgjerimi në këtë instalim</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>të shpjeguara një nga një</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Totali është shuma e këtyre grupeve:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Të lexuara gjithashtu, të pashtuara te totali:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>hyrje në regjistrin e komponentëve</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>hyrje në regjistrin e komponentëve që presin një zgjerim që nuk është aktiv</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Duhet ta ndryshoni klasën e nyjes duke përdorur funksionin e shkëmbimit.</tra
     <message>
         <source>the class does not exist</source>
         <translation>klasa nuk ekziston</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>kërkon klasën %class, të cilën nuk e sjell asnjë zgjerim aktiv</translation>
     </message>
 </context>
 <context>

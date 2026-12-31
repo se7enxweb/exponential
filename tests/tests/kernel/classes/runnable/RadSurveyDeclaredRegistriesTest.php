@@ -32,6 +32,23 @@
 
 require_once __DIR__ . '/../../../../../kernel/setup/expradsurvey.php';
 
+/** One registry whose entries are checked against a list of a class that is not there. */
+class ezpTestRadSurveyWaiting extends expRADSurvey
+{
+    public static $Origin = 'myext';
+
+    public static function registryDescriptors()
+    {
+        return array( 'radwaiting' => array( 'title' => 'Waiting', 'ini' => 'ini.ini', 'section' => 'IniCommandSettings', 'origin' => self::$Origin,
+                                             'variables' => array( 'ScopeProviders' => 'in:ezpTestRadNotThere::names' ) ) );
+    }
+
+    public static function declaredRegistryDescriptors( $files = null )
+    {
+        return array();
+    }
+}
+
 #[\PHPUnit\Framework\Attributes\Group('runnable')]
 class RadSurveyDeclaredRegistriesTest extends PHPUnit\Framework\TestCase
 {
@@ -94,6 +111,25 @@ class RadSurveyDeclaredRegistriesTest extends PHPUnit\Framework\TestCase
         $this->assertSame( '', expRADSurvey::registryProblem( 'settings', 'in:expRADSurvey::totalGroups' ), 'a key of the list' );
         $this->assertSame( 'the value is not in the list', expRADSurvey::registryProblem( 'nothing', 'in:expRADSurvey::totalGroups' ) );
         $this->assertSame( 'the list it is checked against cannot be read', expRADSurvey::registryProblem( 'x', 'in:expRADSurvey::NOT_A_NAME' ), 'a constant that is no list' );
+    }
+
+    /** RD-02: an entry checked against a list of an extension that is not there waits, and is not broken */
+    public function testAnEntryWaitsForTheClassOfItsList()
+    {
+        $this->assertSame( 'ezpTestRadNotThere', expRADSurvey::missingListClass( 'in:ezpTestRadNotThere::names' ) );
+        $this->assertSame( '', expRADSurvey::missingListClass( 'in:expRADSurvey::NOT_A_NAME' ), 'the class is there: a wrong name is a fault' );
+        $this->assertSame( '', expRADSurvey::missingListClass( 'ezpTestRadNotThere' ), 'a missing class an entry names itself is a fault' );
+
+        foreach ( array( 'kernel' => 'broken', 'myext' => 'waiting' ) as $origin => $where )
+        {
+            ezpTestRadSurveyWaiting::$Origin = $origin;
+            $registry = ezpTestRadSurveyWaiting::registries( null, array() )['radwaiting'];
+            $this->assertNotEmpty( $registry['entries'] );
+            $this->assertCount( count( $registry['entries'] ), $registry[$where], "declared by $origin" );
+            $this->assertCount( 0, $registry[$where === 'waiting' ? 'broken' : 'waiting'] );
+            $this->assertFalse( $registry['entries'][0]['ok'] );
+        }
+        $this->assertSame( 'needs the class ezpTestRadNotThere, which no active extension brings', $registry['entries'][0]['why'] );
     }
 
     /** RD-03 */

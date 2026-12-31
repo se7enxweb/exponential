@@ -28538,6 +28538,30 @@ Piezīme: pakotnes netiks atinstalētas.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba un sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>paplašināšanas punkti šajā instalācijā</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>izskaidroti pa vienam</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Kopskaits ir šo grupu summa:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Arī nolasīts, kopskaitam nav pieskaitīts:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>reģistra ieraksti</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>reģistra ieraksti, kas gaida paplašinājumu, kurš nav aktīvs</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Mezgla klase jāmaina, izmantojot apmaiņas funkciju.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klase neeksistē</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>vajadzīga klase %class, ko nenodrošina neviens aktīvs paplašinājums</translation>
     </message>
 </context>
 <context>

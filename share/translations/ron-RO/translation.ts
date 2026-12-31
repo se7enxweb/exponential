@@ -28538,6 +28538,30 @@ Notă: pachetele nu vor fi dezinstalate.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba și sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>puncte de extensie în această instalare</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>explicate unul câte unul</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Totalul este suma acestor grupuri:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Citite de asemenea, neadăugate la total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>intrări de registru</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>intrări de registru care așteaptă o extensie care nu este activă</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Va trebui să schimbați clasa nodului folosind funcția de interschimbare.</tra
     <message>
         <source>the class does not exist</source>
         <translation>clasa nu există</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>are nevoie de clasa %class, pe care nicio extensie activă nu o aduce</translation>
     </message>
 </context>
 <context>

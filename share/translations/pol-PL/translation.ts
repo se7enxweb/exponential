@@ -26963,6 +26963,30 @@ Uwaga: pakiety nie zostaną odinstalowane.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba i sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>punktów rozszerzeń w tej instalacji</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>objaśnionych pojedynczo</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Łączna liczba jest sumą tych grup:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Również odczytane, niedodane do łącznej liczby:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>wpisy rejestru</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>wpisy rejestru czekające na rozszerzenie, które nie jest aktywne</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/datatype</name>
@@ -61642,6 +61666,10 @@ Należy zmienić klasę węzła za pomocą funkcji zamiany.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klasa nie istnieje</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>wymaga klasy %class, której nie dostarcza żadne aktywne rozszerzenie</translation>
     </message>
 </context>
 <context>

@@ -503,6 +503,7 @@
     "beispiele/befehle/expoauthkeys.md": "examples/commands/expoauthkeys.md",
     "beispiele/befehle/expodbcimport.md": "examples/commands/expodbcimport.md",
     "beispiele/befehle/exppatterncatalogue.md": "examples/commands/exppatterncatalogue.md",
+    "beispiele/befehle/expradsurvey.md": "examples/commands/expradsurvey.md",
     "beispiele/befehle/expravendbimport.md": "examples/commands/expravendbimport.md",
     "beispiele/befehle/expreadonlycheck.md": "examples/commands/expreadonlycheck.md",
     "beispiele/befehle/expredisimport.md": "examples/commands/expredisimport.md",

@@ -28541,6 +28541,30 @@ Nota: institutio sarcinarum non revocabitur.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba et sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>puncta extensionis in hac installatione</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>singillatim explicata</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Numerus totus est summa horum gregum:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Etiam lecta, numero toti non addita:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>inscriptiones registri</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>inscriptiones registri quae extensionem non activam exspectant</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60398,6 +60422,10 @@ Classem nodi functione permutandi mutare debebis.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>classis non exstat</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>classem %class requirit, quam nulla extensio activa praebet</translation>
     </message>
 </context>
 <context>

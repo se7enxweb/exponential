@@ -34,6 +34,7 @@ class Rad extends \Exponential\Runnable\ModuleView
 
         require_once 'kernel/setup/expradcatalogue.php';
         require_once 'kernel/setup/expradsurvey.php';
+        require_once 'kernel/setup/expradnumbers.php';
 
         $tpl = \eZTemplate::factory();
 
@@ -72,11 +73,14 @@ class Rad extends \Exponential\Runnable\ModuleView
                                 'current' => $key === $filter,
                                 'url'     => $key === 'all' ? '/setup/rad' : '/setup/rad/(show)/' . $key );
 
-        // The curated list is what somebody reads; the survey is what is actually
-        // here. The page carries the survey's headline numbers so that nobody mistakes
-        // forty eight written points for the size of this system.
-        $tpl->setVariable( 'rad_survey', \expRADSurvey::survey() );
-        $tpl->setVariable( 'rad_survey_groups', \expRADSurvey::groupCounts() );
+        // The curated list is what somebody reads; the survey is what is actually here. The page starts with the
+        // survey's total and the groups it is the sum of, the same figures as setup/radsurvey, exp:rad:survey and
+        // the documentation, so that nobody takes the number of explained points for the size of this system.
+        $survey = \expRADSurvey::survey();
+        $tpl->setVariable( 'rad_numbers', \expRADNumbers::page( $survey ) );
+        // Not used by the shipped templates any more; kept for a site's own copy of rad.tpl
+        $tpl->setVariable( 'rad_survey', $survey );
+        $tpl->setVariable( 'rad_survey_groups', \expRADSurvey::groupCounts( $survey ) );
         $tpl->setVariable( 'rad_groups', $groups );
         $tpl->setVariable( 'rad_mechanisms', \expRADCatalogue::mechanisms() );
         $tpl->setVariable( 'rad_coverage', \expRADCatalogue::coverage() );

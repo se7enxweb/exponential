@@ -5,8 +5,16 @@
 </p>
 
 <p>
-    {'%covered of the %total extension points this system offers have a tool on this page. The rest are listed with what they are, where the file goes and what registers it.'|i18n('design/standard/setup',,hash( '%covered', $rad_coverage.covered, '%total', $rad_coverage.total ))}
+    <strong>{$rad_numbers.total|wash}</strong> {'extension points in this installation'|i18n( 'design/admin/setup/rad' )},
+    {$rad_numbers.explained|wash} {'explained one by one'|i18n( 'design/admin/setup/rad' )},
+    {$rad_numbers.with_tool|wash} {'with a tool'|i18n( 'design/admin/setup/rad' )}
 </p>
+<p>{'The total is the sum of these groups:'|i18n( 'design/admin/setup/rad' )}</p>
+<ul>
+{foreach $rad_numbers.groups as $rad_count}
+    <li>{$rad_count.text|wash} {$rad_count.label|wash}</li>
+{/foreach}
+</ul>
 
 {foreach $rad_groups as $group}
 <h2>{$group.title|wash}</h2>

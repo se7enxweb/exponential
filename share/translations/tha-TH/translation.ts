@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba และ sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>จุดขยายในการติดตั้งนี้</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>อธิบายทีละรายการ</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>จำนวนรวมคือผลบวกของกลุ่มเหล่านี้:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>อ่านด้วยเช่นกัน แต่ไม่ได้บวกเข้ากับจำนวนรวม:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>รายการในรีจิสทรี</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>รายการในรีจิสทรีที่รอส่วนขยายที่ไม่ได้เปิดใช้งาน</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ไม่มีคลาสนี้</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ต้องใช้คลาส %class ซึ่งไม่มีส่วนขยายที่เปิดใช้งานใดให้มา</translation>
     </message>
 </context>
 <context>

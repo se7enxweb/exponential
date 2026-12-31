@@ -28538,6 +28538,30 @@ Nota: els paquets no es desinstal·laran.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba i sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>punts d'extensió en aquesta instal·lació</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>explicats un per un</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>El total és la suma d'aquests grups:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>També llegits, no sumats al total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entrades de registre</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entrades de registre que esperen una extensió que no està activa</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Hauràs de canviar la classe del node amb la funció d&apos;intercanvi.</transla
     <message>
         <source>the class does not exist</source>
         <translation>la classe no existeix</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>necessita la classe %class, que cap extensió activa no aporta</translation>
     </message>
 </context>
 <context>

@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/، modules/&lt;module&gt;/، share/db_schema.dba ۽ sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>هن انسٽاليشن ۾ ايڪسٽينشن پوائنٽ</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>هڪ هڪ ڪري سمجهايل</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>ڪل تعداد انهن گروپن جو جوڙ آهي:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>اهي به پڙهيا ويا، ڪل ۾ شامل نه ڪيا ويا:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>رجسٽري جا اندراج</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>رجسٽري جا اندراج جيڪي اهڙي ايڪسٽينشن جي انتظار ۾ آهن جيڪا فعال ناهي</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>ڪلاس موجود ناهي</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ڪلاس %class گهربل آهي، جيڪو ڪا به فعال ايڪسٽينشن نٿي ڏئي</translation>
     </message>
 </context>
 <context>

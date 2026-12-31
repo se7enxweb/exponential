@@ -28599,6 +28599,30 @@ Fanamarihana: Tsy hesorina ny fametrahan'ny fonosana.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba sy sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>teboka fanitarana amin'ity fametrahana ity</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>nohazavaina tsirairay</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Ny fitambarany dia ny totalin'ireto vondrona ireto:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Novakina ihany koa, tsy nampiana tamin'ny fitambarany:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>fidirana rejistra</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>fidirana rejistra miandry fanitarana tsy mavitrika</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Tsy maintsy ovainao ny kilasin'ny fihaonana amin'ny alalan'ny asa fifanakalozana
     <message>
         <source>the class does not exist</source>
         <translation>tsy misy ny kilasy</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>mila ny kilasy %class, izay tsy entin'ny fanitarana mavitrika na iray aza</translation>
     </message>
 </context>
 <context>

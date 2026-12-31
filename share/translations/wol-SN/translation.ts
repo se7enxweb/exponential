@@ -28599,6 +28599,30 @@ Xamal ne: paket yi dootuñu ñu dindi samp.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ak sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>bérab yu yokk yu nekk ci samp gii</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>leeral nañu leen benn benn</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Limu bépp mooy mbooloo kuréel yii:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Jàng nañu leen itam, waaye yokkuñu leen ci limu bépp:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>dugal yu rejisteer</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>dugal yu rejisteer yuy xaar yokk bu dul liggéey</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ War nga soppi klaasu noo bi ak fonksiyoŋu wuutu bi.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>klaas bi amul</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>dafa soxla klaas %class, te benn yokk buy liggéey indiwu ko</translation>
     </message>
 </context>
 <context>

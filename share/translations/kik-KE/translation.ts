@@ -28599,6 +28599,30 @@ Rũmbũiya: Ikĩohe ndigaruta mũingĩrĩrie.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba na sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>handũ ha kũhĩtũkĩra thĩinĩ wa ũhoro ũyũ wa kũingĩria</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>itaarĩirio kĩmwe kĩmwe</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Mũigana wothe nĩ mũigana wa ikundi ici:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Nĩithomirwo o nacio, itiongereirwo mũigana-inĩ wothe:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>mĩstari ya marejistĩri</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>mĩstari ya marejistĩri ĩrĩa ĩetereire kĩongererwa kĩtarĩ wĩra-inĩ</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Nĩũgũkĩrĩrwo nĩ gũcenjia kĩrathi kĩa nodi ũhũthĩrĩte wĩra wa gũti
     <message>
         <source>the class does not exist</source>
         <translation>kĩrathi gĩtirĩ ho</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>nĩĩrabata kĩrathi %class, kĩrĩa gũtirĩ kĩongererwa kĩrĩ wĩra-inĩ kĩrehete</translation>
     </message>
 </context>
 <context>

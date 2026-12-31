@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba ба sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>энэ суулгац дахь өргөтгөлийн цэг</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>нэг бүрчлэн тайлбарласан</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Нийт тоо нь эдгээр бүлгийн нийлбэр юм:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Мөн уншсан, нийт тоонд нэмээгүй:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>бүртгэлийн бичлэгүүд</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>идэвхгүй өргөтгөлийг хүлээж буй бүртгэлийн бичлэгүүд</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>анги байхгүй</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>ямар ч идэвхтэй өргөтгөл өгдөггүй %class класс шаардлагатай</translation>
     </message>
 </context>
 <context>

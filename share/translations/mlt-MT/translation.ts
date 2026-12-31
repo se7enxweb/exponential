@@ -28538,6 +28538,30 @@ Nota: il-pakketti mhux se jiġu ddiżinstallati.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba u sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>punti ta' estensjoni f'din l-installazzjoni</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>spjegati wieħed wieħed</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>It-total huwa s-somma ta' dawn il-gruppi:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Inqraw ukoll, mhux miżjuda mat-total:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>entrati tar-reġistru tas-sistema</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>entrati tar-reġistru li qed jistennew estensjoni li mhix attiva</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60395,6 +60419,10 @@ Ikollok tibdel il-klassi tan-nodu bil-funzjonalità tal-iskambju.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>il-klassi ma teżistix</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>jeħtieġ il-klassi %class, li l-ebda estensjoni attiva ma ġġib</translation>
     </message>
 </context>
 <context>

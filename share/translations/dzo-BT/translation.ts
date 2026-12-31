@@ -28599,6 +28599,30 @@ Note: The packages will not be uninstalled.</source>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba དང་ sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>གཞི་བཙུགས་འདི་ནང་གི་རྒྱ་སྐྱེད་ས་ཆ་ཚུ།</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>གཅིག་གི་ཤུལ་ལས་གཅིག་འགྲེལ་བཤད་རྐྱབ་ཡོདཔ།</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>བསྡོམས་འདི་ སྡེ་ཚན་འདི་ཚུ་གི་བསྡོམས་རྩིས་ཨིན།:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>འདི་ཚུ་ཡང་ལྷག་ཡོད་ བསྡོམས་ལུ་ཁ་སྐོང་མ་རྐྱབ།:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ཐོ་བཀོད་ཀྱི་ཐོ་བཀོད་ཚུ།</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>ཤུགས་ལྡན་མེན་པའི་རྒྱ་སྐྱེད་ལུ་སྒུག་སྡོད་མི་ཐོ་བཀོད་ཚུ།</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ You will need to change the class of the node by using the swap functionality.</
     <message>
         <source>the class does not exist</source>
         <translation>རིགས་འདི་མིན་འདུག།</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>དབྱེ་རིམ་ %class དགོ རྒྱ་སྐྱེད་ཤུགས་ལྡན་གང་གིས་ཡང་མི་བྱིན།</translation>
     </message>
 </context>
 <context>

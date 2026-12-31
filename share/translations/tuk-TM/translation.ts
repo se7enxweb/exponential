@@ -28599,6 +28599,30 @@ bellik: Paketler gurnamadan aýrylmaz.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba we sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>bu gurnamadaky giňeltme nokady</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>birin-birin düşündirilen</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Jemi san bu toparlaryň jemidir:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Bular hem okaldy, jemi sana goşulmady:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>ýazgy kitaby ýazgylary</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>işjeň däl giňeltmä garaşýan ýazgy kitaby ýazgylary</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Düwüniň klasyny çalyşmak funksiýasy bilen üýtgetmeli bolarsyňyz.</trans
     <message>
         <source>the class does not exist</source>
         <translation>klas ýok</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>hiç bir işjeň giňeltmäniň bermeýän %class synpy gerek</translation>
     </message>
 </context>
 <context>

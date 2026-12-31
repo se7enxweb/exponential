@@ -123,6 +123,7 @@ Every command of `./console` (`bin/php/console`): each `bin/php/<name>.php` is `
 | [exp:expoauthkeys](expoauthkeys.md) | exp:oauth:keys | The keys OpenID Connect signs ID tokens with: list them, rotate the active key (the old one stays published for the grace period) or remove expired ones; a dry run unless --apply |
 | [exp:expodbcimport](expodbcimport.md) | exp:odbc:import | Import the tables of an ODBC platform (Snowflake, BigQuery, Databricks, Teradata, OpenEdge, FileMaker, Exasol, Ingres) into the site's database or a data table connection |
 | [exp:exppatterncatalogue](exppatterncatalogue.md) |  |  |
+| [exp:expradsurvey](expradsurvey.md) | exp:rad:survey | Print how many extension points this installation has and what they are, as text, JSON or Markdown, and check or refresh the documented numbers |
 | [exp:expravendbimport](expravendbimport.md) | exp:ravendb:import | Import the collections of a RavenDB database into the site's database or a data table connection |
 | [exp:expreadonlycheck](expreadonlycheck.md) | exp:readonly:check | List every path the kernel writes to that is not inside the writable directory of a read-only installation |
 | [exp:expredisimport](expredisimport.md) | exp:redis:import | Import the keys of a Redis database (hashes, JSON strings and documents) into the site's database or a data table connection |

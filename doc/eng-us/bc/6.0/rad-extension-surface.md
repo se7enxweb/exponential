@@ -5,10 +5,77 @@ setting that names a class, every place the kernel looks for files, the interfac
 template operators, events, overridden templates and replaced kernel classes. [Extension points](rad-extension-points.md)
 is the curated list, each point explained and paired with a tool; this page is the complete inventory.
 
-The inventory below was read off a reference installation with its own set of active extensions, not written by hand.
-Two extensions of the reference installation that are not part of the product are left out of the lists below; the
-counts include them. Your installation has its own inventory: read it live in the admin at **Setup → RAD tools → Extension point survey**
-(`/setup/radsurvey`), where it can be searched.
+The lists and numbers below are generated from a fresh default installation, exactly as the installer leaves it, by the
+command `exp:rad:survey`; nobody writes them by hand. They are the reference, not your installation: every active
+extension brings settings, views, templates and registries of its own, so an installation with more extensions has more
+extension points. To read yours:
+
+```
+./console exp:rad:survey                          # the numbers
+./console exp:rad:survey --list                   # the numbers and every entry
+./console exp:rad:survey --format=json            # for programs and AI assistants
+./console exp:rad:survey -s <admin siteaccess>    # what Setup > RAD shows
+```
+
+or open **Setup > RAD > Extension point survey** (`/setup/radsurvey`) in the administration, where it can be searched.
+Page and command count with the same code. Which extensions are active depends on the siteaccess, so compare numbers of
+the same one. The reference is the administration's siteaccess. Content counts a little too: every group of object
+states adds a policy limitation to each function that can be limited by state.
+
+<!-- generated: exp:rad:survey numbers (start) -->
+
+## Extension points in numbers
+
+**7,405 extension points** in a fresh default installation of Exponential 6.0.15, measured 30 December 2026 (siteaccess `admin`, database SQLite).
+The total is the sum of the groups below. Each entry belongs to one group and is added once; a group that only repeats entries of another one is not added.
+
+| Group | Number |
+| --- | --- |
+| settings that name a class | 1,454 |
+| places the kernel looks | 331 |
+| interfaces and abstract classes | 151 |
+| module views | 677 |
+| policy limitations | 182 |
+| template operators and functions | 517 |
+| events | 68 |
+| template overrides | 127 |
+| kernel classes replaced | 0 |
+| commands, cronjob parts and views as classes | 784 |
+| registry entries that name no class | 3,114 |
+| **Total** | **7,405** |
+
+Of these ways to extend the system, **81 are explained one by one** in [Extension points](rad-extension-points.md) and on **Setup > RAD**; **74 have a tool** that writes the code.
+
+Every installation has its own numbers: each extension brings settings, views and templates. The page of each installation counts them live. Read yours with `./console exp:rad:survey` or on **Setup > RAD** (`/setup/rad`) in the administration.
+
+The same numbers for programs and AI assistants: [`share/extension-points.json`](https://raw.githubusercontent.com/se7enxweb/exponential/main/share/extension-points.json).
+
+Also counted, **not added to the total**:
+
+| Figure | Number |
+| --- | --- |
+| ini files read | 632 |
+| settings whose value is an alias, inside the settings that name a class | 132 |
+| settings whose value looks like a class and is not one, inside the settings that name a class | 2 |
+| interfaces and abstract classes something implements, inside the interfaces and abstract classes | 114 |
+| modules | 96 |
+| policy functions | 331 |
+| template operators, inside the template operators and functions | 467 |
+| template functions, inside the template operators and functions | 50 |
+| commands, inside the commands, cronjob parts and views as classes | 231 |
+| cronjob parts, inside the commands, cronjob parts and views as classes | 54 |
+| views, inside the commands, cronjob parts and views as classes | 499 |
+| actions of exp:ini, inside the settings that name a class | 13 |
+| scope providers of exp:ini, inside the settings that name a class | 2 |
+| content job types, inside the settings that name a class | 18 |
+| entries of all registries: in the total as settings or as registry entries, or only listed | 3,592 |
+| registries declared in rad.ini | 37 |
+| sources that declare registries (the kernel and extensions) | 5 |
+| entries of the registries declared in rad.ini, inside the entries of all registries | 2,225 |
+| registry entries waiting for an extension that is not active | 8 |
+| registry entries that cannot work | 0 |
+
+<!-- generated: exp:rad:survey numbers (end) -->
 
 ## In short
 
@@ -16,28 +83,21 @@ counts include them. Your installation has its own inventory: read it live in th
 |---|---|
 | What changed | The extension point survey (`setup/radsurvey`) reads the installation and lists every extension point it finds. |
 | Who is affected | Nobody is forced to change. Before an upgrade, the survey's last section, **Kernel classes replaced outright**, shows the kernel classes an extension replaces: those are the first place to look when a kernel change seems to have no effect. |
-| How to check | Open **Setup → RAD tools → Extension point survey** in the admin. |
+| How to check | Run `./console exp:rad:survey`, or open **Setup > RAD > Extension point survey** in the admin. |
 | How to fix | Replace a kernel class override with a registered extension point where one exists ([Extension points](rad-extension-points.md)). |
 
-## What was found
+## How the points are counted
 
-| | |
-| --- | --- |
-| Extension points | **1744** |
-| ini files read | 381 |
-| Settings naming a class | 350 (333 resolve to a class, 16 take an alias, 1 look like a class and are not one) |
-| Places the kernel looks | 236 |
-| Interfaces and abstract classes | 41 (29 implemented) |
-| Modules | 60 |
-| Module views | 407 |
-| Policy functions | 179 |
-| Template operators and functions | 414 (364 operators, 50 functions) |
-| Events something can listen to | 34 |
-| Templates already overridden | 259 |
-| Kernel classes replaced | 3 |
+The total is the sum of the groups in the table above, and an entry is counted in one group only. Where a group reads the same
+line of the settings as another one, it is counted there and left out of the total here: a registry entry that names a
+class is already a setting that names a class.
 
-A count is not a promise that all of them are worth extending. It is a promise that
-none of them was left out because nobody remembered it.
+What is counted is a *place to plug in*, not a class. A page of the administration is therefore two points: the module
+view, whose address an extension can take over with a module of the same name, and the class that runs it, which a class
+of your own can replace.
+
+A count is not a promise that all of them are worth extending. It is a promise that none of them was left out because
+nobody remembered it.
 
 ## Settings that name a class
 
@@ -49,11 +109,60 @@ this system has a capital in it somewhere and every alias is one lower case word
 so a lower case value that names no class is an *alias* doing its job. A row marked
 **not declared** is shaped like a class and is not one, which is worth a look.
 
-### admininterface.ini (1)
+<!-- generated: exp:rad:survey settings (start) -->
+
+### admininterface.ini (7)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `ContentEditAttributeSettings` | `CompactDatatypes[]` | `ezdate` | `lib/ezlocale/classes/ezdate.php` |
+| `ContentEditAttributeSettings` | `CompactDatatypes[]` | `ezdatetime` | `lib/ezlocale/classes/ezdatetime.php` |
+| `ContentEditAttributeSettings` | `CompactDatatypes[]` | `eztime` | `lib/ezlocale/classes/eztime.php` |
+| `ContentEditAttributeSettings` | `CompactDatatypes[]` | `ezbirthday` | `extension/birthday/datatypes/ezbirthday/ezbirthday.php` |
+| `ContentEditAttributeSettings` | `CompactDatatypes[]` | `sckenhancedselection` | `extension/enhancedselection2/classes/sckenhancedselection.php` |
+| `ContentEditAttributeSettings` | `CompactDatatypes[]` | `ezprice` | `kernel/classes/datatypes/ezprice/ezprice.php` |
 | `WindowControlsSettings` | `AdditionalTabs[]` | `eztags` | `extension/eztags/datatypes/eztags/eztags.php` |
+
+### appstore.ini (5)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `Install` | `KeepInstalled[]` | `expqueue` | `extension/expqueue/classes/expqueue.php` |
+| `Install` | `LocalEngine` | `fpm` | *alias* |
+| `SourceTypes` | `Types[apps]` | `expAppStoreClientAppsSource` | `extension/exp_app_store/classes/expappstoreclientappssource.php` |
+| `SourceTypes` | `Types[composer]` | `expAppStoreComposerRepositorySource` | `extension/exp_app_store/classes/expappstorecomposerrepositorysource.php` |
+| `SourceTypes` | `Types[packagist]` | `expAppStorePackagistSource` | `extension/exp_app_store/classes/expappstorepackagistsource.php` |
+
+### audit.ini (26)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `AuditAlertSettings` | `RuleClasses[match]` | `expAuditMatchRule` | `kernel/classes/audit/alerts/expauditmatchrule.php` |
+| `AuditAlertSettings` | `RuleClasses[schedule]` | `expAuditScheduleRule` | `kernel/classes/audit/alerts/expauditschedulerule.php` |
+| `AuditAlertSettings` | `RuleClasses[threshold]` | `expAuditThresholdRule` | `kernel/classes/audit/alerts/expauditthresholdrule.php` |
+| `AuditArchiveSettings` | `FormatHandlers[bzip2]` | `expAuditBzip2Format` | `kernel/classes/audit/format/expauditbzip2format.php` |
+| `AuditArchiveSettings` | `FormatHandlers[gzip]` | `expAuditGzipFormat` | `kernel/classes/audit/format/expauditgzipformat.php` |
+| `AuditArchiveSettings` | `FormatHandlers[xz]` | `expAuditXzFormat` | `kernel/classes/audit/format/expauditxzformat.php` |
+| `AuditArchiveSettings` | `FormatHandlers[zip]` | `expAuditZipFormat` | `kernel/classes/audit/format/expauditzipformat.php` |
+| `AuditArchiveSettings` | `FormatHandlers[zstd]` | `expAuditZstdFormat` | `kernel/classes/audit/format/expauditzstdformat.php` |
+| `AuditEventSettings` | `Branches[cjw_newsletter]` | `cjwNewsletterAuditBranch` | `extension/cjw_newsletter/classes/cjwnewsletterauditbranch.php` |
+| `AuditEventSettings` | `Branches[expai]` | `expAiAuditBranch` | `extension/expai/classes/audit/expaiauditbranch.php` |
+| `AuditEventSettings` | `Branches[expchangeclass]` | `expChangeClassAuditBranch` | `extension/expchangeclass/classes/expchangeclassauditbranch.php` |
+| `AuditEventSettings` | `Branches[explayouts]` | `expLayoutsAuditBranch` | `extension/explayouts/classes/explayoutsauditbranch.php` |
+| `AuditEventSettings` | `Branches[explayouts_core]` | `expLayoutsCoreAuditBranch` | `extension/explayouts_core/classes/explayoutscoreauditbranch.php` |
+| `AuditEventSettings` | `Branches[expqueue]` | `expQueueAuditBranch` | `extension/expqueue/classes/expqueueauditbranch.php` |
+| `AuditEventSettings` | `Branches[expservices]` | `expServicesAuditBranch` | `extension/expservices/classes/expservicesauditbranch.php` |
+| `AuditEventSettings` | `Branches[expwt]` | `expwtAuditBranch` | `extension/expwt/classes/expwtauditbranch.php` |
+| `AuditEventSettings` | `Branches[ezoe]` | `expOEAuditBranch` | `extension/ezoe/classes/expoeauditbranch.php` |
+| `AuditEventSettings` | `Branches[ezownerchange]` | `expOwnerChangeAuditBranch` | `extension/ezownerchange/classes/expownerchangeauditbranch.php` |
+| `AuditEventSettings` | `Branches[git_manager]` | `gitManagerAuditBranch` | `extension/git_manager/classes/gitmanagerauditbranch.php` |
+| `AuditEventSettings` | `Branches[sqliimport]` | `expImportAuditBranch` | `extension/sqliimport/classes/exp/expimportauditbranch.php` |
+| `AuditSinkSettings` | `SinkClasses[mail]` | `expAuditMailSink` | `kernel/classes/audit/sinks/expauditmailsink.php` |
+| `AuditSinkSettings` | `SinkClasses[syslog]` | `expAuditSyslogSink` | `kernel/classes/audit/sinks/expauditsyslogsink.php` |
+| `AuditSinkSettings` | `SinkClasses[useraudit]` | `expAuditUserAuditSink` | `kernel/classes/audit/sinks/expaudituserauditsink.php` |
+| `AuditSinkSettings` | `SinkClasses[webhook]` | `expAuditWebhookSink` | `kernel/classes/audit/sinks/expauditwebhooksink.php` |
+| `AuditSink_syslog` | `Transport` | `local` | *alias* |
+| `AuditSourceSettings` | `Sources[expai]` | `expAiAuditSource` | `extension/expai/classes/audit/expaiauditsource.php` |
 
 ### binaryfile.ini (3)
 
@@ -63,15 +172,20 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `HandlerSettings` | `MetaDataExtractor[application/pdf]` | `ezpdf` | `lib/ezpdf/classes/ezpdf.php` |
 | `HandlerSettings` | `MetaDataExtractor[text/plain]` | `ezplaintext` | *alias* |
 
-### block.ini (5)
+### block.ini (4)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
 | `Dynamic3Items` | `FetchClass` | `eZFlowLatestObjects` | `extension/ezflow/classes/fetches/ezflowlatestobjects.php` |
-| `GMapItems` | `CustomAttributes[]` | `attribute` | `(declared at runtime)` |
 | `Keyword` | `FetchClass` | `eZFlowKeywordsFetch` | `extension/ezflow/classes/fetches/ezflowkeywordsfetch.php` |
 | `LatestContent` | `FetchClass` | `eZFlowLatestContent` | `extension/ezflow/classes/fetches/ezflowlatestcontent.php` |
 | `MultimediaCarousel` | `FetchClass` | `eZFlowMCFetch` | `extension/ezflow/classes/fetches/ezflowmcfetch.php` |
+
+### bookmark.ini (1)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `BookmarkTypeSettings` | `TypeClass[search]` | `expBookmarkTypeSearch` | `kernel/classes/expbookmarktypesearch.php` |
 
 ### changeclass.ini (6)
 
@@ -93,17 +207,67 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `CieSettings` | `ExportOutputFormatHandlers[utf8]` | `bccieExportFormatOutputHandlerUtf8` | `extension/bccie/classes/exportFormatOutputHandlers/bccieExportFormatOutputHandlerUtf8.php` |
 | `CieSettings` | `ExportOutputFormatHandlers[utf8bom]` | `bccieExportFormatOutputHandlerUtf8Bom` | `extension/bccie/classes/exportFormatOutputHandlers/bccieExportFormatOutputHandlerUtf8Bom.php` |
 
-### cjw_newsletter.ini (2)
+### cjw_newsletter.ini (21)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `ApprovalSettings` | `CollaborationHandler` | `cjwnewsletterapproval` | `extension/cjw_newsletter/classes/editorial/cjwnewsletterapproval.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterDeliverabilityHooks` | `extension/cjw_newsletter/classes/deliverability/cjwnewsletterdeliverabilityhooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterEditorialHooks` | `extension/cjw_newsletter/classes/editorial/cjwnewslettereditorialhooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterRenderingHooks` | `extension/cjw_newsletter/classes/rendering/cjwnewsletterrenderinghooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterStatisticsHooks` | `extension/cjw_newsletter/classes/statistics/cjwnewsletterstatisticshooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterSmsHooks` | `extension/cjw_newsletter/classes/sms/cjwnewslettersmshooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterImportExportHooks` | `extension/cjw_newsletter/classes/importexport/cjwnewsletterimportexporthooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterSegmentHooks` | `extension/cjw_newsletter/classes/segments/cjwnewslettersegmenthooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterSeriesHooks` | `extension/cjw_newsletter/classes/series/cjwnewsletterserieshooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterQueueDeliveryHooks` | `extension/cjw_newsletter/classes/queue/cjwnewsletterqueuedeliveryhooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterGraphQLHooks` | `extension/cjw_newsletter/classes/graphql/cjwnewslettergraphqlhooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterAiAssistHooks` | `extension/cjw_newsletter/classes/aiassist/cjwnewsletteraiassisthooks.php` |
+| `ExtensionPointSettings` | `Handlers[]` | `CjwNewsletterLayoutHooks` | `extension/cjw_newsletter/classes/layout/cjwnewsletterlayouthooks.php` |
 | `NewsletterFilterSettings` | `AvailableFilterTypeClassArray[]` | `CjwNewsletterFilterTypeSalutation` | `extension/cjw_newsletter/classes/filtertypes/cjwnewsletterfiltertypesalutation.php` |
 | `NewsletterFilterSettings` | `AvailableFilterTypeClassArray[]` | `CjwNewsletterFilterTypeEmail` | `extension/cjw_newsletter/classes/filtertypes/cjwnewsletterfiltertypeemail.php` |
+| `ScheduleSettings` | `ConditionHandlers[]` | `CjwNewsletterScheduleConditionNewArticles` | `extension/cjw_newsletter/classes/editorial/cjwnewsletterscheduleconditionnewarticles.php` |
+| `SmsSettings` | `ThrottleTransport` | `sms` | *alias* |
+| `SmsSettings` | `Transport` | `file` | *alias* |
+| `SmsTransport_file` | `Class` | `CjwNewsletterSmsTransportFile` | `extension/cjw_newsletter/classes/sms/cjwnewslettersmstransportfile.php` |
+| `SmsTransport_http` | `Class` | `CjwNewsletterSmsTransportHttp` | `extension/cjw_newsletter/classes/sms/cjwnewslettersmstransporthttp.php` |
+| `SmsTransport_twilio` | `Class` | `CjwNewsletterSmsTransportTwilio` | `extension/cjw_newsletter/classes/sms/cjwnewslettersmstransporttwilio.php` |
 
-### content.ini (35)
+### collaboration.ini (1)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `HandlerSettings` | `Active[]` | `cjwnewsletterapproval` | `extension/cjw_newsletter/classes/editorial/cjwnewsletterapproval.php` |
+
+### content.ini (62)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `ContentJobSettings` | `JobTypes[addlocation]` | `expContentJobAddLocation` | `kernel/classes/contentjob/expcontentjobaddlocation.php` |
+| `ContentJobSettings` | `JobTypes[auditexport]` | `expContentJobAuditExport` | `kernel/classes/contentjob/expcontentjobauditexport.php` |
+| `ContentJobSettings` | `JobTypes[changeclass]` | `expChangeClassJob` | `extension/expchangeclass/classes/expchangeclassjob.php` |
+| `ContentJobSettings` | `JobTypes[contentexport]` | `expContentJobContentExport` | `kernel/classes/contentjob/expcontentjobcontentexport.php` |
+| `ContentJobSettings` | `JobTypes[contentimport]` | `expContentJobContentImport` | `kernel/classes/contentjob/expcontentjobcontentimport.php` |
+| `ContentJobSettings` | `JobTypes[copy]` | `expContentJobCopySubtree` | `kernel/classes/contentjob/expcontentjobcopysubtree.php` |
+| `ContentJobSettings` | `JobTypes[helpmanuals]` | `expContentJobHelpManuals` | `kernel/classes/contentjob/expcontentjobhelpmanuals.php` |
+| `ContentJobSettings` | `JobTypes[hide]` | `expContentJobHideSubtree` | `kernel/classes/contentjob/expcontentjobhidesubtree.php` |
+| `ContentJobSettings` | `JobTypes[moderation]` | `expContentJobModeration` | `kernel/classes/contentjob/expcontentjobmoderation.php` |
+| `ContentJobSettings` | `JobTypes[move]` | `expContentJobMoveSubtree` | `kernel/classes/contentjob/expcontentjobmovesubtree.php` |
+| `ContentJobSettings` | `JobTypes[packageinstall]` | `expContentJobPackageInstall` | `kernel/classes/contentjob/expcontentjobpackageinstall.php` |
+| `ContentJobSettings` | `JobTypes[pdfexport]` | `expContentJobPdfExport` | `kernel/classes/contentjob/expcontentjobpdfexport.php` |
+| `ContentJobSettings` | `JobTypes[remove]` | `expContentJobRemoveSubtree` | `kernel/classes/contentjob/expcontentjobremovesubtree.php` |
+| `ContentJobSettings` | `JobTypes[removelocation]` | `expContentJobRemoveLocation` | `kernel/classes/contentjob/expcontentjobremovelocation.php` |
+| `ContentJobSettings` | `JobTypes[reveal]` | `expContentJobRevealSubtree` | `kernel/classes/contentjob/expcontentjobrevealsubtree.php` |
+| `ContentJobSettings` | `JobTypes[section]` | `expContentJobSectionSubtree` | `kernel/classes/contentjob/expcontentjobsectionsubtree.php` |
+| `ContentJobSettings` | `JobTypes[state]` | `expContentJobStateSubtree` | `kernel/classes/contentjob/expcontentjobstatesubtree.php` |
+| `ContentJobSettings` | `JobTypes[transfer]` | `expContentJobTransfer` | `kernel/classes/contentjob/expcontentjobtransfer.php` |
+| `CustomTagSettings` | `ConsentHandlers[embed]` | `expCustomTagConsentEmbed` | `kernel/classes/customtags/expcustomtagconsentembed.php` |
+| `CustomTagSettings` | `ConsentHandlers[frame]` | `expCustomTagConsentFrame` | `kernel/classes/customtags/expcustomtagconsentframe.php` |
+| `CustomTagSettings` | `ConsentHandlers[map]` | `expCustomTagConsentMap` | `kernel/classes/customtags/expcustomtagconsentmap.php` |
+| `CustomTagSettings` | `ConsentHandlers[route]` | `expCustomTagConsentRoute` | `kernel/classes/customtags/expcustomtagconsentroute.php` |
+| `CustomTagSettings` | `ConsentHandlers[street_view]` | `expCustomTagConsentStreetView` | `kernel/classes/customtags/expcustomtagconsentstreetview.php` |
+| `CustomTagSettings` | `ConsentHandlers[video]` | `expCustomTagConsentVideo` | `kernel/classes/customtags/expcustomtagconsentvideo.php` |
+| `CustomTagSettings` | `ConsentHandlers[weather]` | `expCustomTagConsentWeather` | `kernel/classes/customtags/expcustomtagconsentweather.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezdate` | `lib/ezlocale/classes/ezdate.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezdatetime` | `lib/ezlocale/classes/ezdatetime.php` |
@@ -124,7 +288,6 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezmatrix` | `kernel/classes/datatypes/ezmatrix/ezmatrix.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezpackage` | `kernel/classes/ezpackage.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezproductcategory` | `kernel/classes/ezproductcategory.php` |
-| `DataTypeSettings` | `AvailableDataTypes[]` | `xrowmetadata` | `extension/xrowmetadata/classes/structs/xrowmetadata.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezbirthday` | `extension/birthday/datatypes/ezbirthday/ezbirthday.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `cjwnewsletterlist` | `extension/cjw_newsletter/classes/cjwnewsletterlist.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `cjwnewsletteredition` | `extension/cjw_newsletter/classes/cjwnewsletteredition.php` |
@@ -135,30 +298,58 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezgmaplocation` | `extension/ezgmaplocation/classes/ezgmaplocation.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `ezpaex` | `extension/ezmbpaex/classes/ezpaex.php` |
 | `DataTypeSettings` | `AvailableDataTypes[]` | `eztags` | `extension/eztags/datatypes/eztags/eztags.php` |
+| `DataTypeSettings` | `AvailableDataTypes[]` | `sevenxauthentication2fa` | `extension/sevenx_authentication_2fa/classes/sevenxauthentication2fa.php` |
+| `DataTypeSettings` | `AvailableDataTypes[]` | `xrowmetadata` | `extension/xrowmetadata/classes/structs/xrowmetadata.php` |
 | `DataTypeSettings` | `UserDataTypes[]` | `ezuser` | `kernel/classes/datatypes/ezuser/ezuser.php` |
 | `PublishingSettings` | `AsynchronousPublishingQueueReader` | `ezpContentPublishingQueue` | `kernel/private/classes/ezpcontentpublishingqueue.php` |
+| `ReverseRelationSettings` | `ProviderClassList[]` | `expLayoutsReverseRelationProvider` | `extension/explayouts/classes/explayoutsreverserelationprovider.php` |
 | `TestingSettings` | `MultivariateTestingHandlerClass` | `ezpMultivariateTestHandler` | `kernel/private/classes/ezpmultivariatetesthandler.php` |
-| `children_menu` | `CustomAttributes[]` | `like` | `vendor/zetacomponents/persistent-object/tests/data/keywordtest/where_class.php` |
+| `table_of_contents` | `DataProvider` | `expCustomTagHeadings` | `kernel/classes/customtags/expcustomtagheadings.php` |
 
-### csv.ini (34)
+### contentcheck.ini (6)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `BrokenRelationsSettings` | `XmlDatatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `MissingFileSettings` | `Handlers[ezbinaryfile]` | `expContentCheckFileTable` | `kernel/classes/contentcheck/expcontentcheckfiletable.php` |
+| `MissingFileSettings` | `Handlers[ezimage]` | `expContentCheckFileImage` | `kernel/classes/contentcheck/expcontentcheckfileimage.php` |
+| `MissingFileSettings` | `Handlers[ezmedia]` | `expContentCheckFileTable` | `kernel/classes/contentcheck/expcontentcheckfiletable.php` |
+| `MissingFileSettings` | `Tables[ezbinaryfile]` | `ezbinaryfile` | `kernel/classes/datatypes/ezbinaryfile/ezbinaryfile.php` |
+| `MissingFileSettings` | `Tables[ezmedia]` | `ezmedia` | `kernel/classes/datatypes/ezmedia/ezmedia.php` |
+
+### cronjob.ini (3)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `CronjobSettings` | `LockHandler` | `mutex` | *alias* |
+| `CrontabSettings` | `AdminParts[]` | `expqueue` | `extension/expqueue/classes/expqueue.php` |
+| `CrontabSettings` | `Parts[]` | `expqueue` | `extension/expqueue/classes/expqueue.php` |
+
+### csv.ini (45)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
 | `General` | `ExportableDatatypes[]` | `ezbirthday` | `extension/birthday/datatypes/ezbirthday/ezbirthday.php` |
+| `General` | `ExportableDatatypes[]` | `eztime` | `lib/ezlocale/classes/eztime.php` |
 | `General` | `ExportableDatatypes[]` | `ezurl` | `kernel/classes/datatypes/ezurl/ezurl.php` |
 | `General` | `ExportableDatatypes[]` | `ezuser` | `kernel/classes/datatypes/ezuser/ezuser.php` |
 | `General` | `ExportableDatatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
 | `General` | `ExportableDatatypes[]` | `ezdate` | `lib/ezlocale/classes/ezdate.php` |
+| `General` | `ExportableDatatypes[]` | `ezdatetime` | `lib/ezlocale/classes/ezdatetime.php` |
+| `General` | `ExportableDatatypes[]` | `ezkeyword` | `kernel/classes/datatypes/ezkeyword/ezkeyword.php` |
+| `General` | `ExportableDatatypes[]` | `eztags` | `extension/eztags/datatypes/eztags/eztags.php` |
 | `General` | `ExportableDatatypes[]` | `ezenum` | `kernel/classes/datatypes/ezenum/ezenum.php` |
 | `General` | `ExportableDatatypes[]` | `ezmedia` | `kernel/classes/datatypes/ezmedia/ezmedia.php` |
 | `General` | `ExportableDatatypes[]` | `ezbinaryfile` | `kernel/classes/datatypes/ezbinaryfile/ezbinaryfile.php` |
 | `General` | `ExportableDatatypes[]` | `ezmatrix` | `kernel/classes/datatypes/ezmatrix/ezmatrix.php` |
 | `General` | `ExportableDatatypes[]` | `ezprice` | `kernel/classes/datatypes/ezprice/ezprice.php` |
+| `General` | `ExportableDatatypes[]` | `xrowmetadata` | `extension/xrowmetadata/classes/structs/xrowmetadata.php` |
 | `ezbinaryfile` | `HandlerClass` | `XroweZBinaryfileExportHandler` | `extension/xrowextract/classes/parsers/xrowezbinaryfilehandler.php` |
 | `ezbirthday` | `HandlerClass` | `eZBirthdayCsvHandler` | `extension/birthday/classes/parsers/ezbirthdaycsvhandler.php` |
 | `ezboolean` | `HandlerClass` | `XroweZBooleanHandler` | `extension/xrowextract/classes/parsers/xrowezbooleanhandler.php` |
 | `ezcountry` | `HandlerClass` | `XroweZSelectionHandler` | `extension/xrowextract/classes/parsers/xrowezselectionhandler.php` |
 | `ezdate` | `HandlerClass` | `XroweZDateHandler` | `extension/xrowextract/classes/parsers/xrowezdatehandler.php` |
+| `ezdatetime` | `HandlerClass` | `XroweZDateTimeHandler` | `extension/xrowextract/classes/parsers/xrowezdatetimehandler.php` |
 | `ezemail` | `HandlerClass` | `XroweZEmailHandler` | `extension/xrowextract/classes/parsers/xrowezemailhandler.php` |
 | `ezenhancedobjectrelation` | `HandlerClass` | `XroweZenhancedobjectrelationHandler` | `extension/xrowextract/classes/parsers/xrowezenhancedobjectrelationhandler.php` |
 | `ezenhancedselection` | `HandlerClass` | `XroweZStringHandler` | `extension/xrowextract/classes/parsers/xrowezstringhandler.php` |
@@ -167,17 +358,22 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `ezidentifier` | `HandlerClass` | `XroweZIdentifierHandler` | `extension/xrowextract/classes/parsers/xrowezidentifierhandler.php` |
 | `ezimage` | `HandlerClass` | `XroweZImageExportHandler` | `extension/xrowextract/classes/parsers/xrowezimagehandler.php` |
 | `ezinteger` | `HandlerClass` | `XroweZIntegerHandler` | `extension/xrowextract/classes/parsers/xrowezintegerhandler.php` |
+| `ezkeyword` | `HandlerClass` | `XroweZKeywordHandler` | `extension/xrowextract/classes/parsers/xrowezkeywordhandler.php` |
 | `ezmatrix` | `HandlerClass` | `XroweZMatrixExportHandler` | `extension/xrowextract/classes/parsers/xrowezmatrixhandler.php` |
 | `ezmedia` | `HandlerClass` | `XroweZMediaExportHandler` | `extension/xrowextract/classes/parsers/xrowezmediahandler.php` |
+| `ezobjectrelation` | `HandlerClass` | `XroweZObjectRelationHandler` | `extension/xrowextract/classes/parsers/xrowezobjectrelationhandler.php` |
 | `ezobjectrelationlist` | `HandlerClass` | `XroweZObjectRelationListHandler` | `extension/xrowextract/classes/parsers/xrowezobjectrelationlisthandler.php` |
 | `ezprice` | `HandlerClass` | `XroweZPriceHandler` | `extension/xrowextract/classes/parsers/xrowezpricehandler.php` |
 | `ezselection` | `HandlerClass` | `XroweZSelectionHandler` | `extension/xrowextract/classes/parsers/xrowezselectionhandler.php` |
 | `ezstring` | `HandlerClass` | `XroweZStringHandler` | `extension/xrowextract/classes/parsers/xrowezstringhandler.php` |
+| `eztags` | `HandlerClass` | `XroweZKeywordHandler` | `extension/xrowextract/classes/parsers/xrowezkeywordhandler.php` |
 | `eztext` | `HandlerClass` | `XroweZTextHandler` | `extension/xrowextract/classes/parsers/xroweztexthandler.php` |
+| `eztime` | `HandlerClass` | `XroweZTimeHandler` | `extension/xrowextract/classes/parsers/xroweztimehandler.php` |
 | `ezurl` | `HandlerClass` | `XroweZURLHandler` | `extension/xrowextract/classes/parsers/xrowezurlhandler.php` |
 | `ezuser` | `HandlerClass` | `XroweZUserHandler` | `extension/xrowextract/classes/parsers/xrowezuserhandler.php` |
 | `ezxmltext` | `HandlerClass` | `XroweZXMLTextHandler` | `extension/xrowextract/classes/parsers/xrowezxmltexthandler.php` |
 | `hmregexpline` | `HandlerClass` | `XrowhmregexplineHandler` | `extension/xrowextract/classes/parsers/xrowhmregexplinehandler.php` |
+| `xrowmetadata` | `HandlerClass` | `XrowxrowmetadataHandler` | `extension/xrowextract/classes/parsers/xrowxrowmetadatahandler.php` |
 
 ### datatype.ini (38)
 
@@ -222,16 +418,51 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `ViewSettings` | `GroupedInput[]` | `ezpaex` | `extension/ezmbpaex/classes/ezpaex.php` |
 | `ViewSettings` | `GroupedInput[]` | `xrowmetadata` | `extension/xrowmetadata/classes/structs/xrowmetadata.php` |
 
-### dbschema.ini (6)
+### dbschema.ini (25)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `SchemaSettings` | `SchemaHandlerClasses[SQLServer]` | `expSQLServerSchema` | `lib/ezdbschema/classes/expsqlserverschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[arangodb]` | `expCouchDBSchema` | `lib/ezdbschema/classes/expcouchdbschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[ase]` | `expASESchema` | `lib/ezdbschema/classes/expaseschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[cassandra]` | `expCassandraSchema` | `lib/ezdbschema/classes/expcassandraschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[clickhouse]` | `expClickHouseSchema` | `lib/ezdbschema/classes/expclickhouseschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[couchbase]` | `expCouchbaseSchema` | `lib/ezdbschema/classes/expcouchbaseschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[couchdb]` | `expCouchDBSchema` | `lib/ezdbschema/classes/expcouchdbschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[db2]` | `expDb2Schema` | `lib/ezdbschema/classes/expdb2schema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[duckdb]` | `expDuckDBSchema` | `lib/ezdbschema/classes/expduckdbschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[firebird]` | `expFirebirdSchema` | `lib/ezdbschema/classes/expfirebirdschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[hana]` | `expHANASchema` | `lib/ezdbschema/classes/exphanaschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[informix]` | `expInformixSchema` | `lib/ezdbschema/classes/expinformixschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[monetdb]` | `expMonetDBSchema` | `lib/ezdbschema/classes/expmonetdbschema.php` |
 | `SchemaSettings` | `SchemaHandlerClasses[mongo]` | `expMongoSchema` | `lib/ezdbschema/classes/expmongoschema.php` |
 | `SchemaSettings` | `SchemaHandlerClasses[mysql]` | `eZMysqlSchema` | `lib/ezdbschema/classes/ezmysqlschema.php` |
 | `SchemaSettings` | `SchemaHandlerClasses[mysqli]` | `eZMysqlSchema` | `lib/ezdbschema/classes/ezmysqlschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[neo4j]` | `expCouchDBSchema` | `lib/ezdbschema/classes/expcouchdbschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[neptune]` | `expCouchDBSchema` | `lib/ezdbschema/classes/expcouchdbschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[oracle]` | `eZOracleSchema` | `extension/ezoracle/ezdb/dbms-schema/ezoracleschema.php` |
 | `SchemaSettings` | `SchemaHandlerClasses[postgresql]` | `eZPgsqlSchema` | `lib/ezdbschema/classes/ezpgsqlschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[scylladb]` | `expCassandraSchema` | `lib/ezdbschema/classes/expcassandraschema.php` |
 | `SchemaSettings` | `SchemaHandlerClasses[sqlite3]` | `eZSQLiteSchema` | `lib/ezdbschema/classes/ezsqliteschema.php` |
 | `SchemaSettings` | `SchemaHandlerClasses[sqlite]` | `eZSQLiteSchema` | `lib/ezdbschema/classes/ezsqliteschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[sqlserver]` | `expSQLServerSchema` | `lib/ezdbschema/classes/expsqlserverschema.php` |
+| `SchemaSettings` | `SchemaHandlerClasses[surrealdb]` | `expCouchDBSchema` | `lib/ezdbschema/classes/expcouchdbschema.php` |
+
+### debugbar.ini (1)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `Panel_explayouts` | `Class` | `expLayoutsDebugBarPanel` | `extension/explayouts/classes/explayoutsdebugbarpanel.php` |
+
+### encryption.ini (5)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `ContentSettings` | `StringBackedDatatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `DriverSettings` | `DriverClass[openpgp]` | `expEncryptionOpenPGPDriver` | `kernel/classes/encryption/drivers/expencryptionopenpgpdriver.php` |
+| `DriverSettings` | `DriverClass[sodium]` | `expEncryptionSodiumDriver` | `kernel/classes/encryption/drivers/expencryptionsodiumdriver.php` |
+| `DriverSettings` | `DriverClass[ssh]` | `expEncryptionSSHDriver` | `kernel/classes/encryption/drivers/expencryptionsshdriver.php` |
+| `DriverSettings` | `DriverClass[x509]` | `expEncryptionX509Driver` | `kernel/classes/encryption/drivers/expencryptionx509driver.php` |
 
 ### error.ini (2)
 
@@ -240,12 +471,143 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `ErrorSettings` | `DefaultErrorHandler` | `displayerror` | *alias* |
 | `ErrorSettings-kernel` | `ErrorHandler[1]` | `embed` | *alias* |
 
-### explayouts.ini (58)
+### exp_oe_tiptap.ini (1)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `AISettings` | `Provider` | `openai-compatible` | *alias* |
+
+### exp_proxy_purge.ini (5)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `DriverSettings` | `Types[cloudflare]` | `expProxyPurgeCloudflareDriver` | `extension/exp_proxy_purge/classes/drivers/expproxypurgecloudflaredriver.php` |
+| `DriverSettings` | `Types[http]` | `expProxyPurgeHttpDriver` | `extension/exp_proxy_purge/classes/drivers/expproxypurgehttpdriver.php` |
+| `DriverSettings` | `Types[litespeed]` | `expProxyPurgeLitespeedDriver` | `extension/exp_proxy_purge/classes/drivers/expproxypurgelitespeeddriver.php` |
+| `DriverSettings` | `Types[nginx]` | `expProxyPurgeNginxDriver` | `extension/exp_proxy_purge/classes/drivers/expproxypurgenginxdriver.php` |
+| `DriverSettings` | `Types[varnish]` | `expProxyPurgeVarnishDriver` | `extension/exp_proxy_purge/classes/drivers/expproxypurgevarnishdriver.php` |
+
+### expai.ini (80)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `AISettings` | `Provider` | `anthropic` | *alias* |
+| `ChainSettings` | `TranslateHandler` | `expAiChainTranslateSync` | `extension/expai/classes/chain/expaichaintranslatesync.php` |
+| `DiffSettings` | `FallbackSegmenter` | `expAiSegmenterGeneric` | `extension/expai/classes/diff/expaisegmentergeneric.php` |
+| `DiffSettings` | `Segmenters[ezemail]` | `expAiSegmenterString` | `extension/expai/classes/diff/expaisegmenterstring.php` |
+| `DiffSettings` | `Segmenters[ezisbn]` | `expAiSegmenterString` | `extension/expai/classes/diff/expaisegmenterstring.php` |
+| `DiffSettings` | `Segmenters[ezkeyword]` | `expAiSegmenterKeyword` | `extension/expai/classes/diff/expaisegmenterkeyword.php` |
+| `DiffSettings` | `Segmenters[ezrichtext]` | `expAiSegmenterRichText` | `extension/expai/classes/diff/expaisegmenterrichtext.php` |
+| `DiffSettings` | `Segmenters[ezstring]` | `expAiSegmenterString` | `extension/expai/classes/diff/expaisegmenterstring.php` |
+| `DiffSettings` | `Segmenters[eztext]` | `expAiSegmenterText` | `extension/expai/classes/diff/expaisegmentertext.php` |
+| `DiffSettings` | `Segmenters[ezxmltext]` | `expAiSegmenterRichText` | `extension/expai/classes/diff/expaisegmenterrichtext.php` |
+| `EditPresets` | `ImproveDatatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `FieldAction_alt_text` | `Handler` | `expAiAltTextFieldAction` | `extension/expai/classes/alttext/expaialttextfieldaction.php` |
+| `FieldAction_improve_casual` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_improve_clarify` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_improve_expand` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_improve_formal` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_improve_grammar` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_improve_shorten` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_improve_simplify` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_preset_keywords` | `Datatypes[]` | `ezkeyword` | `kernel/classes/datatypes/ezkeyword/ezkeyword.php` |
+| `FieldAction_preset_keywords` | `Datatypes[]` | `xrowmetadata` | `extension/xrowmetadata/classes/structs/xrowmetadata.php` |
+| `FieldAction_preset_keywords` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_preset_meta_description` | `Datatypes[]` | `xrowmetadata` | `extension/xrowmetadata/classes/structs/xrowmetadata.php` |
+| `FieldAction_preset_meta_description` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_preset_newsletter_tone` | `Datatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `FieldAction_preset_newsletter_tone` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_preset_summary` | `Datatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `FieldAction_preset_summary` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_preset_title` | `Datatypes[]` | `xrowmetadata` | `extension/xrowmetadata/classes/structs/xrowmetadata.php` |
+| `FieldAction_preset_title` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_rewrite` | `Datatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `FieldAction_rewrite` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_shorten` | `Datatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `FieldAction_shorten` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_suggest` | `Datatypes[]` | `ezkeyword` | `kernel/classes/datatypes/ezkeyword/ezkeyword.php` |
+| `FieldAction_suggest` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `FieldAction_translate` | `Datatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `FieldAction_translate` | `Handler` | `expAiTranslateFieldAction` | `extension/expai/classes/fieldactions/expaitranslatefieldaction.php` |
+| `FieldAction_write` | `Datatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `FieldAction_write` | `Handler` | `expAiPromptFieldAction` | `extension/expai/classes/fieldactions/expaipromptfieldaction.php` |
+| `Model_huggingface.gpt-oss-120b` | `Provider` | `huggingface` | *alias* |
+| `Model_local.qwen3.5-2b` | `Provider` | `local` | *alias* |
+| `Model_local.qwen3.5-4b` | `Provider` | `local` | *alias* |
+| `Model_melious.deepseek-v4-flash-0731` | `Provider` | `melious` | *alias* |
+| `Model_melious.deepseek-v4.1-flash` | `Provider` | `melious` | *alias* |
+| `Model_melious.glm-5.3` | `Provider` | `melious` | *alias* |
+| `Model_melious.glm-5.3-flash` | `Provider` | `melious` | *alias* |
+| `Model_openrouter.gpt-oss-120b` | `Provider` | `openrouter` | *alias* |
+| `QueueSettings` | `Appliers[chain]` | `expAiChainApplier` | `extension/expai/classes/chain/expaichainapplier.php` |
+| `QueueSettings` | `Appliers[expworkflow_draft]` | `expWorkflowExpAiDraftApplier` | `extension/expworkflow/classes/expworkflowexpaidraftapplier.php` |
+| `QueueSettings` | `Appliers[translation_sync]` | `expAiTranslationSyncApplier` | `extension/expai/classes/diff/expaitranslationsyncapplier.php` |
+| `QueueSettings` | `Appliers[vector_plan_item]` | `expAiPlanItemApplier` | `extension/expai/classes/vector/expaiplanitemapplier.php` |
+| `RichTextSettings` | `Datatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `SearchProvider_brave` | `Class` | `expAiWebSearchBrave` | `extension/expai/classes/web/expaiwebsearchbrave.php` |
+| `SearchSettings` | `Provider` | `brave` | *alias* |
+| `ToolSettings` | `WritableDatatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `ToolSettings` | `WritableDatatypes[]` | `ezkeyword` | `kernel/classes/datatypes/ezkeyword/ezkeyword.php` |
+| `ToolSettings` | `WritableDatatypes[]` | `ezdate` | `lib/ezlocale/classes/ezdate.php` |
+| `ToolSettings` | `WritableDatatypes[]` | `ezdatetime` | `lib/ezlocale/classes/ezdatetime.php` |
+| `ToolSettings` | `WritableDatatypes[]` | `ezurl` | `kernel/classes/datatypes/ezurl/ezurl.php` |
+| `Tool_create_draft` | `Class` | `expAiToolCreateDraft` | `extension/expai/classes/tools/expaitoolcreatedraft.php` |
+| `Tool_create_layout_draft` | `Class` | `expAiToolCreateLayoutDraft` | `extension/expai/classes/tools/expaitoolcreatelayoutdraft.php` |
+| `Tool_get_class_definition` | `Class` | `expAiToolGetClassDefinition` | `extension/expai/classes/tools/expaitoolgetclassdefinition.php` |
+| `Tool_get_layout_options` | `Class` | `expAiToolGetLayoutOptions` | `extension/expai/classes/tools/expaitoolgetlayoutoptions.php` |
+| `Tool_get_node` | `Class` | `expAiToolGetNode` | `extension/expai/classes/tools/expaitoolgetnode.php` |
+| `Tool_get_tree_context` | `Class` | `expAiToolGetTreeContext` | `extension/expai/classes/tools/expaitoolgettreecontext.php` |
+| `Tool_list_children` | `Class` | `expAiToolListChildren` | `extension/expai/classes/tools/expaitoollistchildren.php` |
+| `Tool_list_creatable_classes` | `Class` | `expAiToolListCreatableClasses` | `extension/expai/classes/tools/expaitoollistcreatableclasses.php` |
+| `Tool_project_history` | `Class` | `expAiToolProjectHistory` | `extension/expai/classes/tools/expaitoolprojecthistory.php` |
+| `Tool_search_content` | `Class` | `expAiToolSearchContent` | `extension/expai/classes/tools/expaitoolsearchcontent.php` |
+| `Tool_update_draft` | `Class` | `expAiToolUpdateDraft` | `extension/expai/classes/tools/expaitoolupdatedraft.php` |
+| `Tool_update_layout_draft` | `Class` | `expAiToolUpdateLayoutDraft` | `extension/expai/classes/tools/expaitoolupdatelayoutdraft.php` |
+| `Tool_web_fetch` | `Class` | `expAiToolWebFetch` | `extension/expai/classes/tools/expaitoolwebfetch.php` |
+| `Tool_web_search` | `Class` | `expAiToolWebSearch` | `extension/expai/classes/tools/expaitoolwebsearch.php` |
+| `TranslationProvider_deepl` | `Class` | `expAiTranslationProviderDeepl` | `extension/expai/classes/translation/expaitranslationproviderdeepl.php` |
+| `TranslationProvider_libretranslate` | `Class` | `expAiTranslationProviderLibreTranslate` | `extension/expai/classes/translation/expaitranslationproviderlibretranslate.php` |
+| `TranslationProvider_llm` | `Class` | `expAiTranslationProviderLlm` | `extension/expai/classes/translation/expaitranslationproviderllm.php` |
+| `TranslationSettings` | `Provider` | `llm` | *alias* |
+| `TranslationSync` | `Datatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `TranslationSync` | `Datatypes[]` | `ezkeyword` | `kernel/classes/datatypes/ezkeyword/ezkeyword.php` |
+
+### exphelp.ini (2)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `ContextHelp` | `Providers[]` | `expHelpContentProvider` | `kernel/classes/help/content/exphelpcontentprovider.php` |
+| `HelpSettings` | `CacheDir` | `exphelp` | `kernel/classes/help/exphelp.php` |
+
+### explayouts.ini (85)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
 | `BlockDefinition_about` | `Handler` | `expLayoutsComponentBlockHandler` | `extension/explayouts/classes/explayoutscomponentblockhandler.php` |
 | `BlockDefinition_accordion` | `Handler` | `expLayoutsAccordionBlockHandler` | `extension/explayouts/classes/explayoutsaccordionblockhandler.php` |
+| `BlockDefinition_admin_bookmarks` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_breadcrumb` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_clear_cache` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_content_tree` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_current_user` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_debug_area` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_footer` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_left_menu` | `Handler` | `expLayoutsAdminLeftMenuBlockHandler` | `extension/explayouts/classes/explayoutsadminleftmenublockhandler.php` |
+| `BlockDefinition_admin_logo` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_menu_button` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_module_result` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_overlay` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_popup_menu` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_preferences` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_quick_settings` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_search` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_sidebar_controls` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_sidebar_toggles` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_tab_menu` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_theme_switch` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_toolbar_developer` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_toolbar_right` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
+| `BlockDefinition_admin_ui_switch` | `Handler` | `expLayoutsAdminPartBlockHandler` | `extension/explayouts/classes/explayoutsadminpartblockhandler.php` |
 | `BlockDefinition_alert` | `Handler` | `expLayoutsAlertBlockHandler` | `extension/explayouts/classes/explayoutsalertblockhandler.php` |
 | `BlockDefinition_badge` | `Handler` | `expLayoutsBadgeBlockHandler` | `extension/explayouts/classes/explayoutsbadgeblockhandler.php` |
 | `BlockDefinition_button` | `Handler` | `expLayoutsButtonBlockHandler` | `extension/explayouts/classes/explayoutsbuttonblockhandler.php` |
@@ -253,7 +615,13 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `BlockDefinition_carousel` | `Handler` | `expLayoutsCarouselBlockHandler` | `extension/explayouts/classes/explayoutscarouselblockhandler.php` |
 | `BlockDefinition_column` | `Handler` | `expLayoutsContainerBlockHandler` | `extension/explayouts/classes/explayoutscontainerblockhandler.php` |
 | `BlockDefinition_divider` | `Handler` | `expLayoutsDividerBlockHandler` | `extension/explayouts/classes/explayoutsdividerblockhandler.php` |
-| `BlockDefinition_features` | `Handler` | `expLayoutsComponentBlockHandler` | `extension/explayouts/classes/explayoutscomponentblockhandler.php` |
+| `BlockDefinition_exp_component_about` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
+| `BlockDefinition_exp_component_features` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
+| `BlockDefinition_exp_component_hero` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
+| `BlockDefinition_exp_component_lead` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
+| `BlockDefinition_exp_component_logos` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
+| `BlockDefinition_exp_component_quote` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
+| `BlockDefinition_features` | `Handler` | `expLayoutsFeaturesBlockHandler` | `extension/explayouts/classes/explayoutsfeaturesblockhandler.php` |
 | `BlockDefinition_four_columns` | `Handler` | `expLayoutsContainerBlockHandler` | `extension/explayouts/classes/explayoutscontainerblockhandler.php` |
 | `BlockDefinition_full_view` | `Handler` | `expLayoutsFullViewBlockHandler` | `extension/explayouts/classes/explayoutsfullviewblockhandler.php` |
 | `BlockDefinition_gallery` | `Handler` | `expLayoutsGalleryBlockHandler` | `extension/explayouts/classes/explayoutsgalleryblockhandler.php` |
@@ -261,12 +629,6 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `BlockDefinition_grid_gallery` | `Handler` | `expLayoutsGalleryBlockHandler` | `extension/explayouts/classes/explayoutsgalleryblockhandler.php` |
 | `BlockDefinition_hero` | `Handler` | `expLayoutsComponentBlockHandler` | `extension/explayouts/classes/explayoutscomponentblockhandler.php` |
 | `BlockDefinition_html` | `Handler` | `expLayoutsHtmlBlockHandler` | `extension/explayouts/classes/explayoutshtmlblockhandler.php` |
-| `BlockDefinition_ibexa_component_about` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
-| `BlockDefinition_ibexa_component_features` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
-| `BlockDefinition_ibexa_component_hero` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
-| `BlockDefinition_ibexa_component_lead` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
-| `BlockDefinition_ibexa_component_logos` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
-| `BlockDefinition_ibexa_component_quote` | `Handler` | `expLayoutsContentComponentBlockHandler` | `extension/explayouts/classes/explayoutscontentcomponentblockhandler.php` |
 | `BlockDefinition_image` | `Handler` | `expLayoutsImageBlockHandler` | `extension/explayouts/classes/explayoutsimageblockhandler.php` |
 | `BlockDefinition_lead` | `Handler` | `expLayoutsComponentBlockHandler` | `extension/explayouts/classes/explayoutscomponentblockhandler.php` |
 | `BlockDefinition_list` | `Handler` | `expLayoutsListBlockHandler` | `extension/explayouts/classes/explayoutslistblockhandler.php` |
@@ -275,6 +637,10 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `BlockDefinition_logos` | `Handler` | `expLayoutsGalleryBlockHandler` | `extension/explayouts/classes/explayoutsgalleryblockhandler.php` |
 | `BlockDefinition_map` | `Handler` | `expLayoutsMapBlockHandler` | `extension/explayouts/classes/explayoutsmapblockhandler.php` |
 | `BlockDefinition_markdown` | `Handler` | `expLayoutsMarkdownBlockHandler` | `extension/explayouts/classes/explayoutsmarkdownblockhandler.php` |
+| `BlockDefinition_newsletter_articles` | `Handler` | `CjwNewsletterArticlesBlockHandler` | `extension/cjw_newsletter/classes/layout/cjwnewsletterarticlesblockhandler.php` |
+| `BlockDefinition_newsletter_condition` | `Handler` | `CjwNewsletterConditionBlockHandler` | `extension/cjw_newsletter/classes/layout/cjwnewsletterconditionblockhandler.php` |
+| `BlockDefinition_newsletter_interests` | `Handler` | `CjwNewsletterInterestsBlockHandler` | `extension/cjw_newsletter/classes/layout/cjwnewsletterinterestsblockhandler.php` |
+| `BlockDefinition_product_highlight` | `Handler` | `expLayoutsListBlockHandler` | `extension/explayouts/classes/explayoutslistblockhandler.php` |
 | `BlockDefinition_progress` | `Handler` | `expLayoutsProgressBlockHandler` | `extension/explayouts/classes/explayoutsprogressblockhandler.php` |
 | `BlockDefinition_quote` | `Handler` | `expLayoutsQuoteBlockHandler` | `extension/explayouts/classes/explayoutsquoteblockhandler.php` |
 | `BlockDefinition_rich_text` | `Handler` | `expLayoutsRichTextBlockHandler` | `extension/explayouts/classes/explayoutsrichtextblockhandler.php` |
@@ -302,6 +668,12 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `QueryType_random` | `Handler` | `expLayoutsRandomQueryHandler` | `extension/explayouts/classes/explayoutsrandomqueryhandler.php` |
 | `QueryType_siblings` | `Handler` | `expLayoutsSiblingsQueryHandler` | `extension/explayouts/classes/explayoutssiblingsqueryhandler.php` |
 | `QueryType_subtree` | `Handler` | `expLayoutsSubtreeQueryHandler` | `extension/explayouts/classes/explayoutssubtreequeryhandler.php` |
+
+### explayouts_ui_api.ini (1)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `App` | `AddOns[]` | `expAiLayoutsPanel` | `extension/expai/classes/layouts/expailayoutspanel.php` |
 
 ### export.ini (28)
 
@@ -336,7 +708,63 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `owenhancedselection` | `HandlerClass` | `OWEnhancedSelectionHandler` | `extension/bccie/classes/handlers/owenhancedselectionhandler.php` |
 | `smileobjectrelationlist` | `HandlerClass` | `smileobjectrelationlistHandler` | `extension/bccie/classes/handlers/smileobjectrelationlisthandler.php` |
 
-### extendedattributefilter.ini (9)
+### expqueue.ini (38)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `JobType_appstore.run` | `Handler` | `expAppStoreQueueHandler` | `extension/exp_app_store/classes/expappstorequeuehandler.php` |
+| `JobType_bccie.export` | `Handler` | `expKernelTransferQueueHandler` | `kernel/classes/transfer/expkerneltransferqueuehandler.php` |
+| `JobType_cjw_newsletter.deliver_send` | `Handler` | `CjwNewsletterDeliverSendHandler` | `extension/cjw_newsletter/classes/queue/cjwnewsletterdeliversendhandler.php` |
+| `JobType_cjw_newsletter.queue_create` | `Handler` | `CjwNewsletterQueueCreateHandler` | `extension/cjw_newsletter/classes/queue/cjwnewsletterqueuecreatehandler.php` |
+| `JobType_cjw_newsletter.system_mail` | `Handler` | `CjwNewsletterSystemMailHandler` | `extension/cjw_newsletter/classes/queue/cjwnewslettersystemmailhandler.php` |
+| `JobType_encryption.reencrypt` | `Handler` | `expEncryptionReencryptQueueHandler` | `kernel/classes/encryption/expencryptionreencryptqueuehandler.php` |
+| `JobType_expai.alttext` | `Handler` | `expAiAltTextJobHandler` | `extension/expai/classes/alttext/expaialttextjobhandler.php` |
+| `JobType_expai.batch.poll` | `Handler` | `expAiBatchPollHandler` | `extension/expai/classes/queue/expaibatchpollhandler.php` |
+| `JobType_expai.batch.submit` | `Handler` | `expAiBatchSubmitHandler` | `extension/expai/classes/queue/expaibatchsubmithandler.php` |
+| `JobType_expai.exchange.rates` | `Handler` | `expAiExchangeRatesHandler` | `extension/expai/classes/queue/expaiexchangerateshandler.php` |
+| `JobType_expai.model.test` | `Handler` | `expAiModelTestHandler` | `extension/expai/classes/queue/expaimodeltesthandler.php` |
+| `JobType_expai.request` | `Handler` | `expAiRequestHandler` | `extension/expai/classes/queue/expairequesthandler.php` |
+| `JobType_expai.thread.item` | `Handler` | `expAiThreadItemHandler` | `extension/expai/classes/vector/expaithreaditemhandler.php` |
+| `JobType_expai.thread.turn` | `Handler` | `expAiThreadTurnHandler` | `extension/expai/classes/vector/expaithreadturnhandler.php` |
+| `JobType_expai.translation.check` | `Handler` | `expAiTranslationCheckHandler` | `extension/expai/classes/queue/expaitranslationcheckhandler.php` |
+| `JobType_expai.translation.run` | `Handler` | `expAiTranslationRunHandler` | `extension/expai/classes/queue/expaitranslationrunhandler.php` |
+| `JobType_expqueue.fail` | `Handler` | `expQueueFailHandler` | `extension/expqueue/classes/handlers/expqueuefailhandler.php` |
+| `JobType_expqueue.noop` | `Handler` | `expQueueNoopHandler` | `extension/expqueue/classes/handlers/expqueuenoophandler.php` |
+| `JobType_expqueue.sleep` | `Handler` | `expQueueSleepHandler` | `extension/expqueue/classes/handlers/expqueuesleephandler.php` |
+| `JobType_expworkflow.action` | `Handler` | `expWorkflowActionHandler` | `extension/expworkflow/classes/expworkflowactionhandler.php` |
+| `JobType_expworkflow.check` | `Handler` | `expWorkflowCheckHandler` | `extension/expworkflow/classes/expworkflowcheckhandler.php` |
+| `JobType_expworkflow.join` | `Handler` | `expWorkflowJoinHandler` | `extension/expworkflow/classes/expworkflowjoinhandler.php` |
+| `JobType_expworkflow.timer` | `Handler` | `expWorkflowTimerHandler` | `extension/expworkflow/classes/expworkflowtimerhandler.php` |
+| `JobType_expworkflow.watch` | `Handler` | `expWorkflowWatchHandler` | `extension/expworkflow/classes/expworkflowwatchhandler.php` |
+| `JobType_expworkflow.webhook` | `Handler` | `expWorkflowWebhookHandler` | `extension/expworkflow/classes/expworkflowwebhookhandler.php` |
+| `JobType_ezodf.export` | `Handler` | `expOdfQueueHandler` | `extension/ezodf/classes/converter/expodfqueuehandler.php` |
+| `JobType_ezodf.import` | `Handler` | `expOdfQueueHandler` | `extension/ezodf/classes/converter/expodfqueuehandler.php` |
+| `JobType_ezodf.install` | `Handler` | `expOdfQueueHandler` | `extension/ezodf/classes/converter/expodfqueuehandler.php` |
+| `JobType_ezodf.server` | `Handler` | `expOdfQueueHandler` | `extension/ezodf/classes/converter/expodfqueuehandler.php` |
+| `JobType_ezodf.test` | `Handler` | `expOdfQueueHandler` | `extension/ezodf/classes/converter/expodfqueuehandler.php` |
+| `JobType_graphql.webhook` | `Handler` | `expGraphQLWebhookQueueHandler` | `kernel/classes/graphql/expgraphqlwebhookqueuehandler.php` |
+| `JobType_image.alias.bulk` | `Handler` | `expImageAliasQueueHandler` | `kernel/classes/imagealias/expimagealiasqueuehandler.php` |
+| `JobType_image.alias.generate` | `Handler` | `expImageAliasQueueHandler` | `kernel/classes/imagealias/expimagealiasqueuehandler.php` |
+| `JobType_image.alias.resync` | `Handler` | `expImageAliasQueueHandler` | `kernel/classes/imagealias/expimagealiasqueuehandler.php` |
+| `JobType_sqliimport.chunk` | `Handler` | `expImportJobHandler` | `extension/sqliimport/classes/exp/engine/expimportjobhandler.php` |
+| `JobType_sqliimport.finish` | `Handler` | `expImportJobHandler` | `extension/sqliimport/classes/exp/engine/expimportjobhandler.php` |
+| `JobType_sqliimport.run` | `Handler` | `expImportJobHandler` | `extension/sqliimport/classes/exp/engine/expimportjobhandler.php` |
+| `JobType_xrowextract.run` | `Handler` | `expKernelTransferQueueHandler` | `kernel/classes/transfer/expkerneltransferqueuehandler.php` |
+
+### expworkflow.ini (8)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `Action_approval_mail` | `Class` | `expWorkflowApprovalMailAction` | `extension/expworkflow/classes/expworkflowapprovalmailaction.php` |
+| `Action_expai.draft` | `Class` | `expWorkflowExpAiDraftAction` | `extension/expworkflow/classes/expworkflowexpaidraftaction.php` |
+| `Action_expai.translation.check` | `Class` | `expWorkflowTranslationCheckAction` | `extension/expworkflow/classes/expworkflowtranslationcheckaction.php` |
+| `Action_hide` | `Class` | `expWorkflowHideAction` | `extension/expworkflow/classes/expworkflowhideaction.php` |
+| `Action_newsletter.send` | `Class` | `expWorkflowNewsletterSendAction` | `extension/expworkflow/classes/expworkflownewslettersendaction.php` |
+| `Action_notify` | `Class` | `expWorkflowNotifyAction` | `extension/expworkflow/classes/expworkflownotifyaction.php` |
+| `Action_unhide` | `Class` | `expWorkflowUnhideAction` | `extension/expworkflow/classes/expworkflowunhideaction.php` |
+| `Action_webhook` | `Class` | `expWorkflowWebhookAction` | `extension/expworkflow/classes/expworkflowwebhookaction.php` |
+
+### extendedattributefilter.ini (14)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
@@ -346,19 +774,32 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `TagsAttributeAndMultipleFilter` | `ClassName` | `eZTagsAttributeFilter` | `extension/eztags/classes/eztagsattributefilter.php` |
 | `TagsAttributeFilter` | `ClassName` | `eZTagsAttributeFilter` | `extension/eztags/classes/eztagsattributefilter.php` |
 | `TagsTreeAttributeFilter` | `ClassName` | `eZTagsTreeAttributeFilter` | `extension/eztags/classes/eztagstreeattributefilter.php` |
+| `XrowExtractHasChildren` | `ClassName` | `XrowExtractHasChildrenFilter` | `extension/xrowextract/classes/xrowextracthaschildrenfilter.php` |
+| `XrowExtractRelation` | `ClassName` | `XrowExtractRelationFilter` | `extension/xrowextract/classes/xrowextractrelationfilter.php` |
+| `XrowExtractTranslation` | `ClassName` | `XrowExtractTranslationFilter` | `extension/xrowextract/classes/xrowextracttranslationfilter.php` |
+| `XrowExtractUserStatus` | `ClassName` | `XrowExtractUserStatusFilter` | `extension/xrowextract/classes/xrowextractuserstatusfilter.php` |
+| `explayouts_content_browser_search` | `ClassName` | `expLayoutsContentBrowserCoreSearchFilter` | `extension/explayouts_content_browser_core/classes/explayoutscontentbrowsercoresearchfilter.php` |
 | `ezgmlLocationFilter` | `ClassName` | `ezgmlLocationFilter` | `extension/ezgmaplocation/classes/ezgmllocationfilter.php` |
 | `ezgmlLocationFilter` | `ExtensionName` | `ezgmaplocation` | `extension/ezgmaplocation/classes/ezgmaplocation.php` |
 | `ezsrRatingFilter` | `ClassName` | `ezsrRatingFilter` | `extension/ezstarrating/classes/ezsrratingfilter.php` |
 
-### ezfind.ini (3)
+### ezfind.ini (11)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `ExtendedAttributeFilters` | `FiltersList[ezfindallwords]` | `eZFindAllWordsExtendedAttributeFilter` | `extension/ezfind/classes/extendedattributefilters/ezfindallwordsextendedattributefilter.php` |
+| `ExtendedAttributeFilters` | `FiltersList[geodist]` | `eZFindGeoDistExtendedAttributeFilter` | `extension/ezfind/classes/extendedattributefilters/ezfindgeodistextendedattributefilter.php` |
+| `SearchHandler` | `DefaultSearchHandler` | `ezpublish` | *alias* |
+| `SolrFieldMapSettings` | `CustomMap[dummy_example]` | `ezfSolrDocumentFieldDummyExample` | `extension/ezfind/classes/ezfsolrdocumentfielddummyexample.php` |
+| `SolrFieldMapSettings` | `CustomMap[ezmatrix]` | `ezfSolrDocumentFieldXML` | `extension/ezfind/classes/ezfsolrdocumentfieldxml.php` |
+| `SolrFieldMapSettings` | `CustomMap[ezobjectrelation]` | `ezfSolrDocumentFieldObjectRelation` | `extension/ezfind/classes/ezfsolrdocumentfieldobjectrelation.php` |
+| `SolrFieldMapSettings` | `CustomMap[ezobjectrelationlist]` | `ezfSolrDocumentFieldObjectRelation` | `extension/ezfind/classes/ezfsolrdocumentfieldobjectrelation.php` |
 | `SolrFieldMapSettings` | `CustomMap[eztags]` | `ezfSolrDocumentFieldeZTags` | `extension/eztags/classes/ezfsolrdocumentfieldeztags.php` |
+| `SolrFieldMapSettings` | `CustomMap[ezxmltext]` | `ezfSolrDocumentFieldXML` | `extension/ezfind/classes/ezfsolrdocumentfieldxml.php` |
 | `SolrFieldMapSettings` | `CustomMap[sckenhancedselection]` | `ezfSolrDocumentFieldSckEnhancedSelection` | `extension/enhancedselection2/classes/ezfsolrdocumentfieldsckenhancedselection.php` |
 | `SolrFieldMapSettings` | `CustomMap[xrowmetadata]` | `ezfSolrDocumentFieldxrowMetadata` | `extension/xrowmetadata/classes/ezfSolrDocumentFieldxrowMetadata.php` |
 
-### ezjscore.ini (18)
+### ezjscore.ini (106)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
@@ -368,23 +809,122 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `eZJSCore` | `JavaScriptOptimizer[]` | `ezjscJavascriptOptimizer` | `extension/ezjscore/classes/ezjscjavascriptoptimizer.php` |
 | `ezjscServer` | `FunctionList[]` | `ezjsctags` | `extension/eztags/classes/ezjsctags.php` |
 | `ezjscServer` | `FunctionList[]` | `ezjsctagschildren` | `extension/eztags/classes/ezjsctagschildren.php` |
+| `ezjscServer_exp` | `Class` | `expUIServerFunctions` | `extension/expui/classes/expuiserverfunctions.php` |
+| `ezjscServer_expaccount` | `Class` | `expAccountServices` | `extension/expservices/classes/users/expaccountservices.php` |
+| `ezjscServer_expai` | `Class` | `expAiServerFunctions` | `extension/expai/classes/expaiserverfunctions.php` |
+| `ezjscServer_expaialttext` | `Class` | `expAiAltTextServerFunctions` | `extension/expai/classes/alttext/expaialttextserverfunctions.php` |
+| `ezjscServer_expailayouts` | `Class` | `expAiLayoutsServerFunctions` | `extension/expai/classes/layouts/expailayoutsserverfunctions.php` |
+| `ezjscServer_expaimodel` | `Class` | `expAiModelServerFunctions` | `extension/expai/classes/expaimodelserverfunctions.php` |
+| `ezjscServer_expaipreset` | `Class` | `expAiPresetServerFunctions` | `extension/expai/classes/fieldactions/expaipresetserverfunctions.php` |
+| `ezjscServer_expairevert` | `Class` | `expAiDraftRevertServerFunctions` | `extension/expai/classes/diff/expaidraftrevertserverfunctions.php` |
+| `ezjscServer_expaitranslation` | `Class` | `expAiTranslationSyncServerFunctions` | `extension/expai/classes/diff/expaitranslationsyncserverfunctions.php` |
+| `ezjscServer_expaivector` | `Class` | `expAiVectorServerFunctions` | `extension/expai/classes/vector/expaivectorserverfunctions.php` |
+| `ezjscServer_expaiwatch` | `Class` | `expAiRunWatch` | `extension/expai/classes/expairunwatch.php` |
 | `ezjscServer_expajaxloadmore` | `Class` | `expLayoutsAjaxLoadMoreServer` | `extension/explayouts/classes/explayoutsajaxloadmoreserver.php` |
+| `ezjscServer_expattribute` | `Class` | `expAttributeServices` | `extension/expservices/classes/content/expattributeservices.php` |
+| `ezjscServer_expaudit` | `Class` | `expAuditServices` | `extension/expservices/classes/misc/expauditservices.php` |
+| `ezjscServer_expbasket` | `Class` | `expBasketServices` | `extension/expservices/classes/commerce/expbasketservices.php` |
+| `ezjscServer_expbookmark` | `Class` | `expBookmarkServices` | `extension/expservices/classes/users/expbookmarkservices.php` |
+| `ezjscServer_expcache` | `Class` | `expCacheServices` | `extension/expservices/classes/expcacheservices.php` |
+| `ezjscServer_expclass` | `Class` | `expClassServices` | `extension/expservices/classes/content/expclassservices.php` |
+| `ezjscServer_expclassgroup` | `Class` | `expClassGroupServices` | `extension/expservices/classes/content/expclassgroupservices.php` |
+| `ezjscServer_expcollaboration` | `Class` | `expCollaborationServices` | `extension/expservices/classes/users/expcollaborationservices.php` |
+| `ezjscServer_expcomment` | `Class` | `expCommentServices` | `extension/expservices/classes/community/expcommentservices.php` |
+| `ezjscServer_expcontentjob` | `Class` | `expContentJobServices` | `extension/expservices/classes/content/expcontentjobservices.php` |
+| `ezjscServer_expcronjob` | `Class` | `expCronjobServices` | `extension/expservices/classes/expcronjobservices.php` |
+| `ezjscServer_expcurrency` | `Class` | `expCurrencyServices` | `extension/expservices/classes/commerce/expcurrencyservices.php` |
+| `ezjscServer_expcustomtag` | `Class` | `expCustomTagServerFunctions` | `extension/ezoe/classes/expcustomtagserverfunctions.php` |
+| `ezjscServer_expdebug` | `Class` | `expDebugServices` | `extension/expservices/classes/expdebugservices.php` |
+| `ezjscServer_expdebugbar` | `Class` | `expDebugBarServerFunctions` | `kernel/classes/debugbar/expdebugbarserverfunctions.php` |
+| `ezjscServer_expdesign` | `Class` | `expDesignServices` | `extension/expservices/classes/misc/expdesignservices.php` |
+| `ezjscServer_expdiscount` | `Class` | `expDiscountServices` | `extension/expservices/classes/commerce/expdiscountservices.php` |
+| `ezjscServer_expeditor` | `Class` | `expEditorServices` | `extension/expservices/classes/expeditorservices.php` |
+| `ezjscServer_expextension` | `Class` | `expExtensionServices` | `extension/expservices/classes/expextensionservices.php` |
+| `ezjscServer_expfeed` | `Class` | `expFeedServices` | `extension/expservices/classes/community/expfeedservices.php` |
+| `ezjscServer_expfile` | `Class` | `expFileServices` | `extension/expservices/classes/media/expfileservices.php` |
+| `ezjscServer_expforum` | `Class` | `expForumServices` | `extension/expservices/classes/community/expforumservices.php` |
+| `ezjscServer_expimage` | `Class` | `expImageServices` | `extension/expservices/classes/media/expimageservices.php` |
+| `ezjscServer_expinfocollection` | `Class` | `expInfoCollectionServices` | `extension/expservices/classes/community/expinfocollectionservices.php` |
+| `ezjscServer_expini` | `Class` | `expIniServices` | `extension/expservices/classes/expiniservices.php` |
+| `ezjscServer_expkernelworkflow` | `Class` | `expWorkflowServices` | `extension/expservices/classes/expworkflowservices.php` |
+| `ezjscServer_explanguage` | `Class` | `expLanguageServices` | `extension/expservices/classes/misc/explanguageservices.php` |
+| `ezjscServer_explayout` | `Class` | `expLayoutServices` | `extension/expservices/classes/misc/explayoutservices.php` |
+| `ezjscServer_explayouts` | `Class` | `expLayoutsServices` | `extension/explayouts/classes/explayoutsservices.php` |
+| `ezjscServer_explocation` | `Class` | `expLocationServices` | `extension/expservices/classes/content/explocationservices.php` |
+| `ezjscServer_expmatrix` | `Class` | `expMatrixServerFunctions` | `extension/exp_matrix/classes/expmatrixserverfunctions.php` |
+| `ezjscServer_expmedia` | `Class` | `expMediaServices` | `extension/expservices/classes/media/expmediaservices.php` |
+| `ezjscServer_expnewsletter` | `Class` | `expNewsletterServices` | `extension/expservices/classes/misc/expnewsletterservices.php` |
+| `ezjscServer_expnode` | `Class` | `expNodeServices` | `extension/expservices/classes/content/expnodeservices.php` |
+| `ezjscServer_expnotification` | `Class` | `expNotificationServices` | `extension/expservices/classes/users/expnotificationservices.php` |
+| `ezjscServer_expobject` | `Class` | `expObjectServices` | `extension/expservices/classes/content/expobjectservices.php` |
+| `ezjscServer_expoetiptap` | `Class` | `expOETiptapServerFunctions` | `extension/exp_oe_tiptap/classes/expoetiptapserverfunctions.php` |
+| `ezjscServer_exporder` | `Class` | `expOrderServices` | `extension/expservices/classes/commerce/exporderservices.php` |
+| `ezjscServer_exppackage` | `Class` | `expPackageServices` | `extension/expservices/classes/exppackageservices.php` |
+| `ezjscServer_exppayment` | `Class` | `expPaymentServices` | `extension/expservices/classes/commerce/exppaymentservices.php` |
+| `ezjscServer_exppdf` | `Class` | `expPdfServices` | `extension/expservices/classes/misc/exppdfservices.php` |
+| `ezjscServer_exppolicy` | `Class` | `expPolicyServices` | `extension/expservices/classes/users/exppolicyservices.php` |
+| `ezjscServer_exppoll` | `Class` | `expPollServices` | `extension/expservices/classes/community/exppollservices.php` |
+| `ezjscServer_exppreferences` | `Class` | `expPreferencesServices` | `extension/expservices/classes/users/exppreferencesservices.php` |
+| `ezjscServer_expproduct` | `Class` | `expProductServices` | `extension/expservices/classes/commerce/expproductservices.php` |
+| `ezjscServer_exprad` | `Class` | `expRadServices` | `extension/expservices/classes/expradservices.php` |
+| `ezjscServer_exprelation` | `Class` | `expRelationServices` | `extension/expservices/classes/content/exprelationservices.php` |
+| `ezjscServer_expreply` | `Class` | `expReplyServices` | `extension/expservices/classes/community/expreplyservices.php` |
+| `ezjscServer_exprole` | `Class` | `expRoleServices` | `extension/expservices/classes/users/exproleservices.php` |
+| `ezjscServer_expsearch` | `Class` | `expSearchServices` | `extension/expservices/classes/content/expsearchservices.php` |
+| `ezjscServer_expsection` | `Class` | `expSectionServices` | `extension/expservices/classes/content/expsectionservices.php` |
+| `ezjscServer_expservices` | `Class` | `expServicesCatalog` | `extension/expservices/classes/expservicescatalog.php` |
+| `ezjscServer_expsession` | `Class` | `expSessionServices` | `extension/expservices/classes/expsessionservices.php` |
+| `ezjscServer_expsessionadmin` | `Class` | `expSessionAdminServices` | `extension/expservices/classes/users/expsessionadminservices.php` |
+| `ezjscServer_expshipping` | `Class` | `expShippingServices` | `extension/expservices/classes/commerce/expshippingservices.php` |
+| `ezjscServer_expsitemap` | `Class` | `expSitemapServices` | `extension/expservices/classes/misc/expsitemapservices.php` |
+| `ezjscServer_expstate` | `Class` | `expStateServices` | `extension/expservices/classes/content/expstateservices.php` |
+| `ezjscServer_expstats` | `Class` | `expStatsServices` | `extension/expservices/classes/misc/expstatsservices.php` |
+| `ezjscServer_expsubitems` | `Class` | `expSubitemsServerFunctions` | `kernel/classes/subitems/expsubitemsserverfunctions.php` |
+| `ezjscServer_expsubitems_svc` | `Class` | `expSubitemsServices` | `extension/expservices/classes/misc/expsubitemsservices.php` |
+| `ezjscServer_expsystem` | `Class` | `expSystemServices` | `extension/expservices/classes/expsystemservices.php` |
+| `ezjscServer_exptags` | `Class` | `expTagsServices` | `extension/expservices/classes/media/exptagsservices.php` |
+| `ezjscServer_exptopic` | `Class` | `expTopicServices` | `extension/expservices/classes/community/exptopicservices.php` |
+| `ezjscServer_exptranslation` | `Class` | `expTranslationServices` | `extension/expservices/classes/content/exptranslationservices.php` |
+| `ezjscServer_exptrash` | `Class` | `expTrashServices` | `extension/expservices/classes/content/exptrashservices.php` |
+| `ezjscServer_expurl` | `Class` | `expUrlServices` | `extension/expservices/classes/misc/expurlservices.php` |
+| `ezjscServer_expurlalias` | `Class` | `expUrlAliasServices` | `extension/expservices/classes/content/expurlaliasservices.php` |
+| `ezjscServer_expuser` | `Class` | `expUserServices` | `extension/expservices/classes/users/expuserservices.php` |
+| `ezjscServer_expusergroup` | `Class` | `expUserGroupServices` | `extension/expservices/classes/users/expusergroupservices.php` |
+| `ezjscServer_expvat` | `Class` | `expVatServices` | `extension/expservices/classes/commerce/expvatservices.php` |
+| `ezjscServer_expvelocity` | `Class` | `expVelocityServices` | `extension/expservices/classes/expvelocityservices.php` |
+| `ezjscServer_expversion` | `Class` | `expVersionServices` | `extension/expservices/classes/content/expversionservices.php` |
+| `ezjscServer_expwishlist` | `Class` | `expWishlistServices` | `extension/expservices/classes/commerce/expwishlistservices.php` |
+| `ezjscServer_expworkflow` | `Class` | `expWorkflowServerFunctions` | `extension/expworkflow/classes/expworkflowserverfunctions.php` |
 | `ezjscServer_ezajaxuploader` | `Class` | `ezjscServerFunctionsAjaxUploader` | `extension/ezjscore/classes/ezjscserverfunctionsajaxuploader.php` |
 | `ezjscServer_ezautosave` | `Class` | `ezjscServerFunctionsAutosave` | `extension/ezautosave/classes/ezjscserverfunctionsautosave.php` |
+| `ezjscServer_ezfind` | `Class` | `eZFindServerCallFunctions` | `extension/ezfind/classes/ezfindservercallfunctions.php` |
 | `ezjscServer_ezflow` | `Class` | `eZFlowServerCallFunctions` | `extension/ezflow/classes/ezflowservercallfunctions.php` |
 | `ezjscServer_ezjsc` | `Class` | `ezjscServerFunctionsJs` | `extension/ezjscore/classes/ezjscserverfunctionsjs.php` |
 | `ezjscServer_ezjscnode` | `Class` | `ezjscServerFunctionsNode` | `extension/ezjscore/classes/ezjscserverfunctionsnode.php` |
 | `ezjscServer_ezjsctags` | `Class` | `ezjscTags` | `extension/eztags/classes/ezjsctags.php` |
 | `ezjscServer_ezjsctagschildren` | `Class` | `ezjscTagsChildren` | `extension/eztags/classes/ezjsctagschildren.php` |
+| `ezjscServer_ezjsctagschildren` | `Functions[]` | `ezjsctagschildren` | `extension/eztags/classes/ezjsctagschildren.php` |
 | `ezjscServer_ezoe` | `Class` | `ezoeServerFunctions` | `extension/ezoe/classes/ezoeserverfunctions.php` |
 | `ezjscServer_ezpublishingqueue` | `Class` | `ezjscServerFunctionsPublishingQueue` | `extension/ezjscore/classes/ezjscserverfunctionspublishingqueue.php` |
 | `ezjscServer_ezstarrating` | `Class` | `ezsrServerFunctions` | `extension/ezstarrating/classes/ezsrserverfunctions.php` |
-| `ezjscServer_ezwt` | `Class` | `ezwtServerCallFunctions` | `extension/ezwt/classes/ezwtservercallfunctions.php` |
+| `ezjscServer_sqliimport` | `Class` | `expImportServerFunctions` | `extension/sqliimport/classes/exp/expimportserverfunctions.php` |
+| `ezjscServer_usernotification` | `Class` | `expUserNotificationServerFunctions` | `kernel/classes/usernotification/expusernotificationserverfunctions.php` |
 
-### ezoe.ini (1)
+### ezmultiupload.ini (2)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `FileDatatypeSettings` | `FileDatatypes[]` | `ezbinaryfile` | `kernel/classes/datatypes/ezbinaryfile/ezbinaryfile.php` |
+| `FileDatatypeSettings` | `FileDatatypes[]` | `ezmedia` | `kernel/classes/datatypes/ezmedia/ezmedia.php` |
+
+### ezoe.ini (5)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `EditorSettings` | `EditorEngine` | `tinymce3` | *alias* |
+| `EditorSettings` | `Engines[tinymce3]` | `expOETinyMCE3Engine` | `extension/ezoe/classes/expoetinymce3engine.php` |
+| `EditorSettings` | `Engines[tinymce8]` | `expOETinyMCE8Engine` | `extension/ezoe/classes/expoetinymce8engine.php` |
+| `EditorSettings` | `Engines[tiptap]` | `expOETiptapEngine` | `extension/exp_oe_tiptap/classes/expoetiptapengine.php` |
 | `SpellChecker` | `config[general.engine]` | `GoogleSpell` | `extension/ezoe/modules/ezoe/classes/GoogleSpell.php` |
 
 ### ezrest.ini (1)
@@ -393,10 +933,20 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | --- | --- | --- | --- |
 | `RESTSettings` | `HandlerList[]` | `eZRESTODFHandler` | `extension/ezodf/classes/ezrestodfhandler.php` |
 
-### ezxml.ini (6)
+### ezurlmultisite.ini (4)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `DataTypeSettings` | `HandlerList[ezbinaryfile]` | `eZURLMultisiteBinaryFileHandler` | `extension/ezurlmultisite/classes/ezurlmultisitebinaryfilehandler.php` |
+| `DataTypeSettings` | `HandlerList[ezobjectrelation]` | `eZURLMultisiteObjectRelationHandler` | `extension/ezurlmultisite/classes/ezurlmultisiteobjectrelationhandler.php` |
+| `DataTypeSettings` | `HandlerList[ezstring]` | `eZURLMultisiteURLHandler` | `extension/ezurlmultisite/classes/ezurlmultisiteurlhandler.php` |
+| `DataTypeSettings` | `HandlerList[ezurl]` | `eZURLMultisiteURLHandler` | `extension/ezurlmultisite/classes/ezurlmultisiteurlhandler.php` |
+
+### ezxml.ini (7)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `InputSettings` | `AliasClasses[eZSimplifiedXMLInput]` | `expOETiptapXMLInput` | `extension/exp_oe_tiptap/classes/expoetiptapxmlinput.php` |
 | `InputSettings` | `AliasClasses[eZSimplifiedXMLInput]` | `eZOEXMLInput` | `extension/ezoe/ezxmltext/handlers/input/ezoexmlinput.php` |
 | `InputSettings` | `HandlerClass` | `eZSimplifiedXMLInput` | `kernel/classes/datatypes/ezxmltext/handlers/input/ezsimplifiedxmlinput.php` |
 | `OutputSettings` | `AliasClasses[ezpdf]` | `eZPDFXMLOutput` | `kernel/classes/datatypes/ezxmltext/handlers/output/ezpdfxmloutput.php` |
@@ -404,24 +954,34 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `OutputSettings` | `HandlerClass` | `ExplBlockXHTMLXMLOutput` | `extension/explayouts/classes/explblockxhtmlxmloutput.php` |
 | `OutputSettings` | `HandlerClass` | `sevenxThemesMediaXHTMLXMLOutput` | `extension/sevenx_themes_media/classes/sevenxthemesmediaxhtmlxmloutput.php` |
 
-### file.ini (8)
+### file.ini (9)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
 | `BinaryFileSettings` | `Handler` | `eZFilePassthroughHandler` | `kernel/classes/binaryhandlers/ezfilepassthrough/ezfilepassthroughhandler.php` |
 | `ClusteringSettings` | `FileHandler` | `eZFSFileHandler` | `kernel/classes/clusterfilehandlers/ezfsfilehandler.php` |
-| `FileSettings` | `FileExtensionBlackList[]` | `phar` | `(declared at runtime)` |
+| `DispatchClusteringSettings` | `CacheHandler` | `eZFSFileHandler` | `kernel/classes/clusterfilehandlers/ezfsfilehandler.php` |
+| `DispatchClusteringSettings` | `StorageHandler` | `eZFSFileHandler` | `kernel/classes/clusterfilehandlers/ezfsfilehandler.php` |
 | `FileSettings` | `Handlers[gzip]` | `ezgzipcompressionhandler` | `lib/ezfile/classes/ezgzipcompressionhandler.php` |
 | `FileSettings` | `Handlers[gzipshell]` | `ezgzipshellcompressionhandler` | `lib/ezfile/classes/ezgzipshellcompressionhandler.php` |
 | `FileSettings` | `Handlers[gzipzlib]` | `ezgzipzlibcompressionhandler` | `lib/ezfile/classes/ezgzipzlibcompressionhandler.php` |
 | `eZDFSClusteringSettings` | `DBBackend` | `eZDFSFileHandlerMySQLiBackend` | `kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php` |
 | `eZDFSClusteringSettings` | `DFSBackend` | `eZDFSFileHandlerDFSBackend` | `kernel/private/classes/clusterfilehandlers/dfsbackends/dfs.php` |
 
-### git_manager.ini (1)
+### graphql.ini (10)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
-| `GitManagerSettings` | `VarExcludeDirs[]` | `cache` | `vendor/zetacomponents/signal-slot/docs/tutorial_multiple_slots_example.php` |
+| `GraphQLSettings` | `HiddenDatatypeList[]` | `ezuser` | `kernel/classes/datatypes/ezuser/ezuser.php` |
+| `GraphQLSettings` | `HiddenDatatypeList[]` | `sevenxauthentication2fa` | `extension/sevenx_authentication_2fa/classes/sevenxauthentication2fa.php` |
+| `GraphQLSettings` | `SchemaExtensionList[]` | `expGraphQLTagsExtension` | `kernel/classes/graphql/extensions/expgraphqltagsextension.php` |
+| `GraphQLSettings` | `SchemaExtensionList[]` | `expGraphQLLayoutsExtension` | `kernel/classes/graphql/extensions/expgraphqllayoutsextension.php` |
+| `GraphQLSettings` | `SchemaExtensionList[]` | `expGraphQLAccountFormsExtension` | `kernel/classes/graphql/extensions/expgraphqlaccountformsextension.php` |
+| `GraphQLSettings` | `SchemaExtensionList[]` | `expApiOperationGraphQLExtension` | `kernel/classes/api/expapioperationgraphqlextension.php` |
+| `GraphQLSettings` | `SchemaExtensionList[]` | `expMigrationGraphQLExtension` | `kernel/classes/migration/expmigrationgraphqlextension.php` |
+| `GraphQLSettings` | `SchemaExtensionList[]` | `CjwNewsletterGraphQLExtension` | `extension/cjw_newsletter/classes/graphql/cjwnewslettergraphqlextension.php` |
+| `GraphQLSettings` | `SchemaExtensionList[]` | `CjwNewsletterGraphQLEventKinds` | `extension/cjw_newsletter/classes/graphql/cjwnewslettergraphqleventkinds.php` |
+| `GraphQLSettings` | `SchemaExtensionList[]` | `expwtGraphQLExtension` | `extension/expwt/classes/graphql/expwtgraphqlextension.php` |
 
 ### http.ini (1)
 
@@ -429,7 +989,13 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | --- | --- | --- | --- |
 | `HTTPCacheHandlers` | `Handlers[]` | `eZSquidCacheManager` | `extension/ezflow/classes/ezsquidcachemanager.php` |
 
-### image.ini (4)
+### i18n.ini (1)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `TranslationDraftSettings` | `Engine` | `expai` | *alias* |
+
+### image.ini (5)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
@@ -437,13 +1003,349 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `GD` | `Handler` | `eZImageGDFactory` | `lib/ezimage/classes/ezimagegdfactory.php` |
 | `GIFAnalyzer` | `Handler` | `ezgif` | *alias* |
 | `ImageMagick` | `Handler` | `eZImageShellFactory` | `lib/ezimage/classes/ezimageshellfactory.php` |
+| `cjwImagine` | `Handler` | `cjwJumperImagineImageFactory` | `extension/cjw_themes_jumper/classes/cjwjumperimagineimagefactory.php` |
 
-### menu.ini (2)
+### ini.ini (15)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `IniCommandSettings` | `Actions[actions]` | `expIniActionActions` | `kernel/classes/ini/actions/expiniactionactions.php` |
+| `IniCommandSettings` | `Actions[add]` | `expIniActionAdd` | `kernel/classes/ini/actions/expiniactionadd.php` |
+| `IniCommandSettings` | `Actions[clear]` | `expIniActionClear` | `kernel/classes/ini/actions/expiniactionclear.php` |
+| `IniCommandSettings` | `Actions[copy]` | `expIniActionCopy` | `kernel/classes/ini/actions/expiniactioncopy.php` |
+| `IniCommandSettings` | `Actions[get]` | `expIniActionGet` | `kernel/classes/ini/actions/expiniactionget.php` |
+| `IniCommandSettings` | `Actions[list]` | `expIniActionList` | `kernel/classes/ini/actions/expiniactionlist.php` |
+| `IniCommandSettings` | `Actions[move-all]` | `expIniActionMoveAll` | `kernel/classes/ini/actions/expiniactionmoveall.php` |
+| `IniCommandSettings` | `Actions[move]` | `expIniActionMove` | `kernel/classes/ini/actions/expiniactionmove.php` |
+| `IniCommandSettings` | `Actions[rem]` | `expIniActionRem` | `kernel/classes/ini/actions/expiniactionrem.php` |
+| `IniCommandSettings` | `Actions[scopes]` | `expIniActionScopes` | `kernel/classes/ini/actions/expiniactionscopes.php` |
+| `IniCommandSettings` | `Actions[set]` | `expIniActionSet` | `kernel/classes/ini/actions/expiniactionset.php` |
+| `IniCommandSettings` | `Actions[toggle]` | `expIniActionToggle` | `kernel/classes/ini/actions/expiniactiontoggle.php` |
+| `IniCommandSettings` | `Actions[where]` | `expIniActionWhere` | `kernel/classes/ini/actions/expiniactionwhere.php` |
+| `IniCommandSettings` | `ScopeProviders[]` | `expIniCoreScopeProvider` | `kernel/classes/ini/expinicorescopeprovider.php` |
+| `IniCommandSettings` | `ScopeProviders[]` | `expIniExtensionScopeProvider` | `kernel/classes/ini/expiniextensionscopeprovider.php` |
+
+### kernelservices.ini (223)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `Service_datatable.field_source.sqliimport` | `Class` | `expImportDataTableFieldSource` | `extension/sqliimport/classes/exp/expimportdatatablefieldsource.php` |
+| `Service_db` | `Class` | `eZDBInterface` | `lib/ezdb/classes/ezdbinterface.php` |
+| `Service_db` | `Factory` | `eZDB::instance` | *alias* |
+| `Service_extensions.overrides` | `Class` | `expKernelExtensionOverrideList` | `kernel/classes/expkernelextensionoverridelist.php` |
+| `Service_http` | `Class` | `eZHTTPTool` | `lib/ezutils/classes/ezhttptool.php` |
+| `Service_http` | `Factory` | `eZHTTPTool::instance` | *alias* |
+| `Service_ini.i18n` | `Class` | `eZINI` | `lib/ezutils/classes/ezini.php` |
+| `Service_ini.i18n` | `Factory` | `eZINI::instance` | *alias* |
+| `Service_ini.site` | `Class` | `eZINI` | `lib/ezutils/classes/ezini.php` |
+| `Service_ini.site` | `Factory` | `eZINI::instance` | *alias* |
+| `Service_sqliimport.handler.datatable` | `Class` | `expImportDataTableHandler` | `extension/sqliimport/classes/exp/handlers/expimportdatatablehandler.php` |
+| `Service_sqliimport.registry` | `Class` | `expImportRegistry` | `extension/sqliimport/classes/exp/engine/expimportregistry.php` |
+| `Service_sqliimport.source.airtable` | `Arguments[]` | `expImportAirtableSource` | `extension/sqliimport/classes/exp/sources/expimportairtablesource.php` |
+| `Service_sqliimport.source.airtable` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.airtable` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.arangodb` | `Arguments[]` | `expImportArangoDbSource` | `extension/sqliimport/classes/exp/sources/expimportarangodbsource.php` |
+| `Service_sqliimport.source.arangodb` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.arangodb` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.arrow` | `Arguments[]` | `expImportArrowSource` | `extension/sqliimport/classes/exp/sources/expimportarrowsource.php` |
+| `Service_sqliimport.source.arrow` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.arrow` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.avro` | `Arguments[]` | `expImportAvroSource` | `extension/sqliimport/classes/exp/sources/expimportavrosource.php` |
+| `Service_sqliimport.source.avro` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.avro` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.baserow` | `Arguments[]` | `expImportBaserowSource` | `extension/sqliimport/classes/exp/sources/expimportbaserowsource.php` |
+| `Service_sqliimport.source.baserow` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.baserow` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.bigquery` | `Arguments[]` | `expImportBigQuerySource` | `extension/sqliimport/classes/exp/sources/expimportbigquerysource.php` |
+| `Service_sqliimport.source.bigquery` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.bigquery` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.cassandra` | `Arguments[]` | `expImportCassandraSource` | `extension/sqliimport/classes/exp/sources/expimportcassandrasource.php` |
+| `Service_sqliimport.source.cassandra` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.cassandra` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.cie` | `Arguments[]` | `expImportCieSource` | `extension/sqliimport/classes/exp/sources/expimportciesource.php` |
+| `Service_sqliimport.source.cie` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.cie` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.clickhouse` | `Arguments[]` | `expImportClickHouseSource` | `extension/sqliimport/classes/exp/sources/expimportclickhousesource.php` |
+| `Service_sqliimport.source.clickhouse` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.clickhouse` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.cosmosdb` | `Arguments[]` | `expImportCosmosDbSource` | `extension/sqliimport/classes/exp/sources/expimportcosmosdbsource.php` |
+| `Service_sqliimport.source.cosmosdb` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.cosmosdb` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.couchbase` | `Arguments[]` | `expImportCouchbaseSource` | `extension/sqliimport/classes/exp/sources/expimportcouchbasesource.php` |
+| `Service_sqliimport.source.couchbase` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.couchbase` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.couchdb` | `Arguments[]` | `expImportCouchDbSource` | `extension/sqliimport/classes/exp/sources/expimportcouchdbsource.php` |
+| `Service_sqliimport.source.couchdb` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.couchdb` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.csv` | `Arguments[]` | `expImportCsvSource` | `extension/sqliimport/classes/exp/sources/expimportcsvsource.php` |
+| `Service_sqliimport.source.csv` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.csv` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.drupal` | `Arguments[]` | `expImportDrupalSource` | `extension/sqliimport/classes/exp/sources/expimportdrupalsource.php` |
+| `Service_sqliimport.source.drupal` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.drupal` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.duckdb` | `Arguments[]` | `expImportDuckDbSource` | `extension/sqliimport/classes/exp/sources/expimportduckdbsource.php` |
+| `Service_sqliimport.source.duckdb` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.duckdb` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.dynamodb` | `Arguments[]` | `expImportDynamoDbSource` | `extension/sqliimport/classes/exp/sources/expimportdynamodbsource.php` |
+| `Service_sqliimport.source.dynamodb` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.dynamodb` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.elasticsearch` | `Arguments[]` | `expImportSearchSource` | `extension/sqliimport/classes/exp/sources/expimportsearchsource.php` |
+| `Service_sqliimport.source.elasticsearch` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.elasticsearch` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.exponential_rss` | `Arguments[]` | `expImportRssSource` | `extension/sqliimport/classes/exp/sources/expimportrsssource.php` |
+| `Service_sqliimport.source.exponential_rss` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.exponential_rss` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.exponential_site` | `Arguments[]` | `expImportExponentialSiteSource` | `extension/sqliimport/classes/exp/sources/expimportexponentialsitesource.php` |
+| `Service_sqliimport.source.exponential_site` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.exponential_site` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.ezpkg` | `Arguments[]` | `expImportEzpkgSource` | `extension/sqliimport/classes/exp/sources/expimportezpkgsource.php` |
+| `Service_sqliimport.source.ezpkg` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.ezpkg` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.firebase_rtdb` | `Arguments[]` | `expImportFirebaseSource` | `extension/sqliimport/classes/exp/sources/expimportfirebasesource.php` |
+| `Service_sqliimport.source.firebase_rtdb` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.firebase_rtdb` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.firestore` | `Arguments[]` | `expImportFirestoreSource` | `extension/sqliimport/classes/exp/sources/expimportfirestoresource.php` |
+| `Service_sqliimport.source.firestore` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.firestore` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.google_merchant` | `Arguments[]` | `expImportGoogleMerchantSource` | `extension/sqliimport/classes/exp/sources/expimportgooglemerchantsource.php` |
+| `Service_sqliimport.source.google_merchant` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.google_merchant` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.google_sheets` | `Arguments[]` | `expImportGoogleSheetsSource` | `extension/sqliimport/classes/exp/sources/expimportgooglesheetssource.php` |
+| `Service_sqliimport.source.google_sheets` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.google_sheets` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.hubspot` | `Arguments[]` | `expImportHubSpotSource` | `extension/sqliimport/classes/exp/sources/expimporthubspotsource.php` |
+| `Service_sqliimport.source.hubspot` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.hubspot` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.ical` | `Arguments[]` | `expImportIcalSource` | `extension/sqliimport/classes/exp/sources/expimporticalsource.php` |
+| `Service_sqliimport.source.ical` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.ical` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.imap` | `Arguments[]` | `expImportImapSource` | `extension/sqliimport/classes/exp/sources/expimportimapsource.php` |
+| `Service_sqliimport.source.imap` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.imap` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.influxdb` | `Arguments[]` | `expImportInfluxDbSource` | `extension/sqliimport/classes/exp/sources/expimportinfluxdbsource.php` |
+| `Service_sqliimport.source.influxdb` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.influxdb` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.joomla` | `Arguments[]` | `expImportJoomlaSource` | `extension/sqliimport/classes/exp/sources/expimportjoomlasource.php` |
+| `Service_sqliimport.source.joomla` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.joomla` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.json` | `Arguments[]` | `expImportJsonSource` | `extension/sqliimport/classes/exp/sources/expimportjsonsource.php` |
+| `Service_sqliimport.source.json` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.json` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.ldap` | `Arguments[]` | `expImportLdapSource` | `extension/sqliimport/classes/exp/sources/expimportldapsource.php` |
+| `Service_sqliimport.source.ldap` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.ldap` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.markdown` | `Arguments[]` | `expImportMarkdownSource` | `extension/sqliimport/classes/exp/sources/expimportmarkdownsource.php` |
+| `Service_sqliimport.source.markdown` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.markdown` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.media` | `Arguments[]` | `expImportMediaSource` | `extension/sqliimport/classes/exp/sources/expimportmediasource.php` |
+| `Service_sqliimport.source.media` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.media` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.mongodb` | `Arguments[]` | `expImportMongoDbSource` | `extension/sqliimport/classes/exp/sources/expimportmongodbsource.php` |
+| `Service_sqliimport.source.mongodb` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.mongodb` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.ndjson` | `Arguments[]` | `expImportJsonSource` | `extension/sqliimport/classes/exp/sources/expimportjsonsource.php` |
+| `Service_sqliimport.source.ndjson` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.ndjson` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.neo4j` | `Arguments[]` | `expImportNeo4jSource` | `extension/sqliimport/classes/exp/sources/expimportneo4jsource.php` |
+| `Service_sqliimport.source.neo4j` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.neo4j` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.notion` | `Arguments[]` | `expImportNotionSource` | `extension/sqliimport/classes/exp/sources/expimportnotionsource.php` |
+| `Service_sqliimport.source.notion` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.notion` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.opml` | `Arguments[]` | `expImportOpmlSource` | `extension/sqliimport/classes/exp/sources/expimportopmlsource.php` |
+| `Service_sqliimport.source.opml` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.opml` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.podcast` | `Arguments[]` | `expImportRssSource` | `extension/sqliimport/classes/exp/sources/expimportrsssource.php` |
+| `Service_sqliimport.source.podcast` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.podcast` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.redis` | `Arguments[]` | `expImportRedisSource` | `extension/sqliimport/classes/exp/sources/expimportredissource.php` |
+| `Service_sqliimport.source.redis` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.redis` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.rest_api` | `Arguments[]` | `expImportRestApiSource` | `extension/sqliimport/classes/exp/sources/expimportrestapisource.php` |
+| `Service_sqliimport.source.rest_api` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.rest_api` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.rss` | `Arguments[]` | `expImportRssSource` | `extension/sqliimport/classes/exp/sources/expimportrsssource.php` |
+| `Service_sqliimport.source.rss` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.rss` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.salesforce` | `Arguments[]` | `expImportSalesforceSource` | `extension/sqliimport/classes/exp/sources/expimportsalesforcesource.php` |
+| `Service_sqliimport.source.salesforce` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.salesforce` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.shopify` | `Arguments[]` | `expImportShopifyCsvSource` | `extension/sqliimport/classes/exp/sources/expimportshopifycsvsource.php` |
+| `Service_sqliimport.source.shopify` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.shopify` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.sitemap` | `Arguments[]` | `expImportSitemapSource` | `extension/sqliimport/classes/exp/sources/expimportsitemapsource.php` |
+| `Service_sqliimport.source.sitemap` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.sitemap` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.snowflake` | `Arguments[]` | `expImportSnowflakeSource` | `extension/sqliimport/classes/exp/sources/expimportsnowflakesource.php` |
+| `Service_sqliimport.source.snowflake` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.snowflake` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.spreadsheet` | `Arguments[]` | `expImportSpreadsheetSource` | `extension/sqliimport/classes/exp/sources/expimportspreadsheetsource.php` |
+| `Service_sqliimport.source.spreadsheet` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.spreadsheet` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.sql` | `Arguments[]` | `expImportSqlSource` | `extension/sqliimport/classes/exp/sources/expimportsqlsource.php` |
+| `Service_sqliimport.source.sql` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.sql` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.supabase` | `Arguments[]` | `expImportSupabaseSource` | `extension/sqliimport/classes/exp/sources/expimportsupabasesource.php` |
+| `Service_sqliimport.source.supabase` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.supabase` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.toml` | `Arguments[]` | `expImportYamlSource` | `extension/sqliimport/classes/exp/sources/expimportyamlsource.php` |
+| `Service_sqliimport.source.toml` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.toml` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.tsv` | `Arguments[]` | `expImportCsvSource` | `extension/sqliimport/classes/exp/sources/expimportcsvsource.php` |
+| `Service_sqliimport.source.tsv` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.tsv` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.vcard` | `Arguments[]` | `expImportVcardSource` | `extension/sqliimport/classes/exp/sources/expimportvcardsource.php` |
+| `Service_sqliimport.source.vcard` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.vcard` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.video_feed` | `Arguments[]` | `expImportRssSource` | `extension/sqliimport/classes/exp/sources/expimportrsssource.php` |
+| `Service_sqliimport.source.video_feed` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.video_feed` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.webpage` | `Arguments[]` | `expImportWebPageSource` | `extension/sqliimport/classes/exp/sources/expimportwebpagesource.php` |
+| `Service_sqliimport.source.webpage` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.webpage` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.woocommerce` | `Arguments[]` | `expImportWooCommerceCsvSource` | `extension/sqliimport/classes/exp/sources/expimportwoocommercecsvsource.php` |
+| `Service_sqliimport.source.woocommerce` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.woocommerce` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.wxr` | `Arguments[]` | `expImportWxrSource` | `extension/sqliimport/classes/exp/sources/expimportwxrsource.php` |
+| `Service_sqliimport.source.wxr` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.wxr` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.xml` | `Arguments[]` | `expImportXmlSource` | `extension/sqliimport/classes/exp/sources/expimportxmlsource.php` |
+| `Service_sqliimport.source.xml` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.xml` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.xrowextract` | `Arguments[]` | `expImportXrowextractSource` | `extension/sqliimport/classes/exp/sources/expimportxrowextractsource.php` |
+| `Service_sqliimport.source.xrowextract` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.xrowextract` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.yaml` | `Arguments[]` | `expImportYamlSource` | `extension/sqliimport/classes/exp/sources/expimportyamlsource.php` |
+| `Service_sqliimport.source.yaml` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.yaml` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.youtube` | `Arguments[]` | `expImportYouTubeSource` | `extension/sqliimport/classes/exp/sources/expimportyoutubesource.php` |
+| `Service_sqliimport.source.youtube` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.youtube` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_sqliimport.source.youtube_page` | `Arguments[]` | `expImportYouTubePageSource` | `extension/sqliimport/classes/exp/sources/expimportyoutubepagesource.php` |
+| `Service_sqliimport.source.youtube_page` | `Class` | `expImportSourceEntry` | `extension/sqliimport/classes/exp/expimportsourceentry.php` |
+| `Service_sqliimport.source.youtube_page` | `Factory` | `expImportSourceEntry::of` | *alias* |
+| `Service_transfer.audit` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.audit` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.bccie` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.bccie` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.datatable` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.datatable` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.ezodf` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.ezodf` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.infocollector` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.infocollector` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.newsletter` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.newsletter` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.package` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.package` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.pdf` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.pdf` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.registry` | `Class` | `expKernelTransferRegistry` | `kernel/classes/transfer/expkerneltransferregistry.php` |
+| `Service_transfer.registry` | `Factory` | `expKernelTransferRegistry::fromContainer` | *alias* |
+| `Service_transfer.rss_export` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.rss_export` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.rss_import` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.rss_import` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.sqliimport` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.sqliimport` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.syndication` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.syndication` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+| `Service_transfer.xrowextract` | `Class` | `expKernelTransferTool` | `kernel/classes/transfer/expkerneltransfertool.php` |
+| `Service_transfer.xrowextract` | `Factory` | `expKernelTransferTool::fromSettings` | *alias* |
+
+### layout.ini (28)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `OutlineDatatypes` | `DefaultHandler` | `expOutlineStringHandler` | `kernel/classes/pageoutline/datatypes/expoutlinestringhandler.php` |
+| `OutlineDatatypes` | `Handler[ezauthor]` | `expOutlineAuthorHandler` | `kernel/classes/pageoutline/datatypes/expoutlineauthorhandler.php` |
+| `OutlineDatatypes` | `Handler[ezbinaryfile]` | `expOutlineFileHandler` | `kernel/classes/pageoutline/datatypes/expoutlinefilehandler.php` |
+| `OutlineDatatypes` | `Handler[ezboolean]` | `expOutlineValueHandler` | `kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php` |
+| `OutlineDatatypes` | `Handler[ezcountry]` | `expOutlineValueHandler` | `kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php` |
+| `OutlineDatatypes` | `Handler[ezdate]` | `expOutlineDateHandler` | `kernel/classes/pageoutline/datatypes/expoutlinedatehandler.php` |
+| `OutlineDatatypes` | `Handler[ezdatetime]` | `expOutlineDateHandler` | `kernel/classes/pageoutline/datatypes/expoutlinedatehandler.php` |
+| `OutlineDatatypes` | `Handler[ezemail]` | `expOutlineEmailHandler` | `kernel/classes/pageoutline/datatypes/expoutlineemailhandler.php` |
+| `OutlineDatatypes` | `Handler[ezfloat]` | `expOutlineValueHandler` | `kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php` |
+| `OutlineDatatypes` | `Handler[ezidentifier]` | `expOutlineTextHandler` | `kernel/classes/pageoutline/datatypes/expoutlinetexthandler.php` |
+| `OutlineDatatypes` | `Handler[ezimage]` | `expOutlineImageHandler` | `kernel/classes/pageoutline/datatypes/expoutlineimagehandler.php` |
+| `OutlineDatatypes` | `Handler[ezinteger]` | `expOutlineValueHandler` | `kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php` |
+| `OutlineDatatypes` | `Handler[ezisbn]` | `expOutlineTextHandler` | `kernel/classes/pageoutline/datatypes/expoutlinetexthandler.php` |
+| `OutlineDatatypes` | `Handler[ezkeyword]` | `expOutlineKeywordHandler` | `kernel/classes/pageoutline/datatypes/expoutlinekeywordhandler.php` |
+| `OutlineDatatypes` | `Handler[ezmedia]` | `expOutlineFileHandler` | `kernel/classes/pageoutline/datatypes/expoutlinefilehandler.php` |
+| `OutlineDatatypes` | `Handler[ezobjectrelation]` | `expOutlineRelationHandler` | `kernel/classes/pageoutline/datatypes/expoutlinerelationhandler.php` |
+| `OutlineDatatypes` | `Handler[ezobjectrelationlist]` | `expOutlineRelationHandler` | `kernel/classes/pageoutline/datatypes/expoutlinerelationhandler.php` |
+| `OutlineDatatypes` | `Handler[ezprice]` | `expOutlineValueHandler` | `kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php` |
+| `OutlineDatatypes` | `Handler[ezrichtext]` | `expOutlineRichTextHandler` | `kernel/classes/pageoutline/datatypes/expoutlinerichtexthandler.php` |
+| `OutlineDatatypes` | `Handler[ezselection]` | `expOutlineValueHandler` | `kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php` |
+| `OutlineDatatypes` | `Handler[ezstring]` | `expOutlineTextHandler` | `kernel/classes/pageoutline/datatypes/expoutlinetexthandler.php` |
+| `OutlineDatatypes` | `Handler[eztags]` | `expOutlineTagsHandler` | `kernel/classes/pageoutline/datatypes/expoutlinetagshandler.php` |
+| `OutlineDatatypes` | `Handler[eztext]` | `expOutlineTextHandler` | `kernel/classes/pageoutline/datatypes/expoutlinetexthandler.php` |
+| `OutlineDatatypes` | `Handler[eztime]` | `expOutlineValueHandler` | `kernel/classes/pageoutline/datatypes/expoutlinevaluehandler.php` |
+| `OutlineDatatypes` | `Handler[ezurl]` | `expOutlineUrlHandler` | `kernel/classes/pageoutline/datatypes/expoutlineurlhandler.php` |
+| `OutlineDatatypes` | `Handler[ezxmltext]` | `expOutlineRichTextHandler` | `kernel/classes/pageoutline/datatypes/expoutlinerichtexthandler.php` |
+| `OutlineDatatypes` | `SkipDatatypes[]` | `ezuser` | `kernel/classes/datatypes/ezuser/ezuser.php` |
+| `OutlineDatatypes` | `SkipDatatypes[]` | `ezpackage` | `kernel/classes/ezpackage.php` |
+
+### mailpreferences.ini (8)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `BounceSettings` | `MessageListeners[]` | `CjwNewsletterMailin` | `extension/cjw_newsletter/classes/deliverability/cjwnewslettermailin.php` |
+| `Category_collaboration` | `HandlerClass` | `expNotificationMailCategoryHandler` | `kernel/classes/notification/expnotificationmailcategoryhandler.php` |
+| `Category_content` | `HandlerClass` | `expNotificationMailCategoryHandler` | `kernel/classes/notification/expnotificationmailcategoryhandler.php` |
+| `Category_newsletter` | `HandlerClass` | `CjwNewsletterMailCategoryHandler` | `extension/cjw_newsletter/classes/cjwnewslettermailcategoryhandler.php` |
+| `Category_newsletter_statistics` | `HandlerClass` | `CjwNewsletterStatisticsCategoryHandler` | `extension/cjw_newsletter/classes/statistics/cjwnewsletterstatisticscategoryhandler.php` |
+| `Category_sms` | `HandlerClass` | `CjwNewsletterSmsCategoryHandler` | `extension/cjw_newsletter/classes/sms/cjwnewslettersmscategoryhandler.php` |
+| `GateSettings` | `EssentialSenders[]` | `expMailPreferencesService` | `kernel/classes/mailpreferences/expmailpreferencesservice.php` |
+| `SuppressionSettings` | `Listeners[]` | `CjwNewsletterMailPreferences` | `extension/cjw_newsletter/classes/cjwnewslettermailpreferences.php` |
+
+### menu.ini (3)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `Leftmenu_setup` | `GroupLinks_system[]` | `expqueue` | `extension/expqueue/classes/expqueue.php` |
 | `TopAdminMenu` | `Tabs[]` | `eztags` | `extension/eztags/datatypes/eztags/eztags.php` |
 | `TopAdminMenu` | `Tabs[]` | `gitmanager` | `extension/git_manager/classes/git_manager.php` |
+
+### migration.ini (35)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `CaptionSettings` | `ReuseIgnoreTableList[]` | `ezsession` | `lib/ezsession/classes/ezsession.php` |
+| `StepSettings` | `StepTypeList[assert]` | `expMigrationStepAssert` | `kernel/classes/migration/steps/expmigrationstepassert.php` |
+| `StepSettings` | `StepTypeList[autoload]` | `expMigrationStepAutoload` | `kernel/classes/migration/steps/expmigrationstepautoload.php` |
+| `StepSettings` | `StepTypeList[cache]` | `expMigrationStepCache` | `kernel/classes/migration/steps/expmigrationstepcache.php` |
+| `StepSettings` | `StepTypeList[change_class]` | `expChangeClassMigrationStep` | `extension/expchangeclass/classes/expchangeclassmigrationstep.php` |
+| `StepSettings` | `StepTypeList[code_file]` | `expMigrationStepCodeFile` | `kernel/classes/migration/steps/expmigrationstepcodefile.php` |
+| `StepSettings` | `StepTypeList[command]` | `expMigrationStepCommand` | `kernel/classes/migration/steps/expmigrationstepcommand.php` |
+| `StepSettings` | `StepTypeList[content]` | `expMigrationStepContent` | `kernel/classes/migration/steps/expmigrationstepcontent.php` |
+| `StepSettings` | `StepTypeList[content_class]` | `expMigrationStepContentClass` | `kernel/classes/migration/steps/expmigrationstepcontentclass.php` |
+| `StepSettings` | `StepTypeList[content_class_group]` | `expMigrationStepContentClassGroup` | `kernel/classes/migration/steps/expmigrationstepcontentclassgroup.php` |
+| `StepSettings` | `StepTypeList[content_version]` | `expMigrationStepContentVersion` | `kernel/classes/migration/steps/expmigrationstepcontentversion.php` |
+| `StepSettings` | `StepTypeList[data]` | `expMigrationStepData` | `kernel/classes/migration/steps/expmigrationstepdata.php` |
+| `StepSettings` | `StepTypeList[file]` | `expMigrationStepFile` | `kernel/classes/migration/steps/expmigrationstepfile.php` |
+| `StepSettings` | `StepTypeList[graphql]` | `expMigrationStepGraphql` | `kernel/classes/migration/steps/expmigrationstepgraphql.php` |
+| `StepSettings` | `StepTypeList[http]` | `expMigrationStepHttp` | `kernel/classes/migration/steps/expmigrationstephttp.php` |
+| `StepSettings` | `StepTypeList[image]` | `expMigrationStepImage` | `kernel/classes/migration/steps/expmigrationstepimage.php` |
+| `StepSettings` | `StepTypeList[language]` | `expMigrationStepLanguage` | `kernel/classes/migration/steps/expmigrationsteplanguage.php` |
+| `StepSettings` | `StepTypeList[layout]` | `expMigrationStepLayout` | `kernel/classes/migration/steps/expmigrationsteplayout.php` |
+| `StepSettings` | `StepTypeList[layout_block]` | `expMigrationStepLayoutBlock` | `kernel/classes/migration/steps/expmigrationsteplayoutblock.php` |
+| `StepSettings` | `StepTypeList[layout_rule]` | `expMigrationStepLayoutRule` | `kernel/classes/migration/steps/expmigrationsteplayoutrule.php` |
+| `StepSettings` | `StepTypeList[location]` | `expMigrationStepLocation` | `kernel/classes/migration/steps/expmigrationsteplocation.php` |
+| `StepSettings` | `StepTypeList[mail]` | `expMigrationStepMail` | `kernel/classes/migration/steps/expmigrationstepmail.php` |
+| `StepSettings` | `StepTypeList[object_state_group]` | `expMigrationStepObjectStateGroup` | `kernel/classes/migration/steps/expmigrationstepobjectstategroup.php` |
+| `StepSettings` | `StepTypeList[reference]` | `expMigrationStepReference` | `kernel/classes/migration/steps/expmigrationstepreference.php` |
+| `StepSettings` | `StepTypeList[role]` | `expMigrationStepRole` | `kernel/classes/migration/steps/expmigrationsteprole.php` |
+| `StepSettings` | `StepTypeList[schema]` | `expMigrationStepSchemaChange` | `kernel/classes/migration/steps/expmigrationstepschemachange.php` |
+| `StepSettings` | `StepTypeList[search]` | `expMigrationStepSearch` | `kernel/classes/migration/steps/expmigrationstepsearch.php` |
+| `StepSettings` | `StepTypeList[section]` | `expMigrationStepSection` | `kernel/classes/migration/steps/expmigrationstepsection.php` |
+| `StepSettings` | `StepTypeList[settings]` | `expMigrationStepSettings` | `kernel/classes/migration/steps/expmigrationstepsettings.php` |
+| `StepSettings` | `StepTypeList[sql]` | `expMigrationStepSql` | `kernel/classes/migration/steps/expmigrationstepsql.php` |
+| `StepSettings` | `StepTypeList[tag]` | `expMigrationStepTag` | `kernel/classes/migration/steps/expmigrationsteptag.php` |
+| `StepSettings` | `StepTypeList[trash]` | `expMigrationStepTrash` | `kernel/classes/migration/steps/expmigrationsteptrash.php` |
+| `StepSettings` | `StepTypeList[url_alias]` | `expMigrationStepUrlAlias` | `kernel/classes/migration/steps/expmigrationstepurlalias.php` |
+| `StepSettings` | `StepTypeList[user]` | `expMigrationStepUser` | `kernel/classes/migration/steps/expmigrationstepuser.php` |
+| `StepSettings` | `StepTypeList[user_group]` | `expMigrationStepUserGroup` | `kernel/classes/migration/steps/expmigrationstepusergroup.php` |
 
 ### notification.ini (2)
 
@@ -452,7 +1354,7 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `RuleSettings` | `Alias[keyword]` | `ezkeyword` | `kernel/classes/datatypes/ezkeyword/ezkeyword.php` |
 | `TransportSettings` | `DefaultTransport` | `mail` | *alias* |
 
-### package.ini (21)
+### package.ini (23)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
@@ -460,12 +1362,14 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `CreationSettings` | `HandlerAlias[ezcontentobject]` | `eZContentObjectPackageCreator` | `kernel/classes/packagecreators/ezcontentobject/ezcontentobjectpackagecreator.php` |
 | `CreationSettings` | `HandlerAlias[ezextension]` | `eZExtensionPackageCreator` | `kernel/classes/packagecreators/ezextension/ezextensionpackagecreator.php` |
 | `CreationSettings` | `HandlerAlias[ezstyle]` | `eZStylePackageCreator` | `kernel/classes/packagecreators/ezstyle/ezstylepackagecreator.php` |
-| `CreationSettings` | `HandlerList[]` | `ezcontentclass` | `kernel/classes/ezcontentclass.php` |
 | `CreationSettings` | `HandlerList[]` | `ezcontentobject` | `kernel/classes/ezcontentobject.php` |
+| `CreationSettings` | `HandlerList[]` | `ezcontentclass` | `kernel/classes/ezcontentclass.php` |
 | `CreationSettings` | `HandlerList[]` | `ezextension` | `lib/ezutils/classes/ezextension.php` |
 | `InstallerSettings` | `HandlerAlias[ezcontentobject]` | `eZContentObjectPackageInstaller` | `kernel/classes/packageinstallers/ezcontentobject/ezcontentobjectpackageinstaller.php` |
 | `InstallerSettings` | `HandlerAlias[ezinstallscript]` | `eZInstallScriptPackageInstaller` | `kernel/classes/packageinstallers/ezinstallscript/ezinstallscriptpackageinstaller.php` |
 | `InstallerSettings` | `HandlerList[]` | `ezcontentobject` | `kernel/classes/ezcontentobject.php` |
+| `PackageFormatSettings` | `RawXMLDatatypes[]` | `ezxmltext` | `kernel/classes/datatypes/ezxmltext/ezxmltext.php` |
+| `PackageSettings` | `HandlerAlias[expstatictarget]` | `expStaticTargetPackageHandler` | `kernel/classes/packagehandlers/expstatictarget/expstatictargetpackagehandler.php` |
 | `PackageSettings` | `HandlerAlias[ezcontentclass]` | `eZContentClassPackageHandler` | `kernel/classes/packagehandlers/ezcontentclass/ezcontentclasspackagehandler.php` |
 | `PackageSettings` | `HandlerAlias[ezcontentobject]` | `eZContentObjectPackageHandler` | `kernel/classes/packagehandlers/ezcontentobject/ezcontentobjectpackagehandler.php` |
 | `PackageSettings` | `HandlerAlias[ezdesign]` | `eZFilePackageHandler` | `kernel/classes/packagehandlers/ezfile/ezfilepackagehandler.php` |
@@ -478,24 +1382,91 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `PackageSettings` | `HandlerAlias[eztemplate]` | `eZFilePackageHandler` | `kernel/classes/packagehandlers/ezfile/ezfilepackagehandler.php` |
 | `PackageSettings` | `HandlerAlias[ezthumbnail]` | `eZFilePackageHandler` | `kernel/classes/packagehandlers/ezfile/ezfilepackagehandler.php` |
 
-### rest.ini (8)
+### querycache.ini (1)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `QueryCacheSettings` | `ExcludeTables[]` | `ezsession` | `lib/ezsession/classes/ezsession.php` |
+
+### rest.ini (57)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiEzjscoreBridge` | `kernel/classes/api/ezjscore/expapiezjscorebridge.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiHealthOperations` | `kernel/classes/api/sets/expapihealthoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiTronOperations` | `kernel/classes/api/sets/expapitronoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiSearchOperations` | `kernel/classes/api/sets/expapisearchoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiMediaOperations` | `kernel/classes/api/sets/expapimediaoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiI18nOperations` | `kernel/classes/api/sets/expapii18noperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiSeoOperations` | `kernel/classes/api/sets/expapiseooperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiViewOperations` | `kernel/classes/api/sets/expapiviewoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiWebhookOperations` | `kernel/classes/api/sets/expapiwebhookoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiAccountOperations` | `kernel/classes/api/sets/expapiaccountoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiSiteOperations` | `kernel/classes/api/sets/expapisiteoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiAuditOperations` | `kernel/classes/api/sets/expapiauditoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiAnalyticsOperations` | `kernel/classes/api/sets/expapianalyticsoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiBulkOperations` | `kernel/classes/api/sets/expapibulkoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiEventOperations` | `kernel/classes/api/sets/expapieventoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiFormOperations` | `kernel/classes/api/sets/expapiformoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiCommerceOperations` | `kernel/classes/api/sets/expapicommerceoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiAccessOperations` | `kernel/classes/api/sets/expapiaccessoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiNavigationOperations` | `kernel/classes/api/sets/expapinavigationoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiObjectOperations` | `kernel/classes/api/sets/expapiobjectoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiCacheOperations` | `kernel/classes/api/sets/expapicacheoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiMailPreferenceOperations` | `kernel/classes/api/sets/expapimailpreferenceoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiBookmarkOperations` | `kernel/classes/api/sets/expapibookmarkoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiCommunityOperations` | `kernel/classes/api/sets/expapicommunityoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiFeedOperations` | `kernel/classes/api/sets/expapifeedoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiMigrationOperations` | `kernel/classes/api/sets/expapimigrationoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiExportOperations` | `kernel/classes/api/sets/expapiexportoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiEditorialOperations` | `kernel/classes/api/sets/expapieditorialoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiNotificationOperations` | `kernel/classes/api/sets/expapinotificationoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiLinkOperations` | `kernel/classes/api/sets/expapilinkoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiRoleOperations` | `kernel/classes/api/sets/expapiroleoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiUrlAliasOperations` | `kernel/classes/api/sets/expapiurlaliasoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiContentClassOperations` | `kernel/classes/api/sets/expapicontentclassoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiUserOperations` | `kernel/classes/api/sets/expapiuseroperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiWorkflowOperations` | `kernel/classes/api/sets/expapiworkflowoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expApiCollaborationOperations` | `kernel/classes/api/sets/expapicollaborationoperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expAppStoreApiOperations` | `extension/exp_app_store/classes/api/expappstoreapioperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expRequestShieldApiOperations` | `extension/exp_request_shield/classes/api/exprequestshieldapioperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expAiApiOperations` | `extension/expai/classes/api/expaiapioperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expAiTranslationApiOperations` | `extension/expai/classes/api/expaitranslationapioperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `expQueueApiOperations` | `extension/expqueue/classes/api/expqueueapioperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `ezsrApiOperations` | `extension/ezstarrating/classes/api/ezsrapioperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `eZTagsApiOperations` | `extension/eztags/classes/api/eztagsapioperations.php` |
+| `ApiOperationSettings` | `ProviderList[]` | `xrowMetaDataApiOperations` | `extension/xrowmetadata/classes/api/xrowmetadataapioperations.php` |
 | `ApiProvider` | `ProviderClass[auth]` | `ezpRestAuthProvider` | `kernel/private/rest/classes/auth/auth_provider.php` |
+| `ApiProvider` | `ProviderClass[content]` | `expContentApiRestProvider` | `kernel/classes/contentapi/rest/expcontentapirestprovider.php` |
+| `ApiProvider` | `ProviderClass[expwt]` | `expwtRestProvider` | `extension/expwt/classes/rest/expwtrestprovider.php` |
 | `ApiProvider` | `ProviderClass[ezp]` | `ezp7xRestApiProvider` | `extension/ezprestapi/classes/rest_provider.php` |
-| `ApiProvider` | `ProviderClass[ezp]`, `ProviderClass[ezpl]` (set again by the deprecated `ezprestapiprovider` 6.0.4 shim) | `ezp7xRestApiProvider` | `extension/ezprestapi/classes/rest_provider.php` |
 | `ApiProvider` | `ProviderClass[ezpl]` | `ezp7xRestApiProvider` | `extension/ezprestapi/classes/rest_provider.php` |
+| `ApiProvider` | `ProviderClass[graphql]` | `expGraphQLRestProvider` | `kernel/classes/graphql/rest/expgraphqlrestprovider.php` |
+| `ApiProvider` | `ProviderClass[help]` | `expHelpRestProvider` | `kernel/classes/help/content/rest/exphelprestprovider.php` |
+| `ApiProvider` | `ProviderClass[migration]` | `expMigrationRestProvider` | `kernel/classes/migration/rest/expmigrationrestprovider.php` |
+| `ApiProvider` | `ProviderClass[openapi.json]` | `expContentApiSpecProvider` | `kernel/classes/contentapi/rest/expcontentapispecprovider.php` |
 | `Authentication` | `AuthenticationStyle` | `ezpRestOauthAuthenticationStyle` | `kernel/private/rest/classes/auth/styles/oauth.php` |
 | `OutputSettings` | `RendererClass[xhtml]` | `ezpContentXHTMLRenderer` | `kernel/private/rest/classes/renderers/xhtml_content_renderer.php` |
 | `RouteSettings` | `RouteSettingImpl` | `ezpRestIniRouteFilter` | `kernel/private/rest/classes/auth/ini_route_security.php` |
 | `System` | `PrefixFilterClass` | `ezpRestDefaultRegexpPrefixFilter` | `kernel/private/rest/classes/default_regexp_prefix_filter.php` |
 
-### setup.ini (1)
+### setup.ini (13)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
-| `ezcversion` | `TestClass` | `ezcBaseFile` | `vendor/zetacomponents/base/src/file.php` |
+| `DatabaseChoice_alloydb` | `SameEngine` | `AlloyDB for PostgreSQL (Google Cloud)` | *alias* |
+| `DatabaseChoice_citus` | `SameEngine` | `Azure Cosmos DB for PostgreSQL` | *alias* |
+| `DatabaseChoice_cockroachdb` | `SameEngine` | `CockroachDB Cloud` | *alias* |
+| `DatabaseChoice_dolt` | `SameEngine` | `DoltHub hosted Dolt` | *alias* |
+| `DatabaseChoice_hana` | `SameEngine` | `SAP HANA Cloud` | *alias* |
+| `DatabaseChoice_mongodb` | `SameEngine` | `MongoDB Atlas` | *alias* |
+| `DatabaseChoice_mysqli` | `SameEngine` | `Amazon RDS for MySQL and MariaDB, Azure Database for MySQL, Google Cloud SQL for MySQL, Galera Cluster, Percona XtraDB Cluster` | *alias* |
+| `DatabaseChoice_oci8` | `SameEngine` | `Oracle Autonomous Database` | *alias* |
+| `DatabaseChoice_pgsql` | `SameEngine` | `Azure Cosmos DB for PostgreSQL, Amazon RDS for PostgreSQL, Azure Database for PostgreSQL, Google Cloud SQL for PostgreSQL` | *alias* |
+| `DatabaseChoice_singlestore` | `SameEngine` | `SingleStore Helios` | *alias* |
+| `DatabaseChoice_tidb` | `SameEngine` | `TiDB Cloud` | *alias* |
+| `DatabaseChoice_timescaledb` | `SameEngine` | `Tiger Cloud (Timescale Cloud)` | *alias* |
+| `DatabaseChoice_yugabytedb` | `SameEngine` | `YugabyteDB Aeon` | *alias* |
 
 ### shop.ini (3)
 
@@ -512,45 +1483,304 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `AccountSettings` | `Handler` | `ezuser` | `kernel/classes/datatypes/ezuser/ezuser.php` |
 | `ConfirmOrderSettings` | `Handler` | `ezdefault` | *alias* |
 
-### site.ini (29)
+### site.ini (134)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
+| `Cache_exphelpcontent` | `class` | `expHelpContentRepository` | `kernel/classes/help/content/exphelpcontentrepository.php` |
+| `Cache_exphelpcontent` | `purgeClass` | `expHelpContentRepository` | `kernel/classes/help/content/exphelpcontentrepository.php` |
+| `Cache_exphelpcontent` | `tags[]` | `exphelp` | `kernel/classes/help/exphelp.php` |
 | `Cache_ezjscore` | `class` | `ezjscCacheManager` | `extension/ezjscore/classes/ezjsccachemanager.php` |
 | `Cache_restRoutes` | `class` | `ezpRestRoutesCacheClear` | `kernel/private/rest/classes/cache/clear_routes.php` |
 | `Cache_restRoutes` | `purgeClass` | `ezpRestRoutesCacheClear` | `kernel/private/rest/classes/cache/clear_routes.php` |
+| `ContentFieldMarkerSettings` | `Handlers[]` | `expwtFieldMarkerHandler` | `extension/expwt/classes/expwtfieldmarkerhandler.php` |
 | `ContentSettings` | `ContentClassEditHandler` | `eZContentClassEditHandler` | `kernel/classes/ezcontentclassedithandler.php` |
 | `ContentSettings` | `DatatypeBlackListForExternal[]` | `ezuser` | `kernel/classes/datatypes/ezuser/ezuser.php` |
 | `ContentSettings` | `StaticCacheHandler` | `eZStaticCache` | `kernel/classes/ezstaticcache.php` |
 | `DatabaseSettings` | `DatabaseImplementation` | `ezmysqli` | *alias* |
+| `DatabaseSettings` | `DatabaseImplementation` | `sqlite3` | `(declared at runtime)` |
+| `DatabaseSettings` | `ImplementationAlias[access]` | `expMSAccessDB` | `lib/ezdb/classes/expmsaccessdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[alloy]` | `expAlloyDB` | `lib/ezdb/classes/expalloydb.php` |
+| `DatabaseSettings` | `ImplementationAlias[alloydb]` | `expAlloyDB` | `lib/ezdb/classes/expalloydb.php` |
+| `DatabaseSettings` | `ImplementationAlias[alloydbomni]` | `expAlloyDB` | `lib/ezdb/classes/expalloydb.php` |
+| `DatabaseSettings` | `ImplementationAlias[arangodb]` | `expArangoDBDB` | `lib/ezdb/classes/exparangodbdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[ase]` | `expASEDB` | `lib/ezdb/classes/expasedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[aurora-postgresql]` | `expAuroraPostgreSQLDB` | `lib/ezdb/classes/expaurorapostgresqldb.php` |
+| `DatabaseSettings` | `ImplementationAlias[aurora]` | `expAuroraMySQLDB` | `lib/ezdb/classes/expauroramysqldb.php` |
+| `DatabaseSettings` | `ImplementationAlias[auroramysql]` | `expAuroraMySQLDB` | `lib/ezdb/classes/expauroramysqldb.php` |
+| `DatabaseSettings` | `ImplementationAlias[aurorapostgresql]` | `expAuroraPostgreSQLDB` | `lib/ezdb/classes/expaurorapostgresqldb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cassandra]` | `expCassandraDB` | `lib/ezdb/classes/expcassandradb.php` |
+| `DatabaseSettings` | `ImplementationAlias[citus]` | `expCitusDB` | `lib/ezdb/classes/expcitusdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[citusdata]` | `expCitusDB` | `lib/ezdb/classes/expcitusdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[clickhouse]` | `expClickHouseDB` | `lib/ezdb/classes/expclickhousedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cockroach]` | `expCockroachDB` | `lib/ezdb/classes/expcockroachdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cockroachdb]` | `expCockroachDB` | `lib/ezdb/classes/expcockroachdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cosmos]` | `expCosmosMongoDB` | `lib/ezdb/classes/expcosmosmongodb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cosmosdb-postgresql]` | `expCitusDB` | `lib/ezdb/classes/expcitusdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cosmosdb]` | `expCosmosMongoDB` | `lib/ezdb/classes/expcosmosmongodb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cosmosdbpostgresql]` | `expCitusDB` | `lib/ezdb/classes/expcitusdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cosmosdbvcore]` | `expCosmosVCoreDB` | `lib/ezdb/classes/expcosmosvcoredb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cosmosvcore]` | `expCosmosVCoreDB` | `lib/ezdb/classes/expcosmosvcoredb.php` |
+| `DatabaseSettings` | `ImplementationAlias[couchbase]` | `expCouchbaseDB` | `lib/ezdb/classes/expcouchbasedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[couchdb]` | `expCouchDBDB` | `lib/ezdb/classes/expcouchdbdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[crate]` | `expCrateDB` | `lib/ezdb/classes/expcratedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[cratedb]` | `expCrateDB` | `lib/ezdb/classes/expcratedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[crdb]` | `expCockroachDB` | `lib/ezdb/classes/expcockroachdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[d1]` | `expD1DB` | `lib/ezdb/classes/expd1db.php` |
+| `DatabaseSettings` | `ImplementationAlias[db2]` | `expDb2DB` | `lib/ezdb/classes/expdb2db.php` |
+| `DatabaseSettings` | `ImplementationAlias[docdb]` | `expDocumentDB` | `lib/ezdb/classes/expdocumentdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[documentdb]` | `expDocumentDB` | `lib/ezdb/classes/expdocumentdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[dolt]` | `expDoltDB` | `lib/ezdb/classes/expdoltdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[doris]` | `expDorisDB` | `lib/ezdb/classes/expdorisdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[duckdb]` | `expDuckDBDB` | `lib/ezdb/classes/expduckdbdb.php` |
 | `DatabaseSettings` | `ImplementationAlias[ezmysql]` | `eZMySQLiDB` | `lib/ezdb/classes/ezmysqlidb.php` |
 | `DatabaseSettings` | `ImplementationAlias[ezmysqli]` | `eZMySQLiDB` | `lib/ezdb/classes/ezmysqlidb.php` |
+| `DatabaseSettings` | `ImplementationAlias[ezoracle]` | `eZOracleDB` | `extension/ezoracle/ezdb/dbms-drivers/ezoracledb.php` |
 | `DatabaseSettings` | `ImplementationAlias[ezpostgresql]` | `eZPostgreSQLDB` | `lib/ezdb/classes/ezpostgresqldb.php` |
+| `DatabaseSettings` | `ImplementationAlias[fb]` | `expFirebirdDB` | `lib/ezdb/classes/expfirebirddb.php` |
+| `DatabaseSettings` | `ImplementationAlias[ferret]` | `expFerretDB` | `lib/ezdb/classes/expferretdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[ferretdb]` | `expFerretDB` | `lib/ezdb/classes/expferretdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[firebird]` | `expFirebirdDB` | `lib/ezdb/classes/expfirebirddb.php` |
+| `DatabaseSettings` | `ImplementationAlias[hana]` | `expHANADB` | `lib/ezdb/classes/exphanadb.php` |
+| `DatabaseSettings` | `ImplementationAlias[ibm_db2]` | `expDb2DB` | `lib/ezdb/classes/expdb2db.php` |
+| `DatabaseSettings` | `ImplementationAlias[ifx]` | `expInformixDB` | `lib/ezdb/classes/expinformixdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[informix]` | `expInformixDB` | `lib/ezdb/classes/expinformixdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[libsql]` | `expLibSQLDB` | `lib/ezdb/classes/explibsqldb.php` |
+| `DatabaseSettings` | `ImplementationAlias[manticore]` | `expManticoreDB` | `lib/ezdb/classes/expmanticoredb.php` |
+| `DatabaseSettings` | `ImplementationAlias[materialize]` | `expMaterializeDB` | `lib/ezdb/classes/expmaterializedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[materialized]` | `expMaterializeDB` | `lib/ezdb/classes/expmaterializedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[memsql]` | `expSingleStoreDB` | `lib/ezdb/classes/expsinglestoredb.php` |
+| `DatabaseSettings` | `ImplementationAlias[monetdb]` | `expMonetDBDB` | `lib/ezdb/classes/expmonetdbdb.php` |
 | `DatabaseSettings` | `ImplementationAlias[mongodb]` | `expMongoDB` | `lib/ezdb/classes/expmongodb.php` |
+| `DatabaseSettings` | `ImplementationAlias[msaccess]` | `expMSAccessDB` | `lib/ezdb/classes/expmsaccessdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[mssql]` | `expSQLServerDB` | `lib/ezdb/classes/expsqlserverdb.php` |
 | `DatabaseSettings` | `ImplementationAlias[mysql]` | `eZMySQLiDB` | `lib/ezdb/classes/ezmysqlidb.php` |
 | `DatabaseSettings` | `ImplementationAlias[mysqli]` | `eZMySQLiDB` | `lib/ezdb/classes/ezmysqlidb.php` |
+| `DatabaseSettings` | `ImplementationAlias[neo4j]` | `expNeo4jDB` | `lib/ezdb/classes/expneo4jdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[neon]` | `expNeonDB` | `lib/ezdb/classes/expneondb.php` |
+| `DatabaseSettings` | `ImplementationAlias[neondb]` | `expNeonDB` | `lib/ezdb/classes/expneondb.php` |
+| `DatabaseSettings` | `ImplementationAlias[neptune]` | `expNeptuneDB` | `lib/ezdb/classes/expneptunedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[oceanbase]` | `expOceanBaseDB` | `lib/ezdb/classes/expoceanbasedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[odbc]` | `expODBCDB` | `lib/ezdb/classes/expodbcdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[oracle]` | `eZOracleDB` | `extension/ezoracle/ezdb/dbms-drivers/ezoracledb.php` |
+| `DatabaseSettings` | `ImplementationAlias[percona]` | `expPerconaDB` | `lib/ezdb/classes/expperconadb.php` |
+| `DatabaseSettings` | `ImplementationAlias[pgadapter]` | `expSpannerPGDB` | `lib/ezdb/classes/expspannerpgdb.php` |
 | `DatabaseSettings` | `ImplementationAlias[pgsql]` | `eZPostgreSQLDB` | `lib/ezdb/classes/ezpostgresqldb.php` |
+| `DatabaseSettings` | `ImplementationAlias[planetscale]` | `expVitessDB` | `lib/ezdb/classes/expvitessdb.php` |
 | `DatabaseSettings` | `ImplementationAlias[postgresql]` | `eZPostgreSQLDB` | `lib/ezdb/classes/ezpostgresqldb.php` |
+| `DatabaseSettings` | `ImplementationAlias[pxc]` | `expPerconaXtraDBClusterDB` | `lib/ezdb/classes/expperconaxtradbclusterdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[questdb]` | `expQuestDB` | `lib/ezdb/classes/expquestdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[risingwave]` | `expRisingWaveDB` | `lib/ezdb/classes/exprisingwavedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[rqlite]` | `expRqliteDB` | `lib/ezdb/classes/exprqlitedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[saphana]` | `expHANADB` | `lib/ezdb/classes/exphanadb.php` |
+| `DatabaseSettings` | `ImplementationAlias[scylla]` | `expScyllaDB` | `lib/ezdb/classes/expscylladb.php` |
+| `DatabaseSettings` | `ImplementationAlias[scylladb]` | `expScyllaDB` | `lib/ezdb/classes/expscylladb.php` |
+| `DatabaseSettings` | `ImplementationAlias[singlestore]` | `expSingleStoreDB` | `lib/ezdb/classes/expsinglestoredb.php` |
+| `DatabaseSettings` | `ImplementationAlias[spanner]` | `expSpannerPGDB` | `lib/ezdb/classes/expspannerpgdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[spannerpg]` | `expSpannerPGDB` | `lib/ezdb/classes/expspannerpgdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[sqld]` | `expLibSQLDB` | `lib/ezdb/classes/explibsqldb.php` |
 | `DatabaseSettings` | `ImplementationAlias[sqlite3]` | `eZSQLite3DB` | `lib/ezdb/classes/ezsqlite3db.php` |
-| `DebugSettings` | `AlwaysLog[]` | `error` | `(declared at runtime)` |
-| `FileSettings` | `CacheDir` | `cache` | `vendor/zetacomponents/signal-slot/docs/tutorial_multiple_slots_example.php` |
+| `DatabaseSettings` | `ImplementationAlias[sqlserver]` | `expSQLServerDB` | `lib/ezdb/classes/expsqlserverdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[sqlsrv]` | `expSQLServerDB` | `lib/ezdb/classes/expsqlserverdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[starrocks]` | `expStarRocksDB` | `lib/ezdb/classes/expstarrocksdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[supabase]` | `expSupabaseDB` | `lib/ezdb/classes/expsupabasedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[surrealdb]` | `expSurrealDBDB` | `lib/ezdb/classes/expsurrealdbdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[sybase]` | `expASEDB` | `lib/ezdb/classes/expasedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[tidb]` | `expTiDBDB` | `lib/ezdb/classes/exptidbdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[tigerdata]` | `expTimescaleDB` | `lib/ezdb/classes/exptimescaledb.php` |
+| `DatabaseSettings` | `ImplementationAlias[timescale]` | `expTimescaleDB` | `lib/ezdb/classes/exptimescaledb.php` |
+| `DatabaseSettings` | `ImplementationAlias[timescaledb]` | `expTimescaleDB` | `lib/ezdb/classes/exptimescaledb.php` |
+| `DatabaseSettings` | `ImplementationAlias[turso]` | `expTursoDB` | `lib/ezdb/classes/exptursodb.php` |
+| `DatabaseSettings` | `ImplementationAlias[vitess]` | `expVitessDB` | `lib/ezdb/classes/expvitessdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[xpand]` | `expXpandDB` | `lib/ezdb/classes/expxpanddb.php` |
+| `DatabaseSettings` | `ImplementationAlias[xtradb]` | `expPerconaXtraDBClusterDB` | `lib/ezdb/classes/expperconaxtradbclusterdb.php` |
+| `DatabaseSettings` | `ImplementationAlias[ysql]` | `expYugabyteDB` | `lib/ezdb/classes/expyugabytedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[yugabyte]` | `expYugabyteDB` | `lib/ezdb/classes/expyugabytedb.php` |
+| `DatabaseSettings` | `ImplementationAlias[yugabytedb]` | `expYugabyteDB` | `lib/ezdb/classes/expyugabytedb.php` |
 | `MailSettings` | `Transport` | `sendmail` | *alias* |
 | `MailSettings` | `TransportAlias[file]` | `eZFileTransport` | `lib/ezutils/classes/ezfiletransport.php` |
 | `MailSettings` | `TransportAlias[sendmail]` | `eZSendmailTransport` | `lib/ezutils/classes/ezsendmailtransport.php` |
 | `MailSettings` | `TransportAlias[smtp]` | `eZSMTPTransport` | `lib/ezutils/classes/ezsmtptransport.php` |
+| `ReauthSettings` | `CodeHandlers[]` | `expReauthTotpCode` | `kernel/classes/reauth/expreauthtotpcode.php` |
+| `ReauthSettings` | `TriggerHandlers[]` | `expwtReauthTriggerHandler` | `extension/expwt/classes/expwtreauthtriggerhandler.php` |
 | `RegionalSettings` | `LanguageSwitcherClass` | `ezpLanguageSwitcher` | `kernel/private/classes/ezplanguageswitcher.php` |
+| `RoleSettings` | `LimitationHandlers[WorkflowStage]` | `expWorkflowStageLimitation` | `extension/expworkflow/classes/expworkflowstagelimitation.php` |
 | `SearchSettings` | `SearchEngine` | `eZSearchEngine` | `kernel/search/plugins/ezsearchengine/ezsearchengine.php` |
+| `SearchSettings` | `SearchEngine` | `ezsolr` | `extension/ezfind/search/plugins/ezsolr/ezsolr.php` |
+| `Session` | `SessionNameHandler` | `custom` | *alias* |
+| `SignInSecondFactorSettings` | `Handlers[]` | `sevenxAuthentication2faSignIn` | `extension/sevenx_authentication_2fa/classes/sevenxauthentication2fasignin.php` |
 | `SiteAccessSettings` | `MobileDeviceFilterClass` | `ezpMobileDeviceRegexpFilter` | `kernel/private/classes/ezpmobiledeviceregexpfilter.php` |
 | `SiteSettings` | `ErrorHandler` | `displayerror` | *alias* |
+| `TemplateBridgeSettings` | `ConverterList[stpl-tpl]` | `expSmartyReverseConverter` | `lib/smarty/classes/expsmartyreverseconverter.php` |
+| `TemplateBridgeSettings` | `ConverterList[tpl-stpl]` | `expSmartyConverter` | `lib/smarty/classes/expsmartyconverter.php` |
+| `TemplateBridgeSettings` | `ConverterList[tpl-twig]` | `expTwigConverter` | `lib/twig/classes/exptwigconverter.php` |
+| `TemplateBridgeSettings` | `ConverterList[twig-tpl]` | `expTwigReverseConverter` | `lib/twig/classes/exptwigreverseconverter.php` |
+| `TemplateBridgeSettings` | `RendererList[stpl]` | `expSmartyRenderer` | `lib/smarty/classes/expsmartyrenderer.php` |
+| `TemplateBridgeSettings` | `RendererList[twig]` | `expTwigRenderer` | `lib/twig/classes/exptwigrenderer.php` |
 | `URLTranslator` | `FilterClasses[]` | `eZURLAliasFilterAppendNodeID` | `kernel/private/classes/urlaliasfilters/ezurlaliasfilterappendnodeid.php` |
 | `UserSettings` | `LoginHandler[]` | `standard` | *alias* |
+| `UserSettings` | `LoginHandler[]` | `sevenxUser2fa` | **not declared** |
 | `UserSettings` | `LoginHandler[]` | `paex` | *alias* |
 
-### syndication.ini (1)
+### sqliimport.ini (11)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
-| `SyndicationFilters` | `FilterArray[]` | `Attribute` | `(declared at runtime)` |
+| `ContentSettings` | `DefaultDiffHandler` | `SQLIDefaultDiffHandler` | `extension/sqliimport/classes/content/diffhandlers/sqlidefaultdiffhandler.php` |
+| `ContentSettings` | `DiffHandlerMap[ezbinaryfile]` | `SQLIBinaryFileDiffHandler` | `extension/sqliimport/classes/content/diffhandlers/sqlibinaryfilediffhandler.php` |
+| `ContentSettings` | `DiffHandlerMap[ezimage]` | `SQLIImageDiffHandler` | `extension/sqliimport/classes/content/diffhandlers/sqliimagediffhandler.php` |
+| `Source_document_feed` | `Class` | `expOdfImportDocumentFeedSource` | `extension/ezodf/classes/sqliimport/expodfimportdocumentfeedsource.php` |
+| `Source_document_urls` | `Class` | `expOdfImportDocumentUrlsSource` | `extension/ezodf/classes/sqliimport/expodfimportdocumenturlssource.php` |
+| `Source_documents` | `Class` | `expOdfImportDocumentSource` | `extension/ezodf/classes/sqliimport/expodfimportdocumentsource.php` |
+| `Source_google_drive` | `Class` | `expOdfImportGoogleDriveSource` | `extension/ezodf/classes/sqliimport/expodfimportgoogledrivesource.php` |
+| `Source_mailbox_documents` | `Class` | `expOdfImportMailboxDocumentsSource` | `extension/ezodf/classes/sqliimport/expodfimportmailboxdocumentssource.php` |
+| `Source_onedrive` | `Class` | `expOdfImportOneDriveSource` | `extension/ezodf/classes/sqliimport/expodfimportonedrivesource.php` |
+| `Source_webdav` | `Class` | `expOdfImportWebdavSource` | `extension/ezodf/classes/sqliimport/expodfimportwebdavsource.php` |
+| `rssimporthandler-HandlerSettings` | `ClassName` | `SQLIRSSImportHandler` | `extension/sqliimport/classes/sourcehandlers/sqlirssimporthandler.php` |
+
+### subitems.ini (1)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `SubitemsSettings` | `AttributeColumnsExcludedDataTypes[]` | `ezuser` | `kernel/classes/datatypes/ezuser/ezuser.php` |
+
+### subitemscolumns.ini (112)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `Column_aliascount` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_allaliases` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_alwaysavailable` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_archivedcount` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_attributecount` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_cancreate` | `Class` | `expSubitemsPermissionColumn` | `kernel/classes/subitems/columns/expsubitemspermissioncolumn.php` |
+| `Column_canedit` | `Class` | `expSubitemsPermissionColumn` | `kernel/classes/subitems/columns/expsubitemspermissioncolumn.php` |
+| `Column_canhide` | `Class` | `expSubitemsPermissionColumn` | `kernel/classes/subitems/columns/expsubitemspermissioncolumn.php` |
+| `Column_canmove` | `Class` | `expSubitemsPermissionColumn` | `kernel/classes/subitems/columns/expsubitemspermissioncolumn.php` |
+| `Column_canremove` | `Class` | `expSubitemsPermissionColumn` | `kernel/classes/subitems/columns/expsubitemspermissioncolumn.php` |
+| `Column_cantranslate` | `Class` | `expSubitemsPermissionColumn` | `kernel/classes/subitems/columns/expsubitemspermissioncolumn.php` |
+| `Column_childclasses` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_childrencount` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_childsortfield` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_childsortorder` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_classgroups` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_classid` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_classidentifier` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_contributors` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_customaliascount` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_customaliases` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_daysonline` | `Handler` | `expSubitemsColumnHandlers::daysOnline` | *alias* |
+| `Column_dayssincemodified` | `Class` | `expSubitemsDateColumn` | `kernel/classes/subitems/columns/expsubitemsdatecolumn.php` |
+| `Column_dayssincepublished` | `Class` | `expSubitemsDateColumn` | `kernel/classes/subitems/columns/expsubitemsdatecolumn.php` |
+| `Column_depth` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_draftauthors` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_draftcount` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_editlink` | `Handler` | `expSubitemsColumnHandlers::editLink` | *alias* |
+| `Column_filedownloads` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_filemime` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_filename` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_filesize` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_hasimage` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_hidden` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_historycount` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_imagealt` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_imagecount` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_imagedimensions` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_imageheight` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_imagemime` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_imagesize` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_imagewidth` | `Class` | `expSubitemsMediaColumn` | `kernel/classes/subitems/columns/expsubitemsmediacolumn.php` |
+| `Column_initialcreator` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_initiallanguage` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_invisible` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_iscontainer` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_ismain` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_languagecodes` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_languagecount` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_languagemask` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_latestdraft` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_locationcount` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_locked` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_mainlocation` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_mainnodeid` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_metadescription` | `Class` | `expSubitemsSEOColumn` | `kernel/classes/subitems/columns/expsubitemsseocolumn.php` |
+| `Column_metakeywords` | `Class` | `expSubitemsSEOColumn` | `kernel/classes/subitems/columns/expsubitemsseocolumn.php` |
+| `Column_metatitle` | `Class` | `expSubitemsSEOColumn` | `kernel/classes/subitems/columns/expsubitemsseocolumn.php` |
+| `Column_missingtranslations` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_modifiedage` | `Class` | `expSubitemsDateColumn` | `kernel/classes/subitems/columns/expsubitemsdatecolumn.php` |
+| `Column_modifiediso` | `Class` | `expSubitemsDateColumn` | `kernel/classes/subitems/columns/expsubitemsdatecolumn.php` |
+| `Column_modifiedsubnode` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_namelength` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_newestchild` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_newestchildname` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_otherlocations` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_owner` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_ownerid` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_pagetitle` | `Class` | `expSubitemsSEOColumn` | `kernel/classes/subitems/columns/expsubitemsseocolumn.php` |
+| `Column_parentname` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_parentnodeid` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_pathidentification` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_pathstring` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_pendingcount` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_publicpath` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_publicurl` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_publishedage` | `Class` | `expSubitemsDateColumn` | `kernel/classes/subitems/columns/expsubitemsdatecolumn.php` |
+| `Column_publishediso` | `Class` | `expSubitemsDateColumn` | `kernel/classes/subitems/columns/expsubitemsdatecolumn.php` |
+| `Column_rating` | `Class` | `expSubitemsRelationColumn` | `kernel/classes/subitems/columns/expsubitemsrelationcolumn.php` |
+| `Column_ratingcount` | `Class` | `expSubitemsRelationColumn` | `kernel/classes/subitems/columns/expsubitemsrelationcolumn.php` |
+| `Column_readingtime` | `Class` | `expSubitemsReadingTimeColumn` | `kernel/classes/subitems/columns/expsubitemsreadingtimecolumn.php` |
+| `Column_rejectedcount` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_relatedcount` | `Class` | `expSubitemsRelationColumn` | `kernel/classes/subitems/columns/expsubitemsrelationcolumn.php` |
+| `Column_relatednames` | `Class` | `expSubitemsRelationColumn` | `kernel/classes/subitems/columns/expsubitemsrelationcolumn.php` |
+| `Column_reverserelatedcount` | `Class` | `expSubitemsRelationColumn` | `kernel/classes/subitems/columns/expsubitemsrelationcolumn.php` |
+| `Column_reverserelatednames` | `Class` | `expSubitemsRelationColumn` | `kernel/classes/subitems/columns/expsubitemsrelationcolumn.php` |
+| `Column_searchwords` | `Class` | `expSubitemsPermissionColumn` | `kernel/classes/subitems/columns/expsubitemspermissioncolumn.php` |
+| `Column_sectionid` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_sectionidentifier` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_subtreecount` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_systemurl` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_tagcount` | `Class` | `expSubitemsRelationColumn` | `kernel/classes/subitems/columns/expsubitemsrelationcolumn.php` |
+| `Column_tags` | `Class` | `expSubitemsRelationColumn` | `kernel/classes/subitems/columns/expsubitemsrelationcolumn.php` |
+| `Column_textlength` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_titlelength` | `Class` | `expSubitemsSEOColumn` | `kernel/classes/subitems/columns/expsubitemsseocolumn.php` |
+| `Column_urlalias` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_urlslug` | `Class` | `expSubitemsURLColumn` | `kernel/classes/subitems/columns/expsubitemsurlcolumn.php` |
+| `Column_useremail` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_userenabled` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_userfailedlogins` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_userlastvisit` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_userlocked` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_userlogin` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_userlogincount` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_userrolecount` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_userroles` | `Class` | `expSubitemsUserColumn` | `kernel/classes/subitems/columns/expsubitemsusercolumn.php` |
+| `Column_version` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_versioncount` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_versioncreated` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+| `Column_viewcount` | `Class` | `expSubitemsNodeColumn` | `kernel/classes/subitems/columns/expsubitemsnodecolumn.php` |
+| `Column_wordcount` | `Class` | `expSubitemsObjectColumn` | `kernel/classes/subitems/columns/expsubitemsobjectcolumn.php` |
+| `Column_workflowprocesses` | `Class` | `expSubitemsVersionColumn` | `kernel/classes/subitems/columns/expsubitemsversioncolumn.php` |
+
+### syscard.ini (16)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `Providers` | `ProviderClasses[]` | `expSysCardExponentialProvider` | `kernel/classes/syscard/providers/expsyscardexponentialprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardHostProvider` | `kernel/classes/syscard/providers/expsyscardhostprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardPhpProvider` | `kernel/classes/syscard/providers/expsyscardphpprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardVelocityProvider` | `kernel/classes/syscard/providers/expsyscardvelocityprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardWebServerProvider` | `kernel/classes/syscard/providers/expsyscardwebserverprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardDatabaseProvider` | `kernel/classes/syscard/providers/expsyscarddatabaseprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardSiteProvider` | `kernel/classes/syscard/providers/expsyscardsiteprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardCacheProvider` | `kernel/classes/syscard/providers/expsyscardcacheprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardHelpProvider` | `kernel/classes/syscard/providers/expsyscardhelpprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardCronProvider` | `kernel/classes/syscard/providers/expsyscardcronprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardComposerProvider` | `kernel/classes/syscard/providers/expsyscardcomposerprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardExtensionsProvider` | `kernel/classes/syscard/providers/expsyscardextensionsprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardSiteAccessProvider` | `kernel/classes/syscard/providers/expsyscardsiteaccessprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardSettingsProvider` | `kernel/classes/syscard/providers/expsyscardsettingsprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardQueueProvider` | `kernel/classes/syscard/providers/expsyscardqueueprovider.php` |
+| `Providers` | `ProviderClasses[]` | `expSysCardAboutProvider` | `kernel/classes/syscard/providers/expsyscardaboutprovider.php` |
 
 ### template.ini (3)
 
@@ -560,13 +1790,112 @@ so a lower case value that names no class is an *alias* doing its job. A row mar
 | `AttributeOperator` | `OutputFormatter[html]` | `ezpAttributeOperatorHTMLFormatter` | `kernel/private/eztemplate/ezpattributeoperatorhtmlformatter.php` |
 | `AttributeOperator` | `OutputFormatter[text]` | `ezpAttributeOperatorTextFormatter` | `kernel/private/eztemplate/ezpattributeoperatortextformatter.php` |
 
-### upload.ini (3)
+### tron.ini (3)
 
 | Section | Setting | Value | Declared in |
 | --- | --- | --- | --- |
-| `CreateSettings` | `MimeUploadHandlerMap[application/msword]` | `ezopenofficeuploadhandler` | `extension/ezodf/uploadhandlers/ezopenofficeuploadhandler.php` |
-| `CreateSettings` | `MimeUploadHandlerMap[application/rtf]` | `ezopenofficeuploadhandler` | `extension/ezodf/uploadhandlers/ezopenofficeuploadhandler.php` |
+| `BrowserSettings` | `DefaultEngine` | `chromium` | *alias* |
+| `McpEngine_tron` | `Class` | `tronMcpTronEngine` | `extension/tron/classes/mcpengine/tronmcptronengine.php` |
+| `SeoSettings` | `MetaTitleDatatypes[]` | `xrowmetadata` | `extension/xrowmetadata/classes/structs/xrowmetadata.php` |
+
+### uiswitch.ini (2)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `UISwitch_design` | `Class` | `expUISwitchDesignProvider` | `kernel/classes/uiswitch/expuiswitchdesignprovider.php` |
+| `UISwitch_language` | `Class` | `expUISwitchLanguageProvider` | `kernel/classes/uiswitch/expuiswitchlanguageprovider.php` |
+
+### upgrade.ini (62)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `UpgradeSettings` | `ExtensionStepList[]` | `expCodeUpgradeStepDraftTable` | `extension/exp_code/classes/expcodeupgradestepdrafttable.php` |
+| `UpgradeSettings` | `ExtensionStepList[]` | `expLayoutsUpgradeStepSchema` | `extension/explayouts/classes/explayoutsupgradestepschema.php` |
+| `UpgradeSettings` | `ExtensionStepList[]` | `expLayoutsCoreUpgradeStepSpecHistoryTable` | `extension/explayouts_core/classes/explayoutscoreupgradestepspechistorytable.php` |
+| `UpgradeSettings` | `ExtensionStepList[]` | `expReactUpgradeStepSsrBundle` | `extension/sevenx_themes_react/classes/expreactupgradestepssrbundle.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepCodeUpdate` | `kernel/classes/upgrade/steps/expupgradestepcodeupdate.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepLibrariesUpdate` | `kernel/classes/upgrade/steps/expupgradesteplibrariesupdate.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepLibrariesInstall` | `kernel/classes/upgrade/steps/expupgradesteplibrariesinstall.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepMigrationTables` | `kernel/classes/upgrade/steps/expupgradestepmigrationtables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepRecordTable` | `kernel/classes/upgrade/steps/expupgradesteprecordtable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepMigrationRecordingTables` | `kernel/classes/upgrade/steps/expupgradestepmigrationrecordingtables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepSqliteCompositeKeys` | `kernel/classes/upgrade/steps/expupgradestepsqlitecompositekeys.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepMongoDBCorrections` | `kernel/classes/upgrade/steps/expupgradestepmongodbcorrections.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepPasswordHashWidth` | `kernel/classes/upgrade/steps/expupgradesteppasswordhashwidth.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepTrashColumns` | `kernel/classes/upgrade/steps/expupgradesteptrashcolumns.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepPdfExportFooter` | `kernel/classes/upgrade/steps/expupgradesteppdfexportfooter.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepRssOpmlPodcast` | `kernel/classes/upgrade/steps/expupgradesteprssopmlpodcast.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepOrderStatuses` | `kernel/classes/upgrade/steps/expupgradesteporderstatuses.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepAuditIndexTables` | `kernel/classes/upgrade/steps/expupgradestepauditindextables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepBookmarkFolders` | `kernel/classes/upgrade/steps/expupgradestepbookmarkfolders.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepBookmarkViewTable` | `kernel/classes/upgrade/steps/expupgradestepbookmarkviewtable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepBookmarkViewColumns` | `kernel/classes/upgrade/steps/expupgradestepbookmarkviewcolumns.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepMailPreferenceTables` | `kernel/classes/upgrade/steps/expupgradestepmailpreferencetables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepApiKeyTable` | `kernel/classes/upgrade/steps/expupgradestepapikeytable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepTransferRunTable` | `kernel/classes/upgrade/steps/expupgradesteptransferruntable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepDataTableTables` | `kernel/classes/upgrade/steps/expupgradestepdatatabletables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepUserSessionTable` | `kernel/classes/upgrade/steps/expupgradestepusersessiontable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepOAuthPkceColumns` | `kernel/classes/upgrade/steps/expupgradestepoauthpkcecolumns.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepOAuthPublicClients` | `kernel/classes/upgrade/steps/expupgradestepoauthpublicclients.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepOAuthOpenIDConnect` | `kernel/classes/upgrade/steps/expupgradestepoauthopenidconnect.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepPasskeyTable` | `kernel/classes/upgrade/steps/expupgradesteppasskeytable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepHelpContentTables` | `kernel/classes/upgrade/steps/expupgradestephelpcontenttables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepOrderSiteaccessColumn` | `kernel/classes/upgrade/steps/expupgradestepordersiteaccesscolumn.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepUserAuditTable` | `kernel/classes/upgrade/steps/expupgradestepuseraudittable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepUserLoginUniqueIndex` | `kernel/classes/upgrade/steps/expupgradestepuserloginuniqueindex.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepContentObjectModifiedIndex` | `kernel/classes/upgrade/steps/expupgradestepcontentobjectmodifiedindex.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepStaticPublishTables` | `kernel/classes/upgrade/steps/expupgradestepstaticpublishtables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepUrlMapTables` | `kernel/classes/upgrade/steps/expupgradestepurlmaptables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepMigrationDeployTables` | `kernel/classes/upgrade/steps/expupgradestepmigrationdeploytables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepUserNotificationTables` | `kernel/classes/upgrade/steps/expupgradestepusernotificationtables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepWebhookEndpointTable` | `kernel/classes/upgrade/steps/expupgradestepwebhookendpointtable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepEncryptionTables` | `kernel/classes/upgrade/steps/expupgradestepencryptiontables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepExtraLanguageTables` | `kernel/classes/upgrade/steps/expupgradestepextralanguagetables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepContentLockTable` | `kernel/classes/upgrade/steps/expupgradestepcontentlocktable.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepKernelTables` | `kernel/classes/upgrade/steps/expupgradestepkerneltables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepActiveExtensionTables` | `kernel/classes/upgrade/steps/expupgradestepactiveextensiontables.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepSiteVersion` | `kernel/classes/upgrade/steps/expupgradestepsiteversion.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepMissingUserSettings` | `kernel/classes/upgrade/steps/expupgradestepmissingusersettings.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepTrashRecordsToColumns` | `kernel/classes/upgrade/steps/expupgradesteptrashrecordstocolumns.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepAnonymousPublicPolicies` | `kernel/classes/upgrade/steps/expupgradestepanonymouspublicpolicies.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepEditorPolicies` | `kernel/classes/upgrade/steps/expupgradestepeditorpolicies.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepMemberManagement` | `kernel/classes/upgrade/steps/expupgradestepmembermanagement.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepMemberEzjscoreCall` | `kernel/classes/upgrade/steps/expupgradestepmemberezjscorecall.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepUserApproval` | `kernel/classes/upgrade/steps/expupgradestepuserapproval.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepHelpReadPolicy` | `kernel/classes/upgrade/steps/expupgradestephelpreadpolicy.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepHelpClassMetaData` | `kernel/classes/upgrade/steps/expupgradestephelpclassmetadata.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepOAuthAuthorizePolicy` | `kernel/classes/upgrade/steps/expupgradestepoauthauthorizepolicy.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepWebsiteSidebar` | `kernel/classes/upgrade/steps/expupgradestepwebsitesidebar.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepReviewHold` | `kernel/classes/upgrade/steps/expupgradestepreviewhold.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepOrderSiteaccessBackfill` | `kernel/classes/upgrade/steps/expupgradestepordersiteaccessbackfill.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepBookmarkViewFill` | `kernel/classes/upgrade/steps/expupgradestepbookmarkviewfill.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepFinishDeploy` | `kernel/classes/upgrade/steps/expupgradestepfinishdeploy.php` |
+| `UpgradeSettings` | `StepList[]` | `expUpgradeStepFinishSmoke` | `kernel/classes/upgrade/steps/expupgradestepfinishsmoke.php` |
+
+### upload.ini (1)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
 | `CreateSettings` | `MimeUploadHandlerMap[application/vnd.oasis.opendocument.text]` | `ezopenofficeuploadhandler` | `extension/ezodf/uploadhandlers/ezopenofficeuploadhandler.php` |
+
+### usernotification.ini (6)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `Type_search.saved_matched` | `Class` | `expSearchAlertNotificationType` | `kernel/classes/usernotification/expsearchalertnotificationtype.php` |
+| `Type_workflow.registration_waiting` | `Class` | `expWorkflowRegistrationWaitingType` | `extension/expworkflow/classes/notifications/expworkflowregistrationwaitingtype.php` |
+| `Type_workflow.request_refused` | `Class` | `expWorkflowRequestRefusedType` | `extension/expworkflow/classes/notifications/expworkflowrequestrefusedtype.php` |
+| `Type_workflow.submitted` | `Class` | `expWorkflowSubmittedType` | `extension/expworkflow/classes/notifications/expworkflowsubmittedtype.php` |
+| `Type_workflow.task_waiting` | `Class` | `expWorkflowTaskWaitingType` | `extension/expworkflow/classes/notifications/expworkflowtaskwaitingtype.php` |
+| `Type_workflow.timer_expired` | `Class` | `expWorkflowTimerExpiredType` | `extension/expworkflow/classes/notifications/expworkflowtimerexpiredtype.php` |
+
+### velocity.ini (1)
+
+| Section | Setting | Value | Declared in |
+| --- | --- | --- | --- |
+| `ServerSettings` | `Engine` | `php` | *alias* |
+
+<!-- generated: exp:rad:survey settings (end) -->
 
 ## Places the kernel looks
 
@@ -575,241 +1904,343 @@ your extension to one of these and your file is found; leave it out and the clas
 is never loaded, however correctly it is written. Most of the time something works
 and should not, or does not work and should, the answer is one of these lines.
 
-| ini | Section | Setting | Currently |
-| --- | --- | --- | --- |
-| `binaryfile.ini` | `HandlerSettings` | `ExtensionRepositories` | empty |
-| `content.ini` | `ActionSettings` | `ExtensionDirectories` | empty |
-| `content.ini` | `DataTypeSettings` | `RepositoryDirectories` | `kernel/classes/datatypes` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | empty |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `expauthentication_2fa`, `exp_enhanced_link`, `ngclasslist`, `xrowmetadata` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `birthday` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `cjw_newsletter` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `enhancedezbinaryfile` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `enhancedselection2` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `exp_enhanced_link` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ezflow` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ezgmaplocation` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ezmbpaex` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ezstarrating` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `eztags` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `hcaptcha` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ngclasslist` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `recaptcha` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `sevenx_themes_media` |
-| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `xrowmetadata` |
-| `content.ini` | `EditSettings` | `ExtensionDirectories` | empty |
-| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | empty |
-| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `bccie` |
-| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `bcgooglesitemaps` |
-| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `cjw_newsletter` |
-| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `ezflow` |
-| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `ezmbpaex` |
-| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `syndication` |
-| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `xrowmetadata` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | empty |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expauthentication_2fa` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `autonotifications` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `autorss` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `bccie` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `bcgooglesitemaps` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `bcwebsitestatistics` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `birthday` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `cjw_newsletter` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `enhancedezbinaryfile` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `enhancedselection2` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expchangeclass` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_content_browser_ui` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_relation_list_query` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_site_api` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_tags_query` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_ui` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_ui_api` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expsite_api` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expsite_core` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezauthorize` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezautosave` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezdemo` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezflow` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezgmaplocation` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezie` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezjscore` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezmbpaex` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezmultiupload` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezodf` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezoe` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezownerchange` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezpm` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezssp` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezstarrating` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `eztags` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezupdate` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezwebin` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezwt` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `git_manager` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `hcaptcha` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ngclasslist` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `powercontent` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `recaptcha` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_dse` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_themes_media` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_themes_simple` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_themes_super` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `swark` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `syndication` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `xrowextract` |
-| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `xrowmetadata` |
-| `ezxml.ini` | `HandlerSettings` | `ExtensionRepositories` | `ezoe` |
-| `icon.ini` | `ExtensionSettings` | `IconExtensions` | empty |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | empty |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `class`, `collaboration`, `content`, `error`, `ezinfo` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `bccie` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `bccie` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `bcgooglesitemaps` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `cjw_newsletter` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `newsletter` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `expchangeclass` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `explayouts` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `explayouts` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `explayouts_content_browser_ui` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `explayouts_content_browser_ui` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `explayouts_ui` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `explayouts_ui` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `explayouts_ui_api` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `explayouts_ui_api` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezauthorize` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezauthorize` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezflow` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `ezflow`, `flash` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezie` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `ezie` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezjscore` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `ezjscore` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezmbpaex` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `userpaex` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezmultiupload` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `ezmultiupload` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezodf` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `ezodf` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezoe` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `ezoe` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezownerchange` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `owner` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezpaypal` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `paypal` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezpm` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `pm` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `eztags` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `tags` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezupdate` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `update` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezwt` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `websitetoolbar` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `git_manager` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `git_manager` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `hcaptcha` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `hcaptcha` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `nxc_powercontent` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `content` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `powercontent` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `powercontent` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `recaptcha` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `recaptcha` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `sevenx_dse` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `dse` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `sevenx_themes_media` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `info-collection` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `syndication` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `xrowextract` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `xrowextract` |
-| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `xrowmetadata` |
-| `module.ini` | `ModuleSettings` | `ModuleList` | `sitemaps` |
-| `notification.ini` | `NotificationEventHandlerSettings` | `RepositoryDirectories` | `kernel/classes/notification/handler/` |
-| `notification.ini` | `NotificationEventHandlerSettings` | `ExtensionDirectories` | empty |
-| `notification.ini` | `NotificationEventTypeSettings` | `RepositoryDirectories` | `kernel/classes/notification/event/` |
-| `notification.ini` | `NotificationEventTypeSettings` | `ExtensionDirectories` | empty |
-| `notification.ini` | `RuleSettings` | `RepositoryDirectories` | `kernel/notification/rules` |
-| `notification.ini` | `RuleSettings` | `ExtensionDirectories` | empty |
-| `package.ini` | `PackageSettings` | `RepositoryDirectories` | `kernel/classes` |
-| `package.ini` | `PackageSettings` | `ExtensionDirectories` | empty |
-| `shop.ini` | `BasketInfoSettings` | `RepositoryDirectories` | `kernel/classes/basketinfohandlers` |
-| `shop.ini` | `BasketInfoSettings` | `ExtensionDirectories` | empty |
-| `shop.ini` | `ExchangeRatesSettings` | `RepositoryDirectories` | `kernel/shop/classes/exchangeratehandlers` |
-| `shop.ini` | `ExchangeRatesSettings` | `ExtensionDirectories` | empty |
-| `shop.ini` | `ShippingSettings` | `RepositoryDirectories` | `kernel/classes/shippinghandlers` |
-| `shop.ini` | `ShippingSettings` | `ExtensionDirectories` | empty |
-| `shop.ini` | `VATSettings` | `RepositoryDirectories` | `kernel/classes/vathandlers` |
-| `shop.ini` | `VATSettings` | `ExtensionDirectories` | empty |
-| `shopaccount.ini` | `HandlerSettings` | `ExtensionRepositories` | empty |
-| `site.ini` | `DesignSettings` | `DesignLocationCache` | `disabled` |
-| `site.ini` | `DesignSettings` | `DesignLocationCache` | `enabled` |
-| `site.ini` | `DesignSettings` | `DesignExtensions` | `expsite_app` |
-| `site.ini` | `ExtensionSettings` | `ExtensionDirectory` | `extension` |
-| `site.ini` | `ExtensionSettings` | `AdditionalExtensionDirectories` | empty |
-| `site.ini` | `ExtensionSettings` | `ActiveExtensions` | `xrowmetadata` |
-| `site.ini` | `ExtensionSettings` | `ActiveAccessExtensions` | empty |
-| `site.ini` | `ExtensionSettings` | `ActiveExtensions` | `ezjscore`, `ezoe`, `ezformtoken`, `xrowmetadata`, `ezjscore` |
-| `site.ini` | `ExtensionSettings` | `ActiveExtensions` | `expsite_app` |
-| `site.ini` | `RSSSettings` | `ActiveExtensions` | empty |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | empty |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `autonotifications` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `bccie` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `birthday` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `enhancedezbinaryfile` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezautosave` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezdemo` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezflow` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezgmaplocation` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezie` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezmbpaex` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezmultiupload` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezodf` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezoe` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezpm` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezstarrating` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `eztags` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezwebin` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezwt` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `hcaptcha` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ngclasslist` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `recaptcha` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `xrowextract` |
-| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `xrowmetadata` |
-| `site.ini` | `SearchSettings` | `ExtensionDirectories` | empty |
-| `site.ini` | `TemplateSettings` | `AutoloadPathList` | `lib/eztemplate/classes/`, `kernel/common/`, `lib/ezpdf/classes/`, `kernel/private/eztemplate/` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | empty |
-| `site.ini` | `TemplateSettings` | `AutoloadPathList` | `extension/bcwebsitestatistics/autoloads/` |
-| `site.ini` | `TemplateSettings` | `ExtensionRepositories` | `bcwebsitestatistics` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `cjw_newsletter` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `enhancedezbinaryfile` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `explayouts` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezdemo` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezflow` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezjscore` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezoe` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezstarrating` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `eztags` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezwebin` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezwt` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `hcaptcha` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `owsimpleoperator` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `powercontent` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `recaptcha` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `sevenx_themes_media` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `str_replace` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `swark` |
-| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `xrowmetadata` |
-| `site.ini` | `UserSettings` | `ExtensionDirectory` | empty |
-| `site.ini` | `UserSettings` | `ExtensionDirectory` | `ezmbpaex` |
-| `workflow.ini` | `EventSettings` | `RepositoryDirectories` | `kernel/classes/workflowtypes` |
-| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | empty |
-| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `autonotifications` |
-| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `autorss` |
-| `workflow.ini` | `EventSettings` | `RepositoryDirectories` | `extension/bcwebsitestatistics/workflowtypes` |
-| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `bcwebsitestatistics` |
-| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `ezflow` |
-| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `ezssp` |
-| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `swark` |
+<!-- generated: exp:rad:survey repositories (start) -->
+
+| INI | Section | Setting | Set by | Value |
+| --- | --- | --- | --- | --- |
+| `binaryfile.ini` | `HandlerSettings` | `ExtensionRepositories` | `kernel` | empty |
+| `content.ini` | `ActionSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `birthday` | `birthday` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `cjw_newsletter` | `cjw_newsletter` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `enhancedezbinaryfile` | `enhancedezbinaryfile` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `enhancedselection2` | `enhancedselection2` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `exp_enhanced_link` | `exp_enhanced_link` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `exp_matrix` | `exp_matrix` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ezflow` | `ezflow` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ezgmaplocation` | `ezgmaplocation` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ezmbpaex` | `ezmbpaex` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ezstarrating` | `ezstarrating` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `eztags` | `eztags` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `hcaptcha` | `hcaptcha` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `ngclasslist` | `ngclasslist` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `recaptcha` | `recaptcha` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `sevenx_authentication_2fa` | `sevenx_authentication_2fa` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `sevenx_themes_media` | `sevenx_themes_media` |
+| `content.ini` | `DataTypeSettings` | `ExtensionDirectories` | `xrowmetadata` | `xrowmetadata` |
+| `content.ini` | `DataTypeSettings` | `RepositoryDirectories` | `kernel` | `kernel/classes/datatypes` |
+| `content.ini` | `EditSettings` | `ExtensionDirectories` | `expwt` | `expwt` |
+| `content.ini` | `EditSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `bccie` | `bccie` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `bcgooglesitemaps` | `bcgooglesitemaps` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `cjw_newsletter` | `cjw_newsletter` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `cjw_tmv` | `cjw_tmv` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `exp_matrix` | `exp_matrix` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `exp_proxy_purge` | `exp_proxy_purge` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `exp_request_shield` | `exp_request_shield` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `expai` | `expai` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `expqueue` | `expqueue` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `expworkflow` | `expworkflow` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `ezfind` | `ezfind` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `ezflow` | `ezflow` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `ezmbpaex` | `ezmbpaex` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `ezodf` | `ezodf` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `ezoracle` | `ezoracle` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `sevenx_authentication_2fa` | `sevenx_authentication_2fa` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `sqliimport` | `sqliimport` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `syndication` | `syndication` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `xrowextract` | `xrowextract` |
+| `cronjob.ini` | `CronjobSettings` | `ExtensionDirectories` | `xrowmetadata` | `xrowmetadata` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `bccie` | `bccie` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `bcgooglesitemaps` | `bcgooglesitemaps` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `bcwebsitestatistics` | `bcwebsitestatistics` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `birthday` | `birthday` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `cjw_newsletter` | `cjw_newsletter` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `cjw_themes_jumper` | `cjw_themes_jumper` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `cjw_tmv` | `cjw_tmv` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `enhancedezbinaryfile` | `enhancedezbinaryfile` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `enhancedselection2` | `enhancedselection2` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exp_adminui` | `exp_adminui` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exp_app_store` | `exp_app_store` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exp_code` | `exp_code` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exp_enhanced_link` | `exp_enhanced_link` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exp_matrix` | `exp_matrix` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exp_oe_tiptap` | `exp_oe_tiptap` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exp_proxy_purge` | `exp_proxy_purge` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exp_request_shield` | `exp_request_shield` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expai` | `expai` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expchangeclass` | `expchangeclass` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exphelpsite` | `exphelpsite` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expimageeditor` | `expimageeditor` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_content_browser_ui` | `explayouts_content_browser_ui` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_relation_list_query` | `explayouts_relation_list_query` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_site_api` | `explayouts_site_api` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_tags_query` | `explayouts_tags_query` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_ui_api` | `explayouts_ui_api` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts_ui` | `explayouts_ui` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `explayouts` | `explayouts` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `exponential_editor_assets` | `exponential_editor_assets` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expqueue` | `expqueue` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expservices` | `expservices` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expsite_api` | `expsite_api` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expsite_core` | `expsite_core` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expui` | `expui` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expworkflow` | `expworkflow` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `expwt` | `expwt` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezautosave` | `ezautosave` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezdemo` | `ezdemo` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezfind` | `ezfind` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezflow` | `ezflow` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezgmaplocation` | `ezgmaplocation` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezie` | `ezie` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezjscore` | `ezjscore` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezmbpaex` | `ezmbpaex` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezmultiupload` | `ezmultiupload` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezodf` | `ezodf` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezoe` | `ezoe` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezownerchange` | `ezownerchange` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezstarrating` | `ezstarrating` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `eztags` | `eztags` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezupdate` | `ezupdate` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ezwebin` | `ezwebin` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `git_manager` | `git_manager` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `hcaptcha` | `hcaptcha` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `kernel` | empty |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `ngclasslist` | `ngclasslist` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `powercontent` | `powercontent` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `recaptcha` | `recaptcha` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_authentication_2fa` | `sevenx_authentication_2fa` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_dse` | `sevenx_dse` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_themes_media` | `sevenx_themes_media` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_themes_react` | `sevenx_themes_react` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sevenx_themes_simple` | `sevenx_themes_simple` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `sqliimport` | `sqliimport` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `swark` | `swark` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `syndication` | `syndication` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `tron` | `tron` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `xrowextract` | `xrowextract` |
+| `design.ini` | `ExtensionSettings` | `DesignExtensions` | `xrowmetadata` | `xrowmetadata` |
+| `ezxml.ini` | `HandlerSettings` | `ExtensionRepositories` | `ezoe` | `ezoe` |
+| `file.ini` | `ClusteringSettings` | `ExtensionDirectories` | `ezoracle` | `ezoracle` |
+| `icon.ini` | `ExtensionSettings` | `IconExtensions` | `kernel` | empty |
+| `migration.ini` | `MigrationSettings` | `ExtensionDirectory` | `kernel` | `migrations` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `bccie` | `bccie` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `bcgooglesitemaps` | `bcgooglesitemaps` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `cjw_newsletter` | `cjw_newsletter` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `cjw_tmv` | `cjw_tmv` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `enhancedezbinaryfile` | `enhancedezbinaryfile` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `exp_app_store` | `exp_app_store` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `exp_code` | `exp_code` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `exp_matrix` | `exp_matrix` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `exp_oe_tiptap` | `exp_oe_tiptap` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `exp_proxy_purge` | `exp_proxy_purge` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `exp_request_shield` | `exp_request_shield` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `expai` | `expai` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `expchangeclass` | `expchangeclass` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `expimageeditor` | `expimageeditor` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `explayouts_content_browser_ui` | `explayouts_content_browser_ui` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `explayouts_ui_api` | `explayouts_ui_api` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `explayouts_ui` | `explayouts_ui` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `explayouts` | `explayouts` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `expqueue` | `expqueue` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `expui` | `expui` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `expworkflow` | `expworkflow` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `expwt` | `expwt` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezfind` | `ezfind` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezflow` | `ezflow` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezgmaplocation` | `ezgmaplocation` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezie` | `ezie` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezjscore` | `ezjscore` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezmbpaex` | `ezmbpaex` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezmultiupload` | `ezmultiupload` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezodf` | `ezodf` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezoe` | `ezoe` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezownerchange` | `ezownerchange` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezpaypal` | `ezpaypal` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `eztags` | `eztags` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `ezupdate` | `ezupdate` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `git_manager` | `git_manager` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `hcaptcha` | `hcaptcha` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `kernel` | empty |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `powercontent` | `powercontent` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `recaptcha` | `recaptcha` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `sevenx_authentication_2fa` | `sevenx_authentication_2fa` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `sevenx_dse` | `sevenx_dse` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `sevenx_themes_media` | `sevenx_themes_media` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `sqliimport` | `sqliimport` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `syndication` | `syndication` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `tron` | `tron` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `xrowextract` | `xrowextract` |
+| `module.ini` | `ModuleSettings` | `ExtensionRepositories` | `xrowmetadata` | `xrowmetadata` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `bccie` | `bccie` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `cjw_newsletter` | `newsletter` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `cjw_tmv` | `cjw_tmv` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `enhancedezbinaryfile` | `enhancedezbinaryfile` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `exp_app_store` | `appstore` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `exp_code` | `visual` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `exp_matrix` | `expmatrix` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `exp_oe_tiptap` | `exp_oe_tiptap` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `exp_proxy_purge` | `exp_proxy_purge` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `exp_request_shield` | `requestshield` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `expai` | `expai` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `expimageeditor` | `expimageeditor` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `explayouts_content_browser_ui` | `explayouts_content_browser_ui` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `explayouts_ui_api` | `explayouts_ui_api` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `explayouts_ui` | `explayouts_ui` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `explayouts` | `explayouts` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `expqueue` | `expqueue` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `expui` | `expui` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `expworkflow` | `expworkflow` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `expwt` | `expwt` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezfind` | `ezfind` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezflow` | `ezflow`, `flash` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezgmaplocation` | `ezgmaplocation` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezie` | `ezie` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezjscore` | `ezjscore` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezmbpaex` | `userpaex` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezmultiupload` | `ezmultiupload` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezodf` | `ezodf` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezoe` | `ezoe` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezownerchange` | `owner` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezpaypal` | `paypal` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `eztags` | `tags` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `ezupdate` | `update` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `git_manager` | `git_manager` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `hcaptcha` | `hcaptcha` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `kernel` | `analytics`, `apikey`, `audit`, `class`, `collaboration`, `contentcheck`, `csp`, `customtag`, `contentfinder`, `content`, `datatable`, `encryption`, `error`, `exphelp`, `graphql`, `ezinfo`, `infocollector`, `layout`, `mailpreferences`, `migration`, `moderation`, `notification`, `oauth`, `oauthadmin`, `package`, `pdf`, `role`, `rss`, `search`, `secrets`, `directupload`, `section`, `settings`, `setup`, `shop`, `state`, `staticpublish`, `trigger`, `uiswitch`, `url`, `user`, `usernotification`, `visual`, `webhook`, `workflow`, `switchlanguage` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `powercontent` | `powercontent` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `recaptcha` | `recaptcha` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `sevenx_authentication_2fa` | `user2fa` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `sevenx_dse` | `dse` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `sevenx_themes_media` | `info-collection` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `sqliimport` | `sqliimport` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `tron` | `tron` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `xrowextract` | `xrowextract` |
+| `module.ini` | `ModuleSettings` | `ModuleList` | `xrowmetadata` | `sitemaps` |
+| `notification.ini` | `NotificationEventHandlerSettings` | `ExtensionDirectories` | `cjw_newsletter` | `cjw_newsletter` |
+| `notification.ini` | `NotificationEventHandlerSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `notification.ini` | `NotificationEventHandlerSettings` | `RepositoryDirectories` | `kernel` | `kernel/classes/notification/handler/` |
+| `notification.ini` | `NotificationEventTypeSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `notification.ini` | `NotificationEventTypeSettings` | `RepositoryDirectories` | `kernel` | `kernel/classes/notification/event/` |
+| `notification.ini` | `RuleSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `notification.ini` | `RuleSettings` | `RepositoryDirectories` | `kernel` | `kernel/notification/rules` |
+| `package.ini` | `PackageSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `package.ini` | `PackageSettings` | `RepositoryDirectories` | `kernel` | `kernel/classes` |
+| `shop.ini` | `BasketInfoSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `shop.ini` | `BasketInfoSettings` | `RepositoryDirectories` | `kernel` | `kernel/classes/basketinfohandlers` |
+| `shop.ini` | `ExchangeRatesSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `shop.ini` | `ExchangeRatesSettings` | `RepositoryDirectories` | `kernel` | `kernel/shop/classes/exchangeratehandlers` |
+| `shop.ini` | `ShippingSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `shop.ini` | `ShippingSettings` | `RepositoryDirectories` | `kernel` | `kernel/classes/shippinghandlers` |
+| `shop.ini` | `VATSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `shop.ini` | `VATSettings` | `RepositoryDirectories` | `kernel` | `kernel/classes/vathandlers` |
+| `shopaccount.ini` | `HandlerSettings` | `ExtensionRepositories` | `kernel` | empty |
+| `site.ini` | `DesignSettings` | `DesignExtensions` | `expsite_app` | `expsite_app` |
+| `site.ini` | `DesignSettings` | `DesignLocationCache` | `kernel` | `disabled` |
+| `site.ini` | `DesignSettings` | `DesignLocationCache` | `override` | `enabled` |
+| `site.ini` | `ExtensionSettings` | `ActiveAccessExtensions` | `kernel` | empty |
+| `site.ini` | `ExtensionSettings` | `ActiveExtensions` | `expsite_app` | `expsite_app` |
+| `site.ini` | `ExtensionSettings` | `ActiveExtensions` | `kernel` | `xrowmetadata` |
+| `site.ini` | `ExtensionSettings` | `ActiveExtensions` | `override` | `ezjscore`, `ezoe`, `ezformtoken`, `xrowmetadata`, `expui`, `expservices`, `expqueue`, `ezoracle`, `exp_oe_tiptap`, `expwt`, `ezstarrating`, `ezgmaplocation`, `ezautosave`, `ezodf`, `ezie`, `ezprestapi`, `ezpaypal`, `owsimpleoperator`, `swark`, `bcgooglesitemaps`, `bcwebsitestatistics`, `bccie`, `xrowextract`, `enhancedezbinaryfile`, `enhancedselection2`, `birthday`, `ezwebin`, `ezmultiupload`, `syndication`, `ezupdate`, `git_manager`, `eztags`, `ngclasslist`, `explayouts`, `explayouts_core`, `explayouts_api`, `explayouts_standard`, `explayouts_site_api`, `explayouts_relation_list_query`, `explayouts_tags_query`, `explayouts_content_browser_core`, `explayouts_content_browser`, `explayouts_content_browser_ui`, `explayouts_ui`, `explayouts_ui_api`, `expquery_translator`, `expsite_core`, `expsite_api`, `expsite_app`, `exp_enhanced_link`, `exp_request_shield`, `exp_app_store`, `tron`, `exponential_editor_assets`, `exp_code`, `exp_proxy_purge`, `expchangeclass`, `ezownerchange`, `cjw_newsletter`, `recaptcha`, `hcaptcha`, `sevenx_authentication_2fa`, `powercontent`, `sevenx_dse`, `sevenx_themes_media`, `sevenx_themes_simple`, `ezurlmultisite`, `expimageeditor` |
+| `site.ini` | `ExtensionSettings` | `AdditionalExtensionDirectories` | `kernel` | empty |
+| `site.ini` | `ExtensionSettings` | `ExtensionDirectory` | `kernel` | `extension` |
+| `site.ini` | `RSSSettings` | `ActiveExtensions` | `kernel` | empty |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `bccie` | `bccie` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `bcwebsitestatistics` | `bcwebsitestatistics` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `birthday` | `birthday` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `cjw_newsletter` | `cjw_newsletter` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `enhancedezbinaryfile` | `enhancedezbinaryfile` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `enhancedselection2` | `enhancedselection2` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `exp_enhanced_link` | `exp_enhanced_link` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `exp_matrix` | `exp_matrix` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `exp_oe_tiptap` | `exp_oe_tiptap` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `exp_request_shield` | `exp_request_shield` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `expai` | `expai` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `expchangeclass` | `expchangeclass` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `expimageeditor` | `expimageeditor` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `explayouts_content_browser_ui` | `explayouts_content_browser_ui` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `explayouts_ui_api` | `explayouts_ui_api` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `explayouts_ui` | `explayouts_ui` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `explayouts` | `explayouts` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `expqueue` | `expqueue` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `expui` | `expui` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `expworkflow` | `expworkflow` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `expwt` | `expwt` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezautosave` | `ezautosave` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezdemo` | `ezdemo` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezfind` | `ezfind` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezflow` | `ezflow` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezgmaplocation` | `ezgmaplocation` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezie` | `ezie` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezjscore` | `ezjscore` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezmbpaex` | `ezmbpaex` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezmultiupload` | `ezmultiupload` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezodf` | `ezodf` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezoe` | `ezoe` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezownerchange` | `ezownerchange` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezstarrating` | `ezstarrating` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `eztags` | `eztags` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezupdate` | `ezupdate` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ezwebin` | `ezwebin` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `git_manager` | `git_manager` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `hcaptcha` | `hcaptcha` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `kernel` | empty |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `ngclasslist` | `ngclasslist` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `powercontent` | `powercontent` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `recaptcha` | `recaptcha` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `sevenx_authentication_2fa` | `sevenx_authentication_2fa` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `sevenx_dse` | `sevenx_dse` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `sevenx_themes_simple` | `sevenx_themes_simple` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `sqliimport` | `sqliimport` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `syndication` | `syndication` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `tron` | `tron` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `xrowextract` | `xrowextract` |
+| `site.ini` | `RegionalSettings` | `TranslationExtensions` | `xrowmetadata` | `xrowmetadata` |
+| `site.ini` | `SearchSettings` | `ExtensionDirectories` | `ezfind` | `ezfind` |
+| `site.ini` | `SearchSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `site.ini` | `TemplateSettings` | `AutoloadPathList` | `bcwebsitestatistics` | `extension/bcwebsitestatistics/autoloads/` |
+| `site.ini` | `TemplateSettings` | `AutoloadPathList` | `kernel` | `lib/eztemplate/classes/`, `kernel/common/`, `lib/ezpdf/classes/`, `lib/smarty/classes/`, `lib/twig/classes/`, `kernel/private/eztemplate/` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `cjw_newsletter` | `cjw_newsletter` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `enhancedezbinaryfile` | `enhancedezbinaryfile` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `exp_matrix` | `exp_matrix` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `expai` | `expai` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `explayouts_ui` | `explayouts_ui` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `explayouts` | `explayouts` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `expui` | `expui` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `expwt` | `expwt` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezdemo` | `ezdemo` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezfind` | `ezfind` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezflow` | `ezflow` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezjscore` | `ezjscore` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezoe` | `ezoe` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezstarrating` | `ezstarrating` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `eztags` | `eztags` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezurlmultisite` | `ezurlmultisite` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `ezwebin` | `ezwebin` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `hcaptcha` | `hcaptcha` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `kernel` | empty |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `owsimpleoperator` | `owsimpleoperator` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `powercontent` | `powercontent` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `recaptcha` | `recaptcha` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `sevenx_themes_media` | `sevenx_themes_media` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `swark` | `swark` |
+| `site.ini` | `TemplateSettings` | `ExtensionAutoloadPath` | `xrowmetadata` | `xrowmetadata` |
+| `site.ini` | `TemplateSettings` | `ExtensionRepositories` | `bcwebsitestatistics` | `bcwebsitestatistics` |
+| `site.ini` | `UserSettings` | `ExtensionDirectory` | `ezmbpaex` | `ezmbpaex` |
+| `site.ini` | `UserSettings` | `ExtensionDirectory` | `kernel` | empty |
+| `site.ini` | `UserSettings` | `ExtensionDirectory` | `sevenx_authentication_2fa` | `sevenx_authentication_2fa` |
+| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `bcwebsitestatistics` | `bcwebsitestatistics` |
+| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `exp_matrix` | `exp_matrix` |
+| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `expai` | `expai` |
+| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `expworkflow` | `expworkflow` |
+| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `ezflow` | `ezflow` |
+| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `kernel` | empty |
+| `workflow.ini` | `EventSettings` | `ExtensionDirectories` | `swark` | `swark` |
+| `workflow.ini` | `EventSettings` | `RepositoryDirectories` | `bcwebsitestatistics` | `extension/bcwebsitestatistics/workflowtypes` |
+| `workflow.ini` | `EventSettings` | `RepositoryDirectories` | `kernel` | `kernel/classes/workflowtypes` |
+
+<!-- generated: exp:rad:survey repositories (end) -->
 
 ## Interfaces and abstract classes
 
@@ -817,49 +2248,163 @@ What the kernel declares for somebody else to implement, heaviest first. The one
 with many methods and one implementation are the deep water: replacing them means
 answering for everything the one that ships already answers for.
 
+<!-- generated: exp:rad:survey contracts (start) -->
+
 | Contract | Kind | Methods | Implemented by |
 | --- | --- | --- | --- |
-| `eZClusterFileHandlerInterface` | interface | 44 | `eZFSFileHandler` |
-| `expExtensionWizard` | abstract class | 28 | `expDesignExtensionWizard`, `expModuleExtensionWizard`, `expWorkflowEventWizard`, `expHandlerWizard`, `expDatatypeWizard`, `expTemplateExtensionWizard` |
-| `ezpSessionHandler` | abstract class | 16 | `ezpSessionHandlerDB`, `ezpSessionHandlerPHP`, `ezpSessionHandlerSymfony` |
+| `eZClusterFileHandlerInterface` | interface | 44 | `eZFSFileHandler`, `expDispatchClusterFileHandler` |
+| `expExtensionWizard` | abstract class | 33 | `expContentExtensionWizard`, `expDatatypeWizard`, `expDesignExtensionWizard`, `expHandlerWizard`, `expKernelOverrideWizard`, `expModuleExtensionWizard`, `expModuleTableWizard`, `expModuleWizard`, `expSettingsExtensionWizard`, `expTemplateExtensionWizard`, `expWorkflowEventWizard` |
+| `expSubitemsColumn` | abstract class | 32 | `expSubitemsAttributeColumn`, `expSubitemsBuiltinColumn`, `expSubitemsCallableColumn`, `expSubitemsReadingTimeColumn`, `expSubitemsTemplateColumn` |
+| `expGraphDocumentStore` | abstract class | 27 | `expArangoDBStore`, `expSurrealDBStore` |
+| `expDFSFileHandlerDBBackendInterface` | interface | 26 | `eZDFSFileHandlerMySQLiBackend`, `expDFSFileHandlerMongoDBBackend`, `expDFSFileHandlerOracleBackend`, `expDFSFileHandlerPostgresqlBackend`, `expDFSFileHandlerSQLServerBackend`, `expDFSFileHandlerSQLiteBackend` |
+| `expMigrationPhp` | abstract class | 24 | *nothing yet* |
+| `ExpurlBase` | abstract class | 22 | `Expurlbatches`, `Expurlexport`, `Expurlfrom404`, `Expurlfromsitemap`, `Expurlimport`, `Expurlsuggest`, `Expurltest`, `Expurlundo` |
+| `ExpuserBase` | abstract class | 21 | `Expuser2fa`, `Expuserapprove`, `Expuseraudit`, `Expuserbulk`, `Expuserchecklogin`, `Expusercreate`, `Expuserdelete`, `Expuserdisable`, `Expuseredit`, `Expuserenable`, `Expuserexport`, `Expusergroups`, `Expuserhygiene`, `Expuserimport`, `Expuserlist`, `Expuserpending`, `Expuserpurgeleftovers`, `Expuserrequirepasswordchange`, `Expuserresendactivation`, `Expuserresetpassword`, `Expuserroles`, `Expusersessions`, `Expusershow`, `Expuserunlock`, `Expuserwhoami` |
+| `ExpmigrationBase` | abstract class | 20 | `Expmigrationcaption`, `Expmigrationcheck`, `Expmigrationconvert`, `Expmigrationdeploy`, `Expmigrationdryrun`, `Expmigrationgenerate`, `Expmigrationheal`, `Expmigrationmigrate`, `Expmigrationpush`, `Expmigrationreposplit`, `Expmigrationresume`, `Expmigrationrollback`, `Expmigrationstatus` |
+| `ExpstaticBase` | abstract class | 20 | `Expstaticbuild`, `Expstaticdiff`, `Expstaticdns`, `Expstaticgithub`, `Expstatickeys`, `Expstaticpublish`, `Expstaticpush`, `Expstaticrollback`, `Expstaticserve`, `Expstaticstatus`, `Expstatictargets` |
+| `expContentJobBatchType` | abstract class | 19 | `expContentJobAddLocation`, `expContentJobHideSubtree`, `expContentJobMoveSubtree`, `expContentJobRemoveLocation`, `expContentJobSectionSubtree`, `expContentJobStateSubtree` |
+| `expMigrationStepContentBase` | abstract class | 19 | `expMigrationStepContentVersion`, `expMigrationStepFile` |
+| `expSubitemsFieldColumn` | abstract class | 18 | `expSubitemsDateColumn`, `expSubitemsMediaColumn`, `expSubitemsNodeColumn`, `expSubitemsObjectColumn`, `expSubitemsPermissionColumn`, `expSubitemsRelationColumn`, `expSubitemsSEOColumn`, `expSubitemsURLColumn`, `expSubitemsUserColumn`, `expSubitemsVersionColumn` |
+| `expHANATransport` | abstract class | 17 | `expHANAODBCTransport` |
+| `expRequestPatternRuleSet` | abstract class | 17 | `expRequestRuleSetInjection`, `expRequestRuleSetProbes`, `expRequestRuleSetScanner`, `expRequestRuleSetTraversal` |
+| `ezpClusterGateway` | abstract class | 17 | `expDfsMongoDBClusterGateway`, `expDfsOracleClusterGateway`, `expDfsPostgresqlClusterGateway`, `expDfsSQLServerClusterGateway`, `expDfsSQLiteClusterGateway`, `ezpDbOracleClusterGateway`, `ezpDfsMySQLiClusterGateway`, `ezpDfsOracleClusterGateway` |
+| `ezpSessionHandler` | abstract class | 17 | `ezpSessionHandlerDB`, `ezpSessionHandlerPHP`, `ezpSessionHandlerSymfony` |
+| `expDb2Transport` | abstract class | 16 | `expDb2IbmDb2Transport`, `expDb2PDOTransport` |
+| `expFirebirdTransport` | abstract class | 16 | `expFirebirdPDOTransport` |
+| `expUpgradeSchemaStep` | abstract class | 16 | `expUpgradeStepBookmarkFolders`, `expUpgradeStepBookmarkViewColumns`, `expUpgradeStepContentLockTable`, `expUpgradeStepContentObjectModifiedIndex`, `expUpgradeStepDataTableTables`, `expUpgradeStepEncryptionTables`, `expUpgradeStepExtraLanguageTables`, `expUpgradeStepHelpContentTables`, `expUpgradeStepKernelTables`, `expUpgradeStepMailPreferenceTables`, `expUpgradeStepMigrationDeployTables`, `expUpgradeStepMigrationRecordingTables`, `expUpgradeStepMigrationTables`, `expUpgradeStepOAuthOpenIDConnect`, `expUpgradeStepOAuthPkceColumns`, `expUpgradeStepOAuthPublicClients`, `expUpgradeStepOrderSiteaccessColumn`, `expUpgradeStepPdfExportFooter`, `expUpgradeStepRssOpmlPodcast`, `expUpgradeStepStaticPublishTables`, `expUpgradeStepTrashColumns`, `expUpgradeStepUrlMapTables`, `expUpgradeStepUserNotificationTables`, `expUpgradeStepUserSessionTable`, `expUpgradeStepWebhookEndpointTable` |
+| `UpgradeBase` | abstract class | 15 | `Upgrade`, `Upgradebackup`, `Upgradecaptions`, `Upgradecode`, `Upgradedatabase`, `Upgradefinish`, `Upgradelibraries`, `Upgraderollback`, `Upgradescripts`, `Upgradestatus`, `Upgradesteps`, `Upgradeverify` |
+| `expMigrationStepLayoutBase` | abstract class | 15 | *nothing yet* |
+| `expSysCardBaseProvider` | abstract class | 15 | `expSysCardAboutProvider`, `expSysCardCacheProvider`, `expSysCardComposerProvider`, `expSysCardCronProvider`, `expSysCardDatabaseProvider`, `expSysCardExponentialProvider`, `expSysCardExtensionsProvider`, `expSysCardHelpProvider`, `expSysCardHostProvider`, `expSysCardPhpProvider`, `expSysCardQueueProvider`, `expSysCardSettingsProvider`, `expSysCardSiteAccessProvider`, `expSysCardSiteProvider`, `expSysCardVelocityProvider`, `expSysCardWebServerProvider` |
+| `Command` | abstract class | 14 | `Accesscheck`, `Addanonymouspublicpolicies`, `Adddefaultstates`, `Addeditorpolicies`, `Addexphelpreadpolicy`, `Addmembermanagement`, `Addoauthauthorizepolicy`, `Addpolicies`, `Adduserapproval`, `Archive`, `Audit`, `Autoloadoverrides`, `BackupCreate`, `BackupDelete`, `BackupInfo`, `BackupList`, `Benchmark`, `Cache`, `Changeclass`, `Changelog`, `Changelog2xmltext`, `Checkclasses`, `Checkdbfiles`, `ClassLanguages`, `Cleanuppolicies`, `Cleanuprss`, `Cleanupversions`, `Clusterize`, `Clusterpurge`, `Collaborationsampledata`, `Configphp`, `Contentcheck`, `Convertezenumtoezselection`, `Convertezkeyword`, `Convertprice2multiprice`, `Createoutput`, `Csv`, `Dbschema`, `Deliverability`, `Destination`, `Dfscleanup`, `Expaccessimport`, `Expapicontract`, `Expapicontractcheck`, `Expapiezjscoreinventory`, `Expapiopenapiexport`, `Expapioperationsexport`, `Expbackfillordersiteaccess`, `Expbuild`, `Expcassandraimport`, `Expclusterdisable`, `Expclusterenable`, `Expclusters3check`, `Expclusters3migrate`, `Expcontentjob`, `Expcouchbaseimport`, `Expcustomtagexport`, `Expcustomtagparity`, `Expcustomtagscan`, `Expcustomtagstrings`, `Expencryption`, `Expgraphqlbench`, `Expgraphqldisable`, `Expgraphqlenable`, `Expgraphqlkeys`, `Expgraphqlpersist`, `Expgraphqlpublickey`, `Expgraphqlquery`, `Expgraphqlschema`, `Expgraphqlschemaexport`, `Expgraphqlstarter`, `Expgraphqlstatus`, `Expgraphqlwebhooks`, `Exphelp`, `Exphelpcontent`, `Exphelpexamples`, `Expi18ndraft`, `Expimagealias`, `Expimagealiasdrain`, `Explanguageextra`, `Explanguagepurgeleftovers`, `Explogs`, `Exploremipsumfill`, `Explovestack`, `Expoauthclient`, `Expoauthkeys`, `Export`, `Expradsurvey`, `Expreadonlycheck`, `Exptemplatecheck`, `Exptemplateconvert`, `Exptemplateconvertdiff`, `Exptemplateconvertstpltotpl`, `Exptemplateconvertstpltotwig`, `Exptemplateconverttpltostpl`, `Exptemplateconverttpltotwig`, `Exptemplateconverttwigtostpl`, `Exptemplateconverttwigtotpl`, `Exptemplateengines`, `Exptroncatalogueexport`, `Expviewcountcollect`, `Expviewcountupdate`, `Expwtmigratefromezwt`, `Ezapplytemplate`, `Ezasynchronouspublisher`, `Ezcache`, `Ezcheckphptag`, `Ezchecktranslation`, `Ezcontentcache`, `Ezconvert2isbn13`, `Ezconvertdbcharset`, `Ezconvertmysqltabletype`, `Ezcreatedeactivatedusergroup`, `Ezcsvexport`, `Ezcsvimport`, `Ezexec`, `Ezflowupgrade`, `Ezgeneratetranslationcache`, `Ezimportdbafile`, `Ezpgenerateautoloads`, `Ezpm`, `Ezpublishingbenchmark`, `Ezrequestrules`, `Ezrestcall`, `Ezsessiongc`, `Ezsqldiff`, `Ezsqldumpisbndata`, `Ezsqldumpschema`, `Ezsqlinsertschema`, `Ezsubtreecopy`, `Ezsubtreeremove`, `Eztc`, `Eztemplatecheck`, `Ezupdate`, `Ezwebincommon`, `Ezwebininstall`, `Ezwebinupgrade`, `Flatten`, `Frankenphp`, `History`, `I18n`, `Import`, `ImportEznewsletter`, `Ini`, `Iniloader`, `Install`, `Installcrontab`, `Job`, `Kickstarter`, `Layouts`, `LayoutsSiteSpec`, `Mailbounces`, `Mailbox`, `Mailconsent`, `Mailgate`, `Mailpreferences`, `Mailstatus`, `Mailsuppression`, `Maintenance`, `Makestaticcache`, `MigrateToDatabase`, `Notificationevents`, `Notificationrun`, `Notificationstatus`, `Notificationsubscriptions`, `Package`, `Phar`, `Preload`, `Preloadjob`, `PublishContent`, `Purge`, `Queue`, `Remote`, `Repair`, `Requirements`, `Resetuserpassword`, `Runcronjobs`, `Schedule`, `Services`, `Setupfiles`, `Solr`, `Statistics`, `Status`, `Submodule`, `Syscard`, `Systeminfo`, `TranslatableFields`, `Trashpurge`, `Updatecomponentblockidentifiers`, `Updateenhancedselection`, `Updateisbn13`, `Updatelinklocationreferences`, `Updateniceurls`, `Updatesearchindex`, `Upgrade`, `UpgradePolicyDumpToBackup`, `Userlogincheck`, `Usernotificationsubscriptions`, `Userpasswordchangerequired`, `Velocity`, `VelocityWarmup`, `VerifyAliases`, `Warm`, `Webserver`, `WorkingCopy`, `expRequestShieldBrowsersCommand` |
+| `expCypherStore` | abstract class | 14 | `expNeo4jStore`, `expNeptuneStore` |
+| `expKeyValueReader` | abstract class | 14 | `expRavenDBReader`, `expRedisReader`, `expRethinkDBReader`, `expRiakReader` |
+| `expUISwitchProvider` | abstract class | 14 | `expUISwitchDesignProvider`, `expUISwitchLanguageProvider` |
+| `expCloudNoSQLReader` | abstract class | 13 | `expCosmosDBReader`, `expDatastoreReader`, `expDynamoDBReader`, `expFirestoreReader` |
+| `expSQLServerTransport` | abstract class | 13 | `expSQLServerPDOTransport`, `expSQLServerSqlsrvTransport` |
 | `eZDFSFileHandlerDFSBackendInterface` | interface | 12 | `eZDFSFileHandlerDFSBackend` |
+| `expMigration` | interface | 12 | `expMigrationUpgradeStep`, `expMigrationYaml` |
+| `ezpRestMvcController` | abstract class | 12 | `expContentApiRestController`, `expGraphQLRestController`, `expHelpRestController`, `expMigrationRestController`, `expwtRestController`, `ezp7xRestContentController` |
+| `expCassandraTransport` | abstract class | 11 | `expCassandraPHPTransport` |
+| `expEncryptionDriver` | interface | 11 | `expEncryptionOpenPGPDriver`, `expEncryptionSSHDriver`, `expEncryptionSodiumDriver`, `expEncryptionX509Driver` |
+| `expUrlMapEnvironment` | interface | 11 | `expUrlMapKernelEnvironment` |
+| `Expclusterbase` | abstract class | 10 | `Expclustercache`, `Expclusterdeploy`, `Expclusterhosts`, `Expclusterrun`, `Expclusterstatus`, `Exphostrun` |
+| `expAuditSourceBase` | abstract class | 10 | `expAiAuditSource` |
+| `expIniActionBase` | abstract class | 10 | `expIniActionActions`, `expIniActionAdd`, `expIniActionClear`, `expIniActionCopy`, `expIniActionGet`, `expIniActionList`, `expIniActionMove`, `expIniActionMoveAll`, `expIniActionRem`, `expIniActionScopes`, `expIniActionSet`, `expIniActionToggle`, `expIniActionWhere` |
+| `expMigrationRecordingSource` | interface | 10 | `expMigrationRecordingResolver` |
+| `expUpgradeStep` | interface | 10 | *nothing yet* |
 | `ezpAutoloadOutput` | interface | 10 | `ezpAutoloadCliOutput` |
-| `ezpRestMvcController` | abstract class | 10 | `ezp7xRestContentController`, `ezpRestContentController` |
+| `Runnable` | abstract class | 9 | *nothing yet* |
 | `eZClusterEventListener` | interface | 9 | *nothing yet* |
-| `ezpClusterGateway` | abstract class | 8 | `ezpDfsMySQLiClusterGateway`, `ezpDfsPostgresqlClusterGateway` |
+| `expAccessReader` | abstract class | 9 | `expAccessMdbToolsReader`, `expAccessODBCReader`, `expCassandraReader`, `expCouchDBReader`, `expCouchbaseReader`, `expGraphReader`, `expODBCPlatformReader` |
+| `expAuditSource` | interface | 9 | *nothing yet* |
+| `expLogManagerInterface` | interface | 9 | `expLogManager`, `expLogManagerFallback` |
+| `expMigrationStepStructureBase` | abstract class | 9 | *nothing yet* |
+| `expUISwitchProviderInterface` | interface | 9 | *nothing yet* |
+| `expAuditFormatBase` | abstract class | 8 | `expAuditBzip2Format`, `expAuditGzipFormat`, `expAuditXzFormat`, `expAuditZipFormat`, `expAuditZstdFormat` |
+| `expContentJobType` | interface | 8 | `expChangeClassJob`, `expContentJobAuditExport`, `expContentJobContentExport`, `expContentJobContentImport`, `expContentJobCopySubtree`, `expContentJobHelpManuals`, `expContentJobModeration`, `expContentJobPackageInstall`, `expContentJobPdfExport`, `expContentJobRemoveSubtree`, `expContentJobTransfer` |
+| `expGraphDB` | abstract class | 8 | `expArangoDBDB`, `expNeo4jDB`, `expNeptuneDB`, `expSurrealDBDB` |
+| `expUpgradeScriptStep` | abstract class | 8 | `expUpgradeStepAnonymousPublicPolicies`, `expUpgradeStepBookmarkViewFill`, `expUpgradeStepEditorPolicies`, `expUpgradeStepHelpClassMetaData`, `expUpgradeStepHelpReadPolicy`, `expUpgradeStepMemberEzjscoreCall`, `expUpgradeStepMemberManagement`, `expUpgradeStepMissingUserSettings`, `expUpgradeStepOAuthAuthorizePolicy`, `expUpgradeStepOrderSiteaccessBackfill`, `expUpgradeStepReviewHold`, `expUpgradeStepTrashRecordsToColumns`, `expUpgradeStepUserApproval`, `expUpgradeStepWebsiteSidebar` |
 | `ezpRestCacheStorageCluster` | abstract class | 8 | `ezpRestCacheStorageClusterObject` |
-| `ezpSearchEngine` | interface | 8 | `eZSearchEngine` |
+| `ezpSearchEngine` | interface | 8 | `eZSearchEngine`, `eZSolr` |
+| `Page` | abstract class | 7 | `Admin`, `Build`, `Catalog`, `Confirm`, `Dashboard`, `Export`, `Form`, `History`, `Keys`, `Log`, `Manage`, `Presets`, `Preview`, `Request`, `Serve`, `Settings`, `Stream`, `Tag`, `Target`, `Unsubscribe`, `Usage` |
+| `expAuditSinkBase` | abstract class | 7 | `expAuditMailSink`, `expAuditSyslogSink`, `expAuditUserAuditSink`, `expAuditWebhookSink` |
+| `expUserNotificationType` | interface | 7 | *nothing yet* |
 | `ezpRestPrefixFilterInterface` | abstract class | 7 | `ezpRestDefaultRegexpPrefixFilter` |
-| `ezpKernelHandler` | interface | 6 | `ezpKernelTreeMenu`, `ezpKernelRest` |
+| `Expgraphimportbase` | abstract class | 6 | `Exparangodbimport`, `Expneo4jimport`, `Expneptuneimport`, `Expsurrealdbimport` |
+| `expApiOperationProvider` | interface | 6 | `eZTagsApiOperations`, `expAiApiOperations`, `expApiAccessOperations`, `expApiAnalyticsOperations`, `expApiAuditOperations`, `expApiBookmarkOperations`, `expApiCacheOperations`, `expApiCommerceOperations`, `expApiCommunityOperations`, `expApiContentClassOperations`, `expApiCoreOperations`, `expApiEventOperations`, `expApiExportOperations`, `expApiEzjscoreBridge`, `expApiFeedOperations`, `expApiFormOperations`, `expApiHealthOperations`, `expApiI18nOperations`, `expApiLinkOperations`, `expApiMailPreferenceOperations`, `expApiMediaOperations`, `expApiMigrationOperations`, `expApiNavigationOperations`, `expApiObjectOperations`, `expApiRoleOperations`, `expApiSeoOperations`, `expApiSiteOperations`, `expApiTronOperations`, `expApiUrlAliasOperations`, `expApiUserOperations`, `expApiViewOperations`, `expApiWebhookOperations`, `expApiWorkflowOperations`, `expAppStoreApiOperations`, `expQueueApiOperations`, `expRequestShieldApiOperations`, `ezsrApiOperations`, `xrowMetaDataApiOperations` |
+| `expAuditAlertRuleBase` | abstract class | 6 | `expAuditMatchRule`, `expAuditScheduleRule`, `expAuditThresholdRule` |
+| `expGraphQLSchemaExtension` | interface | 6 | `CjwNewsletterGraphQLEventKindsBase`, `expGraphQLAccountFormsExtension`, `expGraphQLTagsExtension`, `expMigrationGraphQLExtension` |
+| `expMigrationStepType` | interface | 6 | *nothing yet* |
+| `expSysCardProvider` | interface | 6 | *nothing yet* |
+| `expUpgradeBaseStep` | abstract class | 6 | `expCodeUpgradeStepDraftTable`, `expLayoutsCoreUpgradeStepSpecHistoryTable`, `expLayoutsUpgradeStepSchema`, `expReactUpgradeStepSsrBundle`, `expUpgradeStepActiveExtensionTables`, `expUpgradeStepCodeUpdate`, `expUpgradeStepLibrariesInstall`, `expUpgradeStepLibrariesUpdate`, `expUpgradeStepMongoDBCorrections`, `expUpgradeStepOrderStatuses`, `expUpgradeStepPasswordHashWidth`, `expUpgradeStepRecordTable`, `expUpgradeStepSiteVersion`, `expUpgradeStepSqliteCompositeKeys`, `expUpgradeStepUserLoginUniqueIndex` |
+| `ezpKernelHandler` | interface | 6 | `ezpKernelRest`, `ezpKernelTreeMenu` |
 | `ezpStaticCache` | interface | 6 | `eZStaticCache` |
+| `expAuditFormatHandler` | interface | 5 | *nothing yet* |
+| `expBookmarkType` | abstract class | 5 | `expBookmarkTypeSearch`, `expBookmarkTypeSystemPage` |
+| `expCronLock` | interface | 5 | `expCronLockDB` |
+| `expCustomTagAttributeType` | interface | 5 | *nothing yet* |
+| `expDebugBarPanelInterface` | interface | 5 | `expLayoutsDebugBarPanel` |
+| `expExpiryStorage` | interface | 5 | *nothing yet* |
+| `expUpgradeFinishStep` | abstract class | 5 | `expUpgradeStepFinishDeploy`, `expUpgradeStepFinishSmoke` |
 | `ezpLanguageSwitcherCapable` | interface | 5 | `ezpLanguageSwitcher` |
+| `ExpmigrationrecordBase` | abstract class | 4 | `Expmigrationrecorddiscard`, `Expmigrationrecordlist`, `Expmigrationrecordshow`, `Expmigrationrecordstart`, `Expmigrationrecordstatus`, `Expmigrationrecordstop` |
+| `expEncryptionKmsProvider` | interface | 4 | `expEncryptionKmsCommandProvider` |
+| `expIniAction` | interface | 4 | *nothing yet* |
+| `expMigrationStepTypeBase` | abstract class | 4 | `expChangeClassMigrationStep`, `expMigrationStepCommand`, `expMigrationStepData`, `expMigrationStepGraphql`, `expMigrationStepHttp`, `expMigrationStepMail`, `expMigrationStepSettings`, `expMigrationStepSql` |
+| `expUrlMapReader` | abstract class | 4 | `expUrlMapApacheReader`, `expUrlMapCsvReader`, `expUrlMapJsonReader`, `expUrlMapNginxReader`, `expUrlMapOdsReader`, `expUrlMapXlsxReader` |
+| `expUrlMapWriter` | abstract class | 4 | `expUrlMapApacheWriter`, `expUrlMapCsvWriter`, `expUrlMapJsonWriter`, `expUrlMapNginxWriter`, `expUrlMapSpreadsheetWriter` |
 | `ezpMobileDeviceDetectFilterInterface` | interface | 4 | `ezpMobileDeviceRegexpFilter` |
 | `ezpRestAuthenticationStyleInterface` | interface | 4 | `ezpRestBasicAuthStyle`, `ezpRestNoAuthStyle`, `ezpRestOauthAuthenticationStyle` |
+| `ModuleView` | abstract class | 3 | `AbTest`, `About`, `Action`, `Activate`, `Add`, `Addsynonym`, `Addtonotification`, `Adminneo`, `Advancedsearch`, `AiAssist`, `Alerts`, `Aliases`, `Aliasesfeed`, `App`, `Approval`, `Archive`, `Archivelist`, `Archiveorder`, `Archives`, `ArticlePool`, `ArticlePoolEdit`, `ArticlePoolList`, `Asset`, `Assign`, `Audience`, `Audit`, `Backup`, `Basket`, `BlacklistItemAdd`, `BlacklistItemList`, `BlacklistItemRemove`, `BlockEdit`, `Blocks`, `Bookmark`, `Brokenrelations`, `Browse`, `BrowseFile`, `Browser`, `Bulk`, `Cache`, `Cachetoolbar`, `Call`, `Charts`, `CheckChanges`, `Checkout`, `Classlist`, `Code`, `Codeapi`, `Codepreviewrender`, `Codereauth`, `Collectedinfo`, `Collectinformation`, `Collectionlist`, `CommitDetails`, `Compare`, `Components`, `Configure`, `Confirmorder`, `Conflicts`, `Connection`, `Connections`, `Console`, `Contentextension`, `Contents`, `Context`, `Copy`, `Copyright`, `Copysubtree`, `Create`, `Cronjobs`, `Cronjobsstream`, `Csv`, `Currencylist`, `Customerlist`, `Customerorderview`, `Dashboard`, `Datatype`, `Deactivate`, `Delete`, `Deletesynonym`, `Deletetags`, `Deploy`, `Deployment`, `Designextension`, `Destinations`, `Dialog`, `Discountgroup`, `Discountgroupedit`, `Discountgroupmembershipview`, `Discountruleedit`, `Doexport`, `Download`, `Draft`, `Dryrun`, `Dump`, `Edit`, `EditExport`, `EditImport`, `Editcurrency`, `Editor`, `Editsynonym`, `Editvatrule`, `EmbedView`, `Event`, `Export`, `Extensions`, `Ezsetup`, `Feed`, `Feedback`, `FilterBrightness`, `FilterBw`, `FilterContrast`, `FilterSepia`, `Fixfiles`, `Forgotpassword`, `Fund`, `Group`, `GroupEdit`, `Groupedit`, `Grouplist`, `Groups`, `Handlerextension`, `Hello`, `Hide`, `History`, `Hostpreview`, `Hygiene`, `Id`, `Image`, `Import`, `ImportList`, `ImportMapping`, `ImportView`, `Index`, `Info`, `Install`, `Installed`, `InterestEdit`, `InterestList`, `Isalive`, `Item`, `Job`, `JobDownload`, `JobStatus`, `Jobs`, `Kerneloverride`, `Keyword`, `Languages`, `Layout`, `LayoutCreate`, `LayoutEdit`, `LayoutHistory`, `LayoutList`, `Layouts`, `ListObjects`, `ListView`, `Load`, `Log`, `Login`, `Logout`, `Logs`, `Logsaction`, `Logsdigest`, `Logsfeed`, `Logshealth`, `Logsmanage`, `MailboxEdit`, `MailboxItemList`, `MailboxItemView`, `MailboxList`, `MailinAddressEdit`, `MailinAddressList`, `Maintenance`, `Makesynonym`, `Manual`, `MapAttributes`, `Megamenu`, `Menuconfig`, `Merge`, `MigrationLog`, `Moduleextension`, `Moduletable`, `Modulewizard`, `Move`, `Movetags`, `Multiedit`, `Myorders`, `Navigation`, `Newcontent`, `NoSaveAndQuit`, `NotifyUrl`, `O`, `Orderlist`, `Orderreceipt`, `Orderreciept`, `Orderstatistics`, `Orderview`, `Overview`, `Package`, `Packages`, `Password`, `Pdf`, `Pendinglist`, `Playground`, `Policyedit`, `Preferences`, `Preferredcurrency`, `Preload`, `Preloadjob`, `Preloadstream`, `Prepare`, `Preview`, `PreviewArchive`, `PreviewAs`, `Process`, `Processlist`, `Productcategories`, `Productsoverview`, `Query`, `Queued`, `R`, `Rad`, `Radsurvey`, `Recent`, `Recording`, `Register`, `Registration`, `Relations`, `Remote`, `Remotes`, `Removeassignment`, `Removeclass`, `Removeeditversion`, `Removegroup`, `Removenode`, `Removeobject`, `Removeorder`, `Report`, `Restore`, `Result`, `Reverserelatedlist`, `Robots`, `Rollback`, `Rows`, `RuleEdit`, `RuleList`, `Rules`, `Run`, `Runfilter`, `Save`, `SaveAndQuit`, `ScheduleEdit`, `ScheduleList`, `Schedules`, `Schema`, `Scope`, `Search`, `SecretList`, `Security`, `SegmentEdit`, `SegmentList`, `SelectClass`, `Send`, `SendAbort`, `SendUnknown`, `SeriesEdit`, `Servers`, `Service`, `Session`, `Sessionreport`, `Sessions`, `Set`, `Setpreferredcurrency`, `Setstatus`, `Setting`, `Settings`, `Settingsextension`, `Settingstoolbar`, `Setup`, `Setupmenu`, `Setusercountry`, `SharedLayoutsList`, `Sharedpreview`, `Shop`, `SiteSuggest`, `Sitedata`, `Sitemap`, `SkinPreview`, `SmsConfirm`, `SmsInbound`, `SmsSend`, `SpellcheckRpc`, `State`, `Staticcachestream`, `StatisticsExport`, `Stats`, `Status`, `Storage`, `Storageaction`, `Stream`, `Subitemsexport`, `Submit`, `Subscribe`, `SubscribeInfomail`, `SubscriberExport`, `SubscriptionList`, `SubscriptionListCsvexport`, `SubscriptionListCsvimport`, `SubscriptionView`, `SubtreeClasses`, `Success`, `Suggest`, `SuppressionImport`, `Sync`, `Syncs`, `Systemupgrade`, `Table`, `Tags`, `Telemetry`, `TemplateEditor`, `Templatecreate`, `Templateedit`, `Templatelist`, `Templateoperator`, `Templateview`, `Test`, `TestGroupEdit`, `TestGroupList`, `Throttle`, `Tipafriend`, `Token`, `ToolCrop`, `ToolFlipHor`, `ToolFlipVer`, `ToolPixelate`, `ToolRotation`, `ToolWatermark`, `Toolbar`, `Toolbarlist`, `Topic`, `TransferExport`, `TransferImport`, `Translation`, `Translations`, `Trash`, `Treemenu`, `Trigger`, `Unactivated`, `Unarchiveorder`, `Uninstall`, `Unreferenced`, `Unsubscribe`, `Updatebasket`, `Upload`, `UploadChunk`, `UrlExport`, `UrlImport`, `UrlImportHistory`, `UrlRedirects`, `Urlalias`, `UrlaliasGlobal`, `UrlaliasWildcard`, `UserCreate`, `UserEdit`, `UserKeys`, `UserList`, `UserRemove`, `UserView`, `Userregister`, `Vatrules`, `Vattype`, `Versionview`, `View`, `Viewer`, `Viewfile`, `Viewmodal`, `Wishlist`, `Workflowevent`, `Workflowlist` |
+| `expAuditSink` | interface | 3 | *nothing yet* |
+| `expContentCheckFileHandler` | interface | 3 | `expContentCheckFileImage`, `expContentCheckFileTable` |
+| `expI18nDraftEngine` | interface | 3 | `expI18nDraftEngineExpai` |
+| `expMailCategoryHandler` | interface | 3 | `CjwNewsletterMailCategoryHandler`, `CjwNewsletterSmsCategoryHandler`, `CjwNewsletterStatisticsCategoryHandler`, `expNotificationMailCategoryHandler` |
 | `ezpAttributeOperatorFormatterInterface` | interface | 3 | `ezpAttributeOperatorHTMLFormatter`, `ezpAttributeOperatorTextFormatter` |
 | `ezpRestAuthenticationStyle` | abstract class | 3 | *nothing yet* |
+| `CronjobPart` | abstract class | 2 | `Accountdeletions`, `Archivesitemap`, `Audit`, `BasketCleanup`, `Cachecleanup`, `CjwNewsletterMailbox`, `CjwNewsletterMailqueueCreate`, `CjwNewsletterMailqueueProcess`, `Cleanuprss`, `Clusterpurge`, `Contentcheck`, `Contentjobs`, `Datatablesync`, `DirectUploadCleanup`, `Exphelp`, `Explogrotate`, `ExportFeed`, `Exportcsv`, `Exportsylk`, `Generate`, `Generatemultilingual`, `Graphqlwebhooks`, `Hide`, `HttpcacheCleanup`, `Imagealiasbacklog`, `ImportFeed`, `Indexcontent`, `InternalDraftsCleanup`, `Linkcheck`, `Mailbounces`, `Mailpreferences`, `Migrationpush`, `Mobilesitemap`, `Newssitemap`, `Notification`, `OldDraftsCleanup`, `QuerycacheCleanup`, `Rssimport`, `Searchalerts`, `SessionGc`, `Sitemap`, `StaticcacheCleanup`, `Staticpublish`, `Subtreeexpirycleanup`, `Trashpurge`, `Unlock`, `Unpublish`, `Updateviewcount`, `Useraudit`, `Usernotification`, `Usersessions`, `Viewcountcollect`, `Workflow`, `Xrowextract` |
 | `eZMySQLCharset` | abstract class | 2 | *nothing yet* |
 | `eZURLAliasFilter` | abstract class | 2 | `eZURLAliasFilterAppendNodeID` |
+| `expCacheClearListener` | interface | 2 | *nothing yet* |
+| `expDataTableFieldSource` | interface | 2 | `expDataTableClassFieldSource`, `expDataTableTableFieldSource` |
+| `expPersistentStoreHooks` | interface | 2 | `eZContentObjectAttribute`, `eZInformationCollectionAttribute`, `eZOrder`, `eZProductCollectionItemOption` |
+| `expReauthCodeHandler` | interface | 2 | `expReauthTotpCode` |
+| `expRequestRuleSetInterface` | interface | 2 | `expRequestRuleSetThreshold` |
+| `expSignInSecondFactorHandler` | interface | 2 | `sevenxAuthentication2faSignIn` |
+| `expTemplateEngineChecker` | interface | 2 | `expSmartyTemplateChecker`, `expTplTemplateChecker`, `expTwigTemplateChecker` |
+| `expUpgradeTableInstallerStep` | abstract class | 2 | `expUpgradeStepApiKeyTable`, `expUpgradeStepAuditIndexTables`, `expUpgradeStepBookmarkViewTable`, `expUpgradeStepPasskeyTable`, `expUpgradeStepTransferRunTable`, `expUpgradeStepUserAuditTable` |
+| `expUserNotificationBaseType` | abstract class | 2 | `expSearchAlertNotificationType`, `expUserNotificationUnknownType`, `expWorkflowRegistrationWaitingType`, `expWorkflowRequestRefusedType`, `expWorkflowSubmittedType`, `expWorkflowTaskWaitingType`, `expWorkflowTimerExpiredType` |
+| `ezpContentLimitationHandler` | interface | 2 | `expWorkflowStageLimitation` |
 | `ezpMultivariateTestHandlerInterface` | interface | 2 | `ezpMultivariateTestHandler` |
 | `ezpRestContentRendererInterface` | abstract class | 2 | `ezpContentXHTMLRenderer` |
 | `ezpRestPreRoutingFilterInterface` | interface | 2 | *nothing yet* |
-| `ezpRestProviderInterface` | interface | 2 | `ezpRestAuthProvider`, `ezp7xRestApiProvider`, `ezpRestApiProvider` |
+| `ezpRestProviderInterface` | interface | 2 | `expContentApiRestProvider`, `expContentApiSpecProvider`, `expGraphQLRestProvider`, `expHelpRestProvider`, `expMigrationRestProvider`, `expwtRestProvider`, `ezp7xRestApiProvider`, `ezpRestAuthProvider` |
 | `ezpRestRequestFilterInterface` | interface | 2 | *nothing yet* |
 | `ezpRestResponseFilterInterface` | interface | 2 | *nothing yet* |
 | `ezpRestResultFilterInterface` | interface | 2 | *nothing yet* |
 | `ezpRestRouteFilterInterface` | abstract class | 2 | `ezpRestIniRouteFilter` |
 | `ezpUpdatedContent` | abstract class | 2 | *nothing yet* |
 | `eZClusterEventLogger` | interface | 1 | `eZClusterEventLoggerEzdebug`, `eZClusterEventLoggerPhp` |
-| `eZClusterEventNotifier` | interface | 1 | `eZDFSFileHandlerMySQLiBackend` |
-| `eZDFSFileHandlerDFSBackendFactoryInterface` | interface | 1 | *nothing yet* |
+| `eZClusterEventNotifier` | interface | 1 | *nothing yet* |
+| `eZDFSFileHandlerDFSBackendFactoryInterface` | interface | 1 | `expDFSFileHandlerS3Backend` |
+| `expApiFormFieldState` | interface | 1 | `eZImageType` |
+| `expApiOperationEventProvider` | interface | 1 | `expApiAccountOperations`, `expApiBulkOperations`, `expApiCollaborationOperations`, `expApiEditorialOperations`, `expApiNotificationOperations`, `expApiSearchOperations` |
+| `expAuditAlertRule` | interface | 1 | *nothing yet* |
+| `expAuditTaxonomyBranch` | interface | 1 | `cjwNewsletterAuditBranch`, `expAiAuditBranch`, `expChangeClassAuditBranch`, `expImportAuditBranch`, `expLayoutsAuditBranch`, `expLayoutsCoreAuditBranch`, `expOEAuditBranch`, `expOwnerChangeAuditBranch`, `expQueueAuditBranch`, `expServicesAuditBranch`, `expwtAuditBranch`, `gitManagerAuditBranch` |
+| `expCustomTagConsentHandler` | interface | 1 | `expCustomTagConsentEmbed`, `expCustomTagConsentFrame`, `expCustomTagConsentMap`, `expCustomTagConsentRoute`, `expCustomTagConsentStreetView`, `expCustomTagConsentVideo`, `expCustomTagConsentWeather` |
+| `expCustomTagDataProvider` | interface | 1 | `expCustomTagHeadings` |
+| `expGraphQLEventExtension` | interface | 1 | `expApiOperationGraphQLExtension`, `expGraphQLLayoutsExtension` |
+| `expGraphQLMutationExtension` | interface | 1 | `CjwNewsletterGraphQLExtension`, `expwtGraphQLExtension` |
+| `expGraphQLUploadCheck` | interface | 1 | *nothing yet* |
+| `expHelpContextPageInterface` | interface | 1 | `expHelpContentProvider` |
+| `expHelpContextProviderInterface` | interface | 1 | *nothing yet* |
+| `expI18nFallbackRuleInterface` | interface | 1 | `expI18nFallbackConfiguredRule`, `expI18nFallbackSameLanguageRule` |
+| `expIniScopeProvider` | interface | 1 | `expIniCoreScopeProvider`, `expIniExtensionScopeProvider` |
+| `expKernelTransferTask` | interface | 1 | `expDataSyncTask` |
+| `expMigrationPartlyRevertibleStepType` | interface | 1 | `expMigrationStepContent`, `expMigrationStepContentClass`, `expMigrationStepContentClassGroup`, `expMigrationStepLanguage`, `expMigrationStepLayout`, `expMigrationStepLayoutBlock`, `expMigrationStepLayoutRule`, `expMigrationStepLocation`, `expMigrationStepObjectStateGroup`, `expMigrationStepRole`, `expMigrationStepSchemaChange`, `expMigrationStepSection`, `expMigrationStepTag`, `expMigrationStepTrash`, `expMigrationStepUrlAlias` |
+| `expMigrationRevertibleStepType` | interface | 1 | `expMigrationStepAssert`, `expMigrationStepAutoload`, `expMigrationStepCache`, `expMigrationStepCodeFile`, `expMigrationStepReference`, `expMigrationStepSearch` |
+| `expNamePatternResolverInterface` | interface | 1 | *nothing yet* |
+| `expOutlineDatatypeHandler` | abstract class | 1 | `expOutlineAuthorHandler`, `expOutlineDateHandler`, `expOutlineEmailHandler`, `expOutlineFileHandler`, `expOutlineImageHandler`, `expOutlineKeywordHandler`, `expOutlineRelationHandler`, `expOutlineRichTextHandler`, `expOutlineStringHandler`, `expOutlineTagsHandler`, `expOutlineTextHandler`, `expOutlineUrlHandler`, `expOutlineValueHandler` |
+| `expPasskeyPolicyHandler` | interface | 1 | *nothing yet* |
+| `expReauthTriggerHandler` | interface | 1 | `expwtReauthTriggerHandler` |
+| `expRequestVerdictListenerInterface` | interface | 1 | *nothing yet* |
 | `ezpAsynchronousPublisherOutput` | interface | 1 | `ezpAsynchronousPublisherCliOutput`, `ezpAsynchronousPublisherLogOutput` |
 | `ezpAsynchronousPublishingFilter` | abstract class | 1 | *nothing yet* |
 | `ezpAsynchronousPublishingFilterInterface` | interface | 1 | *nothing yet* |
 | `ezpContentCriteriaInterface` | interface | 1 | `ezpContentClassCriteria`, `ezpContentDepthCriteria`, `ezpContentFieldCriteria`, `ezpContentLimitCriteria`, `ezpContentLocationCriteria`, `ezpContentSortingCriteria` |
+| `ezpContentLimitationSolrHandler` | interface | 1 | *nothing yet* |
 | `ezpDatabaseBasedClusterFileHandler` | interface | 1 | `eZDFSFileHandler` |
-| `ezpRestViewControllerInterface` | interface | 1 | `ezpRestApiViewController` |
+| `ezpRequestFactProvider` | interface | 1 | *nothing yet* |
+| `ezpRequestRuleAction` | interface | 1 | `ezpRequestActionAllow`, `ezpRequestActionForbidden`, `ezpRequestActionLog`, `ezpRequestActionLogin`, `ezpRequestActionNotFound`, `ezpRequestActionRedirect`, `ezpRequestActionRedirectToAlias`, `ezpRequestActionRewrite` |
+| `ezpRequestRuleCondition` | interface | 1 | `ezpRequestConditionIp`, `ezpRequestFactCondition` |
+| `ezpRequestRuleProvider` | interface | 1 | *nothing yet* |
+| `ezpRestViewControllerInterface` | interface | 1 | `expGraphQLRestViewController`, `expHelpRestViewController`, `expMigrationRestViewController`, `expwtRestViewController`, `ezpRestApiViewController` |
 | `ezpWebBasedKernelHandler` | interface | 1 | `ezpKernel`, `ezpKernelWeb` |
+| `ezpRequestRuleStableCondition` | interface | 0 | `ezpRequestConditionClass`, `ezpRequestConditionHost`, `ezpRequestConditionMethod`, `ezpRequestConditionModule`, `ezpRequestConditionModuleView`, `ezpRequestConditionNode`, `ezpRequestConditionParam`, `ezpRequestConditionPolicy`, `ezpRequestConditionRequestedVia`, `ezpRequestConditionResolvedUri`, `ezpRequestConditionRole`, `ezpRequestConditionScheme`, `ezpRequestConditionSection`, `ezpRequestConditionSiteAccess`, `ezpRequestConditionState`, `ezpRequestConditionSubtree`, `ezpRequestConditionUri`, `ezpRequestConditionUser`, `ezpRequestConditionViewMode` |
 | `ezpRestCacheStorageFile` | abstract class | 0 | *nothing yet* |
 | `ezpRestModel` | abstract class | 0 | `ezpOauthUtility`, `ezpRestContentModel` |
+
+<!-- generated: exp:rad:survey contracts (end) -->
 
 ## Modules and their views
 
@@ -867,27 +2412,86 @@ Every page the system serves. A view can be replaced by an extension carrying a
 module of the same name, and a module of your own can add views beside them. A view
 with no policy listed is reachable by anybody who can reach the module.
 
+<!-- generated: exp:rad:survey modules (start) -->
+
+### analytics
+
+`kernel/analytics`; policies: `read`
+
+### apikey
+
+`kernel/apikey`; policies: `create`; limitations: `create/Scope`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `apikey/list` |  | 0 |
+
+### appstore
+
+`extension/exp_app_store/modules/appstore`; policies: `read`, `install`, `buy`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `appstore/view` | `read` | 1 + 14 named |
+| `appstore/search` | `read` | 0 |
+| `appstore/action` | `install` | 0 |
+| `appstore/progress` | `read` | 1 + 1 named |
+| `appstore/buy` | `buy` | 1 + 2 named |
+| `appstore/bought` | `buy` | 1 + 3 named |
+| `appstore/request` | `read` | 0 |
+
+### audit
+
+`kernel/audit`; policies: `read`, `manage`; limitations: `read/Channel`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `audit/dashboard` | `read` | 0 |
+| `audit/console` | `read` | 0 + 19 named |
+| `audit/event` | `read` | 1 + 1 named |
+| `audit/charts` | `read` | 0 + 20 named |
+| `audit/alerts` | `read` | 0 + 2 named |
+| `audit/export` | `read` | 0 + 21 named |
+| `audit/archives` | `manage` | 0 + 1 named |
+| `audit/settings` | `manage` | 0 |
+| `audit/recent` | `read` | 0 + 1 named |
+
 ### bccie
 
-`extension/bccie/modules/bccie` — policies: `read`
+`extension/bccie/modules/bccie`; policies: `read`, `remove`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `bccie/overview` | `read` | 0 + 1 named |
 | `bccie/export` | `read` | 1 |
 | `bccie/doexport` | `read` | 1 |
+| `bccie/download` | `read` | 1 |
+| `bccie/job` | `read` | 1 |
 
 ### changeclass
 
-`extension/expchangeclass/modules/changeclass` — policies: `convert`
+`extension/expchangeclass/modules/changeclass`; policies: `convert`, `restore`, `bulk`, `administrate`; limitations: `convert/Class`, `convert/NewClass`, `convert/Section`, `convert/Node`, `convert/Subtree`, `restore/Class`, `restore/NewClass`, `restore/Section`, `restore/Node`, `restore/Subtree`, `bulk/Class`, `bulk/NewClass`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `changeclass/select_class` | `convert` | 0 |
-| `changeclass/map_attributes` | `convert` | 0 |
+| `changeclass/select_class` | `convert` | 1 |
+| `changeclass/map_attributes` | `convert` | 2 |
+| `changeclass/result` | `convert` | 1 |
+| `changeclass/dashboard` | `convert` | 0 + 2 named |
+| `changeclass/bulk` | `bulk` | 3 |
 | `changeclass/action` | `convert` | 0 |
 
-Fetch functions: `simple_conversion`
+### cjw_paging
+
+`extension/cjw_themes_jumper/modules/cjw_paging`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `cjw_paging/page` |  | 1 |
+
+### cjw_tmv
+
+`extension/cjw_tmv/modules/cjw_tmv`
 
 ### class
 
@@ -895,19 +2499,18 @@ Fetch functions: `simple_conversion`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `class/edit` | *nothing* | 3 + 1 named |
-| `class/view` | *nothing* | 1 + 2 named |
-| `class/copy` | *nothing* | 1 |
-| `class/down` | *nothing* | 2 |
-| `class/up` | *nothing* | 2 |
-| `class/removeclass` | *nothing* | 1 |
-| `class/removegroup` | *nothing* | 0 |
-| `class/classlist` | *nothing* | 1 |
-| `class/grouplist` | *nothing* | 0 |
-| `class/groupedit` | *nothing* | 1 |
-| `class/translation` | *nothing* | 0 |
-
-Fetch functions: `list`, `list_by_groups`, `latest_list`, `attribute_list`, `override_template_list`
+| `class/edit` |  | 3 + 1 named |
+| `class/view` |  | 1 + 2 named |
+| `class/copy` |  | 1 |
+| `class/down` |  | 2 |
+| `class/up` |  | 2 |
+| `class/removeclass` |  | 1 |
+| `class/removegroup` |  | 0 |
+| `class/classlist` |  | 1 |
+| `class/grouplist` |  | 0 |
+| `class/datatype` |  | 2 |
+| `class/groupedit` |  | 1 |
+| `class/translation` |  | 0 |
 
 ### collaboration
 
@@ -915,19 +2518,18 @@ Fetch functions: `list`, `list_by_groups`, `latest_list`, `attribute_list`, `ove
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `collaboration/action` | *nothing* | 0 |
-| `collaboration/view` | *nothing* | 1 + 2 named |
-| `collaboration/item` | *nothing* | 2 + 2 named |
-| `collaboration/group` | *nothing* | 2 + 2 named |
-
-Fetch functions: `participant`, `participant_list`, `participant_map`, `message_list`, `item_list`, `item_count`, `group_tree`, `tree_count`
+| `collaboration/action` |  | 0 |
+| `collaboration/view` |  | 1 + 6 named |
+| `collaboration/item` |  | 2 + 2 named |
+| `collaboration/group` |  | 2 + 5 named |
 
 ### content
 
-`kernel/content` — policies: `bookmark`, `move`, `read`, `diff`, `view_embed`, `create`, `edit`, `publish`, `manage_locations`, `hide`, `reverserelatedlist`, `translate`, `remove`, `versionread`, `versionremove`, `pdf`, `translations`, `urltranslator`, `pendinglist`, `restore`, `cleantrash`, `tipafriend`, `dashboard`
+`kernel/content`; policies: `bookmark`, `move`, `read`, `diff`, `view_embed`, `create`, `edit`, `publish`, `manage_locations`, `hide`, `reverserelatedlist`, `translate`, `remove`, `versionread`, `versionremove`, `pdf`, `translations`, `urltranslator`, `urltranslator_import`, `pendinglist`, `restore`, `cleantrash`, `tipafriend`, `dashboard`, `view_system_url`, `jobs`, `publish_without_notification`, `unlock`; limitations: `read/Class`, `read/Section`, `read/Owner`, `read/Group`, `read/Node`, `read/Subtree`, `read/StateGroup_review_hold`, `read/StateGroup_help_status`, `diff/Class`, `diff/Section`, `diff/Owner`, `diff/Node`, `diff/Subtree`, `view_embed/Class`, `view_embed/Section`, `view_embed/Owner`, `view_embed/Node`, `view_embed/Subtree`, `create/Class`, `create/Section`, `create/ParentOwner`, `create/ParentGroup`, `create/ParentClass`, `create/ParentDepth`, `create/Node`, `create/Subtree`, `create/Language`, `edit/Class`, `edit/Section`, `edit/Owner`, `edit/Group`, `edit/Node`, `edit/Subtree`, `edit/Language`, `edit/StateGroup_review_hold`, `edit/StateGroup_help_status`, `publish/Class`, `publish/Section`, `publish/Owner`, `publish/Group`, `publish/Node`, `publish/Subtree`, `publish/Language`, `publish/StateGroup_review_hold`, `publish/StateGroup_help_status`, `manage_locations/Class`, `manage_locations/Section`, `manage_locations/Owner`, `manage_locations/Subtree`, `manage_locations/StateGroup_review_hold`, `manage_locations/StateGroup_help_status`, `hide/Class`, `hide/Section`, `hide/Owner`, `hide/Group`, `hide/Node`, `hide/Subtree`, `hide/Language`, `translate/Class`, `translate/Section`, `translate/Owner`, `translate/Node`, `translate/Subtree`, `translate/Language`, `remove/Class`, `remove/Section`, `remove/Owner`, `remove/Node`, `remove/Subtree`, `remove/StateGroup_review_hold`, `remove/StateGroup_help_status`, `versionread/Class`, `versionread/Section`, `versionread/Owner`, `versionread/Status`, `versionread/Node`, `versionread/Subtree`, `versionremove/Class`, `versionremove/Section`, `versionremove/Owner`, `versionremove/Status`, `versionremove/Node`, `versionremove/Subtree`, `pdf/Class`, `pdf/Section`, `pdf/Owner`, `pdf/Node`, `pdf/Subtree`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
+| `content/multiedit` | `edit` | 0 + 1 named |
 | `content/edit` | `edit or create` | 4 |
 | `content/removenode` | `edit` | 4 |
 | `content/removeassignment` | `edit` | 0 |
@@ -935,12 +2537,20 @@ Fetch functions: `participant`, `participant_list`, `participant_map`, `message_
 | `content/view` | `read` | 2 + 5 named |
 | `content/copy` | `read` | 1 |
 | `content/copysubtree` | `create` | 1 |
-| `content/versionview` | `versionread` | 4 + 3 named |
+| `content/versionview` | `versionread` | 4 + 4 named |
+| `content/sharedpreview` | `read` | 1 |
+| `content/hostpreview` | `read` | 1 |
 | `content/restore` | `restore` | 1 |
 | `content/search` | `read` | 0 + 1 named |
+| `content/suggest` | `read` | 0 + 1 named |
+| `content/sitesuggest` | `read` | 0 + 1 named |
 | `content/urlalias` | `edit` | 1 + 1 named |
-| `content/urltranslator` | `urltranslator` | 0 + 1 named |
-| `content/urlwildcards` | `urltranslator` | 0 + 1 named |
+| `content/urltranslator` | `urltranslator` | 0 + 2 named |
+| `content/urlwildcards` | `urltranslator` | 0 + 2 named |
+| `content/urlimport` | `urltranslator_import` | 0 + 7 named |
+| `content/urlimporthistory` | `urltranslator_import` | 1 + 2 named |
+| `content/urlexport` | `urltranslator` | 0 |
+| `content/urlredirects` | `urltranslator` | 0 + 2 named |
 | `content/advancedsearch` | `read` | 1 + 1 named |
 | `content/browse` | `read` | 3 + 1 named |
 | `content/upload` | `create` | 0 |
@@ -949,16 +2559,17 @@ Fetch functions: `participant`, `participant_list`, `participant_map`, `message_
 | `content/removemediaobject` | `read` | 0 |
 | `content/removeeditversion` | `read` | 0 |
 | `content/download` | `read` | 2 + 1 named |
+| `content/image` | `read` | 6 |
 | `content/action` | `read` | 0 |
 | `content/collectinformation` | `read` | 0 |
-| `content/draft` | `edit` | 0 + 1 named |
-| `content/history` | `read`, `edit` | 2 + 1 named |
+| `content/draft` | `edit` | 0 + 2 named |
+| `content/history` | `read or edit` | 2 + 1 named |
 | `content/trash` | `restore` | 0 + 1 named |
 | `content/translations` | `translations` | 1 |
 | `content/tipafriend` | `tipafriend`, `read` | 1 |
 | `content/keyword` | `read` | 1 + 2 named |
 | `content/collectedinfo` | `read` | 1 |
-| `content/bookmark` | `bookmark` | 0 + 1 named |
+| `content/bookmark` | `bookmark` | 0 + 2 named |
 | `content/pendinglist` | `pendinglist` | 0 + 1 named |
 | `content/new` | `read` | 0 |
 | `content/hide` | `hide` | 1 |
@@ -966,68 +2577,106 @@ Fetch functions: `participant`, `participant_list`, `participant_map`, `message_
 | `content/reverserelatedlist` | `reverserelatedlist` | 1 + 1 named |
 | `content/translation` | `read` | 0 |
 | `content/treemenu` | `read` | 4 |
+| `content/subitemsexport` | `read` | 1 + 3 named |
 | `content/dashboard` | `dashboard` | 0 |
 | `content/queued` | `edit` | 2 |
+| `content/job` | `read` | 1 + 2 named |
+| `content/jobs` | `read` | 0 + 7 named |
 
-Fetch functions: `object`, `version`, `node`, `locale_list`, `locale`, `prioritized_languages`, `prioritized_language_codes`, `translation_list`, `non_translation_list`, `class`, `class_attribute_list`, `class_attribute`, `calendar`, `list`, `list_count`, `tree`, `tree_count`, `search`, `trash_count`, `trash_object_list`, `draft_count`, `draft_version_list`, `pending_count`, `pending_list`, `version_count`, `version_list`, `can_instantiate_class_list`, `class_list`, `can_instantiate_classes`, `contentobject_attributes`, `bookmarks`, `recent`, `section_list`, `tipafriend_top_list`, `view_top_list`, `collected_info_count`, `collected_info_count_list`, `collected_info_collection`, `collected_info_list`, `object_by_attribute`, `object_count_by_user_id`, `same_classattribute_node`, `keyword`, `keyword_count`, `access`, `navigation_parts`, `navigation_part`, `related_objects`, `related_objects_count`, `reverse_related_objects`, `reverse_related_objects_count`, `available_sort_fields`, `country_list`, `related_objects_ids`, `reverse_related_objects_ids`, `content_tree_menu_expiry`
+### contentcheck
 
-### content
-
-`extension/nxc_powercontent/modules/content` — policies: `bookmark`, `move`, `read`, `diff`, `view_embed`, `create`, `edit`, `publish`, `manage_locations`, `hide`, `reverserelatedlist`, `translate`, `remove`, `versionread`, `versionremove`, `pdf`, `translations`, `urltranslator`, `pendinglist`, `restore`, `cleantrash`, `tipafriend`, `dashboard`
+`kernel/contentcheck`; policies: `unreferenced`, `trash`, `brokenrelations`, `fixfiles`, `storage`, `quarantine`, `permissions`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `content/edit` | `edit or create` | 4 |
-| `content/removenode` | `edit` | 4 |
-| `content/removeassignment` | `edit` | 0 |
-| `content/pdf` | `pdf` | 1 + 5 named |
-| `content/view` | `read` | 2 + 5 named |
-| `content/copy` | `read` | 1 |
-| `content/copysubtree` | `create` | 1 |
-| `content/versionview` | `versionread` | 4 + 3 named |
-| `content/restore` | `restore` | 1 |
-| `content/search` | `read` | 0 + 1 named |
-| `content/urlalias` | `edit` | 1 + 1 named |
-| `content/urltranslator` | `urltranslator` | 0 + 1 named |
-| `content/urlwildcards` | `urltranslator` | 0 + 1 named |
-| `content/advancedsearch` | `read` | 1 + 1 named |
-| `content/browse` | `read` | 3 + 1 named |
-| `content/upload` | `create` | 0 |
-| `content/removeobject` | `read` | 0 |
-| `content/removeuserobject` | `read` | 0 |
-| `content/removemediaobject` | `read` | 0 |
-| `content/removeeditversion` | `read` | 0 |
-| `content/download` | `read` | 2 + 1 named |
-| `content/action` | `read` | 0 |
-| `content/collectinformation` | `read` | 0 |
-| `content/draft` | `edit` | 0 + 1 named |
-| `content/history` | `read`, `edit` | 2 + 1 named |
-| `content/trash` | `restore` | 0 + 1 named |
-| `content/translations` | `translations` | 1 |
-| `content/tipafriend` | `tipafriend`, `read` | 1 |
-| `content/keyword` | `read` | 1 + 2 named |
-| `content/collectedinfo` | `read` | 1 |
-| `content/bookmark` | `bookmark` | 0 + 1 named |
-| `content/pendinglist` | `pendinglist` | 0 + 1 named |
-| `content/new` | `read` | 0 |
-| `content/hide` | `hide` | 1 |
-| `content/move` | `edit` | 1 |
-| `content/reverserelatedlist` | `reverserelatedlist` | 1 + 1 named |
-| `content/translation` | `read` | 0 |
-| `content/treemenu` | `read` | 4 |
-| `content/dashboard` | `dashboard` | 0 |
-| `content/queued` | `edit` | 2 |
+| `contentcheck/unreferenced` | `unreferenced` | 1 + 6 named |
+| `contentcheck/trash` | `unreferenced`, `trash` | 0 |
+| `contentcheck/brokenrelations` | `brokenrelations` | 1 + 8 named |
+| `contentcheck/fixfiles` | `brokenrelations`, `fixfiles` | 0 |
+| `contentcheck/scope` |  | 3 |
+| `contentcheck/storage` | `storage` | 1 + 6 named |
+| `contentcheck/storageaction` | `storage` | 0 |
 
-Fetch functions: `object`, `version`, `node`, `locale_list`, `locale`, `prioritized_languages`, `prioritized_language_codes`, `translation_list`, `non_translation_list`, `class`, `class_attribute_list`, `class_attribute`, `calendar`, `list`, `list_count`, `tree`, `tree_count`, `search`, `trash_count`, `trash_object_list`, `draft_count`, `draft_version_list`, `pending_count`, `pending_list`, `version_count`, `version_list`, `can_instantiate_class_list`, `class_list`, `can_instantiate_classes`, `contentobject_attributes`, `bookmarks`, `recent`, `section_list`, `tipafriend_top_list`, `view_top_list`, `collected_info_count`, `collected_info_count_list`, `collected_info_collection`, `collected_info_list`, `object_by_attribute`, `object_count_by_user_id`, `same_classattribute_node`, `keyword`, `keyword_count`, `access`, `navigation_parts`, `navigation_part`, `related_objects`, `related_objects_count`, `reverse_related_objects`, `reverse_related_objects_count`, `available_sort_fields`, `country_list`, `related_objects_ids`, `reverse_related_objects_ids`, `content_tree_menu_expiry`
+### contentfinder
+
+`kernel/contentfinder`; policies: `search`, `delete`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `contentfinder/search` | `search` | 0 + 2 named |
+| `contentfinder/action` | `search`, `delete` | 0 |
+
+### csp
+
+`kernel/csp`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `csp/report` |  | 0 |
+
+### customtag
+
+`kernel/customtag`; policies: `use`, `trusted`, `manage`; limitations: `use/Tag`, `use/Section`, `use/Subtree`, `trusted/Tag`, `trusted/Section`, `trusted/Subtree`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `customtag/catalog` | `manage` | 0 + 5 named |
+| `customtag/tag` | `manage` | 1 + 1 named |
+| `customtag/preview` | `manage` | 1 + 2 named |
+| `customtag/usage` | `manage` | 0 |
+| `customtag/presets` | `manage` | 0 + 2 named |
+
+### datatable
+
+`kernel/datatable`; policies: `read`, `manage`, `connections`, `sync`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `datatable/dashboard` | `read` | 0 + 2 named |
+| `datatable/table` | `read` | 1 |
+| `datatable/rows` | `read` | 1 + 1 named |
+| `datatable/schema` | `manage` | 0 + 3 named |
+| `datatable/syncs` | `sync` | 0 |
+| `datatable/sync` | `sync` | 1 + 2 named |
+| `datatable/conflicts` | `sync` | 0 + 2 named |
+| `datatable/connections` | `connections` | 0 |
+| `datatable/connection` | `connections` | 1 |
+
+### directupload
+
+`kernel/directupload`; policies: `presign`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `directupload/presign` | `presign` | 0 |
 
 ### dse
 
-`extension/sevenx_dse/modules/dse` — policies: `dse`, `dump`
+`extension/sevenx_dse/modules/dse`; policies: `dse`, `dump`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `dse/dashboard` | `dse` | 0 |
 | `dse/adminneo` | `dse` | 0 |
+
+### encryption
+
+`kernel/encryption`; policies: `decrypt`, `manage`, `userkeys`, `audit`; limitations: `decrypt/Class`, `decrypt/Section`, `decrypt/Subtree`, `decrypt/SiteAccess`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `encryption/setup` | `manage` | 0 |
+| `encryption/shop` | `manage` | 0 + 1 named |
+| `encryption/userkeys` | `userkeys` | 0 |
+| `encryption/audit` | `audit` | 0 + 2 named |
+
+### enhancedezbinaryfile
+
+`extension/enhancedezbinaryfile/modules/enhancedezbinaryfile`; policies: `download`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `enhancedezbinaryfile/download` | `download` | 1 |
 
 ### error
 
@@ -1035,11 +2684,77 @@ Fetch functions: `object`, `version`, `node`, `locale_list`, `locale`, `prioriti
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `error/view` | *nothing* | 3 |
+| `error/view` |  | 3 |
+
+### exp_oe_tiptap
+
+`extension/exp_oe_tiptap/modules/exp_oe_tiptap`; policies: `switch`, `ai`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `exp_oe_tiptap/switch` | `switch` | 0 |
+
+### exp_proxy_purge
+
+`extension/exp_proxy_purge/modules/exp_proxy_purge`; policies: `status`, `purge`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `exp_proxy_purge/status` | `status` | 0 |
+| `exp_proxy_purge/litespeed` | `purge` | 0 |
+| `exp_proxy_purge/lspurge` |  | 0 |
+
+### expai
+
+`extension/expai/modules/expai`; policies: `write`, `log`, `settings`, `model_use`, `model_manage`, `lane_fast`, `mcp`, `chain`, `vector`, `web`, `translation_sync`, `translation_review`, `services`, `summary`, `layouts`; limitations: `model_use/Provider`, `mcp/Server`, `chain/Chain`, `vector/Subtree`, `vector/Section`, `vector/Scope`, `vector/Review`, `web/Tool`, `services/Domain`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `expai/log` | `write` | 0 + 17 named |
+| `expai/budgets` | `log` | 0 |
+| `expai/dashboard` | `write` | 0 + 6 named |
+| `expai/models` | `model_manage` | 0 + 1 named |
+| `expai/chain` | `chain` | 0 + 2 named |
+| `expai/translation_review` | `translation_review` | 2 + 1 named |
+| `expai/vector` | `vector` | 0 + 4 named |
+| `expai/stream` | `vector` | 0 + 2 named |
+| `expai/summary` | `summary` | 0 |
+| `expai/alttext` | `write` | 0 + 1 named |
+
+### exphelp
+
+`kernel/exphelp`; policies: `read`, `context`, `feedback`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `exphelp/dashboard` | `read` | 0 |
+| `exphelp/audience` | `read` | 1 + 2 named |
+| `exphelp/viewer` | `read` | 0 + 1 named |
+| `exphelp/contents` | `read` | 0 |
+| `exphelp/navigation` | `read` | 0 + 1 named |
+| `exphelp/search` | `read` | 0 + 8 named |
+| `exphelp/extensions` | `read` | 1 |
+| `exphelp/asset` | `read` | 0 |
+| `exphelp/image` | `read` | 0 + 1 named |
+| `exphelp/pdf` | `read` | 0 |
+| `exphelp/report` | `read` | 0 + 1 named |
+| `exphelp/topic` | `read` | 0 + 2 named |
+| `exphelp/state` | `read` | 0 |
+| `exphelp/feedback` |  | 0 |
+| `exphelp/manual` | `read` | 0 + 2 named |
+| `exphelp/context` | `context` | 0 |
+
+### expimageeditor
+
+`extension/expimageeditor/modules/expimageeditor`; policies: `edit`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `expimageeditor/save` | `edit` | 2 |
 
 ### explayouts
 
-`extension/explayouts/modules/explayouts` — policies: `read`, `edit`
+`extension/explayouts/modules/explayouts`; policies: `read`, `edit`; limitations: `edit/Language`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1048,16 +2763,16 @@ Fetch functions: `object`, `version`, `node`, `locale_list`, `locale`, `prioriti
 | `explayouts/template_editor` | `read`, `edit` | 1 |
 | `explayouts/layout_list` | `read` | 0 |
 | `explayouts/layout_edit` | `edit` | 1 |
-| `explayouts/layout_preview` | `read` | 2 |
-| `explayouts/block_edit` | `edit` | 1 |
+| `explayouts/layout_preview` | `read` | 2 + 2 named |
+| `explayouts/layout_history` | `read` | 1 |
+| `explayouts/block_edit` | `edit` | 1 + 1 named |
 | `explayouts/rule_list` | `read` | 0 |
 | `explayouts/rule_edit` | `edit` | 1 |
-
-Fetch functions: `layout`, `resolve_layout`, `resolve_layout_for_node`, `rules_for_node`
+| `explayouts/check_changes` | `read` | 0 |
 
 ### explayouts_content_browser_ui
 
-`extension/explayouts_content_browser_ui/modules/explayouts_content_browser_ui` — policies: `read`
+`extension/explayouts_content_browser_ui/modules/explayouts_content_browser_ui`; policies: `read`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1065,7 +2780,7 @@ Fetch functions: `layout`, `resolve_layout`, `resolve_layout_for_node`, `rules_f
 
 ### explayouts_ui
 
-`extension/explayouts_ui/modules/explayouts_ui` — policies: `read`, `edit`
+`extension/explayouts_ui/modules/explayouts_ui`; policies: `read`, `edit`, `transfer_export`, `transfer_import`; limitations: `edit/Language`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1077,15 +2792,16 @@ Fetch functions: `layout`, `resolve_layout`, `resolve_layout_for_node`, `rules_f
 | `explayouts_ui/rule_edit` | `edit` | 1 |
 | `explayouts_ui/block_edit` | `edit` | 1 |
 | `explayouts_ui/dashboard` | `read` | 0 |
-| `explayouts_ui/layout_preview` | `read` | 2 |
+| `explayouts_ui/layout_preview` | `read` | 2 + 1 named |
 | `explayouts_ui/setup` | `edit` | 0 |
-| `explayouts_ui/template_editor` | `read`, `edit` | 1 |
-| `explayouts_ui/transfer_import` | `edit` | 0 |
+| `explayouts_ui/template_editor` | `read`, `edit` | 0 + 2 named |
+| `explayouts_ui/transfer_export` | `transfer_export` | 0 |
+| `explayouts_ui/transfer_import` | `transfer_import` | 0 |
 | `explayouts_ui/components` | `read` | 0 |
 
 ### explayouts_ui_api
 
-`extension/explayouts_ui_api/modules/explayouts_ui_api` — policies: `read`
+`extension/explayouts_ui_api/modules/explayouts_ui_api`; policies: `read`, `edit`; limitations: `edit/Language`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1094,9 +2810,81 @@ Fetch functions: `layout`, `resolve_layout`, `resolve_layout_for_node`, `rules_f
 | `explayouts_ui_api/blocks` | `read` | 1 |
 | `explayouts_ui_api/app` | `read` | 0 |
 
+### expmatrix
+
+`extension/exp_matrix/modules/expmatrix`; policies: `download`, `read`, `upload`, `manage`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `expmatrix/download` | `download` | 2 |
+| `expmatrix/files` | `read` | 0 + 3 named |
+| `expmatrix/file` | `read` | 1 |
+| `expmatrix/preview` | `read` | 1 |
+| `expmatrix/open` | `read` | 1 |
+| `expmatrix/panel` | `read` | 1 + 4 named |
+
+### expqueue
+
+`extension/expqueue/modules/expqueue`; policies: `view`, `manage`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `expqueue/dashboard` | `view` | 0 |
+| `expqueue/list` | `view` | 0 + 6 named |
+| `expqueue/job` | `view` | 1 |
+| `expqueue/group` | `view` | 1 + 1 named |
+| `expqueue/action` | `manage` | 0 |
+
+### expui
+
+`extension/expui/modules/expui`; policies: `test`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `expui/test` | `test` | 1 |
+
+### expworkflow
+
+`extension/expworkflow/modules/expworkflow`; policies: `transition`, `start`, `cancel`, `design`, `hooks`, `dashboard`; limitations: `transition/Workflow`, `transition/Transition`, `transition/Class`, `transition/Section`, `transition/Subtree`, `start/Workflow`, `start/Class`, `start/Section`, `start/Subtree`, `cancel/Workflow`, `cancel/Class`, `cancel/Section`, `cancel/Subtree`, `dashboard/Workflow`, `dashboard/Class`, `dashboard/Section`, `dashboard/Subtree`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `expworkflow/list` | `design` | 0 |
+| `expworkflow/edit` | `design` | 1 |
+| `expworkflow/overview` | `design` | 0 |
+| `expworkflow/hooks` | `hooks` | 0 |
+| `expworkflow/hooksedit` | `hooks` | 1 |
+| `expworkflow/hookslog` | `hooks` | 1 |
+| `expworkflow/hookstest` | `hooks` | 1 |
+| `expworkflow/dashboard` | `dashboard` | 0 |
+| `expworkflow/revieweredit` |  | 1 |
+| `expworkflow/approve` |  | 1 |
+| `expworkflow/callback` |  | 1 |
+
+### expwt
+
+`extension/expwt/modules/expwt`; policies: `use`, `edit`, `create`, `structure`, `layouts`, `templates`, `shop`, `admin`, `insights`, `performance`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `expwt/api` | `use` | 1 + 1 named |
+| `expwt/reauth` | `use` | 1 |
+| `expwt/field` | `edit` | 4 + 2 named |
+| `expwt/panels` | `admin` | 2 |
+
+### ezfind
+
+`extension/ezfind/modules/ezfind`; policies: `elevate`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `ezfind/elevate` | `elevate` | 0 + 5 named |
+| `ezfind/elevation_detail` | `elevate` | 1 + 5 named |
+| `ezfind/remove_elevation` | `elevate` | 3 |
+
 ### ezflow
 
-`extension/ezflow/modules/ezflow` — policies: `timeline`, `edit`, `call`, `changelayout`
+`extension/ezflow/modules/ezflow`; policies: `timeline`, `edit`, `call`, `changelayout`; limitations: `changelayout/Class`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1108,7 +2896,13 @@ Fetch functions: `layout`, `resolve_layout`, `resolve_layout_for_node`, `rules_f
 | `ezflow/push` | `edit` | 1 |
 | `ezflow/block` | `call` | 2 |
 
-Fetch functions: `waiting`, `valid`, `archived`, `valid_nodes`, `block`, `allowed_zones`
+### ezgmaplocation
+
+`extension/ezgmaplocation/modules/ezgmaplocation`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `ezgmaplocation/geocode` |  | 0 |
 
 ### ezie
 
@@ -1116,26 +2910,23 @@ Fetch functions: `waiting`, `valid`, `archived`, `valid_nodes`, `block`, `allowe
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `ezie/prepare` | *nothing* | 4 |
-| `ezie/filter_bw` | *nothing* | 0 |
-| `ezie/filter_sepia` | *nothing* | 0 |
-| `ezie/filter_blur` | *nothing* | 0 |
-| `ezie/filter_contrast` | *nothing* | 0 |
-| `ezie/filter_brightness` | *nothing* | 0 |
-| `ezie/tool_flip_hor` | *nothing* | 0 |
-| `ezie/tool_flip_ver` | *nothing* | 0 |
-| `ezie/tool_rotation` | *nothing* | 0 |
-| `ezie/tool_levels` | *nothing* | 0 |
-| `ezie/tool_saturation` | *nothing* | 0 |
-| `ezie/tool_pixelate` | *nothing* | 0 |
-| `ezie/tool_crop` | *nothing* | 0 |
-| `ezie/tool_watermark` | *nothing* | 0 |
-| `ezie/no_save_and_quit` | *nothing* | 0 |
-| `ezie/save_and_quit` | *nothing* | 0 |
+| `ezie/prepare` |  | 4 |
+| `ezie/filter_bw` |  | 0 |
+| `ezie/filter_sepia` |  | 0 |
+| `ezie/filter_contrast` |  | 0 |
+| `ezie/filter_brightness` |  | 0 |
+| `ezie/tool_flip_hor` |  | 0 |
+| `ezie/tool_flip_ver` |  | 0 |
+| `ezie/tool_rotation` |  | 0 |
+| `ezie/tool_pixelate` |  | 0 |
+| `ezie/tool_crop` |  | 0 |
+| `ezie/tool_watermark` |  | 0 |
+| `ezie/no_save_and_quit` |  | 0 |
+| `ezie/save_and_quit` |  | 0 |
 
 ### ezinfo
 
-`kernel/ezinfo` — policies: `read`
+`kernel/ezinfo`; policies: `read`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1145,11 +2936,11 @@ Fetch functions: `waiting`, `valid`, `archived`, `valid_nodes`, `block`, `allowe
 
 ### ezjscore
 
-`extension/ezjscore/modules/ezjscore` — policies: `run`, `call`
+`extension/ezjscore/modules/ezjscore`; policies: `run`, `call`; limitations: `call/FunctionList`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `ezjscore/hello` | *nothing* | 1 |
+| `ezjscore/hello` |  | 1 |
 | `ezjscore/call` | `call` | 4 |
 | `ezjscore/run` | `run` | 0 |
 
@@ -1159,20 +2950,30 @@ Fetch functions: `waiting`, `valid`, `archived`, `valid_nodes`, `block`, `allowe
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `ezmultiupload/upload` | *nothing* | 1 |
+| `ezmultiupload/upload` |  | 1 |
+| `ezmultiupload/service` |  | 0 |
 
 ### ezodf
 
-`extension/ezodf/modules/ezodf` — policies: `import`, `export`
+`extension/ezodf/modules/ezodf`; policies: `import`, `export`, `converter`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `ezodf/import` | `import` | 0 + 2 named |
 | `ezodf/export` | `export` | 0 + 2 named |
+| `ezodf/upload` | `import` | 0 |
+| `ezodf/batch` | `import` | 1 |
+| `ezodf/batchstatus` | `import` | 1 |
+| `ezodf/runs` | `import` | 0 |
+| `ezodf/exportfile` | `export` | 1 |
+| `ezodf/exportstatus` | `export` | 0 |
+| `ezodf/converter` | `converter` | 0 |
+| `ezodf/converterstatus` | `converter` | 0 |
+| `ezodf/converterfile` | `converter` | 1 |
 
 ### ezoe
 
-`extension/ezoe/modules/ezoe` — policies: `relations`, `editor`, `search`, `browse`, `disable_editor`
+`extension/ezoe/modules/ezoe`; policies: `relations`, `editor`, `search`, `browse`, `disable_editor`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1183,6 +2984,7 @@ Fetch functions: `waiting`, `valid`, `archived`, `valid_nodes`, `block`, `allowe
 | `ezoe/embed_view` | `editor` | 1 |
 | `ezoe/load` | `editor` | 3 |
 | `ezoe/spellcheck_rpc` | `editor` | 0 |
+| `ezoe/engine` | `editor` | 0 |
 
 ### flash
 
@@ -1190,34 +2992,45 @@ Fetch functions: `waiting`, `valid`, `archived`, `valid_nodes`, `block`, `allowe
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `flash/embed` | *nothing* | 1 |
+| `flash/embed` |  | 1 |
 
 ### git_manager
 
-`extension/git_manager/modules/git_manager` — policies: `git_manager`, `dump`
+`extension/git_manager/modules/git_manager`; policies: `git_manager`, `backup`, `push`, `remotes`, `submodules`, `dump`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `git_manager/dashboard` | `git_manager` | 0 |
 | `git_manager/commit_details` | `git_manager` | 1 |
-| `git_manager/dump` | `dump` | 0 |
-| `git_manager/download` | `dump` | 2 |
+| `git_manager/backup` |  | 0 |
+| `git_manager/dump` |  | 0 |
+| `git_manager/download` |  | 2 |
 
 ### googlesitemapdynamic
 
-`extension/bcgooglesitemaps/modules/googlesitemapdynamic` — policies: `sitemap`
+`extension/bcgooglesitemaps/modules/googlesitemapdynamic`; policies: `sitemap`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `googlesitemapdynamic/sitemap` | `sitemap` | 1 |
 
+### graphql
+
+`kernel/graphql`; policies: `playground`, `query`, `administrate`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `graphql/playground` | `playground` | 0 |
+| `graphql/query` | `query` | 0 |
+| `graphql/token` | `query` | 0 |
+
 ### hcaptcha
 
-`extension/hcaptcha/modules/hcaptcha` — policies: `bypass_captcha`
+`extension/hcaptcha/modules/hcaptcha`; policies: `bypass_captcha`
 
 ### info-collection
 
-`extension/sevenx_themes_media/modules/info-collection` — policies: `read`
+`extension/sevenx_themes_media/modules/info-collection`; policies: `read`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1226,15 +3039,14 @@ Fetch functions: `waiting`, `valid`, `archived`, `valid_nodes`, `block`, `allowe
 
 ### infocollector
 
-`kernel/infocollector` — policies: `read`
+`kernel/infocollector`; policies: `read`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `infocollector/overview` | `read` | 0 + 1 named |
 | `infocollector/collectionlist` | `read` | 1 + 1 named |
 | `infocollector/view` | `read` | 1 |
-
-Fetch functions: `collected_info_count`, `collected_info_count_list`, `collected_info_collection`, `collected_info_list`
+| `infocollector/export` | `read` | 1 |
 
 ### layout
 
@@ -1242,17 +3054,61 @@ Fetch functions: `collected_info_count`, `collected_info_count_list`, `collected
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `layout/set` | *nothing* | 1 |
+| `layout/set` |  | 1 |
 
-Fetch functions: `sitedesign_list`
+### mailpreferences
+
+`kernel/mailpreferences`; policies: `administrate`, `export`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `mailpreferences/settings` |  | 0 |
+| `mailpreferences/manage` |  | 1 |
+| `mailpreferences/unsubscribe` |  | 1 |
+| `mailpreferences/confirm` |  | 1 |
+| `mailpreferences/request` |  | 0 |
+| `mailpreferences/export` |  | 1 + 1 named |
+| `mailpreferences/admin` | `administrate` | 2 + 8 named |
+
+### migration
+
+`kernel/migration`; policies: `read`, `run`, `rollback`, `edit`, `remotes`, `deploy`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `migration/status` | `read` | 0 |
+| `migration/history` | `read` | 0 + 1 named |
+| `migration/log` | `read` | 1 |
+| `migration/stream` | `read` | 1 + 2 named |
+| `migration/dryrun` | `read` | 0 |
+| `migration/run` | `run` | 0 |
+| `migration/rollback` | `rollback` | 1 |
+| `migration/recording` | `edit` | 1 |
+| `migration/remotes` | `read` | 0 |
+| `migration/remote` | `remotes` | 1 |
+| `migration/deploy` | `read` | 0 |
+| `migration/deployment` | `read` | 1 |
+| `migration/editor` | `edit` | 1 |
+| `migration/trigger` |  | 0 |
+
+### moderation
+
+`kernel/moderation`; policies: `read`, `act`, `personaldata`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `moderation/recent` | `read` | 0 + 13 named |
+| `moderation/action` | `act` | 0 |
+| `moderation/report` | `act` | 1 |
 
 ### newsletter
 
-`extension/cjw_newsletter/modules/newsletter` — policies: `subscribe`, `configure`, `unsubscribe`, `subscription_list_csvimport`, `subscription_list_csvimport_import`, `subscription_list_csvexport`, `subscription_list`, `subscription_view`, `user_list`, `user_view`, `user_remove`, `user_edit`, `user_create`, `preview`, `archive`, `index`, `settings`, `send`, `mailbox_item_list`, `mailbox_item_view`, `mailbox_list`, `mailbox_edit`, `blacklist_item`, `import_list`, `import_view`, `admin`
+`extension/cjw_newsletter/modules/newsletter`; policies: `subscribe`, `configure`, `unsubscribe`, `subscription_list_csvimport`, `subscription_list_csvimport_import`, `subscription_list_csvexport`, `subscription_list`, `subscription_view`, `user_list`, `user_view`, `user_remove`, `user_edit`, `user_create`, `preview`, `archive`, `index`, `settings`, `send`, `mailbox_item_list`, `mailbox_item_view`, `mailbox_list`, `mailbox_edit`, `blacklist_item`, `import_list`, `import_view`, `admin`, `deliverability`, `editorial`, `approve`, `rendering`, `statistics`, `track`, `sms`, `sms_public`, `import_export`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `newsletter/index` | `index` | 0 |
+| `newsletter/job` | `index` | 1 |
 | `newsletter/settings` | `settings` | 0 |
 | `newsletter/mailbox_item_list` | `mailbox_item_list` | 0 |
 | `newsletter/mailbox_list` | `mailbox_list` | 0 |
@@ -1280,29 +3136,61 @@ Fetch functions: `sitedesign_list`
 | `newsletter/preview_archive` | `preview` | 3 |
 | `newsletter/send` | `send` | 1 |
 | `newsletter/send_abort` | `send` | 1 |
+| `newsletter/send_unknown` | `send` | 1 |
 | `newsletter/archive` | `archive` | 3 |
-
-Fetch functions: `subscription_list`, `subscription_list_count`, `import_subscription_list`, `import_subscription_list_count`, `user_list`, `user_list_count`, `edition_send_item_list`, `edition_send_item_list_count`
+| `newsletter/test_group_list` | `deliverability` | 0 |
+| `newsletter/test_group_edit` | `deliverability` | 1 |
+| `newsletter/segment_list` | `editorial` | 1 |
+| `newsletter/segment_edit` | `editorial` | 2 |
+| `newsletter/series_edit` | `editorial` | 1 |
+| `newsletter/mailin_address_list` | `deliverability` | 0 |
+| `newsletter/mailin_address_edit` | `deliverability` | 1 |
+| `newsletter/throttle` | `deliverability` | 0 |
+| `newsletter/suppression_import` | `deliverability` | 0 |
+| `newsletter/schedule_list` | `editorial` | 0 |
+| `newsletter/schedule_edit` | `editorial` | 1 |
+| `newsletter/article_pool_list` | `editorial` | 0 |
+| `newsletter/article_pool_edit` | `editorial` | 1 |
+| `newsletter/article_pool` | `editorial` | 1 |
+| `newsletter/approval` |  | 2 |
+| `newsletter/preview_as` | `preview` | 3 |
+| `newsletter/interest_list` | `rendering` | 0 |
+| `newsletter/interest_edit` | `rendering` | 1 |
+| `newsletter/skin_preview` | `rendering` | 2 |
+| `newsletter/r` | `track` | 3 |
+| `newsletter/o` | `track` | 2 |
+| `newsletter/report` | `statistics` | 1 |
+| `newsletter/statistics_export` | `statistics` | 1 |
+| `newsletter/ab_test` | `statistics` | 1 |
+| `newsletter/sms_send` | `sms` | 1 |
+| `newsletter/sms_confirm` | `sms_public` | 1 |
+| `newsletter/sms_inbound` | `sms_public` | 1 |
+| `newsletter/import_mapping` | `import_export` | 1 |
+| `newsletter/subscriber_export` | `import_export` | 1 |
+| `newsletter/migration_log` | `import_export` | 1 |
+| `newsletter/ai_assist` | `send` | 0 |
+| `newsletter/layout` | `editorial` | 2 |
 
 ### notification
 
-`kernel/notification` — policies: `use`, `administrate`
+`kernel/notification`; policies: `use`, `administrate`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `notification/settings` | `use` | 0 + 1 named |
+| `notification/settings` | `use` | 0 + 3 named |
 | `notification/runfilter` | `administrate` | 0 |
+| `notification/status` | `administrate` | 0 |
+| `notification/job` | `administrate` | 2 |
 | `notification/addtonotification` | `use` | 1 |
-
-Fetch functions: `handler_list`, `digest_handlers`, `digest_items`, `event_content`, `subscribed_nodes`, `subscribed_nodes_count`
 
 ### oauth
 
-`kernel/private/modules/oauth`
+`kernel/private/modules/oauth`; policies: `authorize`; limitations: `authorize/SiteAccess`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `oauth/authorize` | *nothing* | 0 |
+| `oauth/authorize` |  | 0 |
+| `oauth/logout` |  | 0 |
 
 ### oauthadmin
 
@@ -1310,34 +3198,44 @@ Fetch functions: `handler_list`, `digest_handlers`, `digest_items`, `event_conte
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `oauthadmin/list` | *nothing* | 0 |
-| `oauthadmin/edit` | *nothing* | 1 |
-| `oauthadmin/action` | *nothing* | 0 |
-| `oauthadmin/view` | *nothing* | 1 |
+| `oauthadmin/list` |  | 0 |
+| `oauthadmin/edit` |  | 1 |
+| `oauthadmin/action` |  | 0 |
+| `oauthadmin/view` |  | 1 |
+| `oauthadmin/keys` |  | 0 + 4 named |
+| `oauthadmin/keyaction` |  | 0 |
+
+### osm_proxy
+
+`extension/cjw_themes_jumper/modules/osm_proxy`; policies: `tiles`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `osm_proxy/tiles` | `tiles` | 3 + 1 named |
 
 ### owner
 
-`extension/ezownerchange/modules/owner` — policies: `change`
+`extension/ezownerchange/modules/owner`; policies: `change`, `subtree`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `owner/change` | *nothing* | 1 + 1 named |
+| `owner/change` | `change` | 1 + 3 named |
 
 ### package
 
-`kernel/package` — policies: `read`, `list`, `create`, `edit`, `remove`, `install`, `import`, `export`
+`kernel/package`; policies: `read`, `list`, `create`, `edit`, `remove`, `install`, `import`, `export`, `export_extension`; limitations: `read/Type`, `list/Type`, `create/Type`, `create/CreatorType`, `create/Role`, `edit/Type`, `remove/Type`, `install/Type`, `import/Type`, `export/Type`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `package/list` | `list` | 1 + 1 named |
+| `package/list` | `list` | 1 + 6 named |
 | `package/upload` | `import` | 0 |
-| `package/create` | `create` | 0 |
-| `package/export` | `export` | 1 |
-| `package/view` | `read` | 3 |
+| `package/create` | `create` | 0 + 5 named |
+| `package/export` | `export` | 2 + 1 named |
+| `package/view` | `read` | 3 + 6 named |
+| `package/viewfile` | `read` | 3 |
+| `package/compare` | `read` | 1 + 8 named |
 | `package/install` | `install` | 1 |
 | `package/uninstall` | `install` | 1 |
-
-Fetch functions: `list`, `maintainer_role_list`, `can_create`, `can_edit`, `can_import`, `can_install`, `can_export`, `can_read`, `can_list`, `can_remove`, `item`, `dependent_list`, `repository_list`
 
 ### paypal
 
@@ -1345,37 +3243,16 @@ Fetch functions: `list`, `maintainer_role_list`, `can_create`, `can_edit`, `can_
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `paypal/notify_url` | *nothing* | 0 |
+| `paypal/notify_url` |  | 0 |
 
 ### pdf
 
-`kernel/pdf` — policies: `create`, `edit`
+`kernel/pdf`; policies: `create`, `edit`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `pdf/edit` | `edit` | 2 + 1 named |
-| `pdf/list` | `edit` | 0 + 1 named |
-
-### pm
-
-`extension/ezpm/modules/pm` — policies: `list`, `blacklist`, `contacts`, `send_message`, `add_contact`, `stats`
-
-| View | Needs | Parameters |
-| --- | --- | --- |
-| `pm/message` | *nothing* | 1 |
-| `pm/list` | *nothing* | 0 |
-| `pm/list_inbox` | *nothing* | 0 |
-| `pm/list_sent` | *nothing* | 0 |
-| `pm/list_drafts` | *nothing* | 0 |
-| `pm/create` | *nothing* | 0 |
-| `pm/reply` | *nothing* | 1 |
-| `pm/edit` | *nothing* | 1 |
-| `pm/add` | *nothing* | 0 |
-| `pm/action` | *nothing* | 0 |
-| `pm/blacklist` | *nothing* | 0 |
-| `pm/contacts` | *nothing* | 0 |
-
-Fetch functions: `view_message`, `list`, `messages_stats`, `check_contact`
+| `pdf/list` | `edit` | 0 + 7 named |
 
 ### powercontent
 
@@ -1383,19 +3260,22 @@ Fetch functions: `view_message`, `list`, `messages_stats`, `check_contact`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `powercontent/action` | *nothing* | 0 |
+| `powercontent/action` |  | 0 |
 
 ### recaptcha
 
-`extension/recaptcha/modules/recaptcha` — policies: `bypass_captcha`
+`extension/recaptcha/modules/recaptcha`; policies: `bypass_captcha`
 
-### refund
+### requestshield
 
-`extension/ezauthorize/modules/refund`
+`extension/exp_request_shield/modules/requestshield`; policies: `read`, `manage`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `refund/refund` | *nothing* | 0 + 1 named |
+| `requestshield/dashboard` | `read` | 0 |
+| `requestshield/log` | `read` | 0 + 3 named |
+| `requestshield/rules` | `read` | 0 |
+| `requestshield/switch` | `manage` | 0 |
 
 ### role
 
@@ -1403,18 +3283,16 @@ Fetch functions: `view_message`, `list`, `messages_stats`, `check_contact`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `role/list` | *nothing* | 0 + 1 named |
-| `role/edit` | *nothing* | 1 |
-| `role/copy` | *nothing* | 1 |
-| `role/policyedit` | *nothing* | 1 |
-| `role/view` | *nothing* | 1 |
-| `role/assign` | *nothing* | 3 |
-
-Fetch functions: `role`
+| `role/list` |  | 0 + 4 named |
+| `role/edit` |  | 1 |
+| `role/copy` |  | 1 |
+| `role/policyedit` |  | 1 |
+| `role/view` |  | 1 |
+| `role/assign` |  | 3 |
 
 ### rss
 
-`kernel/rss` — policies: `feed`, `edit`
+`kernel/rss`; policies: `feed`, `edit`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1423,21 +3301,25 @@ Fetch functions: `role`
 | `rss/edit_import` | `edit` | 2 |
 | `rss/feed` | `feed` | 1 |
 
-Fetch functions: `has_export_by_node`, `export_by_node`
-
 ### search
 
-`kernel/search`
+`kernel/search`; policies: `stats`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `search/stats` | *nothing* | 0 + 1 named |
+| `search/stats` |  | 0 + 4 named |
 
-Fetch functions: `list_count`, `list`
+### secrets
+
+`kernel/secrets`; policies: `manage`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `secrets/list` | `manage` | 0 + 1 named |
 
 ### section
 
-`kernel/section` — policies: `assign`, `edit`, `view`
+`kernel/section`; policies: `assign`, `edit`, `view`; limitations: `assign/Class`, `assign/Section`, `assign/Owner`, `assign/NewSection`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1446,31 +3328,35 @@ Fetch functions: `list_count`, `list`
 | `section/edit` | `edit` | 1 |
 | `section/assign` | `assign` | 1 |
 
-Fetch functions: `object`, `list`, `object_list`, `object_list_count`, `roles`, `user_roles`
-
 ### settings
 
 `kernel/settings`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `settings/view` | *nothing* | 2 |
-| `settings/edit` | *nothing* | 5 |
+| `settings/view` |  | 2 + 4 named |
+| `settings/edit` |  | 5 |
 
 ### setup
 
-`kernel/setup` — policies: `administrate`, `install`, `managecache`, `managecronjobs`, `preload`, `setup`, `system_info`
+`kernel/setup`; policies: `administrate`, `install`, `logs`, `managelogs`, `unmasklogs`, `managecache`, `aliases`, `managealiases`, `managecronjobs`, `preload`, `setup`, `system_info`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `setup/init` | `install` | 0 |
 | `setup/cache` | `managecache` | 0 |
+| `setup/aliases` | `aliases` | 0 + 9 named |
+| `setup/aliasesfeed` | `aliases` | 0 + 7 named |
+| `setup/maintenance` | `administrate` | 0 |
+| `setup/telemetry` | `administrate` | 0 |
 | `setup/cachetoolbar` | `managecache` | 0 |
 | `setup/settingstoolbar` | `setup` | 0 |
 | `setup/session` | `administrate` | 1 |
 | `setup/info` | `system_info` | 1 |
+| `setup/sitedata` | `system_info` | 0 + 2 named |
+| `setup/languages` | `system_info` | 0 + 2 named |
 | `setup/rad` | `setup` | 0 + 1 named |
-| `setup/radsurvey` | `setup` | 0 + 4 named |
+| `setup/radsurvey` | `setup` | 0 + 5 named |
 | `setup/settingsextension` | `setup` | 0 |
 | `setup/contentextension` | `setup` | 0 |
 | `setup/modulewizard` | `setup` | 0 |
@@ -1478,17 +3364,26 @@ Fetch functions: `object`, `list`, `object_list`, `object_list_count`, `roles`, 
 | `setup/designextension` | `setup` | 0 |
 | `setup/handlerextension` | `setup` | 1 |
 | `setup/workflowevent` | `setup` | 0 |
+| `setup/moduletable` | `setup` | 0 + 3 named |
 | `setup/moduleextension` | `setup` | 0 |
 | `setup/datatype` | `setup` | 0 |
 | `setup/templateoperator` | `setup` | 0 |
+| `setup/reauth` | `setup` | 1 |
 | `setup/extensions` | `setup` | 2 |
-| `setup/menu` | `setup` | 0 |
+| `setup/menu` | `setup or administrate or managecache or managecronjobs or preload or system_info or logs or aliases` | 0 |
 | `setup/preload` | `preload` | 0 |
+| `setup/preloadjob` | `preload` | 2 |
 | `setup/preloadstream` | `preload` | 0 + 2 named |
 | `setup/cronjobs` | `managecronjobs` | 0 |
 | `setup/cronjobsstream` | `managecronjobs` | 0 + 1 named |
 | `setup/staticcachestream` | `managecache` | 0 + 4 named |
 | `setup/systemupgrade` | `setup` | 0 |
+| `setup/logs` | `logs` | 2 + 21 named |
+| `setup/logsmanage` | `managelogs` | 1 + 2 named |
+| `setup/logshealth` | `logs` | 0 |
+| `setup/logsdigest` | `logs` | 1 + 2 named |
+| `setup/logsfeed` | `logs` | 0 + 18 named |
+| `setup/logsaction` | `logs` | 0 |
 | `setup/toolbarlist` | `setup` | 1 |
 | `setup/toolbar` | `setup` | 2 |
 | `setup/menuconfig` | `setup` | 0 |
@@ -1497,21 +3392,24 @@ Fetch functions: `object`, `list`, `object_list`, `object_list_count`, `roles`, 
 | `setup/templateedit` | `setup` | 0 |
 | `setup/templatecreate` | `setup` | 0 |
 
-Fetch functions: `version`, `alias`, `major_version`, `minor_version`, `release`, `state`, `is_development`, `database_version`, `database_release`, `edition`
-
 ### shop
 
-`kernel/shop` — policies: `setup`, `administrate`, `buy`, `edit_status`, `setstatus`
+`kernel/shop`; policies: `setup`, `administrate`, `buy`, `myorders`, `edit_status`, `setstatus`; limitations: `setstatus/FromStatus`, `setstatus/ToStatus`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `shop/add` | `buy` | 2 |
 | `shop/orderview` | `buy` | 1 |
+| `shop/orderreceipt` |  | 1 + 1 named |
+| `shop/orderreciept` |  | 1 |
 | `shop/updatebasket` | `buy` | 0 |
 | `shop/basket` | `buy` | 0 + 1 named |
+| `shop/cart` | `buy` | 0 + 1 named |
 | `shop/register` | `buy` | 0 |
 | `shop/userregister` | `buy` | 0 |
 | `shop/wishlist` | `buy` | 0 + 1 named |
+| `shop/myorders` | `myorders` | 0 + 1 named |
+| `shop/dashboard` | `administrate` | 0 |
 | `shop/orderlist` | `administrate` | 0 + 1 named |
 | `shop/archivelist` | `administrate` | 0 + 1 named |
 | `shop/removeorder` | `administrate` | 0 |
@@ -1539,20 +3437,45 @@ Fetch functions: `version`, `alias`, `major_version`, `minor_version`, `release`
 | `shop/setpreferredcurrency` | `buy` | 0 + 1 named |
 | `shop/setusercountry` | `buy` | 0 + 1 named |
 
-Fetch functions: `basket`, `best_sell_list`, `related_purchase`, `wish_list`, `wish_list_count`, `current_wish_list`, `order`, `order_status_history_count`, `order_status_history`, `currency_list`, `currency`, `preferred_currency_code`, `user_country`, `product_category_list`, `product_category`
-
 ### sitemaps
 
 `extension/xrowmetadata/modules/sitemaps`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `sitemaps/index` | *nothing* | 0 |
-| `sitemaps/robots` | *nothing* | 0 |
+| `sitemaps/index` |  | 0 |
+| `sitemaps/robots` |  | 0 |
+
+### sqliimport
+
+`extension/sqliimport/modules/sqliimport`; policies: `manage`, `run`, `listimports`, `manageimports`; limitations: `manage/SQLIImport_Type`, `run/SQLIImport_Type`, `manageimports/SQLIImport_Type`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `sqliimport/list` | `manage or run or listimports or manageimports` | 0 + 5 named |
+| `sqliimport/run` | `manage or run or listimports or manageimports` | 1 + 2 named |
+| `sqliimport/mapping` | `manage or run or listimports or manageimports` | 1 |
+| `sqliimport/report` | `manage or run or listimports or manageimports` | 1 + 1 named |
+| `sqliimport/statistics` | `manage or run or listimports or manageimports` | 0 + 12 named |
+| `sqliimport/action` | `manage or run or listimports or manageimports` | 0 |
+| `sqliimport/edit` | `manage or manageimports` | 1 + 7 named |
+| `sqliimport/schedules` | `manage or run or listimports or manageimports` | 0 + 1 named |
+| `sqliimport/catalogue` | `manage or run or listimports or manageimports` | 0 + 2 named |
+| `sqliimport/settings` | `manage or manageimports` | 0 |
+| `sqliimport/transfer` | `manage or manageimports` | 0 |
+| `sqliimport/templates` | `manage or manageimports` | 0 + 2 named |
+| `sqliimport/trigger` |  | 3 |
+| `sqliimport/items` | `manage or run or listimports or manageimports` | 0 + 1 named |
+| `sqliimport/scheduledlist` | `manage or run or listimports or manageimports` | 0 |
+| `sqliimport/addimport` | `manage or manageimports` | 0 |
+| `sqliimport/addscheduled` | `manage or manageimports` | 1 |
+| `sqliimport/removescheduled` | `manage or manageimports` | 1 |
+| `sqliimport/alterimport` | `manage or manageimports` | 2 |
+| `sqliimport/purgelist` | `manage or manageimports` | 0 |
 
 ### state
 
-`kernel/state` — policies: `administrate`, `assign`
+`kernel/state`; policies: `administrate`, `assign`; limitations: `assign/Class`, `assign/Section`, `assign/Owner`, `assign/Group`, `assign/Node`, `assign/Subtree`, `assign/StateGroup_review_hold`, `assign/StateGroup_help_status`, `assign/NewState`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1563,19 +3486,34 @@ Fetch functions: `basket`, `best_sell_list`, `related_purchase`, `wish_list`, `w
 | `state/view` | `administrate` | 3 |
 | `state/edit` | `administrate` | 2 |
 
+### staticpublish
+
+`kernel/staticpublish`; policies: `read`, `build`, `publish`, `setup`; limitations: `read/Target`, `build/Target`, `publish/Target`, `setup/Target`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `staticpublish/dashboard` | `read` | 0 |
+| `staticpublish/target` | `setup` | 1 |
+| `staticpublish/build` | `build` | 1 |
+| `staticpublish/stream` | `read` | 1 + 1 named |
+| `staticpublish/preview` | `read` | 1 |
+| `staticpublish/serve` | `read` | 0 |
+| `staticpublish/history` | `read` | 1 |
+| `staticpublish/log` | `read` | 1 |
+| `staticpublish/keys` | `setup` | 1 |
+| `staticpublish/form` |  | 0 |
+
 ### switchlanguage
 
 `kernel/private/modules/switchlanguage`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `switchlanguage/to` | *nothing* | 1 |
-
-Fetch functions: `url_alias`
+| `switchlanguage/to` |  | 1 |
 
 ### syndication
 
-`extension/syndication/modules/syndication` — policies: `import_object_status`, `view_export`, `edit_export`, `remove_feed`, `create_feed`, `menu`, `view_import`, `edit_import`, `view_export_info`, `create_import`, `fetch_feed`
+`extension/syndication/modules/syndication`; policies: `import_object_status`, `view_export`, `edit_export`, `remove_feed`, `create_feed`, `menu`, `view_import`, `edit_import`, `view_export_info`, `create_import`, `fetch_feed`; limitations: `fetch_feed/FeedID`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1589,12 +3527,13 @@ Fetch functions: `url_alias`
 | `syndication/list_source_filter` | `edit_export` | 1 |
 | `syndication/edit_source_filter` | `edit_export` | 1 |
 | `syndication/edit_import_filter` | `edit_import` | 1 |
-| `syndication/import_info` | `import_view` | 1 |
-| `syndication/feed_info` | `view_export_info` | 1 |
+| `syndication/import_info` | `view_import` | 1 + 1 named |
+| `syndication/feed_info` | `view_export_info` | 1 + 1 named |
+| `syndication/job` | `menu` | 1 |
 
 ### tags
 
-`extension/eztags/modules/tags` — policies: `read`, `dashboard`, `id`, `view`, `add`, `addsynonym`, `edit`, `editsynonym`, `delete`, `deletesynonym`, `makesynonym`, `merge`, `search`
+`extension/eztags/modules/tags`; policies: `read`, `dashboard`, `id`, `view`, `add`, `addsynonym`, `edit`, `editsynonym`, `delete`, `deletesynonym`, `makesynonym`, `merge`, `search`; limitations: `add/Tag`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1616,24 +3555,54 @@ Fetch functions: `url_alias`
 | `tags/merge` | `merge` | 1 |
 | `tags/search` | `search` | 0 + 1 named |
 
-Fetch functions: `tag`, `tags_by_keyword`, `tag_by_remote_id`, `tag_by_url`, `list`, `list_count`, `tree`, `tree_count`, `latest_tags`
-
 ### trigger
 
 `kernel/trigger`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `trigger/list` | *nothing* | 0 |
+| `trigger/list` |  | 0 |
+
+### tron
+
+`extension/tron/modules/tron`; policies: `use`, `admin`, `tokens`, `audit`, `centre_read`, `centre_write`, `centre_decide`, `katalyst_read`, `katalyst_detail`, `web`, `browser`, `browser_install`, `validate`, `diff`, `api_read`, `api_write`, `api_http`, `users`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `tron/mcp` |  | 1 |
+| `tron/dashboard` | `admin` | 0 |
+| `tron/tokens` | `tokens` | 0 + 2 named |
+| `tron/programs` | `admin` | 0 |
+| `tron/audit` | `audit` | 0 + 7 named |
+| `tron/activity` | `audit` | 0 + 11 named |
+| `tron/settings` | `admin` | 0 |
+| `tron/rules` | `admin` | 0 |
+| `tron/skills` | `admin` | 0 + 6 named |
+| `tron/diff` | `diff` | 0 |
+
+### uiswitch
+
+`kernel/uiswitch`; policies: `language`, `design`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `uiswitch/set` |  | 0 |
+| `uiswitch/state` |  | 0 |
 
 ### update
 
-`extension/ezupdate/modules/update` — policies: `ezupdate`, `dump`
+`extension/ezupdate/modules/update`; policies: `ezupdate`, `manage`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
 | `update/dashboard` | `ezupdate` | 0 |
-| `update/show` | `ezupdate` | 1 |
+| `update/installed` | `ezupdate` | 1 |
+| `update/browse` | `ezupdate` | 0 + 1 named |
+| `update/package` | `ezupdate` | 2 |
+| `update/servers` | `manage` | 0 |
+| `update/packages` | `ezupdate` | 1 |
+| `update/fund` | `ezupdate` | 1 + 1 named |
+| `update/job` | `ezupdate` | 2 |
 
 ### url
 
@@ -1641,15 +3610,13 @@ Fetch functions: `tag`, `tags_by_keyword`, `tag_by_remote_id`, `tag_by_url`, `li
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `url/list` | *nothing* | 1 + 1 named |
-| `url/view` | *nothing* | 1 + 1 named |
-| `url/edit` | *nothing* | 1 |
-
-Fetch functions: `list`, `list_count`
+| `url/list` |  | 1 + 3 named |
+| `url/view` |  | 1 + 1 named |
+| `url/edit` |  | 1 |
 
 ### user
 
-`kernel/user` — policies: `login`, `password`, `preferences`, `register`, `selfedit`, `activation`
+`kernel/user`; policies: `login`, `password`, `preferences`, `register`, `selfedit`, `activation`, `hygiene`, `deactivate`, `sessions`, `audit`, `sessions_manage`, `passkeys_manage`; limitations: `login/SiteAccess`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1657,19 +3624,48 @@ Fetch functions: `list`, `list_count`
 | `user/login` | `login` | 0 |
 | `user/setting` | `preferences` | 1 |
 | `user/preferences` | `login` | 3 |
+| `user/megamenu` | `login` | 1 |
+| `user/passkeys` | `login` | 1 |
 | `user/password` | `password` | 1 |
 | `user/forgotpassword` | `password` | 1 |
 | `user/edit` | `login` | 1 |
 | `user/register` | `register` | 1 |
 | `user/activate` | `login` | 2 |
 | `user/success` | `register` | 0 |
-| `user/unactivated` | `activation` | 2 + 1 named |
+| `user/unactivated` | `activation` | 2 + 2 named |
+| `user/hygiene` | `hygiene` | 0 + 1 named |
+| `user/deactivate` | `deactivate` | 0 |
+| `user/registration` | `login` | 1 |
+| `user/sessions` | `login` | 1 |
+| `user/security` | `login` | 1 + 2 named |
+| `user/audit` | `audit` | 0 + 1 named |
+| `user/sessionreport` | `sessions_manage` | 0 |
 
-Fetch functions: `current_user`, `is_logged_in`, `logged_in_count`, `anonymous_count`, `logged_in_list`, `logged_in_users`, `user_role`, `member_of`, `has_access_to`
+### user2fa
+
+`extension/sevenx_authentication_2fa/modules/user2fa`; policies: `verify`, `setup`, `callback`, `oauth`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `user2fa/verify` | `verify` | 0 + 1 named |
+| `user2fa/setup` | `setup` | 0 |
+| `user2fa/callback` | `callback` | 1 |
+| `user2fa/oauth` | `oauth` | 1 |
+
+### usernotification
+
+`kernel/usernotification`; policies: `use`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `usernotification/list` | `use` | 0 + 6 named |
+| `usernotification/open` | `use` | 1 |
+| `usernotification/action` | `use` | 0 |
+| `usernotification/preferences` | `use` | 0 + 1 named |
 
 ### userpaex
 
-`extension/ezmbpaex/modules/userpaex` — policies: `password`, `editpaex`
+`extension/ezmbpaex/modules/userpaex`; policies: `password`, `editpaex`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
@@ -1678,25 +3674,39 @@ Fetch functions: `current_user`, `is_logged_in`, `logged_in_count`, `anonymous_c
 
 ### visual
 
+`extension/exp_code/modules/visual`; policies: `read`, `edit`, `publish`, `git`, `shell`, `secrets`; limitations: `read/Scope`, `edit/Scope`, `publish/Scope`
+
+| View | Needs | Parameters |
+| --- | --- | --- |
+| `visual/toolbarlist` |  | 1 |
+| `visual/toolbar` |  | 2 |
+| `visual/menuconfig` |  | 0 + 1 named |
+| `visual/templatelist` | `read` | 0 + 2 named |
+| `visual/templateview` |  | 0 |
+| `visual/templateedit` | `read` | 0 + 2 named |
+| `visual/templatecreate` |  | 0 + 4 named |
+| `visual/code` | `read` | 0 + 3 named |
+| `visual/codeapi` | `read` | 0 |
+| `visual/codereauth` | `read` | 0 |
+| `visual/codepreviewrender` |  | 1 |
+
+### visual
+
 `kernel/visual`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `visual/toolbarlist` | *nothing* | 1 |
-| `visual/toolbar` | *nothing* | 2 |
-| `visual/menuconfig` | *nothing* | 0 |
-| `visual/templatelist` | *nothing* | 0 + 1 named |
-| `visual/templateview` | *nothing* | 0 |
-| `visual/templateedit` | *nothing* | 0 + 1 named |
-| `visual/templatecreate` | *nothing* | 0 + 4 named |
+| `visual/toolbarlist` |  | 1 |
+| `visual/toolbar` |  | 2 |
+| `visual/menuconfig` |  | 0 + 1 named |
+| `visual/templatelist` |  | 0 + 2 named |
+| `visual/templateview` |  | 0 |
+| `visual/templateedit` |  | 0 + 1 named |
+| `visual/templatecreate` |  | 0 + 4 named |
 
-### websitetoolbar
+### webhook
 
-`extension/ezwt/modules/websitetoolbar` — policies: `use`
-
-| View | Needs | Parameters |
-| --- | --- | --- |
-| `websitetoolbar/sort` | `use` | 1 + 5 named |
+`kernel/webhook`; policies: `read`, `manage`
 
 ### workflow
 
@@ -1704,27 +3714,101 @@ Fetch functions: `current_user`, `is_logged_in`, `logged_in_count`, `anonymous_c
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `workflow/view` | *nothing* | 1 |
-| `workflow/edit` | *nothing* | 3 |
-| `workflow/groupedit` | *nothing* | 1 |
-| `workflow/down` | *nothing* | 2 |
-| `workflow/up` | *nothing* | 2 |
-| `workflow/workflowlist` | *nothing* | 1 |
-| `workflow/grouplist` | *nothing* | 0 |
-| `workflow/process` | *nothing* | 1 |
-| `workflow/run` | *nothing* | 1 |
-| `workflow/event` | *nothing* | 2 |
-| `workflow/processlist` | *nothing* | 0 + 1 named |
-
-Fetch functions: `workflow_statuses`, `workflow_type_statuses`
+| `workflow/view` |  | 1 |
+| `workflow/edit` |  | 3 |
+| `workflow/groupedit` |  | 1 |
+| `workflow/down` |  | 2 |
+| `workflow/up` |  | 2 |
+| `workflow/workflowlist` |  | 1 |
+| `workflow/grouplist` |  | 0 |
+| `workflow/process` |  | 1 |
+| `workflow/run` |  | 1 |
+| `workflow/event` |  | 2 |
+| `workflow/processlist` |  | 0 + 2 named |
 
 ### xrowextract
 
-`extension/xrowextract/modules/xrowextract` — policies: `csv`
+`extension/xrowextract/modules/xrowextract`; policies: `schedule`, `destinations`, `history`, `csv`, `password_hash`, `jobs`, `all_jobs`, `import`
 
 | View | Needs | Parameters |
 | --- | --- | --- |
-| `xrowextract/csv` | `csv` | 0 |
+| `xrowextract/csv` | `csv` | 0 + 4 named |
+| `xrowextract/subtree_classes` | `csv` | 1 |
+| `xrowextract/archive` | `csv` | 0 |
+| `xrowextract/jobs` | `jobs` | 0 |
+| `xrowextract/job_status` | `jobs` | 1 |
+| `xrowextract/job_download` | `jobs` | 2 |
+| `xrowextract/import` | `import` | 0 + 1 named |
+| `xrowextract/upload_chunk` | `import` | 0 |
+| `xrowextract/package` | `import` | 1 |
+| `xrowextract/schedules` | `schedule` | 1 |
+| `xrowextract/destinations` | `destinations` | 1 |
+| `xrowextract/history` | `history` | 0 |
+| `xrowextract/browse` | `import` | 3 |
+| `xrowextract/compare` | `import` | 2 |
+| `xrowextract/browse_file` | `import` | 2 |
+
+<!-- generated: exp:rad:survey modules (end) -->
+
+## Commands, cronjob parts and views as classes
+
+Every command, cronjob part and module view whose code is a class. A class of your own that extends one of these is
+named in `site.ini` and runs instead of it:
+[Commands, cronjob parts and module views as classes](cli_cronjob_view_abstractions.md).
+
+<!-- generated: exp:rad:survey runnables (start) -->
+
+| Kind | From | Number | Classes |
+| --- | --- | --- | --- |
+| commands | `bccie` | 3 | `Exponential\Command\Extension\Bccie\Export`, `Exponential\Command\Extension\Bccie\Purge`, `Exponential\Command\Extension\Bccie\Status` |
+| commands | `cjw_newsletter` | 14 | `Exponential\Command\Extension\CjwNewsletter\ClassLanguages`, `Exponential\Command\Extension\CjwNewsletter\Createoutput`, `Exponential\Command\Extension\CjwNewsletter\Dbschema`, `Exponential\Command\Extension\CjwNewsletter\Deliverability`, `Exponential\Command\Extension\CjwNewsletter\ImportEznewsletter`, `Exponential\Command\Extension\CjwNewsletter\Import`, `Exponential\Command\Extension\CjwNewsletter\Iniloader`, `Exponential\Command\Extension\CjwNewsletter\Mailbox`, `Exponential\Command\Extension\CjwNewsletter\Queue`, `Exponential\Command\Extension\CjwNewsletter\Repair`, `Exponential\Command\Extension\CjwNewsletter\Schedule`, `Exponential\Command\Extension\CjwNewsletter\Statistics`, `Exponential\Command\Extension\CjwNewsletter\Status`, `Exponential\Command\Extension\CjwNewsletter\TranslatableFields` |
+| commands | `enhancedselection2` | 2 | `Exponential\Command\Extension\Enhancedselection2\MigrateToDatabase`, `Exponential\Command\Extension\Enhancedselection2\Updateenhancedselection` |
+| commands | `expchangeclass` | 2 | `Exponential\Command\Extension\Expchangeclass\Addpolicies`, `Exponential\Command\Extension\Expchangeclass\Changeclass` |
+| commands | `explayouts` | 3 | `Exponential\Command\Extension\Explayouts\Updatecomponentblockidentifiers`, `Exponential\Command\Extension\Explayouts\Updatelinklocationreferences`, `Exponential\Command\Extension\Explayouts\Upgrade` |
+| commands | `explayouts_core` | 14 | `Exponential\Command\Extension\ExplayoutsCore\LayoutsApply`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsBlock`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsBlocks`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsDraft`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsGet`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsHistory`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsPublish`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsRevert`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsRule`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsSchema`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsSiteSpec`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsSpecCommand`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsTypes`, `Exponential\Command\Extension\ExplayoutsCore\LayoutsValidate` |
+| commands | `explayouts_ui` | 1 | `Exponential\Command\Extension\ExplayoutsUi\Layouts` |
+| commands | `ezprestapi` | 1 | `Exponential\Command\Extension\Ezprestapi\Ezrestcall` |
+| commands | `eztags` | 1 | `Exponential\Command\Extension\Eztags\Convertezkeyword` |
+| commands | `ezupdate` | 1 | `Exponential\Command\Extension\Ezupdate\Ezupdate` |
+| commands | `git_manager` | 8 | `Exponential\Command\Extension\GitManager\BackupCreate`, `Exponential\Command\Extension\GitManager\BackupDelete`, `Exponential\Command\Extension\GitManager\BackupInfo`, `Exponential\Command\Extension\GitManager\BackupList`, `Exponential\Command\Extension\GitManager\Remote`, `Exponential\Command\Extension\GitManager\Submodule`, `Exponential\Command\Extension\GitManager\UpgradePolicyDumpToBackup`, `Exponential\Command\Extension\GitManager\WorkingCopy` |
+| commands | `kernel` | 168 | `Exponential\Command\Kernel\Accesscheck`, `Exponential\Command\Kernel\Addanonymouspublicpolicies`, `Exponential\Command\Kernel\Adddefaultstates`, `Exponential\Command\Kernel\Addeditorpolicies`, `Exponential\Command\Kernel\Addexphelpreadpolicy`, `Exponential\Command\Kernel\Addmembermanagement`, `Exponential\Command\Kernel\Addoauthauthorizepolicy`, `Exponential\Command\Kernel\Adduserapproval`, `Exponential\Command\Kernel\Audit`, `Exponential\Command\Kernel\Autoloadoverrides`, `Exponential\Command\Kernel\Benchmark`, `Exponential\Command\Kernel\Cache`, `Exponential\Command\Kernel\Changelog2xmltext`, `Exponential\Command\Kernel\Changelog`, `Exponential\Command\Kernel\Checkclasses`, `Exponential\Command\Kernel\Checkdbfiles`, `Exponential\Command\Kernel\Cleanuppolicies`, `Exponential\Command\Kernel\Cleanuprss`, `Exponential\Command\Kernel\Cleanupversions`, `Exponential\Command\Kernel\Clusterize`, `Exponential\Command\Kernel\Clusterpurge`, `Exponential\Command\Kernel\Collaborationsampledata`, `Exponential\Command\Kernel\Configphp`, `Exponential\Command\Kernel\Contentcheck`, `Exponential\Command\Kernel\Convertezenumtoezselection`, `Exponential\Command\Kernel\Convertprice2multiprice`, `Exponential\Command\Kernel\Dfscleanup`, `Exponential\Command\Kernel\Expaccessimport`, `Exponential\Command\Kernel\Expapicontract`, `Exponential\Command\Kernel\Expapicontractcheck`, `Exponential\Command\Kernel\Expapiezjscoreinventory`, `Exponential\Command\Kernel\Expapiopenapiexport`, `Exponential\Command\Kernel\Expapioperationsexport`, `Exponential\Command\Kernel\Expbackfillordersiteaccess`, `Exponential\Command\Kernel\Expbuild`, `Exponential\Command\Kernel\Expcassandraimport`, `Exponential\Command\Kernel\Expclusterbase`, `Exponential\Command\Kernel\Expclusterdisable`, `Exponential\Command\Kernel\Expclusterenable`, `Exponential\Command\Kernel\Expclusters3check`, `Exponential\Command\Kernel\Expclusters3migrate`, `Exponential\Command\Kernel\Expcontentjob`, `Exponential\Command\Kernel\Expcouchbaseimport`, `Exponential\Command\Kernel\Expcustomtagexport`, `Exponential\Command\Kernel\Expcustomtagparity`, `Exponential\Command\Kernel\Expcustomtagscan`, `Exponential\Command\Kernel\Expcustomtagstrings`, `Exponential\Command\Kernel\Expencryption`, `Exponential\Command\Kernel\Expgraphqlbench`, `Exponential\Command\Kernel\Expgraphqldisable`, `Exponential\Command\Kernel\Expgraphqlenable`, `Exponential\Command\Kernel\Expgraphqlkeys`, `Exponential\Command\Kernel\Expgraphqlpersist`, `Exponential\Command\Kernel\Expgraphqlpublickey`, `Exponential\Command\Kernel\Expgraphqlquery`, `Exponential\Command\Kernel\Expgraphqlschema`, `Exponential\Command\Kernel\Expgraphqlschemaexport`, `Exponential\Command\Kernel\Expgraphqlstarter`, `Exponential\Command\Kernel\Expgraphqlstatus`, `Exponential\Command\Kernel\Expgraphqlwebhooks`, `Exponential\Command\Kernel\Exphelp`, `Exponential\Command\Kernel\Exphelpcontent`, `Exponential\Command\Kernel\Exphelpexamples`, `Exponential\Command\Kernel\Expi18ndraft`, `Exponential\Command\Kernel\Expimagealias`, `Exponential\Command\Kernel\Expimagealiasdrain`, `Exponential\Command\Kernel\Explanguageextra`, `Exponential\Command\Kernel\Explanguagepurgeleftovers`, `Exponential\Command\Kernel\Explogs`, `Exponential\Command\Kernel\Exploremipsumfill`, `Exponential\Command\Kernel\Explovestack`, `Exponential\Command\Kernel\ExpmigrationBase`, `Exponential\Command\Kernel\Expoauthclient`, `Exponential\Command\Kernel\Expoauthkeys`, `Exponential\Command\Kernel\Expradsurvey`, `Exponential\Command\Kernel\Expreadonlycheck`, `Exponential\Command\Kernel\ExpstaticBase`, `Exponential\Command\Kernel\Exptemplatecheck`, `Exponential\Command\Kernel\Exptemplateconvert`, `Exponential\Command\Kernel\Exptemplateconvertdiff`, `Exponential\Command\Kernel\Exptemplateconvertstpltotpl`, `Exponential\Command\Kernel\Exptemplateconvertstpltotwig`, `Exponential\Command\Kernel\Exptemplateconverttpltostpl`, `Exponential\Command\Kernel\Exptemplateconverttpltotwig`, `Exponential\Command\Kernel\Exptemplateconverttwigtostpl`, `Exponential\Command\Kernel\Exptemplateconverttwigtotpl`, `Exponential\Command\Kernel\Exptemplateengines`, `Exponential\Command\Kernel\Exptroncatalogueexport`, `Exponential\Command\Kernel\ExpurlBase`, `Exponential\Command\Kernel\ExpuserBase`, `Exponential\Command\Kernel\Expviewcountcollect`, `Exponential\Command\Kernel\Expviewcountupdate`, `Exponential\Command\Kernel\Expwtmigratefromezwt`, `Exponential\Command\Kernel\Ezapplytemplate`, `Exponential\Command\Kernel\Ezasynchronouspublisher`, `Exponential\Command\Kernel\Ezcache`, `Exponential\Command\Kernel\Ezcheckphptag`, `Exponential\Command\Kernel\Ezchecktranslation`, `Exponential\Command\Kernel\Ezcontentcache`, `Exponential\Command\Kernel\Ezconvert2isbn13`, `Exponential\Command\Kernel\Ezconvertdbcharset`, `Exponential\Command\Kernel\Ezconvertmysqltabletype`, `Exponential\Command\Kernel\Ezcreatedeactivatedusergroup`, `Exponential\Command\Kernel\Ezcsvexport`, `Exponential\Command\Kernel\Ezcsvimport`, `Exponential\Command\Kernel\Ezexec`, `Exponential\Command\Kernel\Ezflowupgrade`, `Exponential\Command\Kernel\Ezgeneratetranslationcache`, `Exponential\Command\Kernel\Ezimportdbafile`, `Exponential\Command\Kernel\Ezpgenerateautoloads`, `Exponential\Command\Kernel\Ezpm`, `Exponential\Command\Kernel\Ezpublishingbenchmark`, `Exponential\Command\Kernel\Ezrequestrules`, `Exponential\Command\Kernel\Ezsessiongc`, `Exponential\Command\Kernel\Ezsqldiff`, `Exponential\Command\Kernel\Ezsqldumpisbndata`, `Exponential\Command\Kernel\Ezsqldumpschema`, `Exponential\Command\Kernel\Ezsqlinsertschema`, `Exponential\Command\Kernel\Ezsubtreecopy`, `Exponential\Command\Kernel\Ezsubtreeremove`, `Exponential\Command\Kernel\Eztc`, `Exponential\Command\Kernel\Eztemplatecheck`, `Exponential\Command\Kernel\Ezwebincommon`, `Exponential\Command\Kernel\Ezwebininstall`, `Exponential\Command\Kernel\Ezwebinupgrade`, `Exponential\Command\Kernel\Flatten`, `Exponential\Command\Kernel\Frankenphp`, `Exponential\Command\Kernel\I18n`, `Exponential\Command\Kernel\Ini`, `Exponential\Command\Kernel\Install`, `Exponential\Command\Kernel\Installcrontab`, `Exponential\Command\Kernel\Kickstarter`, `Exponential\Command\Kernel\Mailbounces`, `Exponential\Command\Kernel\Mailconsent`, `Exponential\Command\Kernel\Mailgate`, `Exponential\Command\Kernel\Mailpreferences`, `Exponential\Command\Kernel\Mailstatus`, `Exponential\Command\Kernel\Mailsuppression`, `Exponential\Command\Kernel\Maintenance`, `Exponential\Command\Kernel\Makestaticcache`, `Exponential\Command\Kernel\Notificationevents`, `Exponential\Command\Kernel\Notificationrun`, `Exponential\Command\Kernel\Notificationstatus`, `Exponential\Command\Kernel\Notificationsubscriptions`, `Exponential\Command\Kernel\Phar`, `Exponential\Command\Kernel\Preload`, `Exponential\Command\Kernel\Preloadjob`, `Exponential\Command\Kernel\PublishContent`, `Exponential\Command\Kernel\Resetuserpassword`, `Exponential\Command\Kernel\Runcronjobs`, `Exponential\Command\Kernel\Services`, `Exponential\Command\Kernel\Setupfiles`, `Exponential\Command\Kernel\Solr`, `Exponential\Command\Kernel\Syscard`, `Exponential\Command\Kernel\Systeminfo`, `Exponential\Command\Kernel\Trashpurge`, `Exponential\Command\Kernel\Updateisbn13`, `Exponential\Command\Kernel\Updateniceurls`, `Exponential\Command\Kernel\Updatesearchindex`, `Exponential\Command\Kernel\UpgradeBase`, `Exponential\Command\Kernel\Userlogincheck`, `Exponential\Command\Kernel\Usernotificationsubscriptions`, `Exponential\Command\Kernel\Userpasswordchangerequired`, `Exponential\Command\Kernel\VelocityWarmup`, `Exponential\Command\Kernel\Velocity`, `Exponential\Command\Kernel\VerifyAliases`, `Exponential\Command\Kernel\Warm`, `Exponential\Command\Kernel\Webserver` |
+| commands | `syndication` | 4 | `Exponential\Command\Extension\Syndication\Export`, `Exponential\Command\Extension\Syndication\Import`, `Exponential\Command\Extension\Syndication\Install`, `Exponential\Command\Extension\Syndication\Status` |
+| commands | `xrowextract` | 9 | `Exponential\Command\Extension\Xrowextract\Archive`, `Exponential\Command\Extension\Xrowextract\Csv`, `Exponential\Command\Extension\Xrowextract\Destination`, `Exponential\Command\Extension\Xrowextract\History`, `Exponential\Command\Extension\Xrowextract\Import`, `Exponential\Command\Extension\Xrowextract\Job`, `Exponential\Command\Extension\Xrowextract\Package`, `Exponential\Command\Extension\Xrowextract\Requirements`, `Exponential\Command\Extension\Xrowextract\Schedule` |
+| cronjob parts | `bccie` | 2 | `Exponential\Cronjob\Extension\Bccie\Exportcsv`, `Exponential\Cronjob\Extension\Bccie\Exportsylk` |
+| cronjob parts | `bcgooglesitemaps` | 2 | `Exponential\Cronjob\Extension\Bcgooglesitemaps\Generate`, `Exponential\Cronjob\Extension\Bcgooglesitemaps\Generatemultilingual` |
+| cronjob parts | `cjw_newsletter` | 3 | `Exponential\Cronjob\Extension\CjwNewsletter\CjwNewsletterMailbox`, `Exponential\Cronjob\Extension\CjwNewsletter\CjwNewsletterMailqueueCreate`, `Exponential\Cronjob\Extension\CjwNewsletter\CjwNewsletterMailqueueProcess` |
+| cronjob parts | `kernel` | 40 | `Exponential\Cronjob\Kernel\Accountdeletions`, `Exponential\Cronjob\Kernel\Audit`, `Exponential\Cronjob\Kernel\BasketCleanup`, `Exponential\Cronjob\Kernel\Cachecleanup`, `Exponential\Cronjob\Kernel\Cleanuprss`, `Exponential\Cronjob\Kernel\Clusterpurge`, `Exponential\Cronjob\Kernel\Contentcheck`, `Exponential\Cronjob\Kernel\Contentjobs`, `Exponential\Cronjob\Kernel\Datatablesync`, `Exponential\Cronjob\Kernel\DirectUploadCleanup`, `Exponential\Cronjob\Kernel\Exphelp`, `Exponential\Cronjob\Kernel\Explogrotate`, `Exponential\Cronjob\Kernel\Graphqlwebhooks`, `Exponential\Cronjob\Kernel\Hide`, `Exponential\Cronjob\Kernel\HttpcacheCleanup`, `Exponential\Cronjob\Kernel\Imagealiasbacklog`, `Exponential\Cronjob\Kernel\Indexcontent`, `Exponential\Cronjob\Kernel\InternalDraftsCleanup`, `Exponential\Cronjob\Kernel\Linkcheck`, `Exponential\Cronjob\Kernel\Mailbounces`, `Exponential\Cronjob\Kernel\Mailpreferences`, `Exponential\Cronjob\Kernel\Migrationpush`, `Exponential\Cronjob\Kernel\Notification`, `Exponential\Cronjob\Kernel\OldDraftsCleanup`, `Exponential\Cronjob\Kernel\QuerycacheCleanup`, `Exponential\Cronjob\Kernel\Rssimport`, `Exponential\Cronjob\Kernel\Searchalerts`, `Exponential\Cronjob\Kernel\SessionGc`, `Exponential\Cronjob\Kernel\StaticcacheCleanup`, `Exponential\Cronjob\Kernel\Staticpublish`, `Exponential\Cronjob\Kernel\Subtreeexpirycleanup`, `Exponential\Cronjob\Kernel\Trashpurge`, `Exponential\Cronjob\Kernel\Unlock`, `Exponential\Cronjob\Kernel\Unpublish`, `Exponential\Cronjob\Kernel\Updateviewcount`, `Exponential\Cronjob\Kernel\Useraudit`, `Exponential\Cronjob\Kernel\Usernotification`, `Exponential\Cronjob\Kernel\Usersessions`, `Exponential\Cronjob\Kernel\Viewcountcollect`, `Exponential\Cronjob\Kernel\Workflow` |
+| cronjob parts | `syndication` | 2 | `Exponential\Cronjob\Extension\Syndication\ExportFeed`, `Exponential\Cronjob\Extension\Syndication\ImportFeed` |
+| cronjob parts | `xrowextract` | 1 | `Exponential\Cronjob\Extension\Xrowextract\Xrowextract` |
+| cronjob parts | `xrowmetadata` | 4 | `Exponential\Cronjob\Extension\Xrowmetadata\Archivesitemap`, `Exponential\Cronjob\Extension\Xrowmetadata\Mobilesitemap`, `Exponential\Cronjob\Extension\Xrowmetadata\Newssitemap`, `Exponential\Cronjob\Extension\Xrowmetadata\Sitemap` |
+| views | `bccie` | 3 | `Exponential\View\Extension\Bccie\Bccie\Doexport`, `Exponential\View\Extension\Bccie\Bccie\Export`, `Exponential\View\Extension\Bccie\Bccie\Overview` |
+| views | `bcgooglesitemaps` | 1 | `Exponential\View\Extension\Bcgooglesitemaps\Googlesitemapdynamic\Sitemap` |
+| views | `cjw_newsletter` | 63 | `Exponential\View\Extension\CjwNewsletter\Newsletter\AbTest`, `Exponential\View\Extension\CjwNewsletter\Newsletter\AiAssist`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Approval`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Archive`, `Exponential\View\Extension\CjwNewsletter\Newsletter\ArticlePoolEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\ArticlePoolList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\ArticlePool`, `Exponential\View\Extension\CjwNewsletter\Newsletter\BlacklistItemAdd`, `Exponential\View\Extension\CjwNewsletter\Newsletter\BlacklistItemList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\BlacklistItemRemove`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Configure`, `Exponential\View\Extension\CjwNewsletter\Newsletter\ImportList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\ImportMapping`, `Exponential\View\Extension\CjwNewsletter\Newsletter\ImportView`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Index`, `Exponential\View\Extension\CjwNewsletter\Newsletter\InterestEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\InterestList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Job`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Layout`, `Exponential\View\Extension\CjwNewsletter\Newsletter\MailboxEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\MailboxItemList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\MailboxItemView`, `Exponential\View\Extension\CjwNewsletter\Newsletter\MailboxList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\MailinAddressEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\MailinAddressList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\MigrationLog`, `Exponential\View\Extension\CjwNewsletter\Newsletter\O`, `Exponential\View\Extension\CjwNewsletter\Newsletter\PreviewArchive`, `Exponential\View\Extension\CjwNewsletter\Newsletter\PreviewAs`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Preview`, `Exponential\View\Extension\CjwNewsletter\Newsletter\R`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Report`, `Exponential\View\Extension\CjwNewsletter\Newsletter\ScheduleEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\ScheduleList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SegmentEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SegmentList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SendAbort`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SendUnknown`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Send`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SeriesEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Settings`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SkinPreview`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SmsConfirm`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SmsInbound`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SmsSend`, `Exponential\View\Extension\CjwNewsletter\Newsletter\StatisticsExport`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SubscribeInfomail`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Subscribe`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SubscriberExport`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SubscriptionListCsvexport`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SubscriptionListCsvimport`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SubscriptionList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SubscriptionView`, `Exponential\View\Extension\CjwNewsletter\Newsletter\SuppressionImport`, `Exponential\View\Extension\CjwNewsletter\Newsletter\TestGroupEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\TestGroupList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Throttle`, `Exponential\View\Extension\CjwNewsletter\Newsletter\Unsubscribe`, `Exponential\View\Extension\CjwNewsletter\Newsletter\UserCreate`, `Exponential\View\Extension\CjwNewsletter\Newsletter\UserEdit`, `Exponential\View\Extension\CjwNewsletter\Newsletter\UserList`, `Exponential\View\Extension\CjwNewsletter\Newsletter\UserRemove`, `Exponential\View\Extension\CjwNewsletter\Newsletter\UserView` |
+| views | `exp_code` | 4 | `Exponential\View\Extension\ExpCode\Visual\Code`, `Exponential\View\Extension\ExpCode\Visual\Codeapi`, `Exponential\View\Extension\ExpCode\Visual\Codepreviewrender`, `Exponential\View\Extension\ExpCode\Visual\Codereauth` |
+| views | `expchangeclass` | 6 | `Exponential\View\Extension\Expchangeclass\Changeclass\Action`, `Exponential\View\Extension\Expchangeclass\Changeclass\Bulk`, `Exponential\View\Extension\Expchangeclass\Changeclass\Dashboard`, `Exponential\View\Extension\Expchangeclass\Changeclass\MapAttributes`, `Exponential\View\Extension\Expchangeclass\Changeclass\Result`, `Exponential\View\Extension\Expchangeclass\Changeclass\SelectClass` |
+| views | `expimageeditor` | 1 | `Exponential\View\Extension\Expimageeditor\Expimageeditor\Save` |
+| views | `explayouts` | 11 | `Exponential\View\Extension\Explayouts\Explayouts\BlockEdit`, `Exponential\View\Extension\Explayouts\Explayouts\CheckChanges`, `Exponential\View\Extension\Explayouts\Explayouts\Dashboard`, `Exponential\View\Extension\Explayouts\Explayouts\LayoutEdit`, `Exponential\View\Extension\Explayouts\Explayouts\LayoutHistory`, `Exponential\View\Extension\Explayouts\Explayouts\LayoutList`, `Exponential\View\Extension\Explayouts\Explayouts\Preview`, `Exponential\View\Extension\Explayouts\Explayouts\RuleEdit`, `Exponential\View\Extension\Explayouts\Explayouts\RuleList`, `Exponential\View\Extension\Explayouts\Explayouts\Setup`, `Exponential\View\Extension\Explayouts\Explayouts\TemplateEditor` |
+| views | `explayouts_content_browser_ui` | 1 | `Exponential\View\Extension\ExplayoutsContentBrowserUi\ExplayoutsContentBrowserUi\Browser` |
+| views | `explayouts_ui` | 14 | `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\BlockEdit`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\Components`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\Dashboard`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\LayoutCreate`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\LayoutEdit`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\LayoutList`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\Preview`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\RuleEdit`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\RuleList`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\Setup`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\SharedLayoutsList`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\TemplateEditor`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\TransferExport`, `Exponential\View\Extension\ExplayoutsUi\ExplayoutsUi\TransferImport` |
+| views | `explayouts_ui_api` | 4 | `Exponential\View\Extension\ExplayoutsUiApi\ExplayoutsUiApi\App`, `Exponential\View\Extension\ExplayoutsUiApi\ExplayoutsUiApi\Blocks`, `Exponential\View\Extension\ExplayoutsUiApi\ExplayoutsUiApi\Layouts`, `Exponential\View\Extension\ExplayoutsUiApi\ExplayoutsUiApi\Rules` |
+| views | `expui` | 1 | `Exponential\View\Extension\Expui\Expui\Test` |
+| views | `ezie` | 13 | `Exponential\View\Extension\Ezie\Ezie\FilterBrightness`, `Exponential\View\Extension\Ezie\Ezie\FilterBw`, `Exponential\View\Extension\Ezie\Ezie\FilterContrast`, `Exponential\View\Extension\Ezie\Ezie\FilterSepia`, `Exponential\View\Extension\Ezie\Ezie\NoSaveAndQuit`, `Exponential\View\Extension\Ezie\Ezie\Prepare`, `Exponential\View\Extension\Ezie\Ezie\SaveAndQuit`, `Exponential\View\Extension\Ezie\Ezie\ToolCrop`, `Exponential\View\Extension\Ezie\Ezie\ToolFlipHor`, `Exponential\View\Extension\Ezie\Ezie\ToolFlipVer`, `Exponential\View\Extension\Ezie\Ezie\ToolPixelate`, `Exponential\View\Extension\Ezie\Ezie\ToolRotation`, `Exponential\View\Extension\Ezie\Ezie\ToolWatermark` |
+| views | `ezjscore` | 3 | `Exponential\View\Extension\Ezjscore\Ezjscore\Call`, `Exponential\View\Extension\Ezjscore\Ezjscore\Hello`, `Exponential\View\Extension\Ezjscore\Ezjscore\Run` |
+| views | `ezmultiupload` | 2 | `Exponential\View\Extension\Ezmultiupload\Ezmultiupload\Service`, `Exponential\View\Extension\Ezmultiupload\Ezmultiupload\Upload` |
+| views | `ezodf` | 2 | `Exponential\View\Extension\Ezodf\Ezodf\Export`, `Exponential\View\Extension\Ezodf\Ezodf\Import` |
+| views | `ezoe` | 7 | `Exponential\View\Extension\Ezoe\Ezoe\Dialog`, `Exponential\View\Extension\Ezoe\Ezoe\EmbedView`, `Exponential\View\Extension\Ezoe\Ezoe\Load`, `Exponential\View\Extension\Ezoe\Ezoe\Relations`, `Exponential\View\Extension\Ezoe\Ezoe\SpellcheckRpc`, `Exponential\View\Extension\Ezoe\Ezoe\Tags`, `Exponential\View\Extension\Ezoe\Ezoe\Upload` |
+| views | `ezpaypal` | 1 | `Exponential\View\Extension\Ezpaypal\Paypal\NotifyUrl` |
+| views | `eztags` | 17 | `Exponential\View\Extension\Eztags\Tags\Add`, `Exponential\View\Extension\Eztags\Tags\Addsynonym`, `Exponential\View\Extension\Eztags\Tags\Dashboard`, `Exponential\View\Extension\Eztags\Tags\Delete`, `Exponential\View\Extension\Eztags\Tags\Deletesynonym`, `Exponential\View\Extension\Eztags\Tags\Deletetags`, `Exponential\View\Extension\Eztags\Tags\Edit`, `Exponential\View\Extension\Eztags\Tags\Editsynonym`, `Exponential\View\Extension\Eztags\Tags\Id`, `Exponential\View\Extension\Eztags\Tags\ListObjects`, `Exponential\View\Extension\Eztags\Tags\Makesynonym`, `Exponential\View\Extension\Eztags\Tags\Merge`, `Exponential\View\Extension\Eztags\Tags\Movetags`, `Exponential\View\Extension\Eztags\Tags\Search`, `Exponential\View\Extension\Eztags\Tags\Translation`, `Exponential\View\Extension\Eztags\Tags\Treemenu`, `Exponential\View\Extension\Eztags\Tags\View` |
+| views | `ezupdate` | 8 | `Exponential\View\Extension\Ezupdate\Update\Browse`, `Exponential\View\Extension\Ezupdate\Update\Dashboard`, `Exponential\View\Extension\Ezupdate\Update\Fund`, `Exponential\View\Extension\Ezupdate\Update\Installed`, `Exponential\View\Extension\Ezupdate\Update\Job`, `Exponential\View\Extension\Ezupdate\Update\Package`, `Exponential\View\Extension\Ezupdate\Update\Packages`, `Exponential\View\Extension\Ezupdate\Update\Servers` |
+| views | `git_manager` | 5 | `Exponential\View\Extension\GitManager\GitManager\Backup`, `Exponential\View\Extension\GitManager\GitManager\CommitDetails`, `Exponential\View\Extension\GitManager\GitManager\Dashboard`, `Exponential\View\Extension\GitManager\GitManager\Download`, `Exponential\View\Extension\GitManager\GitManager\Dump` |
+| views | `kernel` | 310 | `Exponential\View\Kernel\Audit\Alerts`, `Exponential\View\Kernel\Audit\Archives`, `Exponential\View\Kernel\Audit\Charts`, `Exponential\View\Kernel\Audit\Console`, `Exponential\View\Kernel\Audit\Dashboard`, `Exponential\View\Kernel\Audit\Event`, `Exponential\View\Kernel\Audit\Export`, `Exponential\View\Kernel\Audit\Recent`, `Exponential\View\Kernel\Audit\Settings`, `Exponential\View\Kernel\Collaboration\Action`, `Exponential\View\Kernel\Collaboration\Group`, `Exponential\View\Kernel\Collaboration\Item`, `Exponential\View\Kernel\Collaboration\View`, `Exponential\View\Kernel\ContentClass\Classlist`, `Exponential\View\Kernel\ContentClass\Copy`, `Exponential\View\Kernel\ContentClass\Datatype`, `Exponential\View\Kernel\ContentClass\Edit`, `Exponential\View\Kernel\ContentClass\Groupedit`, `Exponential\View\Kernel\ContentClass\Grouplist`, `Exponential\View\Kernel\ContentClass\Removeclass`, `Exponential\View\Kernel\ContentClass\Removegroup`, `Exponential\View\Kernel\ContentClass\Translation`, `Exponential\View\Kernel\ContentClass\View`, `Exponential\View\Kernel\Content\Action`, `Exponential\View\Kernel\Content\Advancedsearch`, `Exponential\View\Kernel\Content\Bookmark`, `Exponential\View\Kernel\Content\Browse`, `Exponential\View\Kernel\Content\Collectedinfo`, `Exponential\View\Kernel\Content\Collectinformation`, `Exponential\View\Kernel\Content\Copy`, `Exponential\View\Kernel\Content\Copysubtree`, `Exponential\View\Kernel\Content\Dashboard`, `Exponential\View\Kernel\Content\Download`, `Exponential\View\Kernel\Content\Draft`, `Exponential\View\Kernel\Content\Edit`, `Exponential\View\Kernel\Content\Hide`, `Exponential\View\Kernel\Content\History`, `Exponential\View\Kernel\Content\Hostpreview`, `Exponential\View\Kernel\Content\Image`, `Exponential\View\Kernel\Content\Job`, `Exponential\View\Kernel\Content\Jobs`, `Exponential\View\Kernel\Content\Keyword`, `Exponential\View\Kernel\Content\Move`, `Exponential\View\Kernel\Content\Multiedit`, `Exponential\View\Kernel\Content\Newcontent`, `Exponential\View\Kernel\Content\Pdf`, `Exponential\View\Kernel\Content\Pendinglist`, `Exponential\View\Kernel\Content\Queued`, `Exponential\View\Kernel\Content\Removeassignment`, `Exponential\View\Kernel\Content\Removeeditversion`, `Exponential\View\Kernel\Content\Removenode`, `Exponential\View\Kernel\Content\Removeobject`, `Exponential\View\Kernel\Content\Restore`, `Exponential\View\Kernel\Content\Reverserelatedlist`, `Exponential\View\Kernel\Content\Search`, `Exponential\View\Kernel\Content\Sharedpreview`, `Exponential\View\Kernel\Content\SiteSuggest`, `Exponential\View\Kernel\Content\Subitemsexport`, `Exponential\View\Kernel\Content\Suggest`, `Exponential\View\Kernel\Content\Tipafriend`, `Exponential\View\Kernel\Content\Translation`, `Exponential\View\Kernel\Content\Translations`, `Exponential\View\Kernel\Content\Trash`, `Exponential\View\Kernel\Content\Treemenu`, `Exponential\View\Kernel\Content\Upload`, `Exponential\View\Kernel\Content\UrlExport`, `Exponential\View\Kernel\Content\UrlImportHistory`, `Exponential\View\Kernel\Content\UrlImport`, `Exponential\View\Kernel\Content\UrlRedirects`, `Exponential\View\Kernel\Content\UrlaliasGlobal`, `Exponential\View\Kernel\Content\UrlaliasWildcard`, `Exponential\View\Kernel\Content\Urlalias`, `Exponential\View\Kernel\Content\Versionview`, `Exponential\View\Kernel\Content\View`, `Exponential\View\Kernel\Contentcheck\Brokenrelations`, `Exponential\View\Kernel\Contentcheck\Fixfiles`, `Exponential\View\Kernel\Contentcheck\Scope`, `Exponential\View\Kernel\Contentcheck\Storage`, `Exponential\View\Kernel\Contentcheck\Storageaction`, `Exponential\View\Kernel\Contentcheck\Trash`, `Exponential\View\Kernel\Contentcheck\Unreferenced`, `Exponential\View\Kernel\Contentfinder\Action`, `Exponential\View\Kernel\Contentfinder\Search`, `Exponential\View\Kernel\Csp\Report`, `Exponential\View\Kernel\Customtag\Page`, `Exponential\View\Kernel\Customtag\Preview`, `Exponential\View\Kernel\Datatable\Conflicts`, `Exponential\View\Kernel\Datatable\Connection`, `Exponential\View\Kernel\Datatable\Connections`, `Exponential\View\Kernel\Datatable\Dashboard`, `Exponential\View\Kernel\Datatable\Rows`, `Exponential\View\Kernel\Datatable\Schema`, `Exponential\View\Kernel\Datatable\Sync`, `Exponential\View\Kernel\Datatable\Syncs`, `Exponential\View\Kernel\Datatable\Table`, `Exponential\View\Kernel\Encryption\Audit`, `Exponential\View\Kernel\Encryption\Setup`, `Exponential\View\Kernel\Encryption\Shop`, `Exponential\View\Kernel\Encryption\UserKeys`, `Exponential\View\Kernel\Error\View`, `Exponential\View\Kernel\Exphelp\Asset`, `Exponential\View\Kernel\Exphelp\Audience`, `Exponential\View\Kernel\Exphelp\Contents`, `Exponential\View\Kernel\Exphelp\Context`, `Exponential\View\Kernel\Exphelp\Dashboard`, `Exponential\View\Kernel\Exphelp\Extensions`, `Exponential\View\Kernel\Exphelp\Feedback`, `Exponential\View\Kernel\Exphelp\Image`, `Exponential\View\Kernel\Exphelp\Manual`, `Exponential\View\Kernel\Exphelp\Navigation`, `Exponential\View\Kernel\Exphelp\Pdf`, `Exponential\View\Kernel\Exphelp\Report`, `Exponential\View\Kernel\Exphelp\Search`, `Exponential\View\Kernel\Exphelp\State`, `Exponential\View\Kernel\Exphelp\Topic`, `Exponential\View\Kernel\Exphelp\Viewer`, `Exponential\View\Kernel\Ezinfo\About`, `Exponential\View\Kernel\Ezinfo\Copyright`, `Exponential\View\Kernel\Ezinfo\Isalive`, `Exponential\View\Kernel\GraphQL\Playground`, `Exponential\View\Kernel\GraphQL\Query`, `Exponential\View\Kernel\GraphQL\Token`, `Exponential\View\Kernel\Infocollector\Collectionlist`, `Exponential\View\Kernel\Infocollector\Export`, `Exponential\View\Kernel\Infocollector\Overview`, `Exponential\View\Kernel\Infocollector\View`, `Exponential\View\Kernel\Layout\Set`, `Exponential\View\Kernel\Mailpreferences\Page`, `Exponential\View\Kernel\Migration\Deploy`, `Exponential\View\Kernel\Migration\Deployment`, `Exponential\View\Kernel\Migration\Dryrun`, `Exponential\View\Kernel\Migration\Editor`, `Exponential\View\Kernel\Migration\History`, `Exponential\View\Kernel\Migration\Log`, `Exponential\View\Kernel\Migration\Recording`, `Exponential\View\Kernel\Migration\Remote`, `Exponential\View\Kernel\Migration\Remotes`, `Exponential\View\Kernel\Migration\Rollback`, `Exponential\View\Kernel\Migration\Run`, `Exponential\View\Kernel\Migration\Status`, `Exponential\View\Kernel\Migration\Stream`, `Exponential\View\Kernel\Migration\Trigger`, `Exponential\View\Kernel\Moderation\Action`, `Exponential\View\Kernel\Moderation\Recent`, `Exponential\View\Kernel\Moderation\Report`, `Exponential\View\Kernel\Notification\Addtonotification`, `Exponential\View\Kernel\Notification\Job`, `Exponential\View\Kernel\Notification\Runfilter`, `Exponential\View\Kernel\Notification\Settings`, `Exponential\View\Kernel\Notification\Status`, `Exponential\View\Kernel\Package\Compare`, `Exponential\View\Kernel\Package\Create`, `Exponential\View\Kernel\Package\Export`, `Exponential\View\Kernel\Package\Install`, `Exponential\View\Kernel\Package\ListView`, `Exponential\View\Kernel\Package\Uninstall`, `Exponential\View\Kernel\Package\Upload`, `Exponential\View\Kernel\Package\View`, `Exponential\View\Kernel\Package\Viewfile`, `Exponential\View\Kernel\Pdf\Edit`, `Exponential\View\Kernel\Pdf\ListView`, `Exponential\View\Kernel\Role\Assign`, `Exponential\View\Kernel\Role\Copy`, `Exponential\View\Kernel\Role\Edit`, `Exponential\View\Kernel\Role\ListView`, `Exponential\View\Kernel\Role\Policyedit`, `Exponential\View\Kernel\Role\View`, `Exponential\View\Kernel\Rss\EditExport`, `Exponential\View\Kernel\Rss\EditImport`, `Exponential\View\Kernel\Rss\Feed`, `Exponential\View\Kernel\Rss\ListView`, `Exponential\View\Kernel\Search\Stats`, `Exponential\View\Kernel\Secrets\SecretList`, `Exponential\View\Kernel\Section\Assign`, `Exponential\View\Kernel\Section\Edit`, `Exponential\View\Kernel\Section\ListView`, `Exponential\View\Kernel\Section\View`, `Exponential\View\Kernel\Settings\Edit`, `Exponential\View\Kernel\Settings\View`, `Exponential\View\Kernel\Setup\Aliases`, `Exponential\View\Kernel\Setup\Aliasesfeed`, `Exponential\View\Kernel\Setup\Cache`, `Exponential\View\Kernel\Setup\Cachetoolbar`, `Exponential\View\Kernel\Setup\Contentextension`, `Exponential\View\Kernel\Setup\Cronjobs`, `Exponential\View\Kernel\Setup\Cronjobsstream`, `Exponential\View\Kernel\Setup\Datatype`, `Exponential\View\Kernel\Setup\Designextension`, `Exponential\View\Kernel\Setup\Extensions`, `Exponential\View\Kernel\Setup\Ezsetup`, `Exponential\View\Kernel\Setup\Handlerextension`, `Exponential\View\Kernel\Setup\Info`, `Exponential\View\Kernel\Setup\Kerneloverride`, `Exponential\View\Kernel\Setup\Languages`, `Exponential\View\Kernel\Setup\Logs`, `Exponential\View\Kernel\Setup\Logsaction`, `Exponential\View\Kernel\Setup\Logsdigest`, `Exponential\View\Kernel\Setup\Logsfeed`, `Exponential\View\Kernel\Setup\Logshealth`, `Exponential\View\Kernel\Setup\Logsmanage`, `Exponential\View\Kernel\Setup\Maintenance`, `Exponential\View\Kernel\Setup\Menuconfig`, `Exponential\View\Kernel\Setup\Moduleextension`, `Exponential\View\Kernel\Setup\Moduletable`, `Exponential\View\Kernel\Setup\Modulewizard`, `Exponential\View\Kernel\Setup\Preload`, `Exponential\View\Kernel\Setup\Preloadjob`, `Exponential\View\Kernel\Setup\Preloadstream`, `Exponential\View\Kernel\Setup\Rad`, `Exponential\View\Kernel\Setup\Radsurvey`, `Exponential\View\Kernel\Setup\Session`, `Exponential\View\Kernel\Setup\Settingsextension`, `Exponential\View\Kernel\Setup\Settingstoolbar`, `Exponential\View\Kernel\Setup\Setupmenu`, `Exponential\View\Kernel\Setup\Sitedata`, `Exponential\View\Kernel\Setup\Staticcachestream`, `Exponential\View\Kernel\Setup\Systemupgrade`, `Exponential\View\Kernel\Setup\Telemetry`, `Exponential\View\Kernel\Setup\Templatecreate`, `Exponential\View\Kernel\Setup\Templateedit`, `Exponential\View\Kernel\Setup\Templatelist`, `Exponential\View\Kernel\Setup\Templateoperator`, `Exponential\View\Kernel\Setup\Templateview`, `Exponential\View\Kernel\Setup\Toolbar`, `Exponential\View\Kernel\Setup\Toolbarlist`, `Exponential\View\Kernel\Setup\Workflowevent`, `Exponential\View\Kernel\Shop\Add`, `Exponential\View\Kernel\Shop\Archivelist`, `Exponential\View\Kernel\Shop\Archiveorder`, `Exponential\View\Kernel\Shop\Basket`, `Exponential\View\Kernel\Shop\Checkout`, `Exponential\View\Kernel\Shop\Confirmorder`, `Exponential\View\Kernel\Shop\Currencylist`, `Exponential\View\Kernel\Shop\Customerlist`, `Exponential\View\Kernel\Shop\Customerorderview`, `Exponential\View\Kernel\Shop\Dashboard`, `Exponential\View\Kernel\Shop\Discountgroup`, `Exponential\View\Kernel\Shop\Discountgroupedit`, `Exponential\View\Kernel\Shop\Discountgroupmembershipview`, `Exponential\View\Kernel\Shop\Discountruleedit`, `Exponential\View\Kernel\Shop\Editcurrency`, `Exponential\View\Kernel\Shop\Editvatrule`, `Exponential\View\Kernel\Shop\Myorders`, `Exponential\View\Kernel\Shop\Orderlist`, `Exponential\View\Kernel\Shop\Orderreceipt`, `Exponential\View\Kernel\Shop\Orderreciept`, `Exponential\View\Kernel\Shop\Orderstatistics`, `Exponential\View\Kernel\Shop\Orderview`, `Exponential\View\Kernel\Shop\Preferredcurrency`, `Exponential\View\Kernel\Shop\Productcategories`, `Exponential\View\Kernel\Shop\Productsoverview`, `Exponential\View\Kernel\Shop\Register`, `Exponential\View\Kernel\Shop\Removeorder`, `Exponential\View\Kernel\Shop\Setpreferredcurrency`, `Exponential\View\Kernel\Shop\Setstatus`, `Exponential\View\Kernel\Shop\Setusercountry`, `Exponential\View\Kernel\Shop\Status`, `Exponential\View\Kernel\Shop\Unarchiveorder`, `Exponential\View\Kernel\Shop\Updatebasket`, `Exponential\View\Kernel\Shop\Userregister`, `Exponential\View\Kernel\Shop\Vatrules`, `Exponential\View\Kernel\Shop\Vattype`, `Exponential\View\Kernel\Shop\Wishlist`, `Exponential\View\Kernel\State\Assign`, `Exponential\View\Kernel\State\Edit`, `Exponential\View\Kernel\State\GroupEdit`, `Exponential\View\Kernel\State\Group`, `Exponential\View\Kernel\State\Groups`, `Exponential\View\Kernel\State\View`, `Exponential\View\Kernel\Staticpublish\Page`, `Exponential\View\Kernel\Trigger\ListView`, `Exponential\View\Kernel\Uiswitch\Set`, `Exponential\View\Kernel\Uiswitch\State`, `Exponential\View\Kernel\Url\Edit`, `Exponential\View\Kernel\Url\ListView`, `Exponential\View\Kernel\Url\View`, `Exponential\View\Kernel\User\Activate`, `Exponential\View\Kernel\User\Audit`, `Exponential\View\Kernel\User\Deactivate`, `Exponential\View\Kernel\User\Edit`, `Exponential\View\Kernel\User\Forgotpassword`, `Exponential\View\Kernel\User\Hygiene`, `Exponential\View\Kernel\User\Login`, `Exponential\View\Kernel\User\Logout`, `Exponential\View\Kernel\User\Megamenu`, `Exponential\View\Kernel\User\Password`, `Exponential\View\Kernel\User\Preferences`, `Exponential\View\Kernel\User\Register`, `Exponential\View\Kernel\User\Registration`, `Exponential\View\Kernel\User\Security`, `Exponential\View\Kernel\User\Sessionreport`, `Exponential\View\Kernel\User\Sessions`, `Exponential\View\Kernel\User\Setting`, `Exponential\View\Kernel\User\Success`, `Exponential\View\Kernel\User\Unactivated`, `Exponential\View\Kernel\Visual\Menuconfig`, `Exponential\View\Kernel\Visual\Templatecreate`, `Exponential\View\Kernel\Visual\Templateedit`, `Exponential\View\Kernel\Visual\Templatelist`, `Exponential\View\Kernel\Visual\Templateview`, `Exponential\View\Kernel\Visual\Toolbar`, `Exponential\View\Kernel\Visual\Toolbarlist`, `Exponential\View\Kernel\Workflow\Edit`, `Exponential\View\Kernel\Workflow\Groupedit`, `Exponential\View\Kernel\Workflow\Grouplist`, `Exponential\View\Kernel\Workflow\Process`, `Exponential\View\Kernel\Workflow\Processlist`, `Exponential\View\Kernel\Workflow\Run`, `Exponential\View\Kernel\Workflow\View`, `Exponential\View\Kernel\Workflow\Workflowlist` |
+| views | `powercontent` | 1 | `Exponential\View\Extension\Powercontent\Powercontent\Action` |
+| views | `sevenx_dse` | 2 | `Exponential\View\Extension\SevenxDse\Dse\Adminneo`, `Exponential\View\Extension\SevenxDse\Dse\Dashboard` |
+| views | `sevenx_themes_media` | 2 | `Exponential\View\Extension\SevenxThemesMedia\InfoCollection\Submit`, `Exponential\View\Extension\SevenxThemesMedia\InfoCollection\Viewmodal` |
+| views | `xrowextract` | 15 | `Exponential\View\Extension\Xrowextract\Xrowextract\Archive`, `Exponential\View\Extension\Xrowextract\Xrowextract\BrowseFile`, `Exponential\View\Extension\Xrowextract\Xrowextract\Browse`, `Exponential\View\Extension\Xrowextract\Xrowextract\Compare`, `Exponential\View\Extension\Xrowextract\Xrowextract\Csv`, `Exponential\View\Extension\Xrowextract\Xrowextract\Destinations`, `Exponential\View\Extension\Xrowextract\Xrowextract\History`, `Exponential\View\Extension\Xrowextract\Xrowextract\Import`, `Exponential\View\Extension\Xrowextract\Xrowextract\JobDownload`, `Exponential\View\Extension\Xrowextract\Xrowextract\JobStatus`, `Exponential\View\Extension\Xrowextract\Xrowextract\Jobs`, `Exponential\View\Extension\Xrowextract\Xrowextract\Package`, `Exponential\View\Extension\Xrowextract\Xrowextract\Schedules`, `Exponential\View\Extension\Xrowextract\Xrowextract\SubtreeClasses`, `Exponential\View\Extension\Xrowextract\Xrowextract\UploadChunk` |
+| views | `xrowmetadata` | 2 | `Exponential\View\Extension\Xrowmetadata\Sitemaps\Index`, `Exponential\View\Extension\Xrowmetadata\Sitemaps\Robots` |
+
+<!-- generated: exp:rad:survey runnables (end) -->
 
 ## What a template can call
 
@@ -1732,180 +3816,254 @@ Every operator and function the engine has been taught, read out of the autoload
 arrays where they are really declared - there is no ini listing them, which is why
 an operator that is not found is so often looked for in the wrong place.
 
-A row marked **not active** belongs to an extension that is not switched on here:
-the name is declared and nothing answers to it.
+<!-- generated: exp:rad:survey callables (start) -->
 
-### Operators (364)
+### Operators (467)
 
 | Name | Class | Declared in |
 | --- | --- | --- |
 | `abs` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `absolute_url` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `absolute_url` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `action_icon` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
 | `add_view_parameters` | `SwarkAddViewParametersOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `addcslashes` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `addslashes` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `alphabet` | `eZAlphabetOperator` | `kernel/common/eztemplateautoload.php` |
+| `anchor_id` | `expPageAnchorsOperator` | `kernel/common/eztemplateautoload.php` |
+| `anchors` | `expPageAnchorsOperator` | `kernel/common/eztemplateautoload.php` |
 | `and` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `app` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `app` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `append` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `array` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `array_append` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `array_merge` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `array_prepend` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `array_search` | `SwarkArraySearchOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `array_sum` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `array` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `arsort` | `SwarkARSortOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `asort` | `SwarkASortOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
-| `asset` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `asset` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `attribute` | `eZTemplateAttributeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `audit_label` | `expAuditTemplateOperator` | `kernel/common/eztemplateautoload.php` |
 | `autolink` | `eZAutoLinkOperator` | `kernel/common/eztemplateautoload.php` |
-| `bc_ga_formatNumericDecimal` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/bcwebsitestatisticsoperators.php` |
-| `bc_ga_jsEscapedString` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/bcwebsitestatisticsoperators.php` |
-| `bc_ga_urchin` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/bcwebsitestatisticsoperators.php` |
-| `bc_ga_urchinOrder` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/bcwebsitestatisticsoperators.php` |
-| `bc_ga_xmlAttributeValue` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/bcwebsitestatisticsoperators.php` |
+| `aws_s3_policydoc64` | `expMatrixTemplateFunctions` | `extension/exp_matrix/autoloads/eztemplateautoload.php` |
+| `aws_s3_sigpolicydoc` | `expMatrixTemplateFunctions` | `extension/exp_matrix/autoloads/eztemplateautoload.php` |
+| `bc_ga_formatNumericDecimal` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/eztemplateautoload.php` |
+| `bc_ga_jsEscapedString` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/eztemplateautoload.php` |
+| `bc_ga_script_url` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/eztemplateautoload.php` |
+| `bc_ga_urchinOrder` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/eztemplateautoload.php` |
+| `bc_ga_urchin` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/eztemplateautoload.php` |
+| `bc_ga_xmlAttributeValue` | `BCWebsiteStatisticsOperators` | `extension/bcwebsitestatistics/autoloads/eztemplateautoload.php` |
 | `begins_with` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `bin2hex` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `break` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `cache_until` | `expCacheUntilOperator` | `kernel/common/eztemplateautoload.php` |
 | `ceil` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `charset` | `SwarkCharsetOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `choose` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `chr` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `chunk_split` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `cjw_newsletter_preg_replace` | `CjwNewsletterOperators` | `extension/cjw_newsletter/autoloads/cjwnewsletteroperators.php` |
-| `cjw_newsletter_str_replace` | `CjwNewsletterOperators` | `extension/cjw_newsletter/autoloads/cjwnewsletteroperators.php` |
-| `cjw_newsletter_variable` | `CjwNewsletterOperators` | `extension/cjw_newsletter/autoloads/cjwnewsletteroperators.php` |
+| `cjw_newsletter_preg_replace` | `CjwNewsletterOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjw_newsletter_str_replace` | `CjwNewsletterOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjw_newsletter_variable` | `CjwNewsletterOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_abs_url` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_condition_close` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_condition_else` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_condition_open` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_interests_block` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_plaintext` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_rendering_data` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_richtext` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_text_underline` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
+| `cjwnl_text_wrap` | `CjwNewsletterRenderingOperators` | `extension/cjw_newsletter/autoloads/eztemplateautoload.php` |
 | `class_icon` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
 | `classgroup_icon` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
 | `clear_object_cache` | `SwarkClearObjectCacheOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `compare` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `component_content` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `component_content` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `concat` | `eZTemplateTextOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `cond` | `eZTemplateControlOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `contains` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `content_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `content_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `content_structure_tree` | `eZContentStructureTreeOperator` | `kernel/common/eztemplateautoload.php` |
-| `content_tags` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `controller` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `content_tags` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `controller` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `convert_uudecode` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `convert_uuencode` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `cookie` | `SwarkCookieOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
-| `count` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `count_chars` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `count_words` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `count` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `crc32` | `eZTemplateDigestOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `csp_nonce` | `expContentSecurityPolicyOperator` | `kernel/common/eztemplateautoload.php` |
 | `current_layout` | `SwarkCurrentLayoutOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `current_siteaccess` | `SwarkCurrentSiteaccessOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `currentdate` | `eZTemplateLocaleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `d18n` | `eZi18nOperator` | `kernel/common/eztemplateautoload.php` |
 | `datetime` | `eZTemplateLocaleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `debug` | `SwarkDebugOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `debug_attributes` | `SwarkDebugAttributesOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
+| `debug` | `SwarkDebugOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `dec` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `div` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `downcase` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `dump` | `eZTemplateAttributeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `embed_image` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `embed_image` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `ends_with` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `enhanced_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `enhanced_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `eq` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `ereg_replace` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/phpfunctionoperator.php` |
+| `exp_can_login_to_siteaccess` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `exp_config` | `expUITemplateOperators` | `extension/expui/autoloads/eztemplateautoload.php` |
+| `exp_decrypt` | `expEncryptionOperators` | `kernel/common/eztemplateautoload.php` |
+| `exp_demo_mode` | `expDemoModeOperator` | `kernel/common/eztemplateautoload.php` |
+| `exp_encrypt` | `expEncryptionOperators` | `kernel/common/eztemplateautoload.php` |
+| `exp_encryption_browser_key` | `expEncryptionOperators` | `kernel/common/eztemplateautoload.php` |
+| `exp_encryption_protected` | `expEncryptionOperators` | `kernel/common/eztemplateautoload.php` |
+| `exp_environment_badge` | `expEnvironmentOperator` | `kernel/common/eztemplateautoload.php` |
+| `exp_environment` | `expEnvironmentOperator` | `kernel/common/eztemplateautoload.php` |
+| `exp_focal_point` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `exp_node_site_url` | `expNodeSiteURLOperator` | `kernel/common/eztemplateautoload.php` |
+| `exp_path` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `exp_sign` | `expEncryptionOperators` | `kernel/common/eztemplateautoload.php` |
+| `exp_smarty_render` | `expSmartyOperator` | `lib/smarty/classes/eztemplateautoload.php` |
+| `exp_twig_render` | `expTwigOperator` | `lib/twig/classes/eztemplateautoload.php` |
+| `exp_url` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `exp_verify` | `expEncryptionOperators` | `kernel/common/eztemplateautoload.php` |
+| `expai_help_url` | `expAiTemplateOperators` | `extension/expai/autoloads/eztemplateautoload.php` |
+| `expai_json` | `expAiTemplateOperators` | `extension/expai/autoloads/eztemplateautoload.php` |
+| `expai_money` | `expAiTemplateOperators` | `extension/expai/autoloads/eztemplateautoload.php` |
+| `expai_number` | `expAiTemplateOperators` | `extension/expai/autoloads/eztemplateautoload.php` |
+| `expai_retention` | `expAiTemplateOperators` | `extension/expai/autoloads/eztemplateautoload.php` |
+| `expai_tokens` | `expAiTemplateOperators` | `extension/expai/autoloads/eztemplateautoload.php` |
 | `expinfo` | `eZTemplateExpInfoOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `expl_first` | `ExplBlockOperator` | `extension/explayouts/classes/explblockoperator.php` |
-| `expl_has` | `ExplBlockOperator` | `extension/explayouts/classes/explblockoperator.php` |
-| `expl_parse` | `ExplBlockOperator` | `extension/explayouts/classes/explblockoperator.php` |
-| `expl_strip` | `ExplBlockOperator` | `extension/explayouts/classes/explblockoperator.php` |
+| `expl_first` | `ExplBlockOperator` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `expl_has` | `ExplBlockOperator` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `expl_parse` | `ExplBlockOperator` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `expl_strip` | `ExplBlockOperator` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `explayouts_render_result` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `explayouts_render_zone` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `explayouts_safe_color` | `expLayoutsSafeValue` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `explayouts_safe_css_class` | `expLayoutsSafeValue` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `explayouts_safe_embed_url` | `expLayoutsSafeValue` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `explayouts_safe_tag` | `expLayoutsSafeValue` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `explayouts_safe_template_name` | `expLayoutsSafeValue` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `explayouts_safe_url` | `expLayoutsSafeValue` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `explayouts_slider_settings` | `expLayoutsSliderSettings` | `extension/explayouts/autoloads/eztemplateautoload.php` |
+| `explayouts_ui_has_template` | `expLayoutsUiTemplateOperators` | `extension/explayouts_ui/autoloads/eztemplateautoload.php` |
 | `explode` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `extract` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `expmatrix_edit_info` | `expMatrixTemplateFunctions` | `extension/exp_matrix/autoloads/eztemplateautoload.php` |
+| `expmatrix_link` | `expMatrixTemplateFunctions` | `extension/exp_matrix/autoloads/eztemplateautoload.php` |
+| `expmatrix_signed_url` | `expMatrixTemplateFunctions` | `extension/exp_matrix/autoloads/eztemplateautoload.php` |
+| `exponential` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `expwt_markup` | `expwtTemplateOperator` | `extension/expwt/autoloads/eztemplateautoload.php` |
+| `expwt_sidebar_on` | `expwtTemplateOperator` | `extension/expwt/autoloads/eztemplateautoload.php` |
 | `extract_left` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `extract_right` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `extract` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `exturl` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
 | `exturl` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
-| `ezarchive` | `eZArchive` | `extension/ezdemo/autoloads/ezarchive.php` |
-| `ezarchive` | `eZArchive` | `extension/ezwebin/autoloads/ezarchive.php` |
-| `ezcreateclasslistgroups` | `eZCreateClassListGroups` | `extension/ezwt/autoloads/ezcreateclasslistgroups.php` |
-| `ezcss` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php` |
-| `ezcss_load` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php` |
-| `ezcss_require` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php` |
-| `ezcssfiles` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php` |
+| `ezarchive` | `eZArchive` | `extension/ezdemo/autoloads/eztemplateautoload.php` |
+| `ezarchive` | `eZArchive` | `extension/ezwebin/autoloads/eztemplateautoload.php` |
+| `ezcss_load` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `ezcss_require` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `ezcss` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `ezcssfiles` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `ezdesign` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
 | `ezdesign` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
-| `ezhttp` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
+| `ezhttp_hasvariable` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
 | `ezhttp_hasvariable` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
+| `ezhttp` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
+| `ezhttp` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
+| `ezimage` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
 | `ezimage` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
-| `ezini` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
+| `ezini_hasvariable` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
 | `ezini_hasvariable` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
-| `ezkeywordlist` | `eZKeywordList` | `extension/ezdemo/autoloads/ezkeywordlist.php` |
-| `ezkeywordlist` | `eZKeywordList` | `extension/ezwebin/autoloads/ezkeywordlist.php` |
+| `ezini` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
+| `ezini` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
+| `ezkeywordlist` | `eZKeywordList` | `extension/ezdemo/autoloads/eztemplateautoload.php` |
+| `ezkeywordlist` | `eZKeywordList` | `extension/ezwebin/autoloads/eztemplateautoload.php` |
 | `ezmodule` | `eZModuleOperator` | `kernel/common/eztemplateautoload.php` |
-| `ezoe_ini_section` | `eZOETemplateUtils` | `extension/ezoe/autoloads/ezoetemplateutils.php` |
+| `ezoe_ini_section` | `eZOETemplateUtils` | `extension/ezoe/autoloads/eztemplateautoload.php` |
 | `ezpackage` | `eZPackageOperator` | `kernel/common/eztemplateautoload.php` |
-| `ezpagedata` | `eZPageData` | `extension/ezdemo/autoloads/ezpagedata.php` |
-| `ezpagedata` | `eZPageData` | `extension/ezwebin/autoloads/ezpagedata.php` |
-| `ezpagedata_append` | `eZPageData` | `extension/ezdemo/autoloads/ezpagedata.php` |
-| `ezpagedata_append` | `eZPageData` | `extension/ezwebin/autoloads/ezpagedata.php` |
-| `ezpagedata_set` | `eZPageData` | `extension/ezdemo/autoloads/ezpagedata.php` |
-| `ezpagedata_set` | `eZPageData` | `extension/ezwebin/autoloads/ezpagedata.php` |
+| `ezpagedata_append` | `eZPageData` | `extension/ezdemo/autoloads/eztemplateautoload.php` |
+| `ezpagedata_append` | `eZPageData` | `extension/ezwebin/autoloads/eztemplateautoload.php` |
+| `ezpagedata_set` | `eZPageData` | `extension/ezdemo/autoloads/eztemplateautoload.php` |
+| `ezpagedata_set` | `eZPageData` | `extension/ezwebin/autoloads/eztemplateautoload.php` |
+| `ezpagedata` | `eZPageData` | `extension/ezdemo/autoloads/eztemplateautoload.php` |
+| `ezpagedata` | `eZPageData` | `extension/ezwebin/autoloads/eztemplateautoload.php` |
 | `ezpreference` | `eZKernelOperator` | `kernel/common/eztemplateautoload.php` |
+| `ezroot` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
 | `ezroot` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
-| `ezscript` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php` |
-| `ezscript_load` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php` |
-| `ezscript_require` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php` |
-| `ezscriptfiles` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/ezjscpackertemplatefunctions.php` |
-| `ezstr_replace` *(not active)* | `MyStrReplaceOperator` | `extension/str_replace/autoloads/str_replace_controloperator.php` |
+| `ezscript_load` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `ezscript_require` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `ezscript` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `ezscriptfiles` | `ezjscPackerTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `ezsr_structured_data` | `ezsrTemplateOperators` | `extension/ezstarrating/autoloads/eztemplateautoload.php` |
+| `ezsys` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
 | `ezsys` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
-| `eztagcloud` | `eZTagCloud` | `extension/ezdemo/autoloads/eztagcloud.php` |
-| `eztagcloud` | `eZTagCloud` | `extension/ezwebin/autoloads/eztagcloud.php` |
-| `eztags_parent_string` | `eZTagsTemplateFunctions` | `extension/eztags/autoloads/eztagstemplatefunctions.php` |
-| `eztagscloud` | `eZTagsCloud` | `extension/eztags/autoloads/eztagscloud.php` |
+| `eztagcloud` | `eZTagCloud` | `extension/ezdemo/autoloads/eztemplateautoload.php` |
+| `eztagcloud` | `eZTagCloud` | `extension/ezwebin/autoloads/eztemplateautoload.php` |
+| `eztags_parent_string` | `eZTagsTemplateFunctions` | `extension/eztags/autoloads/eztemplateautoload.php` |
+| `eztagscloud` | `eZTagsCloud` | `extension/eztags/autoloads/eztemplateautoload.php` |
 | `eztoc` | `eZTOCOperator` | `kernel/common/eztemplateautoload.php` |
+| `ezurl_path` | `eZURLMultisiteOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
+| `ezurl_roots` | `eZURLMultisiteOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
+| `ezurl_siteaccess` | `eZURLMultisiteOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
+| `ezurl` | `eZURLMultisiteURLOperator` | `extension/ezurlmultisite/autoloads/eztemplateautoload.php` |
 | `ezurl` | `eZURLOperator` | `kernel/common/eztemplateautoload.php` |
 | `false` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `feedreader` *(not active)* | `eZFeedReader` | `extension/ezflow/autoloads/ezfeedreader.php` |
-| `fetch` | `eZTemplateExecuteOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `feedreader` | `eZFeedReader` | `extension/ezflow/autoloads/eztemplateautoload.php` |
 | `fetch_alias` | `eZTemplateExecuteOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `fetch_by_starrating` | `ezsrTemplateOperators` | `extension/ezstarrating/autoloads/ezsrtemplateoperators.php` |
-| `fetch_starrating_data` | `ezsrTemplateOperators` | `extension/ezstarrating/autoloads/ezsrtemplateoperators.php` |
-| `fetch_starrating_stats` | `ezsrTemplateOperators` | `extension/ezstarrating/autoloads/ezsrtemplateoperators.php` |
-| `fieldRelation` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `fieldRelations` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `fieldValue` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `file_get_contents` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/phpfunctionoperator.php` |
-| `filterChildren` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `filterFieldRelationLocations` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `filterFieldRelations` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `firstNonEmptyField` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `fetch_by_starrating` | `ezsrTemplateOperators` | `extension/ezstarrating/autoloads/eztemplateautoload.php` |
+| `fetch_starrating_data` | `ezsrTemplateOperators` | `extension/ezstarrating/autoloads/eztemplateautoload.php` |
+| `fetch_starrating_stats` | `ezsrTemplateOperators` | `extension/ezstarrating/autoloads/eztemplateautoload.php` |
+| `fetch` | `eZTemplateExecuteOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `fieldRelation` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `fieldRelations` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `fieldValue` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `filecheck` | `TemplateParseXMLOperator` | `extension/enhancedezbinaryfile/autoloads/eztemplateautoload.php` |
+| `filterChildren` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `filterFieldRelationLocations` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `filterFieldRelations` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `firstNonEmptyField` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `first_set` | `eZTemplateControlOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `flag_icon` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
 | `float` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `floor` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `ge` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `getParameter` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `getParameter` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `get_class` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `get_netgen_open_graph` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `get_netgen_open_graph` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `get_type` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `getdate` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/phpfunctionoperator.php` |
+| `getdate` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/eztemplateautoload.php` |
 | `gettime` | `eZTemplateLocaleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `gt` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `hasField` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `hasParameter` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `has_access_to_limitation` | `ezjscAccessTemplateFunctions` | `extension/ezjscore/autoloads/ezjscaccesstemplatefunctions.php` |
+| `hasField` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `hasParameter` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `has_access_to_limitation` | `ezjscAccessTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `has_any_role` | `eZTemplateRoleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `has_policy_by_user` | `eZTemplateRoleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `has_policy` | `eZTemplateRoleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `has_role_by_user_id` | `eZTemplateRoleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `has_role_by_user` | `eZTemplateRoleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `has_role_id` | `eZTemplateRoleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `has_role` | `eZTemplateRoleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `hash` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `haveToPaginate` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `hcaptcha_get_html` *(not active)* | `hCaptchaTemplateOperator` | `extension/hcaptcha/autoloads/hcaptchatemplateoperator.php` |
+| `haveToPaginate` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `hcaptcha_get_html` | `hCaptchaTemplateOperator` | `extension/hcaptcha/autoloads/eztemplateautoload.php` |
 | `hebrev` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `hex2bin` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `html_entity_decode` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `htmlentities` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `htmlspecialchars_decode` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `i18n` | `eZi18nOperator` | `kernel/common/eztemplateautoload.php` |
-| `ibexa` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ibexa_path` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ibexa_url` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `icon` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
+| `ibexa_path` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ibexa_url` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ibexa` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `icon_info` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
+| `icon` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
+| `image_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `image` | `eZTemplateImageOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `image` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `image_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `image` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `imagefile` | `eZTemplateImageOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `implode` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `inc` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
@@ -1913,12 +4071,13 @@ the name is declared and nothing answers to it.
 | `insert` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `installation_name` | `ExpInstallationOperator` | `kernel/common/eztemplateautoload.php` |
 | `int` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `intro` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `intro` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `is_array` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `is_boolean` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `is_class` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `is_float` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `is_integer` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `is_mac_user` | `expMatrixTemplateFunctions` | `extension/exp_matrix/autoloads/eztemplateautoload.php` |
 | `is_null` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `is_numeric` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `is_object` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
@@ -1927,87 +4086,91 @@ the name is declared and nothing answers to it.
 | `is_set` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `is_string` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `is_unset` | `eZTemplateTypeOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `item_content_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `item_image_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `item_params` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `item_view_template` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `json` *(not active)* | `eZJSON` | `extension/ezflow/autoloads/ezjson.php` |
-| `json_encode` | `ezjscEncodingTemplateFunctions` | `extension/ezjscore/autoloads/ezjscencodingtemplatefunctions.php` |
+| `item_content_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `item_image_link` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `item_params` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `item_view_template` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `json_encode` | `SwarkJSONEncodeOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
+| `json_encode` | `ezjscEncodingTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `json_ld` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `json` | `eZJSON` | `extension/ezflow/autoloads/eztemplateautoload.php` |
 | `krsort` | `SwarkKRSortOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `ksort` | `SwarkKSortOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `l10n` | `eZTemplateLocaleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `latest_tags` | `eZTagsTemplateFunctions` | `extension/eztags/autoloads/eztagstemplatefunctions.php` |
-| `layout_title` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `latest_tags` | `eZTagsTemplateFunctions` | `extension/eztags/autoloads/eztemplateautoload.php` |
+| `layout_title` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `lcfirst` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `le` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `levenshtein` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `locale` | `eZTemplateLocaleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `lt` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `ltrim` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `ltrim` | `SwarkLTrimOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
+| `ltrim` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `makedate` | `eZTemplateLocaleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `maketime` | `eZTemplateLocaleOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `max` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `md5` | `eZTemplateDigestOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `merge` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `metadata` | `xrowMetaDataOperator` | `extension/xrowmetadata/autoloads/xrowmetadataoperator.php` |
+| `metadata` | `xrowMetaDataOperator` | `extension/xrowmetadata/autoloads/eztemplateautoload.php` |
 | `metaphone` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `mimetype_icon` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
 | `min` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `mktime` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/phpfunctionoperator.php` |
+| `mktime` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/eztemplateautoload.php` |
 | `mod` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `modify_view_parameter` | `SwarkModifyViewParameterOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `module_params` | `eZModuleParamsOperator` | `kernel/common/eztemplateautoload.php` |
 | `month_overview` | `eZDateOperatorCollection` | `kernel/common/eztemplateautoload.php` |
 | `mul` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `ne` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `ng_image_alias` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ng_query` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ng_render_field` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ng_view_content` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `nglayouts_render_result` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `nglayouts_render_zone` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ngsite` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ngsite_group_fields` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ngsite_language_name` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `ngsite_topic_path` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `ng_image_alias` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ng_query` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ng_render_field` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ng_view_content` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `nglayouts_render_result` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `nglayouts_render_zone` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ngsite_group_fields` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ngsite_language_name` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ngsite_topic_path` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `ngsite` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `nl2br` | `eZTemplateNl2BrOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `node_encode` | `ezjscEncodingTemplateFunctions` | `extension/ezjscore/autoloads/ezjscencodingtemplatefunctions.php` |
+| `node_encode` | `ezjscEncodingTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
 | `not` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `null` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `number_format` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `or` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `ord` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `pad` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `pagelink` *(not active)* | `eZPageLink` | `extension/ezflow/autoloads/ezpagelink.php` |
-| `pagerfanta` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `parameter` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `parent` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `parsexml` | `TemplateParseXMLOperator` | `extension/enhancedezbinaryfile/autoloads/templateparsexmloperator.php` |
-| `path` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `page_outline_tree` | `expPageOutlineTreeOperator` | `kernel/common/eztemplateautoload.php` |
+| `page_outline` | `expPageOutlineOperator` | `kernel/common/eztemplateautoload.php` |
+| `pagelink` | `eZPageLink` | `extension/ezflow/autoloads/eztemplateautoload.php` |
+| `pagerfanta` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `parameter` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `parent` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `parsexml` | `TemplateParseXMLOperator` | `extension/enhancedezbinaryfile/autoloads/eztemplateautoload.php` |
+| `path` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `pdf` | `eZPDF` | `lib/ezpdf/classes/eztemplateautoload.php` |
-| `player` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `player_slide` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `poster` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `poster_slide` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `player_slide` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `player` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `poster_slide` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `poster` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `preg_match` | `SwarkPregMatchOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `preg_replace` | `SwarkPregReplaceOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `prepend` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `print_link_notes` | `expPageOutlineOperator` | `kernel/common/eztemplateautoload.php` |
 | `quoted_printable_decode` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `quoted_printable_encode` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `quotemeta` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `rand` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `range` | `SwarkRangeOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
-| `recaptcha_get_html` | `reCAPTCHATemplateOperator` | `extension/recaptcha/autoloads/recaptchatemplateoperator.php` |
-| `recipe_schema` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `red5list` *(not active)* | `eZRed5StreamListOperator` | `extension/ezflow/autoloads/ezred5streamlist.php` |
+| `recaptcha_get_html` | `reCAPTCHATemplateOperator` | `extension/recaptcha/autoloads/eztemplateautoload.php` |
+| `recipe_schema` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `red5list` | `eZRed5StreamListOperator` | `extension/ezflow/autoloads/eztemplateautoload.php` |
+| `redirect_to_site_root` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `redirect` | `SwarkRedirectOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
-| `redirect_to_site_root` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `remove` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `remove_array_element` | `SwarkRemoveArrayElementOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
-| `render` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `render_esi` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `remove` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `render_esi` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `render` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `repeat` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `replace` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `return` | `SwarkReturnOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
@@ -2018,11 +4181,13 @@ the name is declared and nothing answers to it.
 | `round` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `rsort` | `SwarkRSortOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `rstring` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `rtrim` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `rtrim` | `SwarkRTrimOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
-| `saveXML` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `rtrim` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `saveXML` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `seconds_until` | `expCacheUntilOperator` | `kernel/common/eztemplateautoload.php` |
 | `server` | `SwarkServerOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `set_array_element` | `SwarkSetArrayElementOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
+| `share_metadata` | `xrowMetadataShareOperator` | `extension/xrowmetadata/autoloads/eztemplateautoload.php` |
 | `shorten` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `shortenw` | `SwarkShortenWOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `shuffle` | `SwarkShuffleOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
@@ -2030,16 +4195,24 @@ the name is declared and nothing answers to it.
 | `similar_text` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `simpletags` | `eZSimpleTagsOperator` | `kernel/common/eztemplateautoload.php` |
 | `simplify` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `site_url` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `siteaccess_href` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `siteaccess_menu_key` | `ezpSiteAccessMenuOperator` | `kernel/common/eztemplateautoload.php` |
+| `siteaccess_menu` | `ezpSiteAccessMenuOperator` | `kernel/common/eztemplateautoload.php` |
+| `siteaccess_url` | `ezpSiteAccessURLOperator` | `kernel/common/eztemplateautoload.php` |
+| `solr_escape` | `ezfTemplateOperators` | `extension/ezfind/autoloads/eztemplateautoload.php` |
+| `solr_quotes_escape` | `ezfTemplateOperators` | `extension/ezfind/autoloads/eztemplateautoload.php` |
 | `sort` | `SwarkSortOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `soundex` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `speculation_rules` | `expSpeculationRulesOperator` | `kernel/common/eztemplateautoload.php` |
 | `split_by_length` | `SwarkSplitByLengthOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `sprintf` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `str_contains` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `str_ends_with` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `str_getcsv` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `str_replace` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/phpfunctionoperator.php` |
+| `str_replace` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/eztemplateautoload.php` |
 | `str_replace` | `SwarkStrReplaceOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
-| `str_rot13` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/phpfunctionoperator.php` |
+| `str_rot13` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/eztemplateautoload.php` |
 | `str_shuffle` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `str_split` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `str_starts_with` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
@@ -2059,50 +4232,63 @@ the name is declared and nothing answers to it.
 | `strncasecmp` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strncmp` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strpbrk` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `strpos` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strpos` | `SwarkStrPosOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
+| `strpos` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strrchr` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strripos` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `strrpos` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strrpos` | `SwarkStrRPosOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
+| `strrpos` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strspn` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strstr` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strtok` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `strtr` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `sub` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `substr` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `substr` | `SwarkSubStrOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `substr_compare` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `substr_count` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `substr_replace` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `substr` | `SwarkSubStrOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
+| `substr` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `sum` | `eZTemplateArithmeticOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `tag_icon` | `eZTagsTemplateFunctions` | `extension/eztags/autoloads/eztagstemplatefunctions.php` |
-| `tag_url` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `tag_icon` | `eZTagsTemplateFunctions` | `extension/eztags/autoloads/eztemplateautoload.php` |
+| `tag_url` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `texttoimage` | `eZTemplateImageOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `time` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/phpfunctionoperator.php` |
-| `title` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `time` | `PHPFunctionOperator` | `extension/owsimpleoperator/autoloads/eztemplateautoload.php` |
+| `title` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 | `topmenu` | `eZTopMenuOperator` | `kernel/common/eztemplateautoload.php` |
-| `tpl_block_template` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
-| `trans` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/sevenxthemesmediaoperators.php` |
+| `tpl_block_template` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `trans` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `transfer_actions` | `expKernelTransferOperator` | `kernel/common/eztemplateautoload.php` |
+| `transfer_related` | `expKernelTransferOperator` | `kernel/common/eztemplateautoload.php` |
+| `transfer_tool` | `expKernelTransferOperator` | `kernel/common/eztemplateautoload.php` |
+| `transfer_tools` | `expKernelTransferOperator` | `kernel/common/eztemplateautoload.php` |
 | `treemenu` | `eZTreeMenuOperator` | `kernel/common/eztemplateautoload.php` |
 | `trim` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `trim` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `true` | `eZTemplateLogicOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `unique` | `eZTemplateArrayOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `unserialize` | `eZUnserialize` | `extension/ezflow/autoloads/ezunserialize.php` |
+| `unserialize` | `eZUnserialize` | `extension/ezflow/autoloads/eztemplateautoload.php` |
 | `upcase` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `upfirst` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `upword` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `uri_path_segment` | `SwarkURIPathSegmentOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
 | `user_id_by_login` | `SwarkUserIDByLoginOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
-| `user_limitations` | `eZTagsTemplateFunctions` | `extension/eztags/autoloads/eztagstemplatefunctions.php` |
+| `user_limitations` | `eZTagsTemplateFunctions` | `extension/eztags/autoloads/eztemplateautoload.php` |
 | `variable_names` | `SwarkVariableNamesOperator` | `extension/swark/autoloads/eztemplateautoload.php` |
+| `video_thumbnail` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
+| `view_parameter` | `expViewParameterOperator` | `kernel/common/eztemplateautoload.php` |
 | `vsprintf` | `eZTemplateStringsOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `wash` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `wordtoimage` | `eZWordToImageOperator` | `kernel/common/eztemplateautoload.php` |
 | `wrap` | `eZTemplateStringOperator` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `x18n` | `eZi18nOperator` | `kernel/common/eztemplateautoload.php` |
-| `xml_encode` | `ezjscEncodingTemplateFunctions` | `extension/ezjscore/autoloads/ezjscencodingtemplatefunctions.php` |
+| `xml_encode` | `ezjscEncodingTemplateFunctions` | `extension/ezjscore/autoloads/eztemplateautoload.php` |
+| `xrowmetadata_license_choices` | `xrowMetaDataLicensePickerOperator` | `extension/xrowmetadata/autoloads/eztemplateautoload.php` |
+| `xrowmetadata_license_class_settings` | `xrowMetaDataLicensePickerOperator` | `extension/xrowmetadata/autoloads/eztemplateautoload.php` |
+| `xrowmetadata_license_enabled` | `xrowMetaDataLicensePickerOperator` | `extension/xrowmetadata/autoloads/eztemplateautoload.php` |
+| `xrowmetadata_license_info` | `xrowMetaDataLicensePickerOperator` | `extension/xrowmetadata/autoloads/eztemplateautoload.php` |
+| `xrowmetadata_license_inherited` | `xrowMetaDataLicensePickerOperator` | `extension/xrowmetadata/autoloads/eztemplateautoload.php` |
+| `xrowmetadata_license` | `xrowMetaDataLicenseOperator` | `extension/xrowmetadata/autoloads/eztemplateautoload.php` |
+| `youtube_id` | `sevenxThemesMediaOperators` | `extension/sevenx_themes_media/autoloads/eztemplateautoload.php` |
 
 ### Functions (50)
 
@@ -2135,7 +4321,7 @@ the name is declared and nothing answers to it.
 | `do` | `eZTemplateDoFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `event_edit_gui` | `eZObjectForwardInit` | `kernel/common/eztemplateautoload.php` |
 | `event_view_gui` | `eZObjectForwardInit` | `kernel/common/eztemplateautoload.php` |
-| `explblock` | `ExplBlockFunction` | `extension/explayouts/classes/explblockfunction.php` |
+| `explblock` | `ExplBlockFunction` | `extension/explayouts/autoloads/eztemplateautoload.php` |
 | `for` | `eZTemplateForFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `foreach` | `eZTemplateForeachFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `if` | `eZTemplateIfFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
@@ -2151,13 +4337,15 @@ the name is declared and nothing answers to it.
 | `run-once` | `eZTemplateBlockFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `section` | `eZTemplateSectionFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `sequence` | `eZTemplateSequenceFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
-| `set` | `eZTemplateSetFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `set-block` | `eZTemplateBlockFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
+| `set` | `eZTemplateSetFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `shop_account_view_gui` | `eZObjectForwardInit` | `kernel/common/eztemplateautoload.php` |
 | `switch` | `eZTemplateSwitchFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `tool_bar` | `eZTemplateToolbarFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `undef` | `eZTemplateDefFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
 | `while` | `eZTemplateWhileFunction` | `lib/eztemplate/classes/eztemplateautoload.php` |
+
+<!-- generated: exp:rad:survey callables (end) -->
 
 ## Events something can listen to
 
@@ -2168,42 +4356,80 @@ replace, just a static method that runs when something happens.
 A **filter** event uses what the listener returns, so one that forgets to return
 the value destroys it. A **notify** event ignores it.
 
+<!-- generated: exp:rad:survey events (start) -->
+
 | Event | Kind | Announced in |
 | --- | --- | --- |
-| `content/cache` | filter | `kernel/classes/ezcontentcachemanager.php`, `kernel/content/ezcontentoperationcollection.php`, `kernel/content/urlalias.php` |
+| `cluster/deleteByDirList` | notify | `kernel/private/classes/clusterfilehandlers/dfsbackends/mongodb.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlserver.php` |
+| `cluster/deleteByLike` | notify | `kernel/private/classes/clusterfilehandlers/dfsbackends/mongodb.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlserver.php` |
+| `cluster/deleteByNametrunk` | notify | `kernel/private/classes/clusterfilehandlers/dfsbackends/mongodb.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlserver.php` |
+| `cluster/deleteFile` | notify | `kernel/private/classes/clusterfilehandlers/dfsbackends/mongodb.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlserver.php` |
+| `cluster/fileExists` | filter | `kernel/private/classes/clusterfilehandlers/dfsbackends/mongodb.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlserver.php`, `kernel/setup/expradsurvey.php` |
+| `cluster/loadMetadata` | filter | `kernel/private/classes/clusterfilehandlers/dfsbackends/mongodb.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlserver.php` |
+| `cluster/storeMetadata` | notify | `kernel/private/classes/clusterfilehandlers/dfsbackends/mongodb.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/mysqli.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/oracle.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/postgresql.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlite.php`, `kernel/private/classes/clusterfilehandlers/dfsbackends/sqlserver.php` |
+| `collaboration/item/access` | filter | `kernel/classes/expcollaborationactions.php` |
+| `content/cache` | filter | `extension/expservices/classes/content/expurlaliasservices.php`, `extension/expworkflow/classes/expworkflowvisibilityaction.php`, `extension/expwt/classes/expwtgateway.php`, `kernel/classes/contentjob/expcontentjobhidesubtree.php`, `kernel/classes/ezcontentcachemanager.php`, `kernel/content/ezcontentoperationcollection.php`, `kernel/private/classes/views/content/urlalias.php` |
 | `content/cache/all` | notify | `kernel/classes/ezcache.php`, `kernel/classes/ezcontentcachemanager.php` |
-| `content/cache/version` | notify | `kernel/content/attribute_edit.php`, `extension/ezautosave/classes/ezjscserverfunctionsautosave.php`, `extension/nxc_powercontent/modules/content/attribute_edit.php` |
-| `content/class/cache` | notify | `kernel/class/edit.php`, `kernel/class/removeclass.php` |
+| `content/cache/version` | notify | `extension/expwt/classes/expwtgateway.php`, `extension/expwt/modules/expwt/field.php`, `extension/ezautosave/classes/ezjscserverfunctionsautosave.php`, `kernel/content/attribute_edit.php`, `kernel/content/multiedit_functions.php` |
+| `content/class/cache` | notify | `extension/expservices/classes/content/expclassservices.php`, `extension/tron/classes/programs/classedit/tronclasseditkernelsource.php`, `kernel/private/classes/views/class/edit.php`, `kernel/private/classes/views/class/removeclass.php`, `kernel/private/classes/views/class/removegroup.php` |
 | `content/class/cache/all` | notify | `kernel/classes/ezcache.php` |
-| `content/class/group/cache` | notify | `kernel/class/groupedit.php`, `kernel/class/removegroup.php` |
-| `content/download` | notify | `kernel/content/download.php`, `extension/nxc_powercontent/modules/content/download.php` |
-| `content/section/cache` | notify | `kernel/section/edit.php`, `kernel/section/list.php` |
-| `content/state/assign` | notify | `kernel/content/ezcontentoperationcollection.php`, `extension/nxc_powercontent/modules/content/ezcontentoperationcollection.php` |
-| `content/state/cache` | notify | `kernel/state/edit.php` |
+| `content/class/group/cache` | notify | `kernel/private/classes/views/class/groupedit.php`, `kernel/private/classes/views/class/removegroup.php` |
+| `content/download` | notify | `kernel/private/classes/views/content/download.php` |
+| `content/download/access` | filter | `kernel/private/classes/views/content/download.php` |
+| `content/edit/access` | filter | `kernel/classes/ezcontentobject.php` |
+| `content/hide` | notify | `extension/expworkflow/classes/expworkflowvisibilityaction.php`, `kernel/classes/contentjob/expcontentjobhidesubtree.php`, `kernel/content/ezcontentoperationcollection.php` |
+| `content/location/remove` | notify | `kernel/classes/ezcontentobjecttreenode.php` |
+| `content/move` | notify | `kernel/classes/ezcontentobjecttreenode.php` |
+| `content/notification/create` | filter | `kernel/content/ezcontentoperationcollection.php` |
+| `content/pre_rendering` | notify | `kernel/classes/eznodeviewfunctions.php`, `kernel/setup/expradsurvey.php` |
+| `content/publish` | notify | `kernel/content/ezcontentoperationcollection.php` |
+| `content/relocate` | filter | `kernel/classes/ezcontentobjecttreenodeoperations.php`, `kernel/content/ezcontentoperationcollection.php` |
+| `content/remove` | notify | `kernel/content/ezcontentoperationcollection.php` |
+| `content/section/cache` | notify | `extension/expservices/classes/content/expsectionservices.php`, `kernel/private/classes/views/section/edit.php`, `kernel/private/classes/views/section/list.php` |
+| `content/show` | filter | `kernel/classes/contentjob/expcontentjobhidesubtree.php`, `kernel/private/classes/views/content/edit.php` |
+| `content/state/assign` | notify | `kernel/classes/expreviewholdauto.php`, `kernel/content/ezcontentoperationcollection.php` |
+| `content/state/cache` | notify | `extension/expservices/classes/content/expstateservices.php`, `kernel/private/classes/views/state/edit.php`, `kernel/private/classes/views/state/group.php` |
 | `content/state/cache/all` | notify | `kernel/classes/ezcache.php` |
-| `content/state/group/cache` | notify | `kernel/state/group_edit.php`, `kernel/state/groups.php` |
-| `content/translations/cache` | notify | `kernel/content/translations.php`, `extension/nxc_powercontent/modules/content/translations.php` |
-| `content/view` | filter | `kernel/content/view.php`, `extension/nxc_powercontent/modules/content/view.php` |
+| `content/state/group/cache` | notify | `extension/expservices/classes/content/expstateservices.php`, `kernel/private/classes/views/state/group.php`, `kernel/private/classes/views/state/group_edit.php`, `kernel/private/classes/views/state/groups.php` |
+| `content/translations/cache` | notify | `kernel/private/classes/views/content/translations.php` |
+| `content/view` | filter | `kernel/private/classes/views/content/view.php` |
+| `content/view/cachekeys` | filter | `kernel/classes/eznodeviewfunctions.php` |
+| `cronjob/part/run` | filter | `kernel/private/classes/commands/runcronjobs.php` |
+| `httpcache/store/headers` | filter | `kernel/private/classes/httpcache/ezphttpcachelistener.php` |
 | `image/alias` | notify | `lib/ezimage/classes/ezimagemanager.php` |
 | `image/invalidateAliases` | notify | `kernel/classes/ezcache.php` |
 | `image/purgeAliases` | notify | `kernel/classes/datatypes/ezimage/ezimagealiashandler.php` |
 | `image/removeAliases` | notify | `kernel/classes/datatypes/ezimage/ezimagealiashandler.php` |
 | `image/trashAliases` | notify | `kernel/classes/datatypes/ezimage/ezimagetype.php` |
+| `migration/run/after` | notify | `kernel/classes/migration/expmigrationrunner.php` |
+| `migration/run/before` | notify | `kernel/classes/migration/expmigrationrunner.php` |
+| `migration/step/after` | notify | `kernel/classes/migration/expmigrationrunner.php` |
+| `migration/step/before` | notify | `kernel/classes/migration/expmigrationrunner.php` |
+| `module/functionlist` | filter | `lib/ezutils/classes/ezmodule.php` |
+| `package/install/drafts` | notify | `kernel/classes/ezpackage.php`, `kernel/setup/expradsurvey.php` |
 | `request/input` | notify | `kernel/private/classes/ezpkernelweb.php` |
 | `request/preinput` | notify | `kernel/private/classes/ezpkernelweb.php` |
-| `response/output` | filter | `kernel/private/classes/global_functions.php`, `lib/ezutils/classes/ezdebug.php`, `extension/ezjscore/modules/ezjscore/run.php` |
+| `response/output` | filter | `extension/ezjscore/classes/runnable/views/ezjscore/run.php`, `kernel/private/classes/global_functions.php`, `lib/ezutils/classes/ezdebug.php` |
 | `response/preoutput` | filter | `kernel/private/classes/global_functions.php` |
+| `runnable/command/after` | filter | `kernel/private/classes/runnable/runnable.php` |
+| `runnable/command/before` | notify | `kernel/private/classes/runnable/runnable.php` |
+| `runnable/cronjob/after` | filter | `kernel/private/classes/runnable/runnable.php` |
+| `runnable/cronjob/before` | notify | `kernel/private/classes/runnable/runnable.php` |
+| `runnable/view/after` | filter | `kernel/private/classes/runnable/runnable.php` |
+| `runnable/view/before` | notify | `kernel/private/classes/runnable/runnable.php` |
 | `session/cleanup` | notify | `lib/ezsession/classes/ezpsessionhandlerdb.php`, `lib/ezsession/classes/ezpsessionhandlerphp.php` |
 | `session/destroy` | notify | `lib/ezsession/classes/ezpsessionhandlerdb.php`, `lib/ezsession/classes/ezpsessionhandlerphp.php`, `lib/ezsession/classes/ezpsessionhandlersymfony.php` |
 | `session/gc` | notify | `lib/ezsession/classes/ezpsessionhandlerdb.php`, `lib/ezsession/classes/ezpsessionhandlerphp.php`, `lib/ezsession/classes/ezpsessionhandlersymfony.php` |
 | `session/regenerate` | notify | `lib/ezsession/classes/ezpsessionhandlerdb.php`, `lib/ezsession/classes/ezpsessionhandlerphp.php`, `lib/ezsession/classes/ezpsessionhandlersymfony.php` |
-| `tag/add` | filter | `extension/eztags/datatypes/eztags/eztags.php`, `extension/eztags/modules/tags/add.php`, `extension/eztags/modules/tags/addsynonym.php` |
-| `tag/delete` | filter | `extension/eztags/modules/tags/delete.php`, `extension/eztags/modules/tags/deletesynonym.php`, `extension/eztags/modules/tags/deletetags.php` |
-| `tag/edit` | filter | `extension/eztags/modules/tags/edit.php`, `extension/eztags/modules/tags/editsynonym.php`, `extension/eztags/modules/tags/movetags.php` |
-| `tag/makesynonym` | filter | `extension/eztags/modules/tags/addsynonym.php`, `extension/eztags/modules/tags/makesynonym.php` |
-| `tag/merge` | filter | `extension/eztags/modules/tags/merge.php` |
-| `tag/transferobjects` | filter | `extension/eztags/modules/tags/deletesynonym.php` |
+| `tag/add` | filter | `extension/eztags/classes/runnable/views/tags/add.php`, `extension/eztags/classes/runnable/views/tags/addsynonym.php`, `extension/eztags/datatypes/eztags/eztags.php`, `kernel/classes/migration/steps/expmigrationsteptag.php` |
+| `tag/delete` | filter | `extension/eztags/classes/runnable/views/tags/delete.php`, `extension/eztags/classes/runnable/views/tags/deletesynonym.php`, `extension/eztags/classes/runnable/views/tags/deletetags.php`, `kernel/classes/migration/steps/expmigrationsteptag.php` |
+| `tag/edit` | filter | `extension/eztags/classes/runnable/views/tags/edit.php`, `extension/eztags/classes/runnable/views/tags/editsynonym.php`, `extension/eztags/classes/runnable/views/tags/movetags.php`, `kernel/classes/migration/steps/expmigrationsteptag.php` |
+| `tag/makesynonym` | filter | `extension/eztags/classes/runnable/views/tags/addsynonym.php`, `extension/eztags/classes/runnable/views/tags/makesynonym.php` |
+| `tag/merge` | filter | `extension/eztags/classes/runnable/views/tags/merge.php`, `kernel/classes/migration/steps/expmigrationsteptag.php` |
+| `tag/transferobjects` | filter | `extension/eztags/classes/runnable/views/tags/deletesynonym.php` |
 | `user/cache/all` | notify | `kernel/classes/ezcache.php` |
+
+<!-- generated: exp:rad:survey events (end) -->
 
 ## Templates already replaced
 
@@ -2211,267 +4437,74 @@ Each is a place a template has already been overridden - something to learn from
 and something to collide with, since two overrides matching the same thing are
 decided by load order rather than by intent.
 
-| Name | Replaces | With |
-| --- | --- | --- |
-| `article` | `node/view/admin_preview.tpl` | `admin_preview/article.tpl` |
-| `article_listitem` | `node/view/listitem.tpl` | `listitem/article.tpl` |
-| `article_listitem` | `node/view/listitem.tpl` | `listitem/article.tpl` |
-| `billboard_banner` | `content/view/billboard.tpl` | `billboard/banner.tpl` |
-| `billboard_banner` | `content/view/billboard.tpl` | `billboard/banner.tpl` |
-| `billboard_flash` | `content/view/billboard.tpl` | `billboard/flash.tpl` |
-| `billboard_flash` | `content/view/billboard.tpl` | `billboard/flash.tpl` |
-| `comment` | `node/view/admin_preview.tpl` | `admin_preview/comment.tpl` |
-| `company` | `node/view/admin_preview.tpl` | `admin_preview/company.tpl` |
-| `edit_comment` | `content/edit.tpl` | `edit/comment.tpl` |
-| `edit_comment` | `content/edit.tpl` | `edit/comment.tpl` |
-| `edit_ezsubtreesubscription_forum_topic` | `content/datatype/edit/ezsubtreesubscription.tpl` | `datatype/edit/forum_topic.tpl` |
-| `edit_ezsubtreesubscription_forum_topic` | `content/datatype/edit/ezsubtreesubscription.tpl` | `datatype/edit/forum_topic.tpl` |
-| `edit_file` | `content/edit.tpl` | `edit/file.tpl` |
-| `edit_file` | `content/edit.tpl` | `edit/file.tpl` |
-| `edit_forum_reply` | `content/edit.tpl` | `edit/forum_reply.tpl` |
-| `edit_forum_reply` | `content/edit.tpl` | `edit/forum_reply.tpl` |
-| `edit_forum_topic` | `content/edit.tpl` | `edit/forum_topic.tpl` |
-| `edit_forum_topic` | `content/edit.tpl` | `edit/forum_topic.tpl` |
-| `embed-inline_image` | `content/view/embed-inline.tpl` | `embed-inline_image.tpl` |
-| `embed-inline_node_image` | `node/view/embed-inline.tpl` | `embed-inline_image.tpl` |
-| `embed_article` | `content/view/embed.tpl` | `embed/article.tpl` |
-| `embed_article` | `content/view/embed.tpl` | `embed/article.tpl` |
-| `embed_banner` | `content/view/embed.tpl` | `embed/banner.tpl` |
-| `embed_banner` | `content/view/embed.tpl` | `embed/banner.tpl` |
-| `embed_event_calendar` | `content/view/embed.tpl` | `embed/event_calendar.tpl` |
-| `embed_event_calendar` | `content/view/embed.tpl` | `embed/event_calendar.tpl` |
-| `embed_file` | `content/view/embed.tpl` | `embed/file.tpl` |
-| `embed_file` | `content/view/embed.tpl` | `embed/file.tpl` |
-| `embed_flash` | `content/view/embed.tpl` | `embed/flash.tpl` |
-| `embed_flash` | `content/view/embed.tpl` | `embed/flash.tpl` |
-| `embed_folder` | `content/view/embed.tpl` | `embed/folder.tpl` |
-| `embed_folder` | `content/view/embed.tpl` | `embed/folder.tpl` |
-| `embed_forum` | `content/view/embed.tpl` | `embed/forum.tpl` |
-| `embed_forum` | `content/view/embed.tpl` | `embed/forum.tpl` |
-| `embed_gallery` | `content/view/embed.tpl` | `embed/gallery.tpl` |
-| `embed_gallery` | `content/view/embed.tpl` | `embed/gallery.tpl` |
-| `embed_horizontallylistedsubitems_article` | `node/view/horizontallylistedsubitems.tpl` | `horizontallylistedsubitems/article.tpl` |
-| `embed_horizontallylistedsubitems_article` | `node/view/horizontallylistedsubitems.tpl` | `horizontallylistedsubitems/article.tpl` |
-| `embed_horizontallylistedsubitems_event` | `node/view/horizontallylistedsubitems.tpl` | `horizontallylistedsubitems/event.tpl` |
-| `embed_horizontallylistedsubitems_event` | `node/view/horizontallylistedsubitems.tpl` | `horizontallylistedsubitems/event.tpl` |
-| `embed_horizontallylistedsubitems_image` | `node/view/horizontallylistedsubitems.tpl` | `horizontallylistedsubitems/image.tpl` |
-| `embed_horizontallylistedsubitems_image` | `node/view/horizontallylistedsubitems.tpl` | `horizontallylistedsubitems/image.tpl` |
-| `embed_horizontallylistedsubitems_product` | `node/view/horizontallylistedsubitems.tpl` | `horizontallylistedsubitems/product.tpl` |
-| `embed_horizontallylistedsubitems_product` | `node/view/horizontallylistedsubitems.tpl` | `horizontallylistedsubitems/product.tpl` |
-| `embed_image` | `content/view/embed.tpl` | `embed_image.tpl` |
-| `embed_image` | `content/view/embed.tpl` | `embed/image.tpl` |
-| `embed_image` | `content/view/embed.tpl` | `embed/image.tpl` |
-| `embed_inline_image` | `content/view/embed-inline.tpl` | `embed-inline/image.tpl` |
-| `embed_inline_image` | `content/view/embed-inline.tpl` | `embed-inline/image.tpl` |
-| `embed_itemizedsubitems_documentation_page` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/documentation_page.tpl` |
-| `embed_itemizedsubitems_documentation_page` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/documentation_page.tpl` |
-| `embed_itemizedsubitems_event_calendar` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/event_calendar.tpl` |
-| `embed_itemizedsubitems_event_calendar` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/event_calendar.tpl` |
-| `embed_itemizedsubitems_folder` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/folder.tpl` |
-| `embed_itemizedsubitems_folder` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/folder.tpl` |
-| `embed_itemizedsubitems_forum` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/forum.tpl` |
-| `embed_itemizedsubitems_forum` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/forum.tpl` |
-| `embed_itemizedsubitems_gallery` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/gallery.tpl` |
-| `embed_itemizedsubitems_gallery` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/gallery.tpl` |
-| `embed_itemizedsubitems_itemized_sub_items` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/itemized_sub_items.tpl` |
-| `embed_itemizedsubitems_itemized_sub_items` | `content/view/itemizedsubitems.tpl` | `itemizedsubitems/itemized_sub_items.tpl` |
-| `embed_node_image` | `node/view/embed.tpl` | `embed_image.tpl` |
-| `embed_poll` | `content/view/embed.tpl` | `embed/poll.tpl` |
-| `embed_poll` | `content/view/embed.tpl` | `embed/poll.tpl` |
-| `embed_product` | `content/view/embed.tpl` | `embed/product.tpl` |
-| `embed_product` | `content/view/embed.tpl` | `embed/product.tpl` |
-| `embed_quicktime` | `content/view/embed.tpl` | `embed/quicktime.tpl` |
-| `embed_quicktime` | `content/view/embed.tpl` | `embed/quicktime.tpl` |
-| `embed_real_video` | `content/view/embed.tpl` | `embed/real_video.tpl` |
-| `embed_real_video` | `content/view/embed.tpl` | `embed/real_video.tpl` |
-| `embed_windows_media` | `content/view/embed.tpl` | `embed/windows_media.tpl` |
-| `embed_windows_media` | `content/view/embed.tpl` | `embed/windows_media.tpl` |
-| `factbox` | `content/datatype/view/ezxmltags/factbox.tpl` | `datatype/ezxmltext/factbox.tpl` |
-| `factbox` | `content/datatype/view/ezxmltags/factbox.tpl` | `datatype/ezxmltext/factbox.tpl` |
-| `feedback_form` | `node/view/admin_preview.tpl` | `admin_preview/feedback_form.tpl` |
-| `file` | `node/view/admin_preview.tpl` | `admin_preview/file.tpl` |
-| `flash` | `node/view/admin_preview.tpl` | `admin_preview/flash.tpl` |
-| `folder` | `node/view/admin_preview.tpl` | `admin_preview/folder.tpl` |
-| `forum` | `node/view/admin_preview.tpl` | `admin_preview/forum.tpl` |
-| `forum_reply` | `node/view/admin_preview.tpl` | `admin_preview/forum_reply.tpl` |
-| `forum_topic` | `node/view/admin_preview.tpl` | `admin_preview/forum_topic.tpl` |
-| `full_article` | `node/view/full.tpl` | `full/article.tpl` |
-| `full_article` | `node/view/full.tpl` | `full/article.tpl` |
-| `full_article_mainpage` | `node/view/full.tpl` | `full/article_mainpage.tpl` |
-| `full_article_mainpage` | `node/view/full.tpl` | `full/article_mainpage.tpl` |
-| `full_article_sevenx_themes_super` | `node/view/full.tpl` | `full/article.tpl` |
-| `full_article_subpage` | `node/view/full.tpl` | `full/article_subpage.tpl` |
-| `full_article_subpage` | `node/view/full.tpl` | `full/article_subpage.tpl` |
-| `full_banner` | `node/view/full.tpl` | `full/banner.tpl` |
-| `full_banner` | `node/view/full.tpl` | `full/banner.tpl` |
-| `full_blog` | `node/view/full.tpl` | `full/blog.tpl` |
-| `full_blog` | `node/view/full.tpl` | `full/blog.tpl` |
-| `full_blog_post` | `node/view/full.tpl` | `full/blog_post.tpl` |
-| `full_blog_post` | `node/view/full.tpl` | `full/blog_post.tpl` |
-| `full_comment` | `node/view/full.tpl` | `full/comment.tpl` |
-| `full_comment` | `node/view/full.tpl` | `full/comment.tpl` |
-| `full_documentation_page` | `node/view/full.tpl` | `full/documentation_page.tpl` |
-| `full_documentation_page` | `node/view/full.tpl` | `full/documentation_page.tpl` |
-| `full_event` | `node/view/full.tpl` | `full/event.tpl` |
-| `full_event` | `node/view/full.tpl` | `full/event.tpl` |
-| `full_event_calendar` | `node/view/full.tpl` | `full/event_calendar.tpl` |
-| `full_event_calendar` | `node/view/full.tpl` | `full/event_calendar.tpl` |
-| `full_feedback_form` | `node/view/full.tpl` | `full/feedback_form.tpl` |
-| `full_feedback_form` | `node/view/full.tpl` | `full/feedback_form.tpl` |
-| `full_file` | `node/view/full.tpl` | `full/file.tpl` |
-| `full_file` | `node/view/full.tpl` | `full/file.tpl` |
-| `full_flash` | `node/view/full.tpl` | `full/flash.tpl` |
-| `full_flash` | `node/view/full.tpl` | `full/flash.tpl` |
-| `full_folder` | `node/view/full.tpl` | `full/folder.tpl` |
-| `full_folder` | `node/view/full.tpl` | `full/folder.tpl` |
-| `full_forum` | `node/view/full.tpl` | `full/forum.tpl` |
-| `full_forum` | `node/view/full.tpl` | `full/forum.tpl` |
-| `full_forum_reply` | `node/view/full.tpl` | `full/forum_reply.tpl` |
-| `full_forum_reply` | `node/view/full.tpl` | `full/forum_reply.tpl` |
-| `full_forum_topic` | `node/view/full.tpl` | `full/forum_topic.tpl` |
-| `full_forum_topic` | `node/view/full.tpl` | `full/forum_topic.tpl` |
-| `full_forums` | `node/view/full.tpl` | `full/forums.tpl` |
-| `full_forums` | `node/view/full.tpl` | `full/forums.tpl` |
-| `full_frontpage` | `node/view/full.tpl` | `full/frontpage.tpl` |
-| `full_frontpage` | `node/view/full.tpl` | `full/frontpage.tpl` |
-| `full_gallery` | `node/view/full.tpl` | `full/gallery.tpl` |
-| `full_gallery` | `node/view/full.tpl` | `full/gallery.tpl` |
-| `full_geo_article` | `node/view/full.tpl` | `full/geo_article.tpl` |
-| `full_geo_article` | `node/view/full.tpl` | `full/geo_article.tpl` |
-| `full_image` | `node/view/full.tpl` | `full/image.tpl` |
-| `full_image` | `node/view/full.tpl` | `full/image.tpl` |
-| `full_infobox` | `node/view/full.tpl` | `full/infobox.tpl` |
-| `full_infobox` | `node/view/full.tpl` | `full/infobox.tpl` |
-| `full_link` | `node/view/full.tpl` | `full/link.tpl` |
-| `full_link` | `node/view/full.tpl` | `full/link.tpl` |
-| `full_multicalendar` | `node/view/full.tpl` | `full/multicalendar.tpl` |
-| `full_multicalendar` | `node/view/full.tpl` | `full/multicalendar.tpl` |
-| `full_poll` | `node/view/full.tpl` | `full/poll.tpl` |
-| `full_poll` | `node/view/full.tpl` | `full/poll.tpl` |
-| `full_product` | `node/view/full.tpl` | `full/product.tpl` |
-| `full_product` | `node/view/full.tpl` | `full/product.tpl` |
-| `full_quicktime` | `node/view/full.tpl` | `full/quicktime.tpl` |
-| `full_quicktime` | `node/view/full.tpl` | `full/quicktime.tpl` |
-| `full_real_video` | `node/view/full.tpl` | `full/real_video.tpl` |
-| `full_real_video` | `node/view/full.tpl` | `full/real_video.tpl` |
-| `full_silverlight` | `node/view/full.tpl` | `full/silverlight.tpl` |
-| `full_silverlight` | `node/view/full.tpl` | `full/silverlight.tpl` |
-| `full_windows_media` | `node/view/full.tpl` | `full/windows_media.tpl` |
-| `full_windows_media` | `node/view/full.tpl` | `full/windows_media.tpl` |
-| `gallery` | `node/view/admin_preview.tpl` | `admin_preview/gallery.tpl` |
-| `googlesitemap_node_view` | `node/view/googlesitemap.tpl` | `googlesitemapdynamic/sitemap.tpl` |
-| `googlesitemap_view` | `googlesitemapdynamic/sitemap.tpl` | `googlesitemapdynamic/sitemap.tpl` |
-| `highlighted_object` | `content/view/embed.tpl` | `embed/highlighted_object.tpl` |
-| `highlighted_object` | `content/view/embed.tpl` | `embed/highlighted_object.tpl` |
-| `horizontally_listed_sub_items` | `content/view/embed.tpl` | `embed/horizontally_listed_sub_items.tpl` |
-| `horizontally_listed_sub_items` | `content/view/embed.tpl` | `embed/horizontally_listed_sub_items.tpl` |
-| `image` | `node/view/admin_preview.tpl` | `admin_preview/image.tpl` |
-| `image_galleryline` | `node/view/galleryline.tpl` | `galleryline/image.tpl` |
-| `image_galleryline` | `node/view/galleryline.tpl` | `galleryline/image.tpl` |
-| `image_galleryslide` | `node/view/galleryslide.tpl` | `galleryslide/image.tpl` |
-| `image_galleryslide` | `node/view/galleryslide.tpl` | `galleryslide/image.tpl` |
-| `image_listitem` | `node/view/listitem.tpl` | `listitem/image.tpl` |
-| `image_listitem` | `node/view/listitem.tpl` | `listitem/image.tpl` |
-| `itemized_sub_items` | `content/view/embed.tpl` | `embed/itemized_sub_items.tpl` |
-| `itemized_sub_items` | `content/view/embed.tpl` | `embed/itemized_sub_items.tpl` |
-| `itemized_subtree_items` | `content/view/embed.tpl` | `embed/itemized_subtree_items.tpl` |
-| `itemized_subtree_items` | `content/view/embed.tpl` | `embed/itemized_subtree_items.tpl` |
-| `line_article` | `node/view/line.tpl` | `line/article.tpl` |
-| `line_article` | `node/view/line.tpl` | `line/article.tpl` |
-| `line_article_mainpage` | `node/view/line.tpl` | `line/article_mainpage.tpl` |
-| `line_article_mainpage` | `node/view/line.tpl` | `line/article_mainpage.tpl` |
-| `line_article_subpage` | `node/view/line.tpl` | `line/article_subpage.tpl` |
-| `line_article_subpage` | `node/view/line.tpl` | `line/article_subpage.tpl` |
-| `line_banner` | `node/view/line.tpl` | `line/banner.tpl` |
-| `line_banner` | `node/view/line.tpl` | `line/banner.tpl` |
-| `line_blog` | `node/view/line.tpl` | `line/blog.tpl` |
-| `line_blog` | `node/view/line.tpl` | `line/blog.tpl` |
-| `line_blog_post` | `node/view/line.tpl` | `line/blog_post.tpl` |
-| `line_blog_post` | `node/view/line.tpl` | `line/blog_post.tpl` |
-| `line_comment` | `node/view/line.tpl` | `line/comment.tpl` |
-| `line_comment` | `node/view/line.tpl` | `line/comment.tpl` |
-| `line_documentation_page` | `node/view/line.tpl` | `line/documentation_page.tpl` |
-| `line_documentation_page` | `node/view/line.tpl` | `line/documentation_page.tpl` |
-| `line_event` | `node/view/line.tpl` | `line/event.tpl` |
-| `line_event` | `node/view/line.tpl` | `line/event.tpl` |
-| `line_event_calendar` | `node/view/line.tpl` | `line/event_calendar.tpl` |
-| `line_event_calendar` | `node/view/line.tpl` | `line/event_calendar.tpl` |
-| `line_feedback_form` | `node/view/line.tpl` | `line/feedback_form.tpl` |
-| `line_feedback_form` | `node/view/line.tpl` | `line/feedback_form.tpl` |
-| `line_file` | `node/view/line.tpl` | `line/file.tpl` |
-| `line_file` | `node/view/line.tpl` | `line/file.tpl` |
-| `line_flash` | `node/view/line.tpl` | `line/flash.tpl` |
-| `line_flash` | `node/view/line.tpl` | `line/flash.tpl` |
-| `line_folder` | `node/view/line.tpl` | `line/folder.tpl` |
-| `line_folder` | `node/view/line.tpl` | `line/folder.tpl` |
-| `line_forum` | `node/view/line.tpl` | `line/forum.tpl` |
-| `line_forum` | `node/view/line.tpl` | `line/forum.tpl` |
-| `line_forum_reply` | `node/view/line.tpl` | `line/forum_reply.tpl` |
-| `line_forum_reply` | `node/view/line.tpl` | `line/forum_reply.tpl` |
-| `line_forum_topic` | `node/view/line.tpl` | `line/forum_topic.tpl` |
-| `line_forum_topic` | `node/view/line.tpl` | `line/forum_topic.tpl` |
-| `line_forums` | `node/view/line.tpl` | `line/forums.tpl` |
-| `line_forums` | `node/view/line.tpl` | `line/forums.tpl` |
-| `line_gallery` | `node/view/line.tpl` | `line/gallery.tpl` |
-| `line_gallery` | `node/view/line.tpl` | `line/gallery.tpl` |
-| `line_geo_article` | `node/view/line.tpl` | `line/geo_article.tpl` |
-| `line_geo_article` | `node/view/line.tpl` | `line/geo_article.tpl` |
-| `line_image` | `node/view/line.tpl` | `line/image.tpl` |
-| `line_image` | `node/view/line.tpl` | `line/image.tpl` |
-| `line_infobox` | `node/view/line.tpl` | `line/infobox.tpl` |
-| `line_infobox` | `node/view/line.tpl` | `line/infobox.tpl` |
-| `line_link` | `node/view/line.tpl` | `line/link.tpl` |
-| `line_link` | `node/view/line.tpl` | `line/link.tpl` |
-| `line_multicalendar` | `node/view/line.tpl` | `line/multicalendar.tpl` |
-| `line_multicalendar` | `node/view/line.tpl` | `line/multicalendar.tpl` |
-| `line_poll` | `node/view/line.tpl` | `line/poll.tpl` |
-| `line_poll` | `node/view/line.tpl` | `line/poll.tpl` |
-| `line_product` | `node/view/line.tpl` | `line/product.tpl` |
-| `line_product` | `node/view/line.tpl` | `line/product.tpl` |
-| `line_quicktime` | `node/view/line.tpl` | `line/quicktime.tpl` |
-| `line_quicktime` | `node/view/line.tpl` | `line/quicktime.tpl` |
-| `line_real_video` | `node/view/line.tpl` | `line/real_video.tpl` |
-| `line_real_video` | `node/view/line.tpl` | `line/real_video.tpl` |
-| `line_silverlight` | `node/view/line.tpl` | `line/silverlight.tpl` |
-| `line_silverlight` | `node/view/line.tpl` | `line/silverlight.tpl` |
-| `line_thumbnail_article` | `content/view/line_thumbnail.tpl` | `content/view/line_thumbnail/article.tpl` |
-| `line_thumbnail_file` | `content/view/line_thumbnail.tpl` | `content/view/line_thumbnail/file.tpl` |
-| `line_thumbnail_flash_player` | `content/view/line_thumbnail.tpl` | `content/view/line_thumbnail/flash_player.tpl` |
-| `line_thumbnail_image` | `content/view/line_thumbnail.tpl` | `content/view/line_thumbnail/image.tpl` |
-| `line_windows_media` | `node/view/line.tpl` | `line/windows_media.tpl` |
-| `line_windows_media` | `node/view/line.tpl` | `line/windows_media.tpl` |
-| `link` | `node/view/admin_preview.tpl` | `admin_preview/link.tpl` |
-| `node/view/full#cjw_newsletter_edition` | `node/view/full.tpl` | `node/view/full/cjw_newsletter_edition.tpl` |
-| `node/view/full#cjw_newsletter_list` | `node/view/full.tpl` | `node/view/full/cjw_newsletter_list.tpl` |
-| `node/view/full#cjw_newsletter_list_virtual` | `node/view/full.tpl` | `node/view/full/cjw_newsletter_list_virtual.tpl` |
-| `node/view/line#cjw_newsletter_edition` | `node/view/line.tpl` | `node/view/line/cjw_newsletter_edition.tpl` |
-| `pdf_category` | `node/view/pdf.tpl` | `pdf_category.tpl` |
-| `pdf_recipe` | `node/view/pdf.tpl` | `pdf_recipe.tpl` |
-| `person` | `node/view/admin_preview.tpl` | `admin_preview/person.tpl` |
-| `poll` | `node/view/admin_preview.tpl` | `admin_preview/poll.tpl` |
-| `product` | `node/view/admin_preview.tpl` | `admin_preview/product.tpl` |
-| `quicktime` | `node/view/admin_preview.tpl` | `admin_preview/quicktime.tpl` |
-| `quote` | `content/datatype/view/ezxmltags/quote.tpl` | `datatype/ezxmltext/quote.tpl` |
-| `quote` | `content/datatype/view/ezxmltags/quote.tpl` | `datatype/ezxmltext/quote.tpl` |
-| `real_video` | `node/view/admin_preview.tpl` | `admin_preview/real_video.tpl` |
-| `review` | `node/view/admin_preview.tpl` | `admin_preview/review.tpl` |
-| `table_cols` | `content/datatype/view/ezxmltags/table.tpl` | `datatype/ezxmltext/table_cols.tpl` |
-| `table_cols` | `content/datatype/view/ezxmltags/table.tpl` | `datatype/ezxmltext/table_cols.tpl` |
-| `table_comparison` | `content/datatype/view/ezxmltags/table.tpl` | `datatype/ezxmltext/table_comparison.tpl` |
-| `table_comparison` | `content/datatype/view/ezxmltags/table.tpl` | `datatype/ezxmltext/table_comparison.tpl` |
-| `thumbnail_banner` | `node/view/thumbnail.tpl` | `thumbnail/image.tpl` |
-| `thumbnail_banner_browse` | `node/view/browse_thumbnail.tpl` | `thumbnail/image_browse.tpl` |
-| `thumbnail_image` | `node/view/thumbnail.tpl` | `thumbnail/image.tpl` |
-| `thumbnail_image_browse` | `node/view/browse_thumbnail.tpl` | `thumbnail/image_browse.tpl` |
-| `tiny_image` | `content/view/tiny.tpl` | `tiny_image.tpl` |
-| `tiny_image` | `content/view/tiny.tpl` | `tiny_image.tpl` |
-| `tiny_image` | `content/view/tiny.tpl` | `tiny_image.tpl` |
-| `tiny_image` | `content/view/tiny.tpl` | `tiny_image.tpl` |
-| `tiny_image` | `content/view/tiny.tpl` | `tiny_image.tpl` |
-| `vertically_listed_sub_items` | `content/view/embed.tpl` | `embed/vertically_listed_sub_items.tpl` |
-| `vertically_listed_sub_items` | `content/view/embed.tpl` | `embed/vertically_listed_sub_items.tpl` |
-| `weblog` | `node/view/admin_preview.tpl` | `admin_preview/weblog.tpl` |
-| `windows_media` | `node/view/admin_preview.tpl` | `admin_preview/windows_media.tpl` |
+<!-- generated: exp:rad:survey overrides (start) -->
+
+| Name | Replaces | With | Times |
+| --- | --- | --- | --- |
+| `admin_preview_cjw_newsletter_article` | `node/view/admin_preview.tpl` | `node/view/admin_preview/cjw_newsletter_article.tpl` | 1 |
+| `article` | `node/view/admin_preview.tpl` | `admin_preview/article.tpl` | 3 |
+| `block_5_items2` | `block/view/view.tpl` | `block/5_items2.tpl` | 1 |
+| `block_testimonials` | `block/view/view.tpl` | `block/testimonials.tpl` | 1 |
+| `comment` | `node/view/admin_preview.tpl` | `admin_preview/comment.tpl` | 3 |
+| `company` | `node/view/admin_preview.tpl` | `admin_preview/company.tpl` | 3 |
+| `edit_comment` | `content/edit.tpl` | `edit/comment.tpl` | 1 |
+| `embed-inline_image` | `content/view/embed-inline.tpl` | `embed-inline_image.tpl` | 3 |
+| `embed-inline_node_image` | `node/view/embed-inline.tpl` | `embed-inline_image.tpl` | 3 |
+| `embed_image` | `content/view/embed.tpl` | `embed/image.tpl` | 1 |
+| `embed_image` | `content/view/embed.tpl` | `embed_image.tpl` | 3 |
+| `embed_node_image` | `node/view/embed.tpl` | `embed_image.tpl` | 3 |
+| `expwt_frame_eztags_edit_scripts` | `eztags/edit_scripts.tpl` | `expwt/eztags_edit_scripts.tpl` | 1 |
+| `expwt_frame_eztags_edit` | `content/datatype/edit/eztags.tpl` | `expwt/eztags_edit.tpl` | 1 |
+| `expwt_frame_eztags_modal_dialog` | `ezjsctemplate/modal_dialog.tpl` | `expwt/eztags_modal_dialog.tpl` | 1 |
+| `feedback_form` | `node/view/admin_preview.tpl` | `admin_preview/feedback_form.tpl` | 3 |
+| `file` | `node/view/admin_preview.tpl` | `admin_preview/file.tpl` | 3 |
+| `flash` | `node/view/admin_preview.tpl` | `admin_preview/flash.tpl` | 3 |
+| `folder` | `node/view/admin_preview.tpl` | `admin_preview/folder.tpl` | 3 |
+| `forum_reply` | `node/view/admin_preview.tpl` | `admin_preview/forum_reply.tpl` | 3 |
+| `forum_topic` | `node/view/admin_preview.tpl` | `admin_preview/forum_topic.tpl` | 3 |
+| `forum` | `node/view/admin_preview.tpl` | `admin_preview/forum.tpl` | 3 |
+| `full_help_concept` | `node/view/full.tpl` | `help/full_topic.tpl` | 1 |
+| `full_help_manual` | `node/view/full.tpl` | `help/full_map.tpl` | 1 |
+| `full_help_reference` | `node/view/full.tpl` | `help/full_topic.tpl` | 1 |
+| `full_help_section` | `node/view/full.tpl` | `help/full_map.tpl` | 1 |
+| `full_help_task` | `node/view/full.tpl` | `help/full_topic.tpl` | 1 |
+| `full_help_troubleshooting` | `node/view/full.tpl` | `help/full_topic.tpl` | 1 |
+| `gallery` | `node/view/admin_preview.tpl` | `admin_preview/gallery.tpl` | 3 |
+| `googlesitemap_node_view` | `node/view/googlesitemap.tpl` | `googlesitemapdynamic/sitemap.tpl` | 1 |
+| `googlesitemap_view` | `googlesitemapdynamic/sitemap.tpl` | `googlesitemapdynamic/sitemap.tpl` | 1 |
+| `image` | `node/view/admin_preview.tpl` | `admin_preview/image.tpl` | 3 |
+| `line_help_concept` | `node/view/line.tpl` | `help/line.tpl` | 1 |
+| `line_help_manual` | `node/view/line.tpl` | `help/line.tpl` | 1 |
+| `line_help_reference` | `node/view/line.tpl` | `help/line.tpl` | 1 |
+| `line_help_section` | `node/view/line.tpl` | `help/line.tpl` | 1 |
+| `line_help_task` | `node/view/line.tpl` | `help/line.tpl` | 1 |
+| `line_help_troubleshooting` | `node/view/line.tpl` | `help/line.tpl` | 1 |
+| `line_thumbnail_article` | `content/view/line_thumbnail.tpl` | `content/view/line_thumbnail/article.tpl` | 1 |
+| `line_thumbnail_file` | `content/view/line_thumbnail.tpl` | `content/view/line_thumbnail/file.tpl` | 1 |
+| `line_thumbnail_flash_player` | `content/view/line_thumbnail.tpl` | `content/view/line_thumbnail/flash_player.tpl` | 1 |
+| `line_thumbnail_image` | `content/view/line_thumbnail.tpl` | `content/view/line_thumbnail/image.tpl` | 1 |
+| `link` | `node/view/admin_preview.tpl` | `admin_preview/link.tpl` | 3 |
+| `node/view/full#cjw_newsletter_edition` | `node/view/full.tpl` | `node/view/full/cjw_newsletter_edition.tpl` | 1 |
+| `node/view/full#cjw_newsletter_list_virtual` | `node/view/full.tpl` | `node/view/full/cjw_newsletter_list_virtual.tpl` | 1 |
+| `node/view/full#cjw_newsletter_list` | `node/view/full.tpl` | `node/view/full/cjw_newsletter_list.tpl` | 1 |
+| `node/view/line#cjw_newsletter_edition` | `node/view/line.tpl` | `node/view/line/cjw_newsletter_edition.tpl` | 1 |
+| `pdf_category` | `node/view/pdf.tpl` | `pdf_category.tpl` | 2 |
+| `pdf_recipe` | `node/view/pdf.tpl` | `pdf_recipe.tpl` | 2 |
+| `person` | `node/view/admin_preview.tpl` | `admin_preview/person.tpl` | 3 |
+| `poll` | `node/view/admin_preview.tpl` | `admin_preview/poll.tpl` | 3 |
+| `product` | `node/view/admin_preview.tpl` | `admin_preview/product.tpl` | 3 |
+| `quicktime` | `node/view/admin_preview.tpl` | `admin_preview/quicktime.tpl` | 3 |
+| `real_video` | `node/view/admin_preview.tpl` | `admin_preview/real_video.tpl` | 3 |
+| `review` | `node/view/admin_preview.tpl` | `admin_preview/review.tpl` | 3 |
+| `thumbnail_banner_browse` | `node/view/browse_thumbnail.tpl` | `thumbnail/image_browse.tpl` | 3 |
+| `thumbnail_banner` | `node/view/thumbnail.tpl` | `thumbnail/image.tpl` | 3 |
+| `thumbnail_image_browse` | `node/view/browse_thumbnail.tpl` | `thumbnail/image_browse.tpl` | 3 |
+| `thumbnail_image` | `node/view/thumbnail.tpl` | `thumbnail/image.tpl` | 3 |
+| `tiny_image` | `content/view/tiny.tpl` | `tiny_image.tpl` | 6 |
+| `weblog` | `node/view/admin_preview.tpl` | `admin_preview/weblog.tpl` | 3 |
+| `windows_media` | `node/view/admin_preview.tpl` | `admin_preview/windows_media.tpl` | 3 |
+
+<!-- generated: exp:rad:survey overrides (end) -->
 
 ## Kernel classes replaced outright
 
@@ -2479,12 +4512,11 @@ The heaviest mechanism there is, and the first thing to know before anything
 else is diagnosed: a replaced kernel class is not the kernel any more, whatever
 the kernel source says.
 
-| Class | Replaced by | Instead of |
-| --- | --- | --- |
-| `eZContentFunctionCollection` | `extension/nxc_powercontent/modules/content/ezcontentfunctioncollection.php` | `kernel/content/ezcontentfunctioncollection.php` |
-| `eZContentOperationCollection` | `extension/nxc_powercontent/modules/content/ezcontentoperationcollection.php` | `kernel/content/ezcontentoperationcollection.php` |
-| `ezpContentPublishingBehaviour` | `extension/nxc_powercontent/modules/content/ezcontentpublishingbehaviour.php` | `kernel/content/ezcontentpublishingbehaviour.php` |
+<!-- generated: exp:rad:survey replaced (start) -->
 
+*nothing*
+
+<!-- generated: exp:rad:survey replaced (end) -->
 
 ## Registries declared in rad.ini
 
@@ -2503,11 +4535,6 @@ extensions shipped inside the kernel repository declare theirs the same way: ezj
 (expservices)** from that registry's classes) and ezoe the online editor's engines
 (`extension/ezoe/settings/rad.ini.append.php`, key `ezoeengines`). With ezjscore or ezoe inactive their registry is
 not listed, since their settings are not in force then.
-
-Since #390 (2026-10-12) the headline of `setup/rad` and every group in the total are the same as when the two were
-built in (4734 on the reference installation, on :443 and :8080). One count moved on purpose: the server functions
-are 91 instead of 92, because the `[ezjscServer_ezflow]` block of the inactive extension ezflow is no longer read
-(it was a setting already and added nothing to the total).
 
 **A reset line empties the list.** As everywhere in the settings, a line `Registries[]` without a value (and the same
 for `Sections[]` in a block) forgets what earlier files said, and the lines above it in the same file:
@@ -2553,7 +4580,9 @@ The checks: a class or interface name (the value is a class that extends or impl
 `callable` (`<class>::<method>`), `listener` (`<event>@<callback>`, as `[Event] Listeners[]`), `template` (a template
 some design has), `section:<prefix>` (the same ini file has a block `[<prefix><value>]`), `in:<class>::<NAME>` (a key
 or a value of that constant or static method), `one-of:<a>,<b>` and `name` (counted, not checked). An entry that
-fails its check is shown as broken with the reason; so is a declaration that cannot be read: a key listed without its
+fails its check is shown as broken with the reason. An entry checked with `in:` against a class of another extension
+waits while no active extension brings that class: it is counted apart from the broken ones and names the class it
+needs. Broken as well is a declaration that cannot be read: a key listed without its
 block, a block without a `Title`, one that names neither `Ini`, `Section` and `Entries[]` nor `List`, a `List` whose
 class or constant is not there.
 
@@ -2561,7 +4590,74 @@ An entry whose value names a class is usually a setting that names a class as we
 marks it "also a setting that names a class" and does not count it twice. The declarations themselves are not
 settings of the installation and are left out of the settings group.
 
-Declared on this installation:
+The registries of the reference installation, the kernel's built-in ones included:
+
+<!-- generated: exp:rad:survey registries (start) -->
+
+| Registry | Declared by | INI file | Entries | Also a setting that names a class | Added to the total | Waiting | Cannot work |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Subitems table columns | `kernel` | `subitemscolumns.ini` | 114 | 112 | 2 | 0 | 0 |
+| Content job types | `kernel` | `content.ini` | 18 | 18 | 0 | 0 | 0 |
+| exp:ini actions and scope providers | `kernel` | `ini.ini` | 15 | 15 | 0 | 0 | 0 |
+| Debug bar settings | `kernel` | `debugbar.ini` | 39 | 0 | 39 | 0 | 0 |
+| Debug bar presets | `kernel` | `debugbar.ini` | 4 | 0 | 4 | 0 | 0 |
+| Audit taxonomy branches | `kernel` | `audit.ini` | 12 | 12 | 0 | 0 | 0 |
+| Audit sinks | `kernel` | `audit.ini` | 4 | 4 | 0 | 0 | 0 |
+| Audit alert rule classes | `kernel` | `audit.ini` | 3 | 3 | 0 | 0 | 0 |
+| Audit archive formats | `kernel` | `audit.ini` | 5 | 5 | 0 | 0 | 0 |
+| Event listeners | `kernel` | `site.ini` | 25 | 0 | 25 | 0 | 0 |
+| Cronjob part scripts | `kernel` | `cronjob.ini` | 87 | 0 | 0 | 0 | 0 |
+| Audit console sources | `kernel` | `audit.ini` | 1 | 1 | 0 | 0 | 0 |
+| Library custom tags | `kernel` | `content.ini` | 1003 | 0 | 1003 | 0 | 0 |
+| Custom tag aliases | `kernel` | `content.ini` | 5 | 0 | 5 | 0 | 0 |
+| Custom tag output templates | `kernel` | `content.ini` | 277 | 0 | 277 | 0 | 0 |
+| Custom tag consent facade kinds | `kernel` | `content.ini` | 7 | 7 | 0 | 0 | 0 |
+| Custom tag schema.org types | `kernel` | `content.ini` | 260 | 0 | 260 | 0 | 0 |
+| Custom tag script modules | `kernel` | `content.ini` | 260 | 0 | 260 | 0 | 0 |
+| AI provider types | `expai` | `rad.ini` | 2 | 0 | 2 | 0 | 0 |
+| AI providers | `expai` | `expai.ini` | 7 | 0 | 7 | 0 | 0 |
+| AI models | `expai` | `expai.ini` | 8 | 0 | 8 | 0 | 0 |
+| AI batch APIs | `expai` | `rad.ini` | 5 | 0 | 5 | 0 | 0 |
+| AI lanes | `expai` | `expai.ini` | 10 | 0 | 10 | 0 | 0 |
+| AI tools | `expai` | `expai.ini` | 14 | 14 | 0 | 0 | 0 |
+| AI web search providers | `expai` | `expai.ini` | 1 | 1 | 0 | 0 | 0 |
+| AI translation services | `expai` | `expai.ini` | 3 | 3 | 0 | 0 | 0 |
+| AI MCP servers | `expai` | `expai.ini` | 0 | 0 | 0 | 0 | 0 |
+| AI tools taken from the MCP bridge | `expai` | `expai.ini` | 8 | 0 | 0 | 8 | 0 |
+| AI service tools | `expai` | `expai.ini` | 0 | 0 | 0 | 0 | 0 |
+| AI chains | `expai` | `expai.ini` | 2 | 0 | 2 | 0 | 0 |
+| AI chain steps | `expai` | `expai.ini` | 11 | 0 | 11 | 0 | 0 |
+| AI field actions | `expai` | `expai.ini` | 6 | 6 | 0 | 0 | 0 |
+| AI presets | `expai` | `expai.ini` | 12 | 12 | 0 | 0 | 0 |
+| AI request appliers | `expai` | `expai.ini` | 3 | 3 | 0 | 0 | 0 |
+| AI diff segmenters | `expai` | `expai.ini` | 8 | 8 | 0 | 0 | 0 |
+| AI panel sections and panes | `expai` | `expai.ini` | 10 | 0 | 10 | 0 | 0 |
+| AI history repositories | `expai` | `expai.ini` | 0 | 0 | 0 | 0 | 0 |
+| AI data policy rules | `expai` | `expai.ini` | 0 | 0 | 0 | 0 | 0 |
+| AI request veto rules | `expai` | `expai.ini` | 0 | 0 | 0 | 0 | 0 |
+| Queue job types | `expqueue` | `expqueue.ini` | 32 | 32 | 0 | 0 | 0 |
+| Queue job type priority classes | `expqueue` | `expqueue.ini` | 29 | 0 | 0 | 0 | 0 |
+| Queue priority classes | `expqueue` | `expqueue.ini` | 7 | 0 | 7 | 0 | 0 |
+| Queue resources | `expqueue` | `expqueue.ini` | 11 | 0 | 11 | 0 | 0 |
+| Queue commands | `expqueue` | `rad.ini` | 13 | 0 | 13 | 0 | 0 |
+| Server functions of ezjscore | `ezjscore` | `ezjscore.ini` | 95 | 95 | 0 | 0 | 0 |
+| Online editor engines | `ezoe` | `ezoe.ini` | 3 | 3 | 0 | 0 | 0 |
+| Remote services (expservices) | `kernel` | `ezjscore.ini` | 1153 | 0 | 1153 | 0 | 0 |
+
+Entries waiting for an extension that is not active:
+
+- AI tools taken from the MCP bridge: `expai.ini [McpBridge] Tools[]=exp_content_query` (`expai`), needs the class `expMcpBridge`
+- AI tools taken from the MCP bridge: `expai.ini [McpBridge] Tools[]=exp_content_get` (`expai`), needs the class `expMcpBridge`
+- AI tools taken from the MCP bridge: `expai.ini [McpBridge] Tools[]=exp_search` (`expai`), needs the class `expMcpBridge`
+- AI tools taken from the MCP bridge: `expai.ini [McpBridge] Tools[]=exp_content_relations` (`expai`), needs the class `expMcpBridge`
+- AI tools taken from the MCP bridge: `expai.ini [McpBridge] Tools[]=exp_content_versions` (`expai`), needs the class `expMcpBridge`
+- AI tools taken from the MCP bridge: `expai.ini [McpBridge] Tools[]=exp_content_meta` (`expai`), needs the class `expMcpBridge`
+- AI tools taken from the MCP bridge: `expai.ini [McpBridge] Tools[]=exp_class_list` (`expai`), needs the class `expMcpBridge`
+- AI tools taken from the MCP bridge: `expai.ini [McpBridge] Tools[]=exp_class_describe` (`expai`), needs the class `expMcpBridge`
+
+<!-- generated: exp:rad:survey registries (end) -->
+
+Declared by the kernel and by extensions that are often active:
 
 | Declared by | Registries |
 | --- | --- |

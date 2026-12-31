@@ -28599,6 +28599,30 @@ Yuyay: q'ipikunaqa manam churasqata hurqusqa kanqachu.</translation>
         <source>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba and sql/</source>
         <translation>extension/&lt;name&gt;/classes/, modules/&lt;module&gt;/, share/db_schema.dba hinaspa sql/</translation>
     </message>
+    <message>
+        <source>extension points in this installation</source>
+        <translation>yapakuy puntukuna kay churasqapi</translation>
+    </message>
+    <message>
+        <source>explained one by one</source>
+        <translation>sapankamanta sut'inchasqa</translation>
+    </message>
+    <message>
+        <source>The total is the sum of these groups:</source>
+        <translation>Llapan yupayqa kay huñukunap yapasqanmi:</translation>
+    </message>
+    <message>
+        <source>Also read, not added to the total:</source>
+        <translation>Kaykunapas ñawinchasqa, manam llapan yupayman yapasqachu:</translation>
+    </message>
+    <message>
+        <source>registry entries</source>
+        <translation>qillqakuy yaykuykuna</translation>
+    </message>
+    <message>
+        <source>registry entries waiting for an extension that is not active</source>
+        <translation>qillqakuy yaykuykuna mana llamk'achkaq yapakuyta suyaq</translation>
+    </message>
 </context>
 <context>
     <name>design/admin/setup/rad/content</name>
@@ -60456,6 +60480,10 @@ Khipup t'aqanta t'ikrachiy rurayta llamk'achispa hukchanayki.</translation>
     <message>
         <source>the class does not exist</source>
         <translation>t'aqaqa manam kanchu</translation>
+    </message>
+    <message>
+        <source>needs the class %class, which no active extension brings</source>
+        <translation>%class nisqa clasetam munan, mana ima llamk'achkaq yapakuypas apamunchu</translation>
     </message>
 </context>
 <context>

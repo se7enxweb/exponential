@@ -40,7 +40,8 @@ location, the registering setting, the contract and the kernel file of every poi
 | Packaging and shop | package handlers, payment gateways, VAT, shipping, basket info and exchange rate handlers | [Handlers named by settings](../part-3-extension-developer/handlers-named-by-settings.md) |
 | Users, access and language | URL alias filter, mobile device filter, REST filters, user login handler, additional extension roots, extension root filter, site extension, writing settings from code, siteaccess settings extension, translation, RSS import handler | [Translations](../part-3-extension-developer/translations-in-an-extension.md), [Settings](../part-3-extension-developer/settings-in-an-extension.md) |
 
-The catalogue counts 81 extension points, 74 of them with a tool in **Setup > RAD**.
+How many points the catalogue explains, how many have a tool in **Setup > RAD**, and how many extension points a fresh
+installation has in total: [Extension points in numbers](../../../bc/6.0/rad-extension-points.md#extension-points-in-numbers).
 
 ## What is actually there
 

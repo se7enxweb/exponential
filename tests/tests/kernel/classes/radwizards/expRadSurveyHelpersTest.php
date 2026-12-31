@@ -102,6 +102,15 @@ class expRadSurveyHelpersTest extends PHPUnit\Framework\TestCase
         }
     }
 
+    /** The total must not depend on the extensions of the server's PHP */
+    public function testAClassOfPhpItselfIsNoPoint()
+    {
+        $this->assertTrue( expRADSurvey::isPhpClass( 'ArrayObject' ) );
+        $this->assertTrue( expRADSurvey::isPhpClass( 'countable' ) );
+        $this->assertFalse( expRADSurvey::isPhpClass( 'expRADSurvey' ) );
+        $this->assertFalse( expRADSurvey::isPhpClass( 'ezpTestRadNotThere' ) );
+    }
+
     public function testRunnables()
     {
         $events = expRADSurvey::runnableEvents();
