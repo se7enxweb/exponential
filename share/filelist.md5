@@ -5057,7 +5057,7 @@ b2661906876c559f0a805cd1378d55b7  doc/changelogs/4.4/unstable/CHANGELOG-4.4.0bet
 3c780980b22c0994450e0b01f0ca9918  doc/changelogs/6.0/6.0.12.md
 20b7c5140c27148705a8bd11861002ef  doc/changelogs/6.0/6.0.13.md
 ba21ca58f6986ff6840de87589ad6858  doc/changelogs/6.0/6.0.14.md
-cd85ce099798bfa7f89b8ae3b8315497  doc/changelogs/6.0/6.0.15.md
+22361f1af8c62d05cc8b51e3ffa85d1f  doc/changelogs/6.0/6.0.15.md
 62a27cc345f6ef69f2f8bc85123ba051  doc/changelogs/6.0/6.0.2.md
 e170c3ef800c56fbe5d1af34b1041349  doc/changelogs/6.0/6.0.3.md
 377335ec93c70a1ae3abf53e956c2bee  doc/changelogs/6.0/6.0.4.md
@@ -30622,7 +30622,7 @@ c3ff052eca276df0e552ecf9a302e364  kernel/classes/ezcontentbrowsebookmarkfolder.p
 440bbf4f67b6e0f233e44a920f631ee4  kernel/classes/ezcontentbrowserecent.php
 072f124cc4dc728959f2aba52d2a4e6c  kernel/classes/ezcontentcache.php
 6d7739196f6273d0fe78fd5fbcd1887a  kernel/classes/ezcontentcachemanager.php
-ec55535e4a93e51bf5dcc6f38df28158  kernel/classes/ezcontentclass.php
+e68793a323f829f4017ae51433039b2f  kernel/classes/ezcontentclass.php
 901d1e8d35d1bde0ea711b105c6382a0  kernel/classes/ezcontentclassattribute.php
 1104433f7ae6125061fbd743617a75dd  kernel/classes/ezcontentclassclassgroup.php
 3c8136e7ba3042b764de1566cf27dee6  kernel/classes/ezcontentclassedithandler.php
@@ -35741,6 +35741,7 @@ dc002642b45fc0912014492b4aced525  tests/tests/kernel/classes/eZContentCacheEvent
 47792ce4dd5ab0c92f29870e72456d36  tests/tests/kernel/classes/eZContentClassAttributeSQLiteIDsTest.php
 f335bfe75bd11a596bbee2a34429e099  tests/tests/kernel/classes/eZContentClassAttributeTest.php
 62022e5f4e0a88d377fc6d2127d16b26  tests/tests/kernel/classes/eZContentClassEditMoveAttributeTest.php
+69b4939e36e42230171c46ad94731959  tests/tests/kernel/classes/eZContentClassFailedQueryTest.php
 b7215bd7aa8c6200fa47ee8473e7f547  tests/tests/kernel/classes/eZContentClassFetchAllClassesTest.php
 53d35ec53ea695c37b4968034d184f3c  tests/tests/kernel/classes/eZContentClassTest.php
 f78f3b141f69b08c216aa69571fb8024  tests/tests/kernel/classes/eZContentClassUnknownIdentifierTest.php
