@@ -7,11 +7,11 @@ permissions:
 jobs:
   two:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
-        php: ['8.1', '8.4', '8.5', '8.6']
+        php: ['8.4', '8.5', '8.6']
     steps:
       - uses: actions/checkout@v7
       - uses: shivammathur/setup-php@v2
@@ -23,18 +23,40 @@ jobs:
       - name: Two libraries in one process
         run: |
           set +e
-          (sudo apt-get update && sudo apt-get install -y gdb strace) > /dev/null 2>&1
-          cd "$RUNNER_TEMP"; mkdir a b c
-          curl -fsSL --retry 3 -o b.tgz https://github.com/duckdb/duckdb/releases/download/v2.0.1/duckdb-shared-libs-linux-amd64.tar.gz && tar xzf b.tgz -C b
-          curl -fsSL --retry 3 -o a.zip https://github.com/duckdb/duckdb/releases/download/v1.5.6/libduckdb-linux-amd64.zip && unzip -oq a.zip -d a
-          cp a/libduckdb.so c/; ln -s "$PWD/a/libduckdb.so" link.so
-          A="$PWD/a/libduckdb.so"; B="$PWD/b/libduckdb.so"; C="$PWD/c/libduckdb.so"; L="$PWD/link.so"
-          cd "$GITHUB_WORKSPACE"; cp probe/base/lib/ezdb/classes/expduckdbffi.php lib/ezdb/classes/expduckdbffi.php
-          try() { for i in 1 2 3; do php probe/two.php "$2" "$3" "$4" > out.txt 2>&1; echo "RESULT $1 $4: $? $(tr '\n' ' ' < out.txt | cut -c1-120)"; done; }
-          for c in load use; do
-            try "1.5.6 then 2.0.1" "$A" "$B" $c; try "2.0.1 then 1.5.6" "$B" "$A" $c
-            try "copy of the same" "$A" "$C" $c; try "link to the same" "$A" "$L" $c; try "bare name after it" "$A" libduckdb.so $c
+          D=/tmp; mkdir $D/a $D/b $D/c $D/n
+          U=https://github.com/duckdb/duckdb/releases/download
+          curl -fsSL --retry 3 -o b.tgz $U/v2.0.1/duckdb-shared-libs-linux-amd64.tar.gz && tar xzf b.tgz -C $D/b
+          curl -fsSL --retry 3 -o a.zip $U/v1.5.6/libduckdb-linux-amd64.zip && unzip -oq a.zip -d $D/a
+          curl -fsSL --retry 3 -o n.zip $U/v1.5.5/libduckdb-linux-amd64.zip && unzip -oq n.zip -d $D/n
+          cp $D/a/libduckdb.so $D/c/; ln -s $D/a/libduckdb.so $D/link.so
+          A=$D/a/libduckdb.so; B=$D/b/libduckdb.so; C=$D/c/libduckdb.so; N=$D/n/libduckdb.so; L=$D/link.so
+          ls -la $A $B $N; readelf -d $A | grep SONAME; readelf -d $B | grep SONAME
+          for s in $A $B; do echo "exported: $(nm -D --defined-only $s | wc -l), of these C++ (_Z): $(nm -D --defined-only $s | grep -c ' _Z'), unique: $(nm -D --defined-only $s | grep -c ' u ')"; done
+          for i in 1 2 3; do php probe/report.php > out.txt 2>&1; echo "RESULT the script of the report: $? $(tr '\n' ' ' < out.txt)"; done
+          for d in old new; do
+            cp probe/$d.php lib/ezdb/classes/expduckdbffi.php
+            try() { for i in 1 2 3; do php probe/two.php "$2" "$3" "$4" > out.txt 2>&1; echo "RESULT $d $1 $4: $? $(tr '\n' ' ' < out.txt | cut -c1-600)"; done; }
+            for c in load use; do
+              try "1.5.6 then 2.0.1" "$A" "$B" $c; try "2.0.1 then 1.5.6" "$B" "$A" $c; try "1.5.6 then 1.5.5" "$A" "$N" $c; try "1.5.5 then 1.5.6" "$N" "$A" $c
+              try "copy of the same" "$A" "$C" $c; try "link to the same" "$A" "$L" $c; try "link, then the file" "$L" "$A" $c
+              export LD_LIBRARY_PATH=$D/b; try "1.5.6, then bare name that is 2.0.1" "$A" libduckdb.so $c; try "bare name that is 2.0.1, then 1.5.6" libduckdb.so "$A" $c; unset LD_LIBRARY_PATH
+            done
+            for pair in "$A $A" "$A $B" "$A $N" "$A $C" "$A $L"; do
+              set -- $pair
+              php -S 127.0.0.1:8099 probe/serve.php > server.txt 2>&1 & P=$!; sleep 1
+              for l in $1 $2 $1; do echo "REQUEST $d $(curl -s "http://127.0.0.1:8099/?l=$l" || echo "no answer $?")"; done
+              kill $P 2>/dev/null; wait $P; echo "RESULT $d requests $pair: server $?"
+            done
+            # the file is replaced by another version under a running process
+            mkdir -p $D/r; cp $A $D/r/libduckdb.so; php -S 127.0.0.1:8099 probe/serve.php > server.txt 2>&1 & P=$!; sleep 1
+            echo "REQUEST $d $(curl -s "http://127.0.0.1:8099/?l=$D/r/libduckdb.so" || echo "no answer")"
+            cp $B $D/r/new.so; mv -f $D/r/new.so $D/r/libduckdb.so
+            for i in 1 2; do echo "REQUEST $d replaced: $(curl -s "http://127.0.0.1:8099/?l=$D/r/libduckdb.so" || echo "no answer")"; done
+            kill $P 2>/dev/null; wait $P; echo "RESULT $d requests replaced file: server $?"
           done
-          strace -f -e trace=openat php probe/two.php "$A" "$B" load 2>&1 | grep duckdb | tail -5
-          gdb -batch -ex run -ex bt --args php probe/two.php "$A" "$B" load 2>&1 | grep -v "New Thread\|exited\]" | tail -40 | cut -c1-250
           true
+      - name: The tests of the driver
+        if: matrix.php != '8.6'
+        run: |
+          composer update --prefer-dist --no-progress --no-interaction --ignore-platform-req=php 2>&1 | tail -n 3
+          EXP_TEST_DUCKDB_LIBRARY=/tmp/a/libduckdb.so DUCKDB_LIBRARY=/tmp/a/libduckdb.so php vendor/bin/phpunit --bootstrap tests/bootstrap.php tests/tests/lib/ezdb/duckdb | tail -n 15
