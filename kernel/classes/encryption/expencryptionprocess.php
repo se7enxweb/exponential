@@ -15,14 +15,16 @@
  *
  * On Windows PHP can neither wait for an anonymous pipe nor read one without blocking, so there only what has arrived is
  * read, until the program has ended (collect()). Windows reports the exit status before a program has ended completely: gpg
- * writes the last of its output after that, up to 16 ms later. The program therefore gets one end of a socket pair as a
- * further handle (END_MARK) that it never uses. Windows closes it when nothing of the program is left, and only then is
- * the output complete. The output itself never comes through a local socket pair: a program that ends
- * right after its last write resets the connection, and what was not read yet is lost although the exit status is 0.
- * An input that fits into the pipe (PIPE_SIZE) is written and closed first. A longer one goes through a socket pair,
- * which can be written without blocking (PHP 8.0). Where that is not possible, on PHP 7.4 and for programs of the POSIX
- * layer of Git for Windows (isEmulated()), a second PHP process takes the whole input into its memory and hands it on
- * (feeder()).
+ * writes the last of its output after that, up to 16 ms later. The program therefore gets the reading end of a further pipe
+ * (END_MARK) that it never uses. Windows closes it when nothing of the program is left: from then on nothing can be written
+ * to the pipe, and only then is the output complete.
+ * An input that fits into the pipe (PIPE_SIZE) is written and closed first. For a longer one a second PHP process takes
+ * the whole input into its memory and hands it on (feeder()).
+ *
+ * proc_open() is not given array( 'socket' ) on Windows: it closes the program's end with CloseHandle() and not with
+ * closesocket(). Windows keeps such a socket in its list and closes its number once more when PHP ends. By then the
+ * number may belong to something else, and PHP crashes at its end (0xC0000409). The one exception is a long input where
+ * there is no php.exe for the second process: rather that than no encryption at all.
  *
  * An output that could not be read to its end is an exception, never a short result. So is a program that reports success
  * without having taken its whole input: what it encrypted then is only the beginning. (What a pipe or a socket has taken
@@ -43,17 +45,17 @@ class expEncryptionProcess
     /** For run(): success counts although the program did not take its whole input */
     const INPUT_MAY_BE_LEFT = true;
 
-    /** Windows: the descriptor of the socket that shows when a program has ended completely */
+    /** Windows: the descriptor of the pipe that shows when a program has ended completely */
     const END_MARK = 3;
+
+    /** Windows: how often that pipe is asked, a byte each time. It must never be full: writing would wait then. */
+    const END_MARK_LIMIT = 4000;
 
     /**
      * Windows: seconds without output after the exit status when the end cannot be seen, because a process the program
-     * left in the background holds the socket too
+     * left in the background holds the pipe too
      */
     const QUIET = 2;
-
-    /** The same on PHP 7.4, where proc_open() has no sockets */
-    const QUIET_WITHOUT_SOCKET = 0.25;
 
     /**
      * @param string[] $command the program and its arguments
@@ -186,11 +188,14 @@ class expEncryptionProcess
     private static function runOnWindows( array $command, $stdin, $env, $timeout, $inputMayBeLeft )
     {
         $name = basename( (string)$command[0] );
-        $spec = array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ) );
+        // Why a pipe and not a read to the end of the output after the exit status (proc_open() with blocking_pipes): such a
+        // read returns only when the last process that holds the output has ended. One that stays in the background holds it
+        // for as long as it runs, and PHP can neither limit nor interrupt that read. Writing a byte never waits.
+        $spec = array( 0 => array( 'pipe', 'r' ), 1 => array( 'pipe', 'w' ), 2 => array( 'pipe', 'w' ), self::END_MARK => array( 'pipe', 'r' ) );
         $feeder = null;
         if ( strlen( $stdin ) > self::PIPE_SIZE )
         {
-            if ( PHP_VERSION_ID >= 80000 && !self::isEmulated( (string)$command[0] ) )
+            if ( self::phpProgram() === '' && PHP_VERSION_ID >= 80000 && !self::isEmulated( (string)$command[0] ) )
                 $spec[0] = array( 'socket' );
             else
             {
@@ -198,11 +203,6 @@ class expEncryptionProcess
                 $spec[0] = $feeder['output'];
             }
         }
-        // Why a socket and not a read to the end of the pipes after the exit status (proc_open() with blocking_pipes): such a
-        // read returns only when the last process that holds the pipe has ended. One that stays in the background holds it
-        // for as long as it runs, and PHP can neither limit nor interrupt that read. The socket is asked without waiting.
-        if ( PHP_VERSION_ID >= 80000 )
-            $spec[self::END_MARK] = array( 'socket' );
         $pipes = array();
         $process = @proc_open( array_map( 'strval', $command ), $spec, $pipes, null, $env );
         if ( $feeder )
@@ -222,7 +222,7 @@ class expEncryptionProcess
             throw new RuntimeException( "expEncryptionProcess: $name could not be started" );
         }
         $input = $pipes[0];
-        $end = isset( $pipes[self::END_MARK] ) ? $pipes[self::END_MARK] : null;
+        $end = $pipes[self::END_MARK];
         unset( $pipes[0], $pipes[self::END_MARK] );
         $missing = 0;
         if ( $spec[0] === array( 'socket' ) )
@@ -281,8 +281,25 @@ class expEncryptionProcess
     }
 
     /**
-     * Windows: a PHP process that reads its input to the end and then writes it to its output, the input of a program
-     * that gets no socket. The text stays in memory and in pipes.
+     * Windows: the PHP command line for feeder().
+     *
+     * @return string its path, '' when there is none
+     */
+    private static function phpProgram()
+    {
+        $places = PHP_SAPI === 'cli' ? array( PHP_BINARY ) : array( dirname( PHP_BINARY ) . '\\php.exe', dirname( (string)php_ini_loaded_file() ) . '\\php.exe',
+                                                                     PHP_BINDIR . '\\php.exe', self::onPath( 'php' ) );
+        foreach ( $places as $place )
+        {
+            if ( $place !== '' && @is_file( $place ) )
+                return $place;
+        }
+        return '';
+    }
+
+    /**
+     * Windows: a PHP process that reads its input to the end and then writes it to its output, the input of a program.
+     * The text stays in memory and in pipes.
      *
      * @param string $name the program it is for, for the message
      * @return array process, input, output
@@ -290,17 +307,7 @@ class expEncryptionProcess
      */
     private static function feeder( $name )
     {
-        $php = '';
-        $places = PHP_SAPI === 'cli' ? array( PHP_BINARY ) : array( dirname( PHP_BINARY ) . '\\php.exe', dirname( (string)php_ini_loaded_file() ) . '\\php.exe',
-                                                                     PHP_BINDIR . '\\php.exe', self::onPath( 'php' ) );
-        foreach ( $places as $place )
-        {
-            if ( $place !== '' && @is_file( $place ) )
-            {
-                $php = $place;
-                break;
-            }
-        }
+        $php = self::phpProgram();
         $pipes = array();
         $process = $php === '' ? false
             : @proc_open( array( $php, '-n', '-r', '$i = stream_get_contents( STDIN ); exit( @fwrite( STDOUT, $i ) === strlen( $i ) ? 0 : 1 );' ),
@@ -320,26 +327,24 @@ class expEncryptionProcess
      * @param array $pipes 1 => stdout, 2 => stderr
      * @param string $name the program, for the message
      * @param int $timeout seconds
-     * @param resource|null $end the socket that closes when the program has ended, null on PHP 7.4
+     * @param resource $end the pipe that takes nothing more when the program has ended
      * @param resource|null $input a socket the rest of the input is written to meanwhile
      * @param string $stdin that input
      * @param int $missing set to the bytes of the input that the program did not take
      * @return array code, stdout, stderr
      * @throws RuntimeException when the time is over or an output cannot be read to its end
      */
-    private static function collect( $process, array $pipes, $name, $timeout, $end = null, $input = null, $stdin = '', &$missing = 0 )
+    private static function collect( $process, array $pipes, $name, $timeout, $end, $input = null, $stdin = '', &$missing = 0 )
     {
         $out = array( 1 => '', 2 => '' );
         // without PHP's own buffer: it may take more than was asked for, and the size of the pipe does not show that
         foreach ( $pipes as $pipe )
             stream_set_read_buffer( $pipe, 0 );
-        if ( $end !== null )
-            stream_set_blocking( $end, false );
         $deadline = microtime( true ) + $timeout;
         $pause = 1000;
         $exitCode = null;
         $ended = false;
-        $quiet = $end !== null ? self::QUIET : self::QUIET_WITHOUT_SOCKET;
+        $asked = 0;
         $last = 0;
         $cut = false;
         $sent = 0;
@@ -355,11 +360,11 @@ class expEncryptionProcess
                     $last = microtime( true );
                 }
             }
-            if ( $exitCode !== null && $end !== null && !$ended )
+            if ( $exitCode !== null && !$ended && $asked < self::END_MARK_LIMIT )
             {
-                // nothing is ever written to it: closed is the only change (feof() could wait for the socket)
-                @fread( $end, 1 );
-                $ended = !empty( stream_get_meta_data( $end )['eof'] );
+                // nobody ever reads it: the byte stays in the pipe, or there is no reading end any more
+                $asked++;
+                $ended = !@fwrite( $end, '.' );
             }
             $arrived = false;
             if ( $input !== null )
@@ -397,7 +402,7 @@ class expEncryptionProcess
             $now = microtime( true );
             if ( $arrived )
                 $last = $now;
-            else if ( $exitCode !== null && ( $ended || $now - $last > $quiet ) )
+            else if ( $exitCode !== null && ( $ended || $now - $last > self::QUIET ) )
                 break;
             if ( $now > $deadline )
             {
