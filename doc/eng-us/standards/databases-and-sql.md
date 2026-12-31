@@ -108,7 +108,7 @@ does instead ("not checked" marks a cell this page did not verify in the adapter
 | New ids | `lastInsertRowID()` | sequence `<table>_<column>_seq`, `currval()` | `mysqli_insert_id()` (`AUTO_INCREMENT`) | sequence `s_<table>` (`se_<table>` for extension tables), `currval` | a counter document per sequence in the `ezsequence` collection |
 | String concatenation | `\|\|` | `\|\|` | `concat( ... )` | `\|\|` | `concat( ... )`, read by the adapter |
 | Substring | `substr( s, n[, len] )` | `substring( s from n [for len] )` | `substring( s from n [for len] )` | `substr( s, n[, len] )` | not checked |
-| MD5 | `md5()` registered as a user function | `encode( digest( s, 'md5' ), 'hex' )`, needs `pgcrypto` | `MD5()` | `STANDARD_HASH( s, 'MD5' )`, lower-case hex | a quoted literal is hashed in PHP |
+| MD5 | `md5()` registered as a user function | `md5()` (before 6.0.15 `encode( digest( s, 'md5' ), 'hex' )` from `pgcrypto`) | `MD5()` | `STANDARD_HASH( s, 'MD5' )`, lower-case hex | a quoted literal is hashed in PHP |
 | Bitwise AND, OR | `&`, `\|`; aggregates `BIT_OR`, `BIT_AND` registered | `&`, `\|` | `&`, `\|` cast to `SIGNED` | `BITAND()`; OR as `a + b - BITAND( a, b )` | `&`, `\|`, evaluated by the adapter |
 | MySQL `UPDATE ... JOIN` | rewritten to a form SQLite accepts (`rewriteJoinedUpdate()`, needs 3.33) | not rewritten | native | not rewritten | not applicable |
 | MySQL session `SET` statements | accepted and ignored | `SET NAMES` only | native | not supported | not applicable |

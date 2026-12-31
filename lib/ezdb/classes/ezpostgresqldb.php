@@ -717,9 +717,16 @@ class eZPostgreSQLDB extends eZDBInterface
         return "  $str   ";
     }
 
+    /**
+     * PostgreSQL's built-in md5(). It gives the same text as encode( digest( ..., 'md5' ), 'hex' ) and needs no
+     * pgcrypto: a database made by the Exponential Platform or restored without its extensions does not have it.
+     *
+     * @param string $str SQL expression
+     * @return string
+     */
     function md5( $str )
     {
-        return " encode(digest( $str, 'md5' ), 'hex' ) ";
+        return " md5( $str ) ";
     }
 
     function supportedRelationTypeMask()
